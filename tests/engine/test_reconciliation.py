@@ -745,5 +745,123 @@ class TestPhase5AReconciliation(unittest.TestCase):
         self.assertEqual([r.display_number for r in res.resolved], ["1", "2"])
 
 
+    def test_front_matter_keyword_and_same_page_micro_entries_merged(self) -> None:
+        entries = [
+            AlignedEntry(
+                toc_entry_index=0,
+                candidate_id="fm0",
+                title="Front Matter",
+                raw_heading="Front Matter",
+                target_page_index=0,
+                target_y=0.0,
+                matched_line_id="p0_l0",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+            AlignedEntry(
+                toc_entry_index=1,
+                candidate_id="ch1",
+                title="Chapter 1: Foundations",
+                raw_heading="Chapter 1: Foundations",
+                target_page_index=2,
+                target_y=0.08,
+                matched_line_id="p2_l0",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+            AlignedEntry(
+                toc_entry_index=2,
+                candidate_id="sub1",
+                title="Execution Loop Overview",
+                raw_heading="Execution Loop Overview",
+                target_page_index=2,
+                target_y=0.35,
+                matched_line_id="p2_l4",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+            AlignedEntry(
+                toc_entry_index=3,
+                candidate_id="sub2",
+                title="Retry Policies",
+                raw_heading="Retry Policies",
+                target_page_index=2,
+                target_y=0.62,
+                matched_line_id="p2_l8",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+            AlignedEntry(
+                toc_entry_index=4,
+                candidate_id="ch2",
+                title="Chapter 2: Evaluation",
+                raw_heading="Chapter 2: Evaluation",
+                target_page_index=5,
+                target_y=0.08,
+                matched_line_id="p5_l0",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+        ]
+        res = resolve_structural_levels(entries, total_pages=10)
+        self.assertEqual(
+            [(r.entry.title, r.segment_type) for r in res.resolved],
+            [
+                ("Front Matter", "front_matter"),
+                ("Chapter 1: Foundations", "chapter"),
+                ("Chapter 2: Evaluation", "chapter"),
+            ],
+        )
+        self.assertEqual([d.title for d in res.dropped_sections], ["Execution Loop Overview", "Retry Policies"])
+
+    def test_authoritative_bookmarks_suppress_extra_typography_entries(self) -> None:
+        entries = [
+            AlignedEntry(
+                toc_entry_index=0,
+                candidate_id="bm1",
+                title="Chapter 1: Architecture",
+                raw_heading="Chapter 1: Architecture",
+                target_page_index=1,
+                target_y=0.1,
+                matched_line_id="p1_l0",
+                is_matched=True,
+                is_verified=True,
+                source_signal="outline_bookmark",
+            ),
+            AlignedEntry(
+                toc_entry_index=1,
+                candidate_id="ty1",
+                title="Tool Dispatch Internals",
+                raw_heading="Tool Dispatch Internals",
+                target_page_index=2,
+                target_y=0.25,
+                matched_line_id="p2_l2",
+                is_matched=True,
+                is_verified=True,
+                source_signal="typography_heading",
+            ),
+            AlignedEntry(
+                toc_entry_index=2,
+                candidate_id="bm2",
+                title="Chapter 2: Deployment",
+                raw_heading="Chapter 2: Deployment",
+                target_page_index=4,
+                target_y=0.1,
+                matched_line_id="p4_l0",
+                is_matched=True,
+                is_verified=True,
+                source_signal="outline_bookmark",
+            ),
+        ]
+        res = resolve_structural_levels(entries, total_pages=8)
+        self.assertEqual([r.entry.title for r in res.resolved], ["Chapter 1: Architecture", "Chapter 2: Deployment"])
+        self.assertEqual([d.title for d in res.dropped_sections], ["Tool Dispatch Internals"])
+
+
 if __name__ == "__main__":
     unittest.main()

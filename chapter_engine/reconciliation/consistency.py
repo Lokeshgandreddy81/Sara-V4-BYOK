@@ -20,6 +20,7 @@ Named flags covered:
 
 from __future__ import annotations
 
+import re
 from statistics import median
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -321,6 +322,25 @@ def check_boundary_consistency(
     )
 
 
+
+_LOWER_ROMAN_PREFIX_RE = re.compile(r"^(?:[ivxlcdm]+)[\.\):\s\-]+", re.IGNORECASE)
+
+
+def _is_sentence_fragment_heading(text: str) -> bool:
+    stripped = text.strip()
+    if not stripped:
+        return True
+    if stripped.endswith((",", ";")):
+        return True
+    if stripped[0].islower() and not _LOWER_ROMAN_PREFIX_RE.match(stripped):
+        return True
+    if stripped.endswith("."):
+        words = stripped.rstrip(".").split()
+        if len(words) >= 4:
+            return True
+    return False
+
+
 def targeted_gap_search(
     doc_model: DocModel,
     gap_windows: List[Tuple[int, int]],
@@ -355,6 +375,8 @@ def targeted_gap_search(
             if p in existing_pages or p in toc_pages:
                 continue
             if c.confidence < min_conf:
+                continue
+            if c.detected_level > 1 or _is_sentence_fragment_heading(c.title):
                 continue
             lid = None
             for ev in c.signals:

@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
+from chapter_engine.doc_model import DocModel
 from chapter_engine.page_map import PageMapResult
 from chapter_engine.reconciliation.alignment import AlignedEntry
 from chapter_engine.reconciliation.cascade import load_reconciliation_config, normalize_heading_text
@@ -103,11 +104,38 @@ def _extract_display_number(title: str, seg_type: SegmentType) -> Optional[str]:
     return None
 
 
+
+def _estimate_span_word_count(
+    doc_model: DocModel,
+    start_page: int,
+    start_y: float,
+    end_page: int,
+    end_y: Optional[float],
+) -> int:
+    """Counts non-header/footer body words between two normalized vertical boundaries."""
+    total_words = 0
+    clamped_start = max(0, min(doc_model.total_pages - 1, start_page))
+    clamped_end = max(clamped_start, min(doc_model.total_pages - 1, end_page))
+    for p_idx in range(clamped_start, clamped_end + 1):
+        page = doc_model.pages[p_idx]
+        for ln in page.lines:
+            if ln.is_header or ln.is_footer:
+                continue
+            y0 = ln.bbox.y0
+            if p_idx == clamped_start and y0 < start_y - 0.005:
+                continue
+            if p_idx == clamped_end and end_y is not None and y0 >= end_y - 0.005:
+                continue
+            total_words += len(ln.text.split())
+    return total_words
+
+
 def resolve_structural_levels(
     entries: List[AlignedEntry],
     page_map: Optional[PageMapResult] = None,
     total_pages: int = 1,
     config: Optional[Dict[str, Any]] = None,
+    doc_model: Optional[DocModel] = None,
 ) -> LevelResolutionResult:
     """
     Classifies aligned entries into SPEC SegmentTypes ('front_matter', 'part',
@@ -121,6 +149,8 @@ def resolve_structural_levels(
     back_kws: List[str] = cfg.get("back_matter_keywords", ["appendix", "bibliography", "index", "glossary"])
     intro_kws: List[str] = cfg.get("introduction_keywords", ["introduction"])
     chapter_kws: List[str] = cfg.get("chapter_keywords", ["chapter"])
+    min_chapter_word_count = int(cfg.get("min_chapter_word_count", 200))
+    merge_same_page_micro = bool(cfg.get("merge_same_page_micro_entries", True))
 
     # Drop any residual level-99 (list of figures / tables) entries
     usable = [e for e in entries if e.detected_level != 99]
@@ -154,7 +184,11 @@ def resolve_structural_levels(
             1 for e in lvl1 if _matches_any_keyword(normalize_heading_text(e.title, strip_prefix=False), part_kws)
             or bool(_CJK_PART_RE.match(e.title))
         )
-        if lvl1_part_count >= 1 and len(lvl2) >= 2:
+        lvl1_chap_count = sum(
+            1 for e in lvl1 if _contains_keyword(normalize_heading_text(e.title, strip_prefix=False), chapter_kws)
+            or bool(_CJK_CHAPTER_RE.search(e.title))
+        )
+        if lvl1_part_count >= 1 and lvl1_chap_count == 0 and len(lvl2) >= 2:
             chapter_level = distinct_levels[1]
         elif len(distinct_levels) >= 3 and lvl1_part_count == 0:
             flags.append("LEVEL_AMBIGUITY")
@@ -205,6 +239,17 @@ def resolve_structural_levels(
                 first_chapter_pos = idx
             last_chapter_pos = idx
 
+    # Embedded bookmarks and printed TOC entries take precedence as authoritative
+    # top-level boundaries when mixed with typography-only candidates.
+    has_authoritative_outline = any(
+        e.source_signal in ("outline_bookmark", "printed_toc") for e in usable
+    )
+    authoritative_pages = {
+        e.target_page_index
+        for e in usable
+        if e.source_signal in ("outline_bookmark", "printed_toc")
+    }
+
     resolved: List[ResolvedEntry] = []
     dropped_sections: List[AlignedEntry] = []
     current_part_resolved_idx: Optional[int] = None
@@ -219,10 +264,47 @@ def resolve_structural_levels(
             _matches_any_keyword(norm, part_kws) or bool(_CJK_PART_RE.match(e.title))
         )
         is_intro_kw = _matches_any_keyword(norm, intro_kws)
+        is_explicit_structural = is_chap_kw or is_part_kw or is_front_kw or is_back_kw
         # Sub-chapter sections dropped per SPEC Ruling 3
         if is_sub_num or (e.detected_level > chapter_level and not is_chap_kw and not is_back_kw):
             dropped_sections.append(e)
             continue
+
+        # Prioritize authoritative bookmarks/TOC over supplemental typography-only entries
+        if (
+            has_authoritative_outline
+            and e.source_signal == "typography_heading"
+            and (e.target_page_index in authoritative_pages or not is_explicit_structural)
+        ):
+            dropped_sections.append(e)
+            continue
+
+        # Collapse dense same-page typography subheadings / micro-entries into parent chapter
+        if (
+            merge_same_page_micro
+            and e.source_signal == "typography_heading"
+            and not is_explicit_structural
+            and resolved
+        ):
+            prev_entry = resolved[-1].entry
+            if prev_entry.target_page_index == e.target_page_index:
+                dropped_sections.append(e)
+                continue
+            if doc_model is not None and min_chapter_word_count > 0:
+                next_entry = usable[idx + 1] if idx + 1 < len(usable) else None
+                end_page = (
+                    next_entry.target_page_index
+                    if next_entry is not None
+                    else max(0, doc_model.total_pages - 1)
+                )
+                end_y = next_entry.target_y if next_entry is not None else None
+                if end_page == e.target_page_index:
+                    span_words = _estimate_span_word_count(
+                        doc_model, e.target_page_index, e.target_y, end_page, end_y
+                    )
+                    if span_words < min_chapter_word_count:
+                        dropped_sections.append(e)
+                        continue
 
         # Classify SegmentType per SPEC Section 2 & Rulings 1-6, 11
         in_roman_front = False
