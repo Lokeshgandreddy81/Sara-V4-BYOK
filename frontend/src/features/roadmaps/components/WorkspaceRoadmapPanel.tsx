@@ -3,14 +3,7 @@ import type {
   RoadmapNodesWorkspacePanelPayload,
   RoadmapWorkspacePanelPayload,
 } from "@charan-interiors/contracts";
-import {
-  ArrowDown,
-  BookOpen,
-  Code2,
-  GitBranch,
-  Layers,
-  Stethoscope,
-} from "lucide-react";
+import { ArrowDown, BookOpen, Code2, GitBranch, Layers, Stethoscope } from "lucide-react";
 import { ROADMAP_CATALOG } from "../data/roadmapCatalog";
 import { getCatalogRoadmapChapters } from "../data/catalogRoadmaps";
 import roadmapConceptIndexRaw from "../data/roadmapConceptIndex.json";

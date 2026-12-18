@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Layers, LoaderCircle } from "lucide-react";
-import { getChatModels, getModelMeta, PROVIDER_CATALOG, type ProviderId } from "@charan-interiors/contracts";
+import {
+  getChatModels,
+  getModelMeta,
+  PROVIDER_CATALOG,
+  type ProviderId,
+} from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import {
   chatAttachmentsForContext,
@@ -80,9 +85,7 @@ interface ChapterChatPanelProps {
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
 const CHAPTER_MODEL_STORAGE_PREFIX = "sara:chapter-chat-model:v1:";
 
-function resolveConnectedChapterModel(
-  hasKey?: (provider: ProviderId) => boolean
-): AiModelId {
+function resolveConnectedChapterModel(hasKey?: (provider: ProviderId) => boolean): AiModelId {
   if (hasKey) {
     const connected = getChatModels().find((m) => m.isChatModel && hasKey(m.provider));
     if (connected) return connected.id;
@@ -1200,7 +1203,13 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     if (!publishHistory(userId, previousMessages)) return;
     const modelToUse = userEntry.model ?? selectedModel;
     const effortToUse = userEntry.effort ?? selectedEffort;
-    void sendQuestion(userEntry.content, modelToUse, effortToUse, previousMessages, userEntry.attachments);
+    void sendQuestion(
+      userEntry.content,
+      modelToUse,
+      effortToUse,
+      previousMessages,
+      userEntry.attachments
+    );
   };
 
   const handleForkFromMessage = (messageId: string) => {
@@ -1235,10 +1244,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   const handleContinueFromSelection = (text: string) => {
     const trimmed = text.trim();
     if (!trimmed) return;
-    setComposerQuotes((prev) => [
-      ...prev,
-      { id: crypto.randomUUID(), text: trimmed },
-    ]);
+    setComposerQuotes((prev) => [...prev, { id: crypto.randomUUID(), text: trimmed }]);
   };
 
   const handleSaveArtifact = async (message: ChatMessage) => {

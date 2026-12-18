@@ -1261,41 +1261,43 @@ export function createSubagentToolCoordinator(
     string,
     { approved: true } | { approved: false; reason: string }
   >();
-  const createBrowserOriginApprover = (routing?: {
-    subagentId?: string;
-    subagentName?: string;
-    onApprovalStateChange?: (state: "waiting_approval" | "running") => void;
-  }): BrowserOriginApprover => async ({ origin }, signal) => {
-    const known = browserOriginDecisions.get(origin);
-    if (known) return known;
-    if (!params.permissionCoordinator?.interactive) {
-      return {
-        approved: false,
-        reason:
-          "Browsing needs the user's approval for each site, which requires Ask permission mode.",
-      };
-    }
-    const decision = await params.permissionCoordinator.evaluateToolCall(
-      "browser_navigate",
-      { [BROWSER_ORIGIN_APPROVAL_KEY]: origin },
-      {
-        signal,
-        alwaysAsk: true,
-        ...(routing?.subagentId ? { subagentId: routing.subagentId } : {}),
-        ...(routing?.subagentName ? { subagentName: routing.subagentName } : {}),
-        ...(routing?.onApprovalStateChange
-          ? { onApprovalStateChange: routing.onApprovalStateChange }
-          : {}),
+  const createBrowserOriginApprover =
+    (routing?: {
+      subagentId?: string;
+      subagentName?: string;
+      onApprovalStateChange?: (state: "waiting_approval" | "running") => void;
+    }): BrowserOriginApprover =>
+    async ({ origin }, signal) => {
+      const known = browserOriginDecisions.get(origin);
+      if (known) return known;
+      if (!params.permissionCoordinator?.interactive) {
+        return {
+          approved: false,
+          reason:
+            "Browsing needs the user's approval for each site, which requires Ask permission mode.",
+        };
       }
-    );
-    const result =
-      decision.decision === "allow"
-        ? ({ approved: true } as const)
-        : ({ approved: false, reason: decision.reason } as const);
-    // An aborted wait is not the user's answer, so it can be asked again.
-    if (!signal.aborted) browserOriginDecisions.set(origin, result);
-    return result;
-  };
+      const decision = await params.permissionCoordinator.evaluateToolCall(
+        "browser_navigate",
+        { [BROWSER_ORIGIN_APPROVAL_KEY]: origin },
+        {
+          signal,
+          alwaysAsk: true,
+          ...(routing?.subagentId ? { subagentId: routing.subagentId } : {}),
+          ...(routing?.subagentName ? { subagentName: routing.subagentName } : {}),
+          ...(routing?.onApprovalStateChange
+            ? { onApprovalStateChange: routing.onApprovalStateChange }
+            : {}),
+        }
+      );
+      const result =
+        decision.decision === "allow"
+          ? ({ approved: true } as const)
+          : ({ approved: false, reason: decision.reason } as const);
+      // An aborted wait is not the user's answer, so it can be asked again.
+      if (!signal.aborted) browserOriginDecisions.set(origin, result);
+      return result;
+    };
 
   /**
    * The tools a specialist of this type would actually receive at this depth,

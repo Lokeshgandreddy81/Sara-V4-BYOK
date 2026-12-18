@@ -117,7 +117,9 @@ function resolveRoadmapEntry(
   for (const cand of candidates) {
     const slug = cand.replace(/\s+/g, "-");
     const match =
-      catalog.find((entry) => entry.id.toLowerCase() === lowered || entry.id.toLowerCase() === slug) ??
+      catalog.find(
+        (entry) => entry.id.toLowerCase() === lowered || entry.id.toLowerCase() === slug
+      ) ??
       catalog.find(
         (entry) =>
           entry.id.toLowerCase() === `skill-${slug}` ||

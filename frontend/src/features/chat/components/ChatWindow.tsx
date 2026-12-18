@@ -5729,143 +5729,143 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     <button
                       type="button"
                       data-testid="chat-find-trigger"
-                  aria-label="Find in chat"
-                  aria-pressed={isFindOpen}
-                  title="Find in chat (⌘F)"
-                  onClick={() => (isFindOpen ? closeInThreadFind() : openInThreadFind())}
-                  className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                    isFindOpen
-                      ? "bg-neutral-100 text-neutral-900"
-                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                  }`}
-                >
-                  <Search size={15} strokeWidth={1.75} />
-                </button>
-              )}
-              {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
-                <button
-                  type="button"
-                  data-testid="chat-share-trigger"
-                  aria-label={
-                    sharedConversationIds[activeConversation.id]
-                      ? "Copy shared link or unshare"
-                      : "Share session"
-                  }
-                  title={
-                    sharedConversationIds[activeConversation.id]
-                      ? "Link copied (click to unshare)"
-                      : "Share session link"
-                  }
-                  onClick={handleShareActiveSession}
-                  className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                    sharedConversationIds[activeConversation.id]
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                  }`}
-                >
-                  {sharedConversationIds[activeConversation.id] ? (
-                    <Check size={14} strokeWidth={1.75} />
-                  ) : (
-                    <Share2 size={14} strokeWidth={1.75} />
+                      aria-label="Find in chat"
+                      aria-pressed={isFindOpen}
+                      title="Find in chat (⌘F)"
+                      onClick={() => (isFindOpen ? closeInThreadFind() : openInThreadFind())}
+                      className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                        isFindOpen
+                          ? "bg-neutral-100 text-neutral-900"
+                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                      }`}
+                    >
+                      <Search size={15} strokeWidth={1.75} />
+                    </button>
                   )}
-                  <span className="hidden sm:inline">
-                    {sharedConversationIds[activeConversation.id] ? "Shared" : "Share"}
-                  </span>
-                </button>
-              )}
-              <button
-                type="button"
-                data-testid="chat-shortcuts-trigger"
-                aria-label="Keyboard shortcuts"
-                title="Keyboard shortcuts (⌘/)"
-                onClick={() => setIsShortcutsOpen(true)}
-                className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-              >
-                <Keyboard size={15} strokeWidth={1.75} />
-              </button>
-              {currentMessages.length > 0 && (
-                <div ref={headerExportMenuRef} className="relative hidden sm:block">
+                  {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
+                    <button
+                      type="button"
+                      data-testid="chat-share-trigger"
+                      aria-label={
+                        sharedConversationIds[activeConversation.id]
+                          ? "Copy shared link or unshare"
+                          : "Share session"
+                      }
+                      title={
+                        sharedConversationIds[activeConversation.id]
+                          ? "Link copied (click to unshare)"
+                          : "Share session link"
+                      }
+                      onClick={handleShareActiveSession}
+                      className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                        sharedConversationIds[activeConversation.id]
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                      }`}
+                    >
+                      {sharedConversationIds[activeConversation.id] ? (
+                        <Check size={14} strokeWidth={1.75} />
+                      ) : (
+                        <Share2 size={14} strokeWidth={1.75} />
+                      )}
+                      <span className="hidden sm:inline">
+                        {sharedConversationIds[activeConversation.id] ? "Shared" : "Share"}
+                      </span>
+                    </button>
+                  )}
                   <button
                     type="button"
-                    data-testid="chat-export-trigger"
-                    aria-haspopup="menu"
-                    aria-expanded={isHeaderExportMenuOpen}
-                    aria-label="Export conversation"
-                    title="Export conversation"
-                    onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
-                    className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    data-testid="chat-shortcuts-trigger"
+                    aria-label="Keyboard shortcuts"
+                    title="Keyboard shortcuts (⌘/)"
+                    onClick={() => setIsShortcutsOpen(true)}
+                    className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                   >
-                    <Download size={15} strokeWidth={1.75} />
+                    <Keyboard size={15} strokeWidth={1.75} />
                   </button>
-                  {isHeaderExportMenuOpen && (
-                    <div
-                      role="menu"
-                      aria-label="Export conversation"
-                      className="absolute right-0 top-full mt-1.5 w-52 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
-                    >
+                  {currentMessages.length > 0 && (
+                    <div ref={headerExportMenuRef} className="relative hidden sm:block">
                       <button
                         type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          handleExportActiveChat("markdown");
-                          setIsHeaderExportMenuOpen(false);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                        data-testid="chat-export-trigger"
+                        aria-haspopup="menu"
+                        aria-expanded={isHeaderExportMenuOpen}
+                        aria-label="Export conversation"
+                        title="Export conversation"
+                        onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
+                        className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                       >
-                        <FileText
-                          size={14}
-                          strokeWidth={1.75}
-                          className="text-[var(--text-muted,#808080)] shrink-0"
-                        />
-                        <span>Export as Markdown (.md)</span>
+                        <Download size={15} strokeWidth={1.75} />
                       </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          handleExportActiveChat("json");
-                          setIsHeaderExportMenuOpen(false);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                      >
-                        <Download
-                          size={14}
-                          strokeWidth={1.75}
-                          className="text-[var(--text-muted,#808080)] shrink-0"
-                        />
-                        <span>Export as JSON (.json)</span>
-                      </button>
-                      <div
-                        className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
-                        role="separator"
-                      />
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          void handleCopyActiveTranscript();
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                      >
-                        {copiedTranscript ? (
-                          <Check
-                            size={14}
-                            strokeWidth={1.75}
-                            className="text-[var(--text-strong,#161616)] shrink-0"
+                      {isHeaderExportMenuOpen && (
+                        <div
+                          role="menu"
+                          aria-label="Export conversation"
+                          className="absolute right-0 top-full mt-1.5 w-52 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
+                        >
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              handleExportActiveChat("markdown");
+                              setIsHeaderExportMenuOpen(false);
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          >
+                            <FileText
+                              size={14}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)] shrink-0"
+                            />
+                            <span>Export as Markdown (.md)</span>
+                          </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              handleExportActiveChat("json");
+                              setIsHeaderExportMenuOpen(false);
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          >
+                            <Download
+                              size={14}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)] shrink-0"
+                            />
+                            <span>Export as JSON (.json)</span>
+                          </button>
+                          <div
+                            className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                            role="separator"
                           />
-                        ) : (
-                          <Copy
-                            size={14}
-                            strokeWidth={1.75}
-                            className="text-[var(--text-muted,#808080)] shrink-0"
-                          />
-                        )}
-                        <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
-                      </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              void handleCopyActiveTranscript();
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          >
+                            {copiedTranscript ? (
+                              <Check
+                                size={14}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-strong,#161616)] shrink-0"
+                              />
+                            ) : (
+                              <Copy
+                                size={14}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-muted,#808080)] shrink-0"
+                              />
+                            )}
+                            <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
-              )}
                 </>
               )}
               {/* Temporary Chat Toggle Button */}

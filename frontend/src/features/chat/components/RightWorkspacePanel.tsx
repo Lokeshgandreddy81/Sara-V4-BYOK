@@ -388,7 +388,10 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
           onPointerDown={handleResizePointerDown}
           onKeyDown={handleResizeKeyDown}
           onDoubleClick={() => {
-            const next = width < effectiveMaxWidth - 40 ? effectiveMaxWidth : clampWorkspacePanelWidth(initialWidth, { minWidth, maxWidth, viewportWidth });
+            const next =
+              width < effectiveMaxWidth - 40
+                ? effectiveMaxWidth
+                : clampWorkspacePanelWidth(initialWidth, { minWidth, maxWidth, viewportWidth });
             latestWidthRef.current = next;
             setWidth(next);
             persistWorkspacePanelWidth(next);

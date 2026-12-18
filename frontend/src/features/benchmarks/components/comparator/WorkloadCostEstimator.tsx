@@ -119,7 +119,10 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
               key={model.id}
               className="min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-4 py-4"
             >
-              <div className="truncate text-sm font-medium text-[var(--text-strong,#161616)]" title={model.name}>
+              <div
+                className="truncate text-sm font-medium text-[var(--text-strong,#161616)]"
+                title={model.name}
+              >
                 {model.name}
               </div>
               <div className="mt-2 font-mono text-2xl font-semibold tabular-nums text-[var(--text-strong,#161616)]">

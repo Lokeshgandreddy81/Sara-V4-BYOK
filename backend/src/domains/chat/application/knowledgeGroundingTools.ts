@@ -939,7 +939,9 @@ function resolveRoadmapCatalogEntry(rawIdOrName: string): RoadmapCatalogEntry | 
   for (const cand of candidates) {
     const slug = cand.replace(/\s+/g, "-");
     const exact =
-      catalog.find((entry) => entry.id.toLowerCase() === lower || entry.id.toLowerCase() === slug) ??
+      catalog.find(
+        (entry) => entry.id.toLowerCase() === lower || entry.id.toLowerCase() === slug
+      ) ??
       catalog.find(
         (entry) =>
           entry.id.toLowerCase() === `skill-${slug}` ||
@@ -948,8 +950,7 @@ function resolveRoadmapCatalogEntry(rawIdOrName: string): RoadmapCatalogEntry | 
       ) ??
       catalog.find((entry) => normalizeText(entry.title) === cand) ??
       catalog.find(
-        (entry) =>
-          normalizeText(entry.id) === cand || normalizeText(entry.title).includes(cand)
+        (entry) => normalizeText(entry.id) === cand || normalizeText(entry.title).includes(cand)
       );
     if (exact) return exact;
   }

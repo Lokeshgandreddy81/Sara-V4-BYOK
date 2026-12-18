@@ -243,7 +243,9 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
 
   if (effectiveMode === "panel") {
     return (
-      <div className={`flex h-full flex-col overflow-y-auto bg-[var(--surface-base,#ffffff)] ${className}`}>
+      <div
+        className={`flex h-full flex-col overflow-y-auto bg-[var(--surface-base,#ffffff)] ${className}`}
+      >
         {renderBoardBody()}
       </div>
     );
@@ -274,9 +276,7 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
           </button>
         ) : null}
       </div>
-      <div className="max-h-[540px] overflow-y-auto p-3">
-        {renderBoardBody()}
-      </div>
+      <div className="max-h-[540px] overflow-y-auto p-3">{renderBoardBody()}</div>
     </div>
   );
 };

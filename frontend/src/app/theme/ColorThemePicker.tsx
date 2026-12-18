@@ -421,7 +421,9 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               }
             >
               <div
-                className={isVirtualized ? undefined : "grid grid-cols-1 gap-y-1.5 gap-x-6 sm:grid-cols-2"}
+                className={
+                  isVirtualized ? undefined : "grid grid-cols-1 gap-y-1.5 gap-x-6 sm:grid-cols-2"
+                }
                 style={
                   isVirtualized
                     ? {
