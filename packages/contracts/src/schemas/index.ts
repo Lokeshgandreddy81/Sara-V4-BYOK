@@ -19,6 +19,9 @@ import { CodingChallengeMetadataSchema } from "./codingChallenges.js";
 import { SessionNotesMetadataSchema } from "./sessionNotes.js";
 import { DrawingPadMetadataSchema } from "./drawingPad.js";
 import { SideChatMetadataSchema } from "./sideChat.js";
+import { DebugLabMetadataSchema } from "./debugLab.js";
+import { TeachbackMetadataSchema } from "./teachback.js";
+import { SqlLabMetadataSchema } from "./sqlLab.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
@@ -31,6 +34,9 @@ export * from "./sessionNotes.js";
 export * from "./drawingPad.js";
 export * from "./richCodeBlocks.js";
 export * from "./sideChat.js";
+export * from "./debugLab.js";
+export * from "./teachback.js";
+export * from "./sqlLab.js";
 
 export const PhotoInputSchema = z
   .object({
@@ -169,11 +175,24 @@ export const ChatRequestSchema = z.object({
       z.literal("notes"),
       z.literal("draw"),
       z.literal("side"),
+      z.literal("debug"),
+      z.literal("teachback"),
+      z.literal("sql"),
     ])
     .optional(),
   sideQuestion: z.boolean().optional(),
   /** /coding: the learner just submitted code for this challenge; the model sees the graded result. */
   codingSubmission: z
+    .object({ challengeId: z.string().trim().min(1).max(200) })
+    .strict()
+    .optional(),
+  /** /debug: the learner just submitted a patch for this debug-lab challenge. */
+  debugSubmission: z
+    .object({ challengeId: z.string().trim().min(1).max(200) })
+    .strict()
+    .optional(),
+  /** /sql: the learner just submitted a SQL query for this sql-lab challenge. */
+  sqlSubmission: z
     .object({ challengeId: z.string().trim().min(1).max(200) })
     .strict()
     .optional(),
@@ -1388,6 +1407,9 @@ export const ConversationMessageMetadataSchema = z.object({
   notes: SessionNotesMetadataSchema.optional(),
   draw: DrawingPadMetadataSchema.optional(),
   side: SideChatMetadataSchema.optional(),
+  debug: DebugLabMetadataSchema.optional(),
+  teachback: TeachbackMetadataSchema.optional(),
+  sql: SqlLabMetadataSchema.optional(),
   sources: z
     .array(
       z.object({
