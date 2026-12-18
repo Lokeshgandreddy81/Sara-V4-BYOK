@@ -49,6 +49,7 @@
       "卷"
     ],
     "front_matter_keywords": [
+      "front matter",
       "preface",
       "foreword",
       "prologue",
@@ -125,7 +126,9 @@
       "rozdział",
       "глава",
       "章"
-    ]
+    ],
+    "min_chapter_word_count": 200,
+    "merge_same_page_micro_entries": true
   },
   "consistency": {
     "min_pages_for_length_outlier": 6,
