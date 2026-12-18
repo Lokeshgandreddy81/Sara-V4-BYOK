@@ -54,7 +54,7 @@ Audit tasks are underway on `codex/connectivity-audit`. Existing untracked `.cac
 
 - **T1:** Integrated; MCP OAuth response bodies are now bounded and cancelled on overflow (`ebb9e27c`, source commit `a8c7c450`).
 - **T2:** Integrated; plugin list writes refresh after failed initial load (`7e354ca2`, source commit `9b8abb03`).
-- **T3:** Reopened for confirmed retired-provider handling and Perplexity API listing. Focused provider suites pass (backend 135/135, frontend 23/23, contracts 13/13), root typecheck passes in its worktree. GitHub Models retirement is confirmed by current official docs; Perplexity docs show `/v1/models` while current code calls `/models`.
+- **T3:** GitHub Models is retired from active use; legacy saved keys remain visible and removable (`5c3a5f8a`, source commit `d2a1eefe`). Perplexity discovery now uses `/v1/models` and marks results as Agent API only (`3dd425cd`, pending integration); the model picker does not present those IDs as chat-compatible. Root typecheck passed after the GitHub slice; focused provider suites passed (GitHub: backend 110/110, frontend 27/27, contracts 14/14; Perplexity: controller 17/17, model modal 11/11, contracts 14/14).
 
 ## Verification
 
