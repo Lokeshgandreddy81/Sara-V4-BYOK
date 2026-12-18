@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
 import { WEB_SEARCH_SERVICE_IDS } from "../types/connectors.js";
-import { MAX_INSTALLED_PLUGINS } from "../types/pluginCatalog.js";
+import { MAX_INSTALLED_PLUGINS, PLUGIN_CATALOG } from "../types/pluginCatalog.js";
 import {
   CHAT_AGENT_ARCHETYPES,
   CHAT_SWARM_LIMITS,
@@ -223,7 +223,7 @@ export const ChatRequestSchema = z.object({
   /** Installed plugins the user switched off for this chat; omitted means all stay on. */
   disabledPluginIds: z
     .array(z.string().trim().min(1).max(64))
-    .max(MAX_INSTALLED_PLUGINS)
+    .max(Math.max(MAX_INSTALLED_PLUGINS, PLUGIN_CATALOG.length))
     .refine((ids) => new Set(ids).size === ids.length, "Plugin IDs must be unique.")
     .optional(),
   /** Connected MCP server names, or "web-search", switched off for this chat. */

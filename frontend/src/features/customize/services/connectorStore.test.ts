@@ -6,6 +6,7 @@ import {
   OAuthClientRequiredError,
   readOAuthReturn,
   removeMcpServer,
+  safeChatReturnUrl,
   saveWebSearchKey,
   startMcpOAuth,
   stripOAuthReturn,
@@ -144,4 +145,16 @@ test("a server without registration asks for the user's own OAuth app, which is 
   const body = JSON.parse(String(ok.calls[0]?.init.body)) as Record<string, unknown>;
   assert.equal(body.clientId, "my-app");
   assert.equal("clientSecret" in body, false);
+});
+
+test("safeChatReturnUrl accepts only same-origin /chat URLs and rejects malformed or cross-origin values", () => {
+  const origin = ["https:", "", "sara.example.com"].join("/");
+  const otherOrigin = ["https:", "", "mcp.example.com"].join("/");
+  assert.equal(safeChatReturnUrl(`${origin}/chat?thread=42#top`, origin), "/chat?thread=42#top");
+  assert.equal(safeChatReturnUrl("/chat?thread=42", origin), "/chat?thread=42");
+  assert.equal(safeChatReturnUrl(`${otherOrigin}/chat`, origin), null);
+  assert.equal(safeChatReturnUrl("javascript:alert(1)", origin), null);
+  assert.equal(safeChatReturnUrl(`${origin}/settings`, origin), null);
+  assert.equal(safeChatReturnUrl("://invalid", origin), null);
+  assert.equal(safeChatReturnUrl(null, origin), null);
 });

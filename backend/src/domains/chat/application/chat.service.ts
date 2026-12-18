@@ -65,6 +65,13 @@ import { TODO_WRITE_TOOL_DEFINITION, executeTodoWrite } from "./todoTool.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
 import {
+  SUGGEST_CONNECTOR_TOOL,
+  appendConnectorCards,
+  createConnectorSuggestions,
+  stripConnectorCardFences,
+  suggestConnectorToolDefinition,
+} from "./connectorSuggestion.js";
+import {
   closeMcpBindings,
   discoverMcpToolBindings,
   type McpServerConfig,
@@ -563,6 +570,13 @@ async function runAnthropicSkillsToolLoop(params: {
     params.options
   );
 
+  // A signed-in user can connect a missing connector from a card in the reply.
+  const connectedConnectorIds = new Set(params.options.connectedConnectorIds ?? []);
+  const connectorSuggestions = createConnectorSuggestions(connectedConnectorIds);
+  const suggestConnectorTool = params.options.userId
+    ? suggestConnectorToolDefinition(connectedConnectorIds)
+    : null;
+
   const subagentPersistence: SubagentUiPersistenceConfig | undefined =
     params.options.subagentPersistence ??
     (process.env["SARA_DURABLE_SUBAGENTS"]?.trim().toLowerCase() !== "false" &&
@@ -783,6 +797,7 @@ async function runAnthropicSkillsToolLoop(params: {
                     ...availableSandboxTools,
                     ...(params.includeLoadUiSchemaTool ? [LOAD_UI_SCHEMA_TOOL_DEFINITION] : []),
                     ...mcpBindings.map((b) => b.definition),
+                    ...(suggestConnectorTool ? [suggestConnectorTool] : []),
                   ];
     const hasTodoWriteTool = allTools.some(
       (tool) => (tool as { name?: unknown }).name === "todowrite"
@@ -899,6 +914,9 @@ async function runAnthropicSkillsToolLoop(params: {
       if (toolName === "load_ui_schema" && params.includeLoadUiSchemaTool) {
         return executeLoadUiSchema(toolInput);
       }
+      if (toolName === SUGGEST_CONNECTOR_TOOL && suggestConnectorTool) {
+        return connectorSuggestions.execute(toolInput);
+      }
       return activeCoordinator.executeTool(toolName, toolInput, signal);
     };
 
@@ -941,6 +959,7 @@ async function runAnthropicSkillsToolLoop(params: {
         modelUsed: params.upstreamModelId,
         providerUsed: "anthropic" as ProviderId,
         ...(swarmState ? { swarmState } : {}),
+        connectorCards: connectorSuggestions.cards,
       };
     }
 
@@ -1069,6 +1088,7 @@ async function runAnthropicSkillsToolLoop(params: {
     return {
       ...loopResult,
       ...(swarmState ? { swarmState } : {}),
+      connectorCards: connectorSuggestions.cards,
     };
   } finally {
     permissionCoordinator.dispose();
@@ -1205,6 +1225,8 @@ export interface ProcessChatOptions {
   mcpServers?: readonly McpServerConfig[] | undefined;
   /** Workflow guidance from the user's installed plugins. */
   pluginInstructions?: string | undefined;
+  /** Catalog connectors the user has connected; Sara offers to connect only the others. */
+  connectedConnectorIds?: readonly string[] | undefined;
   /** Test-only opt-in for local loopback provider fixtures. */
   allowLocalHttpForTests?: boolean | undefined;
   customProvider?: ChatRequest["customProvider"];
@@ -2171,14 +2193,16 @@ export async function processChat(
           await leadResources?.dispose();
         }
       })();
-      const content = await finalizeChatPresentation(
-        stripChatProgressMetadata(swarmResult.text),
-        { ...requestParams, messages, systemInstruction },
-        {
-          finishReason: swarmResult.finishReason,
-          onProgress: options?.onProgress,
-          signal: options?.signal,
-        }
+      const content = stripConnectorCardFences(
+        await finalizeChatPresentation(
+          stripChatProgressMetadata(swarmResult.text),
+          { ...requestParams, messages, systemInstruction },
+          {
+            finishReason: swarmResult.finishReason,
+            onProgress: options?.onProgress,
+            signal: options?.signal,
+          }
+        )
       );
       if (bypassedDynamicLead) recordDynamicLeadBypassTelemetry();
       const elapsedMs = Date.now() - startTime;
@@ -2276,7 +2300,7 @@ export async function processChat(
       const skipPresentationOnClarification =
         !strippedText.trim() &&
         Boolean("awaitingClarification" in loopResult && loopResult.awaitingClarification);
-      const content = skipPresentationOnClarification
+      const presented = skipPresentationOnClarification
         ? ""
         : await finalizeChatPresentation(
             strippedText,
@@ -2300,6 +2324,10 @@ export async function processChat(
               signal: options?.signal,
             }
           );
+      const content = appendConnectorCards(
+        presented,
+        "connectorCards" in loopResult ? loopResult.connectorCards : []
+      );
       const elapsedMs = Date.now() - startTime;
       const thinkingSeconds = Math.max(1, Math.round(elapsedMs / 1000));
       const modelUsed = loopResult.modelUsed;
@@ -2356,23 +2384,25 @@ export async function processChat(
       messages,
       systemInstruction,
     });
-    const content = await finalizeChatPresentation(
-      stripChatProgressMetadata(text),
-      {
-        messages,
-        modelId: model,
-        customModel,
-        customProvider,
-        systemInstruction,
-        effort,
-        images,
-        imagePages,
-        injectedApiKey: options?.injectedApiKey,
-        injectedBaseUrl: options?.injectedBaseUrl,
-        allowLocalHttpForTests: options?.allowLocalHttpForTests,
-        signal: options?.signal,
-      },
-      { finishReason, onProgress: options?.onProgress, signal: options?.signal }
+    const content = stripConnectorCardFences(
+      await finalizeChatPresentation(
+        stripChatProgressMetadata(text),
+        {
+          messages,
+          modelId: model,
+          customModel,
+          customProvider,
+          systemInstruction,
+          effort,
+          images,
+          imagePages,
+          injectedApiKey: options?.injectedApiKey,
+          injectedBaseUrl: options?.injectedBaseUrl,
+          allowLocalHttpForTests: options?.allowLocalHttpForTests,
+          signal: options?.signal,
+        },
+        { finishReason, onProgress: options?.onProgress, signal: options?.signal }
+      )
     );
 
     if (bypassedDynamicLead) recordDynamicLeadBypassTelemetry();
@@ -2554,14 +2584,16 @@ export async function processChatStream(
         }
       })();
       progressHandler.finish();
-      const content = await finalizeChatPresentation(
-        progressHandler.content(),
-        { ...requestParams, messages, systemInstruction },
-        {
-          finishReason: swarmResult.finishReason,
-          onProgress: options?.onProgress,
-          signal: options?.signal,
-        }
+      const content = stripConnectorCardFences(
+        await finalizeChatPresentation(
+          progressHandler.content(),
+          { ...requestParams, messages, systemInstruction },
+          {
+            finishReason: swarmResult.finishReason,
+            onProgress: options?.onProgress,
+            signal: options?.signal,
+          }
+        )
       );
       const thinkingSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       return {
@@ -2674,7 +2706,7 @@ export async function processChatStream(
           kind: "step",
         });
       }
-      const content = skipPresentationOnClarification
+      const presented = skipPresentationOnClarification
         ? ""
         : await finalizeChatPresentation(
             rawContent,
@@ -2698,6 +2730,12 @@ export async function processChatStream(
               signal: options?.signal,
             }
           );
+      const connectorCards = "connectorCards" in loopResult ? loopResult.connectorCards : [];
+      const content = appendConnectorCards(presented, connectorCards);
+      if (connectorCards.length > 0 && content !== presented) {
+        // The cards stream too; the final content replaces the streamed text either way.
+        onDelta(content.startsWith(presented) ? content.slice(presented.length) : content);
+      }
       if (bypassedDynamicLead) recordDynamicLeadBypassTelemetry();
       const thinkingSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       const modelUsed = loopResult.modelUsed;
@@ -2768,27 +2806,29 @@ export async function processChatStream(
       progressHandler.push
     );
     progressHandler.finish();
-    const content = await finalizeChatPresentation(
-      progressHandler.content(),
-      {
-        messages,
-        modelId: model,
-        customModel,
-        customProvider,
-        systemInstruction,
-        effort,
-        images,
-        imagePages,
-        injectedApiKey: options?.injectedApiKey,
-        injectedBaseUrl: options?.injectedBaseUrl,
-        allowLocalHttpForTests: options?.allowLocalHttpForTests,
-        signal: options?.signal,
-      },
-      {
-        finishReason: generated.finishReason,
-        onProgress: options?.onProgress,
-        signal: options?.signal,
-      }
+    const content = stripConnectorCardFences(
+      await finalizeChatPresentation(
+        progressHandler.content(),
+        {
+          messages,
+          modelId: model,
+          customModel,
+          customProvider,
+          systemInstruction,
+          effort,
+          images,
+          imagePages,
+          injectedApiKey: options?.injectedApiKey,
+          injectedBaseUrl: options?.injectedBaseUrl,
+          allowLocalHttpForTests: options?.allowLocalHttpForTests,
+          signal: options?.signal,
+        },
+        {
+          finishReason: generated.finishReason,
+          onProgress: options?.onProgress,
+          signal: options?.signal,
+        }
+      )
     );
     if (bypassedDynamicLead) recordDynamicLeadBypassTelemetry();
     const thinkingSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));

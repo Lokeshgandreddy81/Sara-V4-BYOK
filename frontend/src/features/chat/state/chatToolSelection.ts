@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { getCatalogPlugin } from "@charan-interiors/contracts";
 
 /**
  * Plugins and connectors the user switched off for one chat from the composer's + menu. Every
@@ -16,11 +17,35 @@ export interface ChatToolSelection {
 
 const STORAGE_KEY = "sara:chat-tool-selection:v1";
 const MAX_CHATS_KEPT = 200;
+const MAX_DISABLED_CONNECTORS = 40;
 const NONE: ChatToolSelection = Object.freeze({ disabledPluginIds: [], disabledConnectors: [] });
 const FALLBACK_CONVERSATION = "__default__";
 
 let cache: Map<string, ChatToolSelection> | null = null;
 const listeners = new Set<() => void>();
+
+function sanitizePluginIds(entries: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const id of entries) {
+    if (seen.has(id) || !getCatalogPlugin(id)) continue;
+    seen.add(id);
+    clean.push(id);
+  }
+  return clean;
+}
+
+function sanitizeConnectors(entries: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const clean: string[] = [];
+  for (const name of entries) {
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    clean.push(name);
+    if (clean.length >= MAX_DISABLED_CONNECTORS) break;
+  }
+  return clean;
+}
 
 function readAll(): Map<string, ChatToolSelection> {
   if (cache) return cache;
@@ -36,8 +61,8 @@ function readAll(): Map<string, ChatToolSelection> {
             ? entry.filter((item): item is string => typeof item === "string")
             : [];
         const next = {
-          disabledPluginIds: strings(record?.disabledPluginIds),
-          disabledConnectors: strings(record?.disabledConnectors),
+          disabledPluginIds: sanitizePluginIds(strings(record?.disabledPluginIds)),
+          disabledConnectors: sanitizeConnectors(strings(record?.disabledConnectors)),
         };
         if (next.disabledPluginIds.length > 0 || next.disabledConnectors.length > 0) {
           cache.set(id, next);
@@ -142,12 +167,10 @@ export function chatToolSelectionRequestFields(
     .map((id) => getChatToolSelection(id))
     .find((entry) => entry.disabledPluginIds.length > 0 || entry.disabledConnectors.length > 0);
   if (!selection) return {};
+  const disabledPluginIds = sanitizePluginIds(selection.disabledPluginIds);
+  const disabledConnectors = sanitizeConnectors(selection.disabledConnectors);
   return {
-    ...(selection.disabledPluginIds.length > 0
-      ? { disabledPluginIds: [...selection.disabledPluginIds] }
-      : {}),
-    ...(selection.disabledConnectors.length > 0
-      ? { disabledConnectors: [...selection.disabledConnectors] }
-      : {}),
+    ...(disabledPluginIds.length > 0 ? { disabledPluginIds } : {}),
+    ...(disabledConnectors.length > 0 ? { disabledConnectors } : {}),
   };
 }

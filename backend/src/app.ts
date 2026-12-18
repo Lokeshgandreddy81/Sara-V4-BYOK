@@ -22,7 +22,12 @@ import { createArtifactRouter } from "./domains/artifacts/http/artifact.routes.j
 import { ArtifactRepository } from "./domains/artifacts/repositories/artifactRepository.js";
 import { getDatabaseClient, getDatabaseDriverName } from "./platform/database/databaseClient.js";
 import { credentialRouter } from "./domains/credentials/http/credential.routes.js";
-import { connectorRouter, pluginRouter } from "./domains/credentials/http/connector.routes.js";
+import {
+  CLIENT_METADATA_PATH,
+  connectorRouter,
+  getOAuthClientMetadata,
+  pluginRouter,
+} from "./domains/credentials/http/connector.routes.js";
 import { projectRouter } from "./domains/projects/http/project.routes.js";
 import { scheduledTaskRouter } from "./domains/scheduled/http/scheduledTask.routes.js";
 import { skillRouter } from "./domains/skills/http/skill.routes.js";
@@ -85,6 +90,9 @@ export function createApp(): Express {
 
   // Authenticated cron jobs (authenticated via CRON_SECRET, not Supabase user tokens)
   app.use("/api/cron", cronRouter);
+
+  // Public: MCP sign-in servers fetch Sara's OAuth client metadata document from here.
+  app.get(CLIENT_METADATA_PATH, getOAuthClientMetadata);
 
   // Feedback routes: accessible to all users (both guests and authenticated)
   app.use("/api/feedback", attachFeedbackUser, feedbackRouter);

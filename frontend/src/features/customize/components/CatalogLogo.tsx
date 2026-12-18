@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
+import { getCatalogPlugin } from "@charan-interiors/contracts";
+import { CATALOG_BRAND_ICONS, CATALOG_IMAGE_LOGOS } from "./catalogLogoMarks";
 import {
   siAsana,
   siAtlassian,
@@ -65,6 +67,7 @@ interface CatalogLogoProps {
   size?: number;
 }
 
+/** Name patterns for servers added by hand (not from the catalog). */
 const BRAND_ICONS: Array<{ match: RegExp; icon: SimpleIcon }> = [
   { match: /github/i, icon: siGithub },
   { match: /gitlab/i, icon: siGitlab },
@@ -100,6 +103,9 @@ const BRAND_ICONS: Array<{ match: RegExp; icon: SimpleIcon }> = [
 type LucideIcon = typeof Globe;
 
 const ICON_RULES: Array<{ match: RegExp; icon: LucideIcon; tone: string }> = [
+  // Plugins that run on no connector.
+  { match: /deep-researcher|research/i, icon: Globe, tone: "bg-sky-700 text-white" },
+  { match: /executive-brief|brief/i, icon: FileText, tone: "bg-neutral-800 text-white" },
   { match: /github|gitlab|bitbucket|git/i, icon: GitBranch, tone: "bg-neutral-900 text-white" },
   {
     match: /vercel|netlify|cloudflare|render|aws|gcp|azure|cloud/i,
@@ -187,9 +193,35 @@ const CATEGORY_FALLBACK: Array<{ match: RegExp; icon: LucideIcon; tone: string }
 ];
 
 export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoProps): ReactNode {
+  // A plugin shows the mark of the main connector its workflow runs on.
+  const plugin = getCatalogPlugin(id);
+  const logoId = plugin?.connectorIds[0] ?? id;
   const haystack = `${id} ${name}`;
-  const brand = BRAND_ICONS.find((b) => b.match.test(haystack))?.icon;
+  const image = CATALOG_IMAGE_LOGOS[logoId];
+  const brand =
+    CATALOG_BRAND_ICONS[logoId] ??
+    (image ? undefined : BRAND_ICONS.find((b) => b.match.test(haystack))?.icon);
   const iconSize = Math.max(14, Math.round(size * 0.5));
+
+  if (image) {
+    return (
+      <span
+        aria-hidden="true"
+        style={{ width: size, height: size }}
+        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xs"
+      >
+        <img
+          src={image}
+          alt=""
+          width={Math.round(size * 0.62)}
+          height={Math.round(size * 0.62)}
+          loading="lazy"
+          decoding="async"
+          className="object-contain"
+        />
+      </span>
+    );
+  }
 
   if (brand) {
     return (

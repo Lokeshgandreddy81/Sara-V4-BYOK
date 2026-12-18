@@ -1,11 +1,14 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Copy, MessageSquarePlus, WrapText } from "lucide-react";
 import {
+  CONNECTOR_CARD_LANGUAGE,
   classifyVisualFence,
   normalizeVisualFences,
+  parseConnectorCard,
   sanitizeSvgMarkup,
   type ComparisonTablePayload,
 } from "@charan-interiors/contracts";
+import { ConnectorCard } from "../../customize/publicApi";
 import "katex/dist/katex.min.css";
 import Prism from "prismjs";
 import "../../../app/rendering/registerPrismLanguages";
@@ -1002,6 +1005,17 @@ function renderVisualOrCodeBlock({
   }) => void;
   interactiveUiStateScope?: InteractiveUiMessageScope;
 }): React.ReactNode {
+  if (rawLanguage.trim().toLowerCase() === CONNECTOR_CARD_LANGUAGE) {
+    // Sara writes the card once the answer is final, so a partial fence shows nothing yet.
+    const card = isFenceClosed ? parseConnectorCard(code) : null;
+    return card ? (
+      <ConnectorCard
+        key={`connector-${startIndex}`}
+        payload={card}
+        onAskAgain={onSelectSuggestion}
+      />
+    ) : null;
+  }
   const richLanguage = renderableRichLanguage(rawLanguage);
   if (richLanguage) {
     return (

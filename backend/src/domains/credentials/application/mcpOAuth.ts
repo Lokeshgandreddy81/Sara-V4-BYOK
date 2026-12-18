@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { MCP_OAUTH_RETURN_PATH } from "@charan-interiors/contracts";
 import { getEncryptionKey, secureWipeBuffer } from "./credentialVault.js";
 import type { McpOAuthGrant } from "./connectorVault.js";
 
@@ -21,7 +22,11 @@ export class McpOAuthError extends Error {
 const STATE_TTL_MS = 10 * 60_000;
 const STATE_AAD = Buffer.from("mcp-oauth-state:v1", "utf8");
 const REQUEST_TIMEOUT_MS = 10_000;
+const METADATA_SELF_CHECK_TIMEOUT_MS = 3_000;
+const METADATA_SELF_CHECK_CACHE_TTL_MS = 5 * 60_000;
 const MAX_JSON_BYTES = 256 * 1024;
+
+const verifiedMetadataDocs = new WeakMap<OAuthFetch, Map<string, number>>();
 
 export interface McpOAuthServerMetadata {
   authorizationEndpoint: string;
@@ -29,6 +34,8 @@ export interface McpOAuthServerMetadata {
   registrationEndpoint?: string;
   scope?: string;
   resource: string;
+  /** The server accepts a Client ID Metadata Document URL as `client_id` (no registration). */
+  clientIdMetadataDocumentSupported?: boolean;
   /**
    * Google issues refresh tokens only for `access_type=offline` (and, on a repeat sign-in, only
    * with `prompt=consent`), not for the standard `offline_access` scope.
@@ -79,13 +86,14 @@ async function readJson(res: Response): Promise<Record<string, unknown> | null> 
 
 async function getJson(
   url: string,
-  fetchImpl: OAuthFetch
+  fetchImpl: OAuthFetch,
+  timeoutMs = REQUEST_TIMEOUT_MS
 ): Promise<Record<string, unknown> | null> {
   try {
     const res = await fetchImpl(url, {
       method: "GET",
       headers: { Accept: "application/json", "MCP-Protocol-Version": "2025-06-18" },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok) {
       await res.body?.cancel().catch(() => undefined);
@@ -228,8 +236,60 @@ export async function discoverMcpOAuth(
       : {}),
     ...(scope ? { scope } : {}),
     resource,
+    ...(metadata["client_id_metadata_document_supported"] === true
+      ? { clientIdMetadataDocumentSupported: true }
+      : {}),
     ...(googleOfflineAccess ? { googleOfflineAccess: true } : {}),
   };
+}
+
+/** Where Sara serves its OAuth Client ID Metadata Document, on the app's own origin. */
+export const CLIENT_METADATA_PATH = "/api/oauth/client-metadata.json";
+
+/** Sara's Client ID Metadata Document for one app origin: its URL is its client ID. */
+export function clientMetadataDocument(origin: string): Record<string, unknown> {
+  return {
+    client_id: `${origin}${CLIENT_METADATA_PATH}`,
+    client_name: "Sara",
+    client_uri: origin,
+    redirect_uris: [`${origin}${MCP_OAUTH_RETURN_PATH}`],
+    grant_types: ["authorization_code", "refresh_token"],
+    response_types: ["code"],
+    token_endpoint_auth_method: "none",
+  };
+}
+
+/**
+ * The client ID to sign in with when the server accepts a Client ID Metadata Document: the
+ * document's URL on the redirect's origin. Some servers (Vercel) refuse dynamic registration for
+ * every client they have not reviewed but accept this. It needs a public HTTPS origin, and the
+ * document is read back first, so a deployment that cannot serve it falls back to registration.
+ */
+export async function metadataDocumentClientId(
+  metadata: McpOAuthServerMetadata,
+  redirectUri: string,
+  fetchImpl: OAuthFetch,
+  now = Date.now()
+): Promise<string | null> {
+  if (!metadata.clientIdMetadataDocumentSupported) return null;
+  const redirect = new URL(redirectUri);
+  if (redirect.protocol !== "https:") return null;
+  const documentUrl = `${redirect.origin}${CLIENT_METADATA_PATH}`;
+  const cacheKey = `${documentUrl}|${redirectUri}`;
+  const perFetchCache = verifiedMetadataDocs.get(fetchImpl);
+  const cachedUntil = perFetchCache?.get(cacheKey);
+  if (cachedUntil !== undefined && cachedUntil > now) return documentUrl;
+  const document = await getJson(documentUrl, fetchImpl, METADATA_SELF_CHECK_TIMEOUT_MS);
+  const redirects = document?.["redirect_uris"];
+  const verified =
+    document?.["client_id"] === documentUrl &&
+    Array.isArray(redirects) &&
+    redirects.includes(redirectUri);
+  if (!verified) return null;
+  const nextCache = perFetchCache ?? new Map<string, number>();
+  nextCache.set(cacheKey, now + METADATA_SELF_CHECK_CACHE_TTL_MS);
+  if (!perFetchCache) verifiedMetadataDocs.set(fetchImpl, nextCache);
+  return documentUrl;
 }
 
 /** Registers Sara as a public OAuth client for this user's redirect URI (RFC 7591). */
@@ -259,6 +319,13 @@ export async function registerMcpOAuthClient(
   const body = await readJson(res);
   const clientId = body?.["client_id"];
   if (!res.ok || typeof clientId !== "string" || !clientId) {
+    // Some services accept sign-in only to return addresses (Intercom) or apps (Figma: 403) they
+    // have approved.
+    if (body?.["error"] === "invalid_redirect_uri" || res.status === 403) {
+      throw new McpOAuthError(
+        "This service hasn't approved Sara for sign-in yet, so it can't start. Sara's team has to ask the service to allow it."
+      );
+    }
     throw new McpOAuthError("The server refused to register Sara for sign-in.");
   }
   const clientSecret = body?.["client_secret"];
@@ -288,7 +355,8 @@ export function buildAuthorizeUrl(params: {
   url.searchParams.set("code_challenge", params.challenge);
   url.searchParams.set("code_challenge_method", "S256");
   url.searchParams.set("state", params.state);
-  url.searchParams.set("resource", params.metadata.resource);
+  // An empty resource means the server refuses resource indicators (see omitResourceIndicator).
+  if (params.metadata.resource) url.searchParams.set("resource", params.metadata.resource);
   if (params.metadata.scope) url.searchParams.set("scope", params.metadata.scope);
   if (params.metadata.googleOfflineAccess) {
     url.searchParams.set("access_type", "offline");
@@ -315,26 +383,53 @@ export function sealOAuthState(state: Omit<McpOAuthState, "exp">, now = Date.now
   }
 }
 
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
 export function openOAuthState(sealed: string, now = Date.now()): McpOAuthState {
   const raw = Buffer.from(sealed, "base64url");
   if (raw.length < 29) throw new McpOAuthError("This sign-in link is invalid.");
   const key = getEncryptionKey();
-  let state: McpOAuthState;
+  let parsed: unknown;
   try {
     const decipher = crypto.createDecipheriv("aes-256-gcm", key, raw.subarray(0, 12));
     decipher.setAAD(STATE_AAD);
     decipher.setAuthTag(raw.subarray(12, 28));
     const plaintext = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]);
-    state = JSON.parse(plaintext.toString("utf8")) as McpOAuthState;
+    parsed = JSON.parse(plaintext.toString("utf8")) as unknown;
   } catch {
     throw new McpOAuthError("This sign-in link is invalid.");
   } finally {
     secureWipeBuffer(key);
   }
-  if (typeof state.exp !== "number" || state.exp < now) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new McpOAuthError("This sign-in link is invalid.");
+  }
+  const record = parsed as Record<string, unknown>;
+  if (
+    !isNonEmptyString(record["uid"]) ||
+    !isNonEmptyString(record["name"]) ||
+    !isNonEmptyString(record["url"]) ||
+    !isNonEmptyString(record["redirectUri"]) ||
+    !isNonEmptyString(record["verifier"]) ||
+    !isNonEmptyString(record["clientId"]) ||
+    !isNonEmptyString(record["tokenEndpoint"]) ||
+    typeof record["resource"] !== "string" ||
+    (record["catalogId"] !== undefined && typeof record["catalogId"] !== "string") ||
+    (record["clientSecret"] !== undefined && typeof record["clientSecret"] !== "string")
+  ) {
+    throw new McpOAuthError("This sign-in link is invalid.");
+  }
+  try {
+    httpsUrl(record["tokenEndpoint"], "token endpoint");
+  } catch {
+    throw new McpOAuthError("This sign-in link is invalid.");
+  }
+  if (typeof record["exp"] !== "number" || record["exp"] < now) {
     throw new McpOAuthError("This sign-in took too long. Start it again.");
   }
-  return state;
+  return record as unknown as McpOAuthState;
 }
 
 async function requestToken(
@@ -380,7 +475,7 @@ export async function exchangeMcpOAuthCode(
       code,
       redirect_uri: state.redirectUri,
       code_verifier: state.verifier,
-      resource: state.resource,
+      ...(state.resource ? { resource: state.resource } : {}),
       ...clientForm(state.clientId, state.clientSecret),
     },
     fetchImpl
@@ -390,7 +485,7 @@ export async function exchangeMcpOAuthCode(
     tokenEndpoint: state.tokenEndpoint,
     clientId: state.clientId,
     ...(state.clientSecret ? { clientSecret: state.clientSecret } : {}),
-    resource: state.resource,
+    ...(state.resource ? { resource: state.resource } : {}),
   };
 }
 

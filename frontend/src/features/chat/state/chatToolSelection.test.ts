@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { ChatRequestSchema, PLUGIN_CATALOG } from "@charan-interiors/contracts";
 
 const backing = new Map<string, string>();
 Object.defineProperty(globalThis, "window", {
@@ -61,4 +62,26 @@ test("switches follow a draft chat to its server id", () => {
 
 test("switches are written to browser storage so a reload keeps them", async () => {
   assert.ok(backing.get("sara:chat-tool-selection:v1")?.includes("conv-9"));
+});
+
+test("unknown plugin ids are dropped and disabledConnectors is capped at 40", () => {
+  setPluginDisabledForChat("chat-stale", "removed-plugin-id", true);
+  setPluginDisabledForChat("chat-stale", "github-engineer", true);
+  for (let i = 0; i < 45; i += 1) {
+    setConnectorDisabledForChat("chat-stale", `Server-${i}`, true);
+  }
+  const fields = chatToolSelectionRequestFields("chat-stale");
+  assert.deepEqual(fields.disabledPluginIds, ["github-engineer"]);
+  assert.equal(fields.disabledConnectors?.length, 40);
+});
+
+test("ChatRequestSchema accepts disabling more than 8 catalog plugins without HTTP 400", () => {
+  const allPluginIds = PLUGIN_CATALOG.map((plugin) => plugin.id);
+  assert.ok(allPluginIds.length > 8);
+  const parsed = ChatRequestSchema.safeParse({
+    model: "claude-sonnet-5.5",
+    messages: [{ role: "user", content: "hi" }],
+    disabledPluginIds: allPluginIds,
+  });
+  assert.equal(parsed.success, true);
 });

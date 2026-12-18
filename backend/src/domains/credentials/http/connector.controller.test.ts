@@ -8,6 +8,7 @@ import {
   addMcpServer,
   completeMcpOAuth,
   connectorNetwork,
+  getOAuthClientMetadata,
   listInstalledPlugins,
   putInstalledPlugins,
   startMcpOAuth,
@@ -91,6 +92,53 @@ function fakeMcpServer(token?: string) {
     return Response.json({ jsonrpc: "2.0", id: message.id, result });
   };
 }
+
+/** Like Render: lists its tools to any token and checks the token only when a tool runs. */
+function lenientMcpServer(goodToken: string) {
+  return async (_url: string, init: RequestInit): Promise<Response> => {
+    if (init.method === "DELETE") return new Response(null, { status: 200 });
+    const message = JSON.parse(String(init.body)) as { id?: number; method: string };
+    if (message.id === undefined) return new Response(null, { status: 202 });
+    const authorized = new Headers(init.headers).get("authorization") === `Bearer ${goodToken}`;
+    const result =
+      message.method === "tools/list"
+        ? { tools: [{ name: "list_workspaces", inputSchema: { type: "object" } }] }
+        : message.method === "tools/call"
+          ? {
+              content: [{ type: "text", text: authorized ? "workspace: tea-1" : "unauthorized" }],
+              ...(authorized ? {} : { isError: true }),
+            }
+          : { protocolVersion: "2025-06-18", capabilities: {} };
+    return Response.json({ jsonrpc: "2.0", id: message.id, result });
+  };
+}
+
+test("a token server that lists tools to anyone has the token checked with a real call", async () => {
+  const restore = isolatedEnv();
+  try {
+    connectorNetwork.mcpFetch = lenientMcpServer("rnd_good");
+    const render = getCatalogConnector("render")!;
+    const body = (bearerToken: string) => ({
+      name: render.name,
+      url: render.url,
+      catalogId: "render",
+      bearerToken,
+    });
+
+    const rejected = mockResponse();
+    await addMcpServer(request("u-render", body("rnd_wrong")), rejected);
+    assert.equal(rejected.statusCode, 422);
+    assert.deepEqual(await getUserMcpServers("u-render"), []);
+
+    const saved = mockResponse();
+    await addMcpServer(request("u-render", body("rnd_good")), saved);
+    assert.equal(saved.statusCode, 201);
+    assert.equal((await getUserMcpServers("u-render")).length, 1);
+    await saveUserMcpServers("u-render", []);
+  } finally {
+    restore();
+  }
+});
 
 test("connectors require a signed-in account", async () => {
   const restore = isolatedEnv();
@@ -238,21 +286,29 @@ test("MCP servers are connected before saving, kept per user, and tokens stay pr
 });
 
 /** A fake OAuth-protected MCP server plus its authorization server. */
-function fakeOAuthWorld(options: { registration?: boolean } = {}) {
+function fakeOAuthWorld(
+  options: {
+    registration?: boolean;
+    metadataDocument?: boolean;
+    appServesDocument?: boolean;
+    mcpUrl?: string;
+  } = {}
+) {
   const issued = { code: "auth-code-1", access: "access-1", refresh: "refresh-1" };
   const seen = { registered: [] as unknown[], tokenForms: [] as URLSearchParams[] };
-  const mcpUrl = "https://mcp.example.com/mcp";
+  const mcpUrl = options.mcpUrl ?? "https://mcp.example.com/mcp";
+  const mcp = new URL(mcpUrl);
+  const prmUrl = `${mcp.origin}/.well-known/oauth-protected-resource${mcp.pathname}`;
   const oauthFetch = async (url: string, init: RequestInit): Promise<Response> => {
     if (url === mcpUrl) {
       return new Response("unauthorized", {
         status: 401,
         headers: {
-          "WWW-Authenticate":
-            'Bearer resource_metadata="https://mcp.example.com/.well-known/oauth-protected-resource/mcp"',
+          "WWW-Authenticate": `Bearer resource_metadata="${prmUrl}"`,
         },
       });
     }
-    if (url === "https://mcp.example.com/.well-known/oauth-protected-resource/mcp") {
+    if (url === prmUrl) {
       return Response.json({
         resource: mcpUrl,
         authorization_servers: ["https://auth.example.com"],
@@ -268,7 +324,19 @@ function fakeOAuthWorld(options: { registration?: boolean } = {}) {
           ? {}
           : { registration_endpoint: "https://auth.example.com/register" }),
         code_challenge_methods_supported: ["S256"],
+        ...(options.metadataDocument ? { client_id_metadata_document_supported: true } : {}),
       });
+    }
+    if (
+      url === "https://sara.example.com/api/oauth/client-metadata.json" &&
+      options.appServesDocument
+    ) {
+      const res = mockResponse();
+      getOAuthClientMetadata(
+        { protocol: "https", get: () => "sara.example.com" } as unknown as Request,
+        Object.assign(res, { setHeader: () => res })
+      );
+      return Response.json(res.body);
     }
     if (url === "https://auth.example.com/register") {
       seen.registered.push(JSON.parse(String(init.body)));
@@ -367,6 +435,65 @@ test("OAuth sign-in to an MCP server: discovery, registration, PKCE, code exchan
     assert.deepEqual(tools.mcpServers, [
       { name: "Notion", url: world.mcpUrl, bearerToken: "access-1" },
     ]);
+  } finally {
+    restore();
+  }
+});
+
+test("servers that accept a client metadata document sign in with it instead of registering", async () => {
+  const restore = isolatedEnv();
+  try {
+    const redirectUri = "https://sara.example.com/chat?view=customize&category=Connectors";
+    const start = async (world: ReturnType<typeof fakeOAuthWorld>) => {
+      connectorNetwork.oauthFetch = world.oauthFetch;
+      const res = mockResponse();
+      await startMcpOAuth(request("u1", { name: "Vercel", url: world.mcpUrl, redirectUri }), res);
+      assert.equal(res.statusCode, 200);
+      return new URL((res.body as { authorizeUrl: string }).authorizeUrl).searchParams;
+    };
+
+    const served = fakeOAuthWorld({ metadataDocument: true, appServesDocument: true });
+    const params = await start(served);
+    assert.equal(
+      params.get("client_id"),
+      "https://sara.example.com/api/oauth/client-metadata.json"
+    );
+    assert.equal(params.get("redirect_uri"), redirectUri);
+    assert.equal(served.seen.registered.length, 0);
+
+    // The app can't serve its document (a local or misrouted deployment): register as before.
+    const unserved = fakeOAuthWorld({ metadataDocument: true });
+    assert.equal((await start(unserved)).get("client_id"), "client-123");
+    assert.equal(unserved.seen.registered.length, 1);
+  } finally {
+    restore();
+  }
+});
+
+test("own-OAuth-app connectors skip metadata documents, which they accept only from listed clients", async () => {
+  const restore = isolatedEnv();
+  try {
+    const pagerduty = getCatalogConnector("pagerduty")!;
+    const world = fakeOAuthWorld({
+      registration: false,
+      metadataDocument: true,
+      appServesDocument: true,
+      mcpUrl: pagerduty.url,
+    });
+    connectorNetwork.oauthFetch = world.oauthFetch;
+    const res = mockResponse();
+    await startMcpOAuth(
+      request("u1", {
+        name: pagerduty.name,
+        url: pagerduty.url,
+        catalogId: "pagerduty",
+        redirectUri: "https://sara.example.com/chat?view=customize&category=Connectors",
+      }),
+      res
+    );
+    // Straight to the user's own app instead of a document PagerDuty would refuse.
+    assert.equal(res.statusCode, 422);
+    assert.equal((res.body as { code: string }).code, "needs_oauth_client");
   } finally {
     restore();
   }
@@ -623,6 +750,108 @@ test("installed plugins are per account, catalog-only, and add their guidance to
     assert.match(tools.pluginInstructions ?? "", /Executive Brief plugin/);
     assert.match(tools.pluginInstructions ?? "", /GitHub Engineer plugin/);
     assert.equal((await resolveUserConnectorTools(request("u2"))).pluginInstructions, undefined);
+  } finally {
+    restore();
+  }
+});
+
+test("OAuth client metadata validates Host, sets Vary on request-derived origins, and honors PUBLIC_APP_ORIGIN", () => {
+  const restore = isolatedEnv();
+  try {
+    const appOrigin = ["https:", "", "sara.example.com"].join("/");
+    const configuredOrigin = ["https:", "", "other.example.com"].join("/");
+    const withHeaders = () => {
+      const headers: Record<string, string> = {};
+      const res = Object.assign(mockResponse(), {
+        setHeader(name: string, value: string) {
+          headers[name.toLowerCase()] = value;
+          return res;
+        },
+      });
+      return { res, headers };
+    };
+
+    const bad = withHeaders();
+    getOAuthClientMetadata(
+      { protocol: "https", get: () => "bad-host/path" } as unknown as Request,
+      bad.res
+    );
+    assert.equal(bad.res.statusCode, 400);
+    assert.equal(bad.headers["cache-control"], "no-store");
+
+    const valid = withHeaders();
+    getOAuthClientMetadata(
+      { protocol: "https", get: () => "sara.example.com" } as unknown as Request,
+      valid.res
+    );
+    assert.equal(valid.res.statusCode, 200);
+    assert.equal(valid.headers["vary"], "Host, X-Forwarded-Proto");
+    assert.equal(
+      (valid.res.body as { client_id: string }).client_id,
+      `${appOrigin}/api/oauth/client-metadata.json`
+    );
+
+    process.env["PUBLIC_APP_ORIGIN"] = configuredOrigin;
+    const pinned = withHeaders();
+    getOAuthClientMetadata(
+      { protocol: "http", get: () => "sara.example.com" } as unknown as Request,
+      pinned.res
+    );
+    assert.equal(pinned.res.statusCode, 200);
+    assert.equal(pinned.headers["vary"], undefined);
+    assert.equal(
+      (pinned.res.body as { client_id: string }).client_id,
+      `${configuredOrigin}/api/oauth/client-metadata.json`
+    );
+  } finally {
+    restore();
+  }
+});
+
+test("startMcpOAuth rejects non-canonical redirect paths and skips DCR for ownOAuthClient connectors", async () => {
+  const restore = isolatedEnv();
+  try {
+    const appOrigin = ["https:", "", "sara.example.com"].join("/");
+    const dropbox = getCatalogConnector("dropbox")!;
+    // Server advertises a registration_endpoint, but Dropbox is marked ownOAuthClient.
+    const world = fakeOAuthWorld({ registration: true, mcpUrl: dropbox.url });
+    connectorNetwork.oauthFetch = world.oauthFetch;
+
+    const badQuery = mockResponse();
+    await startMcpOAuth(
+      request("u1", {
+        name: dropbox.name,
+        url: dropbox.url,
+        redirectUri: `${appOrigin}/chat?view=other`,
+      }),
+      badQuery
+    );
+    assert.equal(badQuery.statusCode, 400);
+
+    const badHash = mockResponse();
+    await startMcpOAuth(
+      request("u1", {
+        name: dropbox.name,
+        url: dropbox.url,
+        redirectUri: `${appOrigin}/chat?view=customize&category=Connectors#frag`,
+      }),
+      badHash
+    );
+    assert.equal(badHash.statusCode, 400);
+
+    const ownClient = mockResponse();
+    await startMcpOAuth(
+      request("u1", {
+        name: dropbox.name,
+        url: dropbox.url,
+        catalogId: "dropbox",
+        redirectUri: `${appOrigin}/chat?view=customize&category=Connectors`,
+      }),
+      ownClient
+    );
+    assert.equal(ownClient.statusCode, 422);
+    assert.equal((ownClient.body as { code: string }).code, "needs_oauth_client");
+    assert.equal(world.seen.registered.length, 0);
   } finally {
     restore();
   }

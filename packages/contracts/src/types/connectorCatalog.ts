@@ -38,14 +38,32 @@ export interface CatalogConnector {
   ownOAuthClient?: boolean;
   /**
    * The OAuth scopes Sara asks for, in place of everything the server lists. Use it where the
-   * server's list is far broader than its tools need (Google lists full mailbox access).
+   * server's list is far broader than its tools need (Google lists full mailbox access). Empty
+   * means no scope is sent, for servers that refuse one (Asana).
    */
   oauthScopes?: readonly string[];
+  /**
+   * The sign-in server refuses every RFC 8707 `resource` value (`invalid_target`), so Sara leaves
+   * it out of sign-in and token requests. Semgrep does this.
+   */
+  omitResourceIndicator?: boolean;
+  /**
+   * The vendor accepts sign-in only from apps or return addresses it has approved, and has not
+   * approved Sara's yet (checked live). Sara never offers it as a card in a chat; connecting from
+   * Customize explains the refusal.
+   */
+  needsVendorApproval?: string;
   /** For `ownOAuthClient` connectors: what to set up in the vendor's console, in one line. */
   oauthSetup?: string;
   /** For `token` connectors: what to paste and where to create it. */
   tokenLabel?: string;
   tokenUrl?: string;
+  /**
+   * For `token` connectors whose server lists its tools to any token and checks it only when a
+   * tool runs (Render): a read-only, argument-free tool Sara calls before saving, so a wrong
+   * token is refused instead of saved as connected.
+   */
+  tokenCheckTool?: string;
   docsUrl: string;
 }
 
@@ -217,6 +235,7 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     auth: "token",
     tokenLabel: "Render API key",
     tokenUrl: "https://dashboard.render.com/u/settings#api-keys",
+    tokenCheckTool: "list_workspaces",
     docsUrl: "https://render.com/docs/mcp-server",
   },
   {
@@ -226,6 +245,7 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Scan code for security issues with Semgrep rules.",
     url: "https://mcp.semgrep.ai/mcp",
     auth: "oauth",
+    omitResourceIndicator: true,
     docsUrl: "https://github.com/semgrep/mcp",
   },
   {
@@ -299,6 +319,11 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     url: "https://mcp.asana.com/v2/mcp",
     auth: "oauth",
     ownOAuthClient: true,
+    // Asana's guide: "MCP apps don't require scopes—remove the scope parameter entirely"; a
+    // scope can fail with "Invalid scope(s) requested".
+    oauthScopes: [],
+    oauthSetup:
+      "In Asana's developer console (app.asana.com/0/my-apps), create an app of type MCP app, add the redirect URL below on its OAuth tab, and under Manage distribution allow your workspace. Asana requires the client secret.",
     docsUrl: "https://developers.asana.com/docs/using-asanas-mcp-server",
   },
   {
@@ -317,6 +342,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Search customer conversations, contacts and tickets.",
     url: "https://mcp.intercom.com/mcp",
     auth: "oauth",
+    needsVendorApproval:
+      "Intercom allows only allowlisted redirect URIs besides localhost; request Sara's via Intercom Customer Support.",
     docsUrl: "https://developers.intercom.com/docs/guides/mcp",
   },
   {
@@ -326,6 +353,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Pull design context, variables and components from Figma files.",
     url: "https://mcp.figma.com/mcp",
     auth: "oauth",
+    needsVendorApproval:
+      "Figma allows only clients in its MCP catalog (registration answers 403); join Figma's MCP client waitlist.",
     docsUrl: "https://developers.figma.com/docs/figma-mcp-server/",
   },
   {
@@ -474,6 +503,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     url: "https://mcp.pagerduty.com/mcp",
     auth: "oauth",
     ownOAuthClient: true,
+    oauthSetup:
+      "In PagerDuty, open Integrations → Developer Tools → App Registration, create a New App, add OAuth (Scoped OAuth, with the pd_advance.write scope for AI agent tools), add the redirect URL below, and copy the client ID and secret.",
     docsUrl: "https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server",
   },
   {
@@ -579,7 +610,7 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     id: "exa",
     name: "Exa",
     category: "Docs & knowledge",
-    description: "Search the web and code examples with Exa (free, rate-limited).",
+    description: "Search the web and read pages with Exa (free, rate-limited).",
     url: "https://mcp.exa.ai/mcp",
     auth: "none",
     docsUrl: "https://exa.ai/docs/get-started/exa-mcp",
@@ -628,6 +659,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Generate presentations, documents and web pages.",
     url: "https://mcp.gamma.app/mcp",
     auth: "oauth",
+    needsVendorApproval:
+      "Gamma registers only allowlisted redirect URIs, localhost included; request Sara's with Gamma's Request MCP Access form.",
     docsUrl: "https://developers.gamma.app/mcp/gamma-mcp-server",
   },
   {
@@ -691,6 +724,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Work with payments, orders, catalog and customers.",
     url: "https://mcp.squareup.com/mcp",
     auth: "oauth",
+    needsVendorApproval:
+      "Square registers only allowlisted redirect domains (localhost works); request tosara.in with Square's MCP allowlist request form.",
     docsUrl: "https://developer.squareup.com/docs/mcp",
   },
   {
@@ -736,6 +771,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Search messages and channels, and post updates.",
     url: "https://mcp.slack.com/mcp",
     auth: "oauth",
+    oauthSetup:
+      "At api.slack.com/apps, create an app in your own workspace (only internal or Marketplace apps can use Slack's MCP server), add the redirect URL below under OAuth & Permissions, add the user token scopes for the tools you want, and copy the client ID and secret.",
     ownOAuthClient: true,
     docsUrl: "https://docs.slack.dev/ai/slack-mcp-server/",
   },
@@ -764,6 +801,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Read and update contacts, companies and deals.",
     url: "https://mcp.hubspot.com/",
     auth: "oauth",
+    oauthSetup:
+      "In HubSpot, open Development → MCP Connectors → Create MCP connector, enter the redirect URL below, and copy the client ID and secret it shows.",
     ownOAuthClient: true,
     docsUrl: "https://developers.hubspot.com/ai-tools/mcp",
   },
@@ -792,6 +831,8 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Search, read and organize files in Box.",
     url: "https://mcp.box.com/",
     auth: "oauth",
+    oauthSetup:
+      "In the Box Admin Console, open Integrations, find Box MCP server → Configure → Add Integration Credentials, enter the redirect URL below, choose its access scopes, save, and copy the client ID and secret.",
     ownOAuthClient: true,
     docsUrl: "https://developer.box.com/guides/box-mcp/setup",
   },
@@ -802,6 +843,20 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
     description: "Search and read files and folders in Dropbox.",
     url: "https://mcp.dropbox.com/mcp",
     auth: "oauth",
+    ownOAuthClient: true,
+    oauthScopes: [
+      "account_info.read",
+      "files.metadata.read",
+      "files.metadata.write",
+      "files.content.read",
+      "files.content.write",
+      "sharing.read",
+      "sharing.write",
+      "file_requests.read",
+      "file_requests.write",
+    ],
+    oauthSetup:
+      "Dropbox lets only its listed partners register automatically. In the Dropbox App Console, create an app with Scoped access and Full Dropbox, enable account_info.read, files.metadata.read, files.metadata.write, files.content.read, files.content.write, sharing.read, sharing.write, file_requests.read and file_requests.write, add the redirect URL below, and copy the app key and secret.",
     docsUrl: "https://help.dropbox.com/integrations/connect-dropbox-mcp-server",
   },
   {
@@ -818,4 +873,56 @@ export const CONNECTOR_CATALOG: readonly CatalogConnector[] = [
 
 export function getCatalogConnector(id: string): CatalogConnector | undefined {
   return CONNECTOR_CATALOG.find((connector) => connector.id === id);
+}
+
+/** Server URLs compared without case in the host and without a trailing slash. */
+export function normalizeConnectorUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    return `${parsed.protocol}//${parsed.host}${parsed.pathname.replace(/\/+$/, "")}${parsed.search}`;
+  } catch {
+    return url.trim().replace(/\/+$/, "");
+  }
+}
+
+/**
+ * The catalog connector a stored server stands for: its catalogId, or else the catalog entry at
+ * the same URL (a server added by hand with a catalog connector's address). Shared by the
+ * server and the browser so "connected" means the same thing everywhere.
+ */
+export function catalogIdForServer(server: {
+  catalogId?: string;
+  url: string;
+}): string | undefined {
+  if (server.catalogId && getCatalogConnector(server.catalogId)) return server.catalogId;
+  const key = normalizeConnectorUrl(server.url);
+  return CONNECTOR_CATALOG.find((connector) => normalizeConnectorUrl(connector.url) === key)?.id;
+}
+
+/**
+ * A connector Sara offers in the chat when answering needs one the user hasn't connected. Sara
+ * writes it into the reply as a fenced block in this language holding the JSON payload, so the
+ * card is saved with the message and renders again on reload.
+ */
+export const CONNECTOR_CARD_LANGUAGE = "sara-connector";
+
+export interface ConnectorCardPayload {
+  /** A catalog connector id. */
+  id: string;
+  /** Why Sara needs it for this question, in one short sentence. */
+  reason: string;
+}
+
+/** Reads a connector card's JSON, or null when it isn't a valid card for an offerable catalog connector. */
+export function parseConnectorCard(source: string): ConnectorCardPayload | null {
+  try {
+    const raw = JSON.parse(source) as unknown;
+    if (!raw || typeof raw !== "object") return null;
+    const { id, reason } = raw as Record<string, unknown>;
+    const entry = typeof id === "string" ? getCatalogConnector(id) : undefined;
+    if (!entry || entry.needsVendorApproval) return null;
+    return { id: entry.id, reason: typeof reason === "string" ? reason.trim().slice(0, 200) : "" };
+  } catch {
+    return null;
+  }
 }

@@ -60,6 +60,16 @@ const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 const MAX_TOOLS_PER_SERVER = 64;
 /** Caps the tools all of a user's servers add to one turn, so the tool list stays usable. */
 const MAX_TOTAL_TOOLS = 80;
+/**
+ * A tool's description is how its server teaches the model to use it (Hugging Face's `hf_fs`
+ * spends 3,700 characters on command syntax, Context7 1,900 on call order), so it is kept whole up
+ * to this length.
+ */
+const MAX_TOOL_DESCRIPTION_CHARS = 4_000;
+/** All of a turn's MCP tool descriptions together; past it, each long one is cut to a fair share. */
+const MAX_TOTAL_DESCRIPTION_CHARS = 48_000;
+/** No description is cut below this when sharing the budget. */
+const MIN_TOOL_DESCRIPTION_CHARS = 500;
 const MCP_PROTOCOL_VERSION = "2025-06-18";
 const MCP_LEGACY_PROTOCOL_VERSION = "2024-11-05";
 
@@ -775,7 +785,7 @@ export async function discoverMcpToolBindings(
               name: "",
               description:
                 typeof toolObj["description"] === "string"
-                  ? toolObj["description"].slice(0, 500)
+                  ? toolObj["description"].slice(0, MAX_TOOL_DESCRIPTION_CHARS)
                   : `MCP tool ${remoteName} from ${server.name}`,
               input_schema: toPortableToolSchema(inputSchema),
             },
@@ -878,7 +888,33 @@ export async function discoverMcpToolBindings(
     const origin = origins.get(binding);
     if (origin) binding.definition.name = mcpToolName(origin.server, origin.tool, taken);
   }
+  fitDescriptionBudget(kept);
   return kept;
+}
+
+/**
+ * Cuts the longest descriptions until all fit MAX_TOTAL_DESCRIPTION_CHARS: short ones are kept
+ * whole and the rest share what is left equally, never below MIN_TOOL_DESCRIPTION_CHARS.
+ */
+function fitDescriptionBudget(bindings: readonly McpToolBinding[]): void {
+  const lengths = bindings.map((binding) => binding.definition.description.length);
+  if (lengths.reduce((sum, n) => sum + n, 0) <= MAX_TOTAL_DESCRIPTION_CHARS) return;
+  const ascending = [...lengths].sort((a, b) => a - b);
+  let remaining = MAX_TOTAL_DESCRIPTION_CHARS;
+  let cap = MIN_TOOL_DESCRIPTION_CHARS;
+  for (let i = 0; i < ascending.length; i += 1) {
+    const share = Math.floor(remaining / (ascending.length - i));
+    const length = ascending[i]!;
+    if (length > share) {
+      cap = Math.max(MIN_TOOL_DESCRIPTION_CHARS, share);
+      break;
+    }
+    remaining -= length;
+  }
+  for (const binding of bindings) {
+    const { description } = binding.definition;
+    if (description.length > cap) binding.definition.description = description.slice(0, cap);
+  }
 }
 
 /**

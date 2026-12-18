@@ -357,9 +357,9 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     <section
       data-color-theme-picker-root="true"
       data-testid="color-theme-picker"
-      className="w-full border-0 bg-transparent p-0 text-[var(--text-strong)]"
+      className="mx-auto w-full max-w-5xl border-0 bg-transparent p-0 text-[var(--text-strong)]"
     >
-      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,1fr)_320px]">
         <div
           ref={listboxRef}
           role="listbox"
@@ -375,8 +375,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           }
           className={
             isVirtualized
-              ? "max-h-[384px] overflow-y-auto rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-1.5 cool-scrollbar"
-              : "space-y-1 rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-1.5"
+              ? "max-h-[420px] overflow-y-auto rounded-2xl border-0 bg-transparent p-1 cool-scrollbar"
+              : "space-y-1 rounded-2xl border-0 bg-transparent p-1"
           }
         >
           {visibleThemes.length === 0 ? (
@@ -525,7 +525,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         <aside
           aria-label="Live theme preview"
           data-preview-theme={activeThemeDefinition.id}
-          className="rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] p-4 space-y-4"
+          className="rounded-2xl border-0 bg-[var(--theme-picker-bg)] p-4 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">

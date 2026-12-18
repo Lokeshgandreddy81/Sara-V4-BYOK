@@ -1,8 +1,14 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Check, ChevronDown } from "lucide-react";
+
+/** The Customize top bar renders an empty element with this id beside its search field. */
+export const DIRECTORY_FILTER_SLOT_ID = "customize-directory-filter";
 
 /**
- * Filter pills and result count shared by the Connectors and Plugins directories, aligned with the
- * centered directory column. Search lives in the Customize page's top bar.
+ * The filter for the Connectors and Plugins directories: a compact dropdown that sits beside
+ * the search field in the Customize top bar (rendered there through a portal), so the list
+ * itself starts right at the top. Without the slot (tests, other hosts) it renders in place.
  */
 export function DirectoryToolbar<Option extends string>({
   options,
@@ -15,29 +21,79 @@ export function DirectoryToolbar<Option extends string>({
   onSelect: (option: Option) => void;
   count: React.ReactNode;
 }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
-      <div className="-mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
-        {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            onClick={() => onSelect(option)}
-            aria-pressed={active === option}
-            className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border-0 px-3 py-1 text-[11.5px] transition-colors ${
-              active === option
-                ? "bg-neutral-900 font-medium text-white"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
-            }`}
-          >
-            {option}
-          </button>
-        ))}
-      </div>
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
 
-      <span className="shrink-0 whitespace-nowrap text-[11.5px] tabular-nums text-neutral-500">
-        {count}
-      </span>
+  useEffect(() => {
+    setSlot(document.getElementById(DIRECTORY_FILTER_SLOT_ID));
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  const filtered = active !== options[0];
+  const dropdown = (
+    <div ref={root} className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Filter: ${active}`}
+        onClick={() => setOpen((value) => !value)}
+        className={`inline-flex h-10 max-w-[12rem] cursor-pointer items-center gap-1.5 rounded-xl border-0 px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-9 ${
+          filtered
+            ? "bg-neutral-700 text-white"
+            : "bg-neutral-50 text-neutral-800 hover:bg-neutral-100"
+        }`}
+      >
+        <span className="truncate">{active}</span>
+        <ChevronDown size={14} className="shrink-0 opacity-70" />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label="Filter"
+          className="absolute right-0 top-full z-40 mt-2 max-h-[70vh] w-60 overflow-y-auto rounded-2xl bg-white p-1.5 text-[13px] text-neutral-700 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80"
+        >
+          <div className="px-2.5 pt-1.5 pb-2 text-[11.5px] tabular-nums text-neutral-500">
+            {count}
+          </div>
+          {options.map((option) => (
+            <button
+              key={option}
+              type="button"
+              role="option"
+              aria-selected={active === option}
+              onClick={() => {
+                onSelect(option);
+                setOpen(false);
+              }}
+              className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left text-[12.5px] hover:bg-neutral-100 ${
+                active === option ? "font-medium text-neutral-950" : "text-neutral-700"
+              }`}
+            >
+              <span className="truncate">{option}</span>
+              {active === option && <Check size={13} className="shrink-0" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
+
+  return slot ? createPortal(dropdown, slot) : <div className="flex justify-end">{dropdown}</div>;
 }

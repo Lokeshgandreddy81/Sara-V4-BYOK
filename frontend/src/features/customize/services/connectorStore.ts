@@ -1,4 +1,8 @@
-import type { UserConnectorStatus, WebSearchServiceId } from "@charan-interiors/contracts";
+import {
+  MCP_OAUTH_RETURN_PATH,
+  type UserConnectorStatus,
+  type WebSearchServiceId,
+} from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 
 /**
@@ -108,7 +112,7 @@ export async function removeMcpServer(
 
 /** Where an MCP OAuth sign-in returns: the Connectors tab of this app. */
 export function mcpOAuthRedirectUri(origin: string = window.location.origin): string {
-  return `${origin}/chat?view=customize&category=Connectors`;
+  return `${origin}${MCP_OAUTH_RETURN_PATH}`;
 }
 
 /** The server has no dynamic registration: the user must supply their own OAuth app. */
@@ -205,4 +209,21 @@ export function stripOAuthReturn(href: string): string {
     url.searchParams.delete(key);
   }
   return url.pathname + (url.search ? url.search : "") + url.hash;
+}
+
+/**
+ * Validates a saved chat return URL from sessionStorage: must be same-origin http(s) on `/chat`.
+ * Returns a relative path so navigation can never leave this origin, or null if invalid.
+ */
+export function safeChatReturnUrl(raw: string | null | undefined, origin: string): string | null {
+  if (!raw?.trim()) return null;
+  try {
+    const base = new URL(origin);
+    const target = new URL(raw, base.origin);
+    if (target.protocol !== "https:" && target.protocol !== "http:") return null;
+    if (target.origin !== base.origin || target.pathname !== "/chat") return null;
+    return target.pathname + target.search + target.hash;
+  } catch {
+    return null;
+  }
 }

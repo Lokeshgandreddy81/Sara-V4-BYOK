@@ -1,5 +1,6 @@
 import type { Request } from "express";
 import {
+  catalogIdForServer,
   getModelMeta,
   MODEL_REGISTRY,
   PROVIDER_CATALOG,
@@ -307,6 +308,11 @@ export interface UserConnectorTools {
   mcpServers: Array<{ name: string; url: string; bearerToken?: string }>;
   /** Workflow guidance from the user's installed plugins, for the system prompt. */
   pluginInstructions?: string;
+  /**
+   * Catalog connectors the user has connected, switched off for this chat or not, so Sara never
+   * offers to connect one that is already there.
+   */
+  connectedConnectorIds?: string[];
 }
 
 const inFlightMcpRefreshes = new Map<string, Promise<McpOAuthGrant | null>>();
@@ -434,6 +440,7 @@ export async function resolveUserConnectorTools(
     (server) => !disabledConnectors.has(mcpNameKey(server.name))
   );
   const usable: UserConnectorTools["mcpServers"] = [];
+  const invalidatedServerKeys = new Set<string>();
   for (const server of servers) {
     if (!server.oauth) {
       usable.push({
@@ -455,11 +462,29 @@ export async function resolveUserConnectorTools(
     }
     if (grant && !grant.invalid) {
       usable.push({ name: server.name, url: server.url, bearerToken: grant.accessToken });
+    } else if (grant?.invalid) {
+      invalidatedServerKeys.add(mcpNameKey(server.name));
     }
   }
 
+  // "Connected" means stored and still signed in: a server whose sign-in expired (including a
+  // refresh that just failed on this turn) is offered again as a reconnect card. One the user
+  // switched off for this chat still counts, so Sara doesn't push a connector they just turned off.
+  const connectedConnectorIds = [
+    ...new Set(
+      (storedServers ?? []).flatMap((server) => {
+        if (server.oauth?.invalid || invalidatedServerKeys.has(mcpNameKey(server.name))) return [];
+        const id = catalogIdForServer(server);
+        return id ? [id] : [];
+      })
+    ),
+  ];
+
   const pluginInstructions = buildPluginInstructions(
-    (pluginIds ?? []).filter((id) => !disabledPluginIds.has(id))
+    (pluginIds ?? []).filter((id) => !disabledPluginIds.has(id)),
+    // Web search switched off for this chat is still set up in the account; don't tell the user
+    // to add a search key in Customize when they already have one.
+    { connectedIds: connectedConnectorIds, webSearch: Boolean(webSearch) }
   );
 
   return {
@@ -468,6 +493,7 @@ export async function resolveUserConnectorTools(
       : {}),
     mcpServers: usable,
     ...(pluginInstructions ? { pluginInstructions } : {}),
+    ...(connectedConnectorIds.length ? { connectedConnectorIds } : {}),
   };
 }
 

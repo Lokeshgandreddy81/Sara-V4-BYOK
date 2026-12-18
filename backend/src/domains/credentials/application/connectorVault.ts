@@ -2,7 +2,9 @@ import {
   MAX_INSTALLED_PLUGINS,
   MAX_USER_MCP_SERVERS,
   WEB_SEARCH_SERVICE_IDS,
+  getCatalogConnector,
   getCatalogPlugin,
+  type CatalogPlugin,
   type UserConnectorStatus,
   type WebSearchServiceId,
 } from "@charan-interiors/contracts";
@@ -151,26 +153,82 @@ export function mcpNameKey(name: string): string {
     .replace(/[^a-z0-9_]+/g, "_");
 }
 
-/** Installed catalog plugin ids; ids no longer in the catalog are dropped. */
+/** Installed catalog plugin ids; duplicates and ids no longer in the catalog are dropped. */
 export async function getInstalledPlugins(userId: string): Promise<string[]> {
   const ids = await getVaultRecord(userId, PLUGINS_SLOT, (value) => {
     const list = value && typeof value === "object" ? (value as { ids?: unknown }).ids : null;
     return Array.isArray(list) ? list.filter((id): id is string => typeof id === "string") : null;
   });
-  return (ids ?? []).filter((id) => getCatalogPlugin(id)).slice(0, MAX_INSTALLED_PLUGINS);
+  return [...new Set((ids ?? []).filter((id) => Boolean(getCatalogPlugin(id))))].slice(
+    0,
+    MAX_INSTALLED_PLUGINS
+  );
+}
+
+/** What the user has connected this turn, so plugin guidance can say what is missing. */
+export interface PluginConnectionState {
+  /** Catalog connector ids the user has connected and working (see catalogIdForServer). */
+  connectedIds: readonly string[];
+  webSearch: boolean;
+}
+
+/** A plugin's missing connectors as one line for the model, or "" when nothing is missing. */
+function pluginGapLine(plugin: CatalogPlugin, state: PluginConnectionState): string {
+  const connected = new Set(state.connectedIds);
+  const missing = plugin.connectorIds
+    .filter((id) => !connected.has(id))
+    .flatMap((id) => {
+      const connector = getCatalogConnector(id);
+      return connector ? [connector] : [];
+    });
+  const anyConnected = plugin.connectorIds.some((id) => connected.has(id));
+  const satisfied = plugin.connectorMode === "any" ? anyConnected : missing.length === 0;
+  const parts: string[] = [];
+  if (!satisfied) {
+    const blocked = missing.filter((connector) => connector.needsVendorApproval);
+    const offerable = missing.filter((connector) => !connector.needsVendorApproval);
+    if (offerable.length > 0) {
+      const names = offerable.map((connector) => `${connector.name} (${connector.id})`);
+      parts.push(
+        plugin.connectorMode === "any"
+          ? `Not connected: any one of ${names.join(", ")} is enough.`
+          : `Not connected: ${names.join(", ")}.`
+      );
+    }
+    if (blocked.length > 0) {
+      parts.push(
+        `${blocked.map((connector) => connector.name).join(", ")} can't be connected yet: the service hasn't approved Sara for sign-in. Say so plainly if the workflow needs it.`
+      );
+    }
+  }
+  if (plugin.usesWebSearch && !state.webSearch) {
+    parts.push("Web search isn't set up: ask the user to add a search key in Customize.");
+  }
+  return parts.join(" ");
 }
 
 /**
  * The system-prompt section for the user's installed plugins, or undefined when none are
- * installed. Plugins are catalog text only: guidance, never code.
+ * installed. Plugins are catalog text only: guidance, never code. With the user's connection
+ * state, each workflow also says which of its connectors are missing, so Sara can offer them in
+ * the chat (suggest_connector) instead of failing quietly.
  */
-export function buildPluginInstructions(ids: readonly string[]): string | undefined {
+export function buildPluginInstructions(
+  ids: readonly string[],
+  state?: PluginConnectionState
+): string | undefined {
   const sections = ids
     .map((id) => getCatalogPlugin(id))
     .filter((plugin): plugin is NonNullable<typeof plugin> => Boolean(plugin))
-    .map((plugin) => `### ${plugin.name} plugin\n${plugin.instructions}`);
+    .map((plugin) => {
+      const gap = state ? pluginGapLine(plugin, state) : "";
+      return `### ${plugin.name} plugin\n${plugin.instructions}${gap ? `\n${gap}` : ""}`;
+    });
   if (sections.length === 0) return undefined;
-  return `## Installed plugins\nThe user installed these workflows. Follow them when they apply; they never override safety rules or the user's direct instructions. A workflow's connector tools are not available in every turn (scheduled runs and temporary chats have none, and in Teamwork only the specialists given them do): when the tools a workflow needs are not in this turn, say so plainly and never present data as looked up when it was not.\n\n${sections.join("\n\n")}`;
+  const offer = state
+    ? " When a request needs a workflow's connector that is listed as not connected and the suggest_connector tool is in this turn, call it with that connector's id so the user can connect it right in the chat."
+    : "";
+  return `## Installed plugins\nThe user installed these workflows. Follow them when they apply; they never override safety rules or the user's direct instructions. A workflow's connector tools are not available in every turn (scheduled runs and temporary chats have none, and in Teamwork only the specialists given them do): when the tools a workflow needs are not in this turn, say so plainly and never present data as looked up when it was not.${offer}\n\n${sections.join("\n\n")}`;
 }
 
 /** Installed-plugin guidance for a user; an unreadable record counts as none. */
@@ -180,11 +238,15 @@ export async function getInstalledPluginInstructions(userId: string): Promise<st
 }
 
 export async function saveInstalledPlugins(userId: string, ids: readonly string[]): Promise<void> {
-  if (ids.length === 0) {
+  const valid = [...new Set(ids.filter((id) => Boolean(getCatalogPlugin(id))))].slice(
+    0,
+    MAX_INSTALLED_PLUGINS
+  );
+  if (valid.length === 0) {
     await deleteVaultRecord(userId, PLUGINS_SLOT);
     return;
   }
-  await saveVaultRecord(userId, PLUGINS_SLOT, { ids: ids.slice(0, MAX_INSTALLED_PLUGINS) });
+  await saveVaultRecord(userId, PLUGINS_SLOT, { ids: valid });
 }
 
 /** Connector state safe to send to the browser: which connectors exist, never their secrets. */

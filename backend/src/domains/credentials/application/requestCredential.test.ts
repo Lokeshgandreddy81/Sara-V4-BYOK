@@ -12,6 +12,7 @@ import {
 } from "./requestCredential.js";
 import { saveProviderCredential } from "./credentialVault.js";
 import {
+  getInstalledPlugins,
   getUserMcpServers,
   saveInstalledPlugins,
   saveUserMcpServers,
@@ -426,6 +427,75 @@ test("a chat can switch off installed plugins, servers and web search without to
 
     // Switching off is per request: the vault is unchanged.
     assert.equal((await getUserMcpServers(userId)).length, 2);
+  } finally {
+    cleanup();
+  }
+});
+
+test("same-turn OAuth refresh failure removes the connector from connectedConnectorIds and plugin gap lines", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "oauth-refresh-gap-user";
+    await saveInstalledPlugins(userId, ["incident-responder"]);
+    await saveUserMcpServers(userId, [
+      {
+        name: "Sentry",
+        catalogId: "sentry",
+        url: "https://mcp.sentry.dev/mcp",
+        oauth: {
+          accessToken: "expired-access",
+          refreshToken: "expired-refresh",
+          expiresAt: Date.now() - 10_000,
+          tokenEndpoint: "https://auth.example.org/token",
+          clientId: "sara-client",
+        },
+      },
+    ]);
+
+    const failingFetch = async () =>
+      new Response(JSON.stringify({ error: "invalid_grant" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+
+    const result = await resolveUserConnectorTools(makeRequest({}, userId), failingFetch);
+    assert.equal(result.connectedConnectorIds?.includes("sentry") ?? false, false);
+    assert.ok(result.pluginInstructions?.includes("Not connected:"));
+    assert.ok(result.pluginInstructions?.includes("Sentry"));
+  } finally {
+    cleanup();
+  }
+});
+
+test("switching off @web-search for one chat does not claim web search is not set up", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "web-search-off-plugin-user";
+    await saveWebSearchConnector(userId, { service: "tavily", apiKey: "tvly-test-key" });
+    await saveInstalledPlugins(userId, ["deep-researcher"]);
+
+    const result = await resolveUserConnectorTools(
+      makeRequest({}, userId, { disabledConnectors: ["@web-search"] })
+    );
+    assert.equal(result.webSearchFn, undefined);
+    assert.ok(result.pluginInstructions?.includes("### Deep Researcher plugin"));
+    assert.equal(result.pluginInstructions?.includes("Web search isn't set up"), false);
+  } finally {
+    cleanup();
+  }
+});
+
+test("saveInstalledPlugins deduplicates and drops unknown plugin IDs", async () => {
+  const cleanup = setupIsolatedEnv();
+  try {
+    const userId = "plugin-dedup-user";
+    await saveInstalledPlugins(userId, [
+      "github-engineer",
+      "not-a-real-plugin",
+      "github-engineer",
+      "deep-researcher",
+    ]);
+    assert.deepEqual(await getInstalledPlugins(userId), ["github-engineer", "deep-researcher"]);
   } finally {
     cleanup();
   }

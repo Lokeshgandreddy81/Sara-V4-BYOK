@@ -105,6 +105,17 @@ specialist sessions.
 - The plugin catalog is curated in code. There is no user-authored plugin format yet, by
   design: plugins must not run code on Sara's server.
 
+### Hostile plugin audit (2026-12-18)
+
+- **BLOCKING (FIXED) — Stale `disabledPluginIds` could HTTP-400 chat turns**: `ChatRequestSchema.disabledPluginIds` was capped at `MAX_INSTALLED_PLUGINS` (8), while browser `localStorage` retained disabled IDs across plugin installs/uninstalls and catalog changes. Raised the schema cap to `Math.max(MAX_INSTALLED_PLUGINS, PLUGIN_CATALOG.length)` (`packages/contracts/src/schemas/index.ts`) and sanitized `disabledPluginIds` (catalog-only, deduplicated) and `disabledConnectors` (deduplicated, capped at 40) in `frontend/src/features/chat/state/chatToolSelection.ts`.
+- **BLOCKING (FIXED) — Initial load race could wipe installed plugins**: Clicking **Install** before initial `GET /api/plugins` resolved sent `PUT /api/plugins { pluginIds: [id] }`, overwriting previously installed plugins; an in-flight `PUT` could also apply to state after an account switch or sign-out. Added `loading` state and an `activeUserIdRef` guard in `frontend/src/features/plugins/state/pluginStore.ts` and disabled plugin buttons while `loading` in `CustomizePluginsTab.tsx`.
+- **BLOCKING (FIXED) — Same-turn OAuth refresh failure stayed in `connectedConnectorIds`**: When an expired MCP grant failed to refresh during a turn, `connectedConnectorIds` still included that connector, suppressing `pluginGapLine` ("Not connected") and reconnect suggestions. Tracked `invalidatedServerKeys` in `backend/src/domains/credentials/application/requestCredential.ts` and excluded them from `connectedConnectorIds`.
+- **BLOCKING (FIXED) — Per-chat `@web-search` toggle produced a false "not set up" prompt**: Passing `webSearch: Boolean(webSearch && !webSearchOff)` to `buildPluginInstructions` told the model `"Web search isn't set up: ask the user to add a search key in Customize"` whenever a user intentionally switched web search off for one chat. Changed to `Boolean(webSearch)`.
+- **BLOCKING (FIXED) — Unthrottled `PUT /api/plugins`**: Added `pluginMutationRateLimiter` (30 req/min) to `PUT /api/plugins` in `backend/src/domains/credentials/http/connector.routes.ts`.
+- **NON-BLOCKING (FIXED) — Vault plugin list sanitization**: `getInstalledPlugins` and `saveInstalledPlugins` in `connectorVault.ts` now deduplicate and filter unknown catalog IDs defensively before slicing to `MAX_INSTALLED_PLUGINS`.
+- **NON-BLOCKING (FIXED) — Mobile connector status & limit tooltip**: `CustomizePluginsTab.tsx` now displays connector requirement status on `< sm` viewports (no longer `hidden`) and exposes a `title` tooltip explaining the 8-plugin limit when **Install** is disabled.
+- **NON-BLOCKING (OPEN — by design)**: `CustomizePluginsTab` inline **Use** button launches `plugin.starterPrompts[0]`; additional starter prompts remain in `pluginCatalog.ts` for future UI.
+
 ## Verification (2026-12-17, after the follow-up pass)
 
 - `npm run typecheck`, `npm run build`, `check:feature-boundaries`,

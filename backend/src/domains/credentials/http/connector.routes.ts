@@ -12,6 +12,7 @@ import { createRateLimiter } from "../../../platform/http/middleware/rateLimiter
 import {
   addMcpServer,
   completeMcpOAuth,
+  getOAuthClientMetadata,
   listConnectors,
   listInstalledPlugins,
   putInstalledPlugins,
@@ -20,6 +21,9 @@ import {
   removeWebSearchConnector,
   startMcpOAuth,
 } from "./connector.controller.js";
+
+export { CLIENT_METADATA_PATH } from "../application/mcpOAuth.js";
+export { getOAuthClientMetadata };
 
 function readLimiter() {
   return createRateLimiter({
@@ -67,11 +71,18 @@ connectorRouter.post(
 );
 connectorRouter.delete("/mcp/:name", mutationRateLimiter, asyncHandler(removeMcpServer));
 
+const pluginMutationRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 30,
+  message: "Too many plugin changes. Please wait and try again.",
+});
+
 export const pluginRouter = Router();
 pluginRouter.use(readLimiter());
 pluginRouter.get("/", asyncHandler(listInstalledPlugins));
 pluginRouter.put(
   "/",
+  pluginMutationRateLimiter,
   validateBody(InstalledPluginsRequestSchema),
   asyncHandler(putInstalledPlugins)
 );

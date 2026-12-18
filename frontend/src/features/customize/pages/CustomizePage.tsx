@@ -28,6 +28,7 @@ import { CustomizeSkillsTab } from "../../skills";
 import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
+import { DIRECTORY_FILTER_SLOT_ID } from "../components/DirectoryToolbar";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
 export type CustomizeCategory = "Skills" | "Connectors" | "Plugins" | "Providers" | "Themes";
@@ -630,7 +631,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                     }}
                     className={`text-[11px] sm:text-[12px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 rounded-full px-3 py-1 ${
                       isActive
-                        ? "bg-neutral-900 text-white font-medium"
+                        ? "bg-neutral-700 text-white font-medium"
                         : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-normal"
                     }`}
                   >
@@ -641,7 +642,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                           isActive
                             ? "bg-white/20 text-white"
                             : connectedCount > 0
-                              ? "bg-neutral-900 text-white"
+                              ? "bg-neutral-700 text-white"
                               : "bg-neutral-200 text-neutral-700"
                         }`}
                       >
@@ -690,7 +691,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                         onClick={() => setSubTab(tab)}
                         className={`text-[11px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 px-3 py-1 rounded-full ${
                           isActive
-                            ? "bg-neutral-900 text-white font-medium"
+                            ? "bg-neutral-700 text-white font-medium"
                             : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 font-normal"
                         }`}
                       >
@@ -759,6 +760,15 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 )}
               </div>
 
+              {(activeCategory === "Connectors" || activeCategory === "Plugins") && (
+                // The directory's filter dropdown renders here (DirectoryToolbar portal).
+                <div
+                  id={DIRECTORY_FILTER_SLOT_ID}
+                  key={activeCategory}
+                  className="flex shrink-0 items-center"
+                />
+              )}
+
               {(activeCategory === "Providers" || activeCategory === "Skills") && (
                 <>
                   {/* Filter Sliders Button with Popover */}
@@ -770,7 +780,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       onClick={() => setIsFilterMenuOpen((v) => !v)}
                       className={`w-10 h-10 sm:w-8 sm:h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 relative ${
                         isFilterMenuOpen || hasActiveFilters
-                          ? "bg-neutral-950 text-white shadow-xs"
+                          ? "bg-neutral-700 text-white shadow-xs"
                           : "text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100/80"
                       }`}
                     >
@@ -822,7 +832,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                       onClick={() => setSelectedSkillCategory(cat)}
                                       className={`px-2.5 py-1 rounded-lg text-[11.5px] transition-colors cursor-pointer ${
                                         isSelected
-                                          ? "bg-neutral-950 text-white font-medium shadow-2xs"
+                                          ? "bg-neutral-700 text-white font-medium shadow-2xs"
                                           : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 font-normal"
                                       }`}
                                     >
@@ -853,7 +863,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                       onClick={() => setSkillScopeFilter(item.id)}
                                       className={`px-2.5 py-1.5 rounded-lg text-[12px] text-left transition-colors cursor-pointer ${
                                         isSelected
-                                          ? "bg-neutral-950 text-white font-medium"
+                                          ? "bg-neutral-700 text-white font-medium"
                                           : "bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700"
                                       }`}
                                     >
@@ -926,7 +936,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                           <button
                             type="button"
                             onClick={() => setIsFilterMenuOpen(false)}
-                            className="px-3.5 py-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white text-[12px] font-medium transition-colors cursor-pointer"
+                            className="px-3.5 py-1.5 rounded-xl bg-neutral-700 hover:bg-neutral-800 text-white text-[12px] font-medium transition-colors cursor-pointer"
                           >
                             Done
                           </button>
@@ -942,7 +952,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       aria-expanded={isAddMenuOpen}
                       aria-controls="customize-add-options"
                       onClick={() => setIsAddMenuOpen((v) => !v)}
-                      className="h-8 bg-neutral-900 text-white hover:bg-neutral-800 text-[11px] font-medium px-3 rounded-full flex items-center gap-1 transition-colors cursor-pointer border-0"
+                      className="h-8 bg-neutral-700 text-white hover:bg-neutral-800 text-[11px] font-medium px-3 rounded-full flex items-center gap-1 transition-colors cursor-pointer border-0"
                     >
                       <span>Add</span>
                       <ChevronDown
@@ -1025,7 +1035,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       onClick={() => setProviderStatusFilter(opt.id)}
                       className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors duration-150 cursor-pointer border-0 ${
                         isActive
-                          ? "bg-neutral-900 text-white"
+                          ? "bg-neutral-700 text-white"
                           : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"
                       }`}
                     >
@@ -1342,7 +1352,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                         boxShadow: "none",
                                       }
                                 }
-                                className="inline-flex h-10 min-w-[112px] shrink-0 items-center justify-center gap-2 rounded-xl bg-neutral-950 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+                                className="inline-flex h-10 min-w-[112px] shrink-0 items-center justify-center gap-2 rounded-xl bg-neutral-700 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed"
                               >
                                 {!isSaving &&
                                   (isConnected && endpointChanged && !currentInput.trim() ? (
@@ -1474,7 +1484,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                             }}
                                             className={`rounded-lg border px-2 py-1 text-[11px] font-mono transition-colors cursor-pointer ${
                                               customModelId === item.id
-                                                ? "border-neutral-900 bg-neutral-900 text-white"
+                                                ? "border-neutral-700 bg-neutral-700 text-white"
                                                 : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100"
                                             }`}
                                           >

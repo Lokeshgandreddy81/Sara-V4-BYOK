@@ -1,0 +1,25 @@
+name: MCP Live Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Monday 06:00 UTC; gated on repository variable so forks and default CI stay offline.
+    - cron: "0 6 * * 1"
+
+jobs:
+  mcp-live-check:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_LIVE_MCP_CHECK == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=@charan-interiors/contracts
+      - name: Run live public MCP connector checks
+        env:
+          GITHUB_MCP_TOKEN: ${{ secrets.GITHUB_MCP_TOKEN }}
+        run: npm run test:mcp-live --workspace=@charan-interiors/backend

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 
 /**
@@ -52,13 +52,21 @@ export async function saveInstalledPlugins(
 
 export function useInstalledPlugins(userId: string | undefined) {
   const [installed, setInstalled] = useState<string[]>([]);
+  const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const activeUserIdRef = useRef<string | undefined>(userId);
 
   useEffect(() => {
+    activeUserIdRef.current = userId;
     setInstalled([]);
     setError(null);
-    if (!userId) return;
+    setSaving(false);
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     let cancelled = false;
     fetchInstalledPlugins(userId)
       .then((ids) => {
@@ -66,6 +74,9 @@ export function useInstalledPlugins(userId: string | undefined) {
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : "Could not load plugins.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
@@ -74,20 +85,24 @@ export function useInstalledPlugins(userId: string | undefined) {
 
   const setPluginInstalled = useCallback(
     async (id: string, install: boolean) => {
-      if (!userId) return;
+      if (!userId || loading || saving) return;
+      const requestUserId = userId;
       const next = install ? [...new Set([...installed, id])] : installed.filter((p) => p !== id);
       setSaving(true);
       setError(null);
       try {
-        setInstalled(await saveInstalledPlugins(userId, next));
+        const saved = await saveInstalledPlugins(requestUserId, next);
+        if (activeUserIdRef.current === requestUserId) setInstalled(saved);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not update your plugins.");
+        if (activeUserIdRef.current === requestUserId) {
+          setError(err instanceof Error ? err.message : "Could not update your plugins.");
+        }
       } finally {
-        setSaving(false);
+        if (activeUserIdRef.current === requestUserId) setSaving(false);
       }
     },
-    [userId, installed]
+    [userId, installed, loading, saving]
   );
 
-  return { installed, error, saving, setPluginInstalled };
+  return { installed, loading, error, saving, setPluginInstalled };
 }

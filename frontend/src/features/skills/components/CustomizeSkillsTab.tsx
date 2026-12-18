@@ -589,7 +589,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleApprove(item.id)}
-                  className="h-7 px-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0 shadow-none"
+                  className="h-7 px-3.5 rounded-full bg-neutral-700 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0 shadow-none"
                 >
                   Approve
                 </button>
@@ -740,7 +740,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                         className={`rounded-full border-0 px-3.5 py-1 text-[11.5px] font-medium transition-colors ${
                           isAdded
                             ? "cursor-default bg-neutral-100 text-neutral-500"
-                            : "cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800"
+                            : "cursor-pointer bg-neutral-700 text-white hover:bg-neutral-800"
                         }`}
                         title={isAdded ? "Added to library" : "Add to library"}
                       >
@@ -795,7 +795,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => onSubTabChange?.("Discover")}
-                  className="mt-4 px-4 py-1.5 rounded-full bg-neutral-900 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
+                  className="mt-4 px-4 py-1.5 rounded-full bg-neutral-700 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
                 >
                   Browse directory
                 </button>

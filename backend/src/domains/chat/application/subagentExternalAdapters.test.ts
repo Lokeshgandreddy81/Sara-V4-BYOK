@@ -133,6 +133,54 @@ test("a big hosted server keeps all its tools (Gmail lists 25)", async () => {
   }
 });
 
+test("tool descriptions are kept whole up to 4,000 characters, within a turn-wide budget", async () => {
+  const describe = (n: number) => "d".repeat(n);
+  const alone = pagedServer([
+    [
+      { name: "fs", description: describe(3_700), inputSchema: { type: "object" } },
+      { name: "huge", description: describe(9_000), inputSchema: { type: "object" } },
+    ],
+  ]);
+  const single = await discoverMcpToolBindings(
+    [{ name: "HF", url: "https://hf.example.com/mcp" }],
+    new AbortController().signal,
+    alone.fetchImpl
+  );
+  try {
+    assert.deepEqual(
+      single.map((binding) => binding.definition.description.length),
+      [3_700, 4_000]
+    );
+  } finally {
+    await closeMcpBindings(single);
+  }
+
+  // 30 long descriptions (120K) and one short one: the short one stays whole, the rest share.
+  const many = pagedServer([
+    [
+      { name: "short", description: describe(200), inputSchema: { type: "object" } },
+      ...Array.from({ length: 30 }, (_, i) => ({
+        name: `long_${i}`,
+        description: describe(4_000),
+        inputSchema: { type: "object" },
+      })),
+    ],
+  ]);
+  const crowded = await discoverMcpToolBindings(
+    [{ name: "Big", url: "https://big.example.com/mcp" }],
+    new AbortController().signal,
+    many.fetchImpl
+  );
+  try {
+    const lengths = crowded.map((binding) => binding.definition.description.length);
+    assert.equal(lengths[0], 200);
+    assert.ok(lengths.slice(1).every((n) => n === Math.floor((48_000 - 200) / 30)));
+    assert.ok(lengths.reduce((sum, n) => sum + n, 0) <= 48_000);
+  } finally {
+    await closeMcpBindings(crowded);
+  }
+});
+
 test("tool results describe binary content and say when they were truncated", () => {
   const result = formatMcpToolResult({
     content: [

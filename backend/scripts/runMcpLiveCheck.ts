@@ -18,7 +18,7 @@ import {
 
 interface LiveCase {
   label: string;
-  server: { name: string; url: string };
+  server: { name: string; url: string; bearerToken?: string };
   /** Left out where calling a tool needs the user's sign-in: discovery and schemas only. */
   call?: { tool: string; input: Record<string, unknown> };
 }
@@ -79,6 +79,21 @@ const CASES: LiveCase[] = [
     server: { name: "Astro Docs", url: "https://mcp.docs.astro.build/mcp" },
     call: { tool: "search_astro_docs", input: { query: "content collections" } },
   },
+  // GitHub needs a personal access token, so it runs only when one is provided:
+  //   GITHUB_MCP_TOKEN=github_pat_... npm run test:mcp-live --workspace=@charan-interiors/backend
+  ...(process.env["GITHUB_MCP_TOKEN"]
+    ? [
+        {
+          label: "GitHub (personal access token)",
+          server: {
+            name: "GitHub",
+            url: "https://api.githubcopilot.com/mcp/",
+            bearerToken: process.env["GITHUB_MCP_TOKEN"],
+          },
+          call: { tool: "get_me", input: {} },
+        },
+      ]
+    : []),
   // Calling a Google Workspace tool needs the user's Google sign-in: discovery and schemas only.
   ...CONNECTOR_CATALOG.filter((connector) => connector.category === "Google Workspace").map(
     (connector): LiveCase => ({
@@ -90,6 +105,18 @@ const CASES: LiveCase[] = [
 
 const VALID_TOOL_NAME = /^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/;
 
+// Every catalog connector that needs no account must be covered by a live case here.
+const coveredUrls = new Set(CASES.map((entry) => entry.server.url));
+const missingPublic = CONNECTOR_CATALOG.filter(
+  (connector) => connector.auth === "none" && !coveredUrls.has(connector.url)
+);
+if (missingPublic.length > 0) {
+  console.error(
+    `FAIL  catalog coverage: missing live check for public connector(s): ${missingPublic.map((c) => c.id).join(", ")}`
+  );
+  process.exit(1);
+}
+
 async function runCase(entry: LiveCase): Promise<string> {
   // As in a chat: Sara declares form elicitation (every confirmation is answered "no" here).
   const bindings = await discoverMcpToolBindings(
@@ -100,9 +127,12 @@ async function runCase(entry: LiveCase): Promise<string> {
   );
   try {
     if (bindings.length === 0) throw new Error("no tools discovered");
+    // Sara keeps at most 64 tools per server; hitting the cap means some were dropped.
+    if (bindings.length >= 64) console.log(`WARN  ${entry.label}: tool list hit the 64-tool cap`);
     for (const binding of bindings) {
-      const { name, input_schema: schema } = binding.definition;
+      const { name, description, input_schema: schema } = binding.definition;
       if (!VALID_TOOL_NAME.test(name)) throw new Error(`invalid tool name ${name}`);
+      if (!description.trim()) throw new Error(`${name}: empty tool description`);
       const portable = toPortableToolSchema(schema);
       if (portable["type"] !== "object") throw new Error(`${name}: schema is not an object`);
       // Throws on anything the Gemini conversion cannot handle.

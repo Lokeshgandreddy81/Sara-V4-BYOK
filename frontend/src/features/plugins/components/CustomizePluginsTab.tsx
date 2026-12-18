@@ -4,6 +4,7 @@ import {
   MAX_INSTALLED_PLUGINS,
   PLUGIN_CATALOG,
   PLUGIN_CATEGORIES,
+  catalogIdForServer,
   getCatalogConnector,
   type CatalogPlugin,
   type PluginCategory,
@@ -27,16 +28,21 @@ type Filter = "All" | "Installed" | PluginCategory;
 function requirementStatus(
   plugin: CatalogPlugin,
   connectors: UserConnectorStatus | null
-): Array<{ label: string; connected: boolean }> {
+): Array<{ label: string; connected: boolean; blocked?: boolean }> {
   const connectedIds = new Set(
     (connectors?.mcpServers ?? [])
       .filter((server) => !server.needsReconnect)
-      .map((server) => server.catalogId)
+      .map((server) => catalogIdForServer(server))
   );
-  const needs = plugin.connectorIds.map((id) => ({
-    label: getCatalogConnector(id)?.name ?? id,
-    connected: connectedIds.has(id),
-  }));
+  const needs = plugin.connectorIds.map((id) => {
+    const connector = getCatalogConnector(id);
+    return {
+      label: connector?.name ?? id,
+      connected: connectedIds.has(id),
+      // The service hasn't approved Sara for sign-in, so offering "Connect" would only fail.
+      ...(connector?.needsVendorApproval ? { blocked: true } : {}),
+    };
+  });
   if (plugin.connectorMode === "any" && needs.some((need) => need.connected)) {
     // Alternatives: one connected tool satisfies the workflow; show only what is connected.
     needs.splice(0, needs.length, ...needs.filter((need) => need.connected));
@@ -51,6 +57,7 @@ function PluginCard({
   plugin,
   installed,
   disabled,
+  disabledReason,
   connectors,
   onToggle,
   onOpenConnectors,
@@ -59,15 +66,18 @@ function PluginCard({
   plugin: CatalogPlugin;
   installed: boolean;
   disabled: boolean;
+  disabledReason?: string | undefined;
   connectors: UserConnectorStatus | null;
   onToggle: () => void;
   onOpenConnectors?: (() => void) | undefined;
   onUsePrompt?: ((prompt: string) => void) | undefined;
 }) {
   const needs = requirementStatus(plugin, connectors);
-  const missing = needs.filter((need) => !need.connected);
+  const unmet = needs.filter((need) => !need.connected);
+  const missing = unmet.filter((need) => !need.blocked);
+  const blocked = unmet.filter((need) => need.blocked);
   // "any" plugins list alternatives; until one is connected, any of them will do.
-  const choosing = plugin.connectorMode === "any" && missing.length === needs.length;
+  const choosing = plugin.connectorMode === "any" && unmet.length === needs.length;
   const missingConnectors = missing.filter((need) => need.label !== "Web search");
   const connectLabel = choosing
     ? [
@@ -94,8 +104,8 @@ function PluginCard({
           {installed ? "Installed" : "Not installed"}
         </span>
 
-        <div className="provider-row-actions col-span-2 flex min-w-0 items-center justify-end gap-4 whitespace-nowrap sm:col-span-1">
-          <span className="hidden min-w-0 text-[12px] text-neutral-500 sm:block sm:truncate sm:text-[12.5px]">
+        <div className="provider-row-actions col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:col-span-1 sm:flex-nowrap sm:justify-end sm:whitespace-nowrap">
+          <span className="min-w-0 truncate text-[12px] text-neutral-500 sm:text-[12.5px]">
             {missing.length > 0 && onOpenConnectors ? (
               <button
                 type="button"
@@ -105,31 +115,38 @@ function PluginCard({
               >
                 Connect {connectLabel}
               </button>
+            ) : blocked.length > 0 ? (
+              <span title="The service hasn't approved Sara for sign-in yet.">
+                Waiting on {blocked.map((need) => need.label).join(", ")} approval
+              </span>
             ) : (
               <span>{needs.length === 0 ? "No connectors needed" : "Ready"}</span>
             )}
           </span>
-          {installed && plugin.starterPrompts.length > 0 && onUsePrompt && (
+          <div className="flex shrink-0 items-center gap-2">
+            {installed && plugin.starterPrompts.length > 0 && onUsePrompt && (
+              <button
+                type="button"
+                onClick={() => onUsePrompt(plugin.starterPrompts[0])}
+                className="shrink-0 cursor-pointer rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
+              >
+                Use
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => onUsePrompt(plugin.starterPrompts[0])}
-              className="shrink-0 cursor-pointer rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
+              disabled={disabled}
+              title={disabledReason}
+              onClick={onToggle}
+              className={
+                installed
+                  ? "shrink-0 cursor-pointer rounded-full border border-neutral-300 bg-white px-3.5 py-1 text-[11.5px] font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+                  : "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-700 px-3.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50"
+              }
             >
-              Use
+              {installed ? "Uninstall" : "Install"}
             </button>
-          )}
-          <button
-            type="button"
-            disabled={disabled}
-            onClick={onToggle}
-            className={
-              installed
-                ? "shrink-0 cursor-pointer rounded-full border border-neutral-300 bg-white px-3.5 py-1 text-[11.5px] font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
-                : "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-900 px-3.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50"
-            }
-          >
-            {installed ? "Uninstall" : "Install"}
-          </button>
+          </div>
         </div>
       </div>
     </section>
@@ -148,7 +165,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
 }) => {
   const { user, signIn } = useChatAuth();
   const userId = user?.uid;
-  const { installed, error, saving, setPluginInstalled } = useInstalledPlugins(userId);
+  const { installed, loading, error, saving, setPluginInstalled } = useInstalledPlugins(userId);
   const [connectors, setConnectors] = useState<UserConnectorStatus | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
 
@@ -195,7 +212,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
         <button
           type="button"
           onClick={() => void signIn()}
-          className="mt-5 cursor-pointer rounded-full border-0 bg-neutral-900 px-4 py-1.5 text-[11.5px] font-medium text-white hover:bg-neutral-800"
+          className="mt-5 cursor-pointer rounded-full border-0 bg-neutral-700 px-4 py-1.5 text-[11.5px] font-medium text-white hover:bg-neutral-800"
         >
           Sign in
         </button>
@@ -233,12 +250,18 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
         <div className="flex w-full flex-col gap-3.5">
           {visible.map((plugin) => {
             const isInstalled = installed.includes(plugin.id);
+            const blockedByLimit = !isInstalled && atLimit;
             return (
               <PluginCard
                 key={plugin.id}
                 plugin={plugin}
                 installed={isInstalled}
-                disabled={saving || (!isInstalled && atLimit)}
+                disabled={loading || saving || blockedByLimit}
+                disabledReason={
+                  blockedByLimit
+                    ? `You can install up to ${MAX_INSTALLED_PLUGINS} plugins.`
+                    : undefined
+                }
                 connectors={connectors}
                 onToggle={() => void setPluginInstalled(plugin.id, !isInstalled)}
                 onOpenConnectors={onOpenConnectors}

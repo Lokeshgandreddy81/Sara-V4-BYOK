@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogLogo } from "./CatalogLogo";
+import { CONNECTOR_CARD_RETURN_KEY } from "./ConnectorCard";
 import { DirectoryToolbar } from "./DirectoryToolbar";
 import { ExternalLink, Globe, KeyRound, Plug, RefreshCw, Trash2 } from "lucide-react";
 import {
@@ -8,6 +9,7 @@ import {
   MAX_USER_MCP_SERVERS,
   WEB_SEARCH_SERVICE_IDS,
   WEB_SEARCH_SERVICES,
+  catalogIdForServer,
   getCatalogConnector,
   type CatalogConnector,
   type ConnectorCategory,
@@ -24,6 +26,7 @@ import {
   readOAuthReturn,
   removeMcpServer,
   removeWebSearchKey,
+  safeChatReturnUrl,
   saveWebSearchKey,
   startMcpOAuth,
   stripOAuthReturn,
@@ -38,7 +41,7 @@ interface ConnectorsPanelProps {
 const inputClass =
   "h-9 w-full rounded-lg border-0 bg-neutral-100 px-3 text-[12.5px] text-neutral-800 outline-none";
 const primaryButtonClass =
-  "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-900 px-4 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50";
+  "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-700 px-4 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50";
 const quietButtonClass =
   "inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50";
 const pillClass =
@@ -165,7 +168,7 @@ function WebSearchRow({
                 aria-pressed={service === id}
                 className={`cursor-pointer rounded-full border-0 px-3 py-1 text-[11.5px] transition-colors ${
                   service === id
-                    ? "bg-neutral-900 font-medium text-white"
+                    ? "bg-neutral-700 font-medium text-white"
                     : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                 }`}
               >
@@ -428,6 +431,9 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
     if (!returned) return;
     oauthReturnHandled.current = true;
     window.history.replaceState(window.history.state, "", stripOAuthReturn(window.location.href));
+    // A sign-in started from a connector card in a chat goes back to that chat once it works.
+    const chatReturn = window.sessionStorage.getItem(CONNECTOR_CARD_RETURN_KEY);
+    window.sessionStorage.removeItem(CONNECTOR_CARD_RETURN_KEY);
     if (returned.error || !returned.code) {
       setMessage({
         tone: "error",
@@ -440,6 +446,11 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
     setBusy(true);
     void completeMcpOAuth(userId, returned.code, returned.state)
       .then(({ name, toolCount }) => {
+        const safeReturn = safeChatReturnUrl(chatReturn, window.location.origin);
+        if (safeReturn) {
+          window.location.assign(safeReturn);
+          return;
+        }
         setMessage({
           tone: "info",
           text: `Connected ${name}: ${toolCount} ${toolCount === 1 ? "tool" : "tools"} available.`,
@@ -457,7 +468,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
 
   const servers = useMemo(() => status?.mcpServers ?? [], [status]);
   const connectedCatalogIds = useMemo(
-    () => new Set(servers.map((server) => server.catalogId).filter(Boolean)),
+    () => new Set(servers.map((server) => catalogIdForServer(server)).filter(Boolean)),
     [servers]
   );
   const atLimit = servers.length >= MAX_USER_MCP_SERVERS;

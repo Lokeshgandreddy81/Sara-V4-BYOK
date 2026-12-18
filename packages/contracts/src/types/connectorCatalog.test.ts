@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CONNECTOR_CATALOG, CONNECTOR_CATEGORIES } from "./connectorCatalog.js";
+import {
+  CONNECTOR_CATALOG,
+  CONNECTOR_CATEGORIES,
+  catalogIdForServer,
+  getCatalogConnector,
+  normalizeConnectorUrl,
+  parseConnectorCard,
+} from "./connectorCatalog.js";
 import { PLUGIN_CATALOG, getCatalogPlugin } from "./pluginCatalog.js";
-import { getCatalogConnector } from "./connectorCatalog.js";
 
 test("every catalog connector is a well-formed, unique, HTTPS entry", () => {
   const ids = new Set<string>();
@@ -18,10 +24,10 @@ test("every catalog connector is a well-formed, unique, HTTPS entry", () => {
     assert.equal(new URL(connector.docsUrl).protocol, "https:", connector.id);
     if (connector.ownOAuthClient) assert.equal(connector.auth, "oauth", connector.id);
     if (connector.oauthSetup) assert.ok(connector.ownOAuthClient, connector.id);
-    if (connector.oauthScopes) {
-      assert.equal(connector.auth, "oauth", connector.id);
-      assert.ok(connector.oauthScopes.length > 0, connector.id);
-    }
+    // A user can't create their own OAuth app without the vendor's steps.
+    if (connector.ownOAuthClient) assert.ok(connector.oauthSetup, connector.id);
+    // An empty list is allowed: it means the server refuses any scope, so none is sent.
+    if (connector.oauthScopes) assert.equal(connector.auth, "oauth", connector.id);
     if (connector.auth === "token") {
       assert.ok(connector.tokenLabel && connector.tokenUrl, `${connector.id} says what to paste`);
     } else {
@@ -71,4 +77,42 @@ test("Google Workspace connectors use the full endpoint and narrowed scopes", ()
       assert.ok(!/\/auth\/drive$|mail\.google\.com/.test(scope), `${connector.id} ${scope}`);
     }
   }
+});
+
+test("a stored server maps to its catalog connector by id, or by the same address", () => {
+  assert.equal(
+    catalogIdForServer({ catalogId: "sentry", url: "https://elsewhere.example/" }),
+    "sentry"
+  );
+  assert.equal(catalogIdForServer({ url: "https://mcp.sentry.dev/mcp/" }), "sentry");
+  assert.equal(catalogIdForServer({ url: "https://MCP.SENTRY.DEV/mcp" }), "sentry");
+  assert.equal(
+    catalogIdForServer({ catalogId: "gone", url: "https://example.com/mcp" }),
+    undefined
+  );
+  assert.equal(catalogIdForServer({ url: "not a url" }), undefined);
+});
+
+test("normalizeConnectorUrl lowercases origin, strips trailing slashes, and preserves unparseable strings", () => {
+  const sentryUrl = getCatalogConnector("sentry")!.url;
+  assert.equal(normalizeConnectorUrl(`${sentryUrl}///`), sentryUrl);
+  assert.equal(
+    normalizeConnectorUrl(sentryUrl.replace(/^https:\/\/([^/]+)/, (m) => m.toUpperCase())),
+    sentryUrl
+  );
+  const rootOrigin = new URL(sentryUrl).origin;
+  assert.equal(normalizeConnectorUrl(`${rootOrigin}/`), rootOrigin);
+  assert.equal(normalizeConnectorUrl("not a url"), "not a url");
+});
+
+test("parseConnectorCard accepts eligible catalog entries and rejects blocked or malformed cards", () => {
+  assert.deepEqual(parseConnectorCard('{"id":"sentry","reason":"Check recent errors."}'), {
+    id: "sentry",
+    reason: "Check recent errors.",
+  });
+  // Blocked connectors (needsVendorApproval) must never render as interactive chat cards.
+  assert.equal(parseConnectorCard('{"id":"figma","reason":"Inspect the design file."}'), null);
+  assert.equal(parseConnectorCard('{"id":"intercom","reason":"Read support tickets."}'), null);
+  assert.equal(parseConnectorCard('{"id":"unknown","reason":"nope"}'), null);
+  assert.equal(parseConnectorCard("not json"), null);
 });

@@ -23,6 +23,12 @@ export const WEB_SEARCH_SERVICES: Record<WebSearchServiceId, WebSearchServiceMet
 /** Most MCP servers a user may connect; each one adds tools to every chat turn. */
 export const MAX_USER_MCP_SERVERS = 10;
 
+/**
+ * Where every MCP OAuth sign-in returns, on the app's own origin. It is fixed because Sara's
+ * OAuth client metadata document lists it as the exact redirect URI.
+ */
+export const MCP_OAUTH_RETURN_PATH = "/chat?view=customize&category=Connectors";
+
 export interface UserMcpServerStatus {
   name: string;
   url: string;
