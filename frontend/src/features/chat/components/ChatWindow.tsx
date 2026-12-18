@@ -5723,10 +5723,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </span>
                   </button>
                 )}
-              {currentMessages.length > 0 && (
-                <button
-                  type="button"
-                  data-testid="chat-find-trigger"
+              {activeWorkspacePanel?.kind !== "roadmap" && (
+                <>
+                  {currentMessages.length > 0 && (
+                    <button
+                      type="button"
+                      data-testid="chat-find-trigger"
                   aria-label="Find in chat"
                   aria-pressed={isFindOpen}
                   title="Find in chat (⌘F)"
@@ -5863,6 +5865,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </div>
                   )}
                 </div>
+              )}
+                </>
               )}
               {/* Temporary Chat Toggle Button */}
               {isEmptyChat && (

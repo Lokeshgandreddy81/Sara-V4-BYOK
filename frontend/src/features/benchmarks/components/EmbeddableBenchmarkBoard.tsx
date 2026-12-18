@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import type { BenchmarkBoardWorkspacePanelPayload } from "@charan-interiors/contracts";
 import { BarChart3, Cpu, PanelRightOpen, Scale, Trophy } from "lucide-react";
+import { CreatorLogo } from "./ui/CreatorLogo";
 import { BENCHMARK_MODELS } from "./data/benchmarkModels";
 import { BENCHMARK_EVALUATIONS, type BenchmarkEvaluation } from "./data/benchmarkEvaluations";
 import type { AIModelBenchmark } from "./types";
@@ -123,10 +124,12 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
   if (!resolved.found) {
     return (
       <div
-        className={`rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 p-4 text-sm text-zinc-600 dark:text-zinc-400 ${className}`}
+        className={`rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#f7f8fa)] p-4 text-sm text-[var(--text-weak,#52525b)] ${className}`}
       >
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">{payload.title}</p>
-        <p className="mt-1 text-xs">
+        <p className="font-serif text-base font-medium text-[var(--text-strong,#161616)]">
+          {payload.title}
+        </p>
+        <p className="mt-1 text-xs text-[var(--text-muted,#666c75)]">
           No matching curated benchmark data found for view{" "}
           <code className="font-mono">{payload.view}</code>
           {payload.evaluationId ? ` (evaluation "${payload.evaluationId}")` : ""}.
@@ -136,21 +139,21 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
   }
 
   if (showInlinePreview) {
-    const modelPreviewNames = resolved.matchedModels.slice(0, 4).map((m) => m.name);
+    const previewModels = resolved.matchedModels.slice(0, 4);
     return (
       <div
-        className={`rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-4 shadow-sm ${className}`}
+        className={`rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#f7f8fa)] p-4 ${className}`}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-emerald-500">
               {renderViewIcon(payload.view)}
               <span>{resolved.viewLabel}</span>
             </div>
-            <h4 className="mt-0.5 truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h4 className="mt-1 line-clamp-2 font-serif text-[15px] font-medium leading-snug text-[var(--text-strong,#161616)]">
               {payload.title}
             </h4>
-            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs tabular-nums text-[var(--text-muted,#666c75)]">
               {payload.view === "comparator" && resolved.matchedModels.length > 0
                 ? `Comparing ${resolved.matchedModels.length} curated models`
                 : `${resolved.totalCatalogModels} curated models • ${resolved.totalEvaluations} evaluations`}
@@ -160,22 +163,42 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
             <button
               type="button"
               onClick={() => onOpenInPanel({ ...payload, placement: "panel" })}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-medium text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-inset,#eef0f4)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--accent-brand,#3794ff)] hover:text-[var(--accent-brand,#3794ff)]"
             >
               <PanelRightOpen className="h-3.5 w-3.5" />
               <span>Open board</span>
             </button>
           ) : null}
         </div>
-        {modelPreviewNames.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {modelPreviewNames.map((name) => (
-              <span
-                key={name}
-                className="inline-flex items-center rounded-md border border-zinc-200/90 dark:border-zinc-700/80 bg-zinc-50 dark:bg-zinc-800/80 px-2 py-0.5 text-xs text-zinc-700 dark:text-zinc-300"
+        {previewModels.length > 0 ? (
+          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-2">
+            {previewModels.map((model) => (
+              <div
+                key={model.id}
+                className="flex min-w-0 items-center gap-2.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-3 py-2"
               >
-                {name}
-              </span>
+                <CreatorLogo creator={model.creator} size={18} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-medium text-[var(--text-strong,#161616)]">
+                    {model.name}
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-2 text-[10.5px] tabular-nums text-[var(--text-muted,#666c75)]">
+                    <span>Idx {model.quality.intelligenceIndex?.toFixed(0) ?? "—"}</span>
+                    <span>·</span>
+                    <span>
+                      {model.pricingAvailable === false
+                        ? "N/A"
+                        : `$${model.pricing.blendedPricePer1M.toFixed(2)}/1M`}
+                    </span>
+                    <span>·</span>
+                    <span>
+                      {model.performance.outputSpeedTokensPerSec
+                        ? `${Math.round(model.performance.outputSpeedTokensPerSec.median)} t/s`
+                        : "—"}
+                    </span>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         ) : null}
@@ -218,42 +241,40 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
     }
   };
 
+  if (effectiveMode === "panel") {
+    return (
+      <div className={`flex h-full flex-col overflow-y-auto bg-[var(--surface-base,#ffffff)] ${className}`}>
+        {renderBoardBody()}
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/90 ${
-        effectiveMode === "panel"
-          ? "flex h-full flex-col overflow-hidden"
-          : "overflow-hidden shadow-sm"
-      } ${className}`}
+      className={`overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-sm ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#f7f8fa)] px-4 py-2.5">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-500">
             {renderViewIcon(payload.view)}
             <span>{resolved.viewLabel}</span>
           </div>
-          <h3 className="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <h3 className="truncate font-serif text-[15px] font-medium text-[var(--text-strong,#161616)]">
             {payload.title}
           </h3>
         </div>
-        {effectiveMode === "inline" && onOpenInPanel ? (
+        {onOpenInPanel ? (
           <button
             type="button"
             onClick={() => onOpenInPanel({ ...payload, placement: "panel" })}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#eef0f4)] px-3 py-1 text-xs font-medium text-[var(--text-strong,#161616)] transition-opacity hover:opacity-85"
           >
             <PanelRightOpen className="h-3.5 w-3.5" />
             <span>Open in side panel</span>
           </button>
         ) : null}
       </div>
-      <div
-        className={
-          effectiveMode === "panel"
-            ? "flex-1 overflow-y-auto p-4"
-            : "max-h-[540px] overflow-y-auto p-3"
-        }
-      >
+      <div className="max-h-[540px] overflow-y-auto p-3">
         {renderBoardBody()}
       </div>
     </div>

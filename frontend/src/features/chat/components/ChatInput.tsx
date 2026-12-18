@@ -3261,7 +3261,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               )}
 
               {/* Model selector dropdown */}
-              <div className="relative mr-auto min-w-0" ref={dropdownRef}>
+              <div className="relative mr-auto min-w-0 flex-1 max-w-full" ref={dropdownRef}>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -3312,10 +3312,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   aria-expanded={isModelDropdownOpen}
                   aria-label={`Select model. Current model: ${currentModelName}`}
                   title={currentModelName}
-                  className={`h-[28px] min-w-0 flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
+                  className={`h-[28px] min-w-0 max-w-full flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
                     chapterContextLabel
-                      ? "max-w-[min(56vw,360px)]"
-                      : "max-w-[min(44vw,360px)] max-lg:max-w-[min(28vw,180px)] max-[340px]:max-w-[64px]"
+                      ? "max-w-[min(100%,360px)]"
+                      : "max-w-[min(100%,360px)] max-[340px]:max-w-[64px]"
                   } ${
                     isModelDropdownOpen
                       ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)] shadow-none"

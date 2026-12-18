@@ -354,7 +354,30 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
   );
 
   const [zoomScale, setZoomScale] = useState<number>(1.0);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const hasManualZoomRef = useRef(false);
   const [filterStatus, setFilterStatus] = useState<"all" | NodeStatus>("all");
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const updateFit = () => {
+      if (hasManualZoomRef.current) return;
+      const w = el.clientWidth;
+      if (w <= 0) return;
+      const targetWidth = 1280;
+      if (w < targetWidth) {
+        const fit = Math.max(0.35, Math.min(1, Number(((w - 16) / targetWidth).toFixed(2))));
+        setZoomScale(fit);
+      } else {
+        setZoomScale(1.0);
+      }
+    };
+    updateFit();
+    const ro = new ResizeObserver(updateFit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [selectedTopic, setSelectedTopic] = useState<LayoutTopic | null>(null);
   const [isExploreOpen, setIsExploreOpen] = useState(false);
   const noteKey = `canvas:${docKey}`;
@@ -532,6 +555,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
     >
       {/* Pure Native Scrollable Roadmap Viewport */}
       <div
+        ref={viewportRef}
         className="flex-1 w-full h-full overflow-y-auto overflow-x-auto min-h-0 bg-[var(--surface-base)] no-native-scrollbar no-scrollbar"
         onClick={() => setSelectedTopic(null)}
       >
@@ -850,10 +874,11 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
       >
         <button
           type="button"
-          disabled={zoomScale <= 0.6}
+          disabled={zoomScale <= 0.35}
           onClick={(e) => {
             e.stopPropagation();
-            setZoomScale((z) => Math.max(0.6, Number((z - 0.1).toFixed(1))));
+            hasManualZoomRef.current = true;
+            setZoomScale((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))));
           }}
           className="w-7 h-7 flex items-center justify-center rounded-full text-[12px] text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200 disabled:opacity-40 transition-colors cursor-pointer font-mono border-0"
           aria-label="Zoom out"
@@ -864,7 +889,16 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            setZoomScale(1.0);
+            hasManualZoomRef.current = false;
+            const targetWidth = layout.containerWidth || 1280;
+            const w = viewportRef.current?.clientWidth ?? targetWidth;
+            if (w > 0 && w < targetWidth) {
+              setZoomScale(
+                Math.max(0.35, Math.min(1, Number(((w - 16) / targetWidth).toFixed(2))))
+              );
+            } else {
+              setZoomScale(1.0);
+            }
           }}
           className="px-2 py-1 text-[11px] text-neutral-700 hover:text-neutral-900 hover:bg-neutral-200 rounded-full transition-colors cursor-pointer font-mono tabular-nums border-0"
           aria-label="Reset zoom"
@@ -876,7 +910,8 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
           disabled={zoomScale >= 1.5}
           onClick={(e) => {
             e.stopPropagation();
-            setZoomScale((z) => Math.min(1.5, Number((z + 0.1).toFixed(1))));
+            hasManualZoomRef.current = true;
+            setZoomScale((z) => Math.min(1.5, Number((z + 0.1).toFixed(2))));
           }}
           className="w-7 h-7 flex items-center justify-center rounded-full text-[12px] text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200 disabled:opacity-40 transition-colors cursor-pointer font-mono border-0"
           aria-label="Zoom in"

@@ -1,7 +1,10 @@
 import React, { useCallback, useMemo } from "react";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useRoadmapProgressController } from "../../../components/RoadmapIdContext";
+import {
+  useRoadmapCompactPanel,
+  useRoadmapProgressController,
+} from "../../../components/RoadmapIdContext";
 import { RoadmapPathLensBar, useRoadmapPathLens } from "../../../components/RoadmapPathLensBar";
 import { RoadmapSplitLayout } from "../../../components/RoadmapSplitLayout";
 import { useRoadmapOutline } from "../../../components/RoadmapStageJumpControl";
@@ -319,6 +322,7 @@ export const RoleRoadmapPage: React.FC<RoleRoadmapPageProps> = ({
   onSelectRoadmap,
 }) => {
   const navigate = useNavigate();
+  const isCompactPanel = useRoadmapCompactPanel();
   const topics = useMemo(() => flattenTreeSectionsToTopics(sections), [sections]);
   const controller = useRoadmapProgressController(roadmapId, title, topics);
 
@@ -352,29 +356,39 @@ export const RoleRoadmapPage: React.FC<RoleRoadmapPageProps> = ({
 
   return (
     <RoadmapSplitLayout inspector={inspectorProps} className="text-neutral-900">
-      <RoadmapStickyHeader
-        title={title}
-        backLabel={backLabel}
-        onBack={handleBack}
-        categoryLabel="Role"
-        summary={controller.summary}
-        outline={outline}
-      />
-
-      <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 pb-24 pt-10 sm:pt-14">
-        <div className="flex flex-col items-center justify-center gap-5">
-          <h1 className="w-full text-center font-serif text-4xl font-medium leading-tight tracking-tight text-neutral-950 sm:text-5xl">
-            {title}
-          </h1>
-          <RoadmapMarkerLegend markers={markers} />
-        </div>
-
-        <RoadmapRelatedLinksSection
-          title="Related Roadmaps"
-          links={relatedRoadmaps}
-          onSelectRoadmap={handleSelectRoadmap}
-          placement="header"
+      {!isCompactPanel && (
+        <RoadmapStickyHeader
+          title={title}
+          backLabel={backLabel}
+          onBack={handleBack}
+          categoryLabel="Role"
+          summary={controller.summary}
+          outline={outline}
         />
+      )}
+
+      <div
+        className={`mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 ${
+          isCompactPanel ? "pb-16 pt-3" : "pb-24 pt-10 sm:pt-14"
+        }`}
+      >
+        {!isCompactPanel && (
+          <>
+            <div className="flex flex-col items-center justify-center gap-5">
+              <h1 className="w-full text-center font-serif text-4xl font-medium leading-tight tracking-tight text-neutral-950 sm:text-5xl">
+                {title}
+              </h1>
+              <RoadmapMarkerLegend markers={markers} />
+            </div>
+
+            <RoadmapRelatedLinksSection
+              title="Related Roadmaps"
+              links={relatedRoadmaps}
+              onSelectRoadmap={handleSelectRoadmap}
+              placement="header"
+            />
+          </>
+        )}
 
         <RoadmapPathLensBar
           lens={pathLens.lens}

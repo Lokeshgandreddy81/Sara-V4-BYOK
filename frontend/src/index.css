@@ -4096,14 +4096,28 @@ select:focus-visible,
   transition: none !important;
 }
 
+[data-code-syntax="dark"] .assistant-code-block,
 [data-code-syntax="dark"] pre:not([data-keep-theme="true"]) {
   background-color: #0d1117 !important;
   color: #e6edf3 !important;
 }
 
+[data-code-syntax="dark"] .assistant-code-toolbar {
+  background-color: #161b22 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  color: #8b949e !important;
+}
+
+[data-code-syntax="light"] .assistant-code-block,
 [data-code-syntax="light"] pre:not([data-keep-theme="true"]) {
   background-color: #f6f8fa !important;
   color: #1f2328 !important;
+}
+
+[data-code-syntax="light"] .assistant-code-toolbar {
+  background-color: #eaeef2 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+  color: #57606a !important;
 }
 
 [data-show-timestamps="true"] [data-message-timestamp="true"],
@@ -4112,16 +4126,34 @@ select:focus-visible,
 }
 
 @media (min-width: 768px) {
-  [data-sidebar-mode="auto-hide"] [data-testid="chat-sidebar"]:not(:hover):not(:focus-within) {
-    width: 12px !important;
-    min-width: 12px !important;
-    max-width: 12px !important;
-    overflow: hidden !important;
-    opacity: 0.25;
+  [data-sidebar-mode="auto-hide"] [data-testid="chat-sidebar"] {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 46px;
+    z-index: 45;
+    border-right: 1px solid var(--border-weak, rgba(255, 255, 255, 0.1)) !important;
+    box-shadow: 12px 0 32px -12px rgba(0, 0, 0, 0.35);
+    transform: translateX(calc(-100% - 46px));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms ease;
+  }
+
+  [data-sidebar-mode="auto-hide"] [data-testid="primary-navigation-rail"]:hover + [data-testid="chat-sidebar"],
+  [data-sidebar-mode="auto-hide"] [data-testid="primary-navigation-rail"]:focus-within + [data-testid="chat-sidebar"],
+  [data-sidebar-mode="auto-hide"] [data-testid="chat-sidebar"]:hover,
+  [data-sidebar-mode="auto-hide"] [data-testid="chat-sidebar"]:focus-within {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 
 [data-zen-mode="true"] [data-testid="chat-sidebar"],
+[data-zen-mode="true"] [data-testid="chat-session-telemetry"],
 [data-zen-mode="true"] [data-testid="composer-footer-hints"] {
   display: none !important;
 }

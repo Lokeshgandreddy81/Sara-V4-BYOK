@@ -21,23 +21,28 @@ const RoadmapNavigateToChatContext = createContext<((prompt?: string) => void) |
   undefined
 );
 const RoadmapEmbeddedContext = createContext<boolean>(false);
+const RoadmapCompactPanelContext = createContext<boolean>(false);
 
 export const RoadmapIdProvider: React.FC<{
   roadmapId?: string;
   initialTopicId?: string;
   isEmbedded?: boolean;
+  isCompactPanel?: boolean;
   onNavigateToChat?: (prompt?: string) => void;
   children: React.ReactNode;
-}> = ({ roadmapId, initialTopicId, isEmbedded, onNavigateToChat, children }) => {
+}> = ({ roadmapId, initialTopicId, isEmbedded, isCompactPanel, onNavigateToChat, children }) => {
   const inheritedOnNavigate = useContext(RoadmapNavigateToChatContext);
   const inheritedEmbedded = useContext(RoadmapEmbeddedContext);
+  const inheritedCompactPanel = useContext(RoadmapCompactPanelContext);
   return (
     <RoadmapIdContext.Provider value={roadmapId}>
       <RoadmapInitialTopicContext.Provider value={initialTopicId}>
         <RoadmapEmbeddedContext.Provider value={isEmbedded ?? inheritedEmbedded}>
-          <RoadmapNavigateToChatContext.Provider value={onNavigateToChat ?? inheritedOnNavigate}>
-            {children}
-          </RoadmapNavigateToChatContext.Provider>
+          <RoadmapCompactPanelContext.Provider value={isCompactPanel ?? inheritedCompactPanel}>
+            <RoadmapNavigateToChatContext.Provider value={onNavigateToChat ?? inheritedOnNavigate}>
+              {children}
+            </RoadmapNavigateToChatContext.Provider>
+          </RoadmapCompactPanelContext.Provider>
         </RoadmapEmbeddedContext.Provider>
       </RoadmapInitialTopicContext.Provider>
     </RoadmapIdContext.Provider>
@@ -55,6 +60,10 @@ export function useRoadmapChatNavigation(): ((prompt?: string) => void) | undefi
 
 export function useRoadmapEmbedded(): boolean {
   return useContext(RoadmapEmbeddedContext);
+}
+
+export function useRoadmapCompactPanel(): boolean {
+  return useContext(RoadmapCompactPanelContext);
 }
 
 export interface RoadmapProgressController {

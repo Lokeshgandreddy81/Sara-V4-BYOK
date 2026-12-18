@@ -241,6 +241,10 @@ function resolveRoadmapBlock(input: Record<string, unknown>): EmbedKnowledgeBloc
       knowledgeBlock: parsed.data,
       resolvedNodeCount: matchedTuples.length,
       roadmapTitle: roadmap.title,
+      guidance:
+        parsed.data.placement === "panel"
+          ? "The interactive roadmap block is now open in the right-side panel. Do NOT dump the full node list/table in chat—tell the user to check the right-side panel and give only a brief 2-3 sentence summary or starting tip."
+          : "The interactive roadmap block is rendered inline in chat. Do NOT repeat all nodes in a redundant table—add only a brief 2-3 sentence summary.",
       sampleNodes: matchedTuples.slice(0, 8).map(([nodeId, nodeTitle, stageContext]) => ({
         nodeId,
         nodeTitle,
@@ -401,6 +405,10 @@ function resolveBenchmarkBoard(input: Record<string, unknown>): EmbedKnowledgeBl
       knowledgeBlock: parsed.data,
       totalModels: snapshot.models.length,
       totalEvaluations: snapshot.evaluations.length,
+      guidance:
+        parsed.data.placement === "panel"
+          ? "The full interactive benchmark board/comparison is now open in the right-side panel. Do NOT repeat the full comparison table or metric matrix in chat—tell the user to check the right-side panel for the complete comparison and share only 2-3 concise takeaways."
+          : "The interactive benchmark card/chart is rendered inline in chat. Do NOT repeat a full markdown table of all metrics—point the user to the interactive view and share only 2-3 concise takeaways.",
     }),
   };
 }

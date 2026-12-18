@@ -59,17 +59,17 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
 
   return (
     <section
-      className="rounded-none border border-neutral-200 bg-neutral-50/80 px-6 py-7 sm:px-8 sm:py-8"
+      className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#f7f8fa)] p-4 sm:p-6"
       aria-label="Workload cost estimate"
     >
-      <div className="mb-8 flex flex-col gap-6">
+      <div className="mb-5 flex flex-col gap-4">
         <div className="min-w-0">
-          <h3 className="font-serif text-xl font-normal tracking-tight text-neutral-950 sm:text-2xl">
+          <h3 className="font-serif text-lg font-normal tracking-tight text-[var(--text-strong,#161616)] sm:text-xl">
             Estimate your workload
           </h3>
         </div>
-        <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3">
-          <label className="flex min-w-0 flex-col gap-2 text-sm font-medium text-neutral-700">
+        <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-3">
+          <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-[var(--text-weak,#52525b)]">
             <span>Uncached input tokens</span>
             <input
               type="number"
@@ -77,10 +77,10 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
               step={10_000}
               value={inputTokens}
               onChange={(event) => setInputTokens(Math.max(0, Number(event.target.value) || 0))}
-              className="h-12 w-full rounded-none bg-white px-4 font-mono text-base tabular-nums text-neutral-900 outline-none ring-1 ring-neutral-300 focus-visible:ring-2 focus-visible:ring-neutral-700"
+              className="h-10 w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 font-mono text-sm tabular-nums text-[var(--text-strong,#161616)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand,#3794ff)]"
             />
           </label>
-          <label className="flex min-w-0 flex-col gap-2 text-sm font-medium text-neutral-700">
+          <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-[var(--text-weak,#52525b)]">
             <span>Cached input tokens</span>
             <input
               type="number"
@@ -90,10 +90,10 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
               onChange={(event) =>
                 setCachedInputTokens(Math.max(0, Number(event.target.value) || 0))
               }
-              className="h-12 w-full rounded-none bg-white px-4 font-mono text-base tabular-nums text-neutral-900 outline-none ring-1 ring-neutral-300 focus-visible:ring-2 focus-visible:ring-neutral-700"
+              className="h-10 w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 font-mono text-sm tabular-nums text-[var(--text-strong,#161616)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand,#3794ff)]"
             />
           </label>
-          <label className="flex min-w-0 flex-col gap-2 text-sm font-medium text-neutral-700">
+          <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-[var(--text-weak,#52525b)]">
             <span>Output + reasoning tokens</span>
             <input
               type="number"
@@ -101,12 +101,12 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
               step={5_000}
               value={outputTokens}
               onChange={(event) => setOutputTokens(Math.max(0, Number(event.target.value) || 0))}
-              className="h-12 w-full rounded-none bg-white px-4 font-mono text-base tabular-nums text-neutral-900 outline-none ring-1 ring-neutral-300 focus-visible:ring-2 focus-visible:ring-neutral-700"
+              className="h-10 w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 font-mono text-sm tabular-nums text-[var(--text-strong,#161616)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand,#3794ff)]"
             />
           </label>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-3">
         {models.map((model) => {
           const estimate = estimateWorkloadCost(
             model,
@@ -117,15 +117,15 @@ export const WorkloadCostEstimator: React.FC<WorkloadCostEstimatorProps> = ({ mo
           return (
             <div
               key={model.id}
-              className="min-h-32 min-w-0 rounded-none border border-neutral-200 bg-white px-5 py-5 sm:px-6"
+              className="min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-4 py-4"
             >
-              <div className="truncate text-base font-medium text-neutral-800" title={model.name}>
+              <div className="truncate text-sm font-medium text-[var(--text-strong,#161616)]" title={model.name}>
                 {model.name}
               </div>
-              <div className="mt-3 font-mono text-2xl font-semibold tabular-nums text-neutral-950">
+              <div className="mt-2 font-mono text-2xl font-semibold tabular-nums text-[var(--text-strong,#161616)]">
                 {estimate === null ? "Unavailable" : formatUsd(estimate.total)}
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums text-neutral-600">
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums text-[var(--text-muted,#666c75)]">
                 {estimate !== null ? (
                   <>
                     <span>{formatUsd(estimate.input)} input</span>

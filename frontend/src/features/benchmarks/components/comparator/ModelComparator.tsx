@@ -467,9 +467,9 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
           {/* Primary models: grid layout perfectly matching comparison columns */}
           <div className="w-full overflow-x-auto no-scrollbar pb-2">
             <div
-              className="grid gap-3 sm:gap-5 max-w-4xl mx-auto mt-4 sm:mt-6"
+              className="grid gap-3 sm:gap-4 max-w-4xl mx-auto mt-3 sm:mt-4"
               style={{
-                gridTemplateColumns: `repeat(${selectedModels.length}, minmax(${selectedModels.length > 2 ? "140px" : "120px"}, 1fr))`,
+                gridTemplateColumns: `repeat(auto-fit, minmax(${selectedModels.length > 2 ? "150px" : "165px"}, 1fr))`,
               }}
             >
               {activeModels.map(({ model, slot }, idx) => {
@@ -477,10 +477,10 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 return (
                   <div
                     key={`${slot}-${model.id}`}
-                    className="group relative flex min-h-[208px] flex-col items-center justify-center gap-3 rounded-none bg-[var(--surface-raised,#fafafa)] p-5 text-center transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] select-none"
+                    className="group relative flex min-h-[188px] flex-col items-center justify-center gap-2.5 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-4 text-center transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] select-none"
                   >
-                    <CreatorLogo creator={model.creator} size={48} />
-                    <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-none bg-[var(--surface-inset,#f2f2f2)] px-2 text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)] tabular-nums">
+                    <CreatorLogo creator={model.creator} size={40} />
+                    <span className="absolute left-3 top-3 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 text-[10px] font-semibold text-[var(--text-weak,#5c5c5c)] tabular-nums">
                       {slot}
                     </span>
 

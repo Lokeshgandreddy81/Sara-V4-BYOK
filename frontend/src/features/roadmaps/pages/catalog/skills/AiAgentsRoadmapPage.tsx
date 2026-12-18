@@ -1,7 +1,10 @@
 import React, { useCallback, useMemo } from "react";
 import { ExternalLink } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useRoadmapProgressController } from "../../../components/RoadmapIdContext";
+import {
+  useRoadmapCompactPanel,
+  useRoadmapProgressController,
+} from "../../../components/RoadmapIdContext";
 import { RoadmapPathLensBar, useRoadmapPathLens } from "../../../components/RoadmapPathLensBar";
 import { RoadmapSplitLayout } from "../../../components/RoadmapSplitLayout";
 import { useRoadmapOutline } from "../../../components/RoadmapStageJumpControl";
@@ -304,6 +307,7 @@ export const SkillRoadmapPage: React.FC<SkillRoadmapPageProps> = ({
   onSelectRoadmap,
 }) => {
   const navigate = useNavigate();
+  const isCompactPanel = useRoadmapCompactPanel();
   const topics = useMemo(() => flattenTreeSectionsToTopics(sections), [sections]);
   const controller = useRoadmapProgressController(roadmapId, title, topics);
 
@@ -337,56 +341,66 @@ export const SkillRoadmapPage: React.FC<SkillRoadmapPageProps> = ({
 
   return (
     <RoadmapSplitLayout inspector={inspectorProps} className="text-neutral-900">
-      <RoadmapStickyHeader
-        title={title}
-        backLabel={backLabel}
-        onBack={handleBack}
-        categoryLabel="Skill Track"
-        summary={controller.summary}
-        outline={outline}
-      />
-
-      <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 pb-24 pt-10 sm:pt-14">
-        <div className="flex flex-col items-center justify-center gap-5">
-          <h1 className="w-full text-center font-serif text-4xl font-medium leading-tight tracking-tight text-neutral-950 sm:text-5xl">
-            {title}
-          </h1>
-          {description ? (
-            <p className="max-w-xl text-center text-[13.5px] leading-6 text-neutral-500">
-              {description}
-            </p>
-          ) : null}
-          <RoadmapMarkerLegend markers={markers} />
-        </div>
-
-        <RoadmapRelatedLinksSection
-          title="Related Roadmaps"
-          links={relatedRoadmaps}
-          onSelectRoadmap={handleSelectRoadmap}
-          placement="header"
+      {!isCompactPanel && (
+        <RoadmapStickyHeader
+          title={title}
+          backLabel={backLabel}
+          onBack={handleBack}
+          categoryLabel="Skill Track"
+          summary={controller.summary}
+          outline={outline}
         />
+      )}
 
-        {resources?.length ? (
-          <section className="mt-6 border-t border-neutral-100 pt-6">
-            <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              {resourcesTitle}
-            </h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {resources.map((resource) => (
-                <a
-                  key={resource.url}
-                  href={resource.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[12px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
-                >
-                  <span>{resource.label}</span>
-                  <ExternalLink size={11} className="shrink-0 text-neutral-400" />
-                </a>
-              ))}
+      <div
+        className={`mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 ${
+          isCompactPanel ? "pb-16 pt-3" : "pb-24 pt-10 sm:pt-14"
+        }`}
+      >
+        {!isCompactPanel && (
+          <>
+            <div className="flex flex-col items-center justify-center gap-5">
+              <h1 className="w-full text-center font-serif text-4xl font-medium leading-tight tracking-tight text-neutral-950 sm:text-5xl">
+                {title}
+              </h1>
+              {description ? (
+                <p className="max-w-xl text-center text-[13.5px] leading-6 text-neutral-500">
+                  {description}
+                </p>
+              ) : null}
+              <RoadmapMarkerLegend markers={markers} />
             </div>
-          </section>
-        ) : null}
+
+            <RoadmapRelatedLinksSection
+              title="Related Roadmaps"
+              links={relatedRoadmaps}
+              onSelectRoadmap={handleSelectRoadmap}
+              placement="header"
+            />
+
+            {resources?.length ? (
+              <section className="mt-6 border-t border-neutral-100 pt-6">
+                <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                  {resourcesTitle}
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {resources.map((resource) => (
+                    <a
+                      key={resource.url}
+                      href={resource.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[12px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50"
+                    >
+                      <span>{resource.label}</span>
+                      <ExternalLink size={11} className="shrink-0 text-neutral-400" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </>
+        )}
 
         <RoadmapPathLensBar
           lens={pathLens.lens}

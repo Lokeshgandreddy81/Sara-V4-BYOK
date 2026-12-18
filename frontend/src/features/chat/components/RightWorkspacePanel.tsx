@@ -191,18 +191,37 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
   const renderPanelContent = (): React.ReactNode => {
     switch (payload.kind) {
       case "roadmap":
+        return (
+          <section
+            data-testid="roadmap-workspace-panel"
+            className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
+          >
+            <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-2.5">
+              <h2 className="m-0 truncate font-serif text-[17px] font-medium">{panelTitle}</h2>
+              <button
+                type="button"
+                aria-label="Close workspace panel"
+                onClick={onClose}
+                className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#737373)] hover:bg-[var(--surface-raised,#f5f5f5)] hover:text-[var(--text-strong,#161616)]"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            </header>
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <WorkspaceRoadmapPanel payload={payload} onNodeAction={onRoadmapNodeAction} />
+            </div>
+          </section>
+        );
       case "roadmap_nodes":
         return (
           <section
-            data-testid={
-              payload.kind === "roadmap" ? "roadmap-workspace-panel" : "roadmap-nodes-panel"
-            }
+            data-testid="roadmap-nodes-panel"
             className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
           >
             <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3">
               <div className="min-w-0">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  {payload.kind === "roadmap" ? "Interactive Roadmap" : "Focused Learning Path"}
+                  Focused Learning Path
                 </div>
                 <h2 className="m-0 truncate font-serif text-[16px] font-medium">{panelTitle}</h2>
               </div>
@@ -305,7 +324,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
                 <X size={15} aria-hidden="true" />
               </button>
             </header>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <EmbeddableRoadmapBlock
                 payload={payload}
                 mode="panel"
@@ -331,7 +350,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
                 <X size={15} aria-hidden="true" />
               </button>
             </header>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <EmbeddableBenchmarkBoard payload={payload} mode="panel" />
             </div>
           </section>
@@ -354,7 +373,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
         style={{
           width: viewportWidth !== undefined && viewportWidth < 768 ? "100%" : `${width}px`,
         }}
-        className="fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-full shrink-0 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] shadow-xl transition-transform duration-200 md:static md:inset-auto md:z-auto md:max-w-[65vw] md:shadow-none"
+        className="fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-full shrink-0 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] shadow-xl transition-transform duration-200 md:relative md:inset-auto md:z-auto md:max-w-[65vw] md:shadow-none"
       >
         {/* Desktop (>= md) draggable vertical resize handle */}
         <div
@@ -368,10 +387,17 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
           data-testid="right-workspace-panel-resizer"
           onPointerDown={handleResizePointerDown}
           onKeyDown={handleResizeKeyDown}
-          className={`group absolute top-0 bottom-0 -left-1 z-20 hidden w-2 cursor-col-resize select-none md:block ${
+          onDoubleClick={() => {
+            const next = width < effectiveMaxWidth - 40 ? effectiveMaxWidth : clampWorkspacePanelWidth(initialWidth, { minWidth, maxWidth, viewportWidth });
+            latestWidthRef.current = next;
+            setWidth(next);
+            persistWorkspacePanelWidth(next);
+          }}
+          title="Drag left or right to resize (double-click to expand/reset)"
+          className={`group absolute top-0 bottom-0 -left-1.5 z-20 hidden w-3 touch-none cursor-col-resize select-none md:block after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:transition-colors ${
             isResizing
-              ? "bg-[var(--text-strong,#161616)]/20"
-              : "hover:bg-[var(--text-strong,#161616)]/12"
+              ? "bg-[var(--accent-brand,#3794ff)]/15 after:bg-[var(--accent-brand,#3794ff)]"
+              : "hover:bg-[var(--accent-brand,#3794ff)]/10 group-hover:after:bg-[var(--accent-brand,#3794ff)] hover:after:bg-[var(--accent-brand,#3794ff)]"
           }`}
         />
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">

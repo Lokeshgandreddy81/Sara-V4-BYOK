@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import type {
   RoadmapNodesWorkspacePanelPayload,
   RoadmapWorkspacePanelPayload,
@@ -9,14 +9,14 @@ import {
   Code2,
   GitBranch,
   Layers,
-  List,
-  Map as MapIcon,
   Stethoscope,
 } from "lucide-react";
 import { ROADMAP_CATALOG } from "../data/roadmapCatalog";
 import { getCatalogRoadmapChapters } from "../data/catalogRoadmaps";
 import roadmapConceptIndexRaw from "../data/roadmapConceptIndex.json";
+import { ROADMAP_PAGES } from "../pages/catalog/index";
 import { RoadmapCanvas } from "./RoadmapCanvas";
+import { RoadmapIdProvider } from "./RoadmapIdContext";
 import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "./EmbeddableRoadmapBlock";
 
 export type WorkspaceRoadmapPayload =
@@ -216,13 +216,14 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
   className = "",
 }) => {
   const resolved = useMemo(() => resolveWorkspaceRoadmapPayload(payload), [payload]);
-  const [viewMode, setViewMode] = useState<"canvas" | "outline">("canvas");
+  const [activeRoadmapId, setActiveRoadmapId] = useState<string>(resolved.roadmapId);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
     resolved.focusNodeId ?? resolved.nodes[0]?.nodeId ?? null
   );
   const [guidesByNodeId, setGuidesByNodeId] = useState<Record<string, NodeGuideJsonEntry>>({});
 
   useEffect(() => {
+    setActiveRoadmapId(resolved.roadmapId);
     setSelectedNodeId(resolved.focusNodeId ?? resolved.nodes[0]?.nodeId ?? null);
   }, [resolved.focusNodeId, resolved.roadmapId, payload.kind]);
 
@@ -281,12 +282,12 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
   if (!resolved.found) {
     return (
       <div
-        className={`rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 p-4 text-sm text-zinc-600 dark:text-zinc-400 ${className}`}
+        className={`rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#f7f8fa)] p-4 text-sm text-[var(--text-weak,#52525b)] ${className}`}
       >
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">
+        <p className="font-serif text-base font-medium text-[var(--text-strong,#161616)]">
           {payload.title ?? "Roadmap View"}
         </p>
-        <p className="mt-1 text-xs">
+        <p className="mt-1 text-xs text-[var(--text-muted,#666c75)]">
           No matching roadmap topics were found in Sara&apos;s curated Roadmaps catalog.
         </p>
       </div>
@@ -295,50 +296,45 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
 
   // Full interactive roadmap canvas view (kind === "roadmap")
   if (payload.kind === "roadmap") {
+    const CustomRoadmapPage = ROADMAP_PAGES[activeRoadmapId];
+
+    if (CustomRoadmapPage) {
+      return (
+        <div
+          data-roadmap-detail-open="true"
+          className={`relative h-full min-h-0 w-full flex-1 overflow-y-auto overscroll-contain bg-[var(--surface-base,#ffffff)] font-sans text-[var(--text-strong,#161616)] ${className}`}
+        >
+          <Suspense
+            fallback={
+              <div className="flex h-full items-center justify-center p-6 text-xs text-[var(--text-muted,#666c75)]">
+                Loading {resolved.roadmapTitle} roadmap...
+              </div>
+            }
+          >
+            <RoadmapIdProvider
+              roadmapId={activeRoadmapId}
+              initialTopicId={resolved.focusNodeId}
+              isEmbedded={true}
+              isCompactPanel={true}
+            >
+              <CustomRoadmapPage
+                onBack={() => undefined}
+                onSelectRoadmap={(nextId) => setActiveRoadmapId(nextId)}
+              />
+            </RoadmapIdProvider>
+          </Suspense>
+        </div>
+      );
+    }
+
     const activeGuide = activeSelectedNode
       ? guidesByNodeId[activeSelectedNode.nodeId]?.description
       : undefined;
 
     return (
-      <div className={`flex h-full min-h-0 flex-col ${className}`}>
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2">
-          <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted,#737373)]">
-            <span className="font-medium text-[var(--text-strong,#161616)]">
-              {resolved.roadmapTitle}
-            </span>
-            <span>•</span>
-            <span className="tabular-nums">{resolved.nodes.length} topics</span>
-          </div>
-          <div className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] p-0.5 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setViewMode("canvas")}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors ${
-                viewMode === "canvas"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
-              }`}
-            >
-              <MapIcon className="h-3 w-3" />
-              <span>Canvas</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("outline")}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors ${
-                viewMode === "outline"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
-              }`}
-            >
-              <List className="h-3 w-3" />
-              <span>Topics</span>
-            </button>
-          </div>
-        </div>
-
+      <div className={`flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] ${className}`}>
         <div className="relative min-h-0 flex-1 overflow-hidden">
-          {viewMode === "canvas" && chapters.length > 0 ? (
+          {chapters.length > 0 ? (
             <RoadmapCanvas
               isOpen={true}
               onClose={() => undefined}
@@ -359,46 +355,21 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
               mode="docked"
               showExploreButton={false}
             />
-          ) : (
-            <div className="h-full overflow-y-auto px-4 py-3 space-y-2">
-              {resolved.nodes.map((node) => {
-                const isSelected = activeSelectedNode?.nodeId === node.nodeId;
-                return (
-                  <button
-                    key={node.nodeId}
-                    type="button"
-                    onClick={() => setSelectedNodeId(node.nodeId)}
-                    className={`w-full text-left rounded-lg border px-3 py-2 transition-colors ${
-                      isSelected
-                        ? "border-indigo-400 bg-indigo-50/70 dark:border-indigo-500/70 dark:bg-indigo-950/40"
-                        : "border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/60 hover:border-zinc-300 dark:hover:border-zinc-700"
-                    }`}
-                  >
-                    <div className="text-[10px] font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                      {node.stageContext}
-                    </div>
-                    <div className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                      {node.nodeTitle}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          ) : null}
         </div>
 
         {activeSelectedNode && onNodeAction ? (
-          <div className="shrink-0 border-t border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-4 py-3 dark:bg-zinc-900/80">
+          <div className="shrink-0 border-t border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#f7f8fa)] px-4 py-3">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-brand,#3794ff)]">
                   {activeSelectedNode.stageContext}
                 </div>
-                <div className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <div className="truncate text-xs font-semibold text-[var(--text-strong,#161616)]">
                   {activeSelectedNode.nodeTitle}
                 </div>
                 {activeGuide ? (
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[var(--text-weak,#52525b)]">
                     {activeGuide}
                   </p>
                 ) : null}
@@ -410,7 +381,7 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
                   key={action}
                   type="button"
                   onClick={() => onNodeAction(action, activeSelectedNode)}
-                  className="inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#eef0f4)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--accent-brand,#3794ff)] hover:text-[var(--accent-brand,#3794ff)]"
                 >
                   <Icon className="h-3 w-3" />
                   <span>{label}</span>
@@ -425,18 +396,18 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
 
   // Focused prerequisite -> unlock node slice (kind === "roadmap_nodes")
   return (
-    <div className={`flex h-full min-h-0 flex-col ${className}`}>
+    <div className={`flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] ${className}`}>
       <div className="shrink-0 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2.5">
-        <div className="flex items-center gap-1.5 text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--accent-brand,#3794ff)]">
           <GitBranch className="h-3.5 w-3.5" />
           <span>{resolved.roadmapTitle}</span>
-          <span className="text-zinc-300 dark:text-zinc-700">•</span>
+          <span className="text-[var(--text-muted,#666c75)]">•</span>
           <span className="tabular-nums">
             {resolved.nodes.length} {resolved.nodes.length === 1 ? "node" : "nodes"}
           </span>
         </div>
         {payload.reason ? (
-          <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-1 text-xs leading-relaxed text-[var(--text-weak,#52525b)]">
             {payload.reason}
           </p>
         ) : null}
@@ -470,20 +441,20 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
                   }}
                   className={`cursor-pointer rounded-xl border p-3 transition-colors ${
                     isSelected
-                      ? "border-indigo-400 bg-indigo-50/50 dark:border-indigo-500/70 dark:bg-indigo-950/30"
-                      : "border-zinc-200/85 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/60 hover:border-zinc-300 dark:hover:border-zinc-700"
+                      ? "border-[var(--accent-brand,#3794ff)] bg-[var(--surface-inset,#eef0f4)]"
+                      : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#f7f8fa)] hover:bg-[var(--surface-inset,#eef0f4)]"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[10px] font-semibold text-white tabular-nums dark:bg-zinc-100 dark:text-zinc-900">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--text-strong,#161616)] text-[10px] font-semibold tabular-nums text-[var(--surface-base,#ffffff)]">
                         {index + 1}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted,#666c75)]">
                           {node.stageContext} · {stepRole}
                         </div>
-                        <h4 className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        <h4 className="truncate text-xs font-semibold text-[var(--text-strong,#161616)]">
                           {node.nodeTitle}
                         </h4>
                       </div>
@@ -491,7 +462,7 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
                   </div>
 
                   {guideSummary ? (
-                    <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-[var(--text-weak,#52525b)]">
                       {guideSummary}
                     </p>
                   ) : null}
@@ -506,7 +477,7 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
                             e.stopPropagation();
                             onNodeAction(action, node);
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--accent-brand,#3794ff)] hover:text-[var(--accent-brand,#3794ff)]"
                         >
                           <Icon className="h-3 w-3" />
                           <span>{label}</span>
@@ -517,7 +488,7 @@ export const WorkspaceRoadmapPanel: React.FC<WorkspaceRoadmapPanelProps> = ({
                 </div>
 
                 {index < resolved.nodes.length - 1 ? (
-                  <div className="flex justify-center py-0.5 text-zinc-300 dark:text-zinc-700">
+                  <div className="flex justify-center py-0.5 text-[var(--text-muted,#666c75)]">
                     <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
                 ) : null}
