@@ -232,12 +232,54 @@ export function computeBudgetBurnForecast(
 
 export class UsageBudgetRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
   }
 
+  private ensureTables(): Promise<void> {
+    if (!this.tableReady) {
+      this.tableReady = (async () => {
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS usage_events (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             source TEXT NOT NULL DEFAULT 'chat' CHECK(source IN ('chat', 'scheduled', 'plugin')),
+             model_id TEXT NOT NULL,
+             provider_id TEXT NOT NULL,
+             input_tokens INTEGER NOT NULL DEFAULT 0,
+             output_tokens INTEGER NOT NULL DEFAULT 0,
+             estimated_cost_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+             conversation_id TEXT,
+             created_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE INDEX IF NOT EXISTS idx_usage_events_user_created
+             ON usage_events (user_id, created_at DESC)`
+        );
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS user_spend_budgets (
+             user_id TEXT PRIMARY KEY,
+             monthly_budget_usd DOUBLE PRECISION NOT NULL DEFAULT 25.0,
+             alert_threshold_pct INTEGER NOT NULL DEFAULT 80,
+             hard_cap_enabled INTEGER NOT NULL DEFAULT 0,
+             auto_downgrade_enabled INTEGER NOT NULL DEFAULT 0,
+             fallback_model_id TEXT,
+             updated_at BIGINT NOT NULL
+           )`
+        );
+      })().catch((err) => {
+        this.tableReady = null;
+        throw err;
+      });
+    }
+    return this.tableReady;
+  }
+
   async recordUsageEvent(userId: string, input: UsageEventInput): Promise<string> {
+    await this.ensureTables();
     const id = `use_${randomUUID().slice(0, 12)}`;
     const inputTokens = Math.max(0, Math.floor(input.inputTokens));
     const outputTokens = Math.max(0, Math.floor(input.outputTokens));
@@ -269,6 +311,7 @@ export class UsageBudgetRepository {
   }
 
   async getBudget(userId: string): Promise<UserSpendBudget> {
+    await this.ensureTables();
     const row = await this.db.get<{
       user_id: string;
       monthly_budget_usd: number | string;
@@ -317,6 +360,7 @@ export class UsageBudgetRepository {
       fallbackModelId?: string | null | undefined;
     }
   ): Promise<UserSpendBudget> {
+    await this.ensureTables();
     const existing = await this.getBudget(userId);
     const monthlyBudgetUsd = Math.max(1, Math.min(100_000, Number(input.monthlyBudgetUsd)));
     const alertThresholdPct = Math.max(
@@ -444,6 +488,7 @@ export class UsageBudgetRepository {
     userId: string,
     options: { days?: number; providerId?: string; source?: UsageEventSource; now?: number } = {}
   ): Promise<UsageAnalyticsSummary> {
+    await this.ensureTables();
     const now = options.now ?? Date.now();
     const windowDays = Math.max(1, Math.min(90, Math.floor(options.days ?? 30)));
     const sinceTs = now - windowDays * 24 * 60 * 60 * 1000;
@@ -615,6 +660,7 @@ export class UsageBudgetRepository {
     estimatedCostUsd: number;
     byModel: ModelUsageBreakdown[];
   }> {
+    await this.ensureTables();
     const rows = await this.db.all<{
       model_id: string;
       provider_id: string;
@@ -687,6 +733,7 @@ export class UsageBudgetRepository {
     }>
   > {
     const now = options.now ?? Date.now();
+    await this.ensureTables();
     const windowDays = Math.max(1, Math.min(90, Math.floor(options.days ?? 30)));
     const limit = Math.max(1, Math.min(2000, Math.floor(options.limit ?? 500)));
     const sinceTs = now - windowDays * 24 * 60 * 60 * 1000;
@@ -746,6 +793,7 @@ export class UsageBudgetRepository {
     olderThanDays?: number | null,
     now = Date.now()
   ): Promise<{ deletedCount: number }> {
+    await this.ensureTables();
     if (typeof olderThanDays === "number" && Number.isFinite(olderThanDays) && olderThanDays > 0) {
       const cutoff = now - Math.floor(olderThanDays) * 24 * 60 * 60 * 1000;
       const res = await this.db.run(

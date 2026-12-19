@@ -108,12 +108,41 @@ function toRecord(row: RawCustomWorkflowRow): CustomWorkflowRecord {
 
 export class CustomWorkflowRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
   }
 
+  private ensureTables(): Promise<void> {
+    if (!this.tableReady) {
+      this.tableReady = (async () => {
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS user_custom_workflows (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             name TEXT NOT NULL,
+             description TEXT NOT NULL DEFAULT '',
+             steps_json TEXT NOT NULL,
+             read_only INTEGER NOT NULL DEFAULT 1,
+             created_at BIGINT NOT NULL,
+             updated_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE INDEX IF NOT EXISTS idx_user_custom_workflows_user_updated
+             ON user_custom_workflows (user_id, updated_at DESC)`
+        );
+      })().catch((err) => {
+        this.tableReady = null;
+        throw err;
+      });
+    }
+    return this.tableReady;
+  }
+
   async create(userId: string, input: CreateCustomWorkflowInput): Promise<CustomWorkflowRecord> {
+    await this.ensureTables();
     const name = input.name.trim().slice(0, 100);
     if (!name) throw new Error("Workflow name is required.");
     const description = (input.description ?? "").trim().slice(0, 300);
@@ -173,6 +202,7 @@ export class CustomWorkflowRepository {
   }
 
   async list(userId: string): Promise<CustomWorkflowRecord[]> {
+    await this.ensureTables();
     const rows = await this.db.all<RawCustomWorkflowRow>(
       `SELECT * FROM user_custom_workflows
        WHERE user_id = ?
@@ -184,6 +214,7 @@ export class CustomWorkflowRepository {
   }
 
   async get(userId: string, workflowId: string): Promise<CustomWorkflowRecord | null> {
+    await this.ensureTables();
     const row = await this.db.get<RawCustomWorkflowRow>(
       "SELECT * FROM user_custom_workflows WHERE id = ? AND user_id = ?",
       [workflowId, userId]
@@ -283,6 +314,7 @@ export class CustomWorkflowRepository {
   }
 
   async delete(userId: string, workflowId: string): Promise<boolean> {
+    await this.ensureTables();
     const res = await this.db.run(
       "DELETE FROM user_custom_workflows WHERE id = ? AND user_id = ?",
       [workflowId, userId]

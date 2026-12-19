@@ -117,12 +117,49 @@ function toRecord(row: RawWorkflowRunRow): WorkflowRunRecord {
 
 export class WorkflowRunRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
   }
 
+  private ensureTables(): Promise<void> {
+    if (!this.tableReady) {
+      this.tableReady = (async () => {
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS workflow_runs (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             kind TEXT NOT NULL CHECK(kind IN ('plugin', 'custom')),
+             plugin_id TEXT,
+             workflow_id TEXT NOT NULL,
+             workflow_name TEXT NOT NULL,
+             trigger TEXT NOT NULL DEFAULT 'manual' CHECK(trigger IN ('manual', 'chat', 'scheduled')),
+             target TEXT NOT NULL,
+             focus TEXT NOT NULL DEFAULT '',
+             status TEXT NOT NULL CHECK(status IN ('completed', 'partial', 'error')),
+             steps_completed INTEGER NOT NULL DEFAULT 0,
+             steps_total INTEGER NOT NULL DEFAULT 0,
+             duration_ms INTEGER NOT NULL DEFAULT 0,
+             steps_json TEXT NOT NULL DEFAULT '[]',
+             error TEXT,
+             created_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE INDEX IF NOT EXISTS idx_workflow_runs_user_created
+             ON workflow_runs (user_id, created_at DESC)`
+        );
+      })().catch((err) => {
+        this.tableReady = null;
+        throw err;
+      });
+    }
+    return this.tableReady;
+  }
+
   async recordRun(userId: string, input: RecordWorkflowRunInput): Promise<WorkflowRunRecord> {
+    await this.ensureTables();
     const id = `wfr_${randomUUID().slice(0, 12)}`;
     const createdAt = input.createdAt ?? Date.now();
     const trigger: WorkflowRunTrigger = input.trigger ?? "manual";
@@ -202,6 +239,7 @@ export class WorkflowRunRepository {
           q?: string;
         } = 30
   ): Promise<WorkflowRunRecord[]> {
+    await this.ensureTables();
     const filter = typeof limitOrFilter === "number" ? { limit: limitOrFilter } : limitOrFilter;
     const safeLimit = Math.max(1, Math.min(200, Math.floor(filter.limit ?? 30)));
     const clauses: string[] = ["user_id = ?"];
@@ -235,6 +273,7 @@ export class WorkflowRunRepository {
   }
 
   async getRun(userId: string, runId: string): Promise<WorkflowRunRecord | null> {
+    await this.ensureTables();
     const row = await this.db.get<RawWorkflowRunRow>(
       "SELECT * FROM workflow_runs WHERE id = ? AND user_id = ?",
       [runId, userId]
@@ -243,6 +282,7 @@ export class WorkflowRunRepository {
   }
 
   async deleteRun(userId: string, runId: string): Promise<boolean> {
+    await this.ensureTables();
     const result = await this.db.run("DELETE FROM workflow_runs WHERE id = ? AND user_id = ?", [
       runId,
       userId,
@@ -278,6 +318,7 @@ export class WorkflowRunRepository {
   }
 
   async getWorkflowRunStats(userId: string): Promise<Record<string, WorkflowRunStats>> {
+    await this.ensureTables();
     const rows = await this.db.all<{
       workflow_id: string;
       status: string;

@@ -531,9 +531,65 @@ const MAX_TRASH_MEMORIES_PER_USER = 20;
 
 export class UserMemoryRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
+  }
+
+  private ensureTables(): Promise<void> {
+    if (!this.tableReady) {
+      this.tableReady = (async () => {
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS user_memories (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             category TEXT NOT NULL DEFAULT 'general' CHECK(category IN ('preference', 'fact', 'project', 'workflow', 'general')),
+             content TEXT NOT NULL,
+             tags_json TEXT NOT NULL DEFAULT '[]',
+             source_conversation_id TEXT,
+             is_pinned INTEGER NOT NULL DEFAULT 0,
+             source TEXT NOT NULL DEFAULT 'manual',
+             created_at BIGINT NOT NULL,
+             updated_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE INDEX IF NOT EXISTS idx_user_memories_user_updated
+             ON user_memories (user_id, updated_at DESC)`
+        );
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS user_memory_settings (
+             user_id TEXT PRIMARY KEY,
+             auto_capture_enabled INTEGER NOT NULL DEFAULT 1,
+             updated_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE TABLE IF NOT EXISTS user_memory_trash (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             category TEXT NOT NULL,
+             content TEXT NOT NULL,
+             tags_json TEXT NOT NULL DEFAULT '[]',
+             is_pinned INTEGER NOT NULL DEFAULT 0,
+             source TEXT NOT NULL DEFAULT 'manual',
+             source_conversation_id TEXT,
+             created_at BIGINT NOT NULL,
+             updated_at BIGINT NOT NULL,
+             deleted_at BIGINT NOT NULL
+           )`
+        );
+        await this.db.run(
+          `CREATE INDEX IF NOT EXISTS idx_user_memory_trash_user_deleted
+             ON user_memory_trash (user_id, deleted_at DESC)`
+        );
+      })().catch((err) => {
+        this.tableReady = null;
+        throw err;
+      });
+    }
+    return this.tableReady;
   }
 
   private async archiveRowToTrash(
@@ -584,6 +640,7 @@ export class UserMemoryRepository {
   }
 
   async getSettings(userId: string): Promise<UserMemorySettings> {
+    await this.ensureTables();
     const row = await this.db.get<{
       user_id: string;
       auto_capture_enabled: number | string;
@@ -610,6 +667,7 @@ export class UserMemoryRepository {
     userId: string,
     input: { autoCaptureEnabled: boolean }
   ): Promise<UserMemorySettings> {
+    await this.ensureTables();
     const now = Date.now();
     await this.db.run(
       `INSERT INTO user_memory_settings (user_id, auto_capture_enabled, updated_at)
@@ -631,6 +689,7 @@ export class UserMemoryRepository {
     memoryId: string,
     isPinned: boolean
   ): Promise<UserMemoryRecord | null> {
+    await this.ensureTables();
     const existing = await this.db.get<RawMemoryRow>(
       "SELECT * FROM user_memories WHERE id = ? AND user_id = ?",
       [memoryId, userId]
@@ -649,6 +708,7 @@ export class UserMemoryRepository {
   }
 
   async save(userId: string, input: SaveMemoryInput): Promise<UserMemoryRecord> {
+    await this.ensureTables();
     const content = input.content.trim().slice(0, MAX_MEMORY_CONTENT_CHARS);
     if (!content) {
       throw new Error("Memory content cannot be empty.");
@@ -777,6 +837,7 @@ export class UserMemoryRepository {
   }
 
   async list(userId: string, limit = 50): Promise<UserMemoryRecord[]> {
+    await this.ensureTables();
     const safeLimit = Math.max(1, Math.min(200, Math.floor(limit)));
     const rows = await this.db.all<RawMemoryRow>(
       `SELECT * FROM user_memories
@@ -789,6 +850,7 @@ export class UserMemoryRepository {
   }
 
   async delete(userId: string, memoryId: string): Promise<boolean> {
+    await this.ensureTables();
     const existing = await this.db.get<RawMemoryRow>(
       "SELECT * FROM user_memories WHERE id = ? AND user_id = ?",
       [memoryId, userId]
@@ -807,6 +869,7 @@ export class UserMemoryRepository {
   }
 
   async restore(userId: string, memoryId: string): Promise<UserMemoryRecord | null> {
+    await this.ensureTables();
     const trashed = await this.db.get<RawMemoryRow & { deleted_at: number | string }>(
       "SELECT * FROM user_memory_trash WHERE id = ? AND user_id = ?",
       [memoryId, userId]
@@ -852,6 +915,7 @@ export class UserMemoryRepository {
     userId: string,
     limit = 20
   ): Promise<Array<UserMemoryRecord & { deletedAt: number }>> {
+    await this.ensureTables();
     const safeLimit = Math.max(1, Math.min(50, Math.floor(limit)));
     const rows = await this.db.all<RawMemoryRow & { deleted_at: number | string }>(
       `SELECT * FROM user_memory_trash
@@ -864,6 +928,7 @@ export class UserMemoryRepository {
   }
 
   async emptyTrash(userId: string): Promise<number> {
+    await this.ensureTables();
     const res = await this.db.run("DELETE FROM user_memory_trash WHERE user_id = ?", [userId]);
     return Number(res.changes ?? 0);
   }
@@ -1187,6 +1252,7 @@ export class UserMemoryRepository {
   }
 
   async clearAutoCapturedUnpinned(userId: string): Promise<number> {
+    await this.ensureTables();
     const res = await this.db.run(
       `DELETE FROM user_memories
        WHERE user_id = ? AND source = 'auto' AND is_pinned = 0`,
