@@ -1705,8 +1705,8 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                 }
               },
               onEventActivity: resetRequestTimeout,
-              idleTimeoutMs: 45_000,
-              eventIdleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
+              idleTimeoutMs: resumeAttempt === 0 ? 45_000 : 20_000,
+              eventIdleTimeoutMs: resumeAttempt === 0 ? STREAM_EVENT_IDLE_TIMEOUT_MS : 20_000,
               initialContent:
                 (chatRunStore.getRun(runKey)?.streamingContent || assistantMessage.content) +
                 textPacer.getPending(),

@@ -79,9 +79,9 @@ function getSseProviderError(
 }
 
 const DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS = 90_000;
-const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 45_000;
+const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 25_000;
 const DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS = 120_000;
-const DEFAULT_SSE_EVENT_TIMEOUT_MS = 60_000;
+const DEFAULT_SSE_EVENT_TIMEOUT_MS = 30_000;
 const PROVIDER_CONNECT_TIMEOUT_MS = 15_000;
 const PROVIDER_HEADERS_TIMEOUT_MS = 90_000;
 /** Longest silence allowed between response body chunks before the socket is dropped. */
