@@ -76,6 +76,14 @@ import {
   READ_ONLY_WORKSPACE_TOOL_NAMES,
 } from "./subagentToolPolicy.js";
 import {
+  executeLookupBenchmarkData,
+  executeLookupRoadmapNode,
+  LOOKUP_BENCHMARK_DATA_TOOL_DEFINITION,
+  LOOKUP_BENCHMARK_DATA_TOOL_NAME,
+  LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
+  LOOKUP_ROADMAP_NODE_TOOL_NAME,
+} from "./knowledgeGroundingTools.js";
+import {
   applySubagentWorkspaceExport,
   exportSubagentWorkspacePreview,
   readSubagentPatchPreview,
@@ -1930,6 +1938,25 @@ export function createSubagentToolCoordinator(
                         content: `Tool '${toolName}' is unavailable to specialists in this release.`,
                         isError: true,
                       };
+                    }
+                    if (
+                      toolName === LOOKUP_ROADMAP_NODE_TOOL_NAME ||
+                      toolName === LOOKUP_BENCHMARK_DATA_TOOL_NAME
+                    ) {
+                      return executeGuardedChildTool(
+                        doomLoopGuard,
+                        toolName,
+                        toolInput,
+                        combinedSignal,
+                        async () => {
+                          const res =
+                            toolName === LOOKUP_ROADMAP_NODE_TOOL_NAME
+                              ? executeLookupRoadmapNode(toolInput)
+                              : executeLookupBenchmarkData(toolInput);
+                          return { content: res.content, ...(res.isError ? { isError: true } : {}) };
+                        },
+                        { toolContext, subagentId: inst.record.conversationId, subagentName: inst.record.role }
+                      );
                     }
                     if (CORE_SUBAGENT_TOOL_NAMES.has(toolName)) {
                       if (!inst.definition.enableSubagentTools || inst.record.depth >= maxDepth) {

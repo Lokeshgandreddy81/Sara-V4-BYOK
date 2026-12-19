@@ -13,6 +13,8 @@ const SPECIALIST_COORDINATION_TOOLS = new Set([
   "list_scratch",
   "publish_artifact",
   "read_artifact",
+  "lookup_roadmap_node",
+  "lookup_benchmark_data",
 ]);
 
 export function isSpecialistCoordinationTool(toolName: string): boolean {

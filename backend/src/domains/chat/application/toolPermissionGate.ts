@@ -183,6 +183,7 @@ const READ_ONLY_TOOLS = new Set([
   "load_ui_schema",
   "read_scratch",
   "list_scratch",
+  "read_artifact",
   "swarm_board_read",
   "read_board",
   "lookup_roadmap_node",
