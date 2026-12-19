@@ -1515,7 +1515,9 @@ export function applyColorThemeToDocument(
     "data-zen-mode",
     (extras?.zenMode ?? currentSnapshot?.zenMode ?? false) ? "true" : "false"
   );
-  document.documentElement.style.zoom = resolveZoomCssValue(zoomScale);
+  const zoomValue = resolveZoomCssValue(zoomScale);
+  document.documentElement.style.setProperty("--sara-zoom-scale", zoomValue);
+  document.documentElement.style.zoom = zoomValue;
   const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaThemeColor) {
     metaThemeColor.content = theme.tokens["--theme-bg-canvas"];

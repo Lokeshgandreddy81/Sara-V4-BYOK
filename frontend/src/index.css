@@ -717,13 +717,32 @@
   font-family: inherit;
 }
 
+html {
+  height: calc(100% / var(--sara-zoom-scale, 1));
+  min-height: calc(100dvh / var(--sara-zoom-scale, 1));
+}
+
+html[data-zoom-scale]:not([data-zoom-scale="100"]) .h-dvh,
+html[data-zoom-scale]:not([data-zoom-scale="100"]) .h-screen {
+  height: calc(100dvh / var(--sara-zoom-scale, 1));
+}
+
+html[data-zoom-scale]:not([data-zoom-scale="100"]) .min-h-dvh,
+html[data-zoom-scale]:not([data-zoom-scale="100"]) .min-h-screen {
+  min-height: calc(100dvh / var(--sara-zoom-scale, 1));
+}
+
+body,
+#root {
+  height: 100%;
+}
+
 html,
 body,
 #root {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
   overflow-x: hidden;
   background-color: var(--theme-bg-canvas, #181818);
   color: var(--theme-fg-default, #e6edf3);

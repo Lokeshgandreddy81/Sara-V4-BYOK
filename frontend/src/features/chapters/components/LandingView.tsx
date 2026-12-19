@@ -693,7 +693,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onGetStarted }) => {
     <div
       ref={containerRef}
       onScroll={handleScroll}
-      className={`openedup-home relative h-dvh w-full overflow-y-auto overflow-x-hidden font-sans transition-colors duration-500 motion-reduce:transition-none ${
+      className={`openedup-home relative h-full w-full overflow-y-auto overflow-x-hidden font-sans transition-colors duration-500 motion-reduce:transition-none ${
         viewMode === "agent"
           ? "bg-[#060e22] text-[#edf2fa] selection:bg-[#0562ef] selection:text-white"
           : "bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white"
