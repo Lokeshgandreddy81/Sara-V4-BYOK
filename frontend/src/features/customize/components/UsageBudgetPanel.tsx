@@ -1,8 +1,10 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   BarChart3,
+  Check,
   CheckCircle2,
+  ChevronDown,
   DollarSign,
   Download,
   ExternalLink,
@@ -11,6 +13,164 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
+
+interface DropdownOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+interface DropdownSelectProps<T extends string> {
+  value: T;
+  options: ReadonlyArray<DropdownOption<T>>;
+  onChange: (value: T) => void;
+  ariaLabel: string;
+  dataTestId?: string;
+  id?: string;
+  size?: "sm" | "md";
+  variant?: "pill" | "field";
+  align?: "left" | "right";
+  disabled?: boolean;
+  className?: string;
+}
+
+function DropdownSelect<T extends string>({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  dataTestId,
+  id,
+  size = "md",
+  variant = "pill",
+  align = "right",
+  disabled = false,
+  className = "",
+}: DropdownSelectProps<T>) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const selected = options.find((opt) => opt.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        event.preventDefault();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (disabled && open) setOpen(false);
+  }, [disabled, open]);
+
+  const heightCls =
+    size === "sm"
+      ? "h-7 px-2.5 text-[11px]"
+      : variant === "field"
+        ? "h-9 px-3 text-[12px]"
+        : "h-8 px-3 text-[11px]";
+  const radiusCls = variant === "field" ? "rounded-xl" : "rounded-full";
+
+  return (
+    <div ref={rootRef} className={`relative inline-block ${className}`}>
+      <button
+        id={id}
+        type="button"
+        data-testid={dataTestId}
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        disabled={disabled}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`inline-flex ${heightCls} ${radiusCls} items-center justify-between gap-2 border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] font-medium text-[var(--text-strong,#171717)] transition-colors hover:bg-[var(--surface-inset,#efefef)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${variant === "field" ? "font-mono" : ""}`}
+      >
+        <span>{selected?.label ?? value}</span>
+        <ChevronDown
+          size={13}
+          strokeWidth={1.75}
+          className={`text-[var(--text-muted,#737373)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className={`absolute top-[calc(100%+6px)] z-50 min-w-[168px] rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_8px_28px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.06)] ${align === "right" ? "right-0" : "left-0"}`}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg border-0 px-2.5 text-left text-[12px] transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-[var(--surface-inset,#f0f0f0)] font-medium text-[var(--text-strong,#171717)]"
+                    : "bg-transparent font-normal text-[var(--text-weak,#525252)] hover:bg-[var(--surface-raised,#f5f5f5)] hover:text-[var(--text-strong,#171717)]"
+                }`}
+              >
+                <span className="whitespace-nowrap">{opt.label}</span>
+                {isSelected && (
+                  <Check
+                    size={13}
+                    strokeWidth={2}
+                    className="shrink-0 text-[var(--text-strong,#171717)]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const SOURCE_OPTIONS: ReadonlyArray<DropdownOption<"" | "chat" | "scheduled" | "plugin">> = [
+  { value: "", label: "All sources" },
+  { value: "chat", label: "Chat" },
+  { value: "scheduled", label: "Scheduled" },
+  { value: "plugin", label: "Plugin" },
+];
+
+const FALLBACK_MODEL_OPTIONS: ReadonlyArray<DropdownOption<string>> = [
+  { value: "gemma-4-31b", label: "gemma-4-31b (Free)" },
+  { value: "gemini-3.1-flash-lite", label: "gemini-3.1-flash-lite (Economy)" },
+  { value: "gpt-5.4-mini", label: "gpt-5.4-mini (Economy)" },
+  { value: "claude-haiku-4-5", label: "claude-haiku-4-5 (Economy)" },
+  { value: "ollama-local", label: "ollama-local (Local Free)" },
+];
+
+const PRUNE_WINDOW_OPTIONS: ReadonlyArray<DropdownOption<"90" | "30" | "0">> = [
+  { value: "90", label: "Older than 90 days" },
+  { value: "30", label: "Older than 30 days" },
+  { value: "0", label: "All usage events" },
+];
+
+const CONV_SORT_OPTIONS: ReadonlyArray<DropdownOption<"cost" | "runs" | "recent">> = [
+  { value: "cost", label: "Sort: Cost" },
+  { value: "runs", label: "Sort: Runs" },
+  { value: "recent", label: "Sort: Recent" },
+];
 
 interface UsageSummaryResponse {
   windowDays: number;
@@ -313,33 +473,26 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
             <Download size={12} />
             <span>Backup MD</span>
           </button>
-          <select
-            aria-label="Filter usage by source"
-            data-testid="usage-source-filter"
+          <DropdownSelect
+            ariaLabel="Filter usage by source"
+            dataTestId="usage-source-filter"
             value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value as typeof sourceFilter)}
-            className="h-8 rounded-full border-0 bg-neutral-100 px-3 text-[11px] font-medium text-neutral-700 outline-none cursor-pointer"
-          >
-            <option value="">All sources</option>
-            <option value="chat">Chat</option>
-            <option value="scheduled">Scheduled</option>
-            <option value="plugin">Plugin</option>
-          </select>
+            options={SOURCE_OPTIONS}
+            onChange={setSourceFilter}
+            align="right"
+          />
           {knownProviders.length > 0 && (
-            <select
-              aria-label="Filter usage by provider"
-              data-testid="usage-provider-filter"
+            <DropdownSelect
+              ariaLabel="Filter usage by provider"
+              dataTestId="usage-provider-filter"
               value={providerFilter}
-              onChange={(e) => setProviderFilter(e.target.value)}
-              className="h-8 rounded-full border-0 bg-neutral-100 px-3 text-[11px] font-medium text-neutral-700 outline-none cursor-pointer"
-            >
-              <option value="">All providers</option>
-              {knownProviders.map((provider) => (
-                <option key={provider} value={provider}>
-                  {provider}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: "", label: "All providers" },
+                ...knownProviders.map((provider) => ({ value: provider, label: provider })),
+              ]}
+              onChange={setProviderFilter}
+              align="right"
+            />
           )}
           <div className="inline-flex items-center gap-1 rounded-full bg-neutral-100 p-0.5">
             {([7, 30, 90] as const).map((d) => (
@@ -502,24 +655,52 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
                 className="h-9 w-28 rounded-xl bg-neutral-100 px-3 text-[12.5px] font-mono text-neutral-900 outline-none border-0"
               />
             </div>
-            <label className="flex items-center gap-2 h-9 px-1 text-[12px] text-neutral-700 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={hardCapDraft}
-                onChange={(e) => setHardCapDraft(e.target.checked)}
-                className="h-4 w-4 rounded accent-neutral-800 cursor-pointer"
-              />
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hardCapDraft}
+              onClick={() => setHardCapDraft((prev) => !prev)}
+              className="inline-flex h-9 items-center gap-2.5 border-0 bg-transparent px-1 text-[12px] text-[var(--text-weak,#525252)] cursor-pointer select-none"
+            >
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full transition-colors ${
+                  hardCapDraft
+                    ? "bg-[var(--text-strong,#171717)]"
+                    : "bg-[var(--border-weak,rgba(0,0,0,0.16))]"
+                }`}
+              >
+                <span
+                  className={`inline-block h-[14px] w-[14px] rounded-full bg-[var(--surface-base,#ffffff)] shadow-xs transition-transform ${
+                    hardCapDraft ? "translate-x-[16px]" : "translate-x-[2px]"
+                  }`}
+                />
+              </span>
               <span>Hard cap paid BYOK calls at 100%</span>
-            </label>
-            <label className="flex items-center gap-2 h-9 px-1 text-[12px] text-neutral-700 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={autoDowngradeDraft}
-                onChange={(e) => setAutoDowngradeDraft(e.target.checked)}
-                className="h-4 w-4 rounded accent-neutral-800 cursor-pointer"
-              />
+            </button>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={autoDowngradeDraft}
+              onClick={() => setAutoDowngradeDraft((prev) => !prev)}
+              className="inline-flex h-9 items-center gap-2.5 border-0 bg-transparent px-1 text-[12px] text-[var(--text-weak,#525252)] cursor-pointer select-none"
+            >
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full transition-colors ${
+                  autoDowngradeDraft
+                    ? "bg-[var(--text-strong,#171717)]"
+                    : "bg-[var(--border-weak,rgba(0,0,0,0.16))]"
+                }`}
+              >
+                <span
+                  className={`inline-block h-[14px] w-[14px] rounded-full bg-[var(--surface-base,#ffffff)] shadow-xs transition-transform ${
+                    autoDowngradeDraft ? "translate-x-[16px]" : "translate-x-[2px]"
+                  }`}
+                />
+              </span>
               <span>Auto-downgrade paid calls at alert threshold</span>
-            </label>
+            </button>
             <div className="flex flex-col gap-1">
               <label
                 htmlFor="fallback-model-id"
@@ -527,19 +708,16 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
               >
                 Fallback model
               </label>
-              <select
+              <DropdownSelect
                 id="fallback-model-id"
+                ariaLabel="Fallback model"
                 value={fallbackModelDraft}
-                onChange={(e) => setFallbackModelDraft(e.target.value)}
+                options={FALLBACK_MODEL_OPTIONS}
+                onChange={setFallbackModelDraft}
                 disabled={!autoDowngradeDraft}
-                className="h-9 rounded-xl bg-neutral-100 px-3 text-[12px] font-mono text-neutral-900 outline-none border-0 disabled:opacity-50"
-              >
-                <option value="gemma-4-31b">gemma-4-31b (Free)</option>
-                <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Economy)</option>
-                <option value="gpt-5.4-mini">gpt-5.4-mini (Economy)</option>
-                <option value="claude-haiku-4-5">claude-haiku-4-5 (Economy)</option>
-                <option value="ollama-local">ollama-local (Local Free)</option>
-              </select>
+                variant="field"
+                align="left"
+              />
             </div>
             <button
               type="submit"
@@ -562,20 +740,18 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <select
-                aria-label="Usage ledger retention window"
-                data-testid="usage-prune-window"
-                value={pruneDays}
-                onChange={(e) => {
-                  setPruneDays(Number(e.target.value) as 90 | 30 | 0);
+              <DropdownSelect
+                ariaLabel="Usage ledger retention window"
+                dataTestId="usage-prune-window"
+                value={String(pruneDays) as "90" | "30" | "0"}
+                options={PRUNE_WINDOW_OPTIONS}
+                onChange={(val) => {
+                  setPruneDays(Number(val) as 90 | 30 | 0);
                   setConfirmPrune(false);
                 }}
-                className="h-8 rounded-xl bg-neutral-100 px-3 text-[11.5px] text-neutral-800 outline-none border-0"
-              >
-                <option value={90}>Older than 90 days</option>
-                <option value={30}>Older than 30 days</option>
-                <option value={0}>All usage events</option>
-              </select>
+                variant="pill"
+                align="right"
+              />
               {!confirmPrune ? (
                 <button
                   type="button"
@@ -841,17 +1017,15 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
                         placeholder="Search conversations..."
                         className="h-7 w-40 rounded-full bg-neutral-100 px-3 text-[11px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
                       />
-                      <select
-                        aria-label="Sort conversations"
-                        data-testid="usage-conv-sort"
+                      <DropdownSelect
+                        ariaLabel="Sort conversations"
+                        dataTestId="usage-conv-sort"
                         value={convSort}
-                        onChange={(e) => setConvSort(e.target.value as typeof convSort)}
-                        className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-                      >
-                        <option value="cost">Sort: Cost</option>
-                        <option value="runs">Sort: Runs</option>
-                        <option value="recent">Sort: Recent</option>
-                      </select>
+                        options={CONV_SORT_OPTIONS}
+                        onChange={setConvSort}
+                        size="sm"
+                        align="right"
+                      />
                       <button
                         type="button"
                         data-testid="usage-export-conversations-csv"

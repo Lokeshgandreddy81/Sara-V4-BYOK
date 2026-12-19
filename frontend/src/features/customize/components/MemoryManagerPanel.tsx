@@ -148,7 +148,11 @@ function DropdownSelect<T extends string>({
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        event.preventDefault();
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -298,7 +302,11 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActionsMenuOpen(false);
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        event.preventDefault();
+        setActionsMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);

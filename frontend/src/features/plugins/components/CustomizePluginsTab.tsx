@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowDown,
   ArrowUp,
+  Check,
   ChevronDown,
   Clock,
   Copy,
@@ -55,6 +56,169 @@ interface WorkflowRunResult {
 }
 
 type CustomStepKind = "knowledge_search" | "web_search" | "connector_tool" | "synthesize";
+
+interface DropdownOption<T extends string> {
+  value: T;
+  label: string;
+}
+
+interface DropdownSelectProps<T extends string> {
+  value: T;
+  options: ReadonlyArray<DropdownOption<T>>;
+  onChange: (value: T) => void;
+  ariaLabel: string;
+  dataTestId?: string;
+  size?: "sm" | "md";
+  variant?: "pill" | "field";
+  align?: "left" | "right";
+  className?: string;
+}
+
+function DropdownSelect<T extends string>({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  dataTestId,
+  size = "sm",
+  variant = "pill",
+  align = "right",
+  className = "",
+}: DropdownSelectProps<T>) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const selected = options.find((opt) => opt.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        event.preventDefault();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const heightCls =
+    size === "sm"
+      ? "h-7 px-2.5 text-[11px]"
+      : variant === "field"
+        ? "h-8 px-2.5 text-[11.5px]"
+        : "h-8 px-3 text-[11.5px]";
+  const radiusCls = variant === "field" ? "rounded-lg" : "rounded-full";
+
+  return (
+    <div ref={rootRef} className={`relative inline-block ${className}`}>
+      <button
+        type="button"
+        data-testid={dataTestId}
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`inline-flex ${heightCls} ${radiusCls} items-center justify-between gap-2 border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] font-medium text-[var(--text-strong,#171717)] transition-colors hover:bg-[var(--surface-inset,#efefef)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 cursor-pointer whitespace-nowrap`}
+      >
+        <span>{selected?.label ?? value}</span>
+        <ChevronDown
+          size={12}
+          strokeWidth={1.75}
+          className={`text-[var(--text-muted,#737373)] transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className={`absolute top-[calc(100%+6px)] z-50 min-w-[160px] rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_8px_28px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.06)] ${align === "right" ? "right-0" : "left-0"}`}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg border-0 px-2.5 text-left text-[12px] transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-[var(--surface-inset,#f0f0f0)] font-medium text-[var(--text-strong,#171717)]"
+                    : "bg-transparent font-normal text-[var(--text-weak,#525252)] hover:bg-[var(--surface-raised,#f5f5f5)] hover:text-[var(--text-strong,#171717)]"
+                }`}
+              >
+                <span className="whitespace-nowrap">{opt.label}</span>
+                {isSelected && (
+                  <Check
+                    size={13}
+                    strokeWidth={2}
+                    className="shrink-0 text-[var(--text-strong,#171717)]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const STEP_KIND_OPTIONS: ReadonlyArray<DropdownOption<CustomStepKind>> = [
+  { value: "knowledge_search", label: "knowledge_search" },
+  { value: "web_search", label: "web_search" },
+  { value: "connector_tool", label: "connector_tool" },
+  { value: "synthesize", label: "synthesize" },
+];
+
+const WF_HEALTH_OPTIONS: ReadonlyArray<DropdownOption<"all" | "failing" | "never-run">> = [
+  { value: "all", label: "All health" },
+  { value: "failing", label: "Failing" },
+  { value: "never-run", label: "Never run" },
+];
+
+const RUN_STATUS_OPTIONS: ReadonlyArray<DropdownOption<"all" | "completed" | "partial" | "error">> =
+  [
+    { value: "all", label: "All statuses" },
+    { value: "completed", label: "Completed" },
+    { value: "partial", label: "Partial" },
+    { value: "error", label: "Error" },
+  ];
+
+const RUN_TRIGGER_OPTIONS: ReadonlyArray<DropdownOption<"all" | "manual" | "chat" | "scheduled">> =
+  [
+    { value: "all", label: "All triggers" },
+    { value: "manual", label: "Manual" },
+    { value: "chat", label: "Chat" },
+    { value: "scheduled", label: "Scheduled" },
+  ];
+
+const RUN_KIND_OPTIONS: ReadonlyArray<DropdownOption<"all" | "plugin" | "custom">> = [
+  { value: "all", label: "All kinds" },
+  { value: "plugin", label: "Plugin" },
+  { value: "custom", label: "Custom" },
+];
+
+const RUN_PRUNE_OPTIONS: ReadonlyArray<DropdownOption<"90d" | "30d" | "error" | "all">> = [
+  { value: "90d", label: "Older than 90d" },
+  { value: "30d", label: "Older than 30d" },
+  { value: "error", label: "Error runs" },
+  { value: "all", label: "All runs" },
+];
 
 const CUSTOM_WORKFLOW_STARTERS: ReadonlyArray<{
   label: string;
@@ -1029,22 +1193,19 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                     <ArrowDown size={11} />
                   </button>
                 </div>
-                <select
+                <DropdownSelect
+                  ariaLabel={`Step ${idx + 1} kind`}
                   value={step.kind}
-                  onChange={(e) =>
+                  options={STEP_KIND_OPTIONS}
+                  onChange={(nextKind) =>
                     setWfSteps((prev) =>
-                      prev.map((s, i) =>
-                        i === idx ? { ...s, kind: e.target.value as CustomStepKind } : s
-                      )
+                      prev.map((s, i) => (i === idx ? { ...s, kind: nextKind } : s))
                     )
                   }
-                  className="h-8 rounded-lg bg-neutral-100 px-2 text-[11.5px] text-neutral-800 border-0 outline-none"
-                >
-                  <option value="knowledge_search">knowledge_search</option>
-                  <option value="web_search">web_search</option>
-                  <option value="connector_tool">connector_tool</option>
-                  <option value="synthesize">synthesize</option>
-                </select>
+                  size="md"
+                  variant="field"
+                  align="left"
+                />
                 <input
                   type="text"
                   value={step.title}
@@ -1140,17 +1301,15 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                 placeholder="Filter workflows..."
                 className="h-7 w-44 rounded-full bg-neutral-100 px-3 text-[11px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
               />
-              <select
-                aria-label="Filter custom workflows by health"
-                data-testid="custom-workflows-health-filter"
+              <DropdownSelect
+                ariaLabel="Filter custom workflows by health"
+                dataTestId="custom-workflows-health-filter"
                 value={wfHealthFilter}
-                onChange={(e) => setWfHealthFilter(e.target.value as typeof wfHealthFilter)}
-                className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-              >
-                <option value="all">All health</option>
-                <option value="failing">Failing</option>
-                <option value="never-run">Never run</option>
-              </select>
+                options={WF_HEALTH_OPTIONS}
+                onChange={setWfHealthFilter}
+                size="sm"
+                align="left"
+              />
               <button
                 type="button"
                 data-testid="export-all-custom-workflows"
@@ -1375,38 +1534,30 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
               placeholder="Search name or target..."
               className="h-7 w-40 rounded-full bg-neutral-100 px-3 text-[11px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
             />
-            <select
-              aria-label="Filter runs by status"
+            <DropdownSelect
+              ariaLabel="Filter runs by status"
               value={runStatusFilter}
-              onChange={(e) => setRunStatusFilter(e.target.value as typeof runStatusFilter)}
-              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-            >
-              <option value="all">All statuses</option>
-              <option value="completed">Completed</option>
-              <option value="partial">Partial</option>
-              <option value="error">Error</option>
-            </select>
-            <select
-              aria-label="Filter runs by trigger"
+              options={RUN_STATUS_OPTIONS}
+              onChange={setRunStatusFilter}
+              size="sm"
+              align="right"
+            />
+            <DropdownSelect
+              ariaLabel="Filter runs by trigger"
               value={runTriggerFilter}
-              onChange={(e) => setRunTriggerFilter(e.target.value as typeof runTriggerFilter)}
-              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-            >
-              <option value="all">All triggers</option>
-              <option value="manual">Manual</option>
-              <option value="chat">Chat</option>
-              <option value="scheduled">Scheduled</option>
-            </select>
-            <select
-              aria-label="Filter runs by kind"
+              options={RUN_TRIGGER_OPTIONS}
+              onChange={setRunTriggerFilter}
+              size="sm"
+              align="right"
+            />
+            <DropdownSelect
+              ariaLabel="Filter runs by kind"
               value={runKindFilter}
-              onChange={(e) => setRunKindFilter(e.target.value as typeof runKindFilter)}
-              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-            >
-              <option value="all">All kinds</option>
-              <option value="plugin">Plugin</option>
-              <option value="custom">Custom</option>
-            </select>
+              options={RUN_KIND_OPTIONS}
+              onChange={setRunKindFilter}
+              size="sm"
+              align="right"
+            />
             <button
               type="button"
               onClick={() => void handleExportRuns("csv")}
@@ -1423,20 +1574,17 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
               <Download size={11} />
               <span>JSON</span>
             </button>
-            <select
-              aria-label="Prune run retention window"
+            <DropdownSelect
+              ariaLabel="Prune run retention window"
               value={pruneWindow}
-              onChange={(e) => {
-                setPruneWindow(e.target.value as typeof pruneWindow);
+              options={RUN_PRUNE_OPTIONS}
+              onChange={(next) => {
+                setPruneWindow(next);
                 setConfirmPruneRuns(false);
               }}
-              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
-            >
-              <option value="90d">Older than 90d</option>
-              <option value="30d">Older than 30d</option>
-              <option value="error">Error runs</option>
-              <option value="all">All runs</option>
-            </select>
+              size="sm"
+              align="right"
+            />
             {confirmPruneRuns ? (
               <div className="inline-flex items-center gap-1">
                 <button

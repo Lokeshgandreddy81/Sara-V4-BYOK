@@ -194,8 +194,8 @@ import {
   type SandboxPolicyMode,
 } from "../state/permissionGate";
 import { getConversationSkills, type SkillItem } from "../../skills";
-import { getStoredArtifacts, type ArtifactItem } from "../../artifacts";
-import { getLocalProjects, type ProjectItem } from "../../projects";
+import { getStoredArtifacts, type ArtifactItem } from "../../artifacts/publicApi";
+import { getLocalProjects, type ProjectItem } from "../../projects/publicApi";
 import { SubagentLifecycleDock } from "./SubagentLifecycleDock";
 import { ActiveTeamPresetPill } from "./TeamPresetPanel";
 import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
