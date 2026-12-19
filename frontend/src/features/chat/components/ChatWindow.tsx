@@ -12,6 +12,9 @@ import { ChatMessages } from "./ChatMessages";
 import { ConversationScrubber } from "./ConversationScrubber";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { AgentFocusHeader } from "./AgentFocusHeader";
+import { LiveBudgetPill } from "./LiveBudgetPill";
+import { SaveToMemoryModal } from "./SaveToMemoryModal";
+import { QuickWorkflowLauncher } from "./QuickWorkflowLauncher";
 import {
   AgentHandoffDagView,
   AgentWorkspaceLayoutMenu,
@@ -610,6 +613,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [composerDraftNonce, setComposerDraftNonce] = useState(0);
   const [composerQuotes, setComposerQuotes] = useState<ChatQuote[]>([]);
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
+  const [memoryDraft, setMemoryDraft] = useState<{
+    content: string;
+    role: "user" | "assistant";
+  } | null>(null);
   const [scheduleInitialPrompt, setScheduleInitialPrompt] = useState("");
   const handleOpenSchedulePrompt = useCallback((initialPrompt: string) => {
     setScheduleInitialPrompt(initialPrompt);
@@ -967,8 +974,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setCustomizeInitialCategory("Skills");
   }, [handleSelectView]);
 
+  const handleOpenUsageTab = useCallback(() => {
+    handleSelectView("customize");
+    setCustomizeInitialCategory("Usage");
+  }, [handleSelectView]);
+
   const handleOpenCustomizeTab = useCallback(
-    (category: "Skills" | "Plugins" | "Connectors") => {
+    (category: "Skills" | "Plugins" | "Connectors" | "Memory" | "Usage" | "Themes") => {
       handleSelectView("customize");
       setCustomizeInitialCategory(category);
     },
@@ -5350,6 +5362,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onStopRun={handleStopRun}
           activeView={activeView}
           onSelectView={handleSelectView}
+          onOpenCustomizeCategory={handleOpenCustomizeTab}
           remoteSearchResults={remoteSearchResults}
           isSearchingRemote={isSearchingRemote}
           onSearchQueryChange={setSidebarSearchQuery}
@@ -5368,6 +5381,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSelectView={handleSelectView}
         onRestoreConversation={handleRestoreConversation}
         onOpenArchivedConversation={handleOpenArchivedConversation}
+        onOpenConversation={(id) => {
+          setIsTemporaryChat(false);
+          chatRunStore.clearUnread(id);
+          setActiveConversationId(id);
+          handleSelectView("chat");
+        }}
         onNavigateToChat={(prompt) => {
           setComposerDraftPrompt(prompt || "");
           setComposerDraftNonce((n) => n + 1);
@@ -5665,6 +5684,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             />
                             <span>Export as Markdown</span>
                           </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsTitleMenuOpen(false);
+                              handleExportActiveChat("json");
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                          >
+                            <Download
+                              size={13}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)]"
+                            />
+                            <span>Export as JSON</span>
+                          </button>
                         </>
                       )}
                       <div
@@ -5773,6 +5808,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       </span>
                     </button>
                   )}
+                  <QuickWorkflowLauncher
+                    userId={user?.uid}
+                    onInsertResult={(text) => {
+                      setComposerDraftPrompt(text);
+                      setComposerDraftNonce((n) => n + 1);
+                    }}
+                    onOpenPlugins={() => handleSelectView("plugins")}
+                  />
+                  <LiveBudgetPill
+                    userId={user?.uid}
+                    conversationId={activeConversationId}
+                    refreshTrigger={currentMessages.length}
+                    onOpenUsage={handleOpenUsageTab}
+                  />
                   <button
                     type="button"
                     data-testid="chat-shortcuts-trigger"
@@ -6219,6 +6268,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onLoadAttachmentPreview={loadAttachmentPreview}
                       onContinueFromSelection={handleContinueFromSelection}
                       {...(canUseNotes ? { onAddToNotes: handleAddToNotes } : {})}
+                      {...(user?.uid
+                        ? {
+                            onSaveToMemory: (content: string, role: "user" | "assistant") =>
+                              setMemoryDraft({ content, role }),
+                          }
+                        : {})}
                       onAnnotateCodeLines={handleAnnotateCodeLines}
                       onSaveArtifact={handleSaveAssistantArtifact}
                       onSelectActionChip={handleSelectActionChip}
@@ -7410,6 +7465,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onQuickSwitcherToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         isShortcutsOpen={isShortcutsOpen}
         onCloseShortcuts={() => setIsShortcutsOpen(false)}
+      />
+
+      <SaveToMemoryModal
+        isOpen={Boolean(memoryDraft)}
+        initialContent={memoryDraft?.content ?? ""}
+        sourceRole={memoryDraft?.role ?? "assistant"}
+        userId={user?.uid}
+        onClose={() => setMemoryDraft(null)}
+        onSaved={() => pushToast("Saved to Persistent Memory", "success")}
       />
 
       <ChatToastStack toasts={toasts} onDismiss={dismissToast} />

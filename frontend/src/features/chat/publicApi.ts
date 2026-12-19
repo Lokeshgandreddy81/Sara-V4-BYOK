@@ -1,5 +1,6 @@
 export { AssistantResponse } from "./components/AssistantResponse";
 export { SubagentProgressIndicator } from "./components/SubagentProgressIndicator";
+export { ThinkingProgressIndicator } from "./components/ThinkingProgressIndicator";
 export { DiagramPreviewTools } from "./components/intelligent-ui/DiagramPreviewTools";
 export {
   DiagramPreviewContext,

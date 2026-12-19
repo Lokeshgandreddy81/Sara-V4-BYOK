@@ -98,3 +98,7 @@ CHAPTER_CORPUS_DIR
 
 # Local provider evaluation credentials
 backend/.eval.providers.local.json
+
+# Local runtime caches
+.cache/
+**/.cache/

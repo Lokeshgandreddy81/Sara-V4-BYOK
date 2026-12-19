@@ -69,11 +69,17 @@ function classifyToolActivity(activity: LiveChatActivity): {
     category = "search";
   } else if (/\b(web|fetch|fetching|fetched|browse|url|http|open page)\b/.test(signal)) {
     category = "web";
-  } else if (/\b(run|running|ran|exec|test|build|typecheck|lint|verify|command|shell|bash|terminal|npm|npx|git)\b/.test(signal)) {
+  } else if (
+    /\b(run|running|ran|exec|test|build|typecheck|lint|verify|command|shell|bash|terminal|npm|npx|git)\b/.test(
+      signal
+    )
+  ) {
     category = "command";
   } else if (/\b(edit|write|writing|create|update|patch|save|sync)\b/.test(signal)) {
     category = "edit";
-  } else if (/\b(read|reading|inspect|checking|check|view|open|load|roadmap|benchmark)\b/.test(signal)) {
+  } else if (
+    /\b(read|reading|inspect|checking|check|view|open|load|roadmap|benchmark)\b/.test(signal)
+  ) {
     category = "read";
   }
 
@@ -238,7 +244,12 @@ function SingleActivityRow({ activity }: { activity: LiveChatActivity }) {
   const parsed =
     activity.kind === "tool"
       ? classifyToolActivity(activity)
-      : { category: "generic" as ToolCategory, verb: "", target: activity.summary, isCodeTarget: false };
+      : {
+          category: "generic" as ToolCategory,
+          verb: "",
+          target: activity.summary,
+          isCodeTarget: false,
+        };
   const hasPayload = Boolean(activity.input || activity.output);
   const isExpandable = hasPayload || activity.summary.length > 72 || Boolean(activity.phase);
 
@@ -274,9 +285,7 @@ function SingleActivityRow({ activity }: { activity: LiveChatActivity }) {
             {parsed.verb ? (
               <span
                 className={`shrink-0 font-[500] ${
-                  isActive
-                    ? "text-[var(--text-strong,#161616)]"
-                    : "text-[var(--text-weak,#5c5c5c)]"
+                  isActive ? "text-[var(--text-strong,#161616)]" : "text-[var(--text-weak,#5c5c5c)]"
                 }`}
               >
                 {parsed.verb}
@@ -302,9 +311,7 @@ function SingleActivityRow({ activity }: { activity: LiveChatActivity }) {
             {parsed.verb ? (
               <span
                 className={`shrink-0 font-[500] ${
-                  isActive
-                    ? "text-[var(--text-strong,#161616)]"
-                    : "text-[var(--text-weak,#5c5c5c)]"
+                  isActive ? "text-[var(--text-strong,#161616)]" : "text-[var(--text-weak,#5c5c5c)]"
                 }`}
               >
                 {parsed.verb}

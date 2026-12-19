@@ -23,12 +23,23 @@ import { recordAutoAcceptedRun } from "./chapterCorrections.service.js";
 
 const execFileAsync = promisify(execFile);
 
+const DEFAULT_CHAPTER_ENGINE_TIMEOUT_MS = 30_000;
+
+function resolveChapterEngineTimeoutMs(): number {
+  const raw = process.env["CHAPTER_ENGINE_TIMEOUT_MS"];
+  if (raw) {
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed) && parsed >= 1_000 && parsed <= 120_000) {
+      return Math.floor(parsed);
+    }
+  }
+  return DEFAULT_CHAPTER_ENGINE_TIMEOUT_MS;
+}
+
 function resolvePythonBinary(): string {
   const candidates = [
     path.join(process.cwd(), ".venv", "bin", "python"),
     path.join(process.cwd(), "..", ".venv", "bin", "python"),
-    path.join(os.homedir(), "Desktop", "PEERS", "journal", ".venv", "bin", "python"),
-    path.join(os.homedir(), "Desktop", "journal", ".venv", "bin", "python"),
   ];
   return candidates.find((candidate) => fs.existsSync(candidate)) || "python3";
 }
@@ -129,16 +140,6 @@ export async function renderPdfPagesForOcr(pdfBuffer: Buffer): Promise<RenderedP
       path.join(process.cwd(), "python", "src", "pdf_page_renderer.py"),
       path.join(process.cwd(), "..", "python", "src", "pdf_page_renderer.py"),
       fileURLToPath(new URL("../../../../../python/src/pdf_page_renderer.py", import.meta.url)),
-      path.join(
-        os.homedir(),
-        "Desktop",
-        "PEERS",
-        "journal",
-        "python",
-        "src",
-        "pdf_page_renderer.py"
-      ),
-      path.join(os.homedir(), "Desktop", "journal", "python", "src", "pdf_page_renderer.py"),
     ];
     const rendererPath = scriptCandidates.find((candidate) => fs.existsSync(candidate));
     if (!rendererPath) throw new AppError("The local scanned-PDF renderer is unavailable.", 503);
@@ -240,6 +241,7 @@ async function runShadowComparison(params: {
   legacyMs: number;
   pythonBinary: string;
   v2CliPath: string;
+  shadowLogPath?: string | undefined;
 }): Promise<void> {
   const v2Start = Date.now();
   const tempId = `shadow_${Date.now()}_${Math.random().toString(36).substring(2, 9)}.pdf`;
@@ -258,7 +260,7 @@ async function runShadowComparison(params: {
     }
     const { stdout } = await execFileAsync(params.pythonBinary, v2Args, {
       maxBuffer: 64 * 1024 * 1024,
-      timeout: 60_000,
+      timeout: resolveChapterEngineTimeoutMs(),
       env: isOcrEnabled ? { ...process.env, CHAPTER_ENGINE_OCR_ENABLED: "true" } : process.env,
     });
     const v2Ms = Date.now() - v2Start;
@@ -306,8 +308,8 @@ async function runShadowComparison(params: {
         v2_ms: v2Ms,
       });
 
-      const shadowLogPath = process.env["CHAPTER_SHADOW_LOG_PATH"];
-      if (shadowLogPath) {
+      const shadowLogPath = params.shadowLogPath ?? process.env["CHAPTER_SHADOW_LOG_PATH"];
+      if (shadowLogPath && shadowLogPath !== "undefined") {
         const record = {
           timestamp: new Date().toISOString(),
           document_hash: params.documentHash,
@@ -438,8 +440,6 @@ export async function parsePdfChapters(
       path.join(process.cwd(), "chapter_engine", "cli.py"),
       path.join(process.cwd(), "..", "chapter_engine", "cli.py"),
       fileURLToPath(new URL("../../../../../chapter_engine/cli.py", import.meta.url)),
-      path.join(os.homedir(), "Desktop", "PEERS", "journal", "chapter_engine", "cli.py"),
-      path.join(os.homedir(), "Desktop", "journal", "chapter_engine", "cli.py"),
     ];
     const v2CliPath = v2CliCandidates.find((cand) => fs.existsSync(cand));
 
@@ -457,7 +457,7 @@ export async function parsePdfChapters(
         }
         const { stdout } = await execFileAsync(pythonBinary, v2Args, {
           maxBuffer: 64 * 1024 * 1024,
-          timeout: 60_000,
+          timeout: resolveChapterEngineTimeoutMs(),
           env: isOcrEnabled ? { ...process.env, CHAPTER_ENGINE_OCR_ENABLED: "true" } : process.env,
         });
         if (stdout && stdout.trim()) {
@@ -490,6 +490,7 @@ export async function parsePdfChapters(
         } else {
           const rawExtraction = v2Output["extraction_result"];
           let validatedExtraction = undefined;
+          let schemaValidationFailed = false;
           if (rawExtraction && typeof rawExtraction === "object") {
             try {
               const cleanForZod = (obj: unknown): unknown => {
@@ -511,6 +512,7 @@ export async function parsePdfChapters(
               };
               validatedExtraction = ExtractionResultSchema.parse(cleanForZod(rawExtraction));
             } catch (schemaErr) {
+              schemaValidationFailed = true;
               logEvent("WARN v2 extraction_result schema validation warning", {
                 errorType: schemaErr instanceof Error ? schemaErr.message : "SchemaError",
               });
@@ -548,6 +550,18 @@ export async function parsePdfChapters(
                 accurateTitle || fileName || "Document"
               );
 
+            const rawFlags = Array.isArray(v2Output["flags"])
+              ? (v2Output["flags"] as string[])
+              : [];
+            const effectiveFlags = schemaValidationFailed
+              ? Array.from(new Set([...rawFlags, "SCHEMA_VALIDATION_WARNING"]))
+              : rawFlags.length > 0
+                ? rawFlags
+                : undefined;
+            const rawStatus = v2Output["status"] as ParsedPdfResult["status"];
+            const effectiveStatus =
+              schemaValidationFailed && rawStatus === "auto_accepted" ? "needs_review" : rawStatus;
+
             const v2Result: ParsedPdfResult = {
               document_title:
                 (v2Output["document_title"] as string) ||
@@ -564,13 +578,13 @@ export async function parsePdfChapters(
               chapters: normalizedChapters,
               document_hash: documentHash,
               pipeline_version: (v2Output["pipeline_version"] as string) || "5a.3.0",
-              status: v2Output["status"] as ParsedPdfResult["status"],
+              status: effectiveStatus,
               confidence:
                 typeof v2Output["confidence"] === "number" ? v2Output["confidence"] : undefined,
               uncertain_boundaries: v2Output[
                 "uncertain_boundaries"
               ] as ParsedPdfResult["uncertain_boundaries"],
-              flags: Array.isArray(v2Output["flags"]) ? (v2Output["flags"] as string[]) : undefined,
+              flags: effectiveFlags,
               extraction_result: validatedExtraction,
             };
 
@@ -630,16 +644,6 @@ export async function parsePdfChapters(
     path.join(process.cwd(), "python", "src", "pdf_chapter_extractor.py"),
     path.join(process.cwd(), "..", "python", "src", "pdf_chapter_extractor.py"),
     fileURLToPath(new URL("../../../../../python/src/pdf_chapter_extractor.py", import.meta.url)),
-    path.join(
-      os.homedir(),
-      "Desktop",
-      "PEERS",
-      "journal",
-      "python",
-      "src",
-      "pdf_chapter_extractor.py"
-    ),
-    path.join(os.homedir(), "Desktop", "journal", "python", "src", "pdf_chapter_extractor.py"),
   ];
   let scriptPath = scriptCandidates[0]!;
   for (const cand of scriptCandidates) {
@@ -729,12 +733,11 @@ export async function parsePdfChapters(
         path.join(process.cwd(), "chapter_engine", "cli.py"),
         path.join(process.cwd(), "..", "chapter_engine", "cli.py"),
         fileURLToPath(new URL("../../../../../chapter_engine/cli.py", import.meta.url)),
-        path.join(os.homedir(), "Desktop", "PEERS", "journal", "chapter_engine", "cli.py"),
-        path.join(os.homedir(), "Desktop", "journal", "chapter_engine", "cli.py"),
       ];
       const v2CliPath = v2CliCandidates.find((cand) => fs.existsSync(cand));
       if (v2CliPath) {
-        await runShadowComparison({
+        const capturedShadowLogPath = process.env["CHAPTER_SHADOW_LOG_PATH"];
+        void runShadowComparison({
           pdfBuffer,
           documentHash,
           accurateTitle,
@@ -743,6 +746,11 @@ export async function parsePdfChapters(
           legacyMs: elapsedMs,
           pythonBinary,
           v2CliPath,
+          shadowLogPath: capturedShadowLogPath,
+        }).catch((shadowErr) => {
+          logEvent("WARN chapter_shadow unhandled failure", {
+            errorType: shadowErr instanceof Error ? shadowErr.name : "ShadowError",
+          });
         });
       }
     }

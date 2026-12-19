@@ -45,8 +45,8 @@ ENV TRUST_PROXY=1
 # See .env.example and DEPLOY.md for the required production variables.
 ENV PATH="/opt/pdf-venv/bin:${PATH}"
 ENV PYTHONPATH="/app"
-ENV CHAPTER_ENGINE_V2_ENABLED=true
-ENV CHAPTER_ENGINE_V2_ROLLOUT_PCT=100
+ENV CHAPTER_ENGINE_V2_ENABLED=false
+ENV CHAPTER_ENGINE_V2_ROLLOUT_PCT=0
 ENV CHAPTER_ENGINE_OCR_ENABLED=false
 
 # Install Python virtual environment and chapter engine dependencies.

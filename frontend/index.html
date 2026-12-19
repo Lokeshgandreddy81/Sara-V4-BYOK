@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#181818" />
+    <meta name="theme-color" content="#fbfcfe" />
 
     <!-- Favicon and branding -->
     <link rel="icon" type="image/svg+xml" href="/sara-favicon-v8.svg?v=2" sizes="any" />
@@ -100,8 +100,9 @@
 
     <script>
       (function () {
+        var root = document.documentElement;
         try {
-          var id = window.localStorage.getItem("sara_color_theme_v1") || "total-default";
+          var storage = window.localStorage;
           var lightIds = {
             "total-default": "#fbfcfe",
             "light-visual-studio": "#eeeeef",
@@ -127,22 +128,71 @@
             "dark-high-contrast": "#000000",
             "tokyo-night-storm": "#1f2335",
           };
+          var systemSync = storage.getItem("sara_color_theme_system_sync_v1") === "true";
+          var id = systemSync
+            ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark-modern"
+              : "total-default"
+            : storage.getItem("sara_color_theme_v1") || "total-default";
           var isLight = Object.prototype.hasOwnProperty.call(lightIds, id);
           var isDark = Object.prototype.hasOwnProperty.call(darkIds, id);
           var resolvedId = isLight || isDark ? id : "total-default";
-          var scheme = isLight ? "light" : "dark";
-          var bg = isLight ? lightIds[resolvedId] : darkIds[resolvedId];
-          var root = document.documentElement;
+          var scheme = isLight ? "light" : isDark ? "dark" : "light";
+          var bg = isLight ? lightIds[resolvedId] : isDark ? darkIds[resolvedId] : "#fbfcfe";
+          var fg = scheme === "light" ? "#161616" : "#e6edf3";
+
+          var zoomScale = storage.getItem("sara_color_theme_zoom_scale_v1");
+          if (
+            zoomScale !== "75" &&
+            zoomScale !== "85" &&
+            zoomScale !== "100" &&
+            zoomScale !== "110"
+          ) {
+            zoomScale = "85";
+          }
+          var zoomValue =
+            zoomScale === "75"
+              ? "0.75"
+              : zoomScale === "85"
+                ? "0.85"
+                : zoomScale === "110"
+                  ? "1.1"
+                  : "1";
+
+          var textScale = storage.getItem("sara_color_theme_text_scale_v1");
+          if (textScale !== "compact" && textScale !== "large") textScale = "default";
+          var sidebarMode = storage.getItem("sara_color_theme_sidebar_mode_v1");
+          if (sidebarMode !== "auto-hide") sidebarMode = "pinned";
+          var zenMode =
+            storage.getItem("sara_color_theme_zen_mode_v1") === "true" ? "true" : "false";
+          var showTimestamps =
+            storage.getItem("sara_color_theme_show_timestamps_v1") === "true" ? "true" : "false";
+
           root.setAttribute("data-color-theme", resolvedId);
           root.setAttribute("data-color-scheme", scheme);
+          root.setAttribute("data-zoom-scale", zoomScale);
+          root.setAttribute("data-text-scale", textScale);
+          root.setAttribute("data-sidebar-mode", sidebarMode);
+          root.setAttribute("data-zen-mode", zenMode);
+          root.setAttribute("data-show-timestamps", showTimestamps);
           root.style.setProperty("--theme-bg-canvas", bg);
+          root.style.setProperty("--theme-fg-default", fg);
+          root.style.setProperty("--sara-zoom-scale", zoomValue);
+          root.style.zoom = zoomValue;
           root.style.setProperty("color-scheme", scheme);
+
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", bg);
         } catch (_e) {
-          var fallbackRoot = document.documentElement;
-          fallbackRoot.setAttribute("data-color-theme", "total-default");
-          fallbackRoot.setAttribute("data-color-scheme", "light");
-          fallbackRoot.style.setProperty("--theme-bg-canvas", "#fbfcfe");
-          fallbackRoot.style.setProperty("color-scheme", "light");
+          root.setAttribute("data-color-theme", "total-default");
+          root.setAttribute("data-color-scheme", "light");
+          root.setAttribute("data-zoom-scale", "85");
+          root.setAttribute("data-text-scale", "default");
+          root.style.setProperty("--theme-bg-canvas", "#fbfcfe");
+          root.style.setProperty("--theme-fg-default", "#161616");
+          root.style.setProperty("--sara-zoom-scale", "0.85");
+          root.style.zoom = "0.85";
+          root.style.setProperty("color-scheme", "light");
         }
       })();
     </script>
@@ -152,8 +202,8 @@
       body {
         margin: 0;
         min-height: 100%;
-        background: var(--theme-bg-canvas, #181818);
-        color: var(--theme-fg-default, #e6edf3);
+        background: var(--theme-bg-canvas, #fbfcfe);
+        color: var(--theme-fg-default, #161616);
       }
     </style>
   </head>

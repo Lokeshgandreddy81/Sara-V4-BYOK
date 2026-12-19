@@ -33,7 +33,6 @@ export function supportsSwarmTools(provider: ProviderId): boolean {
 export function supportsSwarmToolsForModel(modelId: string, customProvider?: ProviderId): boolean {
   const meta = getModelMeta(resolveLiveModelId(modelId));
   const provider = modelId === "custom-model" ? (customProvider ?? "custom") : meta.provider;
-  if (provider === "anthropic") return true;
   if (!supportsSwarmTools(provider)) return false;
   return modelId === "custom-model" || meta.supportsTools === true;
 }

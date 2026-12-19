@@ -6,6 +6,7 @@ import {
   accumulateToolTurnUsage,
   applyHistoryToolPruning,
   compactHistoryOnContextOverflow,
+  createToolConcurrencyQueue,
   runTurnWithResilience,
   toAbortError,
 } from "./agentLoopResilience.js";
@@ -105,7 +106,6 @@ interface SettledToolOutcome {
 const DEFAULT_MAX_OUTPUT_CONTINUATIONS = 2;
 const MAX_EMPTY_POST_TOOL_RECOVERIES = 2;
 const DEFAULT_PRUNE_KEEP_RECENT_TURNS = 2;
-const DEFAULT_MAX_CONCURRENT_TOOLS = 6;
 const AUTO_CONTINUE_PROMPT =
   "Your previous response reached the output token limit. Continue directly from where you stopped without repeating earlier sections.";
 const EMPTY_MAX_TOKENS_CONTINUE_PROMPT =
@@ -171,6 +171,34 @@ function hasOpenTodoItems(traces: readonly ProviderToolTrace[]): boolean {
     });
   }
   return false;
+}
+
+async function settleDispatchedTools(
+  dispatched: ReadonlyArray<{ callId: string; promise: Promise<SettledToolOutcome> }>,
+  signal?: AbortSignal
+): Promise<void> {
+  if (dispatched.length === 0) return;
+  const settleTools = Promise.allSettled(dispatched.map((entry) => entry.promise));
+  if (!signal?.aborted) {
+    await settleTools;
+    return;
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      settleTools,
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, 250);
+        if (typeof timer === "object" && timer !== null && "unref" in timer) {
+          (timer as { unref?: () => void }).unref?.();
+        }
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
+  }
 }
 
 function buildToolOutcome(
@@ -243,38 +271,7 @@ export async function runProviderToolLoop(
     Math.floor(options.maxOutputContinuations ?? DEFAULT_MAX_OUTPUT_CONTINUATIONS)
   );
   const agentId = options.agentId ?? "lead";
-  const maxConcurrentTools =
-    typeof options.maxConcurrentTools === "number" &&
-    Number.isFinite(options.maxConcurrentTools) &&
-    options.maxConcurrentTools >= 1
-      ? Math.floor(options.maxConcurrentTools)
-      : DEFAULT_MAX_CONCURRENT_TOOLS;
-  let activeToolCount = 0;
-  const toolSlotWaiters: Array<() => void> = [];
-  const acquireToolSlot = async (signal?: AbortSignal): Promise<void> => {
-    while (activeToolCount >= maxConcurrentTools) {
-      if (signal?.aborted) throw toAbortError(signal);
-      await new Promise<void>((resolve, reject) => {
-        const onWake = () => {
-          signal?.removeEventListener("abort", onAbort);
-          resolve();
-        };
-        const onAbort = () => {
-          const idx = toolSlotWaiters.indexOf(onWake);
-          if (idx >= 0) toolSlotWaiters.splice(idx, 1);
-          reject(toAbortError(signal));
-        };
-        toolSlotWaiters.push(onWake);
-        signal?.addEventListener("abort", onAbort, { once: true });
-      });
-    }
-    activeToolCount += 1;
-  };
-  const releaseToolSlot = (): void => {
-    activeToolCount = Math.max(0, activeToolCount - 1);
-    const next = toolSlotWaiters.shift();
-    if (next) next();
-  };
+  const toolQueue = createToolConcurrencyQueue(options.maxConcurrentTools);
   const doomLoopGuard = options.disableDoomLoopGuard
     ? null
     : (options.doomLoopGuard ?? createDoomLoopGuard());
@@ -311,8 +308,10 @@ export async function runProviderToolLoop(
 
   const executeSingleToolCall = async (
     call: SwarmToolCall,
-    startedToolIds: Set<string>
+    startedToolIds: Set<string>,
+    toolSignal?: AbortSignal
   ): Promise<SettledToolOutcome> => {
+    const effectiveSignal = toolSignal ?? options.signal;
     const inputPreview = (() => {
       try {
         const raw = JSON.stringify(call.input ?? {}, null, 2);
@@ -348,7 +347,7 @@ export async function runProviderToolLoop(
       });
     };
 
-    if (options.signal?.aborted) {
+    if (effectiveSignal?.aborted) {
       emitTerminal("failed", `${call.name} cancelled`);
       return buildToolOutcome(call, "Error: Tool execution was cancelled.", true);
     }
@@ -371,7 +370,7 @@ export async function runProviderToolLoop(
       const decision = await options.permissionCoordinator.evaluateToolCall(
         call.name,
         call.input,
-        options.signal ? { signal: options.signal } : undefined
+        effectiveSignal ? { signal: effectiveSignal } : undefined
       );
       if (decision.decision === "deny") {
         emitTerminal("failed", `Permission denied for ${call.name}`);
@@ -380,7 +379,7 @@ export async function runProviderToolLoop(
     }
 
     // Take a slot before narrating execution, so a queued call never shows as executing.
-    const mustQueue = activeToolCount >= maxConcurrentTools || toolSlotWaiters.length > 0;
+    const mustQueue = toolQueue.isQueued();
     if (mustQueue) {
       options.onActivity?.(`Queued ${call.name}`);
       options.onToolEvent?.({
@@ -393,7 +392,7 @@ export async function runProviderToolLoop(
     }
     const slot = { held: false };
     try {
-      await acquireToolSlot(options.signal);
+      await toolQueue.acquire(effectiveSignal);
       slot.held = true;
     } catch {
       emitTerminal("failed", `${call.name} cancelled`);
@@ -414,11 +413,11 @@ export async function runProviderToolLoop(
       withoutToolSlot: async (task) => {
         if (!slot.held) return task();
         slot.held = false;
-        releaseToolSlot();
+        toolQueue.release();
         try {
           return await task();
         } finally {
-          await acquireToolSlot(options.signal);
+          await toolQueue.acquire(effectiveSignal);
           slot.held = true;
         }
       },
@@ -428,7 +427,7 @@ export async function runProviderToolLoop(
       result = await options.executeCustomTool(
         call.name,
         call.input,
-        options.signal,
+        effectiveSignal,
         executionContext
       );
     } catch (err) {
@@ -439,7 +438,7 @@ export async function runProviderToolLoop(
     } finally {
       if (slot.held) {
         slot.held = false;
-        releaseToolSlot();
+        toolQueue.release();
       }
     }
 
@@ -549,6 +548,13 @@ export async function runProviderToolLoop(
             (options.stream === true || options.onDelta || options.onToolEvent)
           );
           if (shouldStream && options.adapter.streamToolTurn) {
+            const attemptAbort = new AbortController();
+            const onParentAbort = () => attemptAbort.abort(options.signal?.reason);
+            if (options.signal?.aborted) {
+              attemptAbort.abort(options.signal.reason);
+            } else {
+              options.signal?.addEventListener("abort", onParentAbort, { once: true });
+            }
             try {
               return (result = await options.adapter.streamToolTurn(
                 turnParams,
@@ -571,29 +577,24 @@ export async function runProviderToolLoop(
                       agentId,
                       toolName: event.name,
                       status: "running",
-                      summary: `Running ${event.name}`,
+                      summary: `Preparing ${event.name}`,
                     });
                   } else if (event.type === "tool_call_ready") {
-                    const promise = executeSingleToolCall(event.toolCall, startedToolIdsInAttempt);
+                    const promise = executeSingleToolCall(
+                      event.toolCall,
+                      startedToolIdsInAttempt,
+                      attemptAbort.signal
+                    );
                     dispatchedInAttempt.push({ callId: event.toolCall.id, promise });
                   }
                 }
               ));
             } catch (err) {
-              if (dispatchedInAttempt.length > 0) {
-                const settleTools = Promise.allSettled(
-                  dispatchedInAttempt.map((entry) => entry.promise)
-                );
-                if (options.signal?.aborted) {
-                  await Promise.race([
-                    settleTools,
-                    new Promise<void>((resolve) => setTimeout(resolve, 250)),
-                  ]);
-                } else {
-                  await settleTools;
-                }
-              }
+              attemptAbort.abort(err instanceof Error ? err : new Error("Stream failed"));
+              await settleDispatchedTools(dispatchedInAttempt, attemptAbort.signal);
               throw err;
+            } finally {
+              options.signal?.removeEventListener("abort", onParentAbort);
             }
           }
 
@@ -608,17 +609,7 @@ export async function runProviderToolLoop(
     lastStopReason = turn.stopReason;
 
     if (options.signal?.aborted || turn.stopReason === "aborted") {
-      if (dispatchedInAttempt.length > 0) {
-        const settleTools = Promise.allSettled(dispatchedInAttempt.map((entry) => entry.promise));
-        if (options.signal?.aborted) {
-          await Promise.race([
-            settleTools,
-            new Promise<void>((resolve) => setTimeout(resolve, 250)),
-          ]);
-        } else {
-          await settleTools;
-        }
-      }
+      await settleDispatchedTools(dispatchedInAttempt, options.signal);
       break;
     }
 

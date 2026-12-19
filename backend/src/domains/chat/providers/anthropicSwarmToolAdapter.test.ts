@@ -115,3 +115,38 @@ test("Anthropic swarm adapter strips thoughtSignature, reasoningContent, and emp
     { type: "tool_use", id: "call-1", name: "read_file", input: { path: "a.md" } },
   ]);
 });
+
+test("Anthropic swarm adapter flags malformed non-streaming tool input as invalid_arguments", async (context) => {
+  context.mock.method(globalThis, "fetch", async () => {
+    return new Response(
+      JSON.stringify({
+        content: [
+          { type: "tool_use", id: "bad-array", name: "read_file", input: ["not", "an", "object"] },
+          { type: "tool_use", id: "bad-null", name: "read_file", input: null },
+          { type: "tool_use", id: "empty-ok", name: "list_files" },
+        ],
+        stop_reason: "tool_use",
+      }),
+      { headers: { "Content-Type": "application/json" } }
+    );
+  });
+
+  const adapter = createAnthropicSwarmToolTurnAdapter({
+    modelId: "claude-sonnet-5.5",
+    injectedApiKey: "fixture-anthropic-key",
+    injectedBaseUrl: "https://1.1.1.1/v1",
+  });
+  assert.ok(adapter);
+  const result = await adapter.runToolTurn({
+    messages: [{ role: "user", content: "Inspect files." }],
+    systemPrompt: "Use tools.",
+    tools: [],
+    signal: new AbortController().signal,
+  });
+
+  assert.deepEqual(result.toolCalls, [
+    { id: "bad-array", name: "read_file", input: {}, inputError: "invalid_arguments" },
+    { id: "bad-null", name: "read_file", input: {}, inputError: "invalid_arguments" },
+    { id: "empty-ok", name: "list_files", input: {} },
+  ]);
+});

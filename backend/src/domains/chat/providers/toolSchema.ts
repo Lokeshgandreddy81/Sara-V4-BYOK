@@ -110,8 +110,9 @@ function flattenTopLevel(schema: JsonObject): JsonObject {
       ? base["required"].filter((key): key is string => typeof key === "string")
       : []
   );
-  const merge = (variants: unknown, keepRequired: boolean) => {
+  const merge = (variants: unknown, mode: "all" | "any") => {
     if (!Array.isArray(variants)) return;
+    let commonRequired: Set<string> | undefined;
     for (const variant of variants) {
       if (!isObject(variant)) continue;
       const flat = flattenTopLevel(variant);
@@ -120,15 +121,31 @@ function flattenTopLevel(schema: JsonObject): JsonObject {
           if (!(name in properties)) properties[name] = value;
         }
       }
-      if (keepRequired && Array.isArray(flat["required"])) {
-        for (const name of flat["required"]) if (typeof name === "string") required.add(name);
+      const variantReq = new Set<string>(
+        Array.isArray(flat["required"])
+          ? flat["required"].filter((name): name is string => typeof name === "string")
+          : []
+      );
+      if (mode === "all") {
+        for (const name of variantReq) required.add(name);
+      } else if (commonRequired === undefined) {
+        commonRequired = variantReq;
+      } else {
+        const nextCommon = new Set<string>();
+        for (const name of commonRequired) {
+          if (variantReq.has(name)) nextCommon.add(name);
+        }
+        commonRequired = nextCommon;
       }
     }
+    if (mode === "any" && commonRequired) {
+      for (const name of commonRequired) required.add(name);
+    }
   };
-  merge(allOf, true);
-  // Only one alternative applies, so none of their required fields is required overall.
-  merge(anyOf, false);
-  merge(oneOf, false);
+  merge(allOf, "all");
+  // Fields required in every alternative remain required overall; branch-only fields stay optional.
+  merge(anyOf, "any");
+  merge(oneOf, "any");
   const requiredList = [...required].filter((name) => name in properties);
   return {
     ...base,

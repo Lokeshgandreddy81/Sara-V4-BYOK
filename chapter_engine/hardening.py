@@ -19,8 +19,9 @@ import hashlib
 import json
 import multiprocessing
 import os
-import queue
+import resource
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -180,12 +181,19 @@ def preflight_validate_pdf(
         return False, f"{type(exc).__name__}: {exc}", ""
 
 
-def _worker_extract(pdf_source: Union[str, bytes], config: Dict[str, Any], out_queue: multiprocessing.Queue) -> None:
+def _worker_extract(pdf_source: Union[str, bytes], config: Dict[str, Any], out_conn: Any) -> None:
     try:
         res = extract_chapters(pdf_source, config=config)
-        out_queue.put(("ok", res.model_dump()))
+        raw_maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        max_rss_bytes = int(raw_maxrss if sys.platform == "darwin" else raw_maxrss * 1024)
+        out_conn.send(("ok", res.model_dump(), max_rss_bytes))
     except Exception as exc:
-        out_queue.put(("err", f"{type(exc).__name__}: {exc}"))
+        out_conn.send(("err", f"{type(exc).__name__}: {exc}", 0))
+    finally:
+        try:
+            out_conn.close()
+        except Exception:
+            pass
 
 
 def _process_rss_bytes(pid: int) -> Optional[int]:
@@ -411,20 +419,19 @@ def extract_chapters_hardened(
         return _failed_result(title, "InvalidBudgetError: timeout and RSS limits must be positive", (time.perf_counter() - t0) * 1000.0, recon_cfg)
 
     ctx = multiprocessing.get_context("spawn")
-    q: multiprocessing.Queue = ctx.Queue()
+    recv_conn, send_conn = ctx.Pipe(duplex=False)
     arg_src: Union[str, bytes] = str(pdf_source) if isinstance(pdf_source, Path) else pdf_source
-    proc = ctx.Process(target=_worker_extract, args=(arg_src, recon_cfg, q))
+    proc = ctx.Process(target=_worker_extract, args=(arg_src, recon_cfg, send_conn))
     proc.start()
+    send_conn.close()
     deadline = time.monotonic() + t_limit
-    missed_rss_samples = 0
     memory_limit_bytes = int(memory_limit_mb * 1024 * 1024)
-    worker_message: Optional[Tuple[str, Any]] = None
+    worker_message: Optional[Tuple[str, Any, int]] = None
     while proc.is_alive():
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             _stop_worker(proc)
-            q.cancel_join_thread()
-            q.close()
+            recv_conn.close()
             proc.close()
             return _failed_result(
                 title,
@@ -433,47 +440,31 @@ def extract_chapters_hardened(
                 recon_cfg,
             )
         if worker_message is None:
-            try:
-                worker_message = q.get(timeout=min(0.05, remaining))
-            except queue.Empty:
-                pass
+            if recv_conn.poll(min(0.05, remaining)):
+                try:
+                    worker_message = recv_conn.recv()
+                except EOFError:
+                    pass
         else:
             proc.join(timeout=min(0.05, remaining))
         if not proc.is_alive():
             break
 
         rss_bytes = _process_rss_bytes(proc.pid)
-        if rss_bytes is None:
-            missed_rss_samples += 1
-            if missed_rss_samples >= 5:
-                _stop_worker(proc)
-                q.cancel_join_thread()
-                q.close()
-                proc.close()
-                return _failed_result(
-                    title,
-                    "ResourceMonitorError: unable to read isolated worker RSS",
-                    (time.perf_counter() - t0) * 1000.0,
-                    recon_cfg,
-                )
-        else:
-            missed_rss_samples = 0
-            if rss_bytes > memory_limit_bytes:
-                _stop_worker(proc)
-                q.cancel_join_thread()
-                q.close()
-                proc.close()
-                return _failed_result(
-                    title,
-                    f"MemoryLimitError: worker RSS exceeded {memory_limit_mb:.1f} MB",
-                    (time.perf_counter() - t0) * 1000.0,
-                    recon_cfg,
-                )
+        if rss_bytes is not None and rss_bytes > memory_limit_bytes:
+            _stop_worker(proc)
+            recv_conn.close()
+            proc.close()
+            return _failed_result(
+                title,
+                f"MemoryLimitError: worker RSS exceeded {memory_limit_mb:.1f} MB",
+                (time.perf_counter() - t0) * 1000.0,
+                recon_cfg,
+            )
 
     if proc.is_alive():
         _stop_worker(proc)
-        q.cancel_join_thread()
-        q.close()
+        recv_conn.close()
         proc.close()
         return _failed_result(
             title,
@@ -484,8 +475,7 @@ def extract_chapters_hardened(
 
     worker_exitcode = proc.exitcode
     if worker_exitcode != 0:
-        q.cancel_join_thread()
-        q.close()
+        recv_conn.close()
         proc.close()
         return _failed_result(
             title,
@@ -495,11 +485,13 @@ def extract_chapters_hardened(
         )
 
     if worker_message is None:
-        try:
-            worker_message = q.get(timeout=2.0)
-        except queue.Empty:
-            q.cancel_join_thread()
-            q.close()
+        if recv_conn.poll(2.0):
+            try:
+                worker_message = recv_conn.recv()
+            except EOFError:
+                worker_message = None
+        if worker_message is None:
+            recv_conn.close()
             proc.close()
             return _failed_result(
                 title,
@@ -507,12 +499,18 @@ def extract_chapters_hardened(
                 (time.perf_counter() - t0) * 1000.0,
                 recon_cfg,
             )
-    q.close()
-    q.join_thread()
+    recv_conn.close()
     proc.close()
-    tag, payload = worker_message
+    tag, payload, worker_max_rss_bytes = worker_message
     if tag != "ok":
         return _failed_result(title, str(payload), (time.perf_counter() - t0) * 1000.0, recon_cfg)
+    if worker_max_rss_bytes > memory_limit_bytes:
+        return _failed_result(
+            title,
+            f"MemoryLimitError: worker RSS exceeded {memory_limit_mb:.1f} MB",
+            (time.perf_counter() - t0) * 1000.0,
+            recon_cfg,
+        )
 
     res = ExtractionResult.model_validate(payload)
     res = _maybe_apply_witness(res, pdf_source, witness_client, effective_witness_cfg, witness_cache)

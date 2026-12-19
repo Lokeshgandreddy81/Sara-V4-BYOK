@@ -15,6 +15,8 @@ import {
   Pencil,
   Archive,
   MessageSquareQuote,
+  Brain,
+  Palette,
   LogOut,
   Search,
   CircleStop,
@@ -165,6 +167,7 @@ interface ChatSidebarProps {
       | "archived"
       | "feedback"
   ) => void;
+  onOpenCustomizeCategory?: (category: "Memory" | "Usage" | "Themes") => void;
   forkLineageById?: Record<string, { parentId: string; parentTitle: string }>;
 }
 
@@ -291,6 +294,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onSelectSearchResult,
     activeView = "chat",
     onSelectView,
+    onOpenCustomizeCategory,
     forkLineageById = {},
   }) {
     const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
@@ -545,6 +549,54 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 className="shrink-0 text-[var(--text-muted,#808080)]"
               />
               <span className="flex-1">Feedback</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                onOpenCustomizeCategory?.("Memory");
+              }}
+              className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+            >
+              <Brain
+                size={14}
+                strokeWidth={1.75}
+                className="shrink-0 text-[var(--text-muted,#808080)]"
+              />
+              <span className="flex-1">Memory</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                onOpenCustomizeCategory?.("Usage");
+              }}
+              className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+            >
+              <BarChart3
+                size={14}
+                strokeWidth={1.75}
+                className="shrink-0 text-[var(--text-muted,#808080)]"
+              />
+              <span className="flex-1">Usage</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                onOpenCustomizeCategory?.("Themes");
+              }}
+              className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+            >
+              <Palette
+                size={14}
+                strokeWidth={1.75}
+                className="shrink-0 text-[var(--text-muted,#808080)]"
+              />
+              <span className="flex-1">Themes</span>
             </button>
             {user && (
               <>

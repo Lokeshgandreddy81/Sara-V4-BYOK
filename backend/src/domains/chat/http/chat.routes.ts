@@ -72,6 +72,41 @@ import {
   handleSubmitSqlLab,
   handleSaveChatPreferences,
   handleSaveRules,
+  handleListMemories,
+  handleCreateMemory,
+  handleUpdateMemory,
+  handleDeleteMemory,
+  handleRestoreMemory,
+  handleListMemoryTrash,
+  handleEmptyMemoryTrash,
+  handleClearAutoMemories,
+  handleBulkMemories,
+  handleMergeMemoryDuplicate,
+  handlePreviewMemoryInjection,
+  handlePruneUsageEvents,
+  handleResolveMemoryConflict,
+  handleUpdateMemorySettings,
+  handleListPluginWorkflows,
+  handleRunPluginWorkflow,
+  handleListCustomWorkflows,
+  handleCreateCustomWorkflow,
+  handleUpdateCustomWorkflow,
+  handleDeleteCustomWorkflow,
+  handleCloneCustomWorkflow,
+  handleValidateCustomWorkflow,
+  handleExportCustomWorkflow,
+  handleExportAllCustomWorkflows,
+  handleImportCustomWorkflow,
+  handleRunCustomWorkflow,
+  handleListWorkflowRuns,
+  handlePruneWorkflowRuns,
+  handleDeleteWorkflowRun,
+  handleReplayWorkflowRun,
+  handleExportUserData,
+  handleImportUserData,
+  handleGetUsageSummary,
+  handleGetConversationUsage,
+  handleUpdateUsageBudget,
 } from "./chat.controller.js";
 import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
@@ -336,4 +371,224 @@ chatRouter.post(
   chatRateLimiter,
   validateBody(SqlLabRevealRequestSchema),
   asyncHandler(handleRevealSqlLab)
+);
+
+// Persistent Memory Manager REST API
+chatRouter.get(
+  "/chat/memories",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListMemories)
+);
+chatRouter.post(
+  "/chat/memories",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleCreateMemory)
+);
+chatRouter.put(
+  "/chat/memories/settings",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleUpdateMemorySettings)
+);
+chatRouter.delete(
+  "/chat/memories/auto",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleClearAutoMemories)
+);
+chatRouter.post(
+  "/chat/memories/resolve-conflict",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleResolveMemoryConflict)
+);
+chatRouter.post(
+  "/chat/memories/preview",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handlePreviewMemoryInjection)
+);
+chatRouter.post(
+  "/chat/memories/bulk",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleBulkMemories)
+);
+chatRouter.post(
+  "/chat/memories/merge-duplicate",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleMergeMemoryDuplicate)
+);
+chatRouter.get(
+  "/chat/memories/trash",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListMemoryTrash)
+);
+chatRouter.delete(
+  "/chat/memories/trash",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleEmptyMemoryTrash)
+);
+chatRouter.patch(
+  "/chat/memories/:memoryId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleUpdateMemory)
+);
+chatRouter.delete(
+  "/chat/memories/:memoryId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleDeleteMemory)
+);
+chatRouter.post(
+  "/chat/memories/:memoryId/restore",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleRestoreMemory)
+);
+
+// Executable Plugin Workflow Runner REST API
+chatRouter.get(
+  "/chat/plugins/workflows",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListPluginWorkflows)
+);
+chatRouter.post(
+  "/chat/plugins/workflows/run",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleRunPluginWorkflow)
+);
+
+// Custom User-Authored Multi-Step Workflows REST API
+chatRouter.get(
+  "/chat/plugins/custom-workflows",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListCustomWorkflows)
+);
+chatRouter.post(
+  "/chat/plugins/custom-workflows",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleCreateCustomWorkflow)
+);
+chatRouter.get(
+  "/chat/plugins/custom-workflows/export",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleExportAllCustomWorkflows)
+);
+chatRouter.post(
+  "/chat/plugins/custom-workflows/import",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleImportCustomWorkflow)
+);
+chatRouter.patch(
+  "/chat/plugins/custom-workflows/:workflowId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleUpdateCustomWorkflow)
+);
+chatRouter.delete(
+  "/chat/plugins/custom-workflows/:workflowId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleDeleteCustomWorkflow)
+);
+chatRouter.post(
+  "/chat/plugins/custom-workflows/:workflowId/clone",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleCloneCustomWorkflow)
+);
+chatRouter.post(
+  "/chat/plugins/custom-workflows/:workflowId/validate",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleValidateCustomWorkflow)
+);
+chatRouter.get(
+  "/chat/plugins/custom-workflows/:workflowId/export",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleExportCustomWorkflow)
+);
+chatRouter.post(
+  "/chat/plugins/custom-workflows/:workflowId/run",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleRunCustomWorkflow)
+);
+chatRouter.get(
+  "/chat/plugins/workflow-runs",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleListWorkflowRuns)
+);
+chatRouter.post(
+  "/chat/plugins/workflow-runs/:runId/replay",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleReplayWorkflowRun)
+);
+chatRouter.delete(
+  "/chat/plugins/workflow-runs",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handlePruneWorkflowRuns)
+);
+chatRouter.delete(
+  "/chat/plugins/workflow-runs/:runId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleDeleteWorkflowRun)
+);
+
+// Portable Workspace Data Export & Import REST API
+chatRouter.get(
+  "/chat/data/export",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleExportUserData)
+);
+chatRouter.post(
+  "/chat/data/import",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleImportUserData)
+);
+
+// BYOK Spend Budget & Usage Analytics REST API
+chatRouter.get(
+  "/chat/usage/summary",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleGetUsageSummary)
+);
+chatRouter.get(
+  "/chat/usage/conversations/:conversationId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleGetConversationUsage)
+);
+chatRouter.put(
+  "/chat/usage/budget",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleUpdateUsageBudget)
+);
+chatRouter.delete(
+  "/chat/usage/events",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handlePruneUsageEvents)
 );

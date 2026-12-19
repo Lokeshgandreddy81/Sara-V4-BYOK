@@ -316,6 +316,8 @@ export interface UserConnectorTools {
   mcpServers: Array<{ name: string; url: string; bearerToken?: string }>;
   /** Workflow guidance from the user's installed plugins, for the system prompt. */
   pluginInstructions?: string;
+  /** Active installed plugin ids for executable workflow tool binding. */
+  installedPluginIds?: string[];
   /**
    * Catalog connectors the user has connected, switched off for this chat or not, so Sara never
    * offers to connect one that is already there.
@@ -488,8 +490,9 @@ export async function resolveUserConnectorTools(
     ),
   ];
 
+  const activePluginIds = (pluginIds ?? []).filter((id) => !disabledPluginIds.has(id));
   const pluginInstructions = buildPluginInstructions(
-    (pluginIds ?? []).filter((id) => !disabledPluginIds.has(id)),
+    activePluginIds,
     // Web search switched off for this chat is still set up in the account; don't tell the user
     // to add a search key in Customize when they already have one.
     { connectedIds: connectedConnectorIds, webSearch: Boolean(webSearch) }
@@ -501,6 +504,7 @@ export async function resolveUserConnectorTools(
       : {}),
     mcpServers: usable,
     ...(pluginInstructions ? { pluginInstructions } : {}),
+    ...(activePluginIds.length ? { installedPluginIds: activePluginIds } : {}),
     ...(connectedConnectorIds.length ? { connectedConnectorIds } : {}),
   };
 }

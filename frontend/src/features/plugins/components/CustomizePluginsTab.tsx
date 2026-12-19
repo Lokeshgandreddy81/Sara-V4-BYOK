@@ -1,5 +1,21 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { KeyRound, Puzzle } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  Clock,
+  Copy,
+  Download,
+  KeyRound,
+  Pencil,
+  Play,
+  Plus,
+  Puzzle,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import {
   MAX_INSTALLED_PLUGINS,
   PLUGIN_CATALOG,
@@ -11,8 +27,156 @@ import {
   type UserConnectorStatus,
 } from "@charan-interiors/contracts";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { CatalogLogo, DirectoryToolbar, fetchConnectors } from "../../customize/publicApi";
 import { useInstalledPlugins } from "../state/pluginStore";
+
+interface PluginWorkflowDescriptor {
+  workflowId: string;
+  name: string;
+  description: string;
+  readOnly: boolean;
+  steps: Array<{ id: string; title: string; kind: string; readOnly: boolean }>;
+}
+
+interface WorkflowRunResult {
+  ok: boolean;
+  workflowName: string;
+  stepsCompleted: number;
+  stepsTotal: number;
+  steps: Array<{
+    stepId: string;
+    title: string;
+    kind: string;
+    status: "completed" | "skipped" | "error";
+    durationMs: number;
+    summary: string;
+  }>;
+}
+
+type CustomStepKind = "knowledge_search" | "web_search" | "connector_tool" | "synthesize";
+
+const CUSTOM_WORKFLOW_STARTERS: ReadonlyArray<{
+  label: string;
+  name: string;
+  description: string;
+  steps: Array<{ title: string; kind: CustomStepKind; queryTemplate: string }>;
+}> = [
+  {
+    label: "Architecture Brief",
+    name: "Architecture & Memory Brief",
+    description: "Recalls saved project constraints and synthesizes a grounded architecture brief.",
+    steps: [
+      {
+        title: "Search saved memories & projects",
+        kind: "knowledge_search",
+        queryTemplate: "{{target}} {{focus}}",
+      },
+      {
+        title: "Synthesize architecture brief",
+        kind: "synthesize",
+        queryTemplate: "Summarize constraints and decisions for {{target}} using {{prev_output}}",
+      },
+    ],
+  },
+  {
+    label: "Competitive Research",
+    name: "Competitive Web + Knowledge Research",
+    description:
+      "Cross-references internal notes with live web verification using chained outputs.",
+    steps: [
+      {
+        title: "Check internal workspace notes",
+        kind: "knowledge_search",
+        queryTemplate: "{{target}} {{focus}}",
+      },
+      {
+        title: "Verify latest external updates",
+        kind: "web_search",
+        queryTemplate: "{{target}} latest updates {{prev_output}}",
+      },
+      {
+        title: "Compile comparison summary",
+        kind: "synthesize",
+        queryTemplate: "Compare findings for {{target}} referencing {{step.step_1}}",
+      },
+    ],
+  },
+  {
+    label: "Incident Triage",
+    name: "Incident Triage & Connector Check",
+    description: "Combines runbook memory search with read-only connected workspace inspection.",
+    steps: [
+      {
+        title: "Find incident runbooks",
+        kind: "knowledge_search",
+        queryTemplate: "{{target}} runbook incident {{focus}}",
+      },
+      {
+        title: "Inspect connected tools (read-only)",
+        kind: "connector_tool",
+        queryTemplate: "{{target}} {{prev_output}}",
+      },
+      {
+        title: "Synthesize triage action plan",
+        kind: "synthesize",
+        queryTemplate: "Triage steps for {{target}}",
+      },
+    ],
+  },
+];
+
+interface CustomWorkflowRunStats {
+  totalRuns: number;
+  successCount: number;
+  errorCount: number;
+  successRate: number;
+  avgDurationMs: number;
+  lastStatus: "completed" | "partial" | "error";
+  lastRunAt: number;
+}
+
+interface CustomWorkflowItem {
+  id: string;
+  name: string;
+  description: string;
+  readOnly: boolean;
+  steps: Array<{ id: string; title: string; kind: CustomStepKind; queryTemplate: string }>;
+  runStats?: CustomWorkflowRunStats | null;
+}
+
+interface CustomWorkflowValidationResult {
+  workflowId: string;
+  workflowName: string;
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+  stepCount: number;
+  resolvedOrder: Array<{ id: string; title: string; kind: string; dependsOn: string[] }>;
+}
+
+interface WorkflowRunHistoryItem {
+  id: string;
+  kind: "plugin" | "custom";
+  pluginId: string | null;
+  workflowId: string;
+  workflowName: string;
+  trigger: "manual" | "chat" | "scheduled";
+  target: string;
+  status: "completed" | "partial" | "error";
+  stepsCompleted: number;
+  stepsTotal: number;
+  durationMs: number;
+  steps: Array<{
+    stepId: string;
+    title: string;
+    kind: string;
+    status: "completed" | "skipped" | "error";
+    durationMs: number;
+    summary: string;
+  }>;
+  createdAt: number;
+}
 
 interface CustomizePluginsTabProps {
   searchQuery?: string;
@@ -39,12 +203,10 @@ function requirementStatus(
     return {
       label: connector?.name ?? id,
       connected: connectedIds.has(id),
-      // The service hasn't approved Sara for sign-in, so offering "Connect" would only fail.
       ...(connector?.needsVendorApproval ? { blocked: true } : {}),
     };
   });
   if (plugin.connectorMode === "any" && needs.some((need) => need.connected)) {
-    // Alternatives: one connected tool satisfies the workflow; show only what is connected.
     needs.splice(0, needs.length, ...needs.filter((need) => need.connected));
   }
   if (plugin.usesWebSearch) {
@@ -59,24 +221,61 @@ function PluginCard({
   disabled,
   disabledReason,
   connectors,
+  workflows,
   onToggle,
   onOpenConnectors,
   onUsePrompt,
+  onRunComplete,
 }: {
   plugin: CatalogPlugin;
   installed: boolean;
   disabled: boolean;
   disabledReason?: string | undefined;
   connectors: UserConnectorStatus | null;
+  workflows: readonly PluginWorkflowDescriptor[];
   onToggle: () => void;
   onOpenConnectors?: (() => void) | undefined;
   onUsePrompt?: ((prompt: string) => void) | undefined;
+  onRunComplete?: (() => void) | undefined;
 }) {
+  const [runnerOpen, setRunnerOpen] = useState(false);
+  const [target, setTarget] = useState("");
+  const [focus, setFocus] = useState("");
+  const [running, setRunning] = useState(false);
+  const [runError, setRunError] = useState<string | null>(null);
+  const [runResult, setRunResult] = useState<WorkflowRunResult | null>(null);
+
+  const handleRunWorkflow = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!target.trim() || running) return;
+    setRunning(true);
+    setRunError(null);
+    try {
+      const res = await authenticatedChatFetch("/api/chat/plugins/workflows/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pluginId: plugin.id,
+          target: target.trim(),
+          ...(focus.trim() ? { focus: focus.trim() } : {}),
+        }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Workflow run failed.");
+      }
+      setRunResult((await res.json()) as WorkflowRunResult);
+      onRunComplete?.();
+    } catch (err) {
+      setRunError(err instanceof Error ? err.message : "Workflow run failed.");
+    } finally {
+      setRunning(false);
+    }
+  };
   const needs = requirementStatus(plugin, connectors);
   const unmet = needs.filter((need) => !need.connected);
   const missing = unmet.filter((need) => !need.blocked);
   const blocked = unmet.filter((need) => need.blocked);
-  // "any" plugins list alternatives; until one is connected, any of them will do.
   const choosing = plugin.connectorMode === "any" && unmet.length === needs.length;
   const missingConnectors = missing.filter((need) => need.label !== "Web search");
   const connectLabel = choosing
@@ -124,6 +323,19 @@ function PluginCard({
             )}
           </span>
           <div className="flex shrink-0 items-center gap-2">
+            {installed && (
+              <button
+                type="button"
+                onClick={() => setRunnerOpen((v) => !v)}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-200"
+              >
+                <span>Workflows</span>
+                <ChevronDown
+                  size={12}
+                  className={`transition-transform ${runnerOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+            )}
             {installed && plugin.starterPrompts.length > 0 && onUsePrompt && (
               <button
                 type="button"
@@ -149,13 +361,77 @@ function PluginCard({
           </div>
         </div>
       </div>
+      {installed && runnerOpen && (
+        <div className="border-t border-neutral-100 px-4 py-3.5 sm:px-5 flex flex-col gap-3">
+          {workflows.length > 0 && (
+            <div className="flex flex-col gap-1.5">
+              <div className="text-[11px] font-medium uppercase tracking-wide text-neutral-400">
+                Executable steps ({workflows[0]!.steps.length})
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {workflows[0]!.steps.map((step, idx) => (
+                  <span
+                    key={step.id}
+                    className="rounded-lg bg-neutral-100 px-2.5 py-1 text-[11px] text-neutral-700"
+                  >
+                    {idx + 1}. {step.title} ({step.kind})
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          <form
+            onSubmit={(e) => void handleRunWorkflow(e)}
+            className="flex flex-wrap items-center gap-2"
+          >
+            <input
+              type="text"
+              value={target}
+              onChange={(e) => setTarget(e.target.value)}
+              placeholder={`Target for ${plugin.name} (e.g. repo, topic, incident)`}
+              className="h-9 flex-1 min-w-[200px] rounded-xl bg-neutral-100 px-3 text-[12px] text-neutral-900 placeholder:text-neutral-400 outline-none border-0"
+            />
+            <input
+              type="text"
+              value={focus}
+              onChange={(e) => setFocus(e.target.value)}
+              placeholder="Optional focus"
+              className="h-9 w-44 rounded-xl bg-neutral-100 px-3 text-[12px] text-neutral-900 placeholder:text-neutral-400 outline-none border-0"
+            />
+            <button
+              type="submit"
+              disabled={running || !target.trim()}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border-0 bg-neutral-700 px-4 text-[12px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+            >
+              <Play size={12} />
+              <span>{running ? "Running..." : "Run workflow"}</span>
+            </button>
+          </form>
+          {runError && <p className="m-0 text-[12px] text-rose-700">{runError}</p>}
+          {runResult && (
+            <div className="rounded-xl bg-neutral-50 p-3 flex flex-col gap-1.5">
+              <div className="text-[11.5px] font-medium text-neutral-800">
+                {runResult.workflowName}: {runResult.stepsCompleted}/{runResult.stepsTotal} steps
+                completed
+              </div>
+              {runResult.steps.map((s) => (
+                <div key={s.stepId} className="text-[11.5px] text-neutral-600">
+                  <span className="font-mono text-[10.5px] uppercase text-neutral-500">
+                    [{s.status} · {s.durationMs}ms]
+                  </span>{" "}
+                  {s.summary}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }
 
 /**
- * The plugin directory: curated workflows that change how Sara works in chats, each listing
- * the connectors it uses. Installs are saved to the account and applied server-side.
+ * The plugin directory: curated workflows + user-authored custom multi-step workflows.
  */
 export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   searchQuery = "",
@@ -167,7 +443,354 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
   const userId = user?.uid;
   const { installed, loading, error, saving, setPluginInstalled } = useInstalledPlugins(userId);
   const [connectors, setConnectors] = useState<UserConnectorStatus | null>(null);
+  const [workflowsByPlugin, setWorkflowsByPlugin] = useState<
+    Record<string, PluginWorkflowDescriptor[]>
+  >({});
   const [filter, setFilter] = useState<Filter>("All");
+  const [customWorkflows, setCustomWorkflows] = useState<CustomWorkflowItem[]>([]);
+  const [wfSearchQuery, setWfSearchQuery] = useState("");
+  const [wfHealthFilter, setWfHealthFilter] = useState<"all" | "failing" | "never-run">("all");
+  const [wfName, setWfName] = useState("");
+  const [wfDesc, setWfDesc] = useState("");
+  const [importingCustom, setImportingCustom] = useState(false);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
+  const [wfSteps, setWfSteps] = useState<
+    Array<{ id?: string; title: string; kind: CustomStepKind; queryTemplate: string }>
+  >([
+    {
+      title: "Search saved memories & projects",
+      kind: "knowledge_search",
+      queryTemplate: "{{target}} {{focus}}",
+    },
+    {
+      title: "Synthesize structured brief",
+      kind: "synthesize",
+      queryTemplate: "{{target}}",
+    },
+  ]);
+  const [savingCustom, setSavingCustom] = useState(false);
+  const [customError, setCustomError] = useState<string | null>(null);
+  const [customTargets, setCustomTargets] = useState<Record<string, string>>({});
+  const [customRunResults, setCustomRunResults] = useState<Record<string, WorkflowRunResult>>({});
+  const [customValidations, setCustomValidations] = useState<
+    Record<string, CustomWorkflowValidationResult>
+  >({});
+  const [runningCustomId, setRunningCustomId] = useState<string | null>(null);
+  const [cloningCustomId, setCloningCustomId] = useState<string | null>(null);
+  const [validatingCustomId, setValidatingCustomId] = useState<string | null>(null);
+  const [editingCustomId, setEditingCustomId] = useState<string | null>(null);
+  const [workflowRuns, setWorkflowRuns] = useState<WorkflowRunHistoryItem[]>([]);
+  const [expandedRunId, setExpandedRunId] = useState<string | null>(null);
+  const [replayingRunId, setReplayingRunId] = useState<string | null>(null);
+  const [runStatusFilter, setRunStatusFilter] = useState<"all" | "completed" | "partial" | "error">(
+    "all"
+  );
+  const [runTriggerFilter, setRunTriggerFilter] = useState<"all" | "manual" | "chat" | "scheduled">(
+    "all"
+  );
+  const [runKindFilter, setRunKindFilter] = useState<"all" | "plugin" | "custom">("all");
+  const [runSearchQuery, setRunSearchQuery] = useState("");
+  const [pruneWindow, setPruneWindow] = useState<"90d" | "30d" | "error" | "all">("90d");
+  const [confirmPruneRuns, setConfirmPruneRuns] = useState(false);
+  const [pruningRuns, setPruningRuns] = useState(false);
+
+  const loadCustomWorkflows = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const res = await authenticatedChatFetch("/api/chat/plugins/custom-workflows");
+      if (!res.ok) return;
+      const data = (await res.json()) as { workflows?: CustomWorkflowItem[] };
+      setCustomWorkflows(Array.isArray(data.workflows) ? data.workflows : []);
+    } catch {
+      // Ignore transient fetch errors.
+    }
+  }, [userId]);
+
+  const buildRunHistoryQuery = useCallback(
+    (format: "json" | "csv" = "json") => {
+      const params = new URLSearchParams({ limit: "50" });
+      if (runStatusFilter !== "all") params.set("status", runStatusFilter);
+      if (runTriggerFilter !== "all") params.set("trigger", runTriggerFilter);
+      if (runKindFilter !== "all") params.set("kind", runKindFilter);
+      if (runSearchQuery.trim()) params.set("q", runSearchQuery.trim());
+      if (format === "csv") params.set("format", "csv");
+      return `/api/chat/plugins/workflow-runs?${params.toString()}`;
+    },
+    [runStatusFilter, runTriggerFilter, runKindFilter, runSearchQuery]
+  );
+
+  const handlePruneRuns = async () => {
+    setPruningRuns(true);
+    try {
+      const params = new URLSearchParams();
+      if (pruneWindow === "90d") params.set("olderThanDays", "90");
+      else if (pruneWindow === "30d") params.set("olderThanDays", "30");
+      else if (pruneWindow === "error") params.set("status", "error");
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/workflow-runs${params.toString() ? `?${params.toString()}` : ""}`,
+        { method: "DELETE" }
+      );
+      if (!res.ok) return;
+      setConfirmPruneRuns(false);
+      await Promise.all([loadWorkflowRuns(), loadCustomWorkflows()]);
+    } catch {
+      // Ignore transient prune errors.
+    } finally {
+      setPruningRuns(false);
+    }
+  };
+
+  const loadWorkflowRuns = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const res = await authenticatedChatFetch(buildRunHistoryQuery("json"));
+      if (!res.ok) return;
+      const data = (await res.json()) as { runs?: WorkflowRunHistoryItem[] };
+      setWorkflowRuns(Array.isArray(data.runs) ? data.runs : []);
+    } catch {
+      // Ignore transient fetch errors.
+    }
+  }, [userId, buildRunHistoryQuery]);
+
+  const handleExportRuns = async (format: "csv" | "json") => {
+    try {
+      const res = await authenticatedChatFetch(buildRunHistoryQuery(format));
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = format === "csv" ? "sara-workflow-runs.csv" : "sara-workflow-runs.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      // Ignore transient export errors.
+    }
+  };
+
+  useEffect(() => {
+    void loadCustomWorkflows();
+    void loadWorkflowRuns();
+  }, [loadCustomWorkflows, loadWorkflowRuns]);
+
+  const handleCreateCustomWorkflow = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!wfName.trim() || wfSteps.length === 0 || savingCustom) return;
+    setSavingCustom(true);
+    setCustomError(null);
+    try {
+      const url = editingCustomId
+        ? `/api/chat/plugins/custom-workflows/${encodeURIComponent(editingCustomId)}`
+        : "/api/chat/plugins/custom-workflows";
+      const res = await authenticatedChatFetch(url, {
+        method: editingCustomId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: wfName.trim(), description: wfDesc.trim(), steps: wfSteps }),
+      });
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Could not save custom workflow.");
+      }
+      const savedId = editingCustomId;
+      setEditingCustomId(null);
+      setWfName("");
+      setWfDesc("");
+      setWfSteps([
+        {
+          title: "Search saved memories & projects",
+          kind: "knowledge_search",
+          queryTemplate: "{{target}} {{focus}}",
+        },
+        {
+          title: "Synthesize structured brief",
+          kind: "synthesize",
+          queryTemplate: "{{target}}",
+        },
+      ]);
+      if (savedId) {
+        setCustomValidations((prev) => {
+          const next = { ...prev };
+          delete next[savedId];
+          return next;
+        });
+      }
+      await loadCustomWorkflows();
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Could not save custom workflow.");
+    } finally {
+      setSavingCustom(false);
+    }
+  };
+
+  const handleReplayRun = async (runId: string) => {
+    if (replayingRunId) return;
+    setReplayingRunId(runId);
+    setCustomError(null);
+    try {
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/workflow-runs/${encodeURIComponent(runId)}/replay`,
+        { method: "POST" }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Could not replay workflow run.");
+      }
+      await Promise.all([loadWorkflowRuns(), loadCustomWorkflows()]);
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Could not replay workflow run.");
+    } finally {
+      setReplayingRunId(null);
+    }
+  };
+
+  const handleDeleteCustomWorkflow = async (workflowId: string) => {
+    setCustomError(null);
+    const res = await authenticatedChatFetch(
+      `/api/chat/plugins/custom-workflows/${encodeURIComponent(workflowId)}`,
+      { method: "DELETE" }
+    );
+    if (res.ok) {
+      setCustomWorkflows((prev) => prev.filter((w) => w.id !== workflowId));
+    }
+  };
+
+  const handleCloneCustomWorkflow = async (workflowId: string) => {
+    if (cloningCustomId) return;
+    setCloningCustomId(workflowId);
+    setCustomError(null);
+    try {
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/custom-workflows/${encodeURIComponent(workflowId)}/clone`,
+        { method: "POST" }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Could not clone workflow.");
+      }
+      await loadCustomWorkflows();
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Could not clone workflow.");
+    } finally {
+      setCloningCustomId(null);
+    }
+  };
+
+  const handleMoveCustomStep = (idx: number, delta: -1 | 1) => {
+    setWfSteps((prev) => {
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= prev.length) return prev;
+      const copy = [...prev];
+      const [moved] = copy.splice(idx, 1);
+      if (!moved) return prev;
+      copy.splice(nextIdx, 0, moved);
+      return copy;
+    });
+  };
+
+  const handleExportCustomWorkflow = async (workflowId: string, name: string) => {
+    setCustomError(null);
+    try {
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/custom-workflows/${encodeURIComponent(workflowId)}/export`
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Could not export workflow.");
+      }
+      const payload = await res.json();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const slug =
+        name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "workflow";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${slug}.workflow.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Could not export workflow.");
+    }
+  };
+
+  const handleImportCustomWorkflowFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setImportingCustom(true);
+    setCustomError(null);
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      const res = await authenticatedChatFetch("/api/chat/plugins/custom-workflows/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed),
+      });
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        throw new Error(body.error || "Could not import workflow JSON.");
+      }
+      await loadCustomWorkflows();
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Invalid workflow JSON file.");
+    } finally {
+      setImportingCustom(false);
+    }
+  };
+
+  const handleValidateCustomWorkflow = async (workflowId: string) => {
+    if (validatingCustomId) return;
+    setValidatingCustomId(workflowId);
+    setCustomError(null);
+    try {
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/custom-workflows/${encodeURIComponent(workflowId)}/validate`,
+        { method: "POST" }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Could not validate workflow.");
+      }
+      const data = (await res.json()) as CustomWorkflowValidationResult;
+      setCustomValidations((prev) => ({ ...prev, [workflowId]: data }));
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Could not validate workflow.");
+    } finally {
+      setValidatingCustomId(null);
+    }
+  };
+
+  const handleRunCustomWorkflow = async (workflowId: string) => {
+    const target = (customTargets[workflowId] ?? "").trim();
+    if (!target || runningCustomId) return;
+    setRunningCustomId(workflowId);
+    setCustomError(null);
+    try {
+      const res = await authenticatedChatFetch(
+        `/api/chat/plugins/custom-workflows/${encodeURIComponent(workflowId)}/run`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target }),
+        }
+      );
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error || "Custom workflow run failed.");
+      }
+      const data = (await res.json()) as WorkflowRunResult;
+      setCustomRunResults((prev) => ({ ...prev, [workflowId]: data }));
+      void loadWorkflowRuns();
+      void loadCustomWorkflows();
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Custom workflow run failed.");
+    } finally {
+      setRunningCustomId(null);
+    }
+  };
 
   useEffect(() => {
     onPluginsCountChange?.(installed.length, PLUGIN_CATALOG.length);
@@ -186,6 +809,32 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
       cancelled = true;
     };
   }, [userId]);
+
+  useEffect(() => {
+    if (!userId || installed.length === 0) {
+      setWorkflowsByPlugin({});
+      return;
+    }
+    let cancelled = false;
+    authenticatedChatFetch("/api/chat/plugins/workflows")
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            plugins?: Array<{ pluginId: string; workflows: PluginWorkflowDescriptor[] }>;
+          } | null
+        ) => {
+          if (cancelled || !data?.plugins) return;
+          const map: Record<string, PluginWorkflowDescriptor[]> = {};
+          for (const p of data.plugins) map[p.pluginId] = p.workflows;
+          setWorkflowsByPlugin(map);
+        }
+      )
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, installed]);
 
   const visible = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -235,7 +884,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50/60 px-4 py-3 text-[12.5px] text-rose-700"
+          className="rounded-2xl border border-rose-200/60 bg-rose-50/60 px-4 py-3 text-[12.5px] text-rose-700"
         >
           {error}
         </div>
@@ -263,14 +912,652 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                     : undefined
                 }
                 connectors={connectors}
+                workflows={workflowsByPlugin[plugin.id] ?? []}
                 onToggle={() => void setPluginInstalled(plugin.id, !isInstalled)}
                 onOpenConnectors={onOpenConnectors}
                 onUsePrompt={onUsePrompt}
+                onRunComplete={() => void loadWorkflowRuns()}
               />
             );
           })}
         </div>
       )}
+
+      {/* Custom User-Authored Multi-Step Workflows */}
+      <div className="mt-4 flex flex-col gap-3 rounded-2xl bg-white p-4 sm:p-5">
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="m-0 text-[14px] font-medium text-neutral-900">
+              Custom Multi-Step Workflows ({customWorkflows.length})
+            </h3>
+            <div className="flex items-center gap-1.5">
+              <input
+                ref={importInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={(e) => void handleImportCustomWorkflowFile(e)}
+                className="hidden"
+                data-testid="import-custom-workflow-input"
+              />
+              <button
+                type="button"
+                disabled={importingCustom}
+                onClick={() => importInputRef.current?.click()}
+                data-testid="import-custom-workflow-btn"
+                className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-neutral-100 px-2.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200 disabled:opacity-50 cursor-pointer"
+              >
+                <Upload size={11} />
+                <span>{importingCustom ? "Importing..." : "Import JSON"}</span>
+              </button>
+            </div>
+          </div>
+          <p className="m-0 mt-0.5 text-[11.5px] text-neutral-500">
+            Author, reorder, export/import, and execute reusable multi-step pipelines. Chain step
+            outputs with <code className="font-mono">{"{{prev_output}}"}</code> or{" "}
+            <code className="font-mono">{"{{step.<id>}}"}</code> alongside{" "}
+            <code className="font-mono">{"{{target}}"}</code>.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-[10.5px] font-medium uppercase tracking-wide text-neutral-400">
+              Starter templates:
+            </span>
+            {CUSTOM_WORKFLOW_STARTERS.map((tpl) => (
+              <button
+                key={tpl.label}
+                type="button"
+                onClick={() => {
+                  setEditingCustomId(null);
+                  setWfName(tpl.name);
+                  setWfDesc(tpl.description);
+                  setWfSteps(tpl.steps.map((s) => ({ ...s })));
+                }}
+                className="rounded-full border-0 bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+              >
+                + {tpl.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <form
+          onSubmit={(e) => void handleCreateCustomWorkflow(e)}
+          className="flex flex-col gap-2.5"
+        >
+          <div className="flex flex-wrap gap-2">
+            <input
+              type="text"
+              value={wfName}
+              onChange={(e) => setWfName(e.target.value)}
+              placeholder="Workflow name (e.g. Architecture Review)"
+              className="h-9 flex-1 min-w-[200px] rounded-xl bg-neutral-100 px-3 text-[12px] text-neutral-900 outline-none border-0"
+            />
+            <input
+              type="text"
+              value={wfDesc}
+              onChange={(e) => setWfDesc(e.target.value)}
+              placeholder="Short description"
+              className="h-9 flex-1 min-w-[220px] rounded-xl bg-neutral-100 px-3 text-[12px] text-neutral-900 outline-none border-0"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            {wfSteps.map((step, idx) => (
+              <div key={idx} className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-md bg-neutral-100 px-1 text-[10.5px] font-mono text-neutral-500">
+                  #{idx + 1}
+                </span>
+                <div className="inline-flex items-center gap-0.5">
+                  <button
+                    type="button"
+                    data-testid="workflow-step-move-up"
+                    disabled={idx === 0}
+                    onClick={() => handleMoveCustomStep(idx, -1)}
+                    title="Move step up"
+                    aria-label={`Move step ${idx + 1} up`}
+                    className="flex h-7 w-6 items-center justify-center rounded-md border-0 bg-neutral-100 text-neutral-600 hover:bg-neutral-200 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ArrowUp size={11} />
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="workflow-step-move-down"
+                    disabled={idx === wfSteps.length - 1}
+                    onClick={() => handleMoveCustomStep(idx, 1)}
+                    title="Move step down"
+                    aria-label={`Move step ${idx + 1} down`}
+                    className="flex h-7 w-6 items-center justify-center rounded-md border-0 bg-neutral-100 text-neutral-600 hover:bg-neutral-200 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <ArrowDown size={11} />
+                  </button>
+                </div>
+                <select
+                  value={step.kind}
+                  onChange={(e) =>
+                    setWfSteps((prev) =>
+                      prev.map((s, i) =>
+                        i === idx ? { ...s, kind: e.target.value as CustomStepKind } : s
+                      )
+                    )
+                  }
+                  className="h-8 rounded-lg bg-neutral-100 px-2 text-[11.5px] text-neutral-800 border-0 outline-none"
+                >
+                  <option value="knowledge_search">knowledge_search</option>
+                  <option value="web_search">web_search</option>
+                  <option value="connector_tool">connector_tool</option>
+                  <option value="synthesize">synthesize</option>
+                </select>
+                <input
+                  type="text"
+                  value={step.title}
+                  onChange={(e) =>
+                    setWfSteps((prev) =>
+                      prev.map((s, i) => (i === idx ? { ...s, title: e.target.value } : s))
+                    )
+                  }
+                  placeholder="Step title"
+                  className="h-8 flex-1 min-w-[160px] rounded-lg bg-neutral-100 px-2.5 text-[11.5px] text-neutral-900 border-0 outline-none"
+                />
+                <input
+                  type="text"
+                  value={step.queryTemplate}
+                  onChange={(e) =>
+                    setWfSteps((prev) =>
+                      prev.map((s, i) => (i === idx ? { ...s, queryTemplate: e.target.value } : s))
+                    )
+                  }
+                  placeholder="{{target}} {{focus}}"
+                  className="h-8 w-44 rounded-lg bg-neutral-100 px-2.5 text-[11.5px] font-mono text-neutral-700 border-0 outline-none"
+                />
+                {wfSteps.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setWfSteps((prev) => prev.filter((_, i) => i !== idx))}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setWfSteps((prev) => [
+                  ...prev,
+                  {
+                    title: "Web verification",
+                    kind: "web_search",
+                    queryTemplate: "{{target}} latest",
+                  },
+                ])
+              }
+              className="inline-flex h-8 items-center gap-1 rounded-full border-0 bg-neutral-100 px-3 text-[11.5px] font-medium text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+            >
+              <Plus size={12} />
+              <span>Add step</span>
+            </button>
+            <button
+              type="submit"
+              disabled={savingCustom || !wfName.trim()}
+              className="inline-flex h-8 items-center gap-1 rounded-full border-0 bg-neutral-700 px-4 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+            >
+              <span>
+                {savingCustom
+                  ? "Saving..."
+                  : editingCustomId
+                    ? "Update workflow"
+                    : "Save custom workflow"}
+              </span>
+            </button>
+            {editingCustomId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingCustomId(null);
+                  setWfName("");
+                  setWfDesc("");
+                }}
+                className="inline-flex h-8 items-center rounded-full border-0 bg-neutral-100 px-3 text-[11.5px] text-neutral-600 hover:bg-neutral-200 cursor-pointer"
+              >
+                Cancel edit
+              </button>
+            )}
+          </div>
+        </form>
+
+        {customError && <p className="m-0 text-[12px] text-rose-700">{customError}</p>}
+
+        {customWorkflows.length > 0 && (
+          <div className="flex flex-col gap-2.5 pt-2 border-t border-neutral-100">
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="search"
+                data-testid="custom-workflows-search"
+                aria-label="Filter custom workflows"
+                value={wfSearchQuery}
+                onChange={(e) => setWfSearchQuery(e.target.value)}
+                placeholder="Filter workflows..."
+                className="h-7 w-44 rounded-full bg-neutral-100 px-3 text-[11px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
+              />
+              <select
+                aria-label="Filter custom workflows by health"
+                data-testid="custom-workflows-health-filter"
+                value={wfHealthFilter}
+                onChange={(e) => setWfHealthFilter(e.target.value as typeof wfHealthFilter)}
+                className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
+              >
+                <option value="all">All health</option>
+                <option value="failing">Failing</option>
+                <option value="never-run">Never run</option>
+              </select>
+              <button
+                type="button"
+                data-testid="export-all-custom-workflows"
+                onClick={() => {
+                  void authenticatedChatFetch("/api/chat/plugins/custom-workflows/export")
+                    .then(async (res) => {
+                      if (!res.ok) return;
+                      const blob = await res.blob();
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = "sara-custom-workflows.json";
+                      a.click();
+                      URL.revokeObjectURL(url);
+                    })
+                    .catch(() => {});
+                }}
+                className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-neutral-100 px-2.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+                title="Export all custom workflows as a single JSON bundle"
+              >
+                <Download size={11} />
+                <span>Export All</span>
+              </button>
+            </div>
+            {customWorkflows
+              .filter((wf) => {
+                const q = wfSearchQuery.trim().toLowerCase();
+                if (
+                  q &&
+                  !wf.name.toLowerCase().includes(q) &&
+                  !wf.description.toLowerCase().includes(q)
+                ) {
+                  return false;
+                }
+                if (wfHealthFilter === "failing") {
+                  return Boolean(
+                    wf.runStats &&
+                    (wf.runStats.errorCount > 0 || wf.runStats.lastStatus === "error")
+                  );
+                }
+                if (wfHealthFilter === "never-run") {
+                  return !wf.runStats || wf.runStats.totalRuns === 0;
+                }
+                return true;
+              })
+              .map((wf) => (
+                <div key={wf.id} className="rounded-xl bg-neutral-50/80 p-3 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[13px] font-medium text-neutral-900">{wf.name}</span>
+                        {wf.runStats ? (
+                          <span
+                            data-testid={`custom-wf-stats-${wf.id}`}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 border border-neutral-200/70 px-2 py-0.5 text-[10px] font-medium tabular-nums text-neutral-700"
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                wf.runStats.lastStatus === "error"
+                                  ? "bg-rose-500"
+                                  : wf.runStats.lastStatus === "partial"
+                                    ? "bg-neutral-500"
+                                    : "bg-emerald-500"
+                              }`}
+                            />
+                            {wf.runStats.totalRuns} run{wf.runStats.totalRuns === 1 ? "" : "s"} ·{" "}
+                            {wf.runStats.successRate}% ok · {wf.runStats.avgDurationMs}ms
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-neutral-200/70 px-2 py-0.5 text-[10px] text-neutral-500">
+                            Never run
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-neutral-500">
+                        {wf.description || `${wf.steps.length} steps`}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={validatingCustomId === wf.id}
+                        onClick={() => void handleValidateCustomWorkflow(wf.id)}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50 cursor-pointer"
+                        title="Pre-flight validate templates (zero-cost dry-run)"
+                      >
+                        <ShieldCheck size={13} />
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="export-custom-workflow"
+                        onClick={() => void handleExportCustomWorkflow(wf.id, wf.name)}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-neutral-200 hover:text-neutral-800 cursor-pointer"
+                        title="Export workflow as JSON"
+                      >
+                        <Download size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={cloningCustomId === wf.id}
+                        onClick={() => void handleCloneCustomWorkflow(wf.id)}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-neutral-200 hover:text-neutral-800 disabled:opacity-50 cursor-pointer"
+                        title="Clone workflow"
+                      >
+                        <Copy size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCustomId(wf.id);
+                          setWfName(wf.name);
+                          setWfDesc(wf.description);
+                          setWfSteps(
+                            wf.steps.map((s) => ({
+                              id: s.id,
+                              title: s.title,
+                              kind: s.kind,
+                              queryTemplate: s.queryTemplate,
+                            }))
+                          );
+                        }}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-neutral-200 hover:text-neutral-800 cursor-pointer"
+                        title="Edit workflow"
+                      >
+                        <Pencil size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteCustomWorkflow(wf.id)}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                        title="Delete workflow"
+                      >
+                        <Trash2 size={13} />
+                      </button>
+                    </div>
+                  </div>
+                  {customValidations[wf.id] && (
+                    <div
+                      role="status"
+                      className={`rounded-lg px-2.5 py-2 text-[11px] flex flex-col gap-1 ${
+                        customValidations[wf.id]!.valid
+                          ? "bg-emerald-50/70 text-emerald-900 border border-emerald-200/60"
+                          : "bg-rose-50/70 text-rose-900 border border-rose-200/60"
+                      }`}
+                    >
+                      <div className="font-medium">
+                        {customValidations[wf.id]!.valid
+                          ? `Pre-flight passed (${customValidations[wf.id]!.stepCount} steps, zero tokens spent)`
+                          : `Pre-flight failed (${customValidations[wf.id]!.errors.length} issue${
+                              customValidations[wf.id]!.errors.length === 1 ? "" : "s"
+                            })`}
+                      </div>
+                      {customValidations[wf.id]!.errors.map((errMsg, idx) => (
+                        <div key={idx}>{errMsg}</div>
+                      ))}
+                      {customValidations[wf.id]!.warnings.map((warnMsg, idx) => (
+                        <div key={idx} className="text-neutral-700">
+                          Warning: {warnMsg}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="text"
+                      value={customTargets[wf.id] ?? ""}
+                      onChange={(e) =>
+                        setCustomTargets((prev) => ({ ...prev, [wf.id]: e.target.value }))
+                      }
+                      placeholder={`Target for ${wf.name}`}
+                      className="h-8 flex-1 min-w-[180px] rounded-lg bg-white px-2.5 text-[11.5px] text-neutral-900 border-0 outline-none"
+                    />
+                    <button
+                      type="button"
+                      disabled={runningCustomId === wf.id || !(customTargets[wf.id] ?? "").trim()}
+                      onClick={() => void handleRunCustomWorkflow(wf.id)}
+                      className="inline-flex h-8 items-center gap-1 rounded-full border-0 bg-neutral-700 px-3.5 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer"
+                    >
+                      <Play size={11} />
+                      <span>{runningCustomId === wf.id ? "Running..." : "Run"}</span>
+                    </button>
+                  </div>
+                  {customRunResults[wf.id] && (
+                    <div className="rounded-lg bg-white p-2.5 text-[11px] text-neutral-600 flex flex-col gap-1">
+                      <div className="font-medium text-neutral-800">
+                        {customRunResults[wf.id]!.stepsCompleted}/
+                        {customRunResults[wf.id]!.stepsTotal} steps completed
+                      </div>
+                      {customRunResults[wf.id]!.steps.map((s) => (
+                        <div key={s.stepId}>
+                          <span className="font-mono uppercase text-neutral-500">[{s.status}]</span>{" "}
+                          {s.summary}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
+
+      {/* Recent Workflow Run History & Audit Log */}
+      <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-white p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="m-0 flex items-center gap-1.5 text-[14px] font-medium text-neutral-900">
+              <Clock size={14} className="text-neutral-500" />
+              <span>Recent Workflow Run History ({workflowRuns.length})</span>
+            </h3>
+            <p className="m-0 mt-0.5 text-[11.5px] text-neutral-500">
+              Durable audit log of manual, chat, and scheduled plugin and custom workflow runs.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <input
+              type="search"
+              data-testid="workflow-runs-search"
+              aria-label="Search workflow runs"
+              value={runSearchQuery}
+              onChange={(e) => setRunSearchQuery(e.target.value)}
+              placeholder="Search name or target..."
+              className="h-7 w-40 rounded-full bg-neutral-100 px-3 text-[11px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
+            />
+            <select
+              aria-label="Filter runs by status"
+              value={runStatusFilter}
+              onChange={(e) => setRunStatusFilter(e.target.value as typeof runStatusFilter)}
+              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
+            >
+              <option value="all">All statuses</option>
+              <option value="completed">Completed</option>
+              <option value="partial">Partial</option>
+              <option value="error">Error</option>
+            </select>
+            <select
+              aria-label="Filter runs by trigger"
+              value={runTriggerFilter}
+              onChange={(e) => setRunTriggerFilter(e.target.value as typeof runTriggerFilter)}
+              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
+            >
+              <option value="all">All triggers</option>
+              <option value="manual">Manual</option>
+              <option value="chat">Chat</option>
+              <option value="scheduled">Scheduled</option>
+            </select>
+            <select
+              aria-label="Filter runs by kind"
+              value={runKindFilter}
+              onChange={(e) => setRunKindFilter(e.target.value as typeof runKindFilter)}
+              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
+            >
+              <option value="all">All kinds</option>
+              <option value="plugin">Plugin</option>
+              <option value="custom">Custom</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => void handleExportRuns("csv")}
+              className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-neutral-100 px-2.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+            >
+              <Download size={11} />
+              <span>CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleExportRuns("json")}
+              className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-neutral-100 px-2.5 text-[11px] font-medium text-neutral-700 hover:bg-neutral-200 cursor-pointer"
+            >
+              <Download size={11} />
+              <span>JSON</span>
+            </button>
+            <select
+              aria-label="Prune run retention window"
+              value={pruneWindow}
+              onChange={(e) => {
+                setPruneWindow(e.target.value as typeof pruneWindow);
+                setConfirmPruneRuns(false);
+              }}
+              className="h-7 rounded-full bg-neutral-100 px-2.5 text-[11px] text-neutral-700 border-0 outline-none"
+            >
+              <option value="90d">Older than 90d</option>
+              <option value="30d">Older than 30d</option>
+              <option value="error">Error runs</option>
+              <option value="all">All runs</option>
+            </select>
+            {confirmPruneRuns ? (
+              <div className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  data-testid="workflow-runs-prune-confirm"
+                  disabled={pruningRuns}
+                  onClick={() => void handlePruneRuns()}
+                  className="inline-flex h-7 items-center rounded-full border-0 bg-rose-50 px-2.5 text-[11px] font-medium text-rose-800 hover:bg-rose-100 cursor-pointer disabled:opacity-50"
+                >
+                  {pruningRuns ? "Pruning..." : "Confirm Prune"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmPruneRuns(false)}
+                  className="inline-flex h-7 items-center rounded-full border-0 bg-neutral-100 px-2 text-[11px] text-neutral-600 hover:bg-neutral-200 cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                data-testid="workflow-runs-prune-btn"
+                onClick={() => setConfirmPruneRuns(true)}
+                className="inline-flex h-7 items-center rounded-full border-0 bg-rose-50 px-2.5 text-[11px] font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
+              >
+                Prune
+              </button>
+            )}
+          </div>
+        </div>
+        {workflowRuns.length === 0 ? (
+          <p className="m-0 text-[12px] text-neutral-500">
+            No workflow runs recorded yet. Run a plugin or custom workflow above to inspect traces
+            here.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {workflowRuns.map((run) => {
+              const expanded = expandedRunId === run.id;
+              return (
+                <div key={run.id} className="rounded-xl bg-neutral-50/80 p-3 flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedRunId(expanded ? null : run.id)}
+                      className="flex flex-wrap items-center gap-2 border-0 bg-transparent p-0 text-left cursor-pointer"
+                    >
+                      <span className="text-[12.5px] font-medium text-neutral-900">
+                        {run.workflowName}
+                      </span>
+                      <span className="rounded-full bg-neutral-200/80 px-2 py-0.5 text-[10px] font-medium text-neutral-700">
+                        {run.kind} · {run.trigger}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 border border-neutral-200/70 px-2 py-0.5 text-[10px] font-medium text-neutral-700">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            run.status === "completed"
+                              ? "bg-emerald-500"
+                              : run.status === "partial"
+                                ? "bg-neutral-500"
+                                : "bg-rose-500"
+                          }`}
+                        />
+                        {run.status}
+                      </span>
+                      <span className="font-mono text-[10.5px] tabular-nums text-neutral-500">
+                        {run.stepsCompleted}/{run.stepsTotal} steps · {run.durationMs}ms
+                      </span>
+                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        title="Replay workflow run"
+                        disabled={replayingRunId === run.id}
+                        onClick={() => void handleReplayRun(run.id)}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-500 hover:bg-neutral-200 hover:text-neutral-900 disabled:opacity-50 cursor-pointer"
+                      >
+                        <RotateCcw size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        title="Delete run history entry"
+                        onClick={async () => {
+                          const res = await authenticatedChatFetch(
+                            `/api/chat/plugins/workflow-runs/${encodeURIComponent(run.id)}`,
+                            { method: "DELETE" }
+                          );
+                          if (res.ok) {
+                            setWorkflowRuns((prev) => prev.filter((item) => item.id !== run.id));
+                          }
+                        }}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border-0 bg-transparent text-neutral-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-neutral-500">
+                    Target: <span className="text-neutral-700">{run.target}</span> ·{" "}
+                    {new Date(run.createdAt).toLocaleString()}
+                  </div>
+                  {expanded && run.steps.length > 0 && (
+                    <div className="rounded-lg bg-white p-2.5 text-[11px] text-neutral-600 flex flex-col gap-1">
+                      {run.steps.map((s) => (
+                        <div key={s.stepId}>
+                          <span className="font-mono uppercase text-neutral-500">
+                            [{s.status} · {s.durationMs}ms]
+                          </span>{" "}
+                          {s.summary}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
       <p className="max-w-2xl px-4 text-[11px] leading-relaxed text-neutral-400 sm:px-5">
         Plugins add a workflow Sara follows in your chats and use connectors you connect with your
         own accounts. They never run code, and Sara still asks before any tool takes an action.

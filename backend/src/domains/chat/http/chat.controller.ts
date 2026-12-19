@@ -78,7 +78,29 @@ import { actionableProviderError, classifyProviderFailure } from "../providers/p
 import { deleteUserUploads, downloadUserImage } from "../../../platform/storage/supabaseStorage.js";
 import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
 import { ChatPreferencesRepository } from "../repositories/chatPreferencesRepository.js";
-import { loadUserPromptGeniePreferences } from "../application/chatPreferencesContext.js";
+import {
+  MEMORY_CATEGORIES,
+  UserMemoryRepository,
+  type MemoryCategory,
+} from "../repositories/userMemoryRepository.js";
+import { UsageBudgetRepository } from "../repositories/usageBudgetRepository.js";
+import {
+  CustomWorkflowRepository,
+  validateCustomWorkflowTemplateGraph,
+  type CreateCustomWorkflowInput,
+} from "../repositories/customWorkflowRepository.js";
+import { WorkflowRunRepository } from "../repositories/workflowRunRepository.js";
+import {
+  executeListPluginWorkflows,
+  executeRunCustomWorkflow,
+  executeRunPluginWorkflow,
+} from "../application/pluginRuntime.js";
+import { discoverMcpToolBindings } from "../application/subagentExternalAdapters.js";
+import { isReadOnlyMcpToolName } from "../application/chat.service.js";
+import {
+  buildUserMemoriesSection,
+  loadUserPromptGeniePreferences,
+} from "../application/chatPreferencesContext.js";
 import {
   PromptGenieError,
   getPromptGenieDefaults,
@@ -3620,4 +3642,1487 @@ export async function handleRevealSqlLab(req: Request, res: Response): Promise<v
     return;
   }
   res.status(200).json({ challenge });
+}
+
+// ─── Wave 3: Persistent Memory Manager, Plugin Workflow Runner & Usage Budgets ───
+
+export async function handleListMemories(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to manage memories.", requestId: req.id });
+    return;
+  }
+  const query = typeof req.query["q"] === "string" ? req.query["q"].trim() : "";
+  const rawLimit = typeof req.query["limit"] === "string" ? Number(req.query["limit"]) : 100;
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(200, Math.floor(rawLimit))) : 100;
+  const categoryFilter =
+    typeof req.query["category"] === "string" ? req.query["category"].trim() : "";
+  const sourceFilter = typeof req.query["source"] === "string" ? req.query["source"].trim() : "";
+  const pinnedOnly = req.query["pinned"] === "1" || req.query["pinned"] === "true";
+  const tagFilter =
+    typeof req.query["tag"] === "string" ? req.query["tag"].trim().toLowerCase() : "";
+  const exportFormat =
+    typeof req.query["format"] === "string" ? req.query["format"].trim().toLowerCase() : "";
+  const download = req.query["download"] === "1" || req.query["download"] === "true";
+
+  const repo = new UserMemoryRepository();
+  let memories = query ? await repo.search(userId, query, limit) : await repo.list(userId, limit);
+  if (categoryFilter && categoryFilter !== "all") {
+    memories = memories.filter((m) => m.category === categoryFilter);
+  }
+  if (sourceFilter && sourceFilter !== "all") {
+    memories = memories.filter((m) => (m.source ?? "manual") === sourceFilter);
+  }
+  if (pinnedOnly) {
+    memories = memories.filter((m) => m.isPinned);
+  }
+  if (tagFilter) {
+    memories = memories.filter((m) => m.tags.some((t) => t.toLowerCase() === tagFilter));
+  }
+
+  if (exportFormat === "markdown" || exportFormat === "md") {
+    const lines = [
+      "# Sara Filtered Memories",
+      "",
+      `Exported ${memories.length} memor${memories.length === 1 ? "y" : "ies"}.`,
+      "",
+      ...memories.map((m) => {
+        const tagStr = m.tags.length > 0 ? ` (${m.tags.map((t) => `#${t}`).join(" ")})` : "";
+        const pinStr = m.isPinned ? " [Pinned]" : "";
+        return `- **[${m.category}]**${pinStr} ${m.content}${tagStr}`;
+      }),
+    ];
+    res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-memories-filtered.md"');
+    res.status(200).send(lines.join("\n"));
+    return;
+  }
+  if (exportFormat === "json" && download) {
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-memories-filtered.json"');
+    res.status(200).json({ memories, count: memories.length, query });
+    return;
+  }
+
+  const [settings, conflicts, duplicates] = await Promise.all([
+    repo.getSettings(userId),
+    repo.findConflicts(userId),
+    repo.findDuplicates(userId),
+  ]);
+  res
+    .status(200)
+    .json({ memories, count: memories.length, query, settings, conflicts, duplicates });
+}
+
+export async function handleClearAutoMemories(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to clear auto-captured memories.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const deletedCount = await repo.clearAutoCapturedUnpinned(userId);
+  res.status(200).json({ deletedCount });
+}
+
+export async function handleResolveMemoryConflict(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to resolve memory conflicts.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    keepId?: unknown;
+    dropId?: unknown;
+    pinKept?: unknown;
+  };
+  const keepId = typeof body.keepId === "string" ? body.keepId.trim() : "";
+  const dropId = typeof body.dropId === "string" ? body.dropId.trim() : "";
+  if (!isSafeRouteId(keepId) || !isSafeRouteId(dropId) || keepId === dropId) {
+    res.status(400).json({
+      error: "Valid distinct keepId and dropId are required.",
+      requestId: req.id,
+    });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const all = await repo.list(userId, 200);
+  const kept = all.find((m) => m.id === keepId);
+  const dropped = all.find((m) => m.id === dropId);
+  if (!kept || !dropped) {
+    res.status(404).json({ error: "One or both memories were not found.", requestId: req.id });
+    return;
+  }
+  await repo.delete(userId, dropId);
+  if (body.pinKept === true) {
+    await repo.togglePin(userId, keepId, true);
+  }
+  const remainingConflicts = await repo.findConflicts(userId);
+  res.status(200).json({
+    resolved: true,
+    keptId: keepId,
+    droppedId: dropId,
+    remainingConflicts,
+  });
+}
+
+export async function handleMergeMemoryDuplicate(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to merge duplicate memories.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    keepId?: unknown;
+    dropId?: unknown;
+    pinKept?: unknown;
+  };
+  const keepId = typeof body.keepId === "string" ? body.keepId.trim() : "";
+  const dropId = typeof body.dropId === "string" ? body.dropId.trim() : "";
+  if (!isSafeRouteId(keepId) || !isSafeRouteId(dropId) || keepId === dropId) {
+    res.status(400).json({
+      error: "Valid distinct keepId and dropId are required.",
+      requestId: req.id,
+    });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const result = await repo.mergeDuplicate(userId, keepId, dropId, body.pinKept === true);
+  if (!result) {
+    res.status(404).json({ error: "One or both memories were not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({
+    merged: true,
+    kept: result.kept,
+    droppedId: result.droppedId,
+    remainingDuplicates: await repo.findDuplicates(userId),
+  });
+}
+
+export async function handleUpdateMemorySettings(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to update memory settings.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { autoCaptureEnabled?: unknown };
+  if (typeof body.autoCaptureEnabled !== "boolean") {
+    res.status(400).json({ error: "autoCaptureEnabled boolean is required.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const settings = await repo.setSettings(userId, { autoCaptureEnabled: body.autoCaptureEnabled });
+  res.status(200).json({ settings });
+}
+
+export async function handleCreateMemory(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to save memories.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { content?: unknown; category?: unknown; tags?: unknown };
+  const content = typeof body.content === "string" ? body.content.trim() : "";
+  if (!content) {
+    res.status(400).json({ error: "Memory content is required.", requestId: req.id });
+    return;
+  }
+  const category: MemoryCategory = (MEMORY_CATEGORIES as readonly unknown[]).includes(body.category)
+    ? (body.category as MemoryCategory)
+    : "general";
+  const tags = Array.isArray(body.tags)
+    ? body.tags.filter((t): t is string => typeof t === "string")
+    : [];
+  const repo = new UserMemoryRepository();
+  const memory = await repo.save(userId, { content, category, tags });
+  res.status(201).json({ memory });
+}
+
+export async function handleUpdateMemory(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to edit memories.", requestId: req.id });
+    return;
+  }
+  const memoryId = req.params["memoryId"]?.trim() ?? "";
+  if (!isSafeRouteId(memoryId)) {
+    res.status(400).json({ error: "Invalid memoryId.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    content?: unknown;
+    category?: unknown;
+    tags?: unknown;
+    isPinned?: unknown;
+  };
+  const content = typeof body.content === "string" ? body.content.trim() : "";
+  const isPinned = typeof body.isPinned === "boolean" ? body.isPinned : undefined;
+  const repo = new UserMemoryRepository();
+  if (!content && isPinned !== undefined) {
+    const updated = await repo.togglePin(userId, memoryId, isPinned);
+    if (!updated) {
+      res.status(404).json({ error: "Memory not found.", requestId: req.id });
+      return;
+    }
+    res.status(200).json({ memory: updated });
+    return;
+  }
+  if (!content) {
+    res.status(400).json({ error: "Memory content is required.", requestId: req.id });
+    return;
+  }
+  const category: MemoryCategory = (MEMORY_CATEGORIES as readonly unknown[]).includes(body.category)
+    ? (body.category as MemoryCategory)
+    : "general";
+  const tags = Array.isArray(body.tags)
+    ? body.tags.filter((t): t is string => typeof t === "string")
+    : [];
+  const existing = (await repo.list(userId, 200)).find((m) => m.id === memoryId);
+  if (!existing) {
+    res.status(404).json({ error: "Memory not found.", requestId: req.id });
+    return;
+  }
+  const memory = await repo.save(userId, {
+    id: memoryId,
+    content,
+    category,
+    tags,
+    ...(isPinned !== undefined ? { isPinned } : {}),
+  });
+  res.status(200).json({ memory });
+}
+
+export async function handleDeleteMemory(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to delete memories.", requestId: req.id });
+    return;
+  }
+  const memoryId = req.params["memoryId"]?.trim() ?? "";
+  if (!isSafeRouteId(memoryId)) {
+    res.status(400).json({ error: "Invalid memoryId.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const deleted = await repo.delete(userId, memoryId);
+  if (!deleted) {
+    res.status(404).json({ error: "Memory not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ deleted: true, id: memoryId });
+}
+
+export async function handleRestoreMemory(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to restore memories.", requestId: req.id });
+    return;
+  }
+  const memoryId = req.params["memoryId"]?.trim() ?? "";
+  if (!isSafeRouteId(memoryId)) {
+    res.status(400).json({ error: "Invalid memoryId.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const restored = await repo.restore(userId, memoryId);
+  if (!restored) {
+    res.status(404).json({ error: "Deleted memory not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ restored: true, memory: restored });
+}
+
+export async function handleListMemoryTrash(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view deleted memories.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const trash = await repo.listTrash(userId, 20);
+  res.status(200).json({ trash, count: trash.length });
+}
+
+export async function handleEmptyMemoryTrash(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to empty memory trash.", requestId: req.id });
+    return;
+  }
+  const repo = new UserMemoryRepository();
+  const deletedCount = await repo.emptyTrash(userId);
+  res.status(200).json({ deletedCount });
+}
+
+export async function handlePreviewMemoryInjection(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to preview memory injection.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { query?: unknown; limit?: unknown };
+  const query = typeof body.query === "string" ? body.query.trim() : "";
+  const rawLimit = typeof body.limit === "number" ? Math.floor(body.limit) : 10;
+  const limit = Math.max(1, Math.min(20, Number.isFinite(rawLimit) ? rawLimit : 10));
+
+  const repo = new UserMemoryRepository();
+  const allMemories = await repo.list(userId, 200);
+  const selected = query ? await repo.search(userId, query, limit) : allMemories.slice(0, limit);
+  if (query && selected.length < limit) {
+    const seen = new Set(selected.map((m) => m.id));
+    for (const mem of allMemories) {
+      if (mem.isPinned && !seen.has(mem.id)) {
+        selected.push(mem);
+        seen.add(mem.id);
+        if (selected.length >= limit) break;
+      }
+    }
+  }
+  const promptBlock = buildUserMemoriesSection(selected);
+  res.status(200).json({
+    query,
+    matchedCount: selected.length,
+    totalMemories: allMemories.length,
+    injectedChars: promptBlock.length,
+    maxChars: 2_000,
+    memories: selected,
+    promptBlock,
+  });
+}
+
+export async function handleBulkMemories(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to manage memories.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    ids?: unknown;
+    memoryIds?: unknown;
+    action?: unknown;
+    category?: unknown;
+  };
+  const rawIds = Array.isArray(body.ids)
+    ? body.ids
+    : Array.isArray(body.memoryIds)
+      ? body.memoryIds
+      : [];
+  const ids = rawIds.filter((id): id is string => typeof id === "string" && id.trim().length > 0);
+  const action =
+    body.action === "delete" ||
+    body.action === "pin" ||
+    body.action === "unpin" ||
+    body.action === "recategorize"
+      ? body.action
+      : null;
+  if (ids.length === 0 || !action) {
+    res.status(400).json({
+      error:
+        "Provide a non-empty 'ids' array and a valid 'action' (delete|pin|unpin|recategorize).",
+      requestId: req.id,
+    });
+    return;
+  }
+  const category =
+    typeof body.category === "string" &&
+    (MEMORY_CATEGORIES as readonly string[]).includes(body.category)
+      ? (body.category as MemoryCategory)
+      : undefined;
+  const repo = new UserMemoryRepository();
+  const result = await repo.bulkAction(userId, ids, action, category);
+  res.status(200).json({ action, affected: result.affected, affectedCount: result.affected });
+}
+
+export async function handleListPluginWorkflows(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view plugin workflows.", requestId: req.id });
+    return;
+  }
+  const connectorTools = await resolveUserConnectorTools(req);
+  const listed = executeListPluginWorkflows(connectorTools.installedPluginIds ?? [], false);
+  res.status(200).json(JSON.parse(listed.content));
+}
+
+export async function handleRunPluginWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to run plugin workflows.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    pluginId?: unknown;
+    workflowId?: unknown;
+    target?: unknown;
+    focus?: unknown;
+  };
+  const pluginId = typeof body.pluginId === "string" ? body.pluginId.trim() : "";
+  const target = typeof body.target === "string" ? body.target.trim() : "";
+  if (!pluginId || !target) {
+    res.status(400).json({ error: "pluginId and target are required.", requestId: req.id });
+    return;
+  }
+  const connectorTools = await resolveUserConnectorTools(req);
+  const signal = AbortSignal.timeout(25_000);
+  const rawBindings = connectorTools.mcpServers?.length
+    ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
+    : [];
+  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
+  const result = await executeRunPluginWorkflow(
+    {
+      pluginId,
+      target,
+      ...(typeof body.workflowId === "string" && body.workflowId.trim()
+        ? { workflowId: body.workflowId.trim() }
+        : {}),
+      ...(typeof body.focus === "string" && body.focus.trim() ? { focus: body.focus.trim() } : {}),
+    },
+    {
+      userId,
+      installedPluginIds: connectorTools.installedPluginIds ?? [],
+      readOnlyOnly: true,
+      trigger: "manual",
+      webSearchFn: connectorTools.webSearchFn,
+      mcpBindings: readOnlyBindings,
+      signal,
+    }
+  );
+  if (result.isError) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  res.status(200).json(JSON.parse(result.content));
+}
+
+export async function handleGetUsageSummary(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view usage analytics.", requestId: req.id });
+    return;
+  }
+  const rawDays = typeof req.query["days"] === "string" ? Number(req.query["days"]) : 30;
+  const days = Number.isFinite(rawDays) ? Math.max(1, Math.min(90, Math.floor(rawDays))) : 30;
+  const format =
+    typeof req.query["format"] === "string" ? req.query["format"].trim().toLowerCase() : "json";
+  const scope =
+    typeof req.query["scope"] === "string" ? req.query["scope"].trim().toLowerCase() : "summary";
+  const provider = typeof req.query["provider"] === "string" ? req.query["provider"].trim() : "";
+  const rawSource =
+    typeof req.query["source"] === "string" ? req.query["source"].trim().toLowerCase() : "";
+  const sourceFilter =
+    rawSource === "chat" || rawSource === "scheduled" || rawSource === "plugin"
+      ? rawSource
+      : undefined;
+  const download = req.query["download"] === "1" || req.query["download"] === "true";
+  const repo = new UsageBudgetRepository();
+
+  if (format === "csv") {
+    const events = await repo.listUsageEvents(userId, {
+      days,
+      limit: 2000,
+      ...(provider ? { providerId: provider } : {}),
+      ...(sourceFilter ? { source: sourceFilter } : {}),
+    });
+    const csvEscape = (value: unknown): string => {
+      const str = String(value ?? "");
+      return /[,"\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    };
+    const header = [
+      "id",
+      "createdAt",
+      "source",
+      "providerId",
+      "modelId",
+      "inputTokens",
+      "outputTokens",
+      "estimatedCostUsd",
+      "conversationId",
+      "conversationTitle",
+    ].join(",");
+    const rows = events.map((e) =>
+      [
+        e.id,
+        new Date(e.createdAt).toISOString(),
+        e.source,
+        e.providerId,
+        e.modelId,
+        e.inputTokens,
+        e.outputTokens,
+        e.estimatedCostUsd,
+        e.conversationId ?? "",
+        e.conversationTitle ?? "",
+      ]
+        .map(csvEscape)
+        .join(",")
+    );
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-byok-usage-ledger.csv"');
+    res.status(200).send([header, ...rows].join("\n"));
+    return;
+  }
+
+  const summary = await repo.getUsageSummary(userId, {
+    days,
+    ...(provider ? { providerId: provider } : {}),
+    ...(sourceFilter ? { source: sourceFilter } : {}),
+  });
+  if (scope === "events" || download) {
+    const events = await repo.listUsageEvents(userId, {
+      days,
+      limit: 2000,
+      ...(provider ? { providerId: provider } : {}),
+      ...(sourceFilter ? { source: sourceFilter } : {}),
+    });
+    if (download) {
+      res.setHeader("Content-Disposition", 'attachment; filename="sara-byok-usage-ledger.json"');
+    }
+    res.status(200).json({ ...summary, events });
+    return;
+  }
+  res.status(200).json(summary);
+}
+
+export async function handleGetConversationUsage(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view conversation usage.", requestId: req.id });
+    return;
+  }
+  const conversationId = req.params["conversationId"]?.trim() ?? "";
+  if (!isSafeRouteId(conversationId)) {
+    res.status(400).json({ error: "Invalid conversationId.", requestId: req.id });
+    return;
+  }
+  const repo = new UsageBudgetRepository();
+  res.status(200).json(await repo.getConversationUsage(userId, conversationId));
+}
+
+export async function handleUpdateUsageBudget(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to update spend budget.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    monthlyBudgetUsd?: unknown;
+    alertThresholdPct?: unknown;
+    hardCapEnabled?: unknown;
+    autoDowngradeEnabled?: unknown;
+    fallbackModelId?: unknown;
+  };
+  const monthlyBudgetUsd = Number(body.monthlyBudgetUsd);
+  const alertThresholdPct = Number(body.alertThresholdPct ?? 80);
+  if (!Number.isFinite(monthlyBudgetUsd) || monthlyBudgetUsd < 1 || monthlyBudgetUsd > 100_000) {
+    res.status(400).json({
+      error: "monthlyBudgetUsd must be between 1 and 100000.",
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!Number.isFinite(alertThresholdPct) || alertThresholdPct < 10 || alertThresholdPct > 100) {
+    res.status(400).json({
+      error: "alertThresholdPct must be between 10 and 100.",
+      requestId: req.id,
+    });
+    return;
+  }
+  const hardCapEnabled = typeof body.hardCapEnabled === "boolean" ? body.hardCapEnabled : undefined;
+  const autoDowngradeEnabled =
+    typeof body.autoDowngradeEnabled === "boolean" ? body.autoDowngradeEnabled : undefined;
+  const fallbackModelId =
+    body.fallbackModelId === null
+      ? null
+      : typeof body.fallbackModelId === "string"
+        ? body.fallbackModelId.trim() || null
+        : undefined;
+  const repo = new UsageBudgetRepository();
+  const budget = await repo.setBudget(userId, {
+    monthlyBudgetUsd,
+    alertThresholdPct,
+    ...(hardCapEnabled !== undefined ? { hardCapEnabled } : {}),
+    ...(autoDowngradeEnabled !== undefined ? { autoDowngradeEnabled } : {}),
+    ...(fallbackModelId !== undefined ? { fallbackModelId } : {}),
+  });
+  const summary = await repo.getUsageSummary(userId, { days: 30 });
+  res.status(200).json({ budget, alert: summary.alert });
+}
+
+export async function handlePruneUsageEvents(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to prune usage events.", requestId: req.id });
+    return;
+  }
+  const rawQuery = req.query["olderThanDays"];
+  const body = (req.body ?? {}) as { olderThanDays?: unknown };
+  const raw = rawQuery !== undefined ? Number(rawQuery) : Number(body.olderThanDays ?? 0);
+  const olderThanDays = Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+  const repo = new UsageBudgetRepository();
+  const { deletedCount } = await repo.pruneUsageEvents(userId, olderThanDays);
+  res.status(200).json({ deletedCount, olderThanDays });
+}
+
+// ─── Wave 4: Custom User-Authored Plugin Workflows & Portable Workspace Backups ───
+
+export async function handleListCustomWorkflows(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view custom workflows.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const runRepo = new WorkflowRunRepository();
+  const [statsByWorkflowId, rawWorkflows] = await Promise.all([
+    runRepo.getWorkflowRunStats(userId),
+    repo.list(userId),
+  ]);
+  const workflows = rawWorkflows.map((wf) => ({
+    ...wf,
+    runStats: statsByWorkflowId[wf.id] ?? null,
+  }));
+  res.status(200).json({ workflows, count: workflows.length, statsByWorkflowId });
+}
+
+export async function handleCreateCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to create custom workflows.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as Partial<CreateCustomWorkflowInput>;
+  try {
+    const repo = new CustomWorkflowRepository();
+    const workflow = await repo.create(userId, {
+      name: typeof body.name === "string" ? body.name : "",
+      ...(typeof body.description === "string" ? { description: body.description } : {}),
+      steps: Array.isArray(body.steps) ? body.steps : [],
+      ...(typeof body.readOnly === "boolean" ? { readOnly: body.readOnly } : {}),
+    });
+    res.status(201).json({ workflow });
+  } catch (err) {
+    res.status(400).json({
+      error: err instanceof Error ? err.message : "Invalid custom workflow payload.",
+      requestId: req.id,
+    });
+  }
+}
+
+export async function handleUpdateCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to edit custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as Partial<CreateCustomWorkflowInput>;
+  try {
+    const repo = new CustomWorkflowRepository();
+    const workflow = await repo.update(userId, workflowId, {
+      ...(typeof body.name === "string" ? { name: body.name } : {}),
+      ...(typeof body.description === "string" ? { description: body.description } : {}),
+      ...(Array.isArray(body.steps) ? { steps: body.steps } : {}),
+      ...(typeof body.readOnly === "boolean" ? { readOnly: body.readOnly } : {}),
+    });
+    if (!workflow) {
+      res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+      return;
+    }
+    res.status(200).json({ workflow });
+  } catch (err) {
+    res.status(400).json({
+      error: err instanceof Error ? err.message : "Invalid custom workflow update.",
+      requestId: req.id,
+    });
+  }
+}
+
+export async function handleDeleteCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to delete custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const deleted = await repo.delete(userId, workflowId);
+  if (!deleted) {
+    res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ deleted: true, id: workflowId });
+}
+
+export async function handleCloneCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to clone custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { name?: unknown };
+  const customName =
+    typeof body.name === "string" && body.name.trim() ? body.name.trim() : undefined;
+  const repo = new CustomWorkflowRepository();
+  const workflow = await repo.clone(userId, workflowId, customName);
+  if (!workflow) {
+    res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+    return;
+  }
+  res.status(201).json({ workflow });
+}
+
+export async function handleValidateCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to validate custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const workflow = await repo.get(userId, workflowId);
+  if (!workflow) {
+    res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+    return;
+  }
+  const validation = validateCustomWorkflowTemplateGraph(workflow.steps);
+  res.status(200).json({
+    workflowId: workflow.id,
+    workflowName: workflow.name,
+    ...validation,
+  });
+}
+
+export async function handleExportAllCustomWorkflows(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to export custom workflows.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const workflows = (await repo.list(userId)).map((wf) => ({
+    name: wf.name,
+    description: wf.description,
+    readOnly: wf.readOnly,
+    steps: wf.steps,
+  }));
+  res.setHeader("Content-Disposition", 'attachment; filename="sara-custom-workflows.json"');
+  res.status(200).json({
+    format: "sara-custom-workflows",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    count: workflows.length,
+    workflows,
+  });
+}
+
+export async function handleExportCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to export custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const workflow = await repo.get(userId, workflowId);
+  if (!workflow) {
+    res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+    return;
+  }
+  const slug =
+    workflow.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 48) || workflow.id;
+  res.setHeader("Content-Disposition", `attachment; filename="sara-workflow-${slug}.json"`);
+  res.status(200).json({
+    version: "1.0",
+    exportedAt: new Date().toISOString(),
+    workflow: {
+      name: workflow.name,
+      description: workflow.description,
+      readOnly: workflow.readOnly,
+      steps: workflow.steps,
+    },
+  });
+}
+
+export async function handleImportCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to import custom workflows.", requestId: req.id });
+    return;
+  }
+  const rawBody = (req.body ?? {}) as {
+    workflow?: Partial<CreateCustomWorkflowInput>;
+    workflows?: Array<Partial<CreateCustomWorkflowInput>>;
+  } & Partial<CreateCustomWorkflowInput>;
+
+  const isBundle = Array.isArray(rawBody.workflows);
+  const candidates: Array<Partial<CreateCustomWorkflowInput>> = isBundle
+    ? rawBody.workflows!
+    : [rawBody.workflow && typeof rawBody.workflow === "object" ? rawBody.workflow : rawBody];
+
+  if (candidates.length === 0) {
+    res.status(400).json({
+      error: "Imported workflow bundle must include at least one workflow.",
+      requestId: req.id,
+    });
+    return;
+  }
+
+  const allowedKinds = new Set(["web_search", "knowledge_search", "connector_tool", "synthesize"]);
+  const prepared: Array<{
+    input: CreateCustomWorkflowInput;
+    validation: ReturnType<typeof validateCustomWorkflowTemplateGraph>;
+  }> = [];
+
+  for (const source of candidates) {
+    if (!source || typeof source !== "object") {
+      res.status(400).json({
+        error: "Each imported workflow entry must be a JSON object.",
+        requestId: req.id,
+      });
+      return;
+    }
+    const name = typeof source.name === "string" ? source.name.trim() : "";
+    const steps = Array.isArray(source.steps) ? source.steps : [];
+    if (!name || steps.length === 0) {
+      res.status(400).json({
+        error: "Imported workflow JSON must include a non-empty name and at least one step.",
+        requestId: req.id,
+      });
+      return;
+    }
+    const normalizedSteps = steps.map((s, idx) => ({
+      id: typeof s.id === "string" && s.id.trim() ? s.id.trim() : `step-${idx + 1}`,
+      title: typeof s.title === "string" && s.title.trim() ? s.title.trim() : `Step ${idx + 1}`,
+      kind: (typeof s.kind === "string" && allowedKinds.has(s.kind) ? s.kind : "web_search") as
+        "web_search" | "knowledge_search" | "connector_tool" | "synthesize",
+      queryTemplate: typeof s.queryTemplate === "string" ? s.queryTemplate : "",
+      ...(Array.isArray(s.connectorIds) ? { connectorIds: s.connectorIds } : {}),
+      readOnly: s.readOnly !== false,
+    }));
+    const validation = validateCustomWorkflowTemplateGraph(normalizedSteps);
+    if (!validation.valid) {
+      res.status(400).json({
+        error: `Workflow template validation failed: ${validation.errors[0] ?? "invalid template reference."}`,
+        validation,
+        requestId: req.id,
+      });
+      return;
+    }
+    prepared.push({
+      input: {
+        name,
+        ...(typeof source.description === "string" ? { description: source.description } : {}),
+        steps: normalizedSteps,
+        ...(typeof source.readOnly === "boolean" ? { readOnly: source.readOnly } : {}),
+      },
+      validation,
+    });
+  }
+
+  try {
+    const repo = new CustomWorkflowRepository();
+    const created = [];
+    for (const item of prepared) {
+      created.push(await repo.create(userId, item.input));
+    }
+    const warnings = prepared.flatMap((item) => item.validation.warnings);
+    const mergedValidation = isBundle
+      ? { valid: true, errors: [] as string[], warnings }
+      : prepared[0]!.validation;
+    res.status(201).json({
+      importedCount: created.length,
+      workflows: created,
+      ...(created[0] ? { workflow: created[0] } : {}),
+      validation: mergedValidation,
+    });
+  } catch (err) {
+    res.status(400).json({
+      error: err instanceof Error ? err.message : "Invalid custom workflow import payload.",
+      requestId: req.id,
+    });
+  }
+}
+
+export async function handleRunCustomWorkflow(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to run custom workflows.", requestId: req.id });
+    return;
+  }
+  const workflowId = req.params["workflowId"]?.trim() ?? "";
+  if (!isSafeRouteId(workflowId)) {
+    res.status(400).json({ error: "Invalid workflowId.", requestId: req.id });
+    return;
+  }
+  const repo = new CustomWorkflowRepository();
+  const workflow = await repo.get(userId, workflowId);
+  if (!workflow) {
+    res.status(404).json({ error: "Custom workflow not found.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { target?: unknown; focus?: unknown; trigger?: unknown };
+  const target = typeof body.target === "string" ? body.target.trim() : "";
+  if (!target) {
+    res.status(400).json({ error: "target is required.", requestId: req.id });
+    return;
+  }
+  const trigger = body.trigger === "chat" ? "chat" : "manual";
+  const connectorTools = await resolveUserConnectorTools(req);
+  const signal = AbortSignal.timeout(25_000);
+  const rawBindings = connectorTools.mcpServers?.length
+    ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
+    : [];
+  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
+  const result = await executeRunCustomWorkflow(
+    workflow,
+    {
+      target,
+      ...(typeof body.focus === "string" && body.focus.trim() ? { focus: body.focus.trim() } : {}),
+    },
+    {
+      userId,
+      readOnlyOnly: true,
+      trigger,
+      webSearchFn: connectorTools.webSearchFn,
+      mcpBindings: readOnlyBindings,
+      signal,
+    }
+  );
+  if (result.isError) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  res.status(200).json(JSON.parse(result.content));
+}
+
+export async function handleListWorkflowRuns(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to view workflow run history.", requestId: req.id });
+    return;
+  }
+  const rawLimit = typeof req.query["limit"] === "string" ? Number(req.query["limit"]) : 30;
+  const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(200, Math.floor(rawLimit))) : 30;
+  const rawStatus = typeof req.query["status"] === "string" ? req.query["status"].trim() : "";
+  const rawTrigger = typeof req.query["trigger"] === "string" ? req.query["trigger"].trim() : "";
+  const rawKind = typeof req.query["kind"] === "string" ? req.query["kind"].trim() : "";
+  const format =
+    typeof req.query["format"] === "string" ? req.query["format"].trim().toLowerCase() : "json";
+  const status =
+    rawStatus === "completed" || rawStatus === "partial" || rawStatus === "error"
+      ? rawStatus
+      : undefined;
+  const trigger =
+    rawTrigger === "manual" || rawTrigger === "chat" || rawTrigger === "scheduled"
+      ? rawTrigger
+      : undefined;
+  const kind = rawKind === "plugin" || rawKind === "custom" ? rawKind : undefined;
+  const q = typeof req.query["q"] === "string" ? req.query["q"].trim() : "";
+
+  const repo = new WorkflowRunRepository();
+  const runs = await repo.listRuns(userId, {
+    limit,
+    ...(status ? { status } : {}),
+    ...(trigger ? { trigger } : {}),
+    ...(kind ? { kind } : {}),
+    ...(q ? { q } : {}),
+  });
+
+  if (format === "csv") {
+    const csvEscape = (value: unknown): string => {
+      const str = String(value ?? "");
+      return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    };
+    const header = [
+      "id",
+      "createdAt",
+      "kind",
+      "trigger",
+      "workflowName",
+      "target",
+      "status",
+      "stepsCompleted",
+      "stepsTotal",
+      "durationMs",
+      "error",
+    ].join(",");
+    const rows = runs.map((r) =>
+      [
+        r.id,
+        new Date(r.createdAt).toISOString(),
+        r.kind,
+        r.trigger,
+        r.workflowName,
+        r.target,
+        r.status,
+        r.stepsCompleted,
+        r.stepsTotal,
+        r.durationMs,
+        r.error ?? "",
+      ]
+        .map(csvEscape)
+        .join(",")
+    );
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-workflow-runs.csv"');
+    res.status(200).send([header, ...rows].join("\n"));
+    return;
+  }
+
+  res.status(200).json({ runs, count: runs.length });
+}
+
+export async function handleDeleteWorkflowRun(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to delete workflow runs.", requestId: req.id });
+    return;
+  }
+  const runId = req.params["runId"]?.trim() ?? "";
+  if (!isSafeRouteId(runId)) {
+    res.status(400).json({ error: "Invalid runId.", requestId: req.id });
+    return;
+  }
+  const repo = new WorkflowRunRepository();
+  const deleted = await repo.deleteRun(userId, runId);
+  if (!deleted) {
+    res.status(404).json({ error: "Workflow run not found.", requestId: req.id });
+    return;
+  }
+  res.status(200).json({ deleted: true, id: runId });
+}
+
+export async function handlePruneWorkflowRuns(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to prune workflow runs.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as { olderThanDays?: unknown; status?: unknown };
+  const rawDays = req.query["olderThanDays"] ?? body.olderThanDays;
+  const parsedDays =
+    typeof rawDays === "number"
+      ? rawDays
+      : typeof rawDays === "string" && rawDays.trim()
+        ? Number(rawDays)
+        : NaN;
+  const olderThanDays =
+    Number.isFinite(parsedDays) && parsedDays > 0 ? Math.floor(parsedDays) : undefined;
+  const rawStatus = String(req.query["status"] ?? body.status ?? "").trim();
+  const status =
+    rawStatus === "completed" || rawStatus === "partial" || rawStatus === "error"
+      ? rawStatus
+      : undefined;
+  const repo = new WorkflowRunRepository();
+  const { deletedCount } = await repo.pruneRuns(userId, {
+    ...(olderThanDays ? { olderThanDays } : {}),
+    ...(status ? { status } : {}),
+  });
+  res.status(200).json({
+    deletedCount,
+    olderThanDays: olderThanDays ?? 0,
+    ...(status ? { status } : {}),
+  });
+}
+
+export async function handleReplayWorkflowRun(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to replay workflow runs.", requestId: req.id });
+    return;
+  }
+  const runId = req.params["runId"]?.trim() ?? "";
+  if (!isSafeRouteId(runId)) {
+    res.status(400).json({ error: "Invalid runId.", requestId: req.id });
+    return;
+  }
+  const runRepo = new WorkflowRunRepository();
+  const prior = await runRepo.getRun(userId, runId);
+  if (!prior) {
+    res.status(404).json({ error: "Workflow run not found.", requestId: req.id });
+    return;
+  }
+  const connectorTools = await resolveUserConnectorTools(req);
+  const signal = AbortSignal.timeout(25_000);
+  const rawBindings = connectorTools.mcpServers?.length
+    ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
+    : [];
+  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
+
+  if (prior.kind === "custom") {
+    const workflow = await new CustomWorkflowRepository().get(userId, prior.workflowId);
+    if (!workflow) {
+      res.status(404).json({
+        error: "The custom workflow for this run no longer exists.",
+        requestId: req.id,
+      });
+      return;
+    }
+    const result = await executeRunCustomWorkflow(
+      workflow,
+      { target: prior.target },
+      {
+        userId,
+        readOnlyOnly: true,
+        trigger: "manual",
+        webSearchFn: connectorTools.webSearchFn,
+        mcpBindings: readOnlyBindings,
+        signal,
+      }
+    );
+    if (result.isError) {
+      res.status(400).json({ error: result.content, requestId: req.id });
+      return;
+    }
+    res.status(200).json({ replayedFromRunId: prior.id, ...JSON.parse(result.content) });
+    return;
+  }
+
+  const result = await executeRunPluginWorkflow(
+    {
+      pluginId: prior.pluginId ?? "",
+      workflowId: prior.workflowId,
+      target: prior.target,
+    },
+    {
+      userId,
+      installedPluginIds: connectorTools.installedPluginIds ?? [],
+      readOnlyOnly: true,
+      trigger: "manual",
+      webSearchFn: connectorTools.webSearchFn,
+      mcpBindings: readOnlyBindings,
+      signal,
+    }
+  );
+  if (result.isError) {
+    res.status(400).json({ error: result.content, requestId: req.id });
+    return;
+  }
+  res.status(200).json({ replayedFromRunId: prior.id, ...JSON.parse(result.content) });
+}
+
+export async function handleExportUserData(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to export workspace data.", requestId: req.id });
+    return;
+  }
+  const format =
+    typeof req.query["format"] === "string" ? req.query["format"].toLowerCase() : "json";
+  const memoryRepo = new UserMemoryRepository();
+  const workflowRepo = new CustomWorkflowRepository();
+  const usageRepo = new UsageBudgetRepository();
+  const runRepo = new WorkflowRunRepository();
+
+  const [memories, memorySettings, customWorkflows, workflowRuns, usageSummary] = await Promise.all(
+    [
+      memoryRepo.list(userId, 200),
+      memoryRepo.getSettings(userId),
+      workflowRepo.list(userId),
+      runRepo.listRuns(userId, 50),
+      usageRepo.getUsageSummary(userId, { days: 30 }),
+    ]
+  );
+  const exportedAt = new Date().toISOString();
+
+  if (format === "markdown" || format === "md") {
+    const lines: string[] = [
+      "# Sara Workspace Backup",
+      `Exported: ${exportedAt}`,
+      "",
+      `## Persistent Memories (${memories.length})`,
+      `- Auto-capture: ${memorySettings.autoCaptureEnabled ? "enabled" : "disabled"}`,
+      ...(memories.length === 0
+        ? ["_No memories saved._"]
+        : memories.map(
+            (m) =>
+              `- **[${m.category}${m.isPinned ? " · pinned" : ""}${m.source === "auto" ? " · auto" : ""}]** ${m.content}${m.tags.length ? ` (${m.tags.map((t) => `#${t}`).join(" ")})` : ""}`
+          )),
+      "",
+      `## Custom Workflows (${customWorkflows.length})`,
+      ...(customWorkflows.length === 0
+        ? ["_No custom workflows saved._"]
+        : customWorkflows.flatMap((w) => [
+            `### ${w.name}`,
+            w.description || "_No description_",
+            ...w.steps.map(
+              (s, i) => `${i + 1}. **${s.title}** (\`${s.kind}\`) — \`${s.queryTemplate}\``
+            ),
+            "",
+          ])),
+      `## Recent Workflow Runs (${workflowRuns.length})`,
+      ...(workflowRuns.length === 0
+        ? ["_No workflow runs recorded._"]
+        : workflowRuns.map(
+            (r) =>
+              `- **${r.workflowName}** (${r.kind}/${r.trigger}, ${r.status}, ${r.stepsCompleted}/${r.stepsTotal} steps, ${r.durationMs}ms) — target: \`${r.target}\``
+          )),
+      "",
+      "## BYOK Usage & Budget (Last 30 Days)",
+      `- Monthly budget: $${usageSummary.budget.monthlyBudgetUsd.toFixed(2)} (alert at ${usageSummary.budget.alertThresholdPct}%, hard cap: ${usageSummary.budget.hardCapEnabled ? "enabled" : "disabled"}, auto-downgrade: ${usageSummary.budget.autoDowngradeEnabled ? `enabled -> ${usageSummary.budget.fallbackModelId ?? "default"}` : "disabled"})`,
+      `- Month-to-date spend: $${usageSummary.alert.monthlySpendUsd.toFixed(4)} (${usageSummary.alert.percentUsed}%)`,
+      `- Total tracked runs (30d): ${usageSummary.totalRuns}`,
+      `- Total tokens (30d): ${(usageSummary.totalInputTokens + usageSummary.totalOutputTokens).toLocaleString()} (${usageSummary.totalInputTokens.toLocaleString()} in / ${usageSummary.totalOutputTokens.toLocaleString()} out)`,
+      "",
+    ];
+    res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-workspace-backup.md"');
+    res.status(200).send(lines.join("\n"));
+    return;
+  }
+
+  res.setHeader("Content-Disposition", 'attachment; filename="sara-workspace-backup.json"');
+  res.status(200).json({
+    version: "1.0",
+    exportedAt,
+    memories,
+    memorySettings,
+    customWorkflows,
+    workflowRuns,
+    usageSummary,
+  });
+}
+
+export async function handleImportUserData(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to import workspace data.", requestId: req.id });
+    return;
+  }
+  const body = (req.body ?? {}) as {
+    dryRun?: unknown;
+    memories?: unknown;
+    memorySettings?: { autoCaptureEnabled?: unknown };
+    customWorkflows?: unknown;
+    budget?: Record<string, unknown>;
+    usageSummary?: { budget?: Record<string, unknown> };
+  };
+  if (!Array.isArray(body.memories) && !Array.isArray(body.customWorkflows)) {
+    res.status(400).json({
+      error: "Backup payload must include a 'memories' or 'customWorkflows' array.",
+      requestId: req.id,
+    });
+    return;
+  }
+
+  const dryRun =
+    body.dryRun === true || req.query["dryRun"] === "true" || req.query["dryRun"] === "1";
+  const memoryRepo = new UserMemoryRepository();
+  const workflowRepo = new CustomWorkflowRepository();
+  const usageRepo = new UsageBudgetRepository();
+
+  if (dryRun) {
+    const existingMemories = new Set(
+      (await memoryRepo.list(userId, 200)).map((m) => m.content.trim().toLowerCase())
+    );
+    const existingWorkflows = new Set(
+      (await workflowRepo.list(userId)).map((w) => w.name.trim().toLowerCase())
+    );
+    const memStats = { total: 0, toAdd: 0, toUpdate: 0, skipped: 0 };
+    if (Array.isArray(body.memories)) {
+      for (const raw of body.memories.slice(0, 200)) {
+        memStats.total += 1;
+        if (!raw || typeof raw !== "object") {
+          memStats.skipped += 1;
+          continue;
+        }
+        const content =
+          typeof (raw as { content?: unknown }).content === "string"
+            ? (raw as { content: string }).content.trim()
+            : "";
+        if (!content) {
+          memStats.skipped += 1;
+          continue;
+        }
+        if (existingMemories.has(content.toLowerCase())) {
+          memStats.toUpdate += 1;
+        } else {
+          memStats.toAdd += 1;
+          existingMemories.add(content.toLowerCase());
+        }
+      }
+    }
+    const wfStats = { total: 0, toAdd: 0, toUpdate: 0, skipped: 0 };
+    if (Array.isArray(body.customWorkflows)) {
+      for (const raw of body.customWorkflows.slice(0, 50)) {
+        wfStats.total += 1;
+        if (!raw || typeof raw !== "object") {
+          wfStats.skipped += 1;
+          continue;
+        }
+        const item = raw as Partial<CreateCustomWorkflowInput>;
+        if (
+          typeof item.name !== "string" ||
+          !item.name.trim() ||
+          !Array.isArray(item.steps) ||
+          item.steps.length === 0
+        ) {
+          wfStats.skipped += 1;
+          continue;
+        }
+        const key = item.name.trim().toLowerCase();
+        if (existingWorkflows.has(key)) {
+          wfStats.toUpdate += 1;
+        } else {
+          wfStats.toAdd += 1;
+          existingWorkflows.add(key);
+        }
+      }
+    }
+    const rawBudget = body.budget ?? body.usageSummary?.budget;
+    const monthlyBudgetUsd =
+      rawBudget && typeof rawBudget === "object" ? Number(rawBudget["monthlyBudgetUsd"]) : NaN;
+    const alertThresholdPct =
+      rawBudget && typeof rawBudget === "object"
+        ? Number(rawBudget["alertThresholdPct"] ?? 80)
+        : NaN;
+    const willRestoreBudget =
+      Number.isFinite(monthlyBudgetUsd) &&
+      monthlyBudgetUsd >= 1 &&
+      monthlyBudgetUsd <= 100_000 &&
+      Number.isFinite(alertThresholdPct) &&
+      alertThresholdPct >= 10 &&
+      alertThresholdPct <= 100;
+    const willRestoreSettings = typeof body.memorySettings?.autoCaptureEnabled === "boolean";
+    res.status(200).json({
+      ok: true,
+      dryRun: true,
+      preview: {
+        memories: memStats,
+        customWorkflows: wfStats,
+        willRestoreSettings,
+        willRestoreBudget,
+      },
+    });
+    return;
+  }
+
+  let importedMemories = 0;
+  let importedWorkflows = 0;
+  let restoredSettings = false;
+  let restoredBudget = false;
+
+  if (Array.isArray(body.memories)) {
+    for (const raw of body.memories.slice(0, 200)) {
+      if (!raw || typeof raw !== "object") continue;
+      const item = raw as {
+        content?: unknown;
+        category?: unknown;
+        tags?: unknown;
+        isPinned?: unknown;
+        source?: unknown;
+      };
+      const content = typeof item.content === "string" ? item.content.trim() : "";
+      if (!content) continue;
+      const category: MemoryCategory = (MEMORY_CATEGORIES as readonly unknown[]).includes(
+        item.category
+      )
+        ? (item.category as MemoryCategory)
+        : "general";
+      const tags = Array.isArray(item.tags)
+        ? item.tags.filter((t): t is string => typeof t === "string")
+        : [];
+      const isPinned = typeof item.isPinned === "boolean" ? item.isPinned : undefined;
+      const source = item.source === "auto" || item.source === "manual" ? item.source : undefined;
+      await memoryRepo.save(userId, {
+        content,
+        category,
+        tags,
+        ...(isPinned !== undefined ? { isPinned } : {}),
+        ...(source !== undefined ? { source } : {}),
+      });
+      importedMemories += 1;
+    }
+  }
+
+  if (typeof body.memorySettings?.autoCaptureEnabled === "boolean") {
+    await memoryRepo.setSettings(userId, {
+      autoCaptureEnabled: body.memorySettings.autoCaptureEnabled,
+    });
+    restoredSettings = true;
+  }
+
+  const rawBudget = body.budget ?? body.usageSummary?.budget;
+  if (rawBudget && typeof rawBudget === "object") {
+    const monthlyBudgetUsd = Number(rawBudget["monthlyBudgetUsd"]);
+    const alertThresholdPct = Number(rawBudget["alertThresholdPct"] ?? 80);
+    if (
+      Number.isFinite(monthlyBudgetUsd) &&
+      monthlyBudgetUsd >= 1 &&
+      monthlyBudgetUsd <= 100_000 &&
+      Number.isFinite(alertThresholdPct) &&
+      alertThresholdPct >= 10 &&
+      alertThresholdPct <= 100
+    ) {
+      await usageRepo.setBudget(userId, {
+        monthlyBudgetUsd,
+        alertThresholdPct,
+        ...(typeof rawBudget["hardCapEnabled"] === "boolean"
+          ? { hardCapEnabled: rawBudget["hardCapEnabled"] }
+          : {}),
+        ...(typeof rawBudget["autoDowngradeEnabled"] === "boolean"
+          ? { autoDowngradeEnabled: rawBudget["autoDowngradeEnabled"] }
+          : {}),
+        ...(rawBudget["fallbackModelId"] === null
+          ? { fallbackModelId: null }
+          : typeof rawBudget["fallbackModelId"] === "string"
+            ? { fallbackModelId: rawBudget["fallbackModelId"].trim() || null }
+            : {}),
+      });
+      restoredBudget = true;
+    }
+  }
+
+  if (Array.isArray(body.customWorkflows)) {
+    for (const raw of body.customWorkflows.slice(0, 50)) {
+      if (!raw || typeof raw !== "object") continue;
+      const item = raw as Partial<CreateCustomWorkflowInput>;
+      if (typeof item.name !== "string" || !item.name.trim() || !Array.isArray(item.steps)) {
+        continue;
+      }
+      try {
+        await workflowRepo.create(userId, {
+          name: item.name,
+          ...(typeof item.description === "string" ? { description: item.description } : {}),
+          steps: item.steps,
+          ...(typeof item.readOnly === "boolean" ? { readOnly: item.readOnly } : {}),
+        });
+        importedWorkflows += 1;
+      } catch {
+        // Skip malformed workflow entries while importing valid ones.
+      }
+    }
+  }
+
+  res.status(200).json({
+    ok: true,
+    importedMemories,
+    importedWorkflows,
+    restoredSettings,
+    restoredBudget,
+  });
 }

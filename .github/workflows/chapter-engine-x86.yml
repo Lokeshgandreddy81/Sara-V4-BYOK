@@ -1,0 +1,116 @@
+name: Chapter Engine Native x86_64 Gate
+
+on:
+  push:
+    branches: [main, "chore/**", "feat/**"]
+    paths:
+      - "chapter_engine/**"
+      - "python/**"
+      - "tests/engine/**"
+      - "backend/src/domains/documents/**"
+      - "Dockerfile"
+      - ".github/workflows/chapter-engine-x86.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "chapter_engine/**"
+      - "python/**"
+      - "tests/engine/**"
+      - "backend/src/domains/documents/**"
+      - "Dockerfile"
+      - ".github/workflows/chapter-engine-x86.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-x86-chapter-engine:
+    name: Native x86_64 Linux Engine & OCR Memory Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Verify Native x86_64 Architecture
+        run: |
+          uname -m
+          python3 -c 'import platform; m = platform.machine(); assert m in ("x86_64", "AMD64"), f"Expected x86_64, got {m}"'
+
+      - name: Install Native Linux Libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 libstdc++6
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "python/requirements.txt"
+
+      - name: Install Production Chapter Engine Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r python/requirements.txt
+
+      - name: Check Eval Freeze Guard
+        run: bash scripts/check-eval-frozen.sh
+
+      - name: Run Full Chapter Engine Test Suite (Including 176 Synthetic Variants)
+        run: python -m unittest discover -s tests/engine -v
+
+      - name: Run Legacy Python Isolation & Renderer Tests
+        run: python -m unittest discover -s python/tests -v
+
+      - name: Verify Native x86_64 Scanned-PDF OCR Under 512 MB Worker Watchdog
+        run: |
+          python - <<'EOF'
+          import json
+          import os
+          import platform
+          import subprocess
+          import sys
+          import tempfile
+          from PIL import Image, ImageDraw
+
+          assert platform.machine() in ("x86_64", "AMD64"), f"Unexpected arch: {platform.machine()}"
+
+          images = []
+          for lines in [
+              ["Cover Title"],
+              ["Chapter 1: Scanned Foundations", "Body paragraphs scanned from print."],
+              ["Chapter 2: Advanced Processing", "Body paragraphs for the second chapter."],
+          ]:
+              img = Image.new("RGB", (612, 792), color=(255, 255, 255))
+              draw = ImageDraw.Draw(img)
+              for i, text in enumerate(lines):
+                  draw.text((72, 100 + i * 60), text, fill=(0, 0, 0))
+              images.append(img)
+
+          with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+              pdf_path = tmp.name
+              images[0].save(tmp, format="PDF", save_all=True, append_images=images[1:])
+
+          try:
+              env = os.environ.copy()
+              env["CHAPTER_ENGINE_OCR_ENABLED"] = "true"
+              proc = subprocess.run(
+                  [sys.executable, "-m", "chapter_engine.cli", pdf_path, "--ocr"],
+                  capture_output=True,
+                  text=True,
+                  env=env,
+                  check=False,
+              )
+              assert proc.returncode == 0, f"CLI failed (rc={proc.returncode}): {proc.stderr}\n{proc.stdout}"
+              payload = json.loads(proc.stdout)
+              assert payload["status"] in ("auto_accepted", "needs_review"), f"Unexpected status: {payload}"
+              titles = [c["title"] for c in payload.get("chapters", []) if c.get("section_type") == "chapter"]
+              assert titles == ["Chapter 1: Scanned Foundations", "Chapter 2: Advanced Processing"], f"Unexpected chapters: {titles}"
+              print(f"PASS native x86_64 OCR under 512 MB watchdog: status={payload['status']}, chapters={titles}")
+          finally:
+              if os.path.exists(pdf_path):
+                  os.unlink(pdf_path)
+          EOF

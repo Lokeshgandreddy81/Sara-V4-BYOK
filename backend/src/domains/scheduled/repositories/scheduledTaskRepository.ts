@@ -9,6 +9,7 @@ import type {
 import type { Database as BetterSqliteDatabase } from "better-sqlite3";
 import {
   asDatabaseClient,
+  getDatabaseDriverName,
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
 import {
@@ -33,6 +34,8 @@ interface TaskRow extends Record<string, unknown> {
   model_id: string;
   custom_model: string | null;
   custom_provider: ScheduledTaskInput["customProvider"] | null;
+  custom_workflow_id: string | null;
+  custom_workflow_target: string | null;
   effort: ScheduledTaskInput["effort"];
   notifications: ScheduledTaskInput["notifications"];
   start_in_new_chat: number;
@@ -60,7 +63,8 @@ interface RunRow extends Record<string, unknown> {
 }
 
 const TASK_COLUMNS = `id, user_id, legacy_id, title, prompt, icon, frequency, time, timezone,
-  day_of_week, day_of_month, is_active, model_id, custom_model, custom_provider, effort,
+  day_of_week, day_of_month, is_active, model_id, custom_model, custom_provider,
+  custom_workflow_id, custom_workflow_target, effort,
   notifications, start_in_new_chat, conversation_id, created_at, updated_at, last_run_at,
   next_run_at`;
 
@@ -103,6 +107,8 @@ function toTask(row: TaskRow): ScheduledTaskRecord {
     model: row.model_id,
     ...(row.custom_model ? { customModel: row.custom_model } : {}),
     ...(row.custom_provider ? { customProvider: row.custom_provider } : {}),
+    ...(row.custom_workflow_id ? { customWorkflowId: row.custom_workflow_id } : {}),
+    ...(row.custom_workflow_target ? { customWorkflowTarget: row.custom_workflow_target } : {}),
     effort: row.effort,
     notifications: row.notifications,
     startInNewChat: Boolean(row.start_in_new_chat),
@@ -143,12 +149,50 @@ export interface ClaimedScheduledRun extends ScheduledTaskRunRecord {
 
 export class ScheduledTaskRepository {
   private readonly db: DatabaseClient;
+  private workflowColumnsEnsured = false;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
   }
 
+  private async ensureWorkflowColumns(): Promise<void> {
+    if (this.workflowColumnsEnsured) return;
+    if (getDatabaseDriverName() === "postgres") {
+      await this.db
+        .prepare("ALTER TABLE scheduled_tasks ADD COLUMN IF NOT EXISTS custom_workflow_id TEXT")
+        .run();
+      await this.db
+        .prepare("ALTER TABLE scheduled_tasks ADD COLUMN IF NOT EXISTS custom_workflow_target TEXT")
+        .run();
+      this.workflowColumnsEnsured = true;
+      return;
+    }
+    const existing = new Set(
+      (
+        (await this.db.prepare("PRAGMA table_info(scheduled_tasks)").all()) as Array<{
+          name?: string;
+        }>
+      )
+        .map((c) => c.name)
+        .filter((n): n is string => Boolean(n))
+    );
+    if (existing.size > 0) {
+      if (!existing.has("custom_workflow_id")) {
+        await this.db
+          .prepare("ALTER TABLE scheduled_tasks ADD COLUMN custom_workflow_id TEXT")
+          .run();
+      }
+      if (!existing.has("custom_workflow_target")) {
+        await this.db
+          .prepare("ALTER TABLE scheduled_tasks ADD COLUMN custom_workflow_target TEXT")
+          .run();
+      }
+    }
+    this.workflowColumnsEnsured = true;
+  }
+
   async list(userId: string): Promise<ScheduledTaskRecord[]> {
+    await this.ensureWorkflowColumns();
     return (
       (await this.db
         .prepare(
@@ -159,6 +203,7 @@ export class ScheduledTaskRepository {
   }
 
   async get(userId: string, taskId: string): Promise<ScheduledTaskRecord | null> {
+    await this.ensureWorkflowColumns();
     const row = (await this.db
       .prepare(`SELECT ${TASK_COLUMNS} FROM scheduled_tasks WHERE user_id = ? AND id = ?`)
       .get(userId, taskId)) as TaskRow | undefined;
@@ -166,6 +211,7 @@ export class ScheduledTaskRepository {
   }
 
   async getForExecution(taskId: string): Promise<ScheduledTaskForExecution | null> {
+    await this.ensureWorkflowColumns();
     const row = (await this.db
       .prepare(`SELECT ${TASK_COLUMNS} FROM scheduled_tasks WHERE id = ?`)
       .get(taskId)) as TaskRow | undefined;
@@ -179,6 +225,7 @@ export class ScheduledTaskRepository {
     input: ScheduledTaskInput,
     options: { legacyId?: string; createdAt?: number } = {}
   ): Promise<ScheduledTaskRecord> {
+    await this.ensureWorkflowColumns();
     const now = Date.now();
     const createdAt = options.createdAt ?? now;
     const id = randomUUID();
@@ -202,9 +249,10 @@ export class ScheduledTaskRepository {
       .prepare(
         `INSERT INTO scheduled_tasks (
       id, user_id, legacy_id, title, prompt, icon, frequency, time, timezone, day_of_week,
-      day_of_month, is_active, model_id, custom_model, custom_provider, effort, notifications,
+      day_of_month, is_active, model_id, custom_model, custom_provider, custom_workflow_id,
+      custom_workflow_target, effort, notifications,
       start_in_new_chat, conversation_id, created_at, updated_at, next_run_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .run(
         id,
@@ -221,6 +269,8 @@ export class ScheduledTaskRepository {
         Number(input.isActive),
         input.model,
         ...customModelColumns(input),
+        input.customWorkflowId?.trim() || null,
+        input.customWorkflowTarget?.trim() || null,
         input.effort,
         input.notifications,
         Number(input.startInNewChat),
@@ -236,6 +286,7 @@ export class ScheduledTaskRepository {
     taskId: string,
     patch: UpdateScheduledTaskRequest
   ): Promise<ScheduledTaskRecord | null> {
+    await this.ensureWorkflowColumns();
     const current = (await this.db
       .prepare(`SELECT ${TASK_COLUMNS} FROM scheduled_tasks WHERE user_id = ? AND id = ?`)
       .get(userId, taskId)) as TaskRow | undefined;
@@ -247,7 +298,8 @@ export class ScheduledTaskRepository {
       .prepare(
         `UPDATE scheduled_tasks SET title = ?, prompt = ?, icon = ?, frequency = ?, time = ?,
       timezone = ?, day_of_week = ?, day_of_month = ?, is_active = ?, model_id = ?,
-      custom_model = ?, custom_provider = ?, effort = ?, notifications = ?, start_in_new_chat = ?,
+      custom_model = ?, custom_provider = ?, custom_workflow_id = ?, custom_workflow_target = ?,
+      effort = ?, notifications = ?, start_in_new_chat = ?,
       updated_at = ?, next_run_at = ?
       WHERE user_id = ? AND id = ?`
       )
@@ -263,6 +315,8 @@ export class ScheduledTaskRepository {
         Number(merged.isActive),
         merged.model,
         ...customModelColumns(merged),
+        merged.customWorkflowId?.trim() || null,
+        merged.customWorkflowTarget?.trim() || null,
         merged.effort,
         merged.notifications,
         Number(merged.startInNewChat),
@@ -285,6 +339,7 @@ export class ScheduledTaskRepository {
     userId: string,
     request: ImportScheduledTasksRequest
   ): Promise<{ imported: number; skipped: number }> {
+    await this.ensureWorkflowColumns();
     let imported = 0;
     const importTasks = this.db.transaction(async () => {
       for (const task of request.tasks) {

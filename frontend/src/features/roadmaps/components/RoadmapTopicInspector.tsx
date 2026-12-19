@@ -513,100 +513,126 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
           }}
         />
       ) : (
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
-        {/* Progress status switcher */}
-        <section aria-label="Progress status">
-          <div className="mb-2 flex items-center justify-between">
-            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Progress
-            </h3>
-          </div>
-          <div
-            role="radiogroup"
-            aria-label="Topic progress"
-            className={`grid gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-1 ${
-              visibleStatusOptions.length === 3 ? "grid-cols-3" : "grid-cols-4"
-            }`}
-          >
-            {visibleStatusOptions.map((option) => {
-              const active = status === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => onChangeStatus(option.id)}
-                  className={`min-h-8 cursor-pointer rounded-[6px] px-2 py-1 text-[12px] leading-5 tracking-[-0.04px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 ${
-                    active
-                      ? "bg-neutral-900 font-[530] text-white"
-                      : "font-[440] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-white/70 hover:text-[var(--text-strong,#161616)]"
-                  }`}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Node overview / topic info */}
-        {(overviewText ||
-          topic.noteAfter ||
-          (topic.projectIdea && topic.kind !== "checkpoint")) && (
-          <section
-            aria-label="Topic overview"
-            data-testid="roadmap-topic-overview"
-            className="space-y-2.5"
-          >
-            {overviewText && (
-              <p className="text-[13.5px] leading-6 text-neutral-700">{overviewText}</p>
-            )}
-            {topic.noteAfter && (
-              <p className="rounded-[8px] border border-neutral-100 bg-neutral-50/80 px-3.5 py-2.5 text-[13px] leading-6 text-neutral-600">
-                {topic.noteAfter}
-              </p>
-            )}
-            {topic.projectIdea && topic.kind !== "checkpoint" && (
-              <div className="rounded-[8px] border border-dashed border-neutral-300 bg-white px-3.5 py-2.5">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                  Checkpoint project
-                </span>
-                <p className="mt-1 text-[13px] font-medium leading-5 text-neutral-900">
-                  {topic.projectIdea}
-                </p>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Free Resources card */}
-        {freeResources.length > 0 && (
-          <section
-            aria-label="Free Resources"
-            data-testid="roadmap-free-resources"
-            className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
-          >
-            <div className="mb-3 flex items-center gap-2">
-              <Heart
-                size={14}
-                className="shrink-0 fill-emerald-600 text-emerald-600"
-                aria-hidden="true"
-              />
-              <h3 className="text-[13px] font-semibold tracking-tight text-emerald-700">
-                Free Resources
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
+          {/* Progress status switcher */}
+          <section aria-label="Progress status">
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                Progress
               </h3>
             </div>
-            <ul className="space-y-2.5">
-              {freeResources.map((resource) => {
-                const badge = RESOURCE_BADGE_STYLES[resource.kind];
-                if (resource.roadmapId && onOpenLinkedRoadmap) {
+            <div
+              role="radiogroup"
+              aria-label="Topic progress"
+              className={`grid gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-1 ${
+                visibleStatusOptions.length === 3 ? "grid-cols-3" : "grid-cols-4"
+              }`}
+            >
+              {visibleStatusOptions.map((option) => {
+                const active = status === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => onChangeStatus(option.id)}
+                    className={`min-h-8 cursor-pointer rounded-[6px] px-2 py-1 text-[12px] leading-5 tracking-[-0.04px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 ${
+                      active
+                        ? "bg-neutral-900 font-[530] text-white"
+                        : "font-[440] text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-white/70 hover:text-[var(--text-strong,#161616)]"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Node overview / topic info */}
+          {(overviewText ||
+            topic.noteAfter ||
+            (topic.projectIdea && topic.kind !== "checkpoint")) && (
+            <section
+              aria-label="Topic overview"
+              data-testid="roadmap-topic-overview"
+              className="space-y-2.5"
+            >
+              {overviewText && (
+                <p className="text-[13.5px] leading-6 text-neutral-700">{overviewText}</p>
+              )}
+              {topic.noteAfter && (
+                <p className="rounded-[8px] border border-neutral-100 bg-neutral-50/80 px-3.5 py-2.5 text-[13px] leading-6 text-neutral-600">
+                  {topic.noteAfter}
+                </p>
+              )}
+              {topic.projectIdea && topic.kind !== "checkpoint" && (
+                <div className="rounded-[8px] border border-dashed border-neutral-300 bg-white px-3.5 py-2.5">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                    Checkpoint project
+                  </span>
+                  <p className="mt-1 text-[13px] font-medium leading-5 text-neutral-900">
+                    {topic.projectIdea}
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Free Resources card */}
+          {freeResources.length > 0 && (
+            <section
+              aria-label="Free Resources"
+              data-testid="roadmap-free-resources"
+              className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]"
+            >
+              <div className="mb-3 flex items-center gap-2">
+                <Heart
+                  size={14}
+                  className="shrink-0 fill-emerald-600 text-emerald-600"
+                  aria-hidden="true"
+                />
+                <h3 className="text-[13px] font-semibold tracking-tight text-emerald-700">
+                  Free Resources
+                </h3>
+              </div>
+              <ul className="space-y-2.5">
+                {freeResources.map((resource) => {
+                  const badge = RESOURCE_BADGE_STYLES[resource.kind];
+                  if (resource.roadmapId && onOpenLinkedRoadmap) {
+                    return (
+                      <li key={`roadmap:${resource.roadmapId}`}>
+                        <button
+                          type="button"
+                          onClick={() => onOpenLinkedRoadmap(resource.roadmapId!)}
+                          className="group flex w-full cursor-pointer items-center gap-2.5 rounded-md text-left text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                        >
+                          <span
+                            className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold leading-4 ${badge.className}`}
+                          >
+                            {badge.label}
+                          </span>
+                          <span className="min-w-0 flex-1 underline decoration-neutral-300 underline-offset-2 group-hover:decoration-neutral-900">
+                            {resource.title}
+                          </span>
+                          <ChevronRight
+                            size={13}
+                            className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </li>
+                    );
+                  }
+
                   return (
-                    <li key={`roadmap:${resource.roadmapId}`}>
-                      <button
-                        type="button"
-                        onClick={() => onOpenLinkedRoadmap(resource.roadmapId!)}
-                        className="group flex w-full cursor-pointer items-center gap-2.5 rounded-md text-left text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    <li key={`url:${resource.url ?? resource.title}`}>
+                      <a
+                        href={resource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-2.5 rounded-md text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                       >
                         <span
                           className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold leading-4 ${badge.className}`}
@@ -616,99 +642,74 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                         <span className="min-w-0 flex-1 underline decoration-neutral-300 underline-offset-2 group-hover:decoration-neutral-900">
                           {resource.title}
                         </span>
-                        <ChevronRight
-                          size={13}
-                          className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900"
+                        <ExternalLink
+                          size={12}
+                          className="shrink-0 text-neutral-400 opacity-70 transition-opacity group-hover:opacity-100 group-hover:text-neutral-900"
                           aria-hidden="true"
                         />
-                      </button>
+                      </a>
                     </li>
                   );
-                }
+                })}
+              </ul>
+            </section>
+          )}
 
-                return (
-                  <li key={`url:${resource.url ?? resource.title}`}>
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center gap-2.5 rounded-md text-[13px] leading-5 text-neutral-900 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                    >
-                      <span
-                        className={`inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[10.5px] font-semibold leading-4 ${badge.className}`}
-                      >
-                        {badge.label}
-                      </span>
-                      <span className="min-w-0 flex-1 underline decoration-neutral-300 underline-offset-2 group-hover:decoration-neutral-900">
-                        {resource.title}
-                      </span>
-                      <ExternalLink
-                        size={12}
-                        className="shrink-0 text-neutral-400 opacity-70 transition-opacity group-hover:opacity-100 group-hover:text-neutral-900"
-                        aria-hidden="true"
-                      />
-                    </a>
+          {/* Chapter reader metadata (for RoadmapCanvas chapters) */}
+          {(typeof topic.chapterNumber === "number" || typeof topic.startPage === "number") && (
+            <section aria-label="Chapter metadata">
+              <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                Source details
+              </h3>
+              <div className="divide-y divide-neutral-100 rounded-[8px] border border-neutral-100 bg-neutral-50/50 text-[12.5px]">
+                {typeof topic.chapterNumber === "number" && (
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-neutral-500">Chapter</span>
+                    <span className="font-medium tabular-nums text-neutral-900">
+                      {topic.chapterNumber}
+                    </span>
+                  </div>
+                )}
+                {typeof topic.startPage === "number" && (
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-neutral-500">Pages</span>
+                    <span className="font-medium tabular-nums text-neutral-900">
+                      p. {topic.startPage}–{topic.endPage ?? topic.startPage}
+                    </span>
+                  </div>
+                )}
+                {typeof topic.estimatedMinutes === "number" && (
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-neutral-500">Read time</span>
+                    <span className="inline-flex items-center gap-1.5 font-medium tabular-nums text-neutral-900">
+                      <BookOpen size={12} className="text-neutral-400" />~{topic.estimatedMinutes}{" "}
+                      min
+                    </span>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* Subtopics list when present */}
+          {topic.subTopics && topic.subTopics.length > 0 && (
+            <section aria-label="Key subtopics">
+              <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                Subtopics ({topic.subTopics.length})
+              </h3>
+              <ul className="space-y-1.5">
+                {topic.subTopics.map((sub) => (
+                  <li
+                    key={sub.id}
+                    className="rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
+                  >
+                    {sub.text}
                   </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-
-        {/* Chapter reader metadata (for RoadmapCanvas chapters) */}
-        {(typeof topic.chapterNumber === "number" || typeof topic.startPage === "number") && (
-          <section aria-label="Chapter metadata">
-            <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Source details
-            </h3>
-            <div className="divide-y divide-neutral-100 rounded-[8px] border border-neutral-100 bg-neutral-50/50 text-[12.5px]">
-              {typeof topic.chapterNumber === "number" && (
-                <div className="flex items-center justify-between px-3 py-2">
-                  <span className="text-neutral-500">Chapter</span>
-                  <span className="font-medium tabular-nums text-neutral-900">
-                    {topic.chapterNumber}
-                  </span>
-                </div>
-              )}
-              {typeof topic.startPage === "number" && (
-                <div className="flex items-center justify-between px-3 py-2">
-                  <span className="text-neutral-500">Pages</span>
-                  <span className="font-medium tabular-nums text-neutral-900">
-                    p. {topic.startPage}–{topic.endPage ?? topic.startPage}
-                  </span>
-                </div>
-              )}
-              {typeof topic.estimatedMinutes === "number" && (
-                <div className="flex items-center justify-between px-3 py-2">
-                  <span className="text-neutral-500">Read time</span>
-                  <span className="inline-flex items-center gap-1.5 font-medium tabular-nums text-neutral-900">
-                    <BookOpen size={12} className="text-neutral-400" />~{topic.estimatedMinutes} min
-                  </span>
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* Subtopics list when present */}
-        {topic.subTopics && topic.subTopics.length > 0 && (
-          <section aria-label="Key subtopics">
-            <h3 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
-              Subtopics ({topic.subTopics.length})
-            </h3>
-            <ul className="space-y-1.5">
-              {topic.subTopics.map((sub) => (
-                <li
-                  key={sub.id}
-                  className="rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
-                >
-                  {sub.text}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
 
       {/* Pinned footer — direct Topic Chat composer */}

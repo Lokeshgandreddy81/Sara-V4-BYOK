@@ -64,8 +64,7 @@ function parseGeminiArgs(args: unknown): {
 
 function parseGeminiJsonResponse(
   data: GeminiJsonResponse,
-  messageCount: number,
-  strictArgs: boolean
+  messageCount: number
 ): SwarmToolTurnResult {
   const parts = data.candidates?.[0]?.content?.parts ?? [];
   const toolCalls: SwarmToolCall[] = parts.flatMap((part, index) => {
@@ -79,16 +78,6 @@ function parseGeminiJsonResponse(
       typeof part.thoughtSignature === "string" && part.thoughtSignature.length > 0
         ? part.thoughtSignature
         : undefined;
-    if (!strictArgs) {
-      return [
-        {
-          id,
-          name: call.name,
-          input: isPlainRecord(call.args) ? call.args : {},
-          ...(thoughtSignature ? { thoughtSignature } : {}),
-        },
-      ];
-    }
     const parsedArgs = parseGeminiArgs(call.args);
     return [
       {
@@ -209,7 +198,7 @@ export function createGeminiSwarmToolTurnAdapter(
       const response = await fetchProvider(url, init, llmParams.allowLocalHttpForTests === true);
       await assertOkResponse(response);
       const data = (await response.json()) as GeminiJsonResponse;
-      return parseGeminiJsonResponse(data, params.messages.length, false);
+      return parseGeminiJsonResponse(data, params.messages.length);
     },
 
     async streamToolTurn(params, onEvent): Promise<SwarmToolTurnResult> {
@@ -219,7 +208,7 @@ export function createGeminiSwarmToolTurnAdapter(
         onEvent,
         fetchResponse: () => fetchProvider(url, init, llmParams.allowLocalHttpForTests === true),
         assertOk: assertOkResponse,
-        parseJsonFallback: (data) => parseGeminiJsonResponse(data, params.messages.length, true),
+        parseJsonFallback: (data) => parseGeminiJsonResponse(data, params.messages.length),
         consumeSse: async (response) => {
           let text = "";
           const toolCalls: SwarmToolCall[] = [];
@@ -404,6 +393,14 @@ function toGeminiContents(messages: SwarmToolTurnMessage[]) {
               response: toGeminiToolResult(block),
             },
           });
+        } else {
+          // Preserve orphaned tool results (e.g., after history compaction/truncation)
+          // as text context instead of silently dropping them.
+          const rawContent =
+            typeof block.content === "string" ? block.content : JSON.stringify(block.content ?? "");
+          parts.push({
+            text: `[Tool result ${block.tool_use_id}]: ${rawContent}`,
+          });
         }
       }
     }
@@ -414,11 +411,7 @@ function toGeminiContents(messages: SwarmToolTurnMessage[]) {
   });
 }
 
-function toGeminiToolResult(block: Record<string, unknown>): {
-  result: string;
-  status: "ok" | "empty" | "failed" | "aborted";
-  evidenceId: string;
-} {
+function toGeminiToolResult(block: Record<string, unknown>): Record<string, unknown> {
   const rawContent =
     typeof block.content === "string" ? block.content : JSON.stringify(block.content ?? "");
   let payload: Record<string, unknown> | null = null;
@@ -431,19 +424,35 @@ function toGeminiToolResult(block: Record<string, unknown>): {
     payload = null;
   }
   const status = payload?.status;
+  const normalizedStatus: "ok" | "empty" | "failed" | "aborted" =
+    status === "ok" || status === "empty" || status === "failed" || status === "aborted"
+      ? status
+      : block.is_error === true
+        ? "failed"
+        : "ok";
+  const resultText =
+    typeof payload?.excerpt === "string"
+      ? payload.excerpt
+      : typeof payload?.result === "string"
+        ? payload.result
+        : rawContent;
+  const evidenceId = typeof payload?.evidenceId === "string" ? payload.evidenceId : "";
+
+  if (!payload) {
+    return { result: resultText, status: normalizedStatus, evidenceId };
+  }
+
+  // Keep evidence-shaped payloads concise while preserving arbitrary structured JSON keys
+  // from non-evidence tools so Gemini does not lose structured tool output fields.
+  const isEvidencePayload =
+    "evidenceId" in payload || "excerpt" in payload || "sourceLabel" in payload;
+  if (isEvidencePayload) {
+    return { result: resultText, status: normalizedStatus, evidenceId };
+  }
   return {
-    result:
-      typeof payload?.excerpt === "string"
-        ? payload.excerpt
-        : typeof payload?.result === "string"
-          ? payload.result
-          : rawContent,
-    status:
-      status === "ok" || status === "empty" || status === "failed" || status === "aborted"
-        ? status
-        : block.is_error === true
-          ? "failed"
-          : "ok",
-    evidenceId: typeof payload?.evidenceId === "string" ? payload.evidenceId : "",
+    ...payload,
+    result: resultText,
+    status: normalizedStatus,
+    evidenceId,
   };
 }

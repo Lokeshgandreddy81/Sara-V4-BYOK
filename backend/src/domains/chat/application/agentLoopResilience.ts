@@ -291,3 +291,73 @@ export async function compactHistoryOnContextOverflow(params: {
   }
   return { history: params.history, recovered: false };
 }
+
+export const DEFAULT_MAX_CONCURRENT_TOOLS = 6;
+
+export interface ToolConcurrencyQueue {
+  readonly limit: number;
+  readonly activeCount: () => number;
+  readonly isQueued: () => boolean;
+  acquire: (signal?: AbortSignal) => Promise<void>;
+  release: () => void;
+  run: <T>(task: () => Promise<T>, signal?: AbortSignal) => Promise<T>;
+}
+
+/**
+ * Shared bounded concurrency queue for tool execution across both `providerToolLoop`
+ * and `swarmToolSession`, supporting abort-aware slot acquisition.
+ */
+export function createToolConcurrencyQueue(maxConcurrentTools?: number): ToolConcurrencyQueue {
+  const limit =
+    typeof maxConcurrentTools === "number" &&
+    Number.isFinite(maxConcurrentTools) &&
+    maxConcurrentTools >= 1
+      ? Math.floor(maxConcurrentTools)
+      : DEFAULT_MAX_CONCURRENT_TOOLS;
+  let active = 0;
+  const waiters: Array<() => void> = [];
+
+  const acquire = async (signal?: AbortSignal): Promise<void> => {
+    while (active >= limit) {
+      if (signal?.aborted) throw toAbortError(signal);
+      await new Promise<void>((resolve, reject) => {
+        const onWake = () => {
+          signal?.removeEventListener("abort", onAbort);
+          resolve();
+        };
+        const onAbort = () => {
+          const idx = waiters.indexOf(onWake);
+          if (idx >= 0) waiters.splice(idx, 1);
+          reject(toAbortError(signal));
+        };
+        waiters.push(onWake);
+        signal?.addEventListener("abort", onAbort, { once: true });
+      });
+    }
+    active += 1;
+  };
+
+  const release = (): void => {
+    active = Math.max(0, active - 1);
+    const next = waiters.shift();
+    if (next) next();
+  };
+
+  const run = async <T>(task: () => Promise<T>, signal?: AbortSignal): Promise<T> => {
+    await acquire(signal);
+    try {
+      return await task();
+    } finally {
+      release();
+    }
+  };
+
+  return {
+    limit,
+    activeCount: () => active,
+    isQueued: () => active >= limit || waiters.length > 0,
+    acquire,
+    release,
+    run,
+  };
+}

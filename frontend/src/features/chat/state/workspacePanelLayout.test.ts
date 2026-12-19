@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
 import { describe, it } from "node:test";
 import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
-import { resolveWorkspaceRoadmapPayload } from "../../roadmaps/publicApi";
 import { resolveWorkspaceBenchmarkBoardPayload } from "../../benchmarks/publicApi";
 import { parseChatModeMetadata, pickChatModeMetadata } from "./modeMetadata";
 import {
@@ -15,6 +15,17 @@ import {
   readPersistedWorkspacePanelWidth,
   resolveLatestWorkspacePanelMessage,
 } from "./workspacePanelLayout";
+
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.endsWith("katex/dist/katex.min.css")) {
+      return { format: "module", source: "export default {};", shortCircuit: true };
+    }
+    return nextLoad(url, context);
+  },
+});
+
+const { resolveWorkspaceRoadmapPayload } = await import("../../roadmaps/publicApi.js");
 
 describe("workspacePanelLayout", () => {
   it("clamps split-pane width between 320px and 65% of viewport width", () => {

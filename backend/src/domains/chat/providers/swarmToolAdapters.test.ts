@@ -659,3 +659,44 @@ test("sub-agents get a note in place of image data", () => {
   const plain = [{ role: "user" as const, content: "Hi" }];
   assert.deepEqual(withoutImageData(plain), plain);
 });
+
+test("Gemini swarm adapter flags malformed non-streaming functionCall args as invalid_arguments", async (context) => {
+  context.mock.method(globalThis, "fetch", async () => {
+    return new Response(
+      JSON.stringify({
+        candidates: [
+          {
+            content: {
+              parts: [
+                { functionCall: { id: "bad-arr", name: "read_file", args: ["a"] } },
+                { functionCall: { id: "bad-json", name: "read_file", args: "{" } },
+                { functionCall: { id: "empty-ok", name: "list_files" } },
+              ],
+            },
+            finishReason: "STOP",
+          },
+        ],
+      }),
+      { headers: { "Content-Type": "application/json" } }
+    );
+  });
+
+  const adapter = createGeminiSwarmToolTurnAdapter({
+    modelId: "gemini-3.8-flash",
+    injectedApiKey: "fixture-google-key",
+    injectedBaseUrl: "https://1.1.1.1/v1beta",
+  });
+  assert.ok(adapter);
+  const result = await adapter.runToolTurn({
+    messages: [{ role: "user", content: "Inspect files." }],
+    systemPrompt: "Use tools.",
+    tools: [tool],
+    signal: new AbortController().signal,
+  });
+
+  assert.deepEqual(result.toolCalls, [
+    { id: "bad-arr", name: "read_file", input: {}, inputError: "invalid_arguments" },
+    { id: "bad-json", name: "read_file", input: {}, inputError: "invalid_arguments" },
+    { id: "empty-ok", name: "list_files", input: {} },
+  ]);
+});

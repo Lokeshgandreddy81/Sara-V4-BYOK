@@ -791,6 +791,41 @@ test("knowledge grounding lookup tools are classified as read_only and auto-allo
       await coordinator.evaluateToolCall("lookup_benchmark_data", { query: "Claude" }),
       { decision: "allow" }
     );
+    assert.deepEqual(await coordinator.evaluateToolCall("memory_search", { query: "postgres" }), {
+      decision: "allow",
+    });
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("search_project_knowledge", { query: "architecture" }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(await coordinator.evaluateToolCall("list_plugin_workflows", {}), {
+      decision: "allow",
+    });
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("run_plugin_workflow", {
+        pluginId: "web-research",
+        target: "React 19",
+      }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("run_custom_workflow", {
+        workflowId: "wf-1",
+        target: "Release notes",
+      }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("compare_roadmaps", { leftId: "a", rightId: "b" }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(
+      await coordinator.evaluateToolCall("memory_save", { content: "Prefer concise diffs." }),
+      { decision: "allow" }
+    );
+    assert.deepEqual(await coordinator.evaluateToolCall("memory_delete", { id: "mem_1" }), {
+      decision: "allow",
+    });
   } finally {
     coordinator.dispose();
   }

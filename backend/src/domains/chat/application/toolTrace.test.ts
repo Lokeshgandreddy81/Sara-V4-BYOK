@@ -64,6 +64,10 @@ test("start traces work before the input is known and skip tools without a spec"
     describeToolStart("mcp_jira_create_issue", { title: "Login fails" }),
     'Connector (connector) -> Calling jira_create_issue "Login fails"'
   );
+  assert.equal(
+    describeToolStart("mcp__jira__create_issue", { title: "Login fails" }),
+    'Connector (connector) -> Calling jira__create_issue "Login fails"'
+  );
 });
 
 test("knowledge result traces are the tool's own lookup path, unchanged", () => {

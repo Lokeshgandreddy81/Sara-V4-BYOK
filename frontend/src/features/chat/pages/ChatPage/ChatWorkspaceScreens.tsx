@@ -58,6 +58,7 @@ export interface ChatWorkspaceScreensProps {
   onSelectView: (view: "chat") => void;
   onRestoreConversation: (id: string) => Promise<boolean>;
   onOpenArchivedConversation: (id: string) => Promise<boolean>;
+  onOpenConversation?: (id: string) => void;
   onNavigateToChat: (prompt?: string) => void;
   onCloseScheduledTasks: () => void;
   onOpenProviders: () => void;
@@ -87,6 +88,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onSelectView,
   onRestoreConversation,
   onOpenArchivedConversation,
+  onOpenConversation,
   onNavigateToChat,
   onCloseScheduledTasks,
   onOpenProviders,
@@ -172,7 +174,10 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
           name="Customize"
           fallback={<ChatScreenLoading name="Customize" />}
         >
-          <CustomizeScreen initialCategory={customizeInitialCategory} />
+          <CustomizeScreen
+            initialCategory={customizeInitialCategory}
+            {...(onOpenConversation ? { onOpenConversation } : {})}
+          />
         </PageRoute>
       );
       break;

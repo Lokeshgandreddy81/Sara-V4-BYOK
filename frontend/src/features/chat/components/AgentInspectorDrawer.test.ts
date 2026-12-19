@@ -425,8 +425,8 @@ test("recent activity deduplicates events, caps at 12, and uses a compact status
     })
   );
 
-  assert.match(markup, /Recent activity/);
-  assert.doesNotMatch(markup, /rounded-full border/);
+  assert.match(markup, /Live execution/);
+  assert.match(markup, /15 actions/);
   assert.doesNotMatch(markup, /OTHER_AGENT_ONLY_EVENT/);
   // Older events stay reachable on a separate page.
   assert.match(markup, /aria-label="Agent activity pages"/);
@@ -438,8 +438,8 @@ test("recent activity deduplicates events, caps at 12, and uses a compact status
   assert.match(markup, />Tool14</);
   assert.match(markup, />Write Patch</);
   assert.match(markup, /Permission denied/);
-  assert.match(markup, />Done</);
-  assert.match(markup, />failed</);
+  assert.match(markup, /aria-label="Activity Done"/);
+  assert.match(markup, /aria-label="Activity Failed"/);
   assert.match(markup, /18ms/);
   assert.match(markup, /tabular-nums/);
 });

@@ -166,6 +166,9 @@ export function connectorToolTraceSpec(origin: { server: string; tool: string })
 function specFor(toolName: string, registry: ToolTraceRegistry | undefined): ToolTraceSpec | null {
   const spec = registry?.get(toolName);
   if (spec) return spec;
+  if (toolName.startsWith("mcp__")) {
+    return connectorToolTraceSpec({ server: "connector", tool: toolName.slice(5) });
+  }
   if (toolName.startsWith(MCP_TOOL_PREFIX)) {
     // An MCP tool the registry was not told about: the server is not recoverable from the
     // sanitized name, so name the operation only.

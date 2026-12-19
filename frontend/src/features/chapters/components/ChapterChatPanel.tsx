@@ -1475,7 +1475,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                   className={`mt-4 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] ${sourceError ? "border border-amber-500/30 bg-amber-500/10 text-amber-500" : "border border-[var(--border-weak,rgba(128,128,128,0.18))] bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#71717a)]"}`}
                 >
                   {isExtracting && !sourceError && (
-                    <LoaderCircle size={13} className="animate-spin text-[var(--text-weak,#71717a)]" />
+                    <LoaderCircle
+                      size={13}
+                      className="animate-spin text-[var(--text-weak,#71717a)]"
+                    />
                   )}
                   {sourceError ||
                     (isDocumentScope ? "Preparing document text…" : "Preparing chapter text…")}
@@ -1485,7 +1488,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 !isExtracting &&
                 !source.pages.some((page) => page.text.trim()) &&
                 !supportsVision && (
-                  <p role="status" className="mt-4 max-w-sm text-center text-xs text-[var(--text-weak,#71717a)]">
+                  <p
+                    role="status"
+                    className="mt-4 max-w-sm text-center text-xs text-[var(--text-weak,#71717a)]"
+                  >
                     This scan needs a model with image support. Select a vision-capable model to ask
                     about it.
                   </p>

@@ -710,3 +710,228 @@ test("ScheduledTaskInputSchema requires customModel and customProvider for custo
     true
   );
 });
+
+test("ScheduledTaskService runs as autonomous unattended agent with run-to-run history, web search, MCP connectors, and plugins", async () => {
+  let capturedPayload: ChatRequest | undefined;
+  let capturedOptions: ProcessChatOptions | undefined;
+
+  const mockTasksRepo = {
+    enqueueDueRuns: () => 1,
+    claimNextRun: () => ({
+      id: "run-auto-1",
+      taskId: "task-auto-1",
+      userId: "user-auto",
+      trigger: "scheduled" as const,
+      status: "running" as const,
+      scheduledFor: Date.now(),
+      createdAt: Date.now(),
+      startedAt: Date.now(),
+      finishedAt: null,
+      output: null,
+      error: null,
+      modelUsed: null,
+      providerUsed: null,
+      conversationId: "conv-existing",
+    }),
+    getForExecution: (): MockTask => ({
+      id: "task-auto-1",
+      userId: "user-auto",
+      title: "Morning AI Briefing",
+      prompt: "Check overnight updates since yesterday's briefing",
+      icon: "🛰️",
+      frequency: "daily",
+      time: "08:00",
+      timezone: "UTC",
+      isActive: true,
+      model: "claude-opus-5.5",
+      effort: "Medium",
+      notifications: "Important updates",
+      startInNewChat: false,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      lastRunAt: null,
+      nextRunAt: null,
+      conversationId: "conv-existing",
+    }),
+    setConversationId: () => {},
+    finishRun: () => {},
+  } as unknown as TaskRepositoryDouble;
+
+  const mockConversationsRepo = {
+    get: async (_userId: string, convId: string) => ({
+      id: convId,
+      messages: [
+        { role: "user", content: "Yesterday's prompt" },
+        { role: "assistant", content: "Yesterday's briefing highlighted Release 2.1." },
+      ],
+    }),
+    create: () => ({ id: "conv-should-not-create" }),
+    appendMessage: () => {},
+  } as unknown as ConversationRepositoryDouble;
+
+  const mockWebSearchFn = async () => [];
+  const mockLoadConnectors = async () => ({
+    webSearchFn: mockWebSearchFn,
+    mcpServers: [{ name: "github", url: "https://mcp.example.com/github" }],
+    installedPluginIds: ["deep-research"],
+    pluginInstructions: "Follow deep-research protocol.",
+  });
+
+  const service = new ScheduledTaskService(
+    mockTasksRepo,
+    mockConversationsRepo,
+    (async (payload: ChatRequest, options?: ProcessChatOptions) => {
+      capturedPayload = payload;
+      capturedOptions = options;
+      return {
+        content: "Today's delta briefing",
+        modelUsed: "claude-opus-5.5",
+        providerUsed: "anthropic" as const,
+      };
+    }) as unknown as GeneratorDouble,
+    (() => ({ apiKey: "sk-ant-valid-key" })) as unknown as CredentialLoaderDouble,
+    (async () => undefined) as ConstructorParameters<typeof ScheduledTaskService>[4],
+    mockLoadConnectors as unknown as ConstructorParameters<typeof ScheduledTaskService>[5]
+  );
+
+  assert.equal(await service.executeNext(), true);
+  assert.equal(capturedPayload?.conversationId, "conv-existing");
+  assert.equal(capturedPayload?.messages.length, 3);
+  assert.equal(capturedPayload?.messages[0]?.content, "Yesterday's prompt");
+  assert.equal(
+    capturedPayload?.messages[1]?.content,
+    "Yesterday's briefing highlighted Release 2.1."
+  );
+  assert.equal(
+    capturedPayload?.messages[2]?.content,
+    "Check overnight updates since yesterday's briefing"
+  );
+  assert.equal(capturedOptions?.userId, "user-auto");
+  assert.equal(capturedOptions?.unattendedReadOnly, true);
+  assert.equal(capturedOptions?.webSearchFn, mockWebSearchFn);
+  assert.equal(capturedOptions?.mcpServers?.length, 1);
+  assert.deepEqual(capturedOptions?.installedPluginIds, ["deep-research"]);
+  assert.equal(capturedOptions?.pluginInstructions, "Follow deep-research protocol.");
+});
+
+test("isReadOnlyMcpToolName permits read tools and blocks mutating tools for unattended runs", async () => {
+  const { isReadOnlyMcpToolName } = await import("../../chat/application/chat.service.js");
+  assert.equal(isReadOnlyMcpToolName("github_list_issues"), true);
+  assert.equal(isReadOnlyMcpToolName("slack_search_messages"), true);
+  assert.equal(isReadOnlyMcpToolName("gmail_get_thread"), true);
+  assert.equal(isReadOnlyMcpToolName("gmail_send_message"), false);
+  assert.equal(isReadOnlyMcpToolName("github_create_issue"), false);
+  assert.equal(isReadOnlyMcpToolName("linear_delete_issue"), false);
+  assert.equal(isReadOnlyMcpToolName("slack_post_message"), false);
+});
+
+test("ScheduledTaskService executes bound custom workflow without requiring a provider API key", async () => {
+  const { CustomWorkflowRepository } =
+    await import("../../chat/repositories/customWorkflowRepository.js");
+  const { WorkflowRunRepository } =
+    await import("../../chat/repositories/workflowRunRepository.js");
+  const wfRepo = new CustomWorkflowRepository();
+  const wf = await wfRepo.create("user-w9-sched", {
+    name: "Daily Status Digest",
+    description: "Synthesizes a recurring status brief.",
+    steps: [
+      {
+        id: "step-1",
+        kind: "synthesize",
+        title: "Compile digest",
+        queryTemplate: "Daily brief for {{target}}",
+      },
+    ],
+  });
+
+  const task: MockTask & { customWorkflowId: string; customWorkflowTarget: string } = {
+    id: "task-wf-1",
+    userId: "user-w9-sched",
+    title: "Daily Status Digest",
+    prompt: "Run daily digest",
+    icon: "⚡",
+    frequency: "daily",
+    time: "09:00",
+    timezone: "UTC",
+    isActive: true,
+    model: "claude-opus-5.5",
+    effort: "Medium",
+    notifications: "Failed runs only",
+    startInNewChat: false,
+    customWorkflowId: wf.id,
+    customWorkflowTarget: "Sara V4 Release",
+    createdAt: Date.now() - 10_000,
+    updatedAt: Date.now() - 10_000,
+    lastRunAt: null,
+    nextRunAt: Date.now() - 1_000,
+  };
+  const run = {
+    id: "run-wf-1",
+    taskId: task.id,
+    userId: task.userId,
+    trigger: "scheduled" as const,
+    status: "running" as const,
+    scheduledFor: Date.now() - 1_000,
+    startedAt: Date.now(),
+    finishedAt: null,
+    conversationId: null,
+    output: null,
+    error: null,
+    modelUsed: null,
+    providerUsed: null,
+    createdAt: Date.now(),
+  };
+
+  let finishedInput: Record<string, unknown> | null = null;
+  let claimed = false;
+  const mockTasksRepo = {
+    enqueueDueRuns: () => 1,
+    claimNextRun: () => {
+      if (claimed) return null;
+      claimed = true;
+      return run;
+    },
+    getForExecution: () => task,
+    setConversationId: () => {},
+    finishRun: (input: Record<string, unknown>) => {
+      finishedInput = input;
+    },
+  } as unknown as TaskRepositoryDouble;
+
+  const mockConversationsRepo = {
+    get: async () => null,
+    save: async () => undefined,
+  } as unknown as ConversationRepositoryDouble;
+
+  const service = new ScheduledTaskService(
+    mockTasksRepo,
+    mockConversationsRepo,
+    (async () => {
+      throw new Error("Should not call chat generator when customWorkflowId is bound");
+    }) as unknown as GeneratorDouble,
+    (() => null) as unknown as CredentialLoaderDouble,
+    (async () => undefined) as ConstructorParameters<typeof ScheduledTaskService>[4],
+    (async () => ({})) as unknown as ConstructorParameters<typeof ScheduledTaskService>[5]
+  );
+
+  try {
+    assert.equal(await service.executeNext(), true);
+    assert.equal(finishedInput?.["status"], "succeeded");
+    assert.equal(finishedInput?.["modelUsed"], "custom-workflow");
+    assert.equal(finishedInput?.["providerUsed"], "workflow");
+    const renderedOutput = String(finishedInput?.["output"] ?? "");
+    assert.match(renderedOutput, /Daily Status Digest/);
+    assert.match(renderedOutput, /Compile digest/);
+    assert.match(renderedOutput, /Ready to synthesize response following Daily Status Digest/);
+    assert.doesNotMatch(renderedOutput, /_No output_/);
+
+    const runRepo = new WorkflowRunRepository();
+    const loggedRuns = await runRepo.listRuns("user-w9-sched", { limit: 5 });
+    assert.ok(
+      loggedRuns.some((r) => r.workflowId === wf.id && r.trigger === "scheduled"),
+      "Expected scheduled workflow run to be logged in WorkflowRunRepository"
+    );
+  } finally {
+    await wfRepo.delete("user-w9-sched", wf.id);
+  }
+});

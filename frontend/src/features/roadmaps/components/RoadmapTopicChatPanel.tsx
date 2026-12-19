@@ -3,8 +3,7 @@ import { ArrowUp, RotateCcw, Square } from "lucide-react";
 import { getChatModels } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { AssistantResponse } from "../../chat/components/AssistantResponse";
-import { ThinkingProgressIndicator } from "../../chat/components/ThinkingProgressIndicator";
+import { AssistantResponse, ThinkingProgressIndicator } from "../../chat/publicApi";
 import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
 import type { RoadmapNodeGuide } from "../data/nodeGuides";
 import type { RoadmapTopicDescriptor } from "../services/roadmapProgressStore";
@@ -128,7 +127,10 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
             </div>
           </div>
         ) : (
-          <div key={msg.id} className="min-w-0 space-y-2 text-[13.5px] leading-6 text-[var(--text-strong,#161616)]">
+          <div
+            key={msg.id}
+            className="min-w-0 space-y-2 text-[13.5px] leading-6 text-[var(--text-strong,#161616)]"
+          >
             {msg.isStreaming && !msg.content && (
               <ThinkingProgressIndicator
                 progress={{ mode: "status", summary: `Thinking about ${topicTitle}` }}
@@ -137,10 +139,7 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
               />
             )}
             {msg.content ? (
-              <AssistantResponse
-                content={msg.content}
-                isStreaming={Boolean(msg.isStreaming)}
-              />
+              <AssistantResponse content={msg.content} isStreaming={Boolean(msg.isStreaming)} />
             ) : null}
             {msg.error ? (
               <p className="rounded-[10px] bg-red-500/10 px-3 py-2 text-[12px] text-red-500">

@@ -14,6 +14,7 @@ import {
   getVaultRecord,
   saveVaultRecord,
 } from "./credentialVault.js";
+import { createUserWebSearchFn, type UserWebSearchFn } from "./webSearchClient.js";
 
 /**
  * Per-user connector secrets (search API key, MCP tokens and OAuth grants) and installed
@@ -209,9 +210,9 @@ function pluginGapLine(plugin: CatalogPlugin, state: PluginConnectionState): str
 
 /**
  * The system-prompt section for the user's installed plugins, or undefined when none are
- * installed. Plugins are catalog text only: guidance, never code. With the user's connection
- * state, each workflow also says which of its connectors are missing, so Sara can offer them in
- * the chat (suggest_connector) instead of failing quietly.
+ * installed. Installed plugins provide both workflow guidance and executable multi-step
+ * workflows via `run_plugin_workflow`. With the user's connection state, each workflow also
+ * says which of its connectors are missing, so Sara can offer them in the chat.
  */
 export function buildPluginInstructions(
   ids: readonly string[],
@@ -228,7 +229,7 @@ export function buildPluginInstructions(
   const offer = state
     ? " When a request needs a workflow's connector that is listed as not connected and the suggest_connector tool is in this turn, call it with that connector's id so the user can connect it right in the chat."
     : "";
-  return `## Installed plugins\nThe user installed these workflows. Follow them when they apply; they never override safety rules or the user's direct instructions. A workflow's connector tools are not available in every turn (scheduled runs and temporary chats have none, and in Teamwork only the specialists given them do): when the tools a workflow needs are not in this turn, say so plainly and never present data as looked up when it was not.${offer}\n\n${sections.join("\n\n")}`;
+  return `## Installed plugins\nThe user installed these executable workflow plugins. When \`run_plugin_workflow\` is available, invoke it to execute a plugin's structured multi-step workflow (project/memory retrieval, web search, and connected MCP lookups). Follow their guidance when it applies; they never override safety rules or the user's direct instructions. When a workflow's connector tools are not in this turn, say so plainly and never present data as looked up when it was not.${offer}\n\n${sections.join("\n\n")}`;
 }
 
 /** Installed-plugin guidance for a user; an unreadable record counts as none. */
@@ -265,6 +266,60 @@ export async function getUserConnectorStatus(userId: string): Promise<UserConnec
       ...(server.catalogId ? { catalogId: server.catalogId } : {}),
       ...(server.oauth?.invalid ? { needsReconnect: true } : {}),
     })),
+  };
+}
+
+/**
+ * Resolves the user's web search connector, valid MCP servers, and installed plugins
+ * for unattended scheduled background agent runs (enforced read-only by chat.service).
+ */
+export async function resolveScheduledUserConnectors(userId: string): Promise<{
+  webSearchFn?: UserWebSearchFn;
+  mcpServers: Array<{ name: string; url: string; bearerToken?: string }>;
+  installedPluginIds: string[];
+  pluginInstructions?: string;
+}> {
+  const [webSearch, storedServers, pluginIds] = await Promise.all([
+    getWebSearchConnector(userId).catch(unreadableAsMissing),
+    getUserMcpServers(userId).catch(unreadableAsMissing),
+    getInstalledPlugins(userId).catch(unreadableAsMissing),
+  ]);
+
+  const usableServers: Array<{ name: string; url: string; bearerToken?: string }> = [];
+  for (const server of storedServers ?? []) {
+    if (server.oauth) {
+      if (!server.oauth.invalid && server.oauth.accessToken) {
+        usableServers.push({
+          name: server.name,
+          url: server.url,
+          bearerToken: server.oauth.accessToken,
+        });
+      }
+    } else {
+      usableServers.push({
+        name: server.name,
+        url: server.url,
+        ...(server.bearerToken ? { bearerToken: server.bearerToken } : {}),
+      });
+    }
+  }
+
+  const activePluginIds = pluginIds ?? [];
+  const connectedIds = (storedServers ?? [])
+    .map((s) => s.catalogId)
+    .filter((id): id is string => Boolean(id));
+  const pluginInstructions = buildPluginInstructions(activePluginIds, {
+    connectedIds,
+    webSearch: Boolean(webSearch),
+  });
+
+  return {
+    ...(webSearch
+      ? { webSearchFn: createUserWebSearchFn(webSearch.service, webSearch.apiKey) }
+      : {}),
+    mcpServers: usableServers,
+    installedPluginIds: activePluginIds,
+    ...(pluginInstructions ? { pluginInstructions } : {}),
   };
 }
 

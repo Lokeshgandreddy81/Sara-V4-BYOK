@@ -1,6 +1,3 @@
-import { GlobalWorkerOptions, getDocument } from "pdfjs-dist";
-import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-
 const MAX_PDF_BYTES = 5_000_000;
 const MAX_EXTRACTED_CHARACTERS = 200_000;
 const MAX_PAGES = 50;
@@ -17,7 +14,11 @@ export async function extractPdfText(file: File): Promise<ExtractedPdfText> {
     throw new Error("PDFs must be 5 MB or smaller.");
   }
 
-  GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+  const [{ GlobalWorkerOptions, getDocument }, worker] = await Promise.all([
+    import("pdfjs-dist"),
+    import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
+  ]);
+  GlobalWorkerOptions.workerSrc = worker.default;
   const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const pageLimit = Math.min(pdf.numPages, MAX_PAGES);
   const pages: string[] = [];

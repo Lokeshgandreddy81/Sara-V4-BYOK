@@ -115,8 +115,20 @@ function parseAnthropicJsonResponse(data: AnthropicJsonResponse): SwarmToolTurnR
     ) {
       return [];
     }
-    const input = isPlainRecord(block.input) ? block.input : {};
-    return [{ id: block.id, name: block.name, input }];
+    const parsedArgs =
+      block.input === undefined
+        ? { input: {} }
+        : isPlainRecord(block.input)
+          ? { input: block.input }
+          : { input: {}, inputError: "invalid_arguments" as const };
+    return [
+      {
+        id: block.id,
+        name: block.name,
+        input: parsedArgs.input,
+        ...(parsedArgs.inputError ? { inputError: parsedArgs.inputError } : {}),
+      },
+    ];
   });
   const usage = normalizeSwarmUsage(
     data.usage?.input_tokens,
@@ -159,6 +171,7 @@ export function createAnthropicSwarmToolTurnAdapter(
   if (
     provider !== "anthropic" ||
     PROVIDER_CATALOG[provider]?.supportsSwarmTools !== true ||
+    (llmParams.modelId !== "custom-model" && modelMeta.supportsTools !== true) ||
     !isValidApiKey(llmParams.injectedApiKey)
   )
     return null;

@@ -119,6 +119,8 @@ function fromApiTask(task: ScheduledTaskRecord): ScheduledTask {
     ...(task.customModel ? { customModel: task.customModel } : {}),
     ...(task.customProvider ? { customProvider: task.customProvider } : {}),
     effort: task.effort,
+    ...(task.customWorkflowId ? { customWorkflowId: task.customWorkflowId } : {}),
+    ...(task.customWorkflowTarget ? { customWorkflowTarget: task.customWorkflowTarget } : {}),
   };
 }
 
@@ -144,6 +146,8 @@ function toApiTask(task: ScheduledTask): ScheduledTaskInput {
     notifications: task.notifications || "Important updates",
     startInNewChat: task.startInNewChat || false,
     ...(task.apiKey ? { apiKey: task.apiKey } : {}),
+    ...(task.customWorkflowId ? { customWorkflowId: task.customWorkflowId } : {}),
+    ...(task.customWorkflowTarget ? { customWorkflowTarget: task.customWorkflowTarget } : {}),
   };
 }
 

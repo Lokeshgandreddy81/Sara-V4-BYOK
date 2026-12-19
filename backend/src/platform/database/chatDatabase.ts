@@ -99,6 +99,102 @@ CREATE TABLE IF NOT EXISTS user_profiles (
   updated_at INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS user_memories (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'general' CHECK(category IN ('preference', 'fact', 'project', 'workflow', 'general')),
+  content TEXT NOT NULL,
+  tags_json TEXT NOT NULL DEFAULT '[]',
+  source_conversation_id TEXT,
+  is_pinned INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL DEFAULT 'manual',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_user_memories_user_updated
+  ON user_memories(user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS user_memory_settings (
+  user_id TEXT PRIMARY KEY,
+  auto_capture_enabled INTEGER NOT NULL DEFAULT 1,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_memory_trash (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  category TEXT NOT NULL,
+  content TEXT NOT NULL,
+  tags_json TEXT NOT NULL DEFAULT '[]',
+  is_pinned INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL DEFAULT 'manual',
+  source_conversation_id TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_user_memory_trash_user_deleted
+  ON user_memory_trash(user_id, deleted_at DESC);
+
+CREATE TABLE IF NOT EXISTS usage_events (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'chat' CHECK(source IN ('chat', 'scheduled', 'plugin')),
+  model_id TEXT NOT NULL,
+  provider_id TEXT NOT NULL,
+  input_tokens INTEGER NOT NULL DEFAULT 0,
+  output_tokens INTEGER NOT NULL DEFAULT 0,
+  estimated_cost_usd REAL NOT NULL DEFAULT 0,
+  conversation_id TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_usage_events_user_created
+  ON usage_events(user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS user_spend_budgets (
+  user_id TEXT PRIMARY KEY,
+  monthly_budget_usd REAL NOT NULL DEFAULT 25.0,
+  alert_threshold_pct INTEGER NOT NULL DEFAULT 80,
+  hard_cap_enabled INTEGER NOT NULL DEFAULT 0,
+  auto_downgrade_enabled INTEGER NOT NULL DEFAULT 0,
+  fallback_model_id TEXT,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_custom_workflows (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  steps_json TEXT NOT NULL,
+  read_only INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_user_custom_workflows_user_updated
+  ON user_custom_workflows(user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS workflow_runs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('plugin', 'custom')),
+  plugin_id TEXT,
+  workflow_id TEXT NOT NULL,
+  workflow_name TEXT NOT NULL,
+  trigger TEXT NOT NULL DEFAULT 'manual' CHECK(trigger IN ('manual', 'chat', 'scheduled')),
+  target TEXT NOT NULL,
+  focus TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL CHECK(status IN ('completed', 'partial', 'error')),
+  steps_completed INTEGER NOT NULL DEFAULT 0,
+  steps_total INTEGER NOT NULL DEFAULT 0,
+  duration_ms INTEGER NOT NULL DEFAULT 0,
+  steps_json TEXT NOT NULL DEFAULT '[]',
+  error TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_workflow_runs_user_created
+  ON workflow_runs(user_id, created_at DESC);
+
 CREATE TABLE IF NOT EXISTS team_presets (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
@@ -283,6 +379,8 @@ CREATE TABLE IF NOT EXISTS scheduled_tasks (
   notifications TEXT NOT NULL CHECK(notifications IN ('Important updates', 'Failed runs only')),
   start_in_new_chat INTEGER NOT NULL DEFAULT 0,
   conversation_id TEXT REFERENCES conversations(id) ON DELETE SET NULL,
+  custom_workflow_id TEXT,
+  custom_workflow_target TEXT,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
   last_run_at INTEGER,
@@ -503,6 +601,45 @@ function migrateChatDatabase(database: ChatDatabase): void {
   }
   if (taskColumns.size > 0 && !taskColumns.has("custom_provider")) {
     database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_provider TEXT");
+  }
+  if (taskColumns.size > 0 && !taskColumns.has("custom_workflow_id")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_workflow_id TEXT");
+  }
+  if (taskColumns.size > 0 && !taskColumns.has("custom_workflow_target")) {
+    database.exec("ALTER TABLE scheduled_tasks ADD COLUMN custom_workflow_target TEXT");
+  }
+  const memoryColumns = new Set(
+    (database.pragma("table_info(user_memories)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (memoryColumns.size > 0) {
+    if (!memoryColumns.has("is_pinned")) {
+      database.exec("ALTER TABLE user_memories ADD COLUMN is_pinned INTEGER NOT NULL DEFAULT 0");
+    }
+    if (!memoryColumns.has("source")) {
+      database.exec("ALTER TABLE user_memories ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'");
+    }
+  }
+  const budgetColumns = new Set(
+    (database.pragma("table_info(user_spend_budgets)") as Array<{ name: string }>).map(
+      (column) => column.name
+    )
+  );
+  if (budgetColumns.size > 0) {
+    if (!budgetColumns.has("hard_cap_enabled")) {
+      database.exec(
+        "ALTER TABLE user_spend_budgets ADD COLUMN hard_cap_enabled INTEGER NOT NULL DEFAULT 0"
+      );
+    }
+    if (!budgetColumns.has("auto_downgrade_enabled")) {
+      database.exec(
+        "ALTER TABLE user_spend_budgets ADD COLUMN auto_downgrade_enabled INTEGER NOT NULL DEFAULT 0"
+      );
+    }
+    if (!budgetColumns.has("fallback_model_id")) {
+      database.exec("ALTER TABLE user_spend_budgets ADD COLUMN fallback_model_id TEXT");
+    }
   }
   const runColumns = database.pragma("table_info(scheduled_task_runs)") as Array<{ name: string }>;
   const runColumnNames = new Set(runColumns.map((column) => column.name));

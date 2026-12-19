@@ -28,12 +28,14 @@ function formatExcerptText(raw: string): string {
   const paragraphs = normalized.split(/\n{2,}/);
   return paragraphs
     .map((paragraph) => {
-      const lines = paragraph.split("\n").map((line) => line.trim()).filter(Boolean);
+      const lines = paragraph
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
       if (lines.length <= 1) return lines[0] ?? "";
       const looksStructured = lines.some(
         (line) =>
-          /^(\{|\[|"|[-*•]|\d+[.)]|ROLE\b|PERSONA\b|Output:)/i.test(line) ||
-          line.endsWith(":")
+          /^(\{|\[|"|[-*•]|\d+[.)]|ROLE\b|PERSONA\b|Output:)/i.test(line) || line.endsWith(":")
       );
       return looksStructured ? lines.join("\n") : lines.join(" ");
     })
@@ -218,9 +220,7 @@ export function ChapterChatSources({ message, onOpenCitation }: ChapterChatSourc
                     className="min-w-0 rounded-lg border border-[var(--border-weak,rgba(128,128,128,0.16))] bg-[var(--surface-base,#ffffff)]/80 p-2.5"
                   >
                     <figcaption className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-medium text-[var(--text-weak,#71717a)]">
-                      <span className="truncate">
-                        {citation.sourceName || "Document excerpt"}
-                      </span>
+                      <span className="truncate">{citation.sourceName || "Document excerpt"}</span>
                       {citation.pageNumber !== undefined ? (
                         <button
                           type="button"

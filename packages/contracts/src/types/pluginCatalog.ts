@@ -1,8 +1,7 @@
 /**
- * Plugins bundle a workflow (instructions Sara follows in every chat turn while the plugin is
- * installed) with the connectors that workflow uses, in the spirit of Codex plugins. Plugins
- * never run code: they are curated text plus references to connectors the user connects with
- * their own credentials.
+ * Plugins bundle executable multi-step workflows (run via `run_plugin_workflow`) and workflow
+ * guidance with the connectors that workflow uses. Every executable step runs strictly through
+ * the user's own connected tools, web search key, and local BM25 knowledge store.
  */
 
 export const PLUGIN_CATEGORIES = [
@@ -14,6 +13,23 @@ export const PLUGIN_CATEGORIES = [
 ] as const;
 
 export type PluginCategory = (typeof PLUGIN_CATEGORIES)[number];
+
+export interface PluginWorkflowStep {
+  id: string;
+  title: string;
+  kind: "web_search" | "knowledge_search" | "connector_tool" | "synthesize";
+  connectorIds?: readonly string[];
+  queryTemplate: string;
+  readOnly: boolean;
+}
+
+export interface PluginWorkflowAction {
+  id: string;
+  name: string;
+  description: string;
+  readOnly: boolean;
+  steps: readonly PluginWorkflowStep[];
+}
 
 export interface CatalogPlugin {
   id: string;
@@ -32,6 +48,8 @@ export interface CatalogPlugin {
   /** True when the workflow relies on the user's web search connector. */
   usesWebSearch?: boolean;
   starterPrompts: readonly string[];
+  /** Executable workflow actions exposed as structured tools when the plugin is installed. */
+  workflows?: readonly PluginWorkflowAction[];
 }
 
 /** At most this many plugins may be installed, so their guidance stays a small prompt share. */

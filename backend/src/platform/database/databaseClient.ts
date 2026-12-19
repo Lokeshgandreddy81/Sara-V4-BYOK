@@ -144,6 +144,7 @@ function createPostgresClient(): DatabaseClient {
 }
 
 let client: DatabaseClient | undefined;
+let cachedSqliteDatabase: BetterSqliteDatabase | undefined;
 
 export function isPostgresRequired(): boolean {
   return (
@@ -156,7 +157,13 @@ export function isPostgresRequired(): boolean {
 
 /** One repository-facing async interface with local SQLite and production Postgres drivers. */
 export function getDatabaseClient(): DatabaseClient {
-  if (client) return client;
+  if (client) {
+    if (!cachedSqliteDatabase || cachedSqliteDatabase.open) {
+      return client;
+    }
+    client = undefined;
+    cachedSqliteDatabase = undefined;
+  }
 
   const isVercel = process.env["VERCEL"] === "1";
   const isVercelContainer = process.env["OPENEDUP_CONTAINER_RUNTIME"] === "1";
@@ -165,6 +172,7 @@ export function getDatabaseClient(): DatabaseClient {
 
   if (databaseUrl) {
     client = createPostgresClient();
+    cachedSqliteDatabase = undefined;
     return client;
   }
 
@@ -180,7 +188,9 @@ export function getDatabaseClient(): DatabaseClient {
   // Non-Vercel environments (e.g. self-hosted containers or local dev):
   const chatDbPath = process.env["CHAT_DB_PATH"]?.trim();
   if (chatDbPath) {
-    client = createSqliteClient(getSqliteDatabase());
+    const sqlite = getSqliteDatabase();
+    cachedSqliteDatabase = sqlite;
+    client = createSqliteClient(sqlite);
     return client;
   }
 
@@ -188,12 +198,15 @@ export function getDatabaseClient(): DatabaseClient {
     throw new Error("DATABASE_URL or CHAT_DB_PATH is required for persistent production storage.");
   }
 
-  client = createSqliteClient(getSqliteDatabase());
+  const sqlite = getSqliteDatabase();
+  cachedSqliteDatabase = sqlite;
+  client = createSqliteClient(sqlite);
   return client;
 }
 
 export function resetDatabaseClientForTests(): void {
   client = undefined;
+  cachedSqliteDatabase = undefined;
 }
 
 export function getDatabaseDriverName(): "postgres" | "sqlite" {

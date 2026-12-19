@@ -1710,13 +1710,14 @@ export function createSubagentToolCoordinator(
     inst.record.status = queued ? "queued" : "running";
     inst.record.updatedAt = Date.now();
 
-    const timeoutSignal = AbortSignal.timeout(timeoutMs);
     const parentSignal = inst.record.parentAgentId
       ? (instances.get(inst.record.parentAgentId)?.controller?.signal ?? params.signal)
       : params.signal;
-    const signals: AbortSignal[] = [controller.signal, timeoutSignal];
-    if (parentSignal) signals.push(parentSignal);
-    const combinedSignal = AbortSignal.any(signals);
+    const queueSignals: AbortSignal[] = [controller.signal];
+    if (parentSignal) queueSignals.push(parentSignal);
+    const queueSignal = AbortSignal.any(queueSignals);
+    let timeoutSignal: AbortSignal | undefined;
+    let combinedSignal: AbortSignal = queueSignal;
 
     const onParentAbort = () => controller.abort("parent_aborted");
     parentSignal?.addEventListener("abort", onParentAbort, { once: true });
@@ -1823,8 +1824,13 @@ export function createSubagentToolCoordinator(
     const runPromise = (async () => {
       let slotAcquired = false;
       try {
-        await acquireSubagentSlot(combinedSignal);
+        await acquireSubagentSlot(queueSignal);
         slotAcquired = true;
+        queueSignal.throwIfAborted();
+        timeoutSignal = AbortSignal.timeout(timeoutMs);
+        const activeSignals: AbortSignal[] = [controller.signal, timeoutSignal];
+        if (parentSignal) activeSignals.push(parentSignal);
+        combinedSignal = AbortSignal.any(activeSignals);
         combinedSignal.throwIfAborted();
         if (disposed) return;
         if (getBudgetSnapshot().exhausted)
@@ -1953,9 +1959,16 @@ export function createSubagentToolCoordinator(
                             toolName === LOOKUP_ROADMAP_NODE_TOOL_NAME
                               ? executeLookupRoadmapNode(toolInput)
                               : executeLookupBenchmarkData(toolInput);
-                          return { content: res.content, ...(res.isError ? { isError: true } : {}) };
+                          return {
+                            content: res.content,
+                            ...(res.isError ? { isError: true } : {}),
+                          };
                         },
-                        { toolContext, subagentId: inst.record.conversationId, subagentName: inst.record.role }
+                        {
+                          toolContext,
+                          subagentId: inst.record.conversationId,
+                          subagentName: inst.record.role,
+                        }
                       );
                     }
                     if (CORE_SUBAGENT_TOOL_NAMES.has(toolName)) {
@@ -2569,7 +2582,7 @@ export function createSubagentToolCoordinator(
         } else if (inst.record.subtreeStillRunning) {
           inst.record.subtreeStillRunning = false;
         }
-        const isTimedOut = timeoutSignal.aborted;
+        const isTimedOut = Boolean(timeoutSignal?.aborted);
         const isCancelled =
           !isTimedOut && (controller.signal.aborted || Boolean(parentSignal?.aborted));
         const uiTerminalStatus: "timed_out" | "cancelled" | "failed" = isTimedOut

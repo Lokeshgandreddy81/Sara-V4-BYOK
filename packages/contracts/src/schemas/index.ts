@@ -1787,6 +1787,9 @@ export const ScheduledTaskInputSchema = z
     /** Required with `model: "custom-model"`: the provider's own model id and its provider. */
     customModel: z.string().trim().min(1).max(200).optional(),
     customProvider: z.enum(PROVIDER_IDS).optional(),
+    /** Optional saved custom multi-step workflow to execute instead of a single LLM prompt. */
+    customWorkflowId: z.string().trim().min(1).max(120).nullable().optional(),
+    customWorkflowTarget: z.string().trim().max(2_000).nullable().optional(),
   })
   .superRefine((task, context) => {
     if (task.model === "custom-model" && (!task.customModel || !task.customProvider)) {

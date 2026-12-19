@@ -21,6 +21,8 @@ import {
   accumulateToolTurnUsage,
   applyHistoryToolPruning,
   compactHistoryOnContextOverflow,
+  createToolConcurrencyQueue,
+  DEFAULT_MAX_CONCURRENT_TOOLS,
   runTurnWithResilience,
   toAbortError,
 } from "./agentLoopResilience.js";
@@ -31,6 +33,7 @@ export const SWARM_TOOL_SESSION_LIMITS = {
   perToolTimeoutMs: 8_000,
   wrapUpReserveMs: 10_000,
   maxOutputChars: 6_000,
+  maxConcurrentTools: DEFAULT_MAX_CONCURRENT_TOOLS,
 } as const;
 
 export interface SwarmToolSessionBudgetLimits {
@@ -39,6 +42,7 @@ export interface SwarmToolSessionBudgetLimits {
   perToolTimeoutMs?: number | undefined;
   wrapUpReserveMs?: number | undefined;
   maxOutputChars?: number | undefined;
+  maxConcurrentTools?: number | undefined;
 }
 
 export interface SwarmSessionExtraTool {
@@ -209,7 +213,10 @@ export function createSwarmToolSession(params: {
           request.budgetLimits?.wrapUpReserveMs ?? SWARM_TOOL_SESSION_LIMITS.wrapUpReserveMs,
         maxOutputChars:
           request.budgetLimits?.maxOutputChars ?? SWARM_TOOL_SESSION_LIMITS.maxOutputChars,
+        maxConcurrentTools:
+          request.budgetLimits?.maxConcurrentTools ?? SWARM_TOOL_SESSION_LIMITS.maxConcurrentTools,
       };
+      const toolQueue = createToolConcurrencyQueue(limits.maxConcurrentTools);
       const allowed = new Set(request.allowedCapabilities);
       const allowedTools = params.tools.filter((tool) => allowed.has(tool.capabilityId));
       const extraToolByName = new Map<string, SwarmSessionExtraTool>(
@@ -342,27 +349,199 @@ export function createSwarmToolSession(params: {
         toolSteps += 1;
         const callsRemaining = limits.maxToolCallsTotal - callsMade;
         const dispatched = turn.toolCalls.slice(0, Math.max(0, callsRemaining));
-        callsMade += turn.toolCalls.length;
+        const exhaustedCallLimit = turn.toolCalls.length > dispatched.length;
+        callsMade += dispatched.length;
         const toolResults = await Promise.all(
-          dispatched.map(async (toolCall) => {
-            if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
-            const extraTool = !toolCall.inputError ? extraToolByName.get(toolCall.name) : undefined;
-            if (extraTool) {
-              const start = params.now?.() ?? Date.now();
-              request.onToolEvent?.({
-                toolCallId: toolCall.id,
-                toolName: extraTool.name,
-                status: "running",
-                summary: extraToolSummary(extraTool.name, "running"),
-              });
-
-              const loopCheck = doomLoopGuard.checkBeforeExecute(extraTool.name, toolCall.input);
-              if (loopCheck.blocked) {
+          dispatched.map((toolCall) =>
+            toolQueue.run(async () => {
+              if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
+              const extraTool = !toolCall.inputError
+                ? extraToolByName.get(toolCall.name)
+                : undefined;
+              if (extraTool) {
+                const start = params.now?.() ?? Date.now();
                 request.onToolEvent?.({
                   toolCallId: toolCall.id,
                   toolName: extraTool.name,
+                  status: "running",
+                  summary: extraToolSummary(extraTool.name, "running"),
+                });
+
+                const loopCheck = doomLoopGuard.checkBeforeExecute(extraTool.name, toolCall.input);
+                if (loopCheck.blocked) {
+                  request.onToolEvent?.({
+                    toolCallId: toolCall.id,
+                    toolName: extraTool.name,
+                    status: "failed",
+                    summary: "Blocked repetitive tool call",
+                    durationMs: 0,
+                  });
+                  return {
+                    type: "tool_result",
+                    tool_use_id: toolCall.id,
+                    content: JSON.stringify({
+                      status: "failed",
+                      errorCode: "doom_loop_blocked",
+                      error: loopCheck.reason ?? "Blocked repetitive tool call",
+                    }),
+                    is_error: true,
+                  };
+                }
+
+                if (request.permissionCoordinator) {
+                  const decision = await request.permissionCoordinator.evaluateToolCall(
+                    extraTool.name,
+                    toolCall.input,
+                    {
+                      signal: request.signal,
+                      ...(request.agentId ? { subagentId: request.agentId } : {}),
+                      ...(request.agentName ? { subagentName: request.agentName } : {}),
+                    }
+                  );
+                  if (decision.decision === "deny") {
+                    const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
+                    request.onToolEvent?.({
+                      toolCallId: toolCall.id,
+                      toolName: extraTool.name,
+                      status: "failed",
+                      summary: "Permission denied",
+                      durationMs,
+                    });
+                    return {
+                      type: "tool_result",
+                      tool_use_id: toolCall.id,
+                      content: JSON.stringify({
+                        status: "failed",
+                        errorCode: "permission_denied",
+                        error: decision.reason,
+                      }),
+                      is_error: true,
+                    };
+                  }
+                }
+
+                try {
+                  const output = await extraTool.execute(toolCall.input, {
+                    signal: request.signal,
+                    runId: request.runId,
+                    slotIndex: request.slotIndex,
+                  });
+                  doomLoopGuard.recordResult(extraTool.name, toolCall.input, false);
+                  const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
+                  request.onToolEvent?.({
+                    toolCallId: toolCall.id,
+                    toolName: extraTool.name,
+                    status: "completed",
+                    summary: extraToolSummary(extraTool.name, "completed"),
+                    durationMs,
+                  });
+                  let serializedOutput =
+                    typeof output === "string" ? output : JSON.stringify(output);
+                  if (request.workspaceDir?.trim()) {
+                    const spilled = await spillOversizedToolOutput({
+                      toolName: extraTool.name,
+                      output: serializedOutput,
+                      workspaceDir: request.workspaceDir,
+                      maxChars: limits.maxOutputChars,
+                    });
+                    serializedOutput = spilled.content;
+                  }
+                  if (extraToolNotes.length < 8) {
+                    extraToolNotes.push(`[${extraTool.name}] ${serializedOutput.slice(0, 300)}`);
+                  }
+                  return {
+                    type: "tool_result",
+                    tool_use_id: toolCall.id,
+                    content: serializedOutput,
+                  };
+                } catch (err) {
+                  doomLoopGuard.recordResult(extraTool.name, toolCall.input, true);
+                  const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
+                  const errorMessage =
+                    err instanceof Error && err.message.trim().length > 0
+                      ? err.message
+                      : "Tool execution failed.";
+                  request.onToolEvent?.({
+                    toolCallId: toolCall.id,
+                    toolName: extraTool.name,
+                    status: "failed",
+                    summary: `${extraTool.name} failed`,
+                    durationMs,
+                  });
+                  return {
+                    type: "tool_result",
+                    tool_use_id: toolCall.id,
+                    content: JSON.stringify({
+                      status: "failed",
+                      errorCode: "tool_execution_failed",
+                      error: errorMessage,
+                    }),
+                    is_error: true,
+                  };
+                }
+              }
+              const tool = toolByName.get(toolCall.name);
+              if (toolCall.inputError || !tool || !allowed.has(tool.capabilityId)) {
+                const failureCode =
+                  toolCall.inputError ?? (tool ? "capability_denied" : "not_found");
+                request.onToolEvent?.({
+                  toolCallId: toolCall.id,
+                  toolName: toolCall.name,
+                  status: "running",
+                  summary: "Tool request rejected",
+                });
+                const fallbackCapability: CapabilityId =
+                  tool?.capabilityId ?? request.allowedCapabilities[0] ?? "workspace_files";
+                const record = request.evidenceLedger.register({
+                  toolName: toolCall.name,
+                  slotIndex: request.slotIndex,
+                  capabilityId: fallbackCapability,
+                  sourceLabel: toolCall.name,
+                  excerpt: "",
                   status: "failed",
-                  summary: "Blocked repetitive tool call",
+                });
+                const result: SwarmToolExecutionResult = {
+                  status: "failed",
+                  sourceLabel: toolCall.name,
+                  excerpt: "",
+                  errorCode: failureCode,
+                };
+                request.onToolEvent?.({
+                  toolCallId: toolCall.id,
+                  toolName: toolCall.name,
+                  status: "failed",
+                  summary: "Tool request rejected",
+                  resultStatus: "failed",
+                  coalescedHit: false,
+                  durationMs: 0,
+                });
+                return {
+                  type: "tool_result",
+                  tool_use_id: toolCall.id,
+                  content: safeToolMessage(result, record.id),
+                  is_error: true,
+                };
+              }
+
+              const start = params.now?.() ?? Date.now();
+              request.onToolEvent?.({
+                toolCallId: toolCall.id,
+                toolName: tool.name,
+                status: "running",
+                summary:
+                  tool.activityLabel?.(toolCall.input) ??
+                  workspaceToolActivityLabel(tool.name, toolCall.input),
+              });
+
+              const loopCheck = doomLoopGuard.checkBeforeExecute(tool.name, toolCall.input);
+              if (loopCheck.blocked) {
+                request.onToolEvent?.({
+                  toolCallId: toolCall.id,
+                  toolName: tool.name,
+                  status: "failed",
+                  summary: "Blocked repetitive workspace lookup",
+                  resultStatus: "failed",
+                  coalescedHit: false,
                   durationMs: 0,
                 });
                 return {
@@ -379,7 +558,7 @@ export function createSwarmToolSession(params: {
 
               if (request.permissionCoordinator) {
                 const decision = await request.permissionCoordinator.evaluateToolCall(
-                  extraTool.name,
+                  tool.name,
                   toolCall.input,
                   {
                     signal: request.signal,
@@ -391,9 +570,14 @@ export function createSwarmToolSession(params: {
                   const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
                   request.onToolEvent?.({
                     toolCallId: toolCall.id,
-                    toolName: extraTool.name,
+                    toolName: tool.name,
                     status: "failed",
-                    summary: "Permission denied",
+                    summary:
+                      tool.capabilityId === "connectors"
+                        ? "Connector call not approved"
+                        : "Workspace permission denied",
+                    resultStatus: "failed",
+                    coalescedHit: false,
                     durationMs,
                   });
                   return {
@@ -409,230 +593,71 @@ export function createSwarmToolSession(params: {
                 }
               }
 
-              try {
-                const output = await extraTool.execute(toolCall.input, {
-                  signal: request.signal,
-                  runId: request.runId,
-                  slotIndex: request.slotIndex,
-                });
-                doomLoopGuard.recordResult(extraTool.name, toolCall.input, false);
-                const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
-                request.onToolEvent?.({
-                  toolCallId: toolCall.id,
-                  toolName: extraTool.name,
-                  status: "completed",
-                  summary: extraToolSummary(extraTool.name, "completed"),
-                  durationMs,
-                });
-                let serializedOutput = typeof output === "string" ? output : JSON.stringify(output);
-                if (request.workspaceDir?.trim()) {
-                  const spilled = await spillOversizedToolOutput({
-                    toolName: extraTool.name,
-                    output: serializedOutput,
-                    workspaceDir: request.workspaceDir,
-                    maxChars: limits.maxOutputChars,
-                  });
-                  serializedOutput = spilled.content;
-                }
-                if (extraToolNotes.length < 8) {
-                  extraToolNotes.push(`[${extraTool.name}] ${serializedOutput.slice(0, 300)}`);
-                }
-                return {
-                  type: "tool_result",
-                  tool_use_id: toolCall.id,
-                  content: serializedOutput,
-                };
-              } catch {
-                doomLoopGuard.recordResult(extraTool.name, toolCall.input, true);
-                const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
-                request.onToolEvent?.({
-                  toolCallId: toolCall.id,
-                  toolName: extraTool.name,
-                  status: "failed",
-                  summary: "Peer board tool failed",
-                  durationMs,
-                });
-                return {
-                  type: "tool_result",
-                  tool_use_id: toolCall.id,
-                  content: JSON.stringify({ status: "failed", error: "peer_board_error" }),
-                  is_error: true,
-                };
-              }
-            }
-            const tool = toolByName.get(toolCall.name);
-            if (toolCall.inputError || !tool || !allowed.has(tool.capabilityId)) {
-              const failureCode = toolCall.inputError ?? "not_found";
-              request.onToolEvent?.({
-                toolCallId: toolCall.id,
-                toolName: toolCall.name,
-                status: "running",
-                summary: "Tool request rejected",
-              });
-              const record = request.evidenceLedger.register({
-                toolName: toolCall.name,
+              const outcome = await coalescer.execute({
+                tool,
+                input: toolCall.input,
+                specialistSignal: request.signal,
+                perToolTimeoutMs: limits.perToolTimeoutMs,
+                runId: request.runId,
                 slotIndex: request.slotIndex,
-                capabilityId: "workspace_files",
-                sourceLabel: toolCall.name,
-                excerpt: "",
-                status: "failed",
+                maxOutputChars: limits.maxOutputChars,
               });
-              const result: SwarmToolExecutionResult = {
-                status: "failed",
-                sourceLabel: toolCall.name,
-                excerpt: "",
-                errorCode: failureCode,
-              };
-              request.onToolEvent?.({
-                toolCallId: toolCall.id,
-                toolName: toolCall.name,
-                status: "failed",
-                summary: "Tool request rejected",
-                resultStatus: "failed",
-                coalescedHit: false,
-                durationMs: 0,
-              });
-              return {
-                type: "tool_result",
-                tool_use_id: toolCall.id,
-                content: safeToolMessage(result, record.id),
-                is_error: true,
-              };
-            }
+              const isError =
+                outcome.result.status === "failed" || outcome.result.status === "aborted";
+              doomLoopGuard.recordResult(tool.name, toolCall.input, isError);
 
-            const start = params.now?.() ?? Date.now();
-            request.onToolEvent?.({
-              toolCallId: toolCall.id,
-              toolName: tool.name,
-              status: "running",
-              summary:
-                tool.activityLabel?.(toolCall.input) ??
-                workspaceToolActivityLabel(tool.name, toolCall.input),
-            });
-
-            const loopCheck = doomLoopGuard.checkBeforeExecute(tool.name, toolCall.input);
-            if (loopCheck.blocked) {
-              request.onToolEvent?.({
-                toolCallId: toolCall.id,
-                toolName: tool.name,
-                status: "failed",
-                summary: "Blocked repetitive workspace lookup",
-                resultStatus: "failed",
-                coalescedHit: false,
-                durationMs: 0,
-              });
-              return {
-                type: "tool_result",
-                tool_use_id: toolCall.id,
-                content: JSON.stringify({
-                  status: "failed",
-                  errorCode: "doom_loop_blocked",
-                  error: loopCheck.reason ?? "Blocked repetitive tool call",
-                }),
-                is_error: true,
-              };
-            }
-
-            if (request.permissionCoordinator) {
-              const decision = await request.permissionCoordinator.evaluateToolCall(
-                tool.name,
-                toolCall.input,
-                {
-                  signal: request.signal,
-                  ...(request.agentId ? { subagentId: request.agentId } : {}),
-                  ...(request.agentName ? { subagentName: request.agentName } : {}),
-                }
-              );
-              if (decision.decision === "deny") {
-                const durationMs = Math.max(0, (params.now?.() ?? Date.now()) - start);
-                request.onToolEvent?.({
-                  toolCallId: toolCall.id,
+              let resultForMessage = outcome.result;
+              if (request.workspaceDir?.trim() && outcome.result.excerpt) {
+                const spilled = await spillOversizedToolOutput({
                   toolName: tool.name,
-                  status: "failed",
-                  summary:
-                    tool.capabilityId === "connectors"
-                      ? "Connector call not approved"
-                      : "Workspace permission denied",
-                  resultStatus: "failed",
-                  coalescedHit: false,
-                  durationMs,
+                  output: outcome.result.excerpt,
+                  workspaceDir: request.workspaceDir,
+                  maxChars: limits.maxOutputChars,
                 });
-                return {
-                  type: "tool_result",
-                  tool_use_id: toolCall.id,
-                  content: JSON.stringify({
-                    status: "failed",
-                    errorCode: "permission_denied",
-                    error: decision.reason,
-                  }),
-                  is_error: true,
-                };
+                if (spilled.spilled) {
+                  resultForMessage = {
+                    ...outcome.result,
+                    excerpt: spilled.content,
+                    truncated: true,
+                  };
+                }
               }
-            }
 
-            const outcome = await coalescer.execute({
-              tool,
-              input: toolCall.input,
-              specialistSignal: request.signal,
-              perToolTimeoutMs: limits.perToolTimeoutMs,
-              runId: request.runId,
-              slotIndex: request.slotIndex,
-              maxOutputChars: limits.maxOutputChars,
-            });
-            const isError =
-              outcome.result.status === "failed" || outcome.result.status === "aborted";
-            doomLoopGuard.recordResult(tool.name, toolCall.input, isError);
-
-            let resultForMessage = outcome.result;
-            if (request.workspaceDir?.trim() && outcome.result.excerpt) {
-              const spilled = await spillOversizedToolOutput({
+              const record = request.evidenceLedger.register({
                 toolName: tool.name,
-                output: outcome.result.excerpt,
-                workspaceDir: request.workspaceDir,
-                maxChars: limits.maxOutputChars,
+                slotIndex: request.slotIndex,
+                capabilityId: tool.capabilityId,
+                sourceLabel: resultForMessage.sourceLabel,
+                excerpt: resultForMessage.excerpt,
+                status: resultForMessage.status,
               });
-              if (spilled.spilled) {
-                resultForMessage = {
-                  ...outcome.result,
-                  excerpt: spilled.content,
-                  truncated: true,
-                };
-              }
-            }
-
-            const record = request.evidenceLedger.register({
-              toolName: tool.name,
-              slotIndex: request.slotIndex,
-              capabilityId: tool.capabilityId,
-              sourceLabel: resultForMessage.sourceLabel,
-              excerpt: resultForMessage.excerpt,
-              status: resultForMessage.status,
-            });
-            request.onToolEvent?.({
-              toolCallId: toolCall.id,
-              toolName: tool.name,
-              status: isError ? "failed" : "completed",
-              summary:
-                tool.capabilityId === "connectors"
-                  ? connectorResultSummary(resultForMessage.status)
-                  : resultForMessage.status === "ok"
-                    ? "Workspace lookup completed"
-                    : resultForMessage.status === "empty"
-                      ? "No matching workspace content"
-                      : resultForMessage.status === "aborted"
-                        ? "Workspace lookup stopped"
-                        : "Workspace lookup failed",
-              resultStatus: resultForMessage.status,
-              coalescedHit: outcome.coalescedHit,
-              durationMs: outcome.elapsedMs || Math.max(0, (params.now?.() ?? Date.now()) - start),
-            });
-            return {
-              type: "tool_result",
-              tool_use_id: toolCall.id,
-              content: safeToolMessage(resultForMessage, record.id),
-              ...(isError ? { is_error: true } : {}),
-            };
-          })
+              request.onToolEvent?.({
+                toolCallId: toolCall.id,
+                toolName: tool.name,
+                status: isError ? "failed" : "completed",
+                summary:
+                  tool.capabilityId === "connectors"
+                    ? connectorResultSummary(resultForMessage.status)
+                    : resultForMessage.status === "ok"
+                      ? "Workspace lookup completed"
+                      : resultForMessage.status === "empty"
+                        ? "No matching workspace content"
+                        : resultForMessage.status === "aborted"
+                          ? "Workspace lookup stopped"
+                          : "Workspace lookup failed",
+                resultStatus: resultForMessage.status,
+                coalescedHit: outcome.coalescedHit,
+                durationMs:
+                  outcome.elapsedMs || Math.max(0, (params.now?.() ?? Date.now()) - start),
+              });
+              return {
+                type: "tool_result",
+                tool_use_id: toolCall.id,
+                content: safeToolMessage(resultForMessage, record.id),
+                ...(isError ? { is_error: true } : {}),
+              };
+            }, request.signal)
+          )
         );
 
         const syntheticResults = turn.toolCalls.slice(dispatched.length).map((toolCall) => ({
@@ -659,12 +684,13 @@ export function createSwarmToolSession(params: {
 
         if (
           request.signal.aborted ||
+          exhaustedCallLimit ||
           callsMade >= limits.maxToolCallsTotal ||
           toolSteps >= limits.maxToolSteps ||
           request.remainingBudgetMs() <= limits.wrapUpReserveMs
         ) {
           if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
-          if (callsMade >= limits.maxToolCallsTotal) {
+          if (exhaustedCallLimit || callsMade >= limits.maxToolCallsTotal) {
             forcedWrapUpReason = "call_limit";
           } else if (toolSteps >= limits.maxToolSteps) {
             forcedWrapUpReason = "step_limit";

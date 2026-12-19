@@ -15,6 +15,7 @@ import {
   Check,
   Pencil,
   Copy,
+  Download,
   RotateCw,
   Calendar,
   Clock,
@@ -28,6 +29,7 @@ import {
 import { type ScheduledTaskRunRecord } from "@charan-interiors/contracts";
 import { getProviderChatRequestConfig, useModelCatalog } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { CreatorLogo } from "../../benchmarks/publicApi";
 import { ClockIcon } from "./ClockIcon";
 import { ScheduledIntroModal } from "./ScheduledIntroModal";
@@ -186,8 +188,17 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Filter state (All, Active, Paused)
-  const [filterMode, setFilterMode] = useState<"all" | "active" | "paused">("all");
+  // Filter state (All, Active, Paused, Workflow-bound, Failed)
+  const [filterMode, setFilterMode] = useState<"all" | "active" | "paused" | "workflow" | "failed">(
+    "all"
+  );
+  const [lastRunStatusByTaskId, setLastRunStatusByTaskId] = useState<Record<string, string>>({});
+  const [isRetryingFailed, setIsRetryingFailed] = useState(false);
+  const [runHistoryStatusFilter, setRunHistoryStatusFilter] = useState<
+    "all" | "succeeded" | "failed"
+  >("all");
+  const [runHistorySearch, setRunHistorySearch] = useState("");
+  const [isBulkToggling, setIsBulkToggling] = useState(false);
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
   const filterMenuRef = useRef<HTMLDivElement>(null);
 
@@ -198,6 +209,11 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
   // Modal creation state
   const [modalTitle, setModalTitle] = useState("");
   const [modalPrompt, setModalPrompt] = useState("");
+  const [modalCustomWorkflowId, setModalCustomWorkflowId] = useState("");
+  const [modalCustomWorkflowTarget, setModalCustomWorkflowTarget] = useState("");
+  const [customWorkflows, setCustomWorkflows] = useState<
+    Array<{ id: string; name: string; description: string; steps: unknown[] }>
+  >([]);
   const [modalIcon, setModalIcon] = useState("⏱️");
   const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
   const [modalFrequency, setModalFrequency] = useState<TaskFrequency>("daily");
@@ -478,6 +494,28 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     };
   }, [isOpen, authLoading, currentUserId, showToast]);
 
+  useEffect(() => {
+    if (!isOpen || authLoading || !currentUserId) return;
+    let cancelled = false;
+    void authenticatedChatFetch("/api/chat/plugins/custom-workflows", {}, currentUserId)
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            workflows?: Array<{ id: string; name: string; description: string; steps: unknown[] }>;
+          } | null
+        ) => {
+          if (!cancelled && Array.isArray(data?.workflows)) {
+            setCustomWorkflows(data.workflows);
+          }
+        }
+      )
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, authLoading, currentUserId]);
+
   // Fetch run history whenever selected task changes
   const fetchTaskRuns = useCallback(async (userId: string, taskId: string) => {
     const requestId = ++runsRequestIdRef.current;
@@ -545,6 +583,41 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     };
   }, [isOpen, selectedTaskId, currentUserId, authLoading, tasksOwnerId]);
 
+  // Track latest run status per task for failed-run filtering & bulk retry
+  useEffect(() => {
+    if (!isOpen || !currentUserId || authLoading || tasksOwnerId !== currentUserId) return;
+    if (tasks.length === 0) {
+      setLastRunStatusByTaskId({});
+      return;
+    }
+    let cancelled = false;
+    void Promise.all(
+      tasks.map(async (t) => {
+        try {
+          const taskRuns = await listScheduledTaskRuns(currentUserId, t.id);
+          return [t.id, taskRuns[0]?.status ?? ""] as const;
+        } catch {
+          return [t.id, ""] as const;
+        }
+      })
+    ).then((entries) => {
+      if (cancelled || currentUserIdRef.current !== currentUserId) return;
+      const next: Record<string, string> = {};
+      for (const [id, status] of entries) {
+        if (status) next[id] = status;
+      }
+      setLastRunStatusByTaskId(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, currentUserId, authLoading, tasksOwnerId, tasks]);
+
+  const failedTasks = useMemo(
+    () => tasks.filter((t) => lastRunStatusByTaskId[t.id] === "failed"),
+    [tasks, lastRunStatusByTaskId]
+  );
+
   // Filtered upcoming tasks
   const filteredTasks = useMemo(() => {
     return tasks.filter((t) => {
@@ -556,11 +629,13 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       const matchesFilter =
         filterMode === "all" ||
         (filterMode === "active" && t.isActive) ||
-        (filterMode === "paused" && !t.isActive);
+        (filterMode === "paused" && !t.isActive) ||
+        (filterMode === "workflow" && Boolean(t.customWorkflowId)) ||
+        (filterMode === "failed" && lastRunStatusByTaskId[t.id] === "failed");
 
       return matchesSearch && matchesFilter;
     });
-  }, [tasks, searchQuery, filterMode]);
+  }, [tasks, searchQuery, filterMode, lastRunStatusByTaskId]);
 
   // Selected task reference
   const selectedTask = useMemo(() => {
@@ -585,6 +660,8 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     setEditingTaskId(null);
     setModalTitle(tmpl.title);
     setModalPrompt(tmpl.description);
+    setModalCustomWorkflowId("");
+    setModalCustomWorkflowTarget("");
     setModalIcon(tmpl.icon);
     setModalFrequency(tmpl.suggestedFrequency);
     setModalTime(normalizeTimeForSelection(tmpl.suggestedTime || "9:00 AM"));
@@ -608,6 +685,8 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     setEditingTaskId(null);
     setModalTitle("");
     setModalPrompt("");
+    setModalCustomWorkflowId("");
+    setModalCustomWorkflowTarget("");
     setModalIcon("⏱️");
     setModalFrequency("daily");
     setModalTime("9:00 AM");
@@ -631,6 +710,8 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     setEditingTaskId(task.id);
     setModalTitle(task.title);
     setModalPrompt(task.prompt);
+    setModalCustomWorkflowId(task.customWorkflowId || "");
+    setModalCustomWorkflowTarget(task.customWorkflowTarget || "");
     setModalIcon(task.icon);
     setModalFrequency(task.frequency);
     setModalTime(normalizeTimeForSelection(task.time));
@@ -654,11 +735,19 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       showToast("Sign in to manage scheduled tasks.");
       return;
     }
-    const promptText = modalPrompt.trim();
+    const selectedWorkflow = customWorkflows.find((w) => w.id === modalCustomWorkflowId);
+    const workflowTarget = modalCustomWorkflowTarget.trim();
+    const promptText =
+      modalPrompt.trim() ||
+      (selectedWorkflow
+        ? `Run custom workflow "${selectedWorkflow.name}"${workflowTarget ? ` on ${workflowTarget}` : ""}`
+        : "");
     if (!promptText) return;
 
     const derivedTitle =
-      modalTitle.trim() || (promptText.length > 32 ? promptText.slice(0, 32) + "..." : promptText);
+      modalTitle.trim() ||
+      selectedWorkflow?.name ||
+      (promptText.length > 32 ? promptText.slice(0, 32) + "..." : promptText);
 
     const existingTask = tasks.find((task) => task.id === editingTaskId);
     const providerConfig =
@@ -692,6 +781,8 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       effort: selectedEffort,
       runOnThisComputer,
       ...(resolvedKey ? { apiKey: resolvedKey } : {}),
+      ...(modalCustomWorkflowId ? { customWorkflowId: modalCustomWorkflowId } : {}),
+      ...(modalCustomWorkflowId && workflowTarget ? { customWorkflowTarget: workflowTarget } : {}),
     };
 
     setIsSavingTask(true);
@@ -713,6 +804,104 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
     } finally {
       if (currentUserIdRef.current === userId) setIsSavingTask(false);
     }
+  };
+
+  const handleDuplicateTask = async (task: ScheduledTask) => {
+    const userId = currentUserId;
+    if (!userId) {
+      showToast("Sign in to manage scheduled tasks.");
+      return;
+    }
+    const cloneDraft: ScheduledTask = {
+      ...task,
+      id: "pending",
+      title: `${task.title} (Copy)`,
+      createdAt: Date.now(),
+      lastRun: undefined,
+      nextRun: undefined,
+    };
+    try {
+      const saved = await createScheduledTask(userId, taskInput(cloneDraft));
+      if (currentUserIdRef.current !== userId) return;
+      setTasks((prev) => [saved, ...prev]);
+      setSelectedTaskId(saved.id);
+      showToast(`Duplicated "${task.title}"`);
+    } catch (error) {
+      if (currentUserIdRef.current === userId) {
+        showToast(error instanceof Error ? error.message : "Could not duplicate this task.");
+      }
+    }
+  };
+
+  const handleExportTaskRuns = (task: ScheduledTask, format: "markdown" | "json") => {
+    const runs = runsForSelectedTask.filter((run) => {
+      if (runHistoryStatusFilter !== "all" && run.status !== runHistoryStatusFilter) {
+        return false;
+      }
+      const q = runHistorySearch.trim().toLowerCase();
+      if (q) {
+        const hay = `${run.output ?? ""} ${run.error ?? ""} ${run.status}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const slug =
+      task.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "scheduled-task";
+    let content = "";
+    let mimeType = "application/json;charset=utf-8";
+    let ext = "json";
+    if (format === "json") {
+      content = JSON.stringify(
+        {
+          exportedAt: new Date().toISOString(),
+          task: {
+            id: task.id,
+            title: task.title,
+            frequency: task.frequency,
+            time: task.time,
+            model: task.model,
+            customWorkflowId: task.customWorkflowId ?? null,
+            customWorkflowTarget: task.customWorkflowTarget ?? null,
+          },
+          runs,
+        },
+        null,
+        2
+      );
+    } else {
+      mimeType = "text/markdown;charset=utf-8";
+      ext = "md";
+      const lines: string[] = [
+        `# ${task.title} — Execution History`,
+        "",
+        `- **Schedule:** ${task.frequency} at ${task.time}`,
+        `- **Model:** ${task.customWorkflowId ? `Custom Workflow (${task.customWorkflowId})` : task.model || "default"}`,
+        `- **Runs exported:** ${runs.length}`,
+        "",
+      ];
+      for (const r of runs) {
+        const ts = new Date(r.finishedAt ?? r.startedAt ?? r.createdAt).toISOString();
+        lines.push(`## ${r.status.toUpperCase()} · ${ts} (${r.trigger})`);
+        if (r.modelUsed) lines.push(`- **Model:** ${r.modelUsed}`);
+        if (r.output) {
+          lines.push("", r.output, "");
+        } else if (r.error) {
+          lines.push("", `> Error: ${r.error}`, "");
+        }
+      }
+      content = lines.join("\n");
+    }
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${slug}-runs.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${runs.length} run${runs.length === 1 ? "" : "s"} as ${ext.toUpperCase()}`);
   };
 
   // Toggle active / paused
@@ -739,6 +928,81 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
       if (currentUserIdRef.current === userId) {
         showToast(error instanceof Error ? error.message : "Could not update this task.");
       }
+    }
+  };
+
+  const handleBulkSetActive = async (targetActive: boolean) => {
+    const userId = currentUserId;
+    if (!userId || isBulkToggling) return;
+    const targets = tasks.filter((t) => t.isActive !== targetActive);
+    if (targets.length === 0) return;
+    setIsBulkToggling(true);
+    try {
+      const updatedList = await Promise.all(
+        targets.map((t) =>
+          updateScheduledTask(
+            userId,
+            t.id,
+            { ...t, isActive: targetActive },
+            scheduledTaskProviderConfig(t, userId).headers
+          )
+        )
+      );
+      if (currentUserIdRef.current !== userId) return;
+      const updatedById = new Map(updatedList.map((u) => [u.id, u]));
+      setTasks((prev) => prev.map((item) => updatedById.get(item.id) ?? item));
+      showToast(
+        targetActive
+          ? `Resumed ${updatedList.length} scheduled task${updatedList.length === 1 ? "" : "s"}`
+          : `Paused ${updatedList.length} scheduled task${updatedList.length === 1 ? "" : "s"}`
+      );
+    } catch (error) {
+      if (currentUserIdRef.current === userId) {
+        showToast(error instanceof Error ? error.message : "Could not update scheduled tasks.");
+      }
+    } finally {
+      if (currentUserIdRef.current === userId) setIsBulkToggling(false);
+    }
+  };
+
+  const handleRetryFailed = async () => {
+    const userId = currentUserId;
+    if (!userId || isRetryingFailed || failedTasks.length === 0) return;
+    setIsRetryingFailed(true);
+    let queued = 0;
+    let succeeded = 0;
+    let failed = 0;
+    try {
+      for (const task of failedTasks) {
+        try {
+          const providerConfig = scheduledTaskProviderConfig(task, userId);
+          const effectiveKey = task.apiKey || providerConfig.headers["x-provider-key"];
+          const effectiveBaseUrl = providerConfig.headers["x-provider-base-url"];
+          const run = await runScheduledTask(userId, task.id, effectiveKey, effectiveBaseUrl);
+          if (currentUserIdRef.current !== userId) return;
+          setLastRunStatusByTaskId((prev) => ({ ...prev, [task.id]: run.status }));
+          if (run.status === "failed") failed += 1;
+          else if (run.status === "succeeded") succeeded += 1;
+          else queued += 1;
+        } catch {
+          failed += 1;
+        }
+      }
+      const updatedTasks = await listScheduledTasks(userId);
+      if (currentUserIdRef.current === userId) {
+        setTasks(updatedTasks);
+        const parts: string[] = [];
+        if (queued > 0) parts.push(`${queued} queued`);
+        if (succeeded > 0) parts.push(`${succeeded} succeeded`);
+        if (failed > 0) parts.push(`${failed} failed`);
+        showToast(
+          `Retried ${failedTasks.length} failed task${failedTasks.length === 1 ? "" : "s"}${
+            parts.length > 0 ? ` (${parts.join(", ")})` : ""
+          }`
+        );
+      }
+    } finally {
+      if (currentUserIdRef.current === userId) setIsRetryingFailed(false);
     }
   };
 
@@ -950,45 +1214,88 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
             )}
           </div>
 
-          <div className="relative" ref={filterMenuRef}>
-            <button
-              type="button"
-              onClick={() => setIsFilterMenuOpen((v) => !v)}
-              title="Filter tasks"
-              aria-label="Filter tasks"
-              className={`h-6 px-2 rounded-full flex items-center gap-1 text-[11px] font-medium transition-colors cursor-pointer border-0 ${
-                filterMode !== "all"
-                  ? "text-neutral-900 bg-neutral-200/80 font-semibold"
-                  : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200/60"
-              }`}
-            >
-              <SlidersHorizontal size={11} strokeWidth={1.75} />
-              {filterMode !== "all" && <span className="capitalize">{filterMode}</span>}
-            </button>
-
-            {/* Filter Menu Popover */}
-            {isFilterMenuOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-36 bg-white rounded-2xl shadow-[0_14px_36px_rgba(15,23,42,0.12)] border-0 p-1.5 z-30 text-[11px]">
-                {(["all", "active", "paused"] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => {
-                      setFilterMode(mode);
-                      setIsFilterMenuOpen(false);
-                    }}
-                    className={`w-full px-2.5 py-1.5 text-left rounded-lg flex items-center justify-between capitalize transition-colors cursor-pointer border-0 ${
-                      filterMode === mode
-                        ? "bg-neutral-100 font-semibold text-neutral-950"
-                        : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
-                    }`}
-                  >
-                    <span>{mode}</span>
-                    {filterMode === mode && <Check size={11} className="text-neutral-900" />}
-                  </button>
-                ))}
-              </div>
+          <div className="flex items-center gap-1">
+            {failedTasks.length > 0 && (
+              <button
+                type="button"
+                data-testid="scheduled-retry-failed"
+                disabled={isRetryingFailed}
+                onClick={() => void handleRetryFailed()}
+                title={`Retry ${failedTasks.length} failed task${failedTasks.length === 1 ? "" : "s"}`}
+                className="h-6 px-2 rounded-full text-[10px] font-medium tabular-nums text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors cursor-pointer border-0 disabled:opacity-50"
+              >
+                {isRetryingFailed ? "Retrying..." : `Retry Failed (${failedTasks.length})`}
+              </button>
             )}
+            {tasks.length > 0 && (
+              <button
+                type="button"
+                data-testid="scheduled-bulk-toggle-active"
+                disabled={isBulkToggling}
+                onClick={() => void handleBulkSetActive(!tasks.some((t) => t.isActive))}
+                title={tasks.some((t) => t.isActive) ? "Pause all tasks" : "Resume all tasks"}
+                className="h-6 px-2 rounded-full text-[10px] font-medium text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors cursor-pointer border-0 disabled:opacity-50"
+              >
+                {isBulkToggling
+                  ? "..."
+                  : tasks.some((t) => t.isActive)
+                    ? "Pause All"
+                    : "Resume All"}
+              </button>
+            )}
+            <div className="relative" ref={filterMenuRef}>
+              <button
+                type="button"
+                onClick={() => setIsFilterMenuOpen((v) => !v)}
+                title="Filter tasks"
+                aria-label="Filter tasks"
+                className={`h-6 px-2 rounded-full flex items-center gap-1 text-[11px] font-medium transition-colors cursor-pointer border-0 ${
+                  filterMode !== "all"
+                    ? "text-neutral-900 bg-neutral-200/80 font-semibold"
+                    : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200/60"
+                }`}
+              >
+                <SlidersHorizontal size={11} strokeWidth={1.75} />
+                {filterMode !== "all" && (
+                  <span className="capitalize">
+                    {filterMode === "workflow" ? "Workflow" : filterMode}
+                  </span>
+                )}
+              </button>
+
+              {/* Filter Menu Popover */}
+              {isFilterMenuOpen && (
+                <div className="absolute right-0 top-full mt-1.5 w-40 bg-white rounded-2xl shadow-[0_14px_36px_rgba(15,23,42,0.12)] border-0 p-1.5 z-30 text-[11px]">
+                  {(
+                    [
+                      { id: "all", label: "All" },
+                      { id: "active", label: "Active" },
+                      { id: "paused", label: "Paused" },
+                      { id: "workflow", label: "Workflow-bound" },
+                      { id: "failed", label: "Failed" },
+                    ] as const
+                  ).map((mode) => (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      data-testid={`scheduled-filter-${mode.id}`}
+                      onClick={() => {
+                        setFilterMode(mode.id);
+                        setIsFilterMenuOpen(false);
+                      }}
+                      className={`w-full px-2.5 py-1.5 text-left rounded-lg flex items-center justify-between transition-colors cursor-pointer border-0 ${
+                        filterMode === mode.id
+                          ? "bg-neutral-100 font-semibold text-neutral-950"
+                          : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                      }`}
+                    >
+                      <span>{mode.label}</span>
+                      {filterMode === mode.id && <Check size={11} className="text-neutral-900" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -1063,6 +1370,13 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                         >
                           {task.title}
                         </span>
+                        {task.customWorkflowId && (
+                          <span className="mt-0.5 inline-block truncate max-w-full rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-medium text-neutral-600">
+                            Workflow:{" "}
+                            {customWorkflows.find((w) => w.id === task.customWorkflowId)?.name ??
+                              "Bound"}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -1259,6 +1573,19 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                       <span>Edit Task</span>
                     </button>
 
+                    <button
+                      type="button"
+                      data-testid="duplicate-scheduled-task"
+                      onClick={() => {
+                        setIsActionsMenuOpen(false);
+                        void handleDuplicateTask(selectedTask);
+                      }}
+                      className="w-full px-2.5 py-1.5 rounded-lg text-left flex items-center gap-2 text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950 transition-colors cursor-pointer border-0"
+                    >
+                      <Copy size={12} className="text-neutral-500" />
+                      <span>Duplicate Task</span>
+                    </button>
+
                     <div className="my-1 border-t border-neutral-100" />
 
                     <button
@@ -1329,6 +1656,19 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                     {selectedTask.nextRun && (
                       <span className="text-[11px] text-neutral-500 tabular-nums">
                         Next: {selectedTask.nextRun}
+                      </span>
+                    )}
+                    {selectedTask.customWorkflowId && (
+                      <span
+                        data-testid="scheduled-task-workflow-badge"
+                        className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700"
+                      >
+                        Workflow:{" "}
+                        {customWorkflows.find((w) => w.id === selectedTask.customWorkflowId)
+                          ?.name ?? selectedTask.customWorkflowId}
+                        {selectedTask.customWorkflowTarget
+                          ? ` · ${selectedTask.customWorkflowTarget}`
+                          : ""}
                       </span>
                     )}
                   </div>
@@ -1468,6 +1808,52 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                     </div>
 
                     <div className="flex items-center gap-1.5">
+                      {runsForSelectedTask.length > 0 && (
+                        <>
+                          <button
+                            type="button"
+                            data-testid="export-task-runs-md"
+                            onClick={() => handleExportTaskRuns(selectedTask, "markdown")}
+                            title="Export run history as Markdown"
+                            className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-[10.5px] font-medium text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 transition-colors cursor-pointer border-0"
+                          >
+                            <Download size={10} />
+                            <span>MD</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="export-task-runs-json"
+                            onClick={() => handleExportTaskRuns(selectedTask, "json")}
+                            title="Export run history as JSON"
+                            className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-[10.5px] font-medium text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 transition-colors cursor-pointer border-0"
+                          >
+                            <Download size={10} />
+                            <span>JSON</span>
+                          </button>
+                        </>
+                      )}
+                      <input
+                        type="search"
+                        data-testid="scheduled-run-history-search"
+                        aria-label="Search run history"
+                        value={runHistorySearch}
+                        onChange={(e) => setRunHistorySearch(e.target.value)}
+                        placeholder="Search runs..."
+                        className="h-6 w-28 rounded-full bg-neutral-100 px-2 text-[10.5px] text-neutral-800 placeholder:text-neutral-400 border-0 outline-none"
+                      />
+                      <select
+                        aria-label="Filter run history by status"
+                        data-testid="scheduled-run-history-status"
+                        value={runHistoryStatusFilter}
+                        onChange={(e) =>
+                          setRunHistoryStatusFilter(e.target.value as typeof runHistoryStatusFilter)
+                        }
+                        className="h-6 rounded-full bg-neutral-100 px-2 text-[10.5px] text-neutral-700 border-0 outline-none cursor-pointer"
+                      >
+                        <option value="all">All</option>
+                        <option value="succeeded">Succeeded</option>
+                        <option value="failed">Failed</option>
+                      </select>
                       <button
                         type="button"
                         onClick={() =>
@@ -1509,105 +1895,128 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {runsForSelectedTask.map((run) => {
-                        const isSuccess = run.status === "succeeded";
-                        const isFailed = run.status === "failed";
-                        const isRunning = run.status === "running" || run.status === "queued";
-                        const durationSec =
-                          run.startedAt && run.finishedAt
-                            ? ((run.finishedAt - run.startedAt) / 1000).toFixed(1)
-                            : null;
+                      {runsForSelectedTask
+                        .filter((run) => {
+                          if (
+                            runHistoryStatusFilter !== "all" &&
+                            run.status !== runHistoryStatusFilter
+                          ) {
+                            return false;
+                          }
+                          const q = runHistorySearch.trim().toLowerCase();
+                          if (q) {
+                            const hay =
+                              `${run.output ?? ""} ${run.error ?? ""} ${run.status}`.toLowerCase();
+                            if (!hay.includes(q)) return false;
+                          }
+                          return true;
+                        })
+                        .map((run) => {
+                          const isSuccess = run.status === "succeeded";
+                          const isFailed = run.status === "failed";
+                          const isRunning = run.status === "running" || run.status === "queued";
+                          const durationSec =
+                            run.startedAt && run.finishedAt
+                              ? ((run.finishedAt - run.startedAt) / 1000).toFixed(1)
+                              : null;
 
-                        return (
-                          <div
-                            key={run.id}
-                            className="p-3.5 rounded-2xl border border-neutral-200/60 bg-white hover:bg-neutral-50/50 transition-colors shadow-2xs"
-                          >
-                            {/* Run header */}
-                            <div className="flex items-center justify-between flex-wrap gap-2 mb-1.5">
-                              <div className="flex items-center gap-2">
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-800">
-                                  {isSuccess && (
-                                    <CheckCircle2 size={12} className="text-emerald-600" />
-                                  )}
-                                  {isFailed && <AlertCircle size={12} className="text-rose-600" />}
-                                  {isRunning && (
-                                    <RotateCw size={12} className="animate-spin text-neutral-800" />
-                                  )}
-                                  <span className="capitalize">{run.status}</span>
-                                </span>
-
-                                <span className="text-[11px] text-neutral-300">·</span>
-
-                                <span className="text-[11px] text-neutral-500 capitalize">
-                                  {run.trigger} trigger
-                                </span>
-                              </div>
-
-                              <div className="text-[11px] text-neutral-500 flex items-center gap-1.5 tabular-nums">
-                                {durationSec && <span>Duration: {durationSec}s</span>}
-                                <span>·</span>
-                                <span>
-                                  {new Date(run.createdAt).toLocaleString(undefined, {
-                                    month: "short",
-                                    day: "numeric",
-                                    hour: "numeric",
-                                    minute: "2-digit",
-                                  })}
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* Run Output */}
-                            {run.output && (
-                              <div className="mt-2 pt-2 border-t border-neutral-100">
-                                <div className="flex items-center justify-between mb-1">
-                                  <span className="text-[10px] font-medium text-neutral-400 uppercase tracking-wider">
-                                    Model Response
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleCopyText(run.output!, run.id, "output")}
-                                    className="px-2 py-0.5 rounded-full text-[11px] text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors flex items-center gap-1 cursor-pointer border-0"
-                                  >
-                                    {copiedRunOutputId === run.id ? (
-                                      <>
-                                        <Check size={11} className="text-neutral-900" />
-                                        <span className="text-neutral-900 font-medium">Copied</span>
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Copy size={11} />
-                                        <span>Copy</span>
-                                      </>
+                          return (
+                            <div
+                              key={run.id}
+                              className="p-3.5 rounded-2xl border border-neutral-200/60 bg-white hover:bg-neutral-50/50 transition-colors shadow-2xs"
+                            >
+                              {/* Run header */}
+                              <div className="flex items-center justify-between flex-wrap gap-2 mb-1.5">
+                                <div className="flex items-center gap-2">
+                                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-800">
+                                    {isSuccess && (
+                                      <CheckCircle2 size={12} className="text-emerald-600" />
                                     )}
-                                  </button>
+                                    {isFailed && (
+                                      <AlertCircle size={12} className="text-rose-600" />
+                                    )}
+                                    {isRunning && (
+                                      <RotateCw
+                                        size={12}
+                                        className="animate-spin text-neutral-800"
+                                      />
+                                    )}
+                                    <span className="capitalize">{run.status}</span>
+                                  </span>
+
+                                  <span className="text-[11px] text-neutral-300">·</span>
+
+                                  <span className="text-[11px] text-neutral-500 capitalize">
+                                    {run.trigger} trigger
+                                  </span>
                                 </div>
 
-                                <div className="text-[12px] text-neutral-800 select-text leading-relaxed">
-                                  <AssistantResponse content={run.output} isStreaming={false} />
+                                <div className="text-[11px] text-neutral-500 flex items-center gap-1.5 tabular-nums">
+                                  {durationSec && <span>Duration: {durationSec}s</span>}
+                                  <span>·</span>
+                                  <span>
+                                    {new Date(run.createdAt).toLocaleString(undefined, {
+                                      month: "short",
+                                      day: "numeric",
+                                      hour: "numeric",
+                                      minute: "2-digit",
+                                    })}
+                                  </span>
                                 </div>
                               </div>
-                            )}
 
-                            {run.error && (
-                              <div className="mt-2 p-3 bg-neutral-100 rounded-xl text-[11px] text-neutral-800 font-mono flex items-center justify-between gap-3 border-0">
-                                <span className="flex-1">{run.error}</span>
-                                {run.error.includes("Customize → Providers") && (
-                                  <button
-                                    type="button"
-                                    onClick={() => onNavigateToProviders()}
-                                    className="px-3 py-1 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1 border-0"
-                                  >
-                                    <KeyRound size={11} />
-                                    <span>Check provider connection</span>
-                                  </button>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
+                              {/* Run Output */}
+                              {run.output && (
+                                <div className="mt-2 pt-2 border-t border-neutral-100">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-[10px] font-medium text-neutral-400 uppercase tracking-wider">
+                                      Model Response
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleCopyText(run.output!, run.id, "output")}
+                                      className="px-2 py-0.5 rounded-full text-[11px] text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors flex items-center gap-1 cursor-pointer border-0"
+                                    >
+                                      {copiedRunOutputId === run.id ? (
+                                        <>
+                                          <Check size={11} className="text-neutral-900" />
+                                          <span className="text-neutral-900 font-medium">
+                                            Copied
+                                          </span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Copy size={11} />
+                                          <span>Copy</span>
+                                        </>
+                                      )}
+                                    </button>
+                                  </div>
+
+                                  <div className="text-[12px] text-neutral-800 select-text leading-relaxed">
+                                    <AssistantResponse content={run.output} isStreaming={false} />
+                                  </div>
+                                </div>
+                              )}
+
+                              {run.error && (
+                                <div className="mt-2 p-3 bg-neutral-100 rounded-xl text-[11px] text-neutral-800 font-mono flex items-center justify-between gap-3 border-0">
+                                  <span className="flex-1">{run.error}</span>
+                                  {run.error.includes("Customize → Providers") && (
+                                    <button
+                                      type="button"
+                                      onClick={() => onNavigateToProviders()}
+                                      className="px-3 py-1 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer shrink-0 flex items-center gap-1 border-0"
+                                    >
+                                      <KeyRound size={11} />
+                                      <span>Check provider connection</span>
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                     </div>
                   )}
                 </div>
@@ -1767,9 +2176,49 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                   autoComplete="off"
                   value={modalPrompt}
                   onChange={(e) => setModalPrompt(e.target.value)}
-                  placeholder="Instructions..."
+                  placeholder={
+                    modalCustomWorkflowId
+                      ? "Optional notes (bound custom workflow will execute on schedule)..."
+                      : "Instructions..."
+                  }
                   className="w-full min-h-[130px] rounded-2xl border border-neutral-200/60 bg-neutral-50/70 focus:bg-white p-4 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-neutral-400 leading-relaxed resize-none transition-colors"
                 />
+              </div>
+
+              {/* Optional Bound Custom Multi-Step Workflow */}
+              <div className="mt-3 rounded-2xl border border-neutral-200/60 bg-neutral-50/70 px-4 py-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="scheduled-custom-workflow"
+                    className="text-[12.5px] font-medium text-neutral-800"
+                  >
+                    Custom Workflow (optional)
+                  </label>
+                  <select
+                    id="scheduled-custom-workflow"
+                    data-testid="scheduled-custom-workflow-select"
+                    value={modalCustomWorkflowId}
+                    onChange={(e) => setModalCustomWorkflowId(e.target.value)}
+                    className="max-w-[230px] rounded-full border border-neutral-200/60 bg-white px-3 py-1.5 text-[12px] text-neutral-800 focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                  >
+                    <option value="">None (run prompt with model)</option>
+                    {customWorkflows.map((wf) => (
+                      <option key={wf.id} value={wf.id}>
+                        {wf.name} ({wf.steps.length} steps)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {modalCustomWorkflowId && (
+                  <input
+                    type="text"
+                    data-testid="scheduled-custom-workflow-target"
+                    value={modalCustomWorkflowTarget}
+                    onChange={(e) => setModalCustomWorkflowTarget(e.target.value)}
+                    placeholder="Workflow {{target}} input (e.g. repo name, topic, or ticker)"
+                    className="w-full rounded-full border border-neutral-200/60 bg-white px-3.5 py-1.5 text-[12px] text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                  />
+                )}
               </div>
 
               {/* Repeat & Time Container */}
@@ -2257,9 +2706,9 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  disabled={!modalPrompt.trim() || isSavingTask}
+                  disabled={(!modalPrompt.trim() && !modalCustomWorkflowId) || isSavingTask}
                   className={`px-5 py-2 rounded-full text-[11px] font-medium transition-colors border-0 ${
-                    modalPrompt.trim() && !isSavingTask
+                    (modalPrompt.trim() || modalCustomWorkflowId) && !isSavingTask
                       ? "bg-neutral-900 hover:bg-neutral-800 text-white cursor-pointer active:scale-95"
                       : "bg-neutral-200 text-neutral-400 cursor-not-allowed"
                   }`}

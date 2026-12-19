@@ -1,6 +1,7 @@
 export { ChatWindow } from "./components/ChatWindow";
 export type { ChatWindowProps } from "./components/ChatWindow";
 export { AssistantResponse } from "./components/AssistantResponse";
+export { ThinkingProgressIndicator } from "./components/ThinkingProgressIndicator";
 export { ChatInput } from "./components/ChatInput";
 export { ChatMessages } from "./components/ChatMessages";
 export { TosaraThinkingAnimation } from "./components/TosaraThinkingAnimation";

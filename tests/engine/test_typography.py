@@ -297,10 +297,19 @@ class TestTypographySignal(unittest.TestCase):
         with open(manifest_path, "r", encoding="utf-8") as f:
             manifest = json.load(f)
         item = next((m for m in manifest if m["pattern"] == "offset_page_numbers"), None)
-        if not item or not os.path.exists(item["pdf_path"]):
-            self.skipTest("offset_page_numbers PDF not found")
+        if not item:
+            self.skipTest("offset_page_numbers entry not found in manifest")
 
-        model = DocModel.from_pdf(item["pdf_path"])
+        if os.path.exists(item["pdf_path"]):
+            pdf_source = item["pdf_path"]
+        else:
+            from tools.synth.generator import generate_synthetic_variant
+
+            pdf_source, _, _ = generate_synthetic_variant(
+                item["pattern"], int(item["variant_index"]), int(item["seed"])
+            )
+
+        model = DocModel.from_pdf(pdf_source)
         hf = HeaderFooterModel.analyze(model)
         cands = extract_typography_candidates(model, hf)
         # The printed TOC is on page 1 of offset_page_numbers

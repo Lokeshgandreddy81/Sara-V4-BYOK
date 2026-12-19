@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
 import { describe, it } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RightWorkspacePanel } from "./RightWorkspacePanel";
+
+registerHooks({
+  load(url, context, nextLoad) {
+    if (url.endsWith("katex/dist/katex.min.css")) {
+      return { format: "module", source: "export default {};", shortCircuit: true };
+    }
+    return nextLoad(url, context);
+  },
+});
+
+const { RightWorkspacePanel } = await import("./RightWorkspacePanel.js");
 
 describe("RightWorkspacePanel", () => {
   it("dispatches all 5 WorkspacePanelPayload variants with a resize handle", () => {

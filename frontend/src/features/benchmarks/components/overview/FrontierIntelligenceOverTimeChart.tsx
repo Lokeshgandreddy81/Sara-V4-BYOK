@@ -11,7 +11,7 @@ const PLOT_BOTTOM = 355;
 const PLOT_WIDTH = PLOT_RIGHT - PLOT_LEFT;
 const PLOT_HEIGHT = PLOT_BOTTOM - PLOT_TOP;
 const T_MIN = new Date("2022-11-01T00:00:00Z").getTime();
-const T_MAX = new Date("2026-12-11T00:00:00Z").getTime();
+const T_MAX = new Date("2026-12-19T00:00:00Z").getTime();
 
 function getXCoordinate(dateStr: string): number {
   const t = new Date(dateStr + (dateStr.length === 10 ? "T00:00:00Z" : "")).getTime();
@@ -65,7 +65,7 @@ const FRONTIER_CREATORS: CreatorConfig[] = [
 
 /**
  * Chronological frontier model releases with published Artificial Analysis scores
- * (Nov 2022 – Dec 11, 2026).
+ * (Nov 2022 – Dec 19, 2026).
  */
 const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
   // ── Anthropic (#cc785c) ──
@@ -1299,6 +1299,16 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     displayDate: "September 10, 2026",
     score: 39,
   },
+  {
+    id: "deepseek-deepseek-v4-1-flash-1214-14",
+    name: "DeepSeek V4.1 Flash 1214 (Max)",
+    creatorId: "deepseek",
+    creatorName: "DeepSeek",
+    color: "#2243e6",
+    dateStr: "2026-12-14",
+    displayDate: "December 14, 2026",
+    score: 41,
+  },
 
   // ── Mistral (#f32e02) ──
   {
@@ -1381,6 +1391,16 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     displayDate: "October 6, 2026",
     score: 38,
   },
+  {
+    id: "mistral-mistral-5-flash-8",
+    name: "Mistral 5 Flash (Max)",
+    creatorId: "mistral",
+    creatorName: "Mistral",
+    color: "#f32e02",
+    dateStr: "2026-12-18",
+    displayDate: "December 18, 2026",
+    score: 40,
+  },
 
   // ── Institute of Foundation Models (#1521a9) ──
   {
@@ -1424,6 +1444,16 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     dateStr: "2026-10-16",
     displayDate: "October 16, 2026",
     score: 30,
+  },
+  {
+    id: "reflection-beam-2-0-pre-rl-1",
+    name: "Beam 2.0 (Pre-RL Checkpoint)",
+    creatorId: "reflection",
+    creatorName: "Reflection",
+    color: "#195428",
+    dateStr: "2026-12-11",
+    displayDate: "December 11, 2026",
+    score: 31,
   },
 
   // ── MiniMax (#EB3568) ──
@@ -1524,7 +1554,7 @@ const X_AXIS_TICKS = [
   { label: "Oct 25", date: "2025-10-01" },
   { label: "Mar 26", date: "2026-03-01" },
   { label: "Oct 26", date: "2026-10-01" },
-  { label: "Nov 26", date: "2026-11-17" },
+  { label: "Dec 26", date: "2026-12-19" },
 ];
 
 const Y_AXIS_TICKS = [70, 60, 50, 40, 30, 20, 10, 0];

@@ -166,56 +166,79 @@ const PATH_ACTIONS = new Set([
   "external_directory",
 ]);
 
-const READ_ONLY_TOOLS = new Set([
-  "Read",
-  "read",
-  "read_file",
-  "list_files",
-  "search_files",
-  "Glob",
-  "glob",
-  "grep",
-  "Grep",
-  "Skill",
-  "skill",
-  "read_skill",
-  "web_search",
-  "load_ui_schema",
-  "read_scratch",
-  "list_scratch",
-  "read_artifact",
-  "swarm_board_read",
-  "read_board",
-  "lookup_roadmap_node",
-  "lookup_benchmark_data",
-  "embed_knowledge_block",
+export type RegisteredToolCategory =
+  "read_only" | "orchestration_control" | "workspace_write" | "sandbox_exec" | "external_call";
+
+/**
+ * Single authoritative, case-normalized tool classification registry.
+ * Every built-in tool name is registered once in lowercase so casing aliases
+ * (e.g. `Read`/`read`, `Bash`/`bash`) resolve deterministically.
+ */
+const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new Map([
+  // Read-only workspace, skill, board, and knowledge inspection tools
+  ["read", "read_only"],
+  ["read_file", "read_only"],
+  ["list_files", "read_only"],
+  ["search_files", "read_only"],
+  ["glob", "read_only"],
+  ["grep", "read_only"],
+  ["skill", "read_only"],
+  ["read_skill", "read_only"],
+  ["web_search", "read_only"],
+  ["load_ui_schema", "read_only"],
+  ["read_scratch", "read_only"],
+  ["list_scratch", "read_only"],
+  ["read_artifact", "read_only"],
+  ["swarm_board_read", "read_only"],
+  ["read_board", "read_only"],
+  ["lookup_roadmap_node", "read_only"],
+  ["lookup_benchmark_data", "read_only"],
+  ["embed_knowledge_block", "read_only"],
+  ["open_workspace_panel", "read_only"],
+  ["compare_roadmaps", "read_only"],
+  ["memory_search", "read_only"],
+  ["search_project_knowledge", "read_only"],
+  ["list_plugin_workflows", "read_only"],
+  ["run_plugin_workflow", "read_only"],
+  ["run_custom_workflow", "read_only"],
+  // Orchestration & agent coordination tools
+  ["define_subagent", "orchestration_control"],
+  ["invoke_subagent", "orchestration_control"],
+  ["send_message", "orchestration_control"],
+  ["manage_subagents", "orchestration_control"],
+  ["swarm", "orchestration_control"],
+  ["swarm_board_post", "orchestration_control"],
+  ["ask_question", "orchestration_control"],
+  ["manage_schedules", "orchestration_control"],
+  ["subagent", "orchestration_control"],
+  ["post_note", "orchestration_control"],
+  ["todowrite", "orchestration_control"],
+  ["memory_save", "orchestration_control"],
+  ["memory_delete", "orchestration_control"],
+  // Workspace write tools
+  ["write", "workspace_write"],
+  ["edit", "workspace_write"],
+  ["multiedit", "workspace_write"],
+  ["write_scratch", "workspace_write"],
+  ["senduserfile", "workspace_write"],
+  // Sandbox execution tools
+  ["bash", "sandbox_exec"],
+  // External network / browser / media tools
+  ["browser_navigate", "external_call"],
+  ["browser_click", "external_call"],
+  ["browser_type", "external_call"],
+  ["browser_snapshot", "external_call"],
+  ["browser_screenshot", "external_call"],
+  ["browser_upload", "external_call"],
+  ["web_fetch", "external_call"],
+  ["fetch", "external_call"],
+  ["http_request", "external_call"],
+  ["generate_image", "external_call"],
 ]);
 
-const ORCHESTRATION_CONTROL_TOOLS = new Set([
-  "define_subagent",
-  "invoke_subagent",
-  "send_message",
-  "manage_subagents",
-  "swarm",
-  "swarm_board_post",
-  "ask_question",
-  "manage_schedules",
-  "Subagent",
-  "post_note",
-  "todowrite",
-]);
-
-const WORKSPACE_WRITE_TOOLS = new Set([
-  "Write",
-  "write",
-  "Edit",
-  "edit",
-  "MultiEdit",
-  "write_scratch",
-  "SendUserFile",
-]);
-
-const SANDBOX_EXEC_TOOLS = new Set(["Bash", "bash"]);
+export function lookupRegisteredToolCategory(toolName: string): RegisteredToolCategory | undefined {
+  return CANONICAL_TOOL_REGISTRY.get(toolName.trim().toLowerCase());
+}
 
 const READ_ONLY_MUTATION_SUFFIXES = [
   "_get",
@@ -230,19 +253,6 @@ const READ_ONLY_MUTATION_SUFFIXES = [
 
 /** Input key that turns `browser_navigate` into a whole-origin approval request. */
 export const BROWSER_ORIGIN_APPROVAL_KEY = "origin";
-
-const EXTERNAL_TOOL_EXACT = new Set([
-  "browser_navigate",
-  "browser_click",
-  "browser_type",
-  "browser_snapshot",
-  "browser_screenshot",
-  "browser_upload",
-  "web_fetch",
-  "fetch",
-  "http_request",
-  "generate_image",
-]);
 
 export const DEFAULT_PERMISSION_RULES: readonly PermissionRule[] = [
   { action: "read_only", resource: "*", effect: "allow" },
@@ -476,9 +486,9 @@ function isReadOnlyPrefixedTool(toolName: string): boolean {
 }
 
 function isExternalTool(toolName: string): boolean {
-  if (toolName.startsWith("mcp_") || toolName.startsWith("mcp__")) return true;
-  if (EXTERNAL_TOOL_EXACT.has(toolName)) return true;
-  const lower = toolName.toLowerCase();
+  const lower = toolName.trim().toLowerCase();
+  if (lower.startsWith("mcp_") || lower.startsWith("mcp__")) return true;
+  if (lookupRegisteredToolCategory(lower) === "external_call") return true;
   return (
     lower.startsWith("browser_") ||
     lower.startsWith("http_") ||
@@ -488,43 +498,56 @@ function isExternalTool(toolName: string): boolean {
 }
 
 function classifyReadOnlyResource(toolName: string, input: Record<string, unknown>): string {
-  if (toolName === "Skill" || toolName === "skill" || toolName === "read_skill") {
+  const lower = toolName.trim().toLowerCase();
+  if (lower === "skill" || lower === "read_skill") {
     return firstString(input, ["skill", "name", "skillId", "path"]) ?? "skill";
   }
-  if (toolName === "web_search") {
+  if (lower === "web_search") {
     return firstString(input, ["query", "url"]) ?? "web_search";
   }
-  if (toolName === "load_ui_schema") {
+  if (lower === "load_ui_schema") {
     return firstString(input, ["schema", "kind", "name", "type"]) ?? "ui_schema";
   }
-  if (toolName === "lookup_roadmap_node") {
+  if (lower === "lookup_roadmap_node") {
     return firstString(input, ["topic", "query", "nodeId", "roadmapId"]) ?? "roadmaps";
   }
-  if (toolName === "lookup_benchmark_data") {
+  if (lower === "lookup_benchmark_data") {
     return (
       firstString(input, ["modelId", "evaluationId", "query", "model", "evaluation", "creator"]) ??
       "benchmarks"
     );
   }
-  if (toolName === "embed_knowledge_block") {
+  if (lower === "embed_knowledge_block") {
     return (
       firstString(input, ["roadmapId", "sectionQuery", "evaluationId", "view", "query", "kind"]) ??
       "knowledge_block"
     );
   }
-  if (toolName === "swarm_board_read" || toolName === "read_board") {
+  if (lower === "open_workspace_panel") {
+    return firstString(input, ["panel", "view", "topicId", "roadmapId", "title"]) ?? "workspace";
+  }
+  if (lower === "compare_roadmaps") {
+    return (
+      firstString(input, ["leftId", "rightId", "roadmapA", "roadmapB", "query"]) ??
+      "compare_roadmaps"
+    );
+  }
+  if (lower === "memory_search" || lower === "search_project_knowledge") {
+    return firstString(input, ["query", "projectId"]) ?? lower;
+  }
+  if (lower === "list_plugin_workflows") {
+    return "installed_plugins";
+  }
+  if (lower === "run_plugin_workflow" || lower === "run_custom_workflow") {
+    return firstString(input, ["target", "workflowId", "pluginId"]) ?? lower;
+  }
+  if (lower === "swarm_board_read" || lower === "read_board") {
     return firstString(input, ["from", "channel"]) ?? "swarm_board";
   }
-  if (
-    toolName === "Glob" ||
-    toolName === "glob" ||
-    toolName === "grep" ||
-    toolName === "Grep" ||
-    toolName === "search_files"
-  ) {
+  if (lower === "glob" || lower === "grep" || lower === "search_files") {
     return firstString(input, ["path", "pattern", "glob", "query", "directory", "dir"]) ?? "*";
   }
-  if (toolName === "list_scratch") {
+  if (lower === "list_scratch") {
     return firstString(input, ["fromAgentId", "agentId", "path"]) ?? ".";
   }
   return (
@@ -579,23 +602,26 @@ export function classifyToolAction(
   toolName: string,
   input: Record<string, unknown> = {}
 ): ClassifiedToolAction {
-  if (READ_ONLY_TOOLS.has(toolName)) {
+  const lower = toolName.trim().toLowerCase();
+  const registeredCategory = lookupRegisteredToolCategory(lower);
+
+  if (registeredCategory === "read_only") {
     const resource = classifyReadOnlyResource(toolName, input);
     const actionKind: ChatPermissionActionKind =
-      toolName === "web_search" ? "external_call" : "sandbox_exec";
+      lower === "web_search" ? "external_call" : "sandbox_exec";
     return {
       action: "read_only",
       resource,
       actionKind,
       sandboxScope: "read_only",
       summary:
-        toolName === "web_search"
+        lower === "web_search"
           ? `Perform read-only web search for "${normalizeSingleLine(resource, 120)}".`
           : `Inspect read-only resource "${normalizeSingleLine(resource, 120)}" via ${toolName}.`,
     };
   }
 
-  if (toolName === "run_workflow") {
+  if (lower === "run_workflow") {
     // Arbitrary Python execution is code execution, not mere orchestration.
     const resource = firstString(input, ["Description", "ScriptPath"]) ?? "python workflow";
     return {
@@ -607,7 +633,7 @@ export function classifyToolAction(
     };
   }
 
-  if (toolName === "schedule") {
+  if (lower === "schedule") {
     // Creating persistent recurring schedules is a state-mutating action and
     // must require explicit user approval rather than auto-allow.
     const resource =
@@ -621,7 +647,7 @@ export function classifyToolAction(
     };
   }
 
-  if (ORCHESTRATION_CONTROL_TOOLS.has(toolName)) {
+  if (registeredCategory === "orchestration_control") {
     const resource =
       firstString(input, [
         "TypeName",
@@ -642,7 +668,7 @@ export function classifyToolAction(
     };
   }
 
-  if (toolName === "apply_subagent_patch") {
+  if (lower === "apply_subagent_patch") {
     const patchId = firstString(input, ["patchId"]) ?? "subagent-patch";
     const role = firstString(input, ["role"]) ?? "implementer";
     const changed = typeof input["changedCount"] === "number" ? input["changedCount"] : 0;
@@ -660,15 +686,15 @@ export function classifyToolAction(
     };
   }
 
-  if (WORKSPACE_WRITE_TOOLS.has(toolName)) {
+  if (registeredCategory === "workspace_write") {
     const resource =
       firstString(input, ["path", "file_path", "filePath", "target", "filename"]) ?? toolName;
     let summary: string;
-    if (toolName === "SendUserFile") {
+    if (lower === "senduserfile") {
       summary = `Deliver workspace file "${normalizeSingleLine(resource, 120)}" to the user.`;
-    } else if (toolName === "write_scratch") {
+    } else if (lower === "write_scratch") {
       summary = `Write isolated scratch artifact "${normalizeSingleLine(resource, 120)}".`;
-    } else if (toolName === "Edit" || toolName === "edit" || toolName === "MultiEdit") {
+    } else if (lower === "edit" || lower === "multiedit") {
       summary = `Modify workspace file "${normalizeSingleLine(resource, 120)}".`;
     } else {
       summary = `Write workspace file "${normalizeSingleLine(resource, 120)}".`;
@@ -682,7 +708,7 @@ export function classifyToolAction(
     };
   }
 
-  if (SANDBOX_EXEC_TOOLS.has(toolName)) {
+  if (registeredCategory === "sandbox_exec") {
     const resource = firstString(input, ["command", "cmd"]) ?? "bash";
     return {
       action: "sandbox_exec",
@@ -693,7 +719,6 @@ export function classifyToolAction(
     };
   }
 
-  const lower = toolName.toLowerCase();
   if (lower.startsWith("project_")) {
     return classifyScopedEntityTool(toolName, input, {
       entityLabel: "project",

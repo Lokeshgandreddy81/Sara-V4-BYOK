@@ -13,6 +13,7 @@ export type SafeToolErrorCode =
   | "file_too_large"
   | "invalid_arguments"
   | "not_found"
+  | "capability_denied"
   | "tool_timeout"
   | "tool_aborted"
   | "io_error"

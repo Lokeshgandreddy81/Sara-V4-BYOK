@@ -1,25 +1,53 @@
 import assert from "node:assert/strict";
-import test from "node:test";
-import { callbackError, safeInternalPath } from "./authCallback";
+import { describe, it } from "node:test";
+import { callbackError, safeInternalPath } from "./authCallback.ts";
 
-test("callback redirect accepts only a same-origin path", () => {
-  assert.equal(safeInternalPath("/chat?mode=recent#top"), "/chat?mode=recent#top");
-  assert.equal(safeInternalPath("//example.com"), "/chat");
-  assert.equal(safeInternalPath("https://example.com"), "/chat");
-  assert.equal(safeInternalPath("/\\example.com"), "/chat");
-  assert.equal(safeInternalPath(null), "/chat");
-});
+describe("authCallback deterministic OAuth fixture checks", () => {
+  describe("safeInternalPath", () => {
+    it("defaults to /chat when next is missing or empty", () => {
+      assert.equal(safeInternalPath(null), "/chat");
+      assert.equal(safeInternalPath(""), "/chat");
+    });
 
-test("callback explains canceled or expired Google sign-in from query or fragment", () => {
-  const message = "Google sign-in was canceled or expired. Please try again.";
-  assert.equal(callbackError("?error_code=otp_expired", ""), message);
-  assert.equal(callbackError("", "#error=access_denied"), message);
-});
+    it("allows valid internal app paths", () => {
+      assert.equal(safeInternalPath("/projects"), "/projects");
+      assert.equal(safeInternalPath("/chat?view=scheduled"), "/chat?view=scheduled");
+    });
 
-test("callback does not display provider-controlled error text", () => {
-  assert.equal(
-    callbackError("?error_description=<script>alert(1)</script>", ""),
-    "We couldn’t complete Google sign-in. Please try again."
-  );
-  assert.equal(callbackError("", "#access_token=abc&type=email"), null);
+    it("blocks open-redirect attempts", () => {
+      assert.equal(safeInternalPath("https://evil.example/phish"), "/chat");
+      assert.equal(safeInternalPath("//evil.example/phish"), "/chat");
+      assert.equal(safeInternalPath("/\\evil.example"), "/chat");
+    });
+  });
+
+  describe("callbackError", () => {
+    it("returns null on clean OAuth callback", () => {
+      assert.equal(callbackError("?code=abc123&next=/projects", ""), null);
+      assert.equal(callbackError("", "#access_token=tok&token_type=bearer"), null);
+    });
+
+    it("handles access_denied and otp_expired in search or hash", () => {
+      assert.match(callbackError("?error=access_denied", "") ?? "", /canceled or expired/i);
+      assert.match(callbackError("", "#error_code=otp_expired") ?? "", /canceled or expired/i);
+    });
+
+    it("handles flow_state_expired and flow_state_not_found", () => {
+      assert.match(
+        callbackError("?error_code=flow_state_expired", "") ?? "",
+        /could not be completed in this browser/i
+      );
+      assert.match(
+        callbackError("", "#error=flow_state_not_found") ?? "",
+        /could not be completed in this browser/i
+      );
+    });
+
+    it("handles generic provider error_description without leaking raw error details", () => {
+      assert.equal(
+        callbackError("?error_description=Server+error", ""),
+        "We couldn’t complete Google sign-in. Please try again."
+      );
+    });
+  });
 });

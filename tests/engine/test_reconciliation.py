@@ -695,6 +695,8 @@ class TestPhase5AReconciliation(unittest.TestCase):
         self.assertTrue(res.error)
 
     def test_all_176_synthetic_variants_schema_and_invariants(self) -> None:
+        from tools.synth.generator import generate_synthetic_variant
+
         manifest_path = REPO_ROOT / "gold" / "synth" / "manifest.json"
         if not manifest_path.exists():
             self.skipTest("gold/synth/manifest.json not present")
@@ -705,15 +707,19 @@ class TestPhase5AReconciliation(unittest.TestCase):
         statuses = {}
         for item in manifest:
             pdf_path = REPO_ROOT / item["pdf_path"]
-            if not pdf_path.exists():
-                continue
-            res = extract_chapters(pdf_path)
+            if pdf_path.exists():
+                pdf_input = pdf_path
+            else:
+                pdf_input, _, _ = generate_synthetic_variant(
+                    item["pattern"], int(item["variant_index"]), int(item["seed"])
+                )
+            res = extract_chapters(pdf_input)
             # Validate every SPEC invariant via Pydantic ExtractionResult
             ExtractionResult.model_validate(res.model_dump())
             self.assertNotEqual(res.status, "failed", f"Synthetic variant failed: {item['variant_id']} -> {res.error}")
             statuses[res.status] = statuses.get(res.status, 0) + 1
 
-        self.assertGreater(sum(statuses.values()), 0)
+        self.assertEqual(sum(statuses.values()), len(manifest))
 
     def test_compound_part_chapter_heading_classified_as_chapter(self) -> None:
         entries = [

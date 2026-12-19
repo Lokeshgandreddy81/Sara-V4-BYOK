@@ -1,7 +1,7 @@
 # Chapter Extraction Specification (SPEC.md)
 
 **Document Version:** 1.0.0  
-**Status:** DRAFT (Under Review)  
+**Status:** APPROVED (Rulings 1–12 Approved 2026-11-22; Section 7 Quantitative Target Metrics Proposed)  
 **Schema Definition:** `packages/contracts/src/schemas/chapterExtraction.ts`  
 **Python Model:** `python/src/chapter_schemas.py`  
 **TypeScript Types:** `packages/contracts/src/types/chapterExtraction.ts`

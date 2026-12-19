@@ -24,6 +24,8 @@ export interface ScheduledTask {
   effort?: "Low" | "Medium" | "High";
   apiKey?: string;
   runOnThisComputer?: boolean;
+  customWorkflowId?: string;
+  customWorkflowTarget?: string;
 }
 
 export interface TaskTemplate {

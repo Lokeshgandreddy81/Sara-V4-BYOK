@@ -1150,8 +1150,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                   isExpandedWidth={chapterChatWidthPct >= 52}
                   onToggleExpandWidth={
                     isDesktopSplit
-                      ? () =>
-                          setChapterChatWidthPct((current) => (current >= 52 ? 38 : 60))
+                      ? () => setChapterChatWidthPct((current) => (current >= 52 ? 38 : 60))
                       : undefined
                   }
                   onOpenProviders={() => onOpenProviders?.()}

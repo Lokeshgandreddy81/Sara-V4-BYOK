@@ -13,6 +13,7 @@ import {
   NotebookPen,
   ArrowDown,
   BookmarkPlus,
+  Brain,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -561,6 +562,8 @@ interface ChatMessagesProps {
   onContinueFromSelection?: (text: string, messageId: string) => void;
   /** "Add to Notes": appends tutor text to the conversation's notes without opening them. */
   onAddToNotes?: (text: string, messageId: string) => void;
+  /** Opens the Save-to-Memory modal pre-filled with a user or assistant message. */
+  onSaveToMemory?: (content: string, role: "user" | "assistant") => void;
   onAnnotateCodeLines?: (annotation: {
     messageId: string;
     text: string;
@@ -695,6 +698,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSaveRecommendationAsTask,
     onContinueFromSelection,
     onAddToNotes,
+    onSaveToMemory,
     onAnnotateCodeLines,
     onEditMessage,
     onRevertMessage,
@@ -1478,6 +1482,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   <Undo2 size={13} strokeWidth={1.75} />
                                 </button>
                               )}
+                              {onSaveToMemory && message.content.trim().length > 0 && (
+                                <button
+                                  type="button"
+                                  data-testid="save-message-to-memory"
+                                  onClick={() => onSaveToMemory(message.content, "user")}
+                                  title="Save to memory"
+                                  aria-label="Save to memory"
+                                  className="p-1 rounded-full hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                >
+                                  <Brain size={13} strokeWidth={1.75} />
+                                </button>
+                              )}
                               <button
                                 type="button"
                                 onClick={() => handleCopy(message.id, message.content)}
@@ -2134,6 +2150,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                             >
                               <NotebookPen size={13} strokeWidth={1.75} />
+                            </button>
+                          )}
+                          {hasCompletedResponse && !isError && onSaveToMemory && (
+                            <button
+                              type="button"
+                              data-testid="save-message-to-memory"
+                              onClick={() => onSaveToMemory(message.content, "assistant")}
+                              title="Save to memory"
+                              aria-label="Save to memory"
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            >
+                              <Brain size={13} strokeWidth={1.75} />
                             </button>
                           )}
                           {hasCompletedResponse && !isError && (

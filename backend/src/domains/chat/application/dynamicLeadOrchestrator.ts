@@ -2825,6 +2825,9 @@ export async function runDynamicLeadOrchestrator(
             input: call.input,
             ...(call.thoughtSignature ? { thoughtSignature: call.thoughtSignature } : {}),
             ...(call.reasoningContent ? { reasoningContent: call.reasoningContent } : {}),
+            ...(call.reasoningDetails !== undefined
+              ? { reasoningDetails: call.reasoningDetails }
+              : {}),
           })),
         ],
       });
@@ -2834,6 +2837,21 @@ export async function runDynamicLeadOrchestrator(
       try {
         for (const call of turn.toolCalls) {
           if (params.signal.aborted) throw abortError(params.signal);
+          if (call.inputError) {
+            resultPromises.push(
+              Promise.resolve({
+                type: "tool_result",
+                tool_use_id: call.id,
+                content: boundedJson({
+                  status: "rejected",
+                  reason: "invalid_arguments",
+                  error: `Invalid JSON arguments for ${call.name}.`,
+                }),
+                is_error: true,
+              })
+            );
+            continue;
+          }
           if (
             pendingWaits.length > 0 &&
             (call.name === "spawn_agent" ||

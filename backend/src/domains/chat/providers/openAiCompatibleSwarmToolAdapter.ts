@@ -476,23 +476,26 @@ function toOpenAiMessages(messages: SwarmToolTurnMessage[], systemPrompt: string
             ]
           : []
       );
-      const reasoningBlock = blocks.find(
-        (block) =>
-          block.type === "tool_use" &&
-          ((typeof block.reasoningContent === "string" && block.reasoningContent.length > 0) ||
-            (Array.isArray(block.reasoningDetails) && block.reasoningDetails.length > 0))
-      );
+      const reasoningParts: string[] = [];
+      const reasoningDetails: unknown[] = [];
+      for (const block of blocks) {
+        if (block.type !== "tool_use") continue;
+        if (
+          typeof block.reasoningContent === "string" &&
+          block.reasoningContent.length > 0 &&
+          !reasoningParts.includes(block.reasoningContent)
+        ) {
+          reasoningParts.push(block.reasoningContent);
+        }
+        if (Array.isArray(block.reasoningDetails) && block.reasoningDetails.length > 0) {
+          reasoningDetails.push(...block.reasoningDetails);
+        }
+      }
       result.push({
         role: "assistant",
         ...(text.length ? { content: text.join("\n") } : { content: null }),
-        ...(typeof reasoningBlock?.reasoningContent === "string" &&
-        reasoningBlock.reasoningContent.length > 0
-          ? { reasoning_content: reasoningBlock.reasoningContent }
-          : {}),
-        ...(Array.isArray(reasoningBlock?.reasoningDetails) &&
-        reasoningBlock.reasoningDetails.length > 0
-          ? { reasoning_details: reasoningBlock.reasoningDetails }
-          : {}),
+        ...(reasoningParts.length > 0 ? { reasoning_content: reasoningParts.join("\n") } : {}),
+        ...(reasoningDetails.length > 0 ? { reasoning_details: reasoningDetails } : {}),
         ...(toolCalls.length ? { tool_calls: toolCalls } : {}),
       });
     } else {

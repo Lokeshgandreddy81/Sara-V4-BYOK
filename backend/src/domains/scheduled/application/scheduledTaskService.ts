@@ -9,7 +9,11 @@ import {
   type UpdateScheduledTaskRequest,
   type ImportScheduledTasksRequest,
 } from "@charan-interiors/contracts";
-import { CHAT_GENERATION_TIMEOUT_MS, processChat } from "../../chat/application/chat.service.js";
+import {
+  CHAT_GENERATION_TIMEOUT_MS,
+  processChat,
+  runScheduledCustomWorkflow,
+} from "../../chat/application/chat.service.js";
 import {
   actionableProviderError,
   classifyProviderFailure,
@@ -21,7 +25,10 @@ import {
   getSiblingOpenRouterKey,
   type ProviderCredential,
 } from "../../credentials/application/credentialVault.js";
-import { getInstalledPluginInstructions } from "../../credentials/application/connectorVault.js";
+import {
+  getInstalledPluginInstructions,
+  resolveScheduledUserConnectors,
+} from "../../credentials/application/connectorVault.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
 import { AppError } from "../../../platform/errors/errors.js";
@@ -49,6 +56,7 @@ function assertValidSuppliedApiKey(apiKey: string): void {
 }
 type CredentialLoader = typeof getProviderCredential;
 type PluginInstructionsLoader = typeof getInstalledPluginInstructions;
+type ScheduledConnectorsLoader = typeof resolveScheduledUserConnectors;
 
 export class ScheduledTaskService {
   constructor(
@@ -56,7 +64,8 @@ export class ScheduledTaskService {
     private readonly conversations = new ConversationRepository(),
     private readonly generateChat: ChatGenerator = processChat,
     private readonly loadCredential: CredentialLoader = getProviderCredential,
-    private readonly loadPluginInstructions: PluginInstructionsLoader = getInstalledPluginInstructions
+    private readonly loadPluginInstructions: PluginInstructionsLoader = getInstalledPluginInstructions,
+    private readonly loadScheduledConnectors: ScheduledConnectorsLoader = resolveScheduledUserConnectors
   ) {}
 
   async list(userId: string): Promise<ScheduledTaskRecord[]> {
@@ -101,10 +110,13 @@ export class ScheduledTaskService {
    */
   private async checkCredentialForTask(
     userId: string,
-    task: TaskModel & { isActive: boolean },
+    task: TaskModel & { isActive: boolean; customWorkflowId?: string | null | undefined },
     apiKey?: string,
     headerBaseUrl?: string
   ): Promise<void> {
+    if (task.customWorkflowId?.trim()) {
+      return;
+    }
     if (!task.isActive) {
       if (apiKey || headerBaseUrl) {
         await this.resolveScheduledCredential(userId, task, apiKey, headerBaseUrl);
@@ -188,6 +200,9 @@ export class ScheduledTaskService {
   ): Promise<ScheduledTaskRunRecord | null> {
     const task = await this.tasks.get(userId, taskId);
     if (!task) return null;
+    if (task.customWorkflowId?.trim()) {
+      return await this.tasks.createManualRun(userId, taskId);
+    }
     const provider = taskProvider(task);
     const saved = await this.resolveScheduledCredential(
       userId,
@@ -260,6 +275,39 @@ export class ScheduledTaskService {
     const timeoutSignal = AbortSignal.timeout(maxDurationMs);
 
     try {
+      if (task.customWorkflowId?.trim()) {
+        const connectors: Awaited<ReturnType<ScheduledConnectorsLoader>> =
+          await this.loadScheduledConnectors(task.userId).catch(() => ({
+            mcpServers: [],
+            installedPluginIds: [],
+          }));
+        const wfResult = await runScheduledCustomWorkflow({
+          userId: task.userId,
+          workflowId: task.customWorkflowId.trim(),
+          target: task.customWorkflowTarget?.trim() || task.prompt,
+          ...(connectors.webSearchFn ? { webSearchFn: connectors.webSearchFn } : {}),
+          ...(connectors.mcpServers?.length ? { mcpServers: connectors.mcpServers } : {}),
+          signal: timeoutSignal,
+        });
+        if (!wfResult.ok) {
+          throw new Error(wfResult.error || "Bound custom workflow execution failed.");
+        }
+        let conversationId: string | null = null;
+        if (task.notifications === "Important updates") {
+          conversationId = await this.persistAndLinkConversation(task, wfResult.output, false);
+        }
+        await this.tasks.finishRun({
+          runId: run.id,
+          taskId: task.id,
+          status: "succeeded",
+          finishedAt: Date.now(),
+          output: wfResult.output,
+          modelUsed: "custom-workflow",
+          providerUsed: "workflow",
+          ...(conversationId ? { conversationId } : {}),
+        });
+        return;
+      }
       const model = MODEL_REGISTRY[task.model];
       if (!model?.isChatModel) throw new Error("The selected model is no longer available.");
       const provider = taskProvider(task);
@@ -270,12 +318,37 @@ export class ScheduledTaskService {
         );
       }
 
-      // Installed plugins guide unattended runs too. Connector tools are not offered: a
-      // scheduled run has no one to approve a tool call.
-      const pluginInstructions = await this.loadPluginInstructions(task.userId);
+      // Autonomous unattended agent run: carry forward recent run-to-run history (when
+      // continuing the same conversation) and wire the user's web search, read-only MCP
+      // connectors, and installed plugin workflows under strict unattendedReadOnly mode.
+      let priorMessages: Array<{ role: "user" | "assistant"; content: string }> = [];
+      if (!task.startInNewChat && task.conversationId) {
+        try {
+          const existing = await this.conversations.get(task.userId, task.conversationId);
+          if (existing?.messages?.length) {
+            priorMessages = existing.messages
+              .filter(
+                (m): m is typeof m & { role: "user" | "assistant" } =>
+                  (m.role === "user" || m.role === "assistant") && m.content.trim().length > 0
+              )
+              .slice(-10)
+              .map((m) => ({ role: m.role, content: m.content }));
+          }
+        } catch {
+          // Best-effort history continuity; run still succeeds without prior turns.
+        }
+      }
+      const connectors: Awaited<ReturnType<ScheduledConnectorsLoader>> =
+        await this.loadScheduledConnectors(task.userId).catch(() => ({
+          mcpServers: [],
+          installedPluginIds: [],
+        }));
+      const pluginInstructions =
+        (await this.loadPluginInstructions(task.userId)) ?? connectors.pluginInstructions;
       const response = await this.generateChat(
         {
-          messages: [{ role: "user", content: task.prompt }],
+          ...(task.conversationId ? { conversationId: task.conversationId } : {}),
+          messages: [...priorMessages, { role: "user", content: task.prompt }],
           model: task.model,
           ...(task.customModel ? { customModel: task.customModel } : {}),
           ...(task.customProvider ? { customProvider: task.customProvider } : {}),
@@ -285,6 +358,14 @@ export class ScheduledTaskService {
           injectedApiKey: credential.apiKey,
           injectedBaseUrl: credential.baseUrl,
           signal: timeoutSignal,
+          userId: task.userId,
+          unattendedReadOnly: true,
+          usageConversationId: task.conversationId || `scheduled-${task.id}-${run.id}`,
+          ...(connectors.webSearchFn ? { webSearchFn: connectors.webSearchFn } : {}),
+          ...(connectors.mcpServers.length ? { mcpServers: connectors.mcpServers } : {}),
+          ...(connectors.installedPluginIds.length
+            ? { installedPluginIds: connectors.installedPluginIds }
+            : {}),
           ...(pluginInstructions ? { pluginInstructions } : {}),
         }
       );
