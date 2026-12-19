@@ -442,6 +442,64 @@
       "officialUrl": "https://artificialanalysis.ai/models/gemini-helium"
     },
     {
+      "id": "gemini-titanium-cyber",
+      "name": "Gemini Titanium (cyber-frontier)",
+      "creator": "google",
+      "creatorDisplayName": "Google",
+      "releaseDate": "2026-12-16",
+      "weightsType": "commercial-restricted",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": null,
+      "isReasoningModel": true,
+      "reasoningType": "extended-thinking",
+      "modalities": [
+        "text"
+      ],
+      "quality": {
+        "intelligenceIndex": null,
+        "mmluPro": null,
+        "gpqaDiamond": null,
+        "sweBenchVerified": null,
+        "humanitiesLastExam": null,
+        "chatbotArenaElo": null,
+        "omniscienceAccuracy": null,
+        "omniscienceNonHallucination": null,
+        "math500": null,
+        "briefcaseV11": null,
+        "gdpvalAa": null,
+        "terminalBench40": null,
+        "terminalBench41": null,
+        "frontierCode20": null,
+        "analystAgentAa": null,
+        "itBenchAa": null,
+        "automationBenchAa": null,
+        "harveyLabAa": null,
+        "gdpPdfAllPass": null,
+        "hleDiamond": null,
+        "terminalBenchScience01": null,
+        "critPtV2HardSubset": null
+      },
+      "performance": {
+        "outputSpeedTokensPerSec": null,
+        "ttftSeconds": null,
+        "endToEnd500TokensSec": null
+      },
+      "pricing": {
+        "blendedPricePer1M": 12,
+        "inputPricePer1M": 6,
+        "outputPricePer1M": 30,
+        "cacheHitPricePer1M": 0,
+        "costPerTaskUsd": null
+      },
+      "summary": "Restricted frontier cybersecurity model (Fairwind Beacon tier). SEC-bench Pro: 92.2%; ExploitBench PLUS: 63.5%; SRE-Bench: 99.2%. Public AA Intelligence Index and throughput metrics are unpublished.",
+      "tags": [
+        "reasoning",
+        "frontier",
+        "cybersecurity"
+      ],
+      "officialUrl": "https://deepmind.google"
+    },
+    {
       "id": "mistral-5-flash-max",
       "name": "Mistral 5 Flash (Max)",
       "creator": "mistral",

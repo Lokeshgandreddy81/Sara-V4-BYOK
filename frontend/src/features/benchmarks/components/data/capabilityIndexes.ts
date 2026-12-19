@@ -29,6 +29,17 @@ function gemini4NeonCapabilityModels(
   }));
 }
 
+function geminiHeliumCapabilityModels(
+  values: readonly [number, number, number, number, number]
+): CapabilityIndexModel[] {
+  return (["xhigh", "high", "medium", "low", "minimal"] as const).map((effort, index) => ({
+    name: `Gemini Helium (${effort})`,
+    creator: "google",
+    color: "#34A853",
+    value: values[index]!,
+  }));
+}
+
 function gpt62CapabilityModels(
   astra: readonly [number, number, number, number, number],
   sol: readonly [number, number, number, number, number]
@@ -77,6 +88,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
     models: rankModels([
       ...gpt63AstraCapabilityModels([60, 61, 60, 60, 55, 47]),
       ...gemini4NeonCapabilityModels([65, 63, 60, 55]),
+      ...geminiHeliumCapabilityModels([64, 60, 55, 47, 41]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
         creator: "anthropic",
@@ -168,6 +180,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
     models: rankModels([
       ...gpt63AstraCapabilityModels([63, 63, 63, 62, 58, 50]),
       ...gemini4NeonCapabilityModels([64, 62, 59, 55]),
+      ...geminiHeliumCapabilityModels([66, 62, 56, 47, 42]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
         creator: "anthropic",
@@ -259,6 +272,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
     models: rankModels([
       ...gpt63AstraCapabilityModels([59, 58, 58, 57, 53, 46]),
       ...gemini4NeonCapabilityModels([64, 63, 60, 55]),
+      ...geminiHeliumCapabilityModels([63, 60, 55, 45, 38]),
       {
         name: "Claude Fable 5.2 (max with fallback)",
         creator: "anthropic",
@@ -416,6 +430,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
     totalModels: 279,
     models: rankModels([
       ...gpt63AstraCapabilityModels([67, 68, 66, 65, 60, 49]),
+      ...geminiHeliumCapabilityModels([59, 55, 47, 34, 29]),
       {
         name: "Claude Fable 5.2 (xhigh)",
         creator: "anthropic",
@@ -509,6 +524,7 @@ export const CAPABILITY_INDEXES: CapabilityIndexConfig[] = [
     totalModels: 279,
     models: rankModels([
       ...gpt63AstraCapabilityModels([62, 62, 61, 59, 54, 46]),
+      ...geminiHeliumCapabilityModels([62, 58, 53, 44, 38]),
       { name: "Gemini 4 Neon (xhigh)", creator: "google", color: "#34A853", value: 62 },
       {
         name: "Claude Fable 5.2 (max with fallback)",
