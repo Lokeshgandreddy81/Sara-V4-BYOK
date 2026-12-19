@@ -142,3 +142,59 @@ test("signature animation exposes semantic states and a reduced-motion CSS fallb
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /\.tosara-constellation[^}]*transform:\s*none/);
 });
+
+test("semantic tool rows and grouped tool steps render cleanly without raw Tool/Sara pills", () => {
+  const markup = renderToStaticMarkup(
+    createElement(ThinkingProgressIndicator, {
+      progress: {
+        mode: "status",
+        summary: "Checking benchmarks",
+        activities: [
+          {
+            id: "tool-1",
+            kind: "tool",
+            summary: "Searched web · Gemini Helium",
+            status: "completed",
+          },
+          {
+            id: "tool-2",
+            kind: "tool",
+            summary: "Read benchmarkModels.ts",
+            status: "completed",
+          },
+        ],
+      },
+      elapsedSeconds: 4.5,
+      collapseAfterResponse: true,
+    })
+  );
+  assert.match(markup, /Thought for 4\.5s/);
+  assert.match(markup, /2 steps/);
+  assert.match(markup, /Explored 2 steps/);
+  assert.doesNotMatch(markup, />Tool</);
+  assert.doesNotMatch(markup, />Tools \(2\)</);
+});
+
+test("structured toolName, target, and durationMs render per-step timing in ActivityTimeline", async () => {
+  const { ActivityTimeline } = await import("./ActivityTimeline.js");
+  const markup = renderToStaticMarkup(
+    createElement(ActivityTimeline, {
+      activities: [
+        {
+          id: "tool-struct-1",
+          kind: "tool",
+          summary: "Ran npm run typecheck",
+          toolName: "Ran",
+          target: "npm run typecheck",
+          input: "npm run typecheck",
+          output: "0 errors",
+          durationMs: 1400,
+          status: "completed",
+        },
+      ],
+    })
+  );
+  assert.match(markup, /Ran/);
+  assert.match(markup, /npm run typecheck/);
+  assert.match(markup, /1\.4s/);
+});

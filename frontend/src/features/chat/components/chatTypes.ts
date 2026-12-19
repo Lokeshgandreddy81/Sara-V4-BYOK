@@ -1,4 +1,5 @@
 import type { ChatAttachmentFile } from "../../../app/files/chatAttachments";
+import type { LiveChatActivity } from "./thinkingProgress";
 import type {
   ChatExecutionTrace,
   ChatProgressTask,
@@ -70,6 +71,7 @@ export interface ChatMessage {
   executionTrace?: ChatExecutionTrace;
   taskPlan?: ChatProgressTask[];
   swarmState?: ChatSwarmState;
+  activities?: LiveChatActivity[];
   /** /teaching or /practice state after this turn, including the question awaiting the learner. */
   teachingPractice?: TeachingPracticeMetadata;
   /** Slash-command mode state after this turn (/flashcards, /coding, /debug, /teachback, /sql, /notes, /draw, /side). */

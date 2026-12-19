@@ -989,7 +989,16 @@ async function runAnthropicSkillsToolLoop(params: {
     // and the resolved path when it settles, both keyed by the loop's tool call id.
     const toolTraceRegistry = buildLeadToolTraceRegistry(mcpBindings);
     const resolvedToolTraces = new Map<string, string>();
+    const resolvedToolPayloads = new Map<string, { input?: string; output?: string }>();
     const liveToolEvents = new Map<string, ChatAgentToolEvent>();
+    const formatLeadToolInput = (toolInput: Record<string, unknown>): string | undefined => {
+      try {
+        const raw = JSON.stringify(toolInput, null, 2);
+        return raw && raw !== "{}" ? raw.slice(0, 400) : undefined;
+      } catch {
+        return undefined;
+      }
+    };
     const emitLeadToolEvent = (event: ChatAgentToolEvent): void => {
       params.options.onToolEvent?.(event);
       params.options.onProgress?.({
@@ -998,6 +1007,11 @@ async function runAnthropicSkillsToolLoop(params: {
         kind: "tool",
         summary: event.summary,
         status: event.status === "running" ? "active" : event.status,
+        toolName: event.toolName,
+        ...(event.target ? { target: event.target } : {}),
+        ...(event.input ? { input: event.input } : {}),
+        ...(event.output ? { output: event.output } : {}),
+        ...(typeof event.durationMs === "number" ? { durationMs: event.durationMs } : {}),
       });
     };
     const handleLeadToolEvent = (event: ChatAgentToolEvent): void => {
@@ -1012,7 +1026,15 @@ async function runAnthropicSkillsToolLoop(params: {
       }
       liveToolEvents.delete(event.id);
       const resolved = resolvedToolTraces.get(event.id);
-      emitLeadToolEvent(resolved ? { ...event, summary: resolved } : event);
+      const payload = resolvedToolPayloads.get(event.id);
+      resolvedToolTraces.delete(event.id);
+      resolvedToolPayloads.delete(event.id);
+      emitLeadToolEvent({
+        ...event,
+        ...(resolved ? { summary: resolved } : {}),
+        ...(payload?.input ? { input: event.input ?? payload.input } : {}),
+        ...(payload?.output ? { output: event.output ?? payload.output } : {}),
+      });
     };
     const activeCoordinator = coordinator;
     let capturedWorkspacePanel: WorkspacePanelPayload | undefined;
@@ -1171,7 +1193,14 @@ async function runAnthropicSkillsToolLoop(params: {
       const callId = context?.toolCallId;
       const started = callId ? liveToolEvents.get(callId) : undefined;
       const intent = describeToolStart(toolName, toolInput, toolTraceRegistry);
-      if (started && intent) emitLeadToolEvent({ ...started, summary: intent });
+      const inputPreview = formatLeadToolInput(toolInput);
+      if (started && (intent || inputPreview)) {
+        emitLeadToolEvent({
+          ...started,
+          ...(intent ? { summary: intent } : {}),
+          ...(inputPreview ? { input: inputPreview } : {}),
+        });
+      }
       const result = await runLeadCustomTool(toolName, toolInput, signal);
       // Computed from the full output: the loop may spill a long one before it is traced.
       const resolved = extractToolResultTrace(
@@ -1182,6 +1211,15 @@ async function runAnthropicSkillsToolLoop(params: {
         { isError: result.isError }
       );
       if (callId && resolved) resolvedToolTraces.set(callId, resolved);
+      if (callId) {
+        const outputPreview = result.content.trim().slice(0, 800) || undefined;
+        if (inputPreview || outputPreview) {
+          resolvedToolPayloads.set(callId, {
+            ...(inputPreview ? { input: inputPreview } : {}),
+            ...(outputPreview ? { output: outputPreview } : {}),
+          });
+        }
+      }
       return result;
     };
 

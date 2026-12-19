@@ -1823,6 +1823,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         ...streamModeMetadata,
         ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
+        ...(requestProgress.activities?.length ? { activities: requestProgress.activities } : {}),
       };
       const withVersions = attachRegeneratedVersions(
         { ...assistantMessage, ...completedMeta },
@@ -2605,6 +2606,7 @@ export async function resumeActiveChatRun(params: {
         ...streamModeMetadata,
         ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
+        ...(requestProgress.activities?.length ? { activities: requestProgress.activities } : {}),
       });
 
       chatRunStore.updateRun(conversationId, (run) => ({

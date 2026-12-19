@@ -375,6 +375,73 @@
   },
   "models": [
     {
+      "id": "gemini-helium-xhigh",
+      "name": "Gemini Helium (Xhigh)",
+      "creator": "google",
+      "creatorDisplayName": "Google",
+      "releaseDate": "2026-12-18",
+      "weightsType": "proprietary",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 65536,
+      "isReasoningModel": true,
+      "reasoningType": "extended-thinking",
+      "modalities": [
+        "text",
+        "vision",
+        "audio",
+        "video"
+      ],
+      "quality": {
+        "intelligenceIndex": 55,
+        "mmluPro": null,
+        "gpqaDiamond": null,
+        "sweBenchVerified": null,
+        "humanitiesLastExam": null,
+        "chatbotArenaElo": null,
+        "omniscienceAccuracy": null,
+        "omniscienceNonHallucination": null,
+        "math500": null,
+        "briefcaseV11": null,
+        "gdpvalAa": null,
+        "terminalBench40": null,
+        "terminalBench41": 62,
+        "frontierCode20": null,
+        "analystAgentAa": null,
+        "itBenchAa": null,
+        "automationBenchAa": null,
+        "harveyLabAa": null,
+        "gdpPdfAllPass": null,
+        "hleDiamond": 64.7,
+        "terminalBenchScience01": 59,
+        "critPtV2HardSubset": null
+      },
+      "performance": {
+        "outputSpeedTokensPerSec": {
+          "median": 256
+        },
+        "ttftSeconds": {
+          "median": 25.89
+        },
+        "timeToFirstAnswerTokenSeconds": 25.89,
+        "endToEnd500TokensSec": null
+      },
+      "pricing": {
+        "blendedPricePer1M": 3,
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "cacheHitPricePer1M": 0,
+        "costPerTaskUsd": 3.8
+      },
+      "summary": "Artificial Analysis Intelligence Index v5.1: 55/100; Terminal-Bench 4.1: 62.0%; HLE-Diamond: 64.7%; output speed 256 tokens/s; cost $3.80 per Intelligence Index task.",
+      "tags": [
+        "reasoning",
+        "frontier",
+        "coding",
+        "multimodal"
+      ],
+      "officialUrl": "https://artificialanalysis.ai/models/gemini-helium"
+    },
+    {
       "id": "mistral-5-flash-max",
       "name": "Mistral 5 Flash (Max)",
       "creator": "mistral",
@@ -36425,6 +36492,12 @@
           "value": 64.1
         },
         {
+          "modelId": "gemini-helium-xhigh",
+          "modelName": "Gemini Helium (xhigh)",
+          "creatorDisplayName": "Google",
+          "value": 62
+        },
+        {
           "modelId": "minimax-m4-max",
           "modelName": "MiniMax-M4 (max)",
           "creatorDisplayName": "MiniMax",
@@ -37778,6 +37851,13 @@
           "date": "2026-11-17"
         },
         {
+          "modelId": "gemini-helium-xhigh",
+          "modelName": "Gemini Helium (Xhigh)",
+          "creatorDisplayName": "Google",
+          "value": 64.7,
+          "date": "2026-12-18"
+        },
+        {
           "modelId": "gpt-6-2-sol-max",
           "modelName": "GPT-6.2 Sol (max)",
           "creatorDisplayName": "OpenAI",
@@ -38481,6 +38561,13 @@
           "creatorDisplayName": "OpenAI",
           "value": 59.5,
           "date": "2026-09-03"
+        },
+        {
+          "modelId": "gemini-helium-xhigh",
+          "modelName": "Gemini Helium (Xhigh)",
+          "creatorDisplayName": "Google",
+          "value": 59,
+          "date": "2026-12-18"
         },
         {
           "modelId": "claude-opus-5-5-max-with-fallback",

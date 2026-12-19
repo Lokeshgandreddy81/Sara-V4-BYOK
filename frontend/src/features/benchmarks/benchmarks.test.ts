@@ -571,7 +571,7 @@ test("Artificial Analysis evaluation snapshots preserve full published leaderboa
 });
 
 test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => {
-  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 14);
+  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 15);
   assert.deepEqual(
     TERMINAL_BENCH_41_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [

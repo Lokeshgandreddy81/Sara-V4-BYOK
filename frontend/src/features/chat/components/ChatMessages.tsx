@@ -1722,6 +1722,25 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           />
                         </div>
                       )}
+                      {!isThinkingOnThisResponse &&
+                        !isLiveTaskPlan &&
+                        !message.taskPlan &&
+                        message.activities &&
+                        message.activities.length > 0 && (
+                          <div className="mb-2.5">
+                            <ThinkingProgressIndicator
+                              progress={{
+                                mode: "status",
+                                summary: "Thought",
+                                activities: message.activities,
+                              }}
+                              elapsedSeconds={Number.parseFloat(thinkingDuration ?? "0") || 0}
+                              isArchived
+                              defaultExpanded={false}
+                              collapseAfterResponse
+                            />
+                          </div>
+                        )}
                       {/* Assistant prose and structured Markdown */}
                       <div
                         className={`w-full select-text ${isError ? "rounded-xl border-0 bg-neutral-100 px-4 py-3 text-xs font-medium text-neutral-900" : ""}`}

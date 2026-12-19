@@ -33,13 +33,14 @@ export function ThinkingProgressIndicator({
   ).padStart(2, "0")}`;
 
   if (progress.mode === "status") {
+    const stepCount = progress.activities?.length ?? 0;
     return (
       <section className="chat-thinking-status min-w-0" aria-label="Assistant activity">
         <button
           type="button"
           onClick={() => setIsExpanded((open) => !open)}
           aria-expanded={isExpanded}
-          className="inline-flex min-w-0 items-center gap-2.5 rounded-[6px] py-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
+          className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-[6px] py-1 text-left transition-colors hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)] cursor-pointer"
         >
           {!collapseAfterResponse && (
             <span className="opencode-spinner shrink-0" aria-hidden="true">
@@ -49,14 +50,19 @@ export function ThinkingProgressIndicator({
             </span>
           )}
           <span
-            className={`min-w-0 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] ${
+            className={`min-w-0 truncate text-[13px] font-[480] leading-5 tracking-[-0.04px] ${
               collapseAfterResponse ? "text-[var(--text-muted,#808080)]" : "opencode-text-shimmer"
             }`}
           >
             {collapseAfterResponse
-              ? `Thought for ${elapsedSeconds.toFixed(1)}s`
+              ? `Thought for ${elapsedSeconds.toFixed(1)}s${stepCount > 0 ? ` · ${stepCount} ${stepCount === 1 ? "step" : "steps"}` : ""}`
               : statusLabel || "Thinking"}
           </span>
+          {!collapseAfterResponse && elapsedSeconds >= 1 && (
+            <span className="shrink-0 font-mono text-[11px] text-[var(--text-muted,#808080)]/80 tabular-nums">
+              {elapsed}
+            </span>
+          )}
           <span
             role="timer"
             aria-label={`Elapsed time ${Math.floor(displaySeconds / 60)} minutes ${displaySeconds % 60} seconds`}
@@ -67,7 +73,7 @@ export function ThinkingProgressIndicator({
           <ChevronDown
             size={13}
             aria-hidden="true"
-            className={`text-[var(--text-muted)] transition-transform duration-200 motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
+            className={`shrink-0 text-[var(--text-muted)] transition-transform duration-200 motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
           />
         </button>
         <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>

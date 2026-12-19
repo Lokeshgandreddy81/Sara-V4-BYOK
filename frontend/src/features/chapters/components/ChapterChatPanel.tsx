@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, BookOpen, Layers, LoaderCircle } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronsLeft,
+  ChevronsRight,
+  Layers,
+  LoaderCircle,
+} from "lucide-react";
 import {
   getChatModels,
   getModelMeta,
@@ -78,6 +85,8 @@ interface ChapterChatPanelProps {
   onHistoryChange: (history: ChapterChatMessage[]) => void;
   documentHistory?: ChapterChatMessage[];
   onDocumentHistoryChange?: (history: ChapterChatMessage[]) => void;
+  isExpandedWidth?: boolean;
+  onToggleExpandWidth?: () => void;
   onOpenProviders: () => void;
   onOpenCitation: (pageNumber: number) => void;
 }
@@ -246,6 +255,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   onHistoryChange,
   documentHistory,
   onDocumentHistoryChange,
+  isExpandedWidth = false,
+  onToggleExpandWidth,
   onOpenProviders,
   onOpenCitation,
 }) => {
@@ -1326,7 +1337,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
 
   return (
     <section
-      className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-white"
+      className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-base,#161616)]"
       aria-label="Chapter chat"
       data-chat-ambient-state={chatAmbientState}
       data-chat-ambient-theme="chapters"
@@ -1342,44 +1353,62 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         <div className="chat-canvas-ambient-wash" />
         <div className="chat-canvas-composer-wash" />
       </div>
-      <div className="relative z-30 flex h-[52px] min-h-[52px] shrink-0 items-center justify-between gap-3 border-b border-neutral-200/70 bg-white/95 px-4 backdrop-blur-sm sm:px-5">
+      <div className="relative z-30 flex h-[52px] min-h-[52px] shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(128,128,128,0.2))] bg-[var(--surface-base,#ffffff)]/95 px-4 backdrop-blur-sm sm:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {isDocumentScope ? (
-            <Layers size={14} className="shrink-0 text-neutral-900" />
+            <Layers size={14} className="shrink-0 text-[var(--text-strong,#161616)]" />
           ) : (
-            <BookOpen size={14} className="shrink-0 text-neutral-500" />
+            <BookOpen size={14} className="shrink-0 text-[var(--text-weak,#71717a)]" />
           )}
-          <span className="truncate font-serif text-[15px] font-medium tracking-tight text-neutral-900 sm:text-[16px]">
+          <span className="truncate font-serif text-[15px] font-medium tracking-tight text-[var(--text-strong,#161616)] sm:text-[16px]">
             {isDocumentScope ? "All chapters" : "Chapter chat"}
           </span>
           {pageRange && (
-            <span className="shrink-0 font-mono text-[11px] text-neutral-400 tabular-nums">
+            <span className="shrink-0 font-mono text-[11px] text-[var(--text-weak,#71717a)] tabular-nums">
               {pageRange}
             </span>
           )}
         </div>
-        <ChapterChatThreadMenu
-          threads={activeThreadCollection?.threads ?? []}
-          activeThreadId={activeThread?.id}
-          scope={scope}
-          scopeName={isDocumentScope ? "Document" : "Chapter"}
-          scopeTitle={isDocumentScope ? documentTitle || "Entire document" : title}
-          disabled={!historyStorageReady || isSending}
-          onSelectScope={handleSelectScope}
-          onNewThread={handleNewThread}
-          onSelectThread={handleSelectThread}
-          onRenameThread={handleRenameThread}
-          onDeleteThread={handleDeleteThread}
-        />
+        <div className="flex shrink-0 items-center gap-1">
+          {onToggleExpandWidth && (
+            <button
+              type="button"
+              onClick={onToggleExpandWidth}
+              title={isExpandedWidth ? "Restore chat panel width" : "Expand chat panel left"}
+              aria-label={isExpandedWidth ? "Restore chat panel width" : "Expand chat panel left"}
+              aria-pressed={isExpandedWidth}
+              className="hidden h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-weak,#71717a)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none md:inline-flex"
+            >
+              {isExpandedWidth ? (
+                <ChevronsRight size={15} aria-hidden="true" />
+              ) : (
+                <ChevronsLeft size={15} aria-hidden="true" />
+              )}
+            </button>
+          )}
+          <ChapterChatThreadMenu
+            threads={activeThreadCollection?.threads ?? []}
+            activeThreadId={activeThread?.id}
+            scope={scope}
+            scopeName={isDocumentScope ? "Document" : "Chapter"}
+            scopeTitle={isDocumentScope ? documentTitle || "Entire document" : title}
+            disabled={!historyStorageReady || isSending}
+            onSelectScope={handleSelectScope}
+            onNewThread={handleNewThread}
+            onSelectThread={handleSelectThread}
+            onRenameThread={handleRenameThread}
+            onDeleteThread={handleDeleteThread}
+          />
+        </div>
       </div>
 
-      <main className="relative z-10 flex min-h-0 flex-1 flex-col">
+      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-x-hidden">
         {isExtracting && visibleHistory.length > 0 && (
           <p
             role="status"
-            className="mx-6 mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 px-3 py-1.5 text-[11px] text-neutral-600 border-0"
+            className="mx-6 mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-weak,rgba(128,128,128,0.2))] bg-[var(--surface-inset,#f2f2f2)] px-3 py-1.5 text-[11px] text-[var(--text-weak,#71717a)]"
           >
-            <LoaderCircle size={13} className="animate-spin text-neutral-500" />
+            <LoaderCircle size={13} className="animate-spin text-[var(--text-weak,#71717a)]" />
             {isDocumentScope
               ? "Preparing searchable text for all chapters…"
               : "Preparing this chapter’s searchable text…"}
@@ -1389,13 +1418,13 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           <div className="flex min-h-0 flex-1 overflow-y-auto px-5 py-8 sm:px-7">
             <div className="m-auto w-full max-w-[460px] animate-in fade-in duration-200">
               <div className="mb-5 px-1">
-                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+                <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-weak,#71717a)]">
                   {isDocumentScope ? "Document chat" : "Chapter chat"}
                 </p>
-                <h2 className="font-serif text-[22px] font-medium leading-tight tracking-tight text-neutral-900">
+                <h2 className="font-serif text-[22px] font-medium leading-tight tracking-tight text-[var(--text-strong,#161616)]">
                   {isDocumentScope ? "Ask about the entire document" : "Ask about this chapter"}
                 </h2>
-                <p className="mt-1 text-[12px] leading-relaxed text-neutral-500">
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--text-weak,#71717a)]">
                   Answers use <span className="tabular-nums">{pageRange}</span> and link directly to
                   supporting citations.
                 </p>
@@ -1411,7 +1440,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                         : "Suggested chapter questions"
                     }
                   >
-                    <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+                    <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-weak,#71717a)]">
                       Suggested prompts
                     </p>
                     <div className="flex flex-col gap-2">
@@ -1420,17 +1449,19 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                           key={label}
                           type="button"
                           onClick={() => void sendQuestion(prompt, selectedModel, selectedEffort)}
-                          className="group flex min-h-[60px] w-full items-center justify-between gap-4 rounded-2xl bg-neutral-50/80 p-3.5 text-left text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-100/90 cursor-pointer"
+                          className="group flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border border-[var(--border-weak,rgba(128,128,128,0.18))] bg-[var(--surface-raised,#f7f8fa)] p-3.5 text-left text-[13px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--accent-brand,#3794ff)]/45 hover:bg-[var(--surface-inset,#f2f2f2)]"
                         >
                           <span className="flex min-w-0 flex-col gap-0.5">
-                            <span className="font-semibold text-neutral-900">{label}</span>
-                            <span className="text-[11.5px] font-normal leading-4 text-neutral-500">
+                            <span className="font-semibold text-[var(--text-strong,#161616)]">
+                              {label}
+                            </span>
+                            <span className="text-[11.5px] font-normal leading-4 text-[var(--text-weak,#71717a)]">
                               {detail}
                             </span>
                           </span>
                           <ArrowRight
                             size={14}
-                            className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900"
+                            className="shrink-0 text-[var(--text-weak,#71717a)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text-strong,#161616)]"
                             aria-hidden="true"
                           />
                         </button>
@@ -1441,10 +1472,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               {(isExtracting || sourceError) && (
                 <p
                   role={sourceError ? "alert" : "status"}
-                  className={`mt-4 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] ${sourceError ? "border border-amber-500/30 bg-amber-500/10 text-amber-500" : "border-0 bg-neutral-100 text-neutral-600"}`}
+                  className={`mt-4 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] ${sourceError ? "border border-amber-500/30 bg-amber-500/10 text-amber-500" : "border border-[var(--border-weak,rgba(128,128,128,0.18))] bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-weak,#71717a)]"}`}
                 >
                   {isExtracting && !sourceError && (
-                    <LoaderCircle size={13} className="animate-spin text-neutral-500" />
+                    <LoaderCircle size={13} className="animate-spin text-[var(--text-weak,#71717a)]" />
                   )}
                   {sourceError ||
                     (isDocumentScope ? "Preparing document text…" : "Preparing chapter text…")}
@@ -1454,7 +1485,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 !isExtracting &&
                 !source.pages.some((page) => page.text.trim()) &&
                 !supportsVision && (
-                  <p role="status" className="mt-4 max-w-sm text-center text-xs text-neutral-500">
+                  <p role="status" className="mt-4 max-w-sm text-center text-xs text-[var(--text-weak,#71717a)]">
                     This scan needs a model with image support. Select a vision-capable model to ask
                     about it.
                   </p>
@@ -1534,7 +1565,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         )}
       </main>
 
-      <div className="relative z-10 shrink-0 border-t border-neutral-100 bg-white/90 px-3 pt-3 pb-4 sm:px-5">
+      <div className="relative z-10 shrink-0 border-t border-[var(--border-weak,rgba(128,128,128,0.2))] bg-[var(--surface-base,#ffffff)]/90 px-3 pt-3 pb-4 sm:px-5">
         <ChatInput
           draftScopeId={revertThreadKey}
           quotes={composerQuotes}

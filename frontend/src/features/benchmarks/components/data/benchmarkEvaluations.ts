@@ -638,6 +638,13 @@ export const TERMINAL_BENCH_41_RESULTS: readonly EvaluationResult[] = [
     modelId: "gpt-6-3-astra-high",
   },
   {
+    id: "gemini-helium-xhigh-terminal-bench-41",
+    name: "Gemini Helium (xhigh)",
+    creator: "google",
+    value: 62.0,
+    modelId: "gemini-helium-xhigh",
+  },
+  {
     id: "minimax-m4-max-terminal-bench-41",
     name: "MiniMax-M4 (max)",
     creator: "minimax",

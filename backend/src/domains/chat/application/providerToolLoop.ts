@@ -313,6 +313,14 @@ export async function runProviderToolLoop(
     call: SwarmToolCall,
     startedToolIds: Set<string>
   ): Promise<SettledToolOutcome> => {
+    const inputPreview = (() => {
+      try {
+        const raw = JSON.stringify(call.input ?? {}, null, 2);
+        return raw && raw !== "{}" ? raw.slice(0, 400) : undefined;
+      } catch {
+        return undefined;
+      }
+    })();
     if (!startedToolIds.has(call.id)) {
       startedToolIds.add(call.id);
       options.onToolEvent?.({
@@ -321,10 +329,13 @@ export async function runProviderToolLoop(
         toolName: call.name,
         status: "running",
         summary: `Running ${call.name}`,
+        ...(inputPreview ? { input: inputPreview } : {}),
       });
     }
     const startedAt = Date.now();
-    const emitTerminal = (status: "completed" | "failed", summary: string) => {
+    const emitTerminal = (status: "completed" | "failed", summary: string, output?: string) => {
+      const outputPreview =
+        typeof output === "string" && output.trim() ? output.trim().slice(0, 800) : undefined;
       options.onToolEvent?.({
         id: call.id,
         agentId,
@@ -332,6 +343,8 @@ export async function runProviderToolLoop(
         status,
         summary,
         durationMs: Math.max(0, Date.now() - startedAt),
+        ...(inputPreview ? { input: inputPreview } : {}),
+        ...(outputPreview ? { output: outputPreview } : {}),
       });
     };
 
@@ -445,7 +458,8 @@ export async function runProviderToolLoop(
 
     emitTerminal(
       isError ? "failed" : "completed",
-      isError ? `${call.name} failed` : `Completed ${call.name}`
+      isError ? `${call.name} failed` : `Completed ${call.name}`,
+      result.content
     );
     return buildToolOutcome(call, finalContent, isError, Boolean(result.terminatesTurn));
   };

@@ -26,6 +26,11 @@ export interface LiveChatActivity {
   summary: string;
   phase?: string;
   status?: "active" | "completed" | "failed";
+  toolName?: string;
+  target?: string;
+  input?: string;
+  output?: string;
+  durationMs?: number;
 }
 
 export type LiveChatProgress =
@@ -62,6 +67,12 @@ function safeActivitySummary(value: unknown): string {
     .slice(0, 180);
 }
 
+function safeActivityDetail(value: unknown, maxLen = 600): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const cleaned = value.trim().slice(0, maxLen);
+  return cleaned || undefined;
+}
+
 function addActivity(
   current: LiveChatProgress | null,
   item: LiveChatActivity
@@ -71,8 +82,20 @@ function addActivity(
   const existingIndex = activities.findIndex((activity) => activity.id === item.id);
   const nextActivities =
     existingIndex >= 0
-      ? activities.map((activity, index) => (index === existingIndex ? item : activity))
-      : [...activities, item].slice(-32);
+      ? activities.map((activity, index) =>
+          index === existingIndex
+            ? {
+                ...activity,
+                ...item,
+                input: item.input ?? activity.input,
+                output: item.output ?? activity.output,
+                target: item.target ?? activity.target,
+                toolName: item.toolName ?? activity.toolName,
+                durationMs: item.durationMs ?? activity.durationMs,
+              }
+            : activity
+        )
+      : [...activities, item].slice(-120);
   return { ...current, activities: nextActivities };
 }
 
@@ -613,12 +636,25 @@ export function applyChatProgressEvent(
       typeof raw.id === "string" && raw.id.trim()
         ? raw.id.slice(0, 96)
         : `activity-auto:${fallbackBase.slice(0, 80)}:${existingSame}`;
+    const input = safeActivityDetail(raw.input, 400);
+    const output = safeActivityDetail(raw.output, 800);
+    const target = safeActivityDetail(raw.target, 160);
+    const toolName = safeActivityDetail(raw.toolName, 80);
+    const durationMs =
+      typeof raw.durationMs === "number" && Number.isFinite(raw.durationMs) && raw.durationMs >= 0
+        ? raw.durationMs
+        : undefined;
     return addActivity(current, {
       id,
       kind,
       summary,
       ...(typeof raw.phase === "string" ? { phase: raw.phase.slice(0, 48) } : {}),
       ...(status ? { status } : {}),
+      ...(toolName ? { toolName } : {}),
+      ...(target ? { target } : {}),
+      ...(input ? { input } : {}),
+      ...(output ? { output } : {}),
+      ...(durationMs !== undefined ? { durationMs } : {}),
     });
   }
   if (raw.type === "swarm_started") {

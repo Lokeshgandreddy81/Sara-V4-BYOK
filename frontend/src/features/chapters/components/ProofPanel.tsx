@@ -194,6 +194,57 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   const hasManualChapterZoomRef = useRef(false);
   const [sliceFailed, setSliceFailed] = useState<boolean>(false);
   const canvasAreaRef = useRef<HTMLDivElement | null>(null);
+  const chapterSplitContainerRef = useRef<HTMLDivElement | null>(null);
+  const [isDesktopSplit, setIsDesktopSplit] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 768px)").matches : true
+  );
+  const [chapterChatWidthPct, setChapterChatWidthPct] = useState<number>(() => {
+    if (typeof window === "undefined") return 38;
+    const raw = window.localStorage.getItem("sara:chapters:chatPanelWidthPct");
+    const parsed = raw ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed >= 28 && parsed <= 72 ? parsed : 38;
+  });
+  const [isResizingChapterSplit, setIsResizingChapterSplit] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktopSplit(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem("sara:chapters:chatPanelWidthPct", String(chapterChatWidthPct));
+    } catch {
+      // Ignore storage quota errors.
+    }
+  }, [chapterChatWidthPct]);
+
+  useEffect(() => {
+    if (!isResizingChapterSplit) return;
+    const handlePointerMove = (event: PointerEvent) => {
+      const container = chapterSplitContainerRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const rightPct = ((rect.right - event.clientX) / rect.width) * 100;
+      const clamped = Math.min(72, Math.max(28, Math.round(rightPct * 10) / 10));
+      setChapterChatWidthPct(clamped);
+    };
+    const stopResizing = () => setIsResizingChapterSplit(false);
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", stopResizing);
+    window.addEventListener("pointercancel", stopResizing);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", stopResizing);
+      window.removeEventListener("pointercancel", stopResizing);
+    };
+  }, [isResizingChapterSplit]);
   const [chapterChatHistory, setChapterChatHistory] = useState<
     Record<string, ChapterChatMessage[]>
   >({});
@@ -824,9 +875,22 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
 
       {isChapter ? (
         <div className="relative flex-1 min-h-0 w-full overflow-hidden flex flex-col">
-          <div className="flex min-h-0 flex-1 max-md:flex-col">
+          <div
+            ref={chapterSplitContainerRef}
+            className={`flex min-h-0 flex-1 max-md:flex-col ${isResizingChapterSplit ? "select-none" : ""}`}
+          >
             {/* PDF canvas and its document/chapter context stay together. */}
-            <div className="relative flex min-h-0 min-w-0 flex-1 basis-full flex-col border-neutral-200/80 max-md:border-b md:basis-[58%] md:border-r lg:basis-[62%]">
+            <div
+              className="relative flex min-h-0 min-w-0 flex-1 basis-full flex-col border-neutral-200/80 max-md:border-b"
+              style={
+                isDesktopSplit
+                  ? {
+                      flexBasis: `${100 - chapterChatWidthPct}%`,
+                      maxWidth: `${100 - chapterChatWidthPct}%`,
+                    }
+                  : undefined
+              }
+            >
               <div
                 aria-label="Reading breadcrumb"
                 className="relative z-20 grid h-[52px] min-h-[52px] shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 select-none border-b border-neutral-200/70 bg-white px-3 sm:gap-3 sm:px-4"
@@ -989,7 +1053,42 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                 )}
               </div>
             </div>
-            <div className="flex min-h-0 min-w-0 flex-1 basis-full md:basis-[42%] md:min-w-[300px] lg:basis-[38%]">
+            {isDesktopSplit && (
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize chapter chat panel"
+                title="Drag to resize chat panel (double-click to reset)"
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  setIsResizingChapterSplit(true);
+                }}
+                onDoubleClick={() => setChapterChatWidthPct(38)}
+                className={`group relative z-30 flex w-2 shrink-0 cursor-col-resize items-center justify-center border-l border-[var(--border-weak,rgba(128,128,128,0.22))] bg-transparent transition-colors hover:bg-[var(--accent-brand,#3794ff)]/15 ${
+                  isResizingChapterSplit ? "bg-[var(--accent-brand,#3794ff)]/20" : ""
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-8 w-0.5 rounded-full transition-colors ${
+                    isResizingChapterSplit
+                      ? "bg-[var(--accent-brand,#3794ff)]"
+                      : "bg-[var(--border-weak,rgba(128,128,128,0.35))] group-hover:bg-[var(--accent-brand,#3794ff)]"
+                  }`}
+                />
+              </div>
+            )}
+            <div
+              className="flex min-h-0 min-w-0 flex-1 basis-full md:min-w-[300px]"
+              style={
+                isDesktopSplit
+                  ? {
+                      flexBasis: `${chapterChatWidthPct}%`,
+                      maxWidth: `${chapterChatWidthPct}%`,
+                    }
+                  : undefined
+              }
+            >
               {showReview ? (
                 <ChapterReviewPanel
                   key={reviewDocumentIdentity}
@@ -1047,6 +1146,13 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                       ...current,
                       [`${photo?.id ?? "document"}:all-chapters`]: history,
                     }))
+                  }
+                  isExpandedWidth={chapterChatWidthPct >= 52}
+                  onToggleExpandWidth={
+                    isDesktopSplit
+                      ? () =>
+                          setChapterChatWidthPct((current) => (current >= 52 ? 38 : 60))
+                      : undefined
                   }
                   onOpenProviders={() => onOpenProviders?.()}
                   onOpenCitation={(pageNumber) => {

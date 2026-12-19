@@ -181,6 +181,9 @@ export interface ChatAgentToolEvent {
   status: "running" | "completed" | "failed";
   summary: string;
   durationMs?: number;
+  target?: string;
+  input?: string;
+  output?: string;
 }
 
 export interface ChatSwarmDigest {
@@ -302,6 +305,11 @@ export type ChatProgressEvent =
       summary: string;
       phase?: string;
       status?: "active" | "completed" | "failed";
+      toolName?: string;
+      target?: string;
+      input?: string;
+      output?: string;
+      durationMs?: number;
     }
   | ({ type: "clarification" } & ChatClarificationRequest)
   | ({ type: "permission" } & ChatPermissionRequest)

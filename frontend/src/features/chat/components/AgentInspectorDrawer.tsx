@@ -6,10 +6,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Circle,
+  Clock3,
   CornerDownRight,
+  FileText,
   GitBranch,
+  Globe,
   LoaderCircle,
+  Pencil,
   RotateCcw,
+  Search,
+  Terminal,
+  Wrench,
   X,
 } from "lucide-react";
 import type {
@@ -652,38 +659,120 @@ export function AgentInspectorDrawer({
     <>
       {displayedToolEvents.length > 0 && (
         <section aria-label="Tool results" className="space-y-2">
-          <h3 className="font-medium text-neutral-950">Recent activity</h3>
-          <ul className="divide-y divide-neutral-100 border-y border-neutral-100">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[12.5px] font-medium text-[var(--text-strong,#161616)]">
+              Live execution
+            </h3>
+            <span className="rounded-full border border-[var(--border-weak)] bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted,#808080)] tabular-nums">
+              {displayedToolEvents.length} {displayedToolEvents.length === 1 ? "action" : "actions"}
+            </span>
+          </div>
+          <ul className="space-y-1 border-l border-[var(--border-weak)] pl-3">
             {activity.items.map((event) => {
               const durationLabel = formatToolDuration(event.durationMs);
-              const statusLabel = event.status === "completed" ? "Done" : event.status;
+              const isRunning = event.status === "running";
+              const isFailed = event.status === "failed";
+              const statusLabel = isRunning ? "Running" : isFailed ? "Failed" : "Done";
+              const lowerName = event.toolName.toLowerCase();
+              const ToolIcon = /\b(search|grep|find|lookup)\b/.test(lowerName)
+                ? Search
+                : /\b(web|fetch|browse|url)\b/.test(lowerName)
+                  ? Globe
+                  : /\b(run|exec|test|build|typecheck|bash|shell|terminal)\b/.test(lowerName)
+                    ? Terminal
+                    : /\b(edit|write|update|patch|sync|save)\b/.test(lowerName)
+                      ? Pencil
+                      : /\b(read|view|inspect|open|file|check)\b/.test(lowerName)
+                        ? FileText
+                        : /\b(wait|sleep|schedule)\b/.test(lowerName)
+                          ? Clock3
+                          : Wrench;
+              const hasPayload = Boolean(event.input || event.output);
               return (
                 <li
                   key={event.id}
-                  className="flex items-start justify-between gap-3 py-2.5 text-[13px] leading-5 text-[var(--text-strong,#161616)]"
+                  className={`rounded-[8px] px-2.5 py-2 text-[12.5px] leading-5 text-[var(--text-strong,#161616)] transition-colors ${
+                    isRunning
+                      ? "bg-[var(--surface-raised,#fafafa)]/70"
+                      : "hover:bg-[var(--surface-raised,#fafafa)]/40"
+                  }`}
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span
-                        role="img"
-                        aria-label={`Activity ${statusLabel}`}
-                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${event.status === "running" ? "bg-[var(--accent-brand,#0047ff)]" : event.status === "failed" ? "bg-neutral-500" : "bg-neutral-300"}`}
-                      />
-                      <span className="truncate font-medium text-neutral-900">
-                        {formatToolName(event.toolName)}
-                      </span>
-                      <span className="shrink-0 text-[11px] text-neutral-500">{statusLabel}</span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span
+                          role="img"
+                          aria-label={`Activity ${statusLabel}`}
+                          className={`flex h-4 w-4 shrink-0 items-center justify-center ${
+                            isRunning
+                              ? "text-[var(--accent-brand,#0047ff)]"
+                              : isFailed
+                                ? "text-red-500"
+                                : "text-[var(--text-muted,#808080)]"
+                          }`}
+                        >
+                          <ToolIcon size={13} aria-hidden="true" />
+                        </span>
+                        <span
+                          className={`truncate font-medium ${
+                            isRunning
+                              ? "text-[var(--text-strong,#161616)]"
+                              : "text-[var(--text-weak,#5c5c5c)]"
+                          }`}
+                        >
+                          {formatToolName(event.toolName)}
+                        </span>
+                        {isRunning ? (
+                          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[var(--accent-brand,#0047ff)]">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--accent-brand,#0047ff)]" />
+                            Running
+                          </span>
+                        ) : isFailed ? (
+                          <span className="shrink-0 text-[11px] font-medium text-red-500">
+                            Failed
+                          </span>
+                        ) : null}
+                      </div>
+                      {event.summary ? (
+                        <p className="mt-0.5 break-words pl-6 text-[12px] leading-4 text-[var(--text-muted,#808080)]">
+                          {event.summary}
+                        </p>
+                      ) : null}
                     </div>
-                    {event.summary ? (
-                      <p className="mt-0.5 break-words pl-3.5 text-[12px] leading-4 text-[var(--text-weak,#5c5c5c)]">
-                        {event.summary}
-                      </p>
+                    {durationLabel ? (
+                      <span className="shrink-0 font-mono text-[11px] leading-5 tabular-nums text-[var(--text-muted,#808080)]/80">
+                        {durationLabel}
+                      </span>
                     ) : null}
                   </div>
-                  {durationLabel ? (
-                    <span className="shrink-0 text-[11px] leading-5 tabular-nums text-[var(--text-muted,#808080)]">
-                      {durationLabel}
-                    </span>
+                  {hasPayload ? (
+                    <details className="mt-1.5 pl-6">
+                      <summary className="cursor-pointer select-none text-[11px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-weak,#5c5c5c)]">
+                        Inspect I/O
+                      </summary>
+                      <div className="mt-1.5 space-y-1.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)]/55 px-2.5 py-2 text-[11px] leading-4">
+                        {event.input ? (
+                          <div>
+                            <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted,#808080)]">
+                              Input
+                            </div>
+                            <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-[var(--text-weak,#5c5c5c)]">
+                              {event.input}
+                            </pre>
+                          </div>
+                        ) : null}
+                        {event.output ? (
+                          <div>
+                            <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted,#808080)]">
+                              Output
+                            </div>
+                            <pre className="max-h-36 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[var(--text-weak,#5c5c5c)]">
+                              {event.output}
+                            </pre>
+                          </div>
+                        ) : null}
+                      </div>
+                    </details>
                   ) : null}
                 </li>
               );
