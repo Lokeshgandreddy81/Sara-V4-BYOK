@@ -5,7 +5,7 @@ import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { AssistantResponse } from "../../chat/components/AssistantResponse";
 import { ThinkingProgressIndicator } from "../../chat/components/ThinkingProgressIndicator";
-import { getProviderChatRequestConfig } from "../../customize/publicApi";
+import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
 import type { RoadmapNodeGuide } from "../data/nodeGuides";
 import type { RoadmapTopicDescriptor } from "../services/roadmapProgressStore";
 
@@ -273,7 +273,11 @@ export function useRoadmapTopicChat({
 
     try {
       const models = getChatModels();
-      const model = models[0]?.id ?? "gemini-2.5-flash";
+      const availableModel =
+        models.find((m) => Boolean(getKeyForModel(m.id, user?.uid ?? null))) ??
+        models.find((m) => m.id.includes("free") || m.isFree) ??
+        models[0];
+      const model = availableModel?.id ?? "gemini-2.5-flash";
       const provider = getProviderChatRequestConfig(model, user?.uid ?? null);
       const resourceLines = (nodeGuide?.resources ?? [])
         .map((r) => `- ${r.title} (${r.url})`)
@@ -286,22 +290,29 @@ export function useRoadmapTopicChat({
         resourceLines ? `Resources:\n${resourceLines}` : "",
       ]
         .filter(Boolean)
-        .join("\n\n");
+        .join("\n\n")
+        .slice(0, 8_000);
 
       const init: RequestInit = {
         method: "POST",
         headers: provider.headers,
         signal: controller.signal,
         body: JSON.stringify({
-          chapterId: `roadmap:${roadmapId ?? "map"}:${topic.id}`,
-          chapterTitle: `${roadmapTitle} — ${topic.title}`,
+          chapterId: `roadmap:${roadmapId ?? "map"}:${topic.id}`.slice(0, 200),
+          chapterTitle: `${roadmapTitle} — ${topic.title}`.slice(0, 300),
           startPage: 1,
           endPage: 1,
-          question,
+          question: question.slice(0, 8_000),
           model,
           ...provider.customModelFields,
           history,
-          evidence: [{ pageNumber: 1, text: evidenceText || topic.title }],
+          evidence: [
+            {
+              id: `topic-context-${topic.id}`.slice(0, 300),
+              pageNumber: 1,
+              text: evidenceText || topic.title.slice(0, 8_000),
+            },
+          ],
         }),
       };
 
