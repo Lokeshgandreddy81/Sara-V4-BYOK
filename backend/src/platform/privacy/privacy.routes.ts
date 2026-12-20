@@ -6,8 +6,9 @@ import { defaultSpendCircuitBreaker } from "../billing/spendCircuitBreaker.js";
 import {
   DPDP_SUPPORTED_LANGUAGES,
   defaultGrievanceTracker,
-  defaultNomineeRegistry,
   getDpdpRule3Notice,
+  persistentGrievanceStore,
+  persistentNomineeStore,
 } from "./dpdpCompliancePackage.js";
 
 const RecordConsentBodySchema = z.object({
@@ -223,7 +224,7 @@ privacyRouter.post("/erasure", async (req, res, next) => {
 
     const deletedCounts: Record<string, number> = {};
     const db = getDatabaseClient();
-    const tablesToPurge = ["provider_credentials", "conversations", "document_chunks"];
+    const tablesToPurge = ["provider_credentials", "conversations", "document_chunks", "dpdp_nominees", "user_spend_limits"];
     for (const table of tablesToPurge) {
       try {
         const result = await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).run(userId);
@@ -279,13 +280,18 @@ privacyRouter.get("/notice", (req, res) => {
 /**
  * DPDP Rules 2025 Rule 14 Nominee Designation (GET / PUT).
  */
-privacyRouter.get("/nominee", (req, res) => {
-  const userId = req.principal?.uid;
-  if (!userId) {
-    res.status(401).json({ error: "Authentication required." });
-    return;
+privacyRouter.get("/nominee", async (req, res, next) => {
+  try {
+    const userId = req.principal?.uid;
+    if (!userId) {
+      res.status(401).json({ error: "Authentication required." });
+      return;
+    }
+    const nominee = await persistentNomineeStore.getNominee(userId);
+    res.json({ nominee });
+  } catch (error) {
+    next(error);
   }
-  res.json({ nominee: defaultNomineeRegistry.getNominee(userId) });
 });
 
 privacyRouter.put("/nominee", async (req, res, next) => {
@@ -303,7 +309,7 @@ privacyRouter.put("/nominee", async (req, res, next) => {
       });
       return;
     }
-    const nominee = defaultNomineeRegistry.setNominee(userId, {
+    const nominee = await persistentNomineeStore.setNominee(userId, {
       nomineeName: parsed.data.nomineeName,
       relationship: parsed.data.relationship,
       contactEmail: parsed.data.contactEmail,
@@ -325,17 +331,22 @@ privacyRouter.put("/nominee", async (req, res, next) => {
 /**
  * DPDP Statutory 90-Day Grievance Redressal Tracker.
  */
-privacyRouter.get("/grievances", (req, res) => {
-  const userId = req.principal?.uid;
-  if (!userId) {
-    res.status(401).json({ error: "Authentication required." });
-    return;
+privacyRouter.get("/grievances", async (req, res, next) => {
+  try {
+    const userId = req.principal?.uid;
+    if (!userId) {
+      res.status(401).json({ error: "Authentication required." });
+      return;
+    }
+    const rows = await persistentGrievanceStore.listTickets(userId);
+    const tickets = rows.map((ticket) => ({
+      ...ticket,
+      sla: defaultGrievanceTracker.evaluateSla(ticket),
+    }));
+    res.json({ tickets });
+  } catch (error) {
+    next(error);
   }
-  const tickets = defaultGrievanceTracker.listTickets(userId).map((ticket) => ({
-    ...ticket,
-    sla: defaultGrievanceTracker.evaluateSla(ticket),
-  }));
-  res.json({ tickets });
 });
 
 privacyRouter.post("/grievances", async (req, res, next) => {
@@ -353,7 +364,7 @@ privacyRouter.post("/grievances", async (req, res, next) => {
       });
       return;
     }
-    const ticket = defaultGrievanceTracker.createTicket(userId, parsed.data);
+    const ticket = await persistentGrievanceStore.createTicket(userId, parsed.data);
     await getPrivacyLedger().appendAuditLog({
       userId,
       action: "dpdp_grievance_filed",

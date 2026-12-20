@@ -10,6 +10,7 @@
  */
 
 import crypto from "node:crypto";
+import { getDatabaseClient, getDatabaseDriverName, type DatabaseClient } from "../database/databaseClient.js";
 
 export const DPDP_RULE3_NOTICE_VERSION = "dpdp-rules-2025-v1.0";
 export const DPDP_GRIEVANCE_SLA_DAYS = 90;
@@ -487,5 +488,192 @@ export function evaluatePreErasureWarning(params: {
   };
 }
 
+/**
+ * Serverless-safe Postgres/SQLite persistent DPDP Rule 14 Nominee store.
+ */
+export class PersistentDpdpNomineeStore {
+  private tableReady: Promise<void> | null = null;
+
+  private ensureSqliteTable(db: DatabaseClient): Promise<void> {
+    if (getDatabaseDriverName() === "postgres") return Promise.resolve();
+    if (!this.tableReady) {
+      this.tableReady = db
+        .run(
+          `CREATE TABLE IF NOT EXISTS dpdp_nominees (
+             user_id TEXT PRIMARY KEY,
+             nominee_name TEXT NOT NULL,
+             relationship TEXT NOT NULL,
+             contact_email TEXT NOT NULL,
+             contact_phone TEXT,
+             updated_at TEXT NOT NULL
+           )`
+        )
+        .then(() => undefined)
+        .catch((err) => {
+          this.tableReady = null;
+          throw err;
+        });
+    }
+    return this.tableReady;
+  }
+
+  async getNominee(userId: string, db?: DatabaseClient): Promise<DpdpNomineeRecord | null> {
+    const client = db ?? getDatabaseClient();
+    await this.ensureSqliteTable(client);
+    const row = await client.get<{
+      user_id: string;
+      nominee_name: string;
+      relationship: string;
+      contact_email: string;
+      contact_phone: string | null;
+      updated_at: string;
+    }>(
+      `SELECT user_id, nominee_name, relationship, contact_email, contact_phone, updated_at
+       FROM dpdp_nominees WHERE user_id = ?`,
+      [userId]
+    );
+    if (!row) return null;
+    return {
+      userId: row.user_id,
+      nomineeName: row.nominee_name,
+      relationship: row.relationship,
+      contactEmail: row.contact_email,
+      ...(row.contact_phone ? { contactPhone: row.contact_phone } : {}),
+      updatedAt: row.updated_at,
+    };
+  }
+
+  async setNominee(
+    userId: string,
+    input: {
+      nomineeName: string;
+      relationship: string;
+      contactEmail: string;
+      contactPhone?: string;
+    },
+    nowMs = Date.now(),
+    db?: DatabaseClient
+  ): Promise<DpdpNomineeRecord> {
+    const client = db ?? getDatabaseClient();
+    await this.ensureSqliteTable(client);
+    const record: DpdpNomineeRecord = {
+      userId,
+      nomineeName: input.nomineeName.trim(),
+      relationship: input.relationship.trim(),
+      contactEmail: input.contactEmail.trim().toLowerCase(),
+      ...(input.contactPhone?.trim() ? { contactPhone: input.contactPhone.trim() } : {}),
+      updatedAt: new Date(nowMs).toISOString(),
+    };
+    await client.run(
+      `INSERT INTO dpdp_nominees (user_id, nominee_name, relationship, contact_email, contact_phone, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT (user_id) DO UPDATE SET
+         nominee_name = excluded.nominee_name,
+         relationship = excluded.relationship,
+         contact_email = excluded.contact_email,
+         contact_phone = excluded.contact_phone,
+         updated_at = excluded.updated_at`,
+      [
+        record.userId,
+        record.nomineeName,
+        record.relationship,
+        record.contactEmail,
+        record.contactPhone ?? null,
+        record.updatedAt,
+      ]
+    );
+    return record;
+  }
+}
+
+/**
+ * Serverless-safe Postgres/SQLite persistent DPDP 90-day Grievance Tracker.
+ */
+export class PersistentDpdpGrievanceStore {
+  private tableReady: Promise<void> | null = null;
+
+  private ensureSqliteTable(db: DatabaseClient): Promise<void> {
+    if (getDatabaseDriverName() === "postgres") return Promise.resolve();
+    if (!this.tableReady) {
+      this.tableReady = db
+        .run(
+          `CREATE TABLE IF NOT EXISTS dpdp_grievances (
+             id TEXT PRIMARY KEY,
+             user_id TEXT NOT NULL,
+             category TEXT NOT NULL,
+             summary TEXT NOT NULL,
+             status TEXT NOT NULL DEFAULT 'open',
+             created_at TEXT NOT NULL,
+             sla_due_at TEXT NOT NULL,
+             resolved_at TEXT
+           )`
+        )
+        .then(() => undefined)
+        .catch((err) => {
+          this.tableReady = null;
+          throw err;
+        });
+    }
+    return this.tableReady;
+  }
+
+  async createTicket(
+    userId: string,
+    input: { category: DpdpGrievanceTicket["category"]; summary: string },
+    nowMs = Date.now(),
+    db?: DatabaseClient
+  ): Promise<DpdpGrievanceTicket> {
+    const client = db ?? getDatabaseClient();
+    await this.ensureSqliteTable(client);
+    const slaDueMs = nowMs + DPDP_GRIEVANCE_SLA_DAYS * 24 * 60 * 60 * 1_000;
+    const ticket: DpdpGrievanceTicket = {
+      id: `grv_${crypto.randomUUID().slice(0, 12)}`,
+      userId,
+      category: input.category,
+      summary: input.summary.trim(),
+      status: "open",
+      createdAt: new Date(nowMs).toISOString(),
+      slaDueAt: new Date(slaDueMs).toISOString(),
+    };
+    await client.run(
+      `INSERT INTO dpdp_grievances (id, user_id, category, summary, status, created_at, sla_due_at, resolved_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [ticket.id, ticket.userId, ticket.category, ticket.summary, ticket.status, ticket.createdAt, ticket.slaDueAt, null]
+    );
+    return ticket;
+  }
+
+  async listTickets(userId: string, db?: DatabaseClient): Promise<DpdpGrievanceTicket[]> {
+    const client = db ?? getDatabaseClient();
+    await this.ensureSqliteTable(client);
+    const rows = await client.all<{
+      id: string;
+      user_id: string;
+      category: DpdpGrievanceTicket["category"];
+      summary: string;
+      status: GrievanceStatus;
+      created_at: string;
+      sla_due_at: string;
+      resolved_at: string | null;
+    }>(
+      `SELECT id, user_id, category, summary, status, created_at, sla_due_at, resolved_at
+       FROM dpdp_grievances WHERE user_id = ? ORDER BY created_at DESC LIMIT 100`,
+      [userId]
+    );
+    return rows.map((row) => ({
+      id: row.id,
+      userId: row.user_id,
+      category: row.category,
+      summary: row.summary,
+      status: row.status,
+      createdAt: row.created_at,
+      slaDueAt: row.sla_due_at,
+      ...(row.resolved_at ? { resolvedAt: row.resolved_at } : {}),
+    }));
+  }
+}
+
 export const defaultNomineeRegistry = new DpdpNomineeRegistry();
 export const defaultGrievanceTracker = new DpdpGrievanceTracker();
+export const persistentNomineeStore = new PersistentDpdpNomineeStore();
+export const persistentGrievanceStore = new PersistentDpdpGrievanceStore();

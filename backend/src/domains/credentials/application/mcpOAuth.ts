@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import { MCP_OAUTH_RETURN_PATH } from "@charan-interiors/contracts";
 import { OAuthStateError, openState, sealState } from "./oauthState.js";
 import type { McpOAuthGrant } from "./connectorVault.js";
+import { safeFetchExternal } from "../../../platform/security/safeFetch.js";
+import { buildStatelessMcpHeaders } from "../../../platform/mcp/statelessMcpHeaders.js";
 
 /**
  * OAuth sign-in to a user's MCP server, per the MCP authorization spec: protected-resource
@@ -157,6 +159,7 @@ async function probeResourceMetadataUrl(
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json, text/event-stream",
+        ...buildStatelessMcpHeaders({ method: "initialize" }),
       },
       body: JSON.stringify({
         jsonrpc: "2.0",
@@ -185,10 +188,14 @@ function wellKnown(base: URL, suffix: string, withPath: boolean): string {
   return `${base.origin}/.well-known/${suffix}${path === "/" ? "" : path}`;
 }
 
-/** Finds where and how to sign in for an MCP server. */
+/** Finds where and how to sign in for an MCP server. Defaults to SSRF-hardened safeFetchExternal. */
 export async function discoverMcpOAuth(
   mcpUrl: string,
-  fetchImpl: OAuthFetch
+  fetchImpl: OAuthFetch = (url, init) =>
+    safeFetchExternal(
+      url,
+      init as unknown as Parameters<typeof safeFetchExternal>[1]
+    ) as unknown as Promise<Response>
 ): Promise<McpOAuthServerMetadata> {
   const server = new URL(mcpUrl);
   const probe = await probeResourceMetadataUrl(mcpUrl, fetchImpl);

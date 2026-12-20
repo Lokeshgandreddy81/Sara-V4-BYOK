@@ -996,7 +996,7 @@ export async function handleChatStream(
     inputUsdPerMillion: 3,
     outputUsdPerMillion: 15,
   });
-  const reservation = defaultSpendCircuitBreaker.checkAndReserve({
+  const reservation = await defaultSpendCircuitBreaker.checkAndReservePersistent({
     userId: identity.userId,
     estimatedPaise,
   });

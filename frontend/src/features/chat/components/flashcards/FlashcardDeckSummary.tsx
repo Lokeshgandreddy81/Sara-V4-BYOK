@@ -1,6 +1,7 @@
-import React from "react";
-import { BarChart3, Layers, Play, Repeat } from "lucide-react";
+import React, { useState } from "react";
+import { BarChart3, Layers, Play, Repeat, Sparkles } from "lucide-react";
 import type { DeckStats, FlashcardDeck } from "@charan-interiors/contracts";
+import { FsrsMasteryPanel } from "./FsrsMasteryPanel";
 
 export interface FlashcardDeckSummaryProps {
   deck: FlashcardDeck;
@@ -19,6 +20,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
   onStartReview,
   onStartPractice,
 }) => {
+  const [showMastery, setShowMastery] = useState(false);
   const retentionPercent =
     stats.retentionRate !== null ? `${Math.round(stats.retentionRate * 100)}%` : "—";
 
@@ -116,6 +118,20 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
               <span>Practice All</span>
             </button>
           )}
+          <button
+            type="button"
+            data-testid="deck-toggle-mastery-btn"
+            onClick={() => setShowMastery((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 dark:text-emerald-300 cursor-pointer"
+          >
+            <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
+            <span>{showMastery ? "Hide Mastery" : "FSRS-7 Mastery"}</span>
+          </button>
+        </div>
+      )}
+      {showMastery && (
+        <div className="mt-3">
+          <FsrsMasteryPanel conversationId={deck.conversationId} deckId={deck.id} />
         </div>
       )}
     </div>

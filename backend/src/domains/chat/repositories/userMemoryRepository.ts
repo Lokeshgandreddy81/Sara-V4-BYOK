@@ -5,6 +5,7 @@ import {
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
+import { rerankHybridHits } from "../../../platform/rag/hybridReranker.js";
 
 export const MEMORY_CATEGORIES = ["preference", "fact", "project", "workflow", "general"] as const;
 
@@ -1052,17 +1053,19 @@ export class UserMemoryRepository {
       const chunkRepo = new DocumentChunkRepository(this.db);
       indexedProjectIds = await chunkRepo.listIndexedProjectIds(userId);
       if (indexedProjectIds.size > 0) {
-        const chunkHits = await chunkRepo.searchHybrid(userId, query, {
+        const stage1Limit = Math.min(40, Math.max(limit * 3, 20));
+        const stage1Hits = await chunkRepo.searchHybrid(userId, query, {
           ...(options.projectId ? { projectId: options.projectId } : {}),
           ...(options.queryEmbedding ? { queryEmbedding: options.queryEmbedding } : {}),
-          limit,
+          limit: stage1Limit,
         });
-        indexedChunkHits = chunkHits.map((hit) => ({
+        const rerankedHits = await rerankHybridHits(query, stage1Hits, { topN: limit });
+        indexedChunkHits = rerankedHits.map((hit) => ({
           sourceType: "project_file" as const,
           sourceId: `${hit.documentId}#${hit.chunkIndex + 1}`,
-          title: hit.headingPath ? `${hit.documentTitle} — ${hit.headingPath}` : hit.documentTitle,
-          snippet: hit.snippet,
-          score: hit.score,
+          title: hit.citation.citationLabel,
+          snippet: hit.citation.excerpt,
+          score: hit.rerankScore,
           bm25Score: hit.lexicalScore,
           semanticScore: hit.semanticScore,
           updatedAt: hit.updatedAt,

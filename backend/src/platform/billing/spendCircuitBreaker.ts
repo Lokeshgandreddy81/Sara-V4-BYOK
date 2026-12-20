@@ -2,8 +2,11 @@
  * Pre-step INR/paise BYOK Spend Circuit Breaker & Default-Off Swarm Gate (P0-4 & Cut #1).
  *
  * Prevents single-click runaway multi-step / DAG Swarm burns by enforcing hard per-run,
- * daily, and monthly ceilings in paise (1 INR = 100 paise) before every upstream LLM call.
+ * daily, and monthly ceilings in paise (1 INR = 100 paise) before every upstream LLM call,
+ * backed by Postgres/SQLite persistence across serverless cold starts.
  */
+
+import { getDatabaseClient, getDatabaseDriverName, type DatabaseClient } from "../database/databaseClient.js";
 
 export const DEFAULT_USD_TO_INR = 85;
 export const DEFAULT_MONTHLY_CAP_PAISE = 50_000; // ₹500
@@ -204,6 +207,124 @@ export class SpendCircuitBreaker {
       remainingMonthlyPaise: Math.max(0, state.monthlyCapPaise - state.currentMonthSpendPaise),
       remainingRunPaise: Math.max(0, state.perRunCapPaise - (runSpent + estimated)),
     };
+  }
+
+  private tableReady: Promise<void> | null = null;
+
+  private ensureSqliteTable(db: DatabaseClient): Promise<void> {
+    if (getDatabaseDriverName() === "postgres") return Promise.resolve();
+    if (!this.tableReady) {
+      this.tableReady = db
+        .run(
+          `CREATE TABLE IF NOT EXISTS user_spend_limits (
+             user_id TEXT PRIMARY KEY,
+             monthly_cap_paise BIGINT NOT NULL DEFAULT 50000,
+             daily_cap_paise BIGINT NOT NULL DEFAULT 15000,
+             per_run_cap_paise BIGINT NOT NULL DEFAULT 5000,
+             current_month_spend_paise BIGINT NOT NULL DEFAULT 0,
+             current_day_spend_paise BIGINT NOT NULL DEFAULT 0,
+             month_window_key TEXT NOT NULL,
+             day_window_key TEXT NOT NULL,
+             beta_swarm_enabled INTEGER NOT NULL DEFAULT 0,
+             updated_at BIGINT NOT NULL
+           )`
+        )
+        .then(() => undefined)
+        .catch((err) => {
+          this.tableReady = null;
+          throw err;
+        });
+    }
+    return this.tableReady;
+  }
+
+  /**
+   * Serverless-safe persistent spend reservation backed by Postgres/SQLite.
+   * Hydrates latest IST window spend from DB before checking caps, then persists.
+   */
+  async checkAndReservePersistent(
+    params: {
+      userId: string;
+      estimatedPaise: number;
+      runSpentPaise?: number;
+      nowMs?: number;
+    },
+    db?: DatabaseClient
+  ): Promise<SpendReservationResult> {
+    const nowMs = params.nowMs ?? Date.now();
+    try {
+      const client = db ?? getDatabaseClient();
+      await this.ensureSqliteTable(client);
+      const row = await client.get<{
+        monthly_cap_paise: number | string;
+        daily_cap_paise: number | string;
+        per_run_cap_paise: number | string;
+        current_month_spend_paise: number | string;
+        current_day_spend_paise: number | string;
+        month_window_key: string;
+        day_window_key: string;
+        beta_swarm_enabled: boolean | number | string;
+      }>(
+        `SELECT monthly_cap_paise, daily_cap_paise, per_run_cap_paise,
+                current_month_spend_paise, current_day_spend_paise,
+                month_window_key, day_window_key, beta_swarm_enabled
+         FROM user_spend_limits WHERE user_id = ?`,
+        [params.userId]
+      );
+      if (row) {
+        const { monthKey, dayKey } = getIstWindowKeys(nowMs);
+        this.store.set(params.userId, {
+          userId: params.userId,
+          monthlyCapPaise: Number(row.monthly_cap_paise),
+          dailyCapPaise: Number(row.daily_cap_paise),
+          perRunCapPaise: Number(row.per_run_cap_paise),
+          currentMonthSpendPaise:
+            row.month_window_key === monthKey ? Number(row.current_month_spend_paise) : 0,
+          currentDaySpendPaise:
+            row.day_window_key === dayKey ? Number(row.current_day_spend_paise) : 0,
+          monthWindowKey: monthKey,
+          dayWindowKey: dayKey,
+          betaSwarmEnabled: Boolean(Number(row.beta_swarm_enabled ?? 0) || row.beta_swarm_enabled === true),
+        });
+      }
+
+      const result = this.checkAndReserve({ ...params, nowMs });
+      if (result.allowed) {
+        const latest = this.getOrCreateUserLimits(params.userId, nowMs);
+        await client.run(
+          `INSERT INTO user_spend_limits (
+             user_id, monthly_cap_paise, daily_cap_paise, per_run_cap_paise,
+             current_month_spend_paise, current_day_spend_paise,
+             month_window_key, day_window_key, beta_swarm_enabled, updated_at
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (user_id) DO UPDATE SET
+             monthly_cap_paise = excluded.monthly_cap_paise,
+             daily_cap_paise = excluded.daily_cap_paise,
+             per_run_cap_paise = excluded.per_run_cap_paise,
+             current_month_spend_paise = excluded.current_month_spend_paise,
+             current_day_spend_paise = excluded.current_day_spend_paise,
+             month_window_key = excluded.month_window_key,
+             day_window_key = excluded.day_window_key,
+             beta_swarm_enabled = excluded.beta_swarm_enabled,
+             updated_at = excluded.updated_at`,
+          [
+            latest.userId,
+            latest.monthlyCapPaise,
+            latest.dailyCapPaise,
+            latest.perRunCapPaise,
+            latest.currentMonthSpendPaise,
+            latest.currentDaySpendPaise,
+            latest.monthWindowKey,
+            latest.dayWindowKey,
+            getDatabaseDriverName() === "postgres" ? latest.betaSwarmEnabled : latest.betaSwarmEnabled ? 1 : 0,
+            nowMs,
+          ]
+        );
+      }
+      return result;
+    } catch {
+      return this.checkAndReserve({ ...params, nowMs });
+    }
   }
 }
 
