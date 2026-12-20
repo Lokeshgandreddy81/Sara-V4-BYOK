@@ -19,9 +19,11 @@ import {
   type LocalChatMessage,
 } from "../services/localModelClient";
 import {
+  loadLocalConversations,
   loadLocalModelConfig,
   resolveActiveLocalModelEndpoint,
   saveLocalModelConfig,
+  upsertLocalConversation,
   type LocalModelConfig,
 } from "../state/localModelStorage";
 import { QuickWorkflowLauncher } from "./QuickWorkflowLauncher";
@@ -1064,6 +1066,31 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, []);
   const [isLocalStreaming, setIsLocalStreaming] = useState(false);
   const localStreamAbortRef = useRef<AbortController | null>(null);
+  const localConversationsHydratedRef = useRef(false);
+  useEffect(() => {
+    if (localConversationsHydratedRef.current) return;
+    localConversationsHydratedRef.current = true;
+    const savedLocal = loadLocalConversations();
+    if (savedLocal.length === 0) return;
+    setConversations((prev) => {
+      const existingIds = new Set(prev.map((item) => item.id));
+      const toRestore: ChatConversation[] = savedLocal
+        .filter((item) => !existingIds.has(item.id))
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          model: item.model as AiModelId,
+          messages: item.messages.map((m) => ({
+            id: m.id,
+            role: m.role,
+            content: m.content,
+            timestamp: m.timestamp,
+            ...(m.model ? { model: m.model as AiModelId } : {}),
+          })),
+        }));
+      return toRestore.length > 0 ? [...toRestore, ...prev] : prev;
+    });
+  }, []);
 
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
   const isThinking = currentRun?.status === "streaming" || isLocalStreaming;
@@ -1966,19 +1993,30 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         const baseMessages =
           priorMessagesOverride ??
           (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []));
-        const historyForLocal: LocalChatMessage[] = [...baseMessages, userMsg]
-          .filter(
-            (item): item is ChatMessage =>
-              (item.role === "user" || item.role === "assistant") &&
-              typeof item.content === "string" &&
-              item.content.trim().length > 0
-          )
-          .map((item) => ({
-            role: item.role === "user" ? "user" : "assistant",
-            content: item.content,
-          }));
+        const attachedTextBlocks = attachments
+          .filter((file) => typeof file.content === "string" && file.content.trim().length > 0)
+          .map((file) => `[Attached file: ${file.name}]\n${file.content!.slice(0, 12_000)}`);
+        const outgoingUserContent =
+          attachedTextBlocks.length > 0
+            ? `${attachedTextBlocks.join("\n\n")}\n\n${text}`
+            : text;
+        const historyForLocal: LocalChatMessage[] = [
+          ...baseMessages
+            .filter(
+              (item): item is ChatMessage =>
+                (item.role === "user" || item.role === "assistant") &&
+                typeof item.content === "string" &&
+                item.content.trim().length > 0
+            )
+            .map((item) => ({
+              role: (item.role === "user" ? "user" : "assistant") as "user" | "assistant",
+              content: item.content,
+            })),
+          { role: "user", content: outgoingUserContent },
+        ];
 
         let targetConversationId = activeConversation?.id ?? null;
+        const targetTitle = activeConversation?.title || text.trim().slice(0, 48) || "Local chat";
         if (isTemporaryChat) {
           setTemporaryMessages([...baseMessages, userMsg, assistantMsg]);
         } else if (targetConversationId) {
@@ -1991,11 +2029,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             )
           );
         } else {
-          const newId = `draft:${crypto.randomUUID()}`;
+          const newId = `local:${crypto.randomUUID()}`;
           targetConversationId = newId;
           const newChat: ChatConversation = {
             id: newId,
-            title: text.trim().slice(0, 48) || "Local chat",
+            title: targetTitle,
             model: endpoint.model as AiModelId,
             messages: [userMsg, assistantMsg],
           };
@@ -2024,6 +2062,24 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   : conv
               )
             );
+            if (!streaming && convId.startsWith("local:")) {
+              const finalMessages = [...baseMessages, userMsg, { ...assistantMsg, content, isStreaming: false }];
+              upsertLocalConversation({
+                id: convId,
+                title: targetTitle,
+                model: endpoint.model,
+                updatedAt: Date.now(),
+                messages: finalMessages
+                  .filter((m) => m.role === "user" || m.role === "assistant")
+                  .map((m) => ({
+                    id: m.id,
+                    role: m.role === "user" ? "user" : "assistant",
+                    content: m.content,
+                    timestamp: m.timestamp ?? nowLabel,
+                    ...(m.model ? { model: String(m.model) } : {}),
+                  })),
+              });
+            }
           }
         };
 

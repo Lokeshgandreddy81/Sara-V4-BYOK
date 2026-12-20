@@ -14,7 +14,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -b",
-    "test": "tsx --test --test-concurrency=1 'src/**/*.test.ts'"
+    "test": "node --import tsx --test --test-concurrency=1 'src/**/*.test.ts'"
   },
   "dependencies": {
     "isomorphic-dompurify": "^4.8.0",

@@ -2,8 +2,11 @@ import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import {
   isPiiRedactionHeaderEnabled,
+  mergePiiSummaries,
+  redactChatContextFilesForProvider,
   redactChatMessagesForProvider,
 } from "../../../platform/privacy/chatPiiMiddleware.js";
+import { getPrivacyLedger } from "../../../platform/privacy/privacyLedgerRepository.js";
 import type {
   ApplySubagentPatchRequest,
   BranchSubagentRequest,
@@ -766,20 +769,48 @@ export async function handleChatStream(
   const startTime = Date.now();
   const identity = getRequestIdentity(req);
   let payload = req.body as ChatRequest;
-  if (
-    isPiiRedactionHeaderEnabled(readHeaderValue(req, "x-sara-redact-pii")) &&
-    Array.isArray(payload.messages) &&
-    payload.messages.length > 0
-  ) {
-    const redacted = redactChatMessagesForProvider(payload.messages);
-    payload = { ...payload, messages: redacted.messages };
-    if (redacted.summary.totalRedacted > 0) {
-      res.setHeader("X-Sara-Pii-Redacted-Count", String(redacted.summary.totalRedacted));
+  if (isPiiRedactionHeaderEnabled(readHeaderValue(req, "x-sara-redact-pii"))) {
+    let piiSummary = {
+      totalRedacted: 0,
+      counts: { EMAIL: 0, PHONE: 0, AADHAAR: 0, PAN: 0, CARD: 0, SSN: 0 },
+    };
+    if (Array.isArray(payload.messages) && payload.messages.length > 0) {
+      const redactedMsgs = redactChatMessagesForProvider(payload.messages);
+      payload = { ...payload, messages: redactedMsgs.messages };
+      piiSummary = mergePiiSummaries(piiSummary, redactedMsgs.summary);
+    }
+    if (payload.context?.projectFiles && payload.context.projectFiles.length > 0) {
+      const redactedFiles = redactChatContextFilesForProvider(payload.context.projectFiles);
+      payload = {
+        ...payload,
+        context: {
+          ...payload.context,
+          projectFiles: redactedFiles.files,
+        },
+      };
+      piiSummary = mergePiiSummaries(piiSummary, redactedFiles.summary);
+    }
+    if (piiSummary.totalRedacted > 0) {
+      res.setHeader("X-Sara-Pii-Redacted-Count", String(piiSummary.totalRedacted));
       logEvent("INFO /api/chat/stream pre_byok_pii_redacted", {
         requestId: req.id,
-        totalRedacted: redacted.summary.totalRedacted,
-        counts: redacted.summary.counts,
+        totalRedacted: piiSummary.totalRedacted,
+        counts: piiSummary.counts,
       });
+      if (req.principal?.uid) {
+        void getPrivacyLedger()
+          .appendAuditLog({
+            userId: req.principal.uid,
+            action: "pre_byok_pii_redacted",
+            resourceType: "chat_stream",
+            requestId: req.id ?? null,
+            metadata: {
+              totalRedacted: piiSummary.totalRedacted,
+              counts: piiSummary.counts,
+            },
+          })
+          .catch(() => {});
+      }
     }
   }
   const modelId = payload.model;

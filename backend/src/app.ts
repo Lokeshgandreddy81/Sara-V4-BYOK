@@ -33,6 +33,7 @@ import { scheduledTaskRouter } from "./domains/scheduled/http/scheduledTask.rout
 import { skillRouter } from "./domains/skills/http/skill.routes.js";
 import { feedbackRouter } from "./domains/feedback/http/feedback.routes.js";
 import { cronRouter } from "./platform/cron/cron.routes.js";
+import { privacyRouter } from "./platform/privacy/privacy.routes.js";
 import { seedBuiltinSkills } from "./domains/skills/application/seedBuiltinSkills.js";
 import { uploadRouter } from "./platform/storage/upload.routes.js";
 import { asyncHandler } from "./platform/http/middleware/asyncHandler.js";
@@ -146,6 +147,7 @@ export function createApp(): Express {
   app.use("/api/connectors", requireSupabaseUser, connectorRouter);
   app.use("/api/plugins", requireSupabaseUser, pluginRouter);
   app.use("/api/projects", requireSupabaseUser, projectRouter);
+  app.use("/api/privacy", requireSupabaseUser, privacyRouter);
 
   // Serve built frontend (if present) for production/E2E
   const __dirname = path.dirname(fileURLToPath(import.meta.url));

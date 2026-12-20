@@ -12,7 +12,7 @@
     "start:scheduled-worker": "node dist/scheduled-worker.js",
     "start:upload-cleanup-worker": "node dist/upload-cleanup-worker.js",
     "start:artifacts:rehearsal": "node dist/artifacts-rehearsal.js",
-    "test": "NODE_ENV=test NODE_OPTIONS='--max-old-space-size=4096' SANDBOX_MODE=unsafe-local tsx --test --test-concurrency=1 'src/**/*.test.ts' 'scripts/**/*.test.ts'",
+    "test": "NODE_ENV=test NODE_OPTIONS='--max-old-space-size=4096' SANDBOX_MODE=unsafe-local node --import tsx --test --test-concurrency=1 'src/**/*.test.ts' 'scripts/**/*.test.ts'",
     "e2e:skills": "tsx src/domains/skills/scripts/runLiveSkillsE2E.ts",
     "test:byok-live": "tsx scripts/runByokLiveMatrix.ts",
     "test:mcp-live": "tsx scripts/runMcpLiveCheck.ts",

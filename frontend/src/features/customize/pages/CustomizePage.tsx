@@ -2019,7 +2019,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
           />
         ) : activeCategory === "Memory" ? (
           <>
-            <PrivacyDpdpPanel />
+            <PrivacyDpdpPanel userId={userId} />
             <MemoryManagerPanel
               userId={userId}
               searchQuery={searchQuery}

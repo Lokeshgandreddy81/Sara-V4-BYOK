@@ -107,3 +107,27 @@ test("resolveActiveLocalModelEndpoint validates loopback URL and non-empty model
   });
   assert.equal(missingModel.isValid, false);
 });
+
+test("upsertLocalConversation and loadLocalConversations persist local chat history", async () => {
+  const { loadLocalConversations, upsertLocalConversation } = await import(
+    "./localModelStorage.ts"
+  );
+  const storage = createMemoryStorage();
+  upsertLocalConversation(
+    {
+      id: "local:conv-1",
+      title: "Ollama test",
+      model: "llama3.2",
+      updatedAt: 1000,
+      messages: [
+        { id: "m1", role: "user", content: "Hi", timestamp: "10:00" },
+        { id: "m2", role: "assistant", content: "Hello!", timestamp: "10:00", model: "llama3.2" },
+      ],
+    },
+    storage,
+  );
+  const loaded = loadLocalConversations(storage);
+  assert.equal(loaded.length, 1);
+  assert.equal(loaded[0]?.id, "local:conv-1");
+  assert.equal(loaded[0]?.messages.length, 2);
+});

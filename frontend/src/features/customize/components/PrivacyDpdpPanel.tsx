@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import { CheckCircle2, Lock, ShieldCheck, ShieldOff } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { CheckCircle2, CloudCheck, Lock, ShieldCheck, ShieldOff } from "lucide-react";
+import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import {
   DPDP_POLICY_VERSION,
   loadPrivacyPreferences,
@@ -9,10 +10,124 @@ import {
   type PrivacyPreferences,
 } from "../services/privacyPreferences";
 
-export const PrivacyDpdpPanel: React.FC = () => {
+export interface PrivacyDpdpPanelProps {
+  userId?: string | null;
+}
+
+const PURPOSE_KEYS: Array<{
+  key: keyof DpdpConsentPurposes;
+  serverPurpose: string;
+  label: string;
+}> = [
+  {
+    key: "byokInference",
+    serverPurpose: "byok_inference",
+    label: "BYOK AI Inference Processing",
+  },
+  {
+    key: "memoryStorage",
+    serverPurpose: "memory_storage",
+    label: "Workspace Memory & Hybrid RAG Indexing",
+  },
+  {
+    key: "analyticsTelemetry",
+    serverPurpose: "analytics_telemetry",
+    label: "Optional Diagnostics Telemetry",
+  },
+];
+
+export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = null }) => {
   const [prefs, setPrefs] = useState<PrivacyPreferences>(() =>
     loadPrivacyPreferences()
   );
+  const [syncState, setSyncState] = useState<"local" | "syncing" | "synced">("local");
+
+  useEffect(() => {
+    if (!userId) {
+      setSyncState("local");
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await authenticatedChatFetch("/api/privacy/consent", {}, userId);
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as {
+          consents?: Array<{
+            purpose: string;
+            status: "granted" | "withdrawn";
+            grantedAt: number;
+          }>;
+        };
+        if (cancelled || !Array.isArray(data.consents)) return;
+        if (data.consents.length > 0) {
+          const byPurpose = new Map(data.consents.map((item) => [item.purpose, item]));
+          const latestTs = Math.max(...data.consents.map((item) => item.grantedAt || 0));
+          const anyGranted = data.consents.some((item) => item.status === "granted");
+          setPrefs((prev) =>
+            updateDpdpConsent(prev, {
+              granted: anyGranted,
+              nowMs: latestTs || Date.now(),
+              purposes: {
+                byokInference:
+                  byPurpose.get("byok_inference")?.status === "granted"
+                    ? true
+                    : byPurpose.has("byok_inference")
+                      ? false
+                      : prev.purposes.byokInference,
+                memoryStorage:
+                  byPurpose.get("memory_storage")?.status === "granted"
+                    ? true
+                    : byPurpose.has("memory_storage")
+                      ? false
+                      : prev.purposes.memoryStorage,
+                analyticsTelemetry:
+                  byPurpose.get("analytics_telemetry")?.status === "granted"
+                    ? true
+                    : byPurpose.has("analytics_telemetry")
+                      ? false
+                      : prev.purposes.analyticsTelemetry,
+              },
+            })
+          );
+          setSyncState("synced");
+        }
+      } catch {
+        // Keep localStorage preferences if backend is unreachable.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  const syncConsentToServer = async (next: PrivacyPreferences) => {
+    if (!userId) return;
+    setSyncState("syncing");
+    try {
+      await Promise.all(
+        PURPOSE_KEYS.map(({ key, serverPurpose }) =>
+          authenticatedChatFetch(
+            "/api/privacy/consent",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                purpose: serverPurpose,
+                policyVersion: DPDP_POLICY_VERSION,
+                status: next.dpdpConsentGranted && next.purposes[key] ? "granted" : "withdrawn",
+                metadata: { redactPiiBeforeProvider: next.redactPiiBeforeProvider },
+              }),
+            },
+            userId
+          )
+        )
+      );
+      setSyncState("synced");
+    } catch {
+      setSyncState("local");
+    }
+  };
 
   const handleToggleRedaction = () => {
     setPrefs((prev) =>
@@ -21,16 +136,22 @@ export const PrivacyDpdpPanel: React.FC = () => {
   };
 
   const handleTogglePurpose = (key: keyof DpdpConsentPurposes) => {
-    setPrefs((prev) =>
-      updateDpdpConsent(prev, {
+    setPrefs((prev) => {
+      const next = updateDpdpConsent(prev, {
         granted: prev.dpdpConsentGranted,
         purposes: { [key]: !prev.purposes[key] },
-      })
-    );
+      });
+      void syncConsentToServer(next);
+      return next;
+    });
   };
 
   const handleConsentAction = (granted: boolean) => {
-    setPrefs((prev) => updateDpdpConsent(prev, { granted }));
+    setPrefs((prev) => {
+      const next = updateDpdpConsent(prev, { granted });
+      void syncConsentToServer(next);
+      return next;
+    });
   };
 
   const formattedUpdatedAt = prefs.dpdpConsentUpdatedAt
@@ -53,14 +174,22 @@ export const PrivacyDpdpPanel: React.FC = () => {
               Privacy &amp; India DPDP Act 2023 Controls
             </h2>
             <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">
-              Mask personal identifiers before BYOK prompts leave Sara and manage purpose-specific data consent.
+              Mask personal identifiers before BYOK prompts and attached files leave Sara, and record purpose-specific consent in the server ledger.
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
-          <Lock className="h-3 w-3" />
-          <span>Policy {DPDP_POLICY_VERSION}</span>
-        </span>
+        <div className="flex items-center gap-2">
+          {syncState === "synced" && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+              <CloudCheck className="h-3 w-3" />
+              <span>Ledger Synced</span>
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
+            <Lock className="h-3 w-3" />
+            <span>Policy {DPDP_POLICY_VERSION}</span>
+          </span>
+        </div>
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -72,7 +201,7 @@ export const PrivacyDpdpPanel: React.FC = () => {
                 Pre-BYOK PII Redaction
               </div>
               <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Deterministically masks Email, Phone (+91 / E.164), Aadhaar, PAN, Luhn-valid payment cards, and SSN before sending chat messages to third-party LLM providers.
+                Deterministically masks Email, Phone (+91 / E.164), Aadhaar, PAN, Luhn-valid payment cards, and SSN across chat messages and attached text files before sending to third-party LLM providers.
               </p>
             </div>
             <button
@@ -98,7 +227,7 @@ export const PrivacyDpdpPanel: React.FC = () => {
             {prefs.redactPiiBeforeProvider ? (
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Active on outgoing cloud BYOK chat requests
+                Active on outgoing cloud BYOK messages &amp; attachments
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-neutral-500 dark:text-neutral-400">
@@ -121,7 +250,7 @@ export const PrivacyDpdpPanel: React.FC = () => {
                   ? `Consent recorded${formattedUpdatedAt ? ` · ${formattedUpdatedAt}` : ""}`
                   : formattedUpdatedAt
                     ? `Consent withdrawn · ${formattedUpdatedAt}`
-                    : "Not yet recorded on this device"}
+                    : "Not yet recorded"}
               </p>
             </div>
             <div className="flex items-center gap-1.5">
@@ -146,33 +275,20 @@ export const PrivacyDpdpPanel: React.FC = () => {
           </div>
 
           <div className="mt-3 space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300">
-            <label className="flex items-center justify-between gap-2 cursor-pointer">
-              <span>BYOK AI Inference Processing</span>
-              <input
-                type="checkbox"
-                checked={prefs.purposes.byokInference}
-                onChange={() => handleTogglePurpose("byokInference")}
-                className="h-3.5 w-3.5 accent-emerald-600"
-              />
-            </label>
-            <label className="flex items-center justify-between gap-2 cursor-pointer">
-              <span>Workspace Memory &amp; Hybrid RAG Indexing</span>
-              <input
-                type="checkbox"
-                checked={prefs.purposes.memoryStorage}
-                onChange={() => handleTogglePurpose("memoryStorage")}
-                className="h-3.5 w-3.5 accent-emerald-600"
-              />
-            </label>
-            <label className="flex items-center justify-between gap-2 cursor-pointer">
-              <span>Optional Diagnostics Telemetry</span>
-              <input
-                type="checkbox"
-                checked={prefs.purposes.analyticsTelemetry}
-                onChange={() => handleTogglePurpose("analyticsTelemetry")}
-                className="h-3.5 w-3.5 accent-emerald-600"
-              />
-            </label>
+            {PURPOSE_KEYS.map(({ key, label }) => (
+              <label
+                key={key}
+                className="flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span>{label}</span>
+                <input
+                  type="checkbox"
+                  checked={prefs.purposes[key]}
+                  onChange={() => handleTogglePurpose(key)}
+                  className="h-3.5 w-3.5 accent-emerald-600"
+                />
+              </label>
+            ))}
           </div>
         </div>
       </div>

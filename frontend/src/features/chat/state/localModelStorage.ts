@@ -148,3 +148,86 @@ export function saveLocalModelConfig(
 
   return sanitized;
 }
+
+export const LOCAL_CONVERSATIONS_STORAGE_KEY = "sara:local-model-conversations:v1";
+const MAX_PERSISTED_LOCAL_CONVERSATIONS = 25;
+
+export interface PersistedLocalMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  timestamp: string;
+  model?: string;
+}
+
+export interface PersistedLocalConversation {
+  id: string;
+  title: string;
+  model: string;
+  messages: PersistedLocalMessage[];
+  updatedAt: number;
+}
+
+function resolveStorage(storage?: StorageLike | null): StorageLike | null {
+  if (storage !== undefined) return storage;
+  try {
+    return typeof window !== "undefined" && window.localStorage
+      ? window.localStorage
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function loadLocalConversations(
+  storage?: StorageLike | null,
+): PersistedLocalConversation[] {
+  const store = resolveStorage(storage);
+  if (!store) return [];
+  try {
+    const raw = store.getItem(LOCAL_CONVERSATIONS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(
+        (item): item is PersistedLocalConversation =>
+          Boolean(item) &&
+          typeof item === "object" &&
+          typeof (item as PersistedLocalConversation).id === "string" &&
+          typeof (item as PersistedLocalConversation).title === "string" &&
+          Array.isArray((item as PersistedLocalConversation).messages),
+      )
+      .slice(0, MAX_PERSISTED_LOCAL_CONVERSATIONS);
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalConversations(
+  conversations: readonly PersistedLocalConversation[],
+  storage?: StorageLike | null,
+): PersistedLocalConversation[] {
+  const capped = [...conversations]
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+    .slice(0, MAX_PERSISTED_LOCAL_CONVERSATIONS);
+  const store = resolveStorage(storage);
+  if (store) {
+    try {
+      store.setItem(LOCAL_CONVERSATIONS_STORAGE_KEY, JSON.stringify(capped));
+    } catch {
+      // Ignore quota errors gracefully.
+    }
+  }
+  return capped;
+}
+
+export function upsertLocalConversation(
+  conversation: PersistedLocalConversation,
+  storage?: StorageLike | null,
+): PersistedLocalConversation[] {
+  const existing = loadLocalConversations(storage).filter(
+    (item) => item.id !== conversation.id,
+  );
+  return saveLocalConversations([conversation, ...existing], storage);
+}

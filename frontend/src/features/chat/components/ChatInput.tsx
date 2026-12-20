@@ -3275,7 +3275,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               )}
 
               {/* Model selector dropdown */}
-              <div className="relative mr-auto min-w-0 flex-1 max-w-full" ref={dropdownRef}>
+              <div
+                className={`relative mr-auto min-w-0 flex-1 max-w-full transition-opacity ${
+                  localModelConfig?.enabled ? "opacity-50" : ""
+                }`}
+                title={
+                  localModelConfig?.enabled
+                    ? "Cloud model selector (overridden while Local mode is active)"
+                    : undefined
+                }
+                ref={dropdownRef}
+              >
                 <button
                   type="button"
                   onClick={(e) => {
