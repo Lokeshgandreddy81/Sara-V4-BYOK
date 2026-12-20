@@ -186,3 +186,31 @@ test("openOAuthState rejects states with missing required fields or non-HTTPS to
     else process.env["SARA_VAULT_ENCRYPTION_KEY"] = priorKey;
   }
 });
+
+test("validateOAuthCallbackIssuer enforces RFC 9207 issuer matching on OAuth callbacks", async () => {
+  const { validateOAuthCallbackIssuer } = await import("./mcpOAuth.js");
+  const baseState: McpOAuthState = {
+    uid: "u1",
+    name: "Linear",
+    url: "https://mcp.linear.app/mcp",
+    redirectUri: "https://sara.example.com/chat",
+    verifier: "verifier",
+    clientId: "client-1",
+    tokenEndpoint: "https://api.linear.app/oauth/token",
+    resource: "https://mcp.linear.app/",
+    issuer: "https://api.linear.app",
+    exp: Date.now() + 60_000,
+  };
+
+  assert.doesNotThrow(() => validateOAuthCallbackIssuer(baseState, "https://api.linear.app"));
+  assert.doesNotThrow(() => validateOAuthCallbackIssuer(baseState, undefined));
+  assert.throws(
+    () => validateOAuthCallbackIssuer(baseState, "https://evil.example.com"),
+    /RFC 9207/
+  );
+  const { issuer: _omitted, ...withoutIssuer } = baseState;
+  assert.throws(
+    () => validateOAuthCallbackIssuer(withoutIssuer, "https://evil.example"),
+    /RFC 9207/
+  );
+});

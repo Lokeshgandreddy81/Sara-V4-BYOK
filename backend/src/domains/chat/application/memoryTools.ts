@@ -3,6 +3,7 @@ import {
   UserMemoryRepository,
   type MemoryCategory,
 } from "../repositories/userMemoryRepository.js";
+import { validateSafeMemoryContent } from "./autoMemoryExtractor.js";
 
 export const MEMORY_SAVE_TOOL_NAME = "memory_save";
 export const MEMORY_SEARCH_TOOL_NAME = "memory_search";
@@ -102,6 +103,16 @@ export interface MemoryToolContext {
   userId?: string | null | undefined;
   conversationId?: string | undefined;
   repository?: UserMemoryRepository | undefined;
+  /**
+   * Optional BYOK query embedder returning a 1536-dim vector for dense pgvector Hybrid RAG.
+   */
+  embedQuery?: ((userId: string, query: string) => Promise<number[] | null>) | undefined;
+  /**
+   * True when the current turn has ingested untrusted external content (e.g., MCP connector
+   * responses or uploaded documents). Blocks automatic LLM memory writes to prevent
+   * persistent indirect prompt injection (OWASP MCP10:2025).
+   */
+  untrustedToolOutputInTurn?: boolean | undefined;
 }
 
 export async function executeMemorySave(
@@ -114,9 +125,26 @@ export async function executeMemorySave(
       isError: true,
     };
   }
+  if (ctx.untrustedToolOutputInTurn) {
+    return {
+      content:
+        "Blocked: cannot automatically save persistent memory during a turn that ingested untrusted external/connector content. Ask the user to save it explicitly.",
+      isError: true,
+    };
+  }
   const rawContent = typeof input["content"] === "string" ? input["content"].trim() : "";
   if (!rawContent) {
     return { content: "Error: 'content' must be a non-empty string.", isError: true };
+  }
+  const safety = validateSafeMemoryContent(rawContent);
+  if (!safety.safe) {
+    return {
+      content:
+        safety.reason === "secret"
+          ? "Blocked: memory content appears to contain a secret, token, or credential and cannot be stored in persistent memory."
+          : "Blocked: memory content contains prompt-injection directives and cannot be stored in persistent memory.",
+      isError: true,
+    };
   }
   const category =
     typeof input["category"] === "string" ? (input["category"] as MemoryCategory) : "general";
@@ -130,6 +158,7 @@ export async function executeMemorySave(
     ...(id ? { id } : {}),
     category,
     content: rawContent,
+    source: "tool",
     ...(tags ? { tags } : {}),
     ...(ctx.conversationId ? { sourceConversationId: ctx.conversationId } : {}),
   });
@@ -140,6 +169,7 @@ export async function executeMemorySave(
       category: saved.category,
       content: saved.content,
       tags: saved.tags,
+      source: saved.source,
     }),
   };
 }
@@ -223,9 +253,18 @@ export async function executeSearchProjectKnowledge(
       : 8;
 
   const repo = ctx.repository ?? new UserMemoryRepository();
+  let queryEmbedding: number[] | null = null;
+  if (ctx.embedQuery) {
+    try {
+      queryEmbedding = await ctx.embedQuery(ctx.userId, query);
+    } catch {
+      queryEmbedding = null;
+    }
+  }
   const hits = await repo.searchProjectAndChatKnowledge(ctx.userId, query, {
     ...(projectId ? { projectId } : {}),
     ...(ctx.conversationId ? { excludeConversationId: ctx.conversationId } : {}),
+    ...(queryEmbedding ? { queryEmbedding } : {}),
     limit,
   });
   return {

@@ -84,6 +84,31 @@ function renderFormatIcon(format: ArtifactWorkspacePanelPayload["format"]): Reac
   }
 }
 
+const ARTIFACT_SANDBOX_CSP =
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none';";
+
+const UNSAFE_CSP_META_RE = /<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy["']?[^>]*>/gi;
+const UNSAFE_BASE_TAG_RE = /<base\b[^>]*>/gi;
+
+/**
+ * Wraps untrusted HTML artifact source with a strict, exfiltration-blocking CSP
+ * (`connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, `object-src 'none'`)
+ * and strips any author-supplied CSP meta or `<base>` tags before rendering in an
+ * opaque-origin sandboxed iframe (`sandbox="allow-scripts"`, without `allow-same-origin`).
+ */
+export function buildSandboxedArtifactHtml(source: string): string {
+  const cleaned = source.replace(UNSAFE_CSP_META_RE, "").replace(UNSAFE_BASE_TAG_RE, "");
+  const cspMeta = `<meta http-equiv="Content-Security-Policy" content="${ARTIFACT_SANDBOX_CSP}">`;
+
+  if (/<head\b[^>]*>/i.test(cleaned)) {
+    return cleaned.replace(/<head\b[^>]*>/i, (match) => `${match}${cspMeta}`);
+  }
+  if (/<html\b[^>]*>/i.test(cleaned)) {
+    return cleaned.replace(/<html\b[^>]*>/i, (match) => `${match}<head>${cspMeta}</head>`);
+  }
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${cspMeta}</head><body>${cleaned}</body></html>`;
+}
+
 /**
  * Live Mermaid, sandboxed HTML, and Composite artifact preview panel
  * for the resizable right-side workspace.
@@ -114,7 +139,8 @@ export const ArtifactPreviewPanel: React.FC<ArtifactPreviewPanelProps> = ({
           data-testid="artifact-html-iframe"
           title={payload.title}
           sandbox="allow-scripts"
-          srcDoc={payload.source}
+          referrerPolicy="no-referrer"
+          srcDoc={buildSandboxedArtifactHtml(payload.source)}
           className="h-full min-h-[420px] w-full rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white"
         />
       );

@@ -16,6 +16,8 @@ import {
   getFallbackEncryptionKeys,
   getVaultAttestationFingerprint,
   verifyVaultHealth,
+  isEnvelopeV2Ciphertext,
+  rotateAllVaultCredentials,
 } from "./credentialVault.js";
 import { getChatDatabase } from "../../../platform/database/chatDatabase.js";
 
@@ -474,6 +476,75 @@ test("OAuth credentials keep how they were connected; old and malformed records 
       oauth: { method: "password" as never, connectedAt: Number.NaN },
     });
     assert.deepEqual(await getProviderCredential(uid, "openai"), { apiKey: "sk-openai" });
+  } finally {
+    cleanup();
+  }
+});
+
+test("v2 envelope encryption format, legacy v1 backward compatibility, and batch rotation", async () => {
+  const { cleanup } = setupIsolatedEnv();
+  try {
+    const oldKek = crypto.randomBytes(32);
+    const newKek = crypto.randomBytes(32);
+    process.env["BYOK_ENCRYPTION_KEY"] = oldKek.toString("base64");
+
+    const db = getChatDatabase();
+    db.prepare("DELETE FROM provider_credentials").run();
+    const v2User = "envelope-v2-user";
+    const legacyUser = "legacy-v1-user";
+
+    // 1. New saves write v2 per-record DEK envelopes
+    await saveProviderCredential(v2User, "openai", { apiKey: "sk-v2-secret" });
+    const v2Row = db
+      .prepare(
+        "SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
+      )
+      .get(v2User, "openai") as { ciphertext: Buffer };
+    assert.equal(isEnvelopeV2Ciphertext(v2Row.ciphertext), true);
+
+    // 2. Insert a legacy v1 direct-KEK row and confirm transparent decryption
+    const legacyNonce = crypto.randomBytes(12);
+    const legacyCipher = crypto.createCipheriv("aes-256-gcm", oldKek, legacyNonce);
+    legacyCipher.setAAD(Buffer.from(`${legacyUser}:anthropic`, "utf8"));
+    const legacyPlaintext = Buffer.from(JSON.stringify({ apiKey: "sk-ant-legacy-v1" }), "utf8");
+    const legacyCiphertext = Buffer.concat([
+      legacyCipher.update(legacyPlaintext),
+      legacyCipher.final(),
+    ]);
+    const legacyTag = legacyCipher.getAuthTag();
+    assert.equal(isEnvelopeV2Ciphertext(legacyCiphertext), false);
+
+    db.prepare(
+      "INSERT INTO provider_credentials (user_id, provider_id, nonce, auth_tag, ciphertext, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+    ).run(legacyUser, "anthropic", legacyNonce, legacyTag, legacyCiphertext, Date.now());
+
+    const readLegacy = await getProviderCredential(legacyUser, "anthropic");
+    assert.equal(readLegacy?.apiKey, "sk-ant-legacy-v1");
+
+    // 3. Rotate KEK: add a fresh v2 row under newKek, then batch-rotate old v1 + v2 rows
+    process.env["BYOK_ENCRYPTION_KEY"] = newKek.toString("base64");
+    process.env["BYOK_FALLBACK_ENCRYPTION_KEYS"] = oldKek.toString("base64");
+
+    const freshUser = "already-current-user";
+    await saveProviderCredential(freshUser, "google", { apiKey: "AIza-already-new-v2" });
+
+    const summary = await rotateAllVaultCredentials();
+    assert.equal(summary.failed, 0);
+    assert.equal(summary.alreadyCurrent, 1);
+    assert.equal(summary.rotated, 2);
+
+    // 4. Drop fallback KEK: every row must now decrypt under newKek alone and be v2
+    delete process.env["BYOK_FALLBACK_ENCRYPTION_KEYS"];
+    assert.equal((await getProviderCredential(v2User, "openai"))?.apiKey, "sk-v2-secret");
+    assert.equal((await getProviderCredential(legacyUser, "anthropic"))?.apiKey, "sk-ant-legacy-v1");
+    assert.equal((await getProviderCredential(freshUser, "google"))?.apiKey, "AIza-already-new-v2");
+
+    const upgradedRow = db
+      .prepare(
+        "SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
+      )
+      .get(legacyUser, "anthropic") as { ciphertext: Buffer };
+    assert.equal(isEnvelopeV2Ciphertext(upgradedRow.ciphertext), true);
   } finally {
     cleanup();
   }

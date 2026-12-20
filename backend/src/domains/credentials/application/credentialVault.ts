@@ -273,26 +273,55 @@ export async function saveProviderCredential(
   await saveVaultRecord(userId, provider, credential);
 }
 
+const ENVELOPE_V2_MAGIC = Buffer.from("SENV2\0", "ascii");
+const ENVELOPE_V2_KEY_VERSION = 1;
+// magic(6) + keyVersion(1) + dekNonce(12) + dekTag(16) + wrappedDek(32) = 67 bytes
+const ENVELOPE_V2_HEADER_BYTES = 6 + 1 + 12 + 16 + 32;
+
+/** Returns true when a stored ciphertext buffer uses the v2 per-record DEK envelope format. */
+export function isEnvelopeV2Ciphertext(ciphertext: Buffer): boolean {
+  return (
+    ciphertext.length > ENVELOPE_V2_HEADER_BYTES &&
+    ciphertext.subarray(0, ENVELOPE_V2_MAGIC.length).equals(ENVELOPE_V2_MAGIC)
+  );
+}
+
 /**
- * Encrypts and persists a JSON record bound to the user and slot AAD (`${userId}:${slot}`), so a
- * ciphertext copied to another user or slot fails authentication.
+ * Encrypts and persists a JSON record using v2 AES-256-GCM envelope encryption:
+ * a fresh 32-byte per-record DEK encrypts the payload (AAD `${userId}:${slot}`), and the active
+ * KEK wraps the DEK (AAD `envelope:${userId}:${slot}`), so ciphertext copied to another user
+ * or slot fails authentication and key rotation only needs to re-wrap DEKs.
  */
 export async function saveVaultRecord(
   userId: string,
   provider: VaultSlot,
   credential: object
 ): Promise<void> {
-  const key = getEncryptionKey();
-  const nonce = crypto.randomBytes(12);
+  const kek = getEncryptionKey();
+  const dek = crypto.randomBytes(32);
+  const dataNonce = crypto.randomBytes(12);
+  const dekNonce = crypto.randomBytes(12);
   let plaintextBuffer: Buffer | null = null;
   try {
-    const cipher = crypto.createCipheriv("aes-256-gcm", key, nonce);
-    const aad = Buffer.from(`${userId}:${provider}`, "utf8");
-    cipher.setAAD(aad);
-
+    const dataCipher = crypto.createCipheriv("aes-256-gcm", dek, dataNonce);
+    dataCipher.setAAD(Buffer.from(`${userId}:${provider}`, "utf8"));
     plaintextBuffer = Buffer.from(JSON.stringify(credential), "utf8");
-    const ciphertext = Buffer.concat([cipher.update(plaintextBuffer), cipher.final()]);
-    const authTag = cipher.getAuthTag();
+    const dataCiphertext = Buffer.concat([dataCipher.update(plaintextBuffer), dataCipher.final()]);
+    const dataAuthTag = dataCipher.getAuthTag();
+
+    const wrapCipher = crypto.createCipheriv("aes-256-gcm", kek, dekNonce);
+    wrapCipher.setAAD(Buffer.from(`envelope:${userId}:${provider}`, "utf8"));
+    const wrappedDek = Buffer.concat([wrapCipher.update(dek), wrapCipher.final()]);
+    const dekAuthTag = wrapCipher.getAuthTag();
+
+    const envelopeCiphertext = Buffer.concat([
+      ENVELOPE_V2_MAGIC,
+      Buffer.from([ENVELOPE_V2_KEY_VERSION]),
+      dekNonce,
+      dekAuthTag,
+      wrappedDek,
+      dataCiphertext,
+    ]);
 
     const db = getDatabaseClient();
     await db.transaction(async (tx) => {
@@ -306,16 +335,18 @@ export async function saveVaultRecord(
            ciphertext = excluded.ciphertext,
            updated_at = excluded.updated_at`
         )
-        .run(userId, provider, nonce, authTag, ciphertext, Date.now());
+        .run(userId, provider, dataNonce, dataAuthTag, envelopeCiphertext, Date.now());
     })();
   } finally {
-    secureWipeBuffer(key);
+    secureWipeBuffer(kek);
+    secureWipeBuffer(dek);
     if (plaintextBuffer) secureWipeBuffer(plaintextBuffer);
   }
 }
 
 /**
- * Internal helper to attempt decrypting a record with a specific candidate key.
+ * Internal helper to attempt decrypting either a v2 envelope record or a legacy v1 direct-key
+ * record with a specific candidate KEK.
  */
 function attemptDecrypt(
   candidateKey: Buffer,
@@ -324,16 +355,36 @@ function attemptDecrypt(
   provider: VaultSlot
 ): unknown {
   let decrypted: Buffer;
+  let unwrappedDek: Buffer | null = null;
   try {
-    const decipher = crypto.createDecipheriv("aes-256-gcm", candidateKey, row.nonce);
-    decipher.setAAD(Buffer.from(`${userId}:${provider}`, "utf8"));
-    decipher.setAuthTag(row.auth_tag);
-    decrypted = Buffer.concat([decipher.update(row.ciphertext), decipher.final()]);
+    if (isEnvelopeV2Ciphertext(row.ciphertext)) {
+      const dekNonce = row.ciphertext.subarray(7, 19);
+      const dekTag = row.ciphertext.subarray(19, 35);
+      const wrappedDek = row.ciphertext.subarray(35, 67);
+      const dataCiphertext = row.ciphertext.subarray(67);
+
+      const unwrapDecipher = crypto.createDecipheriv("aes-256-gcm", candidateKey, dekNonce);
+      unwrapDecipher.setAAD(Buffer.from(`envelope:${userId}:${provider}`, "utf8"));
+      unwrapDecipher.setAuthTag(dekTag);
+      unwrappedDek = Buffer.concat([unwrapDecipher.update(wrappedDek), unwrapDecipher.final()]);
+
+      const dataDecipher = crypto.createDecipheriv("aes-256-gcm", unwrappedDek, row.nonce);
+      dataDecipher.setAAD(Buffer.from(`${userId}:${provider}`, "utf8"));
+      dataDecipher.setAuthTag(row.auth_tag);
+      decrypted = Buffer.concat([dataDecipher.update(dataCiphertext), dataDecipher.final()]);
+    } else {
+      const decipher = crypto.createDecipheriv("aes-256-gcm", candidateKey, row.nonce);
+      decipher.setAAD(Buffer.from(`${userId}:${provider}`, "utf8"));
+      decipher.setAuthTag(row.auth_tag);
+      decrypted = Buffer.concat([decipher.update(row.ciphertext), decipher.final()]);
+    }
   } catch (cause) {
     throw new CredentialDecryptionError(
       `Failed to decrypt credential for provider ${provider}: authentication failed or corrupted ciphertext.`,
       cause
     );
+  } finally {
+    if (unwrappedDek) secureWipeBuffer(unwrappedDek);
   }
 
   try {
@@ -554,6 +605,87 @@ export async function deleteProviderCredential(
   provider: ProviderId
 ): Promise<boolean> {
   return deleteVaultRecord(userId, provider);
+}
+
+/**
+ * Batch-rotates all rows in `provider_credentials` to the active primary KEK using the v2
+ * per-record DEK envelope format. Rows already encrypted as v2 under the primary KEK are skipped.
+ */
+export async function rotateAllVaultCredentials(): Promise<{
+  rotated: number;
+  alreadyCurrent: number;
+  failed: number;
+}> {
+  const db = getDatabaseClient();
+  const rows = (await db
+    .prepare(
+      "SELECT user_id, provider_id, nonce, auth_tag, ciphertext FROM provider_credentials ORDER BY user_id ASC, provider_id ASC"
+    )
+    .all()) as Array<{
+    user_id: string;
+    provider_id: VaultSlot;
+    nonce: Buffer;
+    auth_tag: Buffer;
+    ciphertext: Buffer;
+  }>;
+
+  const primaryKey = getEncryptionKey();
+  const fallbackKeys = getFallbackEncryptionKeys();
+  let rotated = 0;
+  let alreadyCurrent = 0;
+  let failed = 0;
+
+  try {
+    for (const row of rows) {
+      if (
+        !Buffer.isBuffer(row.nonce) ||
+        row.nonce.length !== 12 ||
+        !Buffer.isBuffer(row.auth_tag) ||
+        row.auth_tag.length !== 16 ||
+        !Buffer.isBuffer(row.ciphertext) ||
+        row.ciphertext.length === 0
+      ) {
+        failed += 1;
+        continue;
+      }
+
+      let decrypted: unknown = null;
+      let decryptedWithPrimary = false;
+      try {
+        decrypted = attemptDecrypt(primaryKey, row, row.user_id, row.provider_id);
+        decryptedWithPrimary = true;
+      } catch {
+        for (const fallbackKey of fallbackKeys) {
+          try {
+            decrypted = attemptDecrypt(fallbackKey, row, row.user_id, row.provider_id);
+            break;
+          } catch {
+            // Try next fallback key
+          }
+        }
+      }
+
+      if (decrypted === null || typeof decrypted !== "object") {
+        failed += 1;
+        continue;
+      }
+
+      if (decryptedWithPrimary && isEnvelopeV2Ciphertext(row.ciphertext)) {
+        alreadyCurrent += 1;
+        continue;
+      }
+
+      await saveVaultRecord(row.user_id, row.provider_id, decrypted as object);
+      rotated += 1;
+    }
+  } finally {
+    secureWipeBuffer(primaryKey);
+    for (const fbKey of fallbackKeys) {
+      secureWipeBuffer(fbKey);
+    }
+  }
+
+  return { rotated, alreadyCurrent, failed };
 }
 
 export async function deleteVaultRecord(userId: string, provider: VaultSlot): Promise<boolean> {

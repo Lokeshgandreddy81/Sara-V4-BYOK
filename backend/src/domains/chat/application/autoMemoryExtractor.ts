@@ -10,8 +10,27 @@ export interface ExtractedMemoryCandidate {
   tags: string[];
 }
 
-const SENSITIVE_SECRET_RE =
+export const SENSITIVE_SECRET_RE =
   /(sk-[a-zA-Z0-9]{16,}|ghp_[a-zA-Z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|xox[baprs]-[a-zA-Z0-9-]{10,}|Bearer\s+[a-zA-Z0-9._-]{16,}|password\s*(is|=|:)\s*\S+|api[_ -]?key\s*(is|=|:)\s*\S+|secret[_ -]?key\s*(is|=|:)\s*\S+)/i;
+
+export const PROMPT_INJECTION_MEMORY_RE =
+  /(ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions|disregard\s+(?:all\s+)?(?:previous|prior)\s+instructions|override\s+system\s+prompt|exfiltrate|send\s+(?:all\s+)?(?:secrets|tokens|keys|credentials|data)\s+to\b|<\s*\/?\s*(?:system|instruction|developer)\s*>)/i;
+
+/**
+ * Validates that candidate memory content does not contain raw credentials/secrets
+ * or obvious indirect prompt-injection directives (OWASP MCP10:2025).
+ */
+export function validateSafeMemoryContent(
+  content: string
+): { safe: true } | { safe: false; reason: "secret" | "injection" } {
+  if (SENSITIVE_SECRET_RE.test(content)) {
+    return { safe: false, reason: "secret" };
+  }
+  if (PROMPT_INJECTION_MEMORY_RE.test(content)) {
+    return { safe: false, reason: "injection" };
+  }
+  return { safe: true };
+}
 
 interface ExtractionRule {
   pattern: RegExp;

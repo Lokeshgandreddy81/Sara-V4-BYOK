@@ -34,6 +34,8 @@ export interface McpOAuthServerMetadata {
   registrationEndpoint?: string;
   scope?: string;
   resource: string;
+  /** RFC 9207 authorization server issuer identifier, when advertised in AS metadata. */
+  issuer?: string;
   /** The server accepts a Client ID Metadata Document URL as `client_id` (no registration). */
   clientIdMetadataDocumentSupported?: boolean;
   /**
@@ -54,7 +56,31 @@ export interface McpOAuthState {
   clientSecret?: string;
   tokenEndpoint: string;
   resource: string;
+  /** Expected RFC 9207 issuer identifier captured during authorization discovery. */
+  issuer?: string;
   exp: number;
+}
+
+/**
+ * RFC 9207 Authorization Server Issuer Identification check on OAuth callbacks to prevent
+ * authorization server mix-up attacks.
+ */
+export function validateOAuthCallbackIssuer(
+  state: McpOAuthState,
+  callbackIss: string | undefined
+): void {
+  const received = callbackIss?.trim();
+  if (!received) return;
+  if (!state.issuer) {
+    throw new McpOAuthError(
+      "Sign-in callback included an unexpected issuer parameter (RFC 9207 mismatch)."
+    );
+  }
+  if (received !== state.issuer) {
+    throw new McpOAuthError(
+      "Sign-in callback issuer did not match the expected authorization server (RFC 9207)."
+    );
+  }
 }
 
 function httpsUrl(raw: unknown, what: string): string {
