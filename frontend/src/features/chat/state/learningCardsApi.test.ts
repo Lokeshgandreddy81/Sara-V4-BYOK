@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  fetchFlashcardsMastery,
   formatCodingSubmissionMessage,
   rateFlashcard,
   revealCodingSolution,
@@ -73,5 +74,35 @@ describe("learningCardsApi", () => {
       formatCodingSubmissionMessage("Add one", "JavaScript", "return x + 1;"),
       "My submission for **Add one**:\n\n```javascript\nreturn x + 1;\n```"
     );
+  });
+
+  it("fetches FSRS-7 mastery summary with optional examDate query parameters", async () => {
+    const calls: Array<{ url: string; body: unknown }> = [];
+    const mockResponse = {
+      totalCards: 4,
+      concepts: [],
+      forecast: [],
+      examReadiness: {
+        examDateIso: "2027-02-01T00:00:00.000Z",
+        daysUntilExam: 42,
+        targetRetention: 0.9,
+        totalActiveCards: 4,
+        projectedExamRetention: 0.84,
+        atRiskCardCount: 2,
+        recommendedDailyReviews: 1,
+        priorityQueue: [],
+      },
+    };
+    const res = await fetchFlashcardsMastery(
+      { conversationId: "conv_1", examDate: "2027-02-01", horizonDays: 14 },
+      "u",
+      fakeFetch(200, mockResponse, calls)
+    );
+    assert.equal(
+      calls[0]?.url,
+      "/api/chat/flashcards/mastery?conversationId=conv_1&examDate=2027-02-01&horizonDays=14"
+    );
+    assert.equal(res.totalCards, 4);
+    assert.equal(res.examReadiness?.atRiskCardCount, 2);
   });
 });

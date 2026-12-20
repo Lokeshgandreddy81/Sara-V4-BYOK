@@ -193,6 +193,11 @@ import { sqlLabStore, executeSqlLabTool } from "../application/sqlLabTools.js";
 import { flashcardsStore, toLearnerFlashcard } from "../application/flashcardsStore.js";
 import { previewIntervals } from "../application/flashcardsScheduler.js";
 import {
+  computeConceptMasterySummary,
+  forecastRetentionCurve,
+  planExamReadiness,
+} from "../application/fsrsMasteryEngine.js";
+import {
   computeSelectiveRerunPlan,
   executeSelectiveRerun,
   findUnsupportedSelectiveRerunMembers,
@@ -3548,6 +3553,67 @@ export async function handleRateFlashcard(req: Request, res: Response): Promise<
           ),
         }
       : {}),
+  });
+}
+
+/** Returns stateful FSRS-7 concept mastery decay, 14-day forecast, and optional exam-readiness plan. */
+export async function handleGetFlashcardsMastery(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const conversationId =
+    typeof req.query["conversationId"] === "string" ? req.query["conversationId"].trim() : "";
+  const deckId = typeof req.query["deckId"] === "string" ? req.query["deckId"].trim() : "";
+  const rawExamDate =
+    typeof req.query["examDate"] === "string" ? req.query["examDate"].trim() : "";
+  const rawTargetRetention =
+    typeof req.query["targetRetention"] === "string" ? Number(req.query["targetRetention"]) : 0.9;
+  const rawHorizonDays =
+    typeof req.query["horizonDays"] === "string" ? Number(req.query["horizonDays"]) : 14;
+
+  if (conversationId) {
+    await loadFlashcardsState(identity.userId, conversationId);
+  }
+
+  const decks = flashcardsStore.listDecks({
+    ownerId: identity.userId,
+    ...(conversationId ? { conversationId } : {}),
+  });
+  const filteredDecks = deckId ? decks.filter((d) => d.id === deckId) : decks;
+  const cards = filteredDecks.flatMap((deck) =>
+    flashcardsStore.listCardsByDeck(deck.id, { includeArchived: false })
+  );
+
+  const now = Date.now();
+  const horizonDays = Number.isFinite(rawHorizonDays)
+    ? Math.max(1, Math.min(60, Math.floor(rawHorizonDays)))
+    : 14;
+  const targetRetention = Number.isFinite(rawTargetRetention)
+    ? Math.max(0.5, Math.min(0.99, rawTargetRetention))
+    : 0.9;
+
+  const concepts = computeConceptMasterySummary(cards, now);
+  const forecast = forecastRetentionCurve(cards, { nowMs: now, horizonDays });
+
+  let examReadiness;
+  if (rawExamDate) {
+    const numeric = Number(rawExamDate);
+    const examDateMs = Number.isFinite(numeric) && numeric > 1_000_000_000_000
+      ? numeric
+      : Date.parse(rawExamDate);
+    if (Number.isFinite(examDateMs) && examDateMs > now) {
+      examReadiness = planExamReadiness({
+        cards,
+        examDateMs,
+        nowMs: now,
+        targetRetention,
+      });
+    }
+  }
+
+  res.status(200).json({
+    totalCards: cards.length,
+    concepts,
+    forecast,
+    ...(examReadiness ? { examReadiness } : {}),
   });
 }
 

@@ -27,6 +27,7 @@ import {
 import {
   handleChat,
   handleChatStream,
+  handleGetFlashcardsMastery,
   handleBuildInterruptedRunResume,
   handleGetRunStatus,
   handleResumeChatStream,
@@ -324,6 +325,11 @@ chatRouter.patch(
 );
 chatRouter.get("/chat/rules", handleGetRules);
 chatRouter.post("/chat/rules", validateBody(WorkspaceRulesRequestSchema), handleSaveRules);
+chatRouter.get(
+  "/chat/flashcards/mastery",
+  chatRateLimiter,
+  asyncHandler(handleGetFlashcardsMastery)
+);
 chatRouter.post(
   "/chat/flashcards/:cardId/reveal",
   chatRateLimiter,

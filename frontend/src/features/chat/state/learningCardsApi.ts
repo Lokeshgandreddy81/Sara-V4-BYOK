@@ -177,3 +177,97 @@ export function formatDebugSubmissionMessage(
 export function formatSqlSubmissionMessage(title: string, sql: string): string {
   return `My SQL query for **${title}**:\n\n\`\`\`sql\n${sql}\n\`\`\``;
 }
+
+export type FsrsMasteryBand =
+  | "unseen"
+  | "fragile"
+  | "developing"
+  | "proficient"
+  | "mastered";
+
+export interface FsrsConceptMasteryItem {
+  conceptKey: string;
+  cardCount: number;
+  reviewedCount: number;
+  dueCount: number;
+  averageRetrievability: number;
+  averageStabilityDays: number;
+  averageDifficulty: number;
+  totalLapses: number;
+  masteryScore: number;
+  band: FsrsMasteryBand;
+  nextDueAt: number | null;
+}
+
+export interface FsrsRetentionForecastPoint {
+  day: string;
+  offsetDays: number;
+  averageRetrievability: number;
+  dueCount: number;
+}
+
+export interface FsrsExamReadinessPlan {
+  examDateIso: string;
+  daysUntilExam: number;
+  targetRetention: number;
+  totalActiveCards: number;
+  projectedExamRetention: number;
+  atRiskCardCount: number;
+  recommendedDailyReviews: number;
+  priorityQueue: Array<{
+    cardId: string;
+    deckId: string;
+    tags: string[];
+    currentRetrievability: number;
+    examDayRetrievability: number;
+    atRisk: boolean;
+    stabilityDays: number;
+    difficulty: number;
+  }>;
+}
+
+export interface FlashcardsMasteryResponse {
+  totalCards: number;
+  concepts: FsrsConceptMasteryItem[];
+  forecast: FsrsRetentionForecastPoint[];
+  examReadiness?: FsrsExamReadinessPlan;
+}
+
+/**
+ * Fetches stateful FSRS-7 concept mastery decay, retention forecast, and optional
+ * exam-date readiness plan for the authenticated learner.
+ */
+export async function fetchFlashcardsMastery(
+  params?: {
+    conversationId?: string;
+    deckId?: string;
+    examDate?: string;
+    targetRetention?: number;
+    horizonDays?: number;
+  },
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<FlashcardsMasteryResponse> {
+  const query = new URLSearchParams();
+  if (params?.conversationId) query.set("conversationId", params.conversationId);
+  if (params?.deckId) query.set("deckId", params.deckId);
+  if (params?.examDate) query.set("examDate", params.examDate);
+  if (typeof params?.targetRetention === "number") {
+    query.set("targetRetention", String(params.targetRetention));
+  }
+  if (typeof params?.horizonDays === "number") {
+    query.set("horizonDays", String(params.horizonDays));
+  }
+  const qs = query.toString();
+  const url = qs ? `/api/chat/flashcards/mastery?${qs}` : "/api/chat/flashcards/mastery";
+  const response = await fetcher(url, { method: "GET" });
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(
+      detail?.error
+        ? `Could not load mastery summary. ${detail.error}`
+        : "Could not load mastery summary."
+    );
+  }
+  return (await response.json()) as FlashcardsMasteryResponse;
+}
