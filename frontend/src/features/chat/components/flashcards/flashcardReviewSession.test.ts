@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { hasStructuredMarkdown } from "../../state/structuredMarkdown";
 import { CodingChallengeSession } from "../coding-challenges/CodingChallengeSession";
 import { FlashcardReviewSession } from "./FlashcardReviewSession";
 
@@ -25,6 +26,34 @@ describe("learning card sessions", () => {
     );
     assert.ok(html.includes('data-testid="flashcard-review-session"'));
     assert.ok(html.includes("Which structure is LIFO?"));
+  });
+
+  it("displays the full deck due count when totalDue is provided", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(FlashcardReviewSession, {
+        dueCard: {
+          id: "card-1",
+          deckId: "d",
+          front: "What is context isolation?",
+          tags: [],
+          createdAt: 0,
+          updatedAt: 0,
+        } as never,
+        totalDue: 5,
+        onReveal: never,
+        onRate: never,
+      })
+    );
+    assert.ok(html.includes("1 / 5"));
+    assert.ok(html.includes("5 remaining"));
+  });
+
+  it("treats markdown pipe tables as structured markdown so they are not clipped", () => {
+    assert.equal(
+      hasStructuredMarkdown("| Front | Back |\n| --- | --- |\n| Q | A |"),
+      true
+    );
+    assert.equal(hasStructuredMarkdown("Just plain prose."), false);
   });
 
   it("shows the coding challenge with its submit control", () => {

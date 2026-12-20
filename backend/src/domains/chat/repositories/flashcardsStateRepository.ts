@@ -18,15 +18,40 @@ interface StateRow {
  */
 export class FlashcardsStateRepository {
   private readonly db: DatabaseClient;
+  private tableReady: Promise<void> | null = null;
 
   constructor(db?: DatabaseClient | BetterSqliteDatabase) {
     this.db = asDatabaseClient(db);
+  }
+
+  private ensureTable(): Promise<void> {
+    if (!this.tableReady) {
+      const pending = this.db
+        .run(
+          `CREATE TABLE IF NOT EXISTS flashcards_sessions (
+            user_id TEXT NOT NULL,
+            conversation_id TEXT NOT NULL,
+            state_json TEXT NOT NULL,
+            updated_at BIGINT NOT NULL,
+            PRIMARY KEY (user_id, conversation_id)
+          )`
+        )
+        .then(() => undefined)
+        .catch((err: unknown) => {
+          this.tableReady = null;
+          throw err;
+        });
+      this.tableReady = pending;
+      return pending;
+    }
+    return this.tableReady;
   }
 
   async get(
     userId: string,
     conversationId: string
   ): Promise<FlashcardsConversationSnapshot | null> {
+    await this.ensureTable();
     const row = await this.db.get<StateRow>(
       `SELECT state_json FROM flashcards_sessions WHERE user_id = ? AND conversation_id = ?`,
       [userId, conversationId]
@@ -45,6 +70,7 @@ export class FlashcardsStateRepository {
   }
 
   async save(userId: string, snapshot: FlashcardsConversationSnapshot): Promise<void> {
+    await this.ensureTable();
     await this.db.run(
       `INSERT INTO flashcards_sessions(user_id, conversation_id, state_json, updated_at)
        VALUES (?, ?, ?, ?)

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import Database from "better-sqlite3";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import {
   CodingChallengeStore,
@@ -26,6 +27,23 @@ describe("flashcards and coding state on the local database", () => {
     assert.equal(after.getCard(card!.id)?.back, "Stack");
     assert.equal(after.listReviews({ deckId: deck.id }).length, 1);
     assert.equal(await repository.get("u2", "c1"), null, "another user cannot read it");
+  });
+
+  it("auto-creates flashcards_sessions table on a fresh database without migrations", async () => {
+    const repository = new FlashcardsStateRepository(new Database(":memory:"));
+    assert.equal(await repository.get("u1", "c1"), null);
+
+    const t0 = Date.UTC(2026, 11, 20, 12);
+    const store = new FlashcardsStore();
+    const deck = store.createDeck({ ownerId: "u1", conversationId: "c1", title: "Context" }, t0);
+    const [card] = store.upsertCards(deck.id, [{ front: "Q?", back: "A!" }], t0);
+    await repository.save("u1", store.exportConversationSnapshot("u1", "c1")!);
+
+    const restored = await repository.get("u1", "c1");
+    assert.ok(restored);
+    const hydrated = new FlashcardsStore();
+    hydrated.restoreConversationSnapshot(restored);
+    assert.equal(hydrated.getCard(card!.id)?.back, "A!");
   });
 
   it("keeps a coding challenge with its hidden tests across a restart, per owner", async () => {

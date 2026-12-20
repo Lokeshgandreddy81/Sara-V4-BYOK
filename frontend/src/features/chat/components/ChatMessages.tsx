@@ -42,6 +42,7 @@ import { getMessageVersionMeta } from "../state/responseVersions";
 import { formatQuoteLocationLabel } from "../state/chatQuotes";
 import { extractTurnDiffs, TURN_DIFF_ROW_LIMIT } from "../state/turnDiffs";
 import { isReviewableArtifactMessage } from "../state/artifactReview";
+import { hasStructuredMarkdown } from "../state/structuredMarkdown";
 import { isComparisonWorkspaceStage, type LiveChatProgress } from "./thinkingProgress";
 import { AgentSwarmPanel } from "./AgentSwarmPanel";
 import { AssistantResponse } from "./AssistantResponse";
@@ -213,7 +214,7 @@ const CheckpointDivider: React.FC<{
   );
 };
 
-const hasStructuredMarkdown = (content: string) => /```/.test(content);
+
 
 function getMessageHighlightClass(
   activeRoundedClass: "rounded-2xl" | "rounded-xl",
@@ -266,6 +267,7 @@ const CollapsibleMessageContent: React.FC<{
       <div
         id={contentId}
         ref={contentRef}
+        data-collapsed={isCollapsed ? "true" : undefined}
         onFocusCapture={() => {
           if (isCollapsed) setIsExpanded(true);
         }}
@@ -1909,6 +1911,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             <FlashcardReviewSession
                               key={message.flashcards.dueCard.id}
                               dueCard={message.flashcards.dueCard}
+                              totalDue={message.flashcards.stats?.dueNow}
                               intervalPreviews={message.flashcards.intervalPreviews}
                               onReveal={onRevealFlashcard}
                               onRate={onRateFlashcard}

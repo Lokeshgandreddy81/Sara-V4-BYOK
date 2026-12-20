@@ -1758,6 +1758,12 @@ select:focus-visible,
   transform: translateX(-50%);
   box-sizing: border-box;
 }
+.chat-preview-main .chat-content-column [data-collapsed="true"] .chat-breakout-surface {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  transform: none;
+}
 
 .assistant-response-streaming,
 .assistant-response-settling {
@@ -2462,7 +2468,7 @@ select:focus-visible,
   width: 100%;
   max-width: 100%;
   max-height: min(32rem, 70vh);
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #d4d4d4 transparent;
@@ -2481,7 +2487,7 @@ select:focus-visible,
   border: 1px solid var(--border-weak, #e7e7e7);
   border-radius: 12px;
   background: var(--surface-raised, #fafafa);
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
 }
 .assistant-table-region table {
@@ -2553,6 +2559,11 @@ select:focus-visible,
   font-variant-numeric: tabular-nums;
   word-break: normal;
   overflow-wrap: break-word;
+}
+.assistant-table-region td code,
+.assistant-table-region th code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .assistant-table-region td:first-child {
   font-weight: 530;

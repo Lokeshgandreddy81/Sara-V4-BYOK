@@ -12,6 +12,7 @@ export type ReviewableFlashcard = Flashcard | (LearnerFlashcard & { back?: strin
 
 export interface FlashcardReviewCardProps {
   cards: readonly ReviewableFlashcard[];
+  sessionProgress?: { current: number; total: number; remaining: number } | undefined;
   intervalPreviewsByCardId?: Readonly<Record<string, FsrsIntervalPreviewMap>> | undefined;
   practiceMode?: boolean | undefined;
   initialFlipped?: boolean | undefined;
@@ -51,6 +52,7 @@ export function advanceFlashcardQueue(
  */
 export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   cards,
+  sessionProgress,
   intervalPreviewsByCardId,
   practiceMode = false,
   initialFlipped = false,
@@ -69,6 +71,9 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
 
   const currentCard = cards[currentIndex];
   const remaining = Math.max(0, cards.length - currentIndex);
+  const displayCurrent = sessionProgress ? sessionProgress.current : currentIndex + 1;
+  const displayTotal = sessionProgress ? sessionProgress.total : cards.length;
+  const displayRemaining = sessionProgress ? sessionProgress.remaining : remaining;
   const previews = currentCard ? intervalPreviewsByCardId?.[currentCard.id] : undefined;
   const displayedBack = currentCard?.back ?? revealedBack;
 
@@ -147,6 +152,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   }, [flipped, completed, practiceMode, advance, handleRate, handleReveal]);
 
   if (completed || !currentCard) {
+    const completedCount = sessionProgress ? sessionProgress.total : cards.length;
     return (
       <div
         data-testid="flashcard-review-complete"
@@ -159,7 +165,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
           {practiceMode ? "Practice complete." : "All due cards reviewed."}
         </p>
         <p className="mt-1 text-xs text-[var(--text-muted,#737373)]">
-          {cards.length} {cards.length === 1 ? "card" : "cards"} completed in this session.
+          {completedCount} {completedCount === 1 ? "card" : "cards"} completed in this session.
         </p>
       </div>
     );
@@ -188,7 +194,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
           data-testid="flashcard-due-counter"
           className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)]"
         >
-          {currentIndex + 1} / {cards.length} · {remaining} remaining
+          {displayCurrent} / {displayTotal} · {displayRemaining} remaining
         </span>
       </div>
 
