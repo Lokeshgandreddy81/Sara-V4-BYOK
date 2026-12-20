@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, CloudCheck, Lock, ShieldCheck, ShieldOff } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  CloudCheck,
+  Download,
+  Globe,
+  Lock,
+  ShieldCheck,
+  ShieldOff,
+  Trash2,
+} from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import {
   DPDP_POLICY_VERSION,
@@ -36,11 +46,30 @@ const PURPOSE_KEYS: Array<{
   },
 ];
 
+const RULE3_NOTICES: Record<"en" | "hi", { title: string; body: string; rights: string }> = {
+  en: {
+    title: "DPDP Act 2023 (Rule 3) — Standalone Privacy Notice",
+    body: "Sara V4 processes only the account identifiers, encrypted BYOK credentials (AES-256-GCM), workspace documents, and chat turns you explicitly submit for your selected purposes. When Pre-BYOK PII Redaction is enabled, Aadhaar, PAN, phone, email, and payment cards are masked before third-party model egress.",
+    rights:
+      "You may withdraw consent, export your data in JSON, or request erasure at any time below. Statutory consent & audit proofs are retained for 1 year per DPDP Rules 2025. Sara V4 is strictly for users aged 18+ (Section 9).",
+  },
+  hi: {
+    title: "डीपीडीपी अधिनियम 2023 (नियम 3) — स्वतंत्र गोपनीयता सूचना",
+    body: "Sara V4 केवल उन्हीं खाता विवरणों, एन्क्रिप्टेड BYOK कुंजियों (AES-256-GCM), दस्तावेज़ों और चैट संदेशों को संसाधित करता है जिन्हें आप अपने चुने हुए उद्देश्यों के लिए साझा करते हैं। Pre-BYOK PII Redaction चालू होने पर आधार, पैन, फ़ोन, ईमेल और कार्ड नंबर तृतीय-पक्ष AI मॉडल पर जाने से पहले मास्क कर दिए जाते हैं।",
+    rights:
+      "आप नीचे किसी भी समय सहमति वापस ले सकते हैं, अपना डेटा JSON में डाउनलोड कर सकते हैं या डेटा मिटाने का अनुरोध कर सकते हैं। नियम 2025 के अनुसार वैधानिक ऑडिट लॉग 1 वर्ष तक सुरक्षित रहते हैं। Sara V4 केवल 18+ आयु के उपयोगकर्ताओं के लिए है (धारा 9)।",
+  },
+};
+
 export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = null }) => {
   const [prefs, setPrefs] = useState<PrivacyPreferences>(() =>
     loadPrivacyPreferences()
   );
   const [syncState, setSyncState] = useState<"local" | "syncing" | "synced">("local");
+  const [noticeLang, setNoticeLang] = useState<"en" | "hi">("en");
+  const [ageStatus, setAgeStatus] = useState<"unknown" | "verified" | "blocked">("unknown");
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [erasureConfirmOpen, setErasureConfirmOpen] = useState(false);
 
   useEffect(() => {
     if (!userId) {
@@ -62,6 +91,9 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
         if (cancelled || !Array.isArray(data.consents)) return;
         if (data.consents.length > 0) {
           const byPurpose = new Map(data.consents.map((item) => [item.purpose, item]));
+          if (byPurpose.get("age_18_plus_attestation")?.status === "granted") {
+            setAgeStatus("verified");
+          }
           const latestTs = Math.max(...data.consents.map((item) => item.grantedAt || 0));
           const anyGranted = data.consents.some((item) => item.status === "granted");
           setPrefs((prev) =>
@@ -154,9 +186,92 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
     });
   };
 
+  const handleAgeAttestation = async (isAdult: boolean) => {
+    setActionMessage(null);
+    if (!userId) {
+      setAgeStatus(isAdult ? "verified" : "blocked");
+      return;
+    }
+    try {
+      const res = await authenticatedChatFetch(
+        "/api/privacy/age-attestation",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isAdult, policyVersion: DPDP_POLICY_VERSION }),
+        },
+        userId
+      );
+      if (res.ok) {
+        setAgeStatus("verified");
+        setActionMessage("18+ age attestation recorded in your DPDP consent ledger.");
+      } else {
+        setAgeStatus("blocked");
+        setActionMessage("Under-18 processing is blocked under DPDP Act 2023 Section 9.");
+      }
+    } catch {
+      setActionMessage("Could not reach the privacy ledger right now.");
+    }
+  };
+
+  const handleExportData = async () => {
+    if (!userId) {
+      setActionMessage("Sign in to export your server-side DPDP ledger.");
+      return;
+    }
+    setActionMessage(null);
+    try {
+      const res = await authenticatedChatFetch("/api/privacy/export", {}, userId);
+      if (!res.ok) {
+        setActionMessage("Data export failed. Please try again.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sara-dpdp-export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setActionMessage("DPDP JSON export downloaded.");
+    } catch {
+      setActionMessage("Could not complete data export.");
+    }
+  };
+
+  const handleErasure = async () => {
+    if (!userId) {
+      setActionMessage("Sign in to request server-side data erasure.");
+      return;
+    }
+    setActionMessage(null);
+    try {
+      const res = await authenticatedChatFetch(
+        "/api/privacy/erasure",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ confirm: "DELETE_MY_DATA" }),
+        },
+        userId
+      );
+      if (res.ok) {
+        setErasureConfirmOpen(false);
+        setActionMessage(
+          "Workspace records erased. Statutory 1-year consent/audit log preserved per DPDP Rules 2025."
+        );
+      } else {
+        setActionMessage("Erasure request failed. Please try again.");
+      }
+    } catch {
+      setActionMessage("Could not reach erasure endpoint.");
+    }
+  };
+
   const formattedUpdatedAt = prefs.dpdpConsentUpdatedAt
     ? new Date(prefs.dpdpConsentUpdatedAt).toLocaleString()
     : null;
+  const notice = RULE3_NOTICES[noticeLang];
 
   return (
     <section
@@ -174,7 +289,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               Privacy &amp; India DPDP Act 2023 Controls
             </h2>
             <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">
-              Mask personal identifiers before BYOK prompts and attached files leave Sara, and record purpose-specific consent in the server ledger.
+              Mask personal identifiers before BYOK prompts and attached files leave Sara, and manage Rule 3 consent, 18+ attestation, export, and erasure.
             </p>
           </div>
         </div>
@@ -190,6 +305,46 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             <span>Policy {DPDP_POLICY_VERSION}</span>
           </span>
         </div>
+      </div>
+
+      {/* Standalone Rule 3 Notice (English / Hindi) */}
+      <div className="mt-4 rounded-xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.02]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>{notice.title}</span>
+          </div>
+          <div className="inline-flex rounded-lg border border-black/10 p-0.5 text-[11px] dark:border-white/10">
+            <button
+              type="button"
+              onClick={() => setNoticeLang("en")}
+              className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
+                noticeLang === "en"
+                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+                  : "text-neutral-600 dark:text-neutral-400"
+              }`}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => setNoticeLang("hi")}
+              className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
+                noticeLang === "hi"
+                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
+                  : "text-neutral-600 dark:text-neutral-400"
+              }`}
+            >
+              हिन्दी
+            </button>
+          </div>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          {notice.body}
+        </p>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+          {notice.rights}
+        </p>
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -292,6 +447,89 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           </div>
         </div>
       </div>
+
+      {/* Section 9 18+ Age Gate + Data Portability Export & Erasure */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/10 bg-black/[0.02] p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+        <div className="flex items-center gap-2 text-xs">
+          {ageStatus === "verified" ? (
+            <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              18+ Attestation Verified (DPDP Sec. 9)
+            </span>
+          ) : ageStatus === "blocked" ? (
+            <span className="inline-flex items-center gap-1 font-medium text-red-700 dark:text-red-400">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              Under-18 Cloud Processing Blocked (DPDP Sec. 9)
+            </span>
+          ) : (
+            <div className="flex items-center gap-2">
+              <span className="text-neutral-700 dark:text-neutral-300">
+                DPDP Sec. 9 Age Gate:
+              </span>
+              <button
+                type="button"
+                onClick={() => void handleAgeAttestation(true)}
+                className="rounded-lg border border-emerald-500/40 bg-emerald-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-emerald-700 cursor-pointer"
+              >
+                Confirm 18+
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleAgeAttestation(false)}
+                className="rounded-lg border border-black/15 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:bg-black/5 dark:border-white/15 dark:text-neutral-300 cursor-pointer"
+              >
+                Under 18
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handleExportData()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-800 hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800 dark:text-neutral-200 cursor-pointer"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Export JSON</span>
+          </button>
+
+          {erasureConfirmOpen ? (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => void handleErasure()}
+                className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-red-700 cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>Confirm Erasure</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setErasureConfirmOpen(false)}
+                className="rounded-lg border border-black/15 px-2 py-1 text-[11px] text-neutral-600 dark:border-white/15 dark:text-neutral-300 cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setErasureConfirmOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 dark:text-red-300 cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Erase My Data</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {actionMessage && (
+        <p className="mt-2.5 text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+          {actionMessage}
+        </p>
+      )}
     </section>
   );
 };

@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   ANTHROPIC_EPHEMERAL_CACHE_CONTROL,
+  MAX_ANTHROPIC_CACHE_BREAKPOINTS,
   planAnthropicCacheBreakpoints,
+  resolveMinCacheableChars,
 } from "./promptCachePlanner.js";
 
 test("PromptCachePlanner leaves tiny single-turn payloads untouched", () => {
@@ -53,11 +55,40 @@ test("PromptCachePlanner places up to 3 ephemeral breakpoints across tools, syst
     cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL,
   });
 
-  // Penultimate message (index 1) gets breakpoint on its last block; latest message (index 2) stays uncached
   const penultimateContent = result.messages[1]?.content as Array<Record<string, unknown>>;
   assert.deepEqual(penultimateContent[0]?.["cache_control"], ANTHROPIC_EPHEMERAL_CACHE_CONTROL);
   const latestContent = result.messages[2]?.content as Array<Record<string, unknown>>;
   assert.equal(latestContent[0]?.["cache_control"], undefined);
+});
+
+test("PromptCachePlanner uses 4th mid-history breakpoint on long threads and respects Haiku floor", () => {
+  const longText = "X".repeat(1200);
+  const result = planAnthropicCacheBreakpoints({
+    modelId: "claude-sonnet-5-5",
+    system: longText,
+    tools: [{ name: "search", description: longText, input_schema: { type: "object" } }],
+    messages: [
+      { role: "user", content: longText },
+      { role: "assistant", content: "Reply 1" },
+      { role: "user", content: "Turn 2" },
+      { role: "assistant", content: "Reply 2" },
+      { role: "user", content: "Turn 3" },
+      { role: "assistant", content: "Reply 3" },
+      { role: "user", content: "Latest turn" },
+    ],
+  });
+
+  assert.equal(result.breakpointsPlaced, MAX_ANTHROPIC_CACHE_BREAKPOINTS);
+  assert.equal(resolveMinCacheableChars("claude-haiku-5-5"), 4096);
+  assert.equal(resolveMinCacheableChars("claude-sonnet-5-5"), 1024);
+
+  // Haiku with 1500-char system prompt stays below its 4096-char floor
+  const haikuSmall = planAnthropicCacheBreakpoints({
+    modelId: "claude-haiku-5-5",
+    system: "H".repeat(1500),
+    messages: [{ role: "user", content: "Hi" }],
+  });
+  assert.equal(haikuSmall.breakpointsPlaced, 0);
 });
 
 test("PromptCachePlanner converts string penultimate message to text block with cache_control", () => {

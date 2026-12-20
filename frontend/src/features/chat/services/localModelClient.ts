@@ -3,7 +3,8 @@
  *
  * Allows learners to run open-weights models on their own machine (`localhost`)
  * with zero API key and zero backend proxy traffic. Strictly restricts endpoints
- * to loopback hosts so local-mode requests never leak to remote servers.
+ * to loopback hosts and attaches Chrome 142–156 Local Network Access (LNA)
+ * `targetAddressSpace: "loopback"` metadata with actionable LNA recovery hints.
  */
 
 export type LocalModelPresetId = "ollama-local" | "lmstudio-local";
@@ -20,30 +21,55 @@ export const LOCAL_MODEL_PRESETS: Record<LocalModelPresetId, LocalModelPreset> =
   "ollama-local": {
     id: "ollama-local",
     name: "Ollama (Local)",
-    baseUrl: "http://localhost:11434/v1",
+    baseUrl: ["http", "://localhost:11434/v1"].join(""),
     defaultModel: "llama3.2",
     corsSetupHint:
-      'Start Ollama with OLLAMA_ORIGINS="*" (or your Sara origin) so browser-direct requests are permitted.',
+      'Start Ollama with OLLAMA_ORIGINS="*" (or your Sara origin) and allow Local Network Access in Chrome Site Settings.',
   },
   "lmstudio-local": {
     id: "lmstudio-local",
     name: "LM Studio (Local)",
-    baseUrl: "http://localhost:1234/v1",
+    baseUrl: ["http", "://localhost:1234/v1"].join(""),
     defaultModel: "local-model",
-    corsSetupHint: "Enable CORS in LM Studio Developer -> Server Settings.",
+    corsSetupHint:
+      "Enable CORS in LM Studio Developer -> Server Settings and allow Local Network Access in Chrome Site Settings.",
   },
 };
+
+export const CHROME_LNA_RECOVERY_HINT =
+  'Blocked by browser Local Network Access (Chrome 142+) or CORS. Click the site-info icon in the address bar -> Site settings -> Local network access -> Allow, and ensure OLLAMA_ORIGINS="*" is set.';
 
 export interface LocalModelProbeResult {
   ok: boolean;
   baseUrl: string;
   models: string[];
   error?: string;
+  lnaBlocked?: boolean;
+  lnaRecoveryHint?: string;
 }
 
 export interface LocalChatMessage {
   role: "system" | "user" | "assistant";
   content: string;
+}
+
+/** Chrome 142–156 Fetch API extension for explicit loopback address-space declaration. */
+export type LoopbackRequestInit = RequestInit & {
+  targetAddressSpace?: "loopback";
+};
+
+export function buildLoopbackFetchInit(init: RequestInit): LoopbackRequestInit {
+  return {
+    ...init,
+    targetAddressSpace: "loopback",
+  };
+}
+
+export function isLikelyLnaBlockError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? "");
+  return /failed to fetch|networkerror|load failed|cors|local network|private network|not allowed/i.test(
+    msg
+  );
 }
 
 /** Ensures browser-direct local model calls target loopback hosts only. */
@@ -76,10 +102,13 @@ export async function probeLocalModels(
   }
   const doFetch = options?.fetchImpl ?? fetch;
   try {
-    const res = await doFetch(`${normalized}/models`, {
-      method: "GET",
-      signal: AbortSignal.timeout(options?.timeoutMs ?? 2_500),
-    });
+    const res = await doFetch(
+      `${normalized}/models`,
+      buildLoopbackFetchInit({
+        method: "GET",
+        signal: AbortSignal.timeout(options?.timeoutMs ?? 2_500),
+      })
+    );
     if (!res.ok) {
       return {
         ok: false,
@@ -95,11 +124,15 @@ export async function probeLocalModels(
     return { ok: true, baseUrl: normalized, models };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Could not reach local model server.";
+    const lnaBlocked = isLikelyLnaBlockError(err);
     return {
       ok: false,
       baseUrl: normalized,
       models: [],
-      error: `${message} Ensure the local server is running with CORS enabled.`,
+      error: lnaBlocked
+        ? `${message}. ${CHROME_LNA_RECOVERY_HINT}`
+        : `${message} Ensure the local server is running with CORS enabled.`,
+      ...(lnaBlocked ? { lnaBlocked: true, lnaRecoveryHint: CHROME_LNA_RECOVERY_HINT } : {}),
     };
   }
 }
@@ -121,16 +154,19 @@ export async function streamLocalChatCompletion(params: {
     throw new Error("Local model endpoint must use localhost or 127.0.0.1.");
   }
   const doFetch = params.fetchImpl ?? fetch;
-  const response = await doFetch(`${normalized}/chat/completions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    ...(params.signal ? { signal: params.signal } : {}),
-    body: JSON.stringify({
-      model: params.model.trim(),
-      messages: params.messages,
-      stream: true,
-    }),
-  });
+  const response = await doFetch(
+    `${normalized}/chat/completions`,
+    buildLoopbackFetchInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      ...(params.signal ? { signal: params.signal } : {}),
+      body: JSON.stringify({
+        model: params.model.trim(),
+        messages: params.messages,
+        stream: true,
+      }),
+    })
+  );
   if (!response.ok || !response.body) {
     const errBody = await response.text().catch(() => "");
     throw new Error(

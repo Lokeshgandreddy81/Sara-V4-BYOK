@@ -1,0 +1,82 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  SpendCircuitBreaker,
+  estimateStepCostPaise,
+  getIstWindowKeys,
+  isBetaSwarmEnabled,
+} from "./spendCircuitBreaker.js";
+
+test("isBetaSwarmEnabled defaults to false unless explicitly opted in", () => {
+  const prev = process.env["BETA_SWARM_ENABLED"];
+  delete process.env["BETA_SWARM_ENABLED"];
+  try {
+    assert.equal(isBetaSwarmEnabled(), false);
+    assert.equal(isBetaSwarmEnabled(false), false);
+    assert.equal(isBetaSwarmEnabled(true), true);
+    process.env["BETA_SWARM_ENABLED"] = "true";
+    assert.equal(isBetaSwarmEnabled(), true);
+  } finally {
+    if (prev === undefined) delete process.env["BETA_SWARM_ENABLED"];
+    else process.env["BETA_SWARM_ENABLED"] = prev;
+  }
+});
+
+test("estimateStepCostPaise rounds up to integer paise cleanly", () => {
+  // 100k input @ $3/M = $0.30; 10k output @ $15/M = $0.15 => $0.45 * 85 INR = ₹38.25 = 3825 paise
+  const paise = estimateStepCostPaise({
+    inputTokens: 100_000,
+    outputTokens: 10_000,
+    inputUsdPerMillion: 3,
+    outputUsdPerMillion: 15,
+    usdToInrRate: 85,
+  });
+  assert.equal(paise, 3825);
+});
+
+test("SpendCircuitBreaker enforces per-run, daily, and monthly ceilings and rolls over IST days", () => {
+  const breaker = new SpendCircuitBreaker();
+  breaker.updateUserLimits("user-1", {
+    perRunCapPaise: 500,
+    dailyCapPaise: 800,
+    monthlyCapPaise: 1200,
+  });
+
+  const day1 = Date.UTC(2026, 11, 20, 6, 0, 0); // 11:30 IST Dec 20
+  const day2 = Date.UTC(2026, 11, 21, 6, 0, 0); // 11:30 IST Dec 21
+
+  const r1 = breaker.checkAndReserve({ userId: "user-1", estimatedPaise: 400, nowMs: day1 });
+  assert.equal(r1.allowed, true);
+  assert.equal(r1.remainingDailyPaise, 400);
+
+  // Exceeds per-run cap (400 + 200 > 500)
+  const r2 = breaker.checkAndReserve({
+    userId: "user-1",
+    estimatedPaise: 200,
+    runSpentPaise: 400,
+    nowMs: day1,
+  });
+  assert.equal(r2.allowed, false);
+  assert.equal(r2.reason, "PER_RUN_CAP_EXCEEDED");
+
+  // New run on same day: 400 + 400 = 800 (hits daily cap)
+  const r3 = breaker.checkAndReserve({ userId: "user-1", estimatedPaise: 400, nowMs: day1 });
+  assert.equal(r3.allowed, true);
+  assert.equal(r3.remainingDailyPaise, 0);
+
+  // Next step on day 1 exceeds daily cap
+  const r4 = breaker.checkAndReserve({ userId: "user-1", estimatedPaise: 10, nowMs: day1 });
+  assert.equal(r4.allowed, false);
+  assert.equal(r4.reason, "DAILY_CAP_EXCEEDED");
+
+  // Next IST day resets daily spend but preserves monthly spend (800 used of 1200)
+  const r5 = breaker.checkAndReserve({ userId: "user-1", estimatedPaise: 450, nowMs: day2 });
+  assert.equal(r5.allowed, false);
+  assert.equal(r5.reason, "MONTHLY_CAP_EXCEEDED");
+
+  const r6 = breaker.checkAndReserve({ userId: "user-1", estimatedPaise: 400, nowMs: day2 });
+  assert.equal(r6.allowed, true);
+  assert.equal(r6.remainingMonthlyPaise, 0);
+
+  assert.notEqual(getIstWindowKeys(day1).dayKey, getIstWindowKeys(day2).dayKey);
+});

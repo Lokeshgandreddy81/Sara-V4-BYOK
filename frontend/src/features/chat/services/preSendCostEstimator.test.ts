@@ -1,42 +1,64 @@
-import assert from "node:assert/strict";
 import test from "node:test";
-import { estimatePreSendCost, estimateTokensFromText } from "./preSendCostEstimator.js";
+import assert from "node:assert/strict";
+import {
+  CLAUDE_TOKENIZER_MULTIPLIER,
+  estimatePreSendCost,
+  isDeepSeekIstPeakWindow,
+} from "./preSendCostEstimator";
 
-test("estimatePreSendCost labels free OpenRouter models as Free with $0 / ₹0", () => {
+test("isDeepSeekIstPeakWindow accurately detects 06:30-09:30 and 11:30-15:30 IST", () => {
+  // 07:00 IST = 01:30 UTC
+  assert.equal(isDeepSeekIstPeakWindow(Date.UTC(2026, 11, 20, 1, 30, 0)), true);
+  // 13:00 IST = 07:30 UTC
+  assert.equal(isDeepSeekIstPeakWindow(Date.UTC(2026, 11, 20, 7, 30, 0)), true);
+  // 10:00 IST = 04:30 UTC (off-peak)
+  assert.equal(isDeepSeekIstPeakWindow(Date.UTC(2026, 11, 20, 4, 30, 0)), false);
+  // 21:00 IST = 15:30 UTC (off-peak)
+  assert.equal(isDeepSeekIstPeakWindow(Date.UTC(2026, 11, 20, 15, 30, 0)), false);
+});
+
+test("estimatePreSendCost applies 1.35x Claude tokenizer multiplier", () => {
+  const draft = "A".repeat(4000); // 1000 base tokens
   const est = estimatePreSendCost({
-    modelId: "openrouter-nemotron-3.5-lightning-free",
-    draftText: "Explain B-trees vs LSM-trees in storage engines.",
+    modelId: "claude-sonnet-5-5",
+    draftText: draft,
   });
-  assert.equal(est.isFree, true);
-  assert.equal(est.estimatedUsd, 0);
-  assert.equal(est.estimatedInr, 0);
-  assert.ok(est.formattedLabel.startsWith("Free ·"));
+  assert.equal(est.estimatedInputTokens, Math.ceil(1000 * CLAUDE_TOKENIZER_MULTIPLIER));
 });
 
-test("estimatePreSendCost computes USD + INR estimate for priced models and flags Haiku 100K cliff", () => {
-  const sonnet = estimatePreSendCost({
-    modelId: "claude-sonnet-5.5",
-    draftText: "Summarize this chapter.",
-    historyChars: 40_000, // ~10,000 tokens
-    expectedOutputTokens: 1_000,
-    usdToInrRate: 85,
+test("estimatePreSendCost doubles DeepSeek estimate during IST peak hours", () => {
+  const draft = "D".repeat(4000);
+  const offPeak = estimatePreSendCost({
+    modelId: "deepseek-v4.1-flash",
+    draftText: draft,
+    nowMs: Date.UTC(2026, 11, 20, 15, 30, 0), // 21:00 IST
   });
-  assert.equal(sonnet.hasPricing, true);
-  assert.equal(sonnet.isFree, false);
-  assert.ok((sonnet.estimatedUsd ?? 0) > 0.025 && (sonnet.estimatedUsd ?? 0) < 0.035);
-  assert.ok(sonnet.formattedLabel.includes("$"));
-  assert.ok(sonnet.formattedLabel.includes("₹"));
-  assert.equal(sonnet.warning, undefined);
-
-  const haikuCliff = estimatePreSendCost({
-    modelId: "claude-haiku-5.5",
-    draftText: "Continue.",
-    historyChars: 380_000, // ~95,000 tokens
+  const peak = estimatePreSendCost({
+    modelId: "deepseek-v4.1-flash",
+    draftText: draft,
+    nowMs: Date.UTC(2026, 11, 20, 7, 30, 0), // 13:00 IST
   });
-  assert.ok(haikuCliff.warning?.includes("100K"));
+  assert.equal(offPeak.isDeepSeekPeakWindow, undefined);
+  assert.equal(peak.isDeepSeekPeakWindow, true);
+  assert.ok(peak.formattedLabel.includes("2x IST Peak"));
+  if (offPeak.estimatedUsd && peak.estimatedUsd) {
+    assert.ok(Math.abs(peak.estimatedUsd - offPeak.estimatedUsd * 2) < 1e-9);
+  }
 });
 
-test("estimateTokensFromText handles empty and non-empty strings", () => {
-  assert.equal(estimateTokensFromText("   "), 0);
-  assert.equal(estimateTokensFromText("hello world!"), 3);
+test("estimatePreSendCost flags GPT-6 272K context cliff and Gemini 4 cache-write notice", () => {
+  const gpt6Est = estimatePreSendCost({
+    modelId: "gpt-6.2-sol",
+    draftText: "test",
+    historyChars: 272_000 * 4,
+  });
+  assert.ok(gpt6Est.warning?.includes("272K"));
+
+  const geminiEst = estimatePreSendCost({
+    modelId: "gemini-4-argon",
+    draftText: "test",
+    historyChars: 35_000 * 4,
+  });
+  assert.equal(geminiEst.geminiCacheWriteNotice, true);
+  assert.ok(geminiEst.warning?.includes("Jan 12, 2027"));
 });

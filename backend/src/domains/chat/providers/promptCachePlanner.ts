@@ -1,11 +1,11 @@
 /**
- * Deterministic prompt-cache breakpoint planner for Anthropic Messages API requests.
+ * Deterministic 4-breakpoint prompt-cache planner for Anthropic Messages API requests (P0-6).
  *
  * Anthropic evaluates prompt cache prefixes strictly in the order: `tools` -> `system` -> `messages`,
- * with a hard limit of 4 `cache_control` breakpoints per request. Placing up to 3 ephemeral
- * breakpoints (final tool definition, system prompt, and final block of the penultimate message)
- * maximizes prefix reuse across multi-turn chats and multi-iteration swarm tool loops while
- * leaving headroom under Anthropic's 4-breakpoint cap.
+ * with a hard limit of 4 `cache_control` breakpoints per request. Placing up to 4 ephemeral
+ * breakpoints (final tool definition, system prompt, mid-history stable anchor for long threads,
+ * and penultimate message before the latest turn) maximizes 90%+ cache-read reuse while respecting
+ * per-model minimum token floors (1,024 tokens for Sonnet/Opus, 2,048 tokens for Haiku).
  */
 
 export interface AnthropicCacheControl {
@@ -13,12 +13,10 @@ export interface AnthropicCacheControl {
 }
 
 export const ANTHROPIC_EPHEMERAL_CACHE_CONTROL: AnthropicCacheControl = { type: "ephemeral" };
+export const MAX_ANTHROPIC_CACHE_BREAKPOINTS = 4;
 
 /**
- * Minimum character threshold before emitting `cache_control` blocks.
- * Anthropic ignores cache breakpoints below its model-specific token floor (1,024–4,096 tokens),
- * so gating at 1,024 chars (~256+ tokens) avoids mutating tiny prompts while always caching real
- * Sara system prompts, multi-tool swarm catalogs, and multi-turn histories.
+ * Default minimum character threshold before emitting `cache_control` blocks.
  */
 export const DEFAULT_MIN_CACHEABLE_CHARS = 1024;
 
@@ -42,6 +40,7 @@ export interface PlanAnthropicCacheInput<
   system: string;
   messages: TMessage[];
   tools?: TTool[];
+  modelId?: string;
   minChars?: number;
 }
 
@@ -55,6 +54,17 @@ export interface PlanAnthropicCacheOutput<
   breakpointsPlaced: number;
 }
 
+export function resolveMinCacheableChars(modelId?: string, explicitMinChars?: number): number {
+  if (typeof explicitMinChars === "number" && Number.isFinite(explicitMinChars) && explicitMinChars > 0) {
+    return explicitMinChars;
+  }
+  if (modelId && /haiku/i.test(modelId)) {
+    // Haiku requires a higher minimum cacheable prefix (2,048 tokens)
+    return 4096;
+  }
+  return DEFAULT_MIN_CACHEABLE_CHARS;
+}
+
 function estimatePayloadChars(value: unknown): number {
   if (typeof value === "string") return value.length;
   try {
@@ -64,17 +74,49 @@ function estimatePayloadChars(value: unknown): number {
   }
 }
 
+function attachBreakpointToMessage<TMessage extends AnthropicMessageLike>(msg: TMessage): TMessage {
+  if (typeof msg.content === "string") {
+    return {
+      ...msg,
+      content: [
+        {
+          type: "text",
+          text: msg.content,
+          cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL,
+        },
+      ],
+    } as TMessage;
+  }
+  if (Array.isArray(msg.content) && msg.content.length > 0) {
+    const updatedBlocks = msg.content.map((block, blockIdx) =>
+      blockIdx === msg.content.length - 1
+        ? { ...block, cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL }
+        : block
+    );
+    return {
+      ...msg,
+      content: updatedBlocks,
+    } as TMessage;
+  }
+  return msg;
+}
+
 export function planAnthropicCacheBreakpoints<
   TTool extends Record<string, unknown> = Record<string, unknown>,
   TMessage extends AnthropicMessageLike = AnthropicMessageLike,
 >(input: PlanAnthropicCacheInput<TTool, TMessage>): PlanAnthropicCacheOutput<TTool, TMessage> {
-  const minChars = input.minChars ?? DEFAULT_MIN_CACHEABLE_CHARS;
+  const minChars = resolveMinCacheableChars(input.modelId, input.minChars);
   let breakpointsPlaced = 0;
 
   // 1. Tools breakpoint (last tool caches the entire tool schema catalog)
   let plannedTools: Array<TTool & { cache_control?: AnthropicCacheControl }> | undefined =
     input.tools;
-  if (input.tools && input.tools.length > 0 && estimatePayloadChars(input.tools) >= minChars) {
+  if (
+    breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS &&
+    input.tools &&
+    input.tools.length > 0 &&
+    estimatePayloadChars(input.tools) >= minChars
+  ) {
     plannedTools = input.tools.map((tool, index) =>
       index === input.tools!.length - 1
         ? { ...tool, cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL }
@@ -85,7 +127,10 @@ export function planAnthropicCacheBreakpoints<
 
   // 2. System prompt breakpoint
   let plannedSystem: AnthropicSystemPayload = input.system;
-  if (input.system.trim().length >= minChars) {
+  if (
+    breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS &&
+    input.system.trim().length >= minChars
+  ) {
     plannedSystem = [
       {
         type: "text",
@@ -96,44 +141,40 @@ export function planAnthropicCacheBreakpoints<
     breakpointsPlaced += 1;
   }
 
-  // 3. Multi-turn message prefix breakpoint (penultimate message before the latest turn)
+  // 3 & 4. Multi-turn message breakpoints:
+  //    - Penultimate message (index = len - 2) caches the full conversation prefix
+  //    - Optional mid-history anchor (for threads with >= 6 messages and >= 2x minChars)
+  //      uses the 4th breakpoint so editing/branching recent turns still hits cache.
   let plannedMessages: TMessage[] = input.messages;
-  if (input.messages.length >= 2) {
+  if (input.messages.length >= 2 && breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS) {
     const prefixMessages = input.messages.slice(0, -1);
     const prefixChars = prefixMessages.reduce(
       (sum, msg) => sum + estimatePayloadChars(msg.content),
       0
     );
     if (prefixChars >= minChars) {
-      const targetIndex = input.messages.length - 2;
-      plannedMessages = input.messages.map((msg, index) => {
-        if (index !== targetIndex) return msg;
-        if (typeof msg.content === "string") {
-          return {
-            ...msg,
-            content: [
-              {
-                type: "text",
-                text: msg.content,
-                cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL,
-              },
-            ],
-          } as TMessage;
-        }
-        if (Array.isArray(msg.content) && msg.content.length > 0) {
-          const updatedBlocks = msg.content.map((block, blockIdx) =>
-            blockIdx === msg.content.length - 1
-              ? { ...block, cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL }
-              : block
-          );
-          return {
-            ...msg,
-            content: updatedBlocks,
-          } as TMessage;
-        }
-        return msg;
-      });
+      const targetIndices = new Set<number>();
+      const penultimateIdx = input.messages.length - 2;
+      targetIndices.add(penultimateIdx);
       breakpointsPlaced += 1;
+
+      if (
+        input.messages.length >= 6 &&
+        breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS
+      ) {
+        const midIdx = Math.floor(penultimateIdx / 2);
+        const midPrefixChars = input.messages
+          .slice(0, midIdx + 1)
+          .reduce((sum, msg) => sum + estimatePayloadChars(msg.content), 0);
+        if (midIdx !== penultimateIdx && midPrefixChars >= minChars) {
+          targetIndices.add(midIdx);
+          breakpointsPlaced += 1;
+        }
+      }
+
+      plannedMessages = input.messages.map((msg, index) =>
+        targetIndices.has(index) ? attachBreakpointToMessage(msg) : msg
+      );
     }
   }
 
