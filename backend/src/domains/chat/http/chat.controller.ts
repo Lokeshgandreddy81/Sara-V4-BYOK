@@ -1,11 +1,15 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
+import { isPiiRedactionHeaderEnabled } from "../../../platform/privacy/chatPiiMiddleware.js";
 import {
-  isPiiRedactionHeaderEnabled,
-  mergePiiSummaries,
-  redactChatContextFilesForProvider,
-  redactChatMessagesForProvider,
-} from "../../../platform/privacy/chatPiiMiddleware.js";
+  createEphemeralPiiVault,
+  type EphemeralPiiVault,
+} from "../../../platform/privacy/streamingPiiDetokenizer.js";
+import {
+  defaultSpendCircuitBreaker,
+  estimateStepCostPaise,
+  isBetaSwarmEnabled,
+} from "../../../platform/billing/spendCircuitBreaker.js";
 import { getPrivacyLedger } from "../../../platform/privacy/privacyLedgerRepository.js";
 import type {
   ApplySubagentPatchRequest,
@@ -769,33 +773,42 @@ export async function handleChatStream(
   const startTime = Date.now();
   const identity = getRequestIdentity(req);
   let payload = req.body as ChatRequest;
+  let piiVault: EphemeralPiiVault | null = null;
   if (isPiiRedactionHeaderEnabled(readHeaderValue(req, "x-sara-redact-pii"))) {
-    let piiSummary = {
-      totalRedacted: 0,
-      counts: { EMAIL: 0, PHONE: 0, AADHAAR: 0, PAN: 0, CARD: 0, SSN: 0 },
-    };
+    piiVault = createEphemeralPiiVault();
     if (Array.isArray(payload.messages) && payload.messages.length > 0) {
-      const redactedMsgs = redactChatMessagesForProvider(payload.messages);
-      payload = { ...payload, messages: redactedMsgs.messages };
-      piiSummary = mergePiiSummaries(piiSummary, redactedMsgs.summary);
+      const vault = piiVault;
+      payload = {
+        ...payload,
+        messages: payload.messages.map((msg) =>
+          typeof msg.content === "string"
+            ? { ...msg, content: vault.tokenize(msg.content) }
+            : msg
+        ),
+      };
     }
     if (payload.context?.projectFiles && payload.context.projectFiles.length > 0) {
-      const redactedFiles = redactChatContextFilesForProvider(payload.context.projectFiles);
+      const vault = piiVault;
       payload = {
         ...payload,
         context: {
           ...payload.context,
-          projectFiles: redactedFiles.files,
+          projectFiles: payload.context.projectFiles.map((file) =>
+            typeof file === "string"
+              ? vault.tokenize(file)
+              : typeof file.content === "string"
+                ? { ...file, content: vault.tokenize(file.content) }
+                : file
+          ),
         },
       };
-      piiSummary = mergePiiSummaries(piiSummary, redactedFiles.summary);
     }
-    if (piiSummary.totalRedacted > 0) {
-      res.setHeader("X-Sara-Pii-Redacted-Count", String(piiSummary.totalRedacted));
+    if (piiVault.size() > 0) {
+      res.setHeader("X-Sara-Pii-Redacted-Count", String(piiVault.size()));
       logEvent("INFO /api/chat/stream pre_byok_pii_redacted", {
         requestId: req.id,
-        totalRedacted: piiSummary.totalRedacted,
-        counts: piiSummary.counts,
+        totalRedacted: piiVault.size(),
+        reversible: true,
       });
       if (req.principal?.uid) {
         void getPrivacyLedger()
@@ -805,8 +818,8 @@ export async function handleChatStream(
             resourceType: "chat_stream",
             requestId: req.id ?? null,
             metadata: {
-              totalRedacted: piiSummary.totalRedacted,
-              counts: piiSummary.counts,
+              totalRedacted: piiVault.size(),
+              reversible: true,
             },
           })
           .catch(() => {});
@@ -951,6 +964,49 @@ export async function handleChatStream(
     return;
   }
 
+  if (
+    payload.swarmMode === "swarm" &&
+    process.env["NODE_ENV"] === "production" &&
+    !isBetaSwarmEnabled()
+  ) {
+    cleanupEarlyDisconnectListeners();
+    activeRun?.unregister();
+    res.status(403).json({
+      code: "BETA_SWARM_DISABLED",
+      error: "Multi-agent Swarm is disabled in production unless BETA_SWARM_ENABLED=true.",
+      requestId: req.id,
+    });
+    return;
+  }
+
+  const totalChars = Array.isArray(payload.messages)
+    ? payload.messages.reduce(
+        (sum, msg) => sum + (typeof msg.content === "string" ? msg.content.length : 0),
+        0
+      )
+    : 0;
+  const estimatedPaise = estimateStepCostPaise({
+    inputTokens: Math.max(100, Math.ceil(totalChars / 4)),
+    outputTokens: 1000,
+    inputUsdPerMillion: 3,
+    outputUsdPerMillion: 15,
+  });
+  const reservation = defaultSpendCircuitBreaker.checkAndReserve({
+    userId: identity.userId,
+    estimatedPaise,
+  });
+  if (!reservation.allowed) {
+    cleanupEarlyDisconnectListeners();
+    activeRun?.unregister();
+    res.status(402).json({
+      code: "SPEND_CAP_EXCEEDED",
+      reason: reservation.reason,
+      error: "Request blocked by INR spend circuit breaker.",
+      requestId: req.id,
+    });
+    return;
+  }
+
   cleanupEarlyDisconnectListeners();
   configureSseResponse(res);
   safeWriteSse(res, ": open\n\n");
@@ -1071,6 +1127,7 @@ export async function handleChatStream(
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
     }
+    const piiDetokenizer = piiVault?.createStreamingDetokenizer() ?? null;
     const result = await processChatStream(
       payload,
       {
@@ -1157,7 +1214,8 @@ export async function handleChatStream(
             `[Stream Latency] Request ${req.id} - server overhead: ${serverOverheadMs}ms, upstream model time to first token: ${upstreamTimeToFirstTokenMs}ms, total: ${totalTimeToFirstTokenMs}ms`
           );
         }
-        sendEvent("token", { delta });
+        const cleanDelta = piiDetokenizer ? piiDetokenizer.push(delta) : delta;
+        if (cleanDelta) sendEvent("token", { delta: cleanDelta });
         emittedAnyDelta = true;
       }
     );
@@ -1171,13 +1229,17 @@ export async function handleChatStream(
       return;
     }
 
+    const trailingDelta = piiDetokenizer?.flush() ?? "";
+    if (trailingDelta) sendEvent("token", { delta: trailingDelta });
+    const finalContent = piiVault ? piiVault.detokenizeComplete(result.content) : result.content;
+
     const sources = extractTurnSources({
-      content: result.content,
+      content: finalContent,
       payload,
       swarmState: result.swarmState,
     });
     sendEvent("done", {
-      content: result.content,
+      content: finalContent,
       thinkingTime: result.thinkingTime,
       stepTitle: result.stepTitle,
       stepDescription: result.stepDescription,
@@ -1231,6 +1293,7 @@ export async function handleChatStream(
       lastEventSeq: lastRecordedSeq,
     });
   } finally {
+    piiVault?.clear();
     flushPendingTokens();
     replayStream?.finish();
     activeRun?.unregister();

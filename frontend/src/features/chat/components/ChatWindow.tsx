@@ -19,13 +19,15 @@ import {
   type LocalChatMessage,
 } from "../services/localModelClient";
 import {
-  loadLocalConversations,
   loadLocalModelConfig,
   resolveActiveLocalModelEndpoint,
   saveLocalModelConfig,
-  upsertLocalConversation,
   type LocalModelConfig,
 } from "../state/localModelStorage";
+import {
+  loadLocalConversationsIdb,
+  upsertLocalConversationIdb,
+} from "../state/localChatIdbStore";
 import { QuickWorkflowLauncher } from "./QuickWorkflowLauncher";
 import {
   AgentHandoffDagView,
@@ -1070,26 +1072,33 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   useEffect(() => {
     if (localConversationsHydratedRef.current) return;
     localConversationsHydratedRef.current = true;
-    const savedLocal = loadLocalConversations();
-    if (savedLocal.length === 0) return;
-    setConversations((prev) => {
-      const existingIds = new Set(prev.map((item) => item.id));
-      const toRestore: ChatConversation[] = savedLocal
-        .filter((item) => !existingIds.has(item.id))
-        .map((item) => ({
-          id: item.id,
-          title: item.title,
-          model: item.model as AiModelId,
-          messages: item.messages.map((m) => ({
-            id: m.id,
-            role: m.role,
-            content: m.content,
-            timestamp: m.timestamp,
-            ...(m.model ? { model: m.model as AiModelId } : {}),
-          })),
-        }));
-      return toRestore.length > 0 ? [...toRestore, ...prev] : prev;
-    });
+    let cancelled = false;
+    void loadLocalConversationsIdb()
+      .then((savedLocal) => {
+        if (cancelled || savedLocal.length === 0) return;
+        setConversations((prev) => {
+          const existingIds = new Set(prev.map((item) => item.id));
+          const toRestore: ChatConversation[] = savedLocal
+            .filter((item) => !existingIds.has(item.id))
+            .map((item) => ({
+              id: item.id,
+              title: item.title,
+              model: item.model as AiModelId,
+              messages: item.messages.map((m) => ({
+                id: m.id,
+                role: m.role,
+                content: m.content,
+                timestamp: m.timestamp,
+                ...(m.model ? { model: m.model as AiModelId } : {}),
+              })),
+            }));
+          return toRestore.length > 0 ? [...toRestore, ...prev] : prev;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
@@ -2064,7 +2073,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             );
             if (!streaming && convId.startsWith("local:")) {
               const finalMessages = [...baseMessages, userMsg, { ...assistantMsg, content, isStreaming: false }];
-              upsertLocalConversation({
+              void upsertLocalConversationIdb({
                 id: convId,
                 title: targetTitle,
                 model: endpoint.model,

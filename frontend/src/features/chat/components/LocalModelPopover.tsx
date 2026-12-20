@@ -30,6 +30,7 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
   const [probeStatus, setProbeStatus] = useState<{
     kind: "idle" | "ok" | "error";
     message?: string;
+    lnaRecoveryHint?: string;
   }>({ kind: "idle" });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -108,6 +109,7 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
         setProbeStatus({
           kind: "error",
           message: result.error || "Could not reach local model server.",
+          ...(result.lnaRecoveryHint ? { lnaRecoveryHint: result.lnaRecoveryHint } : {}),
         });
       }
     } catch (error) {
@@ -303,6 +305,19 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
                 </span>
               )}
             </div>
+
+            {probeStatus.lnaRecoveryHint && (
+              <div
+                role="alert"
+                data-testid="local-model-lna-recovery-banner"
+                className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"
+              >
+                <p className="font-semibold">Local Network Access blocked</p>
+                <p className="mt-0.5 text-[10.5px] opacity-90">
+                  {probeStatus.lnaRecoveryHint}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       )}
