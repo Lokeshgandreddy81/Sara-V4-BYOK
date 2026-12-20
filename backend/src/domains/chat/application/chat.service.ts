@@ -1284,6 +1284,7 @@ async function runAnthropicSkillsToolLoop(params: {
         return executeSearchProjectKnowledge(toolInput, {
           userId: params.options.userId,
           conversationId: params.conversationId,
+          ...(params.options.embedQuery ? { embedQuery: params.options.embedQuery } : {}),
         });
       }
       if (toolName === LIST_PLUGIN_WORKFLOWS_TOOL_NAME) {
@@ -1738,6 +1739,8 @@ export interface ProcessChatOptions {
   subagentPersistence?: SubagentUiPersistenceConfig | undefined;
   onProgress?: (event: ChatProgressEvent) => void;
   onToolEvent?: ((event: ChatAgentToolEvent) => void) | undefined;
+  /** Optional BYOK dense query embedder for hybrid pgvector knowledge search. */
+  embedQuery?: ((query: string) => Promise<number[] | null>) | undefined;
   promptTier?: "full" | "voice";
   priorSwarmDigest?: ChatSwarmDigest;
   priorSwarmThreads?: PriorSwarmThreadSnapshot[];

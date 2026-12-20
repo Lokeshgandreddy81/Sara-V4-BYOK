@@ -49,6 +49,7 @@ import {
   verifyConversationSubagentPatch,
 } from "../application/chat.service.js";
 import { extractTurnSources } from "../application/turnSources.js";
+import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import { answerChapterQuestion } from "../application/chapterChat.service.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
@@ -537,6 +538,12 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       signal: requestSignal,
       userId: identity.userId,
       orgId: identity.orgId,
+      ...(identity.userId
+        ? {
+            embedQuery: async (query: string) =>
+              (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+          }
+        : {}),
       ...(payload.conversationId
         ? {
             subagentPersistence: {
@@ -1029,6 +1036,12 @@ export async function handleChatStream(
         ...(decoupledRun ? { budgetMs: decoupledRun.budgetMs } : {}),
         userId: identity.userId,
         orgId: identity.orgId,
+        ...(identity.userId
+          ? {
+              embedQuery: async (query: string) =>
+                (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+            }
+          : {}),
         runId: clientRunId ?? undefined,
         ...(steerToken ? { steerToken } : {}),
         permissionMode,
