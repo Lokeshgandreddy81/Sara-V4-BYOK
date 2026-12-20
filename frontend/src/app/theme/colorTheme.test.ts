@@ -443,6 +443,14 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
 
 test("index.html pre-paint bootstrap stays in sync with every built-in theme", () => {
   const html = fs.readFileSync(new URL("../../../index.html", import.meta.url), "utf8");
+  assert.ok(
+    html.includes('src="/theme-init.js"'),
+    "index.html must load the external CSP-safe /theme-init.js bootstrap script"
+  );
+  const bootstrapScript = fs.readFileSync(
+    new URL("../../../public/theme-init.js", import.meta.url),
+    "utf8"
+  );
   const parseBlock = (block: string | undefined) => {
     const map = new Map<string, string>();
     for (const match of (block ?? "").matchAll(/(?:"([^"]+)"|([a-zA-Z0-9_-]+)):\s*"([^"]+)"/g)) {
@@ -450,17 +458,20 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
     }
     return map;
   };
-  const lightIds = parseBlock(/var lightIds = \{([\s\S]*?)\};/.exec(html)?.[1]);
-  const darkIds = parseBlock(/var darkIds = \{([\s\S]*?)\};/.exec(html)?.[1]);
+  const lightIds = parseBlock(/var lightIds = \{([\s\S]*?)\};/.exec(bootstrapScript)?.[1]);
+  const darkIds = parseBlock(/var darkIds = \{([\s\S]*?)\};/.exec(bootstrapScript)?.[1]);
 
-  assert.ok(lightIds.size > 0 && darkIds.size > 0, "index.html must define both bootstrap maps");
+  assert.ok(
+    lightIds.size > 0 && darkIds.size > 0,
+    "public/theme-init.js must define both bootstrap maps"
+  );
 
   for (const theme of COLOR_THEMES) {
     const bootstrapMap = theme.scheme === "light" ? lightIds : darkIds;
     assert.equal(
       bootstrapMap.get(theme.id),
       theme.tokens["--theme-bg-canvas"],
-      `${theme.id} canvas color must match the pre-paint bootstrap in index.html`
+      `${theme.id} canvas color must match the pre-paint bootstrap in public/theme-init.js`
     );
   }
   assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
