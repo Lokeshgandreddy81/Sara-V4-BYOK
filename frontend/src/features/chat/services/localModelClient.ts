@@ -207,3 +207,188 @@ export async function streamLocalChatCompletion(params: {
 
   return { content: fullContent, modelUsed: params.model.trim() };
 }
+
+export interface LocalModelCapabilities {
+  model: string;
+  vision: boolean;
+  tools: boolean;
+  contextLength: number | null;
+  family?: string;
+  parameterSize?: string;
+  source: "ollama-show" | "lmstudio-models" | "heuristic";
+}
+
+export function inferHeuristicLocalCapabilities(model: string): LocalModelCapabilities {
+  const lower = model.trim().toLowerCase();
+  const vision = /(llava|vision|minicpm-v|qwen2\.?5-vl|qwen-vl|pixtral|gemma3|llama3\.2-vision|bakllava|moondream)/i.test(
+    lower
+  );
+  const tools = /(llama3\.[123]|qwen2\.5|qwen3|mistral|mixtral|deepseek|command-r|gemma3|hermes|firefunction)/i.test(
+    lower
+  );
+  return {
+    model: model.trim(),
+    vision,
+    tools,
+    contextLength: null,
+    source: "heuristic",
+  };
+}
+
+export function formatLocalContextLength(contextLength: number | null): string {
+  if (!contextLength || !Number.isFinite(contextLength) || contextLength <= 0) {
+    return "ctx unknown";
+  }
+  if (contextLength >= 1_000_000) {
+    return `${(contextLength / 1_000_000).toFixed(1).replace(/\.0$/, "")}M ctx`;
+  }
+  if (contextLength >= 1_000) {
+    return `${Math.round(contextLength / 1_024)}k ctx`;
+  }
+  return `${Math.floor(contextLength)} ctx`;
+}
+
+function extractContextLengthFromModelInfo(modelInfo: unknown): number | null {
+  if (!modelInfo || typeof modelInfo !== "object") return null;
+  for (const [key, value] of Object.entries(modelInfo as Record<string, unknown>)) {
+    if (key.endsWith(".context_length") && typeof value === "number" && Number.isFinite(value) && value > 0) {
+      return Math.floor(value);
+    }
+  }
+  return null;
+}
+
+/**
+ * Probes Ollama (`POST /api/show`) or LM Studio (`GET /api/v0/models`) on loopback
+ * to badge Vision, Tool-calling, and `num_ctx` context length, falling back to
+ * safe model-name heuristics when metadata endpoints are unavailable.
+ */
+export async function probeLocalModelCapabilities(
+  baseUrl: string,
+  model: string,
+  options?: {
+    presetId?: LocalModelPresetId;
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+  }
+): Promise<LocalModelCapabilities | null> {
+  const normalized = baseUrl.trim().replace(/\/+$/, "");
+  const trimmedModel = model.trim();
+  if (!trimmedModel || !isAllowedLoopbackUrl(normalized)) {
+    return null;
+  }
+
+  const doFetch = options?.fetchImpl ?? fetch;
+  const timeoutMs = options?.timeoutMs ?? 2_500;
+  const rootUrl = normalized.replace(/\/v1$/i, "");
+  const preferLmStudio =
+    options?.presetId === "lmstudio-local" || /:1234(\/|$)/.test(rootUrl);
+
+  if (!preferLmStudio) {
+    try {
+      const res = await doFetch(
+        `${rootUrl}/api/show`,
+        buildLoopbackFetchInit({
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: trimmedModel }),
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+      );
+      if (res.ok) {
+        const data = (await res.json()) as {
+          capabilities?: unknown;
+          model_info?: unknown;
+          details?: { family?: unknown; parameter_size?: unknown };
+          parameters?: unknown;
+        };
+        const caps = Array.isArray(data.capabilities)
+          ? data.capabilities.map((c) => String(c).toLowerCase())
+          : [];
+        const heuristic = inferHeuristicLocalCapabilities(trimmedModel);
+        let contextLength = extractContextLengthFromModelInfo(data.model_info);
+        if (!contextLength && typeof data.parameters === "string") {
+          const match = /num_ctx\s+(\d+)/i.exec(data.parameters);
+          if (match) contextLength = Number(match[1]);
+        }
+        return {
+          model: trimmedModel,
+          vision: caps.length > 0 ? caps.includes("vision") : heuristic.vision,
+          tools: caps.length > 0 ? caps.includes("tools") : heuristic.tools,
+          contextLength,
+          ...(typeof data.details?.family === "string" ? { family: data.details.family } : {}),
+          ...(typeof data.details?.parameter_size === "string"
+            ? { parameterSize: data.details.parameter_size }
+            : {}),
+          source: "ollama-show",
+        };
+      }
+    } catch {
+      // Fall through to LM Studio / heuristic
+    }
+  }
+
+  try {
+    const res = await doFetch(
+      `${rootUrl}/api/v0/models`,
+      buildLoopbackFetchInit({
+        method: "GET",
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    );
+    if (res.ok) {
+      const payload = (await res.json()) as {
+        data?: Array<{
+          id?: unknown;
+          type?: unknown;
+          max_context_length?: unknown;
+          loaded_context_length?: unknown;
+          capabilities?: unknown;
+          arch?: unknown;
+        }>;
+      };
+      const match = (payload.data ?? []).find(
+        (item) => typeof item?.id === "string" && item.id.trim() === trimmedModel
+      );
+      if (match) {
+        const heuristic = inferHeuristicLocalCapabilities(trimmedModel);
+        const caps = Array.isArray(match.capabilities)
+          ? match.capabilities.map((c) => String(c).toLowerCase())
+          : [];
+        const loadedCtx =
+          typeof match.loaded_context_length === "number" && match.loaded_context_length > 0
+            ? Math.floor(match.loaded_context_length)
+            : typeof match.max_context_length === "number" && match.max_context_length > 0
+              ? Math.floor(match.max_context_length)
+              : null;
+        return {
+          model: trimmedModel,
+          vision:
+            match.type === "vlm" || caps.includes("vision") || heuristic.vision,
+          tools:
+            caps.length > 0
+              ? caps.includes("tool_use") || caps.includes("tools")
+              : heuristic.tools,
+          contextLength: loadedCtx,
+          ...(typeof match.arch === "string" ? { family: match.arch } : {}),
+          source: "lmstudio-models",
+        };
+      }
+    }
+  } catch {
+    // Fall through to heuristic
+  }
+
+  return inferHeuristicLocalCapabilities(trimmedModel);
+}
+
+/**
+ * Returns true when a conversation started on a local loopback model and the
+ * user is switching to a cloud BYOK model, requiring an explicit egress warning.
+ */
+export function shouldShowCloudEgressBanner(params: {
+  threadStartedLocal: boolean;
+  targetIsLocal: boolean;
+}): boolean {
+  return params.threadStartedLocal && !params.targetIsLocal;
+}

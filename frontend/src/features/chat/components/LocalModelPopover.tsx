@@ -2,9 +2,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Cpu, Loader2, RefreshCw, XCircle } from "lucide-react";
 import {
   LOCAL_MODEL_PRESETS,
+  type LocalModelCapabilities,
   type LocalModelPresetId,
+  formatLocalContextLength,
   isAllowedLoopbackUrl,
+  probeLocalModelCapabilities,
   probeLocalModels,
+  shouldShowCloudEgressBanner,
 } from "../services/localModelClient";
 import {
   type LocalModelConfig,
@@ -15,6 +19,7 @@ export interface LocalModelPopoverProps {
   config: LocalModelConfig;
   onChange: (next: LocalModelConfig) => void;
   disabled?: boolean;
+  isLocalThread?: boolean;
 }
 
 const PRESET_IDS: LocalModelPresetId[] = ["ollama-local", "lmstudio-local"];
@@ -23,10 +28,12 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
   config,
   onChange,
   disabled = false,
+  isLocalThread = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isProbing, setIsProbing] = useState(false);
   const [discoveredModels, setDiscoveredModels] = useState<string[]>([]);
+  const [capabilities, setCapabilities] = useState<LocalModelCapabilities | null>(null);
   const [probeStatus, setProbeStatus] = useState<{
     kind: "idle" | "ok" | "error";
     message?: string;
@@ -95,17 +102,25 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
               ? `Connected · ${result.models.length} model${result.models.length === 1 ? "" : "s"} found`
               : "Connected · no models listed",
         });
-        if (
-          result.models.length > 0 &&
-          !result.models.includes(config.model)
-        ) {
+        const activeModel =
+          result.models.length > 0 && !result.models.includes(config.model)
+            ? result.models[0]
+            : config.model;
+        if (activeModel !== config.model) {
           onChange({
             ...config,
-            model: result.models[0],
+            model: activeModel,
           });
+        }
+        if (activeModel) {
+          const caps = await probeLocalModelCapabilities(config.baseUrl, activeModel, {
+            presetId: config.presetId,
+          });
+          setCapabilities(caps);
         }
       } else {
         setDiscoveredModels([]);
+        setCapabilities(null);
         setProbeStatus({
           kind: "error",
           message: result.error || "Could not reach local model server.",
@@ -305,6 +320,56 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
                 </span>
               )}
             </div>
+
+            {capabilities && (
+              <div
+                data-testid="local-model-capabilities"
+                className="flex flex-wrap items-center gap-1.5 pt-0.5"
+              >
+                <span
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
+                    capabilities.vision
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.08] dark:text-neutral-400"
+                  }`}
+                >
+                  {capabilities.vision ? "Vision" : "No Vision"}
+                </span>
+                <span
+                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
+                    capabilities.tools
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.08] dark:text-neutral-400"
+                  }`}
+                >
+                  {capabilities.tools ? "Tools" : "No Tools"}
+                </span>
+                <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-white/[0.08] dark:text-neutral-300">
+                  {formatLocalContextLength(capabilities.contextLength)}
+                </span>
+                {capabilities.parameterSize && (
+                  <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-neutral-600 dark:bg-white/[0.08] dark:text-neutral-400">
+                    {capabilities.parameterSize}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {shouldShowCloudEgressBanner({
+              threadStartedLocal: isLocalThread,
+              targetIsLocal: config.enabled,
+            }) && (
+              <div
+                role="alert"
+                data-testid="local-cloud-egress-banner"
+                className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"
+              >
+                <p className="font-semibold">Switching local thread to BYOK cloud</p>
+                <p className="mt-0.5 text-[10.5px] opacity-90">
+                  Next message will send this thread&apos;s context to your selected cloud provider.
+                </p>
+              </div>
+            )}
 
             {probeStatus.lnaRecoveryHint && (
               <div

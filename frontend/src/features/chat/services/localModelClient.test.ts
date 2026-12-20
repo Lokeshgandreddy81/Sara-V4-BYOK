@@ -2,8 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   LOCAL_MODEL_PRESETS,
+  formatLocalContextLength,
   isAllowedLoopbackUrl,
+  probeLocalModelCapabilities,
   probeLocalModels,
+  shouldShowCloudEgressBanner,
   streamLocalChatCompletion,
 } from "./localModelClient.js";
 
@@ -159,5 +162,84 @@ test("streamLocalChatCompletion throws on non-loopback endpoint or HTTP failure"
         fetchImpl: errorFetch,
       }),
     /Local model error \(404\)/
+  );
+});
+
+test("probeLocalModelCapabilities parses Ollama /api/show vision, tools, and num_ctx", async () => {
+  let calledUrl = "";
+  const mockFetch = (async (input: string | URL) => {
+    calledUrl = String(input);
+    return new Response(
+      JSON.stringify({
+        capabilities: ["completion", "vision", "tools"],
+        model_info: { "llama.context_length": 131072 },
+        details: { family: "llama", parameter_size: "11B" },
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  }) as unknown as typeof fetch;
+
+  const caps = await probeLocalModelCapabilities(
+    LOCAL_MODEL_PRESETS["ollama-local"].baseUrl,
+    "llama3.2-vision",
+    { presetId: "ollama-local", fetchImpl: mockFetch }
+  );
+
+  assert.ok(calledUrl.endsWith("/api/show"));
+  assert.equal(caps?.source, "ollama-show");
+  assert.equal(caps?.vision, true);
+  assert.equal(caps?.tools, true);
+  assert.equal(caps?.contextLength, 131072);
+  assert.equal(caps?.parameterSize, "11B");
+  assert.equal(formatLocalContextLength(caps?.contextLength ?? null), "128k ctx");
+});
+
+test("probeLocalModelCapabilities parses LM Studio /api/v0/models and rejects non-loopback", async () => {
+  const remoteUrl = withHost(
+    LOCAL_MODEL_PRESETS["lmstudio-local"].baseUrl,
+    "remote.invalid",
+    "https:"
+  );
+  assert.equal(await probeLocalModelCapabilities(remoteUrl, "qwen2.5-vl"), null);
+
+  const mockFetch = (async () =>
+    new Response(
+      JSON.stringify({
+        data: [
+          {
+            id: "qwen2.5-vl-7b",
+            type: "vlm",
+            max_context_length: 32768,
+            capabilities: ["vision", "tool_use"],
+            arch: "qwen2vl",
+          },
+        ],
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    )) as unknown as typeof fetch;
+
+  const caps = await probeLocalModelCapabilities(
+    LOCAL_MODEL_PRESETS["lmstudio-local"].baseUrl,
+    "qwen2.5-vl-7b",
+    { presetId: "lmstudio-local", fetchImpl: mockFetch }
+  );
+  assert.equal(caps?.source, "lmstudio-models");
+  assert.equal(caps?.vision, true);
+  assert.equal(caps?.tools, true);
+  assert.equal(caps?.contextLength, 32768);
+});
+
+test("shouldShowCloudEgressBanner triggers only when moving a local thread to cloud", () => {
+  assert.equal(
+    shouldShowCloudEgressBanner({ threadStartedLocal: true, targetIsLocal: false }),
+    true
+  );
+  assert.equal(
+    shouldShowCloudEgressBanner({ threadStartedLocal: true, targetIsLocal: true }),
+    false
+  );
+  assert.equal(
+    shouldShowCloudEgressBanner({ threadStartedLocal: false, targetIsLocal: false }),
+    false
   );
 });
