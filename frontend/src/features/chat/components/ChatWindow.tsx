@@ -14,6 +14,16 @@ import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { AgentFocusHeader } from "./AgentFocusHeader";
 import { LiveBudgetPill } from "./LiveBudgetPill";
 import { SaveToMemoryModal } from "./SaveToMemoryModal";
+import {
+  streamLocalChatCompletion,
+  type LocalChatMessage,
+} from "../services/localModelClient";
+import {
+  loadLocalModelConfig,
+  resolveActiveLocalModelEndpoint,
+  saveLocalModelConfig,
+  type LocalModelConfig,
+} from "../state/localModelStorage";
 import { QuickWorkflowLauncher } from "./QuickWorkflowLauncher";
 import {
   AgentHandoffDagView,
@@ -1046,9 +1056,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [composerSessionKey]
   );
+  const [localModelConfig, setLocalModelConfig] = useState<LocalModelConfig>(() =>
+    loadLocalModelConfig()
+  );
+  const handleChangeLocalModelConfig = useCallback((next: LocalModelConfig) => {
+    setLocalModelConfig(saveLocalModelConfig(next));
+  }, []);
+  const [isLocalStreaming, setIsLocalStreaming] = useState(false);
+  const localStreamAbortRef = useRef<AbortController | null>(null);
+
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
-  const isThinking = currentRun?.status === "streaming";
-  const isResponding = currentRun?.isResponding ?? false;
+  const isThinking = currentRun?.status === "streaming" || isLocalStreaming;
+  const isResponding = (currentRun?.isResponding ?? false) || isLocalStreaming;
   const thinkingElapsedSeconds = currentRun?.elapsedSeconds ?? 0;
   const thinkingProgress = currentRun?.thinkingProgress ?? null;
   const visualRepairStatus = currentRun?.visualRepairStatus ?? null;
@@ -1834,6 +1853,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const stopGeneration = useCallback(async () => {
+    if (localStreamAbortRef.current) {
+      localStreamAbortRef.current.abort();
+      localStreamAbortRef.current = null;
+      setIsLocalStreaming(false);
+      return;
+    }
     if (!currentRunKey) return;
     const run = chatRunStore.getRun(currentRunKey);
     clearResumableChatRun(run?.conversationId ?? currentRunKey);
@@ -1909,6 +1934,141 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         delete next[sessionKey];
         return next;
       });
+      if (localModelConfig.enabled) {
+        const endpoint = resolveActiveLocalModelEndpoint(localModelConfig);
+        if (!endpoint.isValid) {
+          pushToast(
+            "Invalid local model config. Use a localhost endpoint and a non-empty model ID.",
+            "error"
+          );
+          return Promise.resolve();
+        }
+        const nowLabel = new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        const userMsg: ChatMessage = {
+          id: `msg-u-${Date.now()}`,
+          role: "user",
+          content: text,
+          timestamp: nowLabel,
+          ...(quotes && quotes.length > 0 ? { quotes } : {}),
+        };
+        const assistantMsgId = `msg-a-${Date.now() + 1}`;
+        const assistantMsg: ChatMessage = {
+          id: assistantMsgId,
+          role: "assistant",
+          content: "",
+          timestamp: nowLabel,
+          isStreaming: true,
+          model: endpoint.model as AiModelId,
+        };
+        const baseMessages =
+          priorMessagesOverride ??
+          (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []));
+        const historyForLocal: LocalChatMessage[] = [...baseMessages, userMsg]
+          .filter(
+            (item): item is ChatMessage =>
+              (item.role === "user" || item.role === "assistant") &&
+              typeof item.content === "string" &&
+              item.content.trim().length > 0
+          )
+          .map((item) => ({
+            role: item.role === "user" ? "user" : "assistant",
+            content: item.content,
+          }));
+
+        let targetConversationId = activeConversation?.id ?? null;
+        if (isTemporaryChat) {
+          setTemporaryMessages([...baseMessages, userMsg, assistantMsg]);
+        } else if (targetConversationId) {
+          const convId = targetConversationId;
+          setConversations((prev) =>
+            prev.map((conv) =>
+              conv.id === convId
+                ? { ...conv, messages: [...baseMessages, userMsg, assistantMsg] }
+                : conv
+            )
+          );
+        } else {
+          const newId = `draft:${crypto.randomUUID()}`;
+          targetConversationId = newId;
+          const newChat: ChatConversation = {
+            id: newId,
+            title: text.trim().slice(0, 48) || "Local chat",
+            model: endpoint.model as AiModelId,
+            messages: [userMsg, assistantMsg],
+          };
+          setConversations((prev) => [newChat, ...prev]);
+          setActiveConversationId(newId);
+        }
+
+        const updateAssistant = (content: string, streaming: boolean) => {
+          if (isTemporaryChat) {
+            setTemporaryMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId ? { ...m, content, isStreaming: streaming } : m
+              )
+            );
+          } else if (targetConversationId) {
+            const convId = targetConversationId;
+            setConversations((prev) =>
+              prev.map((conv) =>
+                conv.id === convId
+                  ? {
+                      ...conv,
+                      messages: conv.messages.map((m) =>
+                        m.id === assistantMsgId ? { ...m, content, isStreaming: streaming } : m
+                      ),
+                    }
+                  : conv
+              )
+            );
+          }
+        };
+
+        const controller = new AbortController();
+        localStreamAbortRef.current?.abort();
+        localStreamAbortRef.current = controller;
+        setIsLocalStreaming(true);
+
+        return (async () => {
+          let accumulated = "";
+          try {
+            await streamLocalChatCompletion({
+              baseUrl: endpoint.baseUrl,
+              model: endpoint.model,
+              messages: historyForLocal,
+              signal: controller.signal,
+              onDelta: (delta) => {
+                accumulated += delta;
+                updateAssistant(accumulated, true);
+              },
+            });
+            updateAssistant(accumulated || "(Empty response from local model)", false);
+          } catch (error) {
+            const isAbort =
+              controller.signal.aborted ||
+              (error instanceof DOMException && error.name === "AbortError") ||
+              (error instanceof Error && error.name === "AbortError");
+            if (isAbort) {
+              updateAssistant(accumulated || "Generation stopped.", false);
+            } else {
+              const message =
+                error instanceof Error ? error.message : "Local model request failed.";
+              updateAssistant(
+                `Local model error: ${message}\n\nMake sure your local server is running and allows browser CORS (for Ollama, set OLLAMA_ORIGINS="*").`,
+                false
+              );
+            }
+          } finally {
+            if (localStreamAbortRef.current === controller) {
+              localStreamAbortRef.current = null;
+            }
+            setIsLocalStreaming(false);
+          }
+        })();
+      }
       const currentChatMode = latestStickyChatMode(
         isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])
       ).mode;
@@ -2002,6 +2162,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       isTemporaryChat,
       sandboxPolicy,
       sideLinksById,
+      localModelConfig,
+      pushToast,
+      setActiveConversationId,
+      setConversations,
+      setTemporaryMessages,
       swarmMode,
       teachingPracticeExitSessions,
       temporaryMessages,
@@ -6059,6 +6224,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       )}
                       <ChatInput
                         landingMode
+                        localModelConfig={localModelConfig}
+                        onChangeLocalModelConfig={handleChangeLocalModelConfig}
                         draftScopeId={composerDraftScopeId}
                         initialText={composerDraftPrompt}
                         initialTextNonce={composerDraftNonce}
@@ -6550,6 +6717,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           />
                         )}
                         <ChatInput
+                          localModelConfig={localModelConfig}
+                          onChangeLocalModelConfig={handleChangeLocalModelConfig}
                           draftScopeId={composerDraftScopeId}
                           initialText={composerDraftPrompt}
                           initialTextNonce={composerDraftNonce}

@@ -62,6 +62,9 @@ import {
 } from "../../customize/publicApi";
 import { PromptGenieControl, resolvePromptGeniePresetLabel } from "./PromptGenieControl";
 import { PromptGenieReviewBanner } from "./PromptGenieReviewBanner";
+import { PreSendCostPill } from "./PreSendCostPill";
+import { LocalModelPopover } from "./LocalModelPopover";
+import type { LocalModelConfig } from "../state/localModelStorage";
 import {
   createInitialPromptGenieState,
   getOriginalPromptDraft,
@@ -284,6 +287,8 @@ interface ChatInputProps {
           | "draw"
       ) => void)
     | undefined;
+  localModelConfig?: LocalModelConfig | undefined;
+  onChangeLocalModelConfig?: ((next: LocalModelConfig) => void) | undefined;
 }
 
 interface EffortOption {
@@ -453,6 +458,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onExitNotesMode,
   onExitDrawMode,
   onSelectTeachingPracticeMode,
+  localModelConfig,
+  onChangeLocalModelConfig,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -2133,7 +2140,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const selectedModelSupportsImages = modelSupportsInput(selectedModel, "image");
   const hasImageAttachments = visibleAttachments.some((a) => Boolean(a.base64Data));
-  const isImageCapabilityBlocked = hasImageAttachments && !selectedModelSupportsImages;
+  const isImageCapabilityBlocked =
+    hasImageAttachments && !selectedModelSupportsImages && !localModelConfig?.enabled;
+  const estimatedAttachmentChars = visibleAttachments.reduce(
+    (sum, file) =>
+      sum + (file.content ? file.content.length : Math.min(file.size ?? 0, 12_000)),
+    0
+  );
+  const estimatedHistoryChars = (contextUsage?.usedTokens ?? 0) * 4;
   const selectedInMore =
     !selectedModelMeta.isFree &&
     selectedModel !== "custom-model" &&
@@ -4070,6 +4084,25 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     </div>
                   )}
                 </div>
+              )}
+
+              {!chapterContextLabel && localModelConfig && onChangeLocalModelConfig && (
+                <LocalModelPopover
+                  config={localModelConfig}
+                  onChange={onChangeLocalModelConfig}
+                  disabled={isThinking}
+                />
+              )}
+
+              {!chapterContextLabel && (
+                <PreSendCostPill
+                  modelId={selectedModel}
+                  draftText={visibleText}
+                  historyChars={estimatedHistoryChars}
+                  attachmentChars={estimatedAttachmentChars}
+                  isLocalModelActive={Boolean(localModelConfig?.enabled)}
+                  localModelName={localModelConfig?.model}
+                />
               )}
 
               {!chapterContextLabel && (
