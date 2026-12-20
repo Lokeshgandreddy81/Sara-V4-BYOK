@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { requestIdMiddleware } from "./platform/http/middleware/requestId.js";
 import { requestLogger } from "./platform/http/middleware/requestLogger.js";
 import { errorHandler } from "./platform/http/middleware/errorHandler.js";
+import { serverlessTelemetryFlushMiddleware } from "./platform/observability/serverlessFlush.js";
 import { healthRouter } from "./platform/health/http/health.routes.js";
 import { analyticsRouter } from "./domains/receipts/http/analytics.routes.js";
 import { pdfRouter } from "./domains/documents/http/pdf.routes.js";
@@ -85,6 +86,7 @@ export function createApp(): Express {
   // Observability & logging middleware
   app.use(requestIdMiddleware);
   app.use(requestLogger);
+  app.use(serverlessTelemetryFlushMiddleware);
 
   // Health check routes at root
   app.use(healthRouter);

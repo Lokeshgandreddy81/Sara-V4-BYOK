@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 import { logEvent, redactSecretsString } from "./logger.js";
+import { scrubTelemetryValue } from "./secretScrubber.js";
+import { trackPendingTelemetry } from "./serverlessFlush.js";
 
 /**
  * Lightweight, zero-dependency OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`) tracer
@@ -13,6 +15,7 @@ export interface GenAiSpanStartOptions {
   operationName: "chat" | "chat_stream" | "tool_turn";
   providerName: string;
   requestModel: string;
+  conversationId?: string;
   traceId?: string;
   parentSpanId?: string;
   attributes?: Record<string, string | number | boolean>;
@@ -23,6 +26,8 @@ export interface GenAiSpanEndOptions {
   inputTokens?: number;
   outputTokens?: number;
   cachedTokens?: number;
+  cacheWriteTokens?: number;
+  reasoningTokens?: number;
   finishReason?: string;
   error?: unknown;
 }
@@ -150,9 +155,9 @@ function exportSpanAsync(span: OtlpSpanRecord): void {
     "Content-Type": "application/json",
     ...parseOtlpHeaders(process.env["OTEL_EXPORTER_OTLP_HEADERS"]),
   };
-  const payload = buildOtlpExportPayload([span]);
+  const payload = scrubTelemetryValue(buildOtlpExportPayload([span]));
 
-  void fetch(endpoint, {
+  const pending = fetch(endpoint, {
     method: "POST",
     headers,
     body: JSON.stringify(payload),
@@ -162,6 +167,7 @@ function exportSpanAsync(span: OtlpSpanRecord): void {
       error: err instanceof Error ? redactSecretsString(err.message) : "UnknownError",
     });
   });
+  trackPendingTelemetry(pending);
 }
 
 export interface ActiveGenAiSpan {
@@ -182,9 +188,16 @@ export function startGenAiSpan(options: GenAiSpanStartOptions): ActiveGenAiSpan 
     toOtlpAttribute("gen_ai.request.model", options.requestModel),
   ];
 
+  if (options.conversationId?.trim()) {
+    baseAttributes.push(
+      toOtlpAttribute("gen_ai.conversation.id", options.conversationId.trim())
+    );
+  }
+
   if (options.attributes) {
     for (const [key, val] of Object.entries(options.attributes)) {
-      baseAttributes.push(toOtlpAttribute(key, val));
+      const safeVal = typeof val === "string" ? (scrubTelemetryValue(val) as string) : val;
+      baseAttributes.push(toOtlpAttribute(key, safeVal));
     }
   }
 
@@ -196,15 +209,43 @@ export function startGenAiSpan(options: GenAiSpanStartOptions): ActiveGenAiSpan 
       if (endOptions.responseModel) {
         attrs.push(toOtlpAttribute("gen_ai.response.model", endOptions.responseModel));
       }
-      if (typeof endOptions.inputTokens === "number" && Number.isFinite(endOptions.inputTokens)) {
-        attrs.push(toOtlpAttribute("gen_ai.usage.input_tokens", endOptions.inputTokens));
+      const hasInput =
+        typeof endOptions.inputTokens === "number" && Number.isFinite(endOptions.inputTokens);
+      const hasCacheRead =
+        typeof endOptions.cachedTokens === "number" && Number.isFinite(endOptions.cachedTokens);
+      const hasCacheWrite =
+        typeof endOptions.cacheWriteTokens === "number" &&
+        Number.isFinite(endOptions.cacheWriteTokens);
+      if (hasInput) {
+        // Anthropic reports uncached input_tokens separately from cache_read/cache_creation;
+        // OTel GenAI semconv defines gen_ai.usage.input_tokens as total input tokens.
+        const totalInput =
+          options.providerName === "anthropic"
+            ? endOptions.inputTokens! +
+              (hasCacheRead ? endOptions.cachedTokens! : 0) +
+              (hasCacheWrite ? endOptions.cacheWriteTokens! : 0)
+            : endOptions.inputTokens!;
+        attrs.push(toOtlpAttribute("gen_ai.usage.input_tokens", totalInput));
       }
       if (typeof endOptions.outputTokens === "number" && Number.isFinite(endOptions.outputTokens)) {
         attrs.push(toOtlpAttribute("gen_ai.usage.output_tokens", endOptions.outputTokens));
       }
-      if (typeof endOptions.cachedTokens === "number" && Number.isFinite(endOptions.cachedTokens)) {
+      if (hasCacheRead) {
         attrs.push(
-          toOtlpAttribute("gen_ai.usage.cache_read.input_tokens", endOptions.cachedTokens)
+          toOtlpAttribute("gen_ai.usage.cache_read.input_tokens", endOptions.cachedTokens!)
+        );
+      }
+      if (hasCacheWrite) {
+        attrs.push(
+          toOtlpAttribute("gen_ai.usage.cache_write.input_tokens", endOptions.cacheWriteTokens!)
+        );
+      }
+      if (
+        typeof endOptions.reasoningTokens === "number" &&
+        Number.isFinite(endOptions.reasoningTokens)
+      ) {
+        attrs.push(
+          toOtlpAttribute("gen_ai.usage.reasoning.output_tokens", endOptions.reasoningTokens)
         );
       }
       if (endOptions.finishReason) {

@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { redactSecretsString } from "./logger.js";
+import { scrubTelemetryValue } from "./secretScrubber.js";
+import { trackPendingTelemetry } from "./serverlessFlush.js";
 
 export interface ParsedSentryDsn {
   envelopeUrl: string;
@@ -66,7 +68,7 @@ export function buildSentryEnvelope(
       ? redactSecretsString(err.stack).slice(0, 4_000)
       : undefined;
 
-  const eventPayload = {
+  const eventPayload = scrubTelemetryValue({
     event_id: eventId,
     timestamp: nowIso,
     level: "error",
@@ -100,7 +102,7 @@ export function buildSentryEnvelope(
       ...(context.url ? { url: context.url } : {}),
       ...(safeStack ? { stack: safeStack } : {}),
     },
-  };
+  });
 
   const envelopeHeader = JSON.stringify({
     event_id: eventId,
@@ -125,7 +127,7 @@ export function reportServerError(
   if (!parsed) return null;
   const { eventId, body, authHeader } = buildSentryEnvelope(err, parsed, context);
   const doFetch = options?.fetchImpl ?? fetch;
-  void doFetch(parsed.envelopeUrl, {
+  const pending = doFetch(parsed.envelopeUrl, {
     method: "POST",
     headers: {
       "Content-Type": "application/x-sentry-envelope",
@@ -136,5 +138,6 @@ export function reportServerError(
   }).catch(() => {
     // Error reporting must never crash or block request handling.
   });
+  trackPendingTelemetry(pending);
   return eventId;
 }

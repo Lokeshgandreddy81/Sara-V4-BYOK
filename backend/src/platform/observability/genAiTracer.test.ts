@@ -18,6 +18,7 @@ test("genAiTracer emits W3C trace/span IDs and OTel gen_ai.* semantic convention
       operationName: "chat_stream",
       providerName: "anthropic",
       requestModel: "claude-sonnet-5-5",
+      conversationId: "conv-42",
     });
 
     assert.match(span.traceId, /^[0-9a-f]{32}$/);
@@ -28,6 +29,8 @@ test("genAiTracer emits W3C trace/span IDs and OTel gen_ai.* semantic convention
       inputTokens: 1200,
       outputTokens: 340,
       cachedTokens: 900,
+      cacheWriteTokens: 300,
+      reasoningTokens: 150,
       finishReason: "END_TURN",
     });
 
@@ -40,9 +43,12 @@ test("genAiTracer emits W3C trace/span IDs and OTel gen_ai.* semantic convention
     assert.deepEqual(byKey.get("gen_ai.operation.name"), { stringValue: "chat_stream" });
     assert.deepEqual(byKey.get("gen_ai.provider.name"), { stringValue: "anthropic" });
     assert.deepEqual(byKey.get("gen_ai.request.model"), { stringValue: "claude-sonnet-5-5" });
-    assert.deepEqual(byKey.get("gen_ai.usage.input_tokens"), { intValue: "1200" });
+    assert.deepEqual(byKey.get("gen_ai.conversation.id"), { stringValue: "conv-42" });
+    assert.deepEqual(byKey.get("gen_ai.usage.input_tokens"), { intValue: "2400" });
     assert.deepEqual(byKey.get("gen_ai.usage.output_tokens"), { intValue: "340" });
     assert.deepEqual(byKey.get("gen_ai.usage.cache_read.input_tokens"), { intValue: "900" });
+    assert.deepEqual(byKey.get("gen_ai.usage.cache_write.input_tokens"), { intValue: "300" });
+    assert.deepEqual(byKey.get("gen_ai.usage.reasoning.output_tokens"), { intValue: "150" });
     assert.deepEqual(byKey.get("gen_ai.response.finish_reasons"), { stringValue: "END_TURN" });
   } finally {
     setGenAiSpanSinkForTests(null);
