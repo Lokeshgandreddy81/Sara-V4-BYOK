@@ -73,3 +73,47 @@ Full protocols, escalation rules, Sara update guidelines, and copy-ready templat
 ## Rule 11 — Verification & Bounded Rework (added Phase 1, 2026-11-22)
 
 11. **Rework:** An independent Verifier evaluates completed work against the Definition of Done and invariants, classifying findings as **BLOCKING** (breaks DoD, fails required gates, violates invariants/security, or regresses behavior) vs. **NON-BLOCKING** (style or follow-up polish). After a Verifier `FAIL`, fix **only BLOCKING defects**, in **at most 2 rework rounds**. Do not add new rules or invariants during rework. Log all non-blocking findings under `Known Issues` in `specs/<feature>/README.md`. If Round 2 still fails, stop rework and escalate to the Coordinator (and Sara if scope or timeline is affected).
+
+---
+
+## Rule 12 — Brutal Audit Gate: Evidence Before Action (added 2026-12-20)
+
+12. **No Brutal Audit, No Code:** Sara does not ship vibe-driven features, speculative rewrites, or Not-Invented-Here subsystems. Every non-trivial improvement, architectural change, or new capability must survive an adversarial, web-grounded Deep Research audit against real shipped SOTA products and primary engineering sources **before** implementation begins.
+
+- **Audit-Gated (Mandatory Deep Research + Triage before any code):**
+  - Any new user-facing feature, agent capability, workflow, or subsystem.
+  - Any architectural, database/schema, infra, deployment, streaming, or state-management change.
+  - Any security, auth, encryption, sandbox, or MCP/connector protocol change.
+  - Any new external dependency, provider/SDK adoption, or major UX/layout redesign.
+  - Any "improve / upgrade / modernize X" initiative.
+- **Fast Path (Explicitly Exempt — do not stall or fabricate audits):**
+  - Confirmed bug fixes, regressions, and production security hotfixes.
+  - Test additions, lint/typecheck fixes, copy/theme polish, and scoped refactors strictly inside an existing approved pattern.
+  - Atomic subtasks (`T1`, `T2`, ...) already governed by an approved epic/wave audit.
+- **Mandatory Artifact & Anti-Bloat Triage:**
+  - Save the raw brutal audit report under `docs/audits/YYYY-MM-DD-<topic>.md` (or `specs/<feature>/audit.md`), citing real shipped competitors, primary docs/RFCs, and concrete failure modes.
+  - **Never blindly implement Deep Research recommendations.** Before planning tasks, triage every finding in `specs/<feature>/choices.md` into one of three verdicts backed by external SOTA **and/or** internal proof (prod logs, evals, latency/cost data, or user feedback):
+    - **`ACT NOW (P0/P1)`** — Closes a real security hole, correctness/scaling cliff, or high-impact product gap at Sara's current stage.
+    - **`SCALE-GATED (DEFER)`** — Valid pattern, explicitly parked behind a measurable trigger (e.g., `>2,000 active users` or multi-replica deployment).
+    - **`REJECT / KILL`** — Enterprise hype or feature sprawl that adds maintenance burden without moving reliability or retention.
+- **Enforcement (Hard Stop):**
+  - Every audit-gated spec (`specs/<feature>/README.md`) must link to its audit file and cite the exact finding IDs it resolves.
+  - One brutal audit governs an entire epic/wave; do not re-run full audits for every atomic subtask unless scope or external SOTA materially shifts.
+  - Any PR, spec, or agent proposal for an audit-gated change that skips the audit or triage is an automatic **BLOCKING** rejection—no code review, no merge, no exceptions.
+
+---
+
+## Rule 13 — Core Wedge Focus & Non-Core Feature Freeze (added 2026-12-20)
+
+13. **Defend the 10x Wedge; Freeze Sprawl:** Per [2026-12-20-sara-v4-brutal-audit.md](docs/audits/2026-12-20-sara-v4-brutal-audit.md), Sara V4's existential strategic risk is feature sprawl across a dozen overlapping surfaces for ~400 users. All engineering effort must concentrate on Sara's defensible **Core Wedge**:
+   - **BYOK Multi-Provider Workspace** (prompt caching, OTel `gen_ai.*` observability, envelope-encrypted vault, enforced CSP & sandboxed artifacts)
+   - **Source-Grounded Study & Hybrid RAG** (`chapter_engine`, `pgvector` HNSW + Postgres FTS RRF, project knowledge grounding)
+   - **Active Learning Engine** (LearnHarness + FSRS-6 spaced repetition)
+
+- **Frozen Surfaces (Maintenance-Only — Zero New Features, UI Entrypoints, or Dependencies):**
+  - `Receipts` scanner (`backend/src/domains/receipts/`)
+  - `Skills Marketplace` / community catalog expansion
+  - `Custom Workflows` builder
+  - Niche visualizers (`abcjs`, `smiles-drawer`)
+  - New slash commands outside the core study/chat set
+- **Policy:** Keep existing backend routes and user data intact so active users never experience data loss, but reject any new feature PRs, prompt additions, or dependencies targeting frozen surfaces unless a founder explicitly lifts the freeze with retention metrics in `specs/<feature>/choices.md`.
