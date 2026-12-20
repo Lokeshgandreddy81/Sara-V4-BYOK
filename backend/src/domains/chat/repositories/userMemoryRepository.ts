@@ -4,6 +4,7 @@ import {
   asDatabaseClient,
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
+import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 
 export const MEMORY_CATEGORIES = ["preference", "fact", "project", "workflow", "general"] as const;
 
@@ -1037,11 +1038,40 @@ export class UserMemoryRepository {
     options: {
       projectId?: string;
       excludeConversationId?: string;
+      queryEmbedding?: readonly number[];
       limit?: number;
     } = {}
   ): Promise<KnowledgeSearchHit[]> {
     const limit = Math.max(1, Math.min(20, options.limit ?? 8));
     const candidates: Bm25Candidate<Omit<KnowledgeSearchHit, "score">>[] = [];
+
+    // 0. Pre-indexed pgvector / hybrid document chunks (avoids scanning raw project JSON blobs)
+    let indexedProjectIds = new Set<string>();
+    let indexedChunkHits: KnowledgeSearchHit[] = [];
+    try {
+      const chunkRepo = new DocumentChunkRepository(this.db);
+      indexedProjectIds = await chunkRepo.listIndexedProjectIds(userId);
+      if (indexedProjectIds.size > 0) {
+        const chunkHits = await chunkRepo.searchHybrid(userId, query, {
+          ...(options.projectId ? { projectId: options.projectId } : {}),
+          ...(options.queryEmbedding ? { queryEmbedding: options.queryEmbedding } : {}),
+          limit,
+        });
+        indexedChunkHits = chunkHits.map((hit) => ({
+          sourceType: "project_file" as const,
+          sourceId: `${hit.documentId}#${hit.chunkIndex + 1}`,
+          title: hit.headingPath ? `${hit.documentTitle} — ${hit.headingPath}` : hit.documentTitle,
+          snippet: hit.snippet,
+          score: hit.score,
+          bm25Score: hit.lexicalScore,
+          semanticScore: hit.semanticScore,
+          updatedAt: hit.updatedAt,
+          ...(hit.projectId ? { projectId: hit.projectId } : {}),
+        }));
+      }
+    } catch {
+      // Graceful fallback to raw project_snapshots scan if document_chunks is not yet migrated.
+    }
 
     // 1. Persistent memories
     const memories = await this.list(userId, MAX_MEMORIES_PER_USER);
@@ -1110,7 +1140,7 @@ export class UserMemoryRepository {
             recency: updatedAt,
           });
         }
-        if (Array.isArray(parsed.files)) {
+        if (!indexedProjectIds.has(row.project_id) && Array.isArray(parsed.files)) {
           for (const file of parsed.files) {
             const fileName = typeof file?.name === "string" ? file.name : "untitled";
             const fileContent = typeof file?.content === "string" ? file.content : "";
@@ -1190,7 +1220,7 @@ export class UserMemoryRepository {
       });
     }
 
-    return rankHybridRrf(query, candidates, limit).map(
+    const inMemoryHits = rankHybridRrf(query, candidates, limit).map(
       ({ item, score, bm25Score, semanticScore }) => ({
         ...item,
         score,
@@ -1198,6 +1228,16 @@ export class UserMemoryRepository {
         semanticScore,
       })
     );
+    if (indexedChunkHits.length === 0) return inMemoryHits;
+    const merged = [...indexedChunkHits, ...inMemoryHits];
+    merged.sort(
+      (a, b) =>
+        b.score - a.score ||
+        (b.semanticScore ?? 0) - (a.semanticScore ?? 0) ||
+        (b.bm25Score ?? 0) - (a.bm25Score ?? 0) ||
+        b.updatedAt - a.updatedAt
+    );
+    return merged.slice(0, limit);
   }
 
   async findConflicts(userId: string): Promise<MemoryConflictPair[]> {

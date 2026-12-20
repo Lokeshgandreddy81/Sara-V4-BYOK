@@ -8,15 +8,81 @@ import {
   asDatabaseClient,
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
+import {
+  chunkDocumentContent,
+  DocumentChunkRepository,
+} from "../../../platform/rag/documentChunkRepository.js";
+import { logEvent } from "../../../platform/observability/logger.js";
+
+export type ProjectChunkEmbedder = (
+  userId: string,
+  texts: readonly string[]
+) => Promise<{ model: string; vectors: number[][] } | null>;
 
 export class ProjectRepository {
   private readonly db: DatabaseClient;
+  private readonly chunks: DocumentChunkRepository;
 
   constructor(
     db?: DatabaseClient | BetterSqliteDatabase,
-    private readonly skillAssignments?: ProjectSkillAssignmentPruner
+    private readonly skillAssignments?: ProjectSkillAssignmentPruner,
+    private readonly embedder?: ProjectChunkEmbedder
   ) {
     this.db = asDatabaseClient(db);
+    this.chunks = new DocumentChunkRepository(this.db);
+  }
+
+  private async syncProjectChunks(
+    userId: string,
+    projects: readonly ProjectSnapshot[],
+    pruneRemoved: boolean
+  ): Promise<void> {
+    try {
+      const retainedDocIds: string[] = [];
+      for (const project of projects) {
+        const files = project.files ?? [];
+        for (const file of files) {
+          const content = file.content?.trim();
+          if (!content) continue;
+          const documentId = `project:${project.id}:file:${file.id}`;
+          retainedDocIds.push(documentId);
+          const rawChunks = chunkDocumentContent(content);
+          let embedded: { model: string; vectors: number[][] } | null = null;
+          if (this.embedder && rawChunks.length > 0) {
+            try {
+              embedded = await this.embedder(
+                userId,
+                rawChunks.map((c) => `${project.name} / ${file.name}\n${c.headingPath ?? ""}\n${c.content}`)
+              );
+            } catch {
+              embedded = null;
+            }
+          }
+          const enrichedChunks = rawChunks.map((chunk, idx) => {
+            const vector = embedded?.vectors[idx];
+            return {
+              ...chunk,
+              ...(vector && embedded
+                ? { embedding: vector, embeddingModel: embedded.model }
+                : {}),
+            };
+          });
+          await this.chunks.upsertDocumentChunks(userId, {
+            documentId,
+            documentTitle: `${project.name} / ${file.name}`,
+            projectId: project.id,
+            chunks: enrichedChunks,
+          });
+        }
+      }
+      if (pruneRemoved) {
+        await this.chunks.pruneProjectDocuments(userId, retainedDocIds);
+      }
+    } catch (error) {
+      logEvent("WARN project chunk indexing failed", {
+        error: error instanceof Error ? error.message : "UnknownError",
+      });
+    }
   }
 
   async list(userId: string): Promise<ProjectSnapshot[]> {
@@ -47,6 +113,8 @@ export class ProjectRepository {
         );
       }
     })();
+
+    await this.syncProjectChunks(userId, request.projects, true);
     return this.list(userId);
   }
 
@@ -54,7 +122,7 @@ export class ProjectRepository {
     userId: string,
     request: ImportProjectsRequest
   ): Promise<{ imported: number; skipped: number }> {
-    let imported = 0;
+    const newlyImported: ProjectSnapshot[] = [];
     await this.db.transaction(async (tx) => {
       for (const project of request.projects) {
         const result = await tx.run(
@@ -62,10 +130,16 @@ export class ProjectRepository {
            VALUES (?, ?, ?, ?) ON CONFLICT(user_id, project_id) DO NOTHING`,
           [userId, project.id, JSON.stringify(project), project.updatedAt]
         );
-        imported += Number(result.changes > 0);
+        if (result.changes > 0) {
+          newlyImported.push(project);
+        }
       }
     })();
-    return { imported, skipped: request.projects.length - imported };
+
+    if (newlyImported.length > 0) {
+      await this.syncProjectChunks(userId, newlyImported, false);
+    }
+    return { imported: newlyImported.length, skipped: request.projects.length - newlyImported.length };
   }
 }
 
