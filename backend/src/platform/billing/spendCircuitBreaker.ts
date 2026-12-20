@@ -240,7 +240,9 @@ export class SpendCircuitBreaker {
 
   /**
    * Serverless-safe persistent spend reservation backed by Postgres/SQLite.
-   * Hydrates latest IST window spend from DB before checking caps, then persists.
+   * On Postgres, invokes the atomic `FOR UPDATE` RPC `public.check_and_reserve_spend_paise(...)`
+   * (compatible with `TIMESTAMPTZ` `updated_at` and Supavisor transaction pooling).
+   * On SQLite, hydrates the latest IST window spend before checking caps and persists.
    */
   async checkAndReservePersistent(
     params: {
@@ -249,11 +251,43 @@ export class SpendCircuitBreaker {
       runSpentPaise?: number;
       nowMs?: number;
     },
-    db?: DatabaseClient
+    db?: DatabaseClient,
+    driverOverride?: "postgres" | "sqlite"
   ): Promise<SpendReservationResult> {
     const nowMs = params.nowMs ?? Date.now();
+    const estimated = Math.max(0, Math.ceil(params.estimatedPaise));
+    const runSpent = Math.max(0, Math.trunc(params.runSpentPaise ?? 0));
+    const { monthKey, dayKey } = getIstWindowKeys(nowMs);
+    const driver = driverOverride ?? getDatabaseDriverName();
+
     try {
       const client = db ?? getDatabaseClient();
+
+      if (driver === "postgres") {
+        const rpcRow = await client.get<{
+          allowed: boolean;
+          reason: SpendReservationReason;
+          remaining_daily_paise: number | string;
+          remaining_monthly_paise: number | string;
+          remaining_run_paise: number | string;
+        }>(
+          `SELECT allowed, reason, remaining_daily_paise, remaining_monthly_paise, remaining_run_paise
+           FROM public.check_and_reserve_spend_paise(?, ?, ?, ?, ?)`,
+          [params.userId, estimated, runSpent, monthKey, dayKey]
+        );
+        if (rpcRow) {
+          const allowed = Boolean(rpcRow.allowed);
+          return {
+            allowed,
+            reason: rpcRow.reason,
+            reservedPaise: allowed ? estimated : 0,
+            remainingDailyPaise: Math.max(0, Number(rpcRow.remaining_daily_paise)),
+            remainingMonthlyPaise: Math.max(0, Number(rpcRow.remaining_monthly_paise)),
+            remainingRunPaise: Math.max(0, Number(rpcRow.remaining_run_paise)),
+          };
+        }
+      }
+
       await this.ensureSqliteTable(client);
       const row = await client.get<{
         monthly_cap_paise: number | string;
@@ -272,7 +306,6 @@ export class SpendCircuitBreaker {
         [params.userId]
       );
       if (row) {
-        const { monthKey, dayKey } = getIstWindowKeys(nowMs);
         this.store.set(params.userId, {
           userId: params.userId,
           monthlyCapPaise: Number(row.monthly_cap_paise),
@@ -284,7 +317,9 @@ export class SpendCircuitBreaker {
             row.day_window_key === dayKey ? Number(row.current_day_spend_paise) : 0,
           monthWindowKey: monthKey,
           dayWindowKey: dayKey,
-          betaSwarmEnabled: Boolean(Number(row.beta_swarm_enabled ?? 0) || row.beta_swarm_enabled === true),
+          betaSwarmEnabled: Boolean(
+            Number(row.beta_swarm_enabled ?? 0) || row.beta_swarm_enabled === true
+          ),
         });
       }
 
@@ -316,13 +351,15 @@ export class SpendCircuitBreaker {
             latest.currentDaySpendPaise,
             latest.monthWindowKey,
             latest.dayWindowKey,
-            getDatabaseDriverName() === "postgres" ? latest.betaSwarmEnabled : latest.betaSwarmEnabled ? 1 : 0,
+            latest.betaSwarmEnabled ? 1 : 0,
             nowMs,
           ]
         );
       }
       return result;
-    } catch {
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      process.emitWarning(`SpendCircuitBreaker DB fallback (${driver}): ${msg}`);
       return this.checkAndReserve({ ...params, nowMs });
     }
   }

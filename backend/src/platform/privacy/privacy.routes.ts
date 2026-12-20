@@ -224,7 +224,26 @@ privacyRouter.post("/erasure", async (req, res, next) => {
 
     const deletedCounts: Record<string, number> = {};
     const db = getDatabaseClient();
-    const tablesToPurge = ["provider_credentials", "conversations", "document_chunks", "dpdp_nominees", "user_spend_limits"];
+    const tablesToPurge = [
+      "provider_credentials",
+      "conversations",
+      "document_chunks",
+      "dpdp_nominees",
+      "user_spend_limits",
+      "user_profiles",
+      "user_chat_preferences",
+      "conversation_notes",
+      "flashcards_sessions",
+      "teaching_practice_sessions",
+      "coding_challenge_sessions",
+      "user_memories",
+      "user_memory_settings",
+      "user_memory_trash",
+      "usage_events",
+      "user_spend_budgets",
+      "user_custom_workflows",
+      "workflow_runs",
+    ];
     for (const table of tablesToPurge) {
       try {
         const result = await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).run(userId);

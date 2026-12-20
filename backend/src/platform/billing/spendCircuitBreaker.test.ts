@@ -80,3 +80,44 @@ test("SpendCircuitBreaker enforces per-run, daily, and monthly ceilings and roll
 
   assert.notEqual(getIstWindowKeys(day1).dayKey, getIstWindowKeys(day2).dayKey);
 });
+
+test("SpendCircuitBreaker.checkAndReservePersistent calls atomic Postgres RPC when driver is postgres", async () => {
+  const breaker = new SpendCircuitBreaker();
+  const calls: Array<{ sql: string; params: readonly unknown[] | undefined }> = [];
+  const mockDb = {
+    get: async <Row extends object>(sql: string, params?: readonly unknown[]) => {
+      calls.push({ sql, params });
+      return {
+        allowed: true,
+        reason: "OK",
+        remaining_daily_paise: "14500",
+        remaining_monthly_paise: "49500",
+        remaining_run_paise: "4500",
+      } as unknown as Row;
+    },
+    run: async () => ({ changes: 0 }),
+    all: async () => [],
+    prepare: () => {
+      throw new Error("not used");
+    },
+    exec: async () => undefined,
+    transaction: async <T>(fn: () => Promise<T>) => fn(),
+  };
+
+  const day1 = Date.UTC(2026, 11, 20, 6, 0, 0);
+  const res = await breaker.checkAndReservePersistent(
+    { userId: "pg-user-1", estimatedPaise: 500, runSpentPaise: 0, nowMs: day1 },
+    mockDb as unknown as import("../database/databaseClient.js").DatabaseClient,
+    "postgres"
+  );
+
+  assert.equal(res.allowed, true);
+  assert.equal(res.reason, "OK");
+  assert.equal(res.reservedPaise, 500);
+  assert.equal(res.remainingDailyPaise, 14500);
+  assert.equal(res.remainingMonthlyPaise, 49500);
+  assert.equal(res.remainingRunPaise, 4500);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0]!.sql, /check_and_reserve_spend_paise/);
+  assert.deepEqual(calls[0]!.params, ["pg-user-1", 500, 0, "2026-12", "2026-12-20"]);
+});
