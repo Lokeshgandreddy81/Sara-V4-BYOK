@@ -1,5 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
+import {
+  isPiiRedactionHeaderEnabled,
+  redactChatMessagesForProvider,
+} from "../../../platform/privacy/chatPiiMiddleware.js";
 import type {
   ApplySubagentPatchRequest,
   BranchSubagentRequest,
@@ -762,6 +766,22 @@ export async function handleChatStream(
   const startTime = Date.now();
   const identity = getRequestIdentity(req);
   let payload = req.body as ChatRequest;
+  if (
+    isPiiRedactionHeaderEnabled(readHeaderValue(req, "x-sara-redact-pii")) &&
+    Array.isArray(payload.messages) &&
+    payload.messages.length > 0
+  ) {
+    const redacted = redactChatMessagesForProvider(payload.messages);
+    payload = { ...payload, messages: redacted.messages };
+    if (redacted.summary.totalRedacted > 0) {
+      res.setHeader("X-Sara-Pii-Redacted-Count", String(redacted.summary.totalRedacted));
+      logEvent("INFO /api/chat/stream pre_byok_pii_redacted", {
+        requestId: req.id,
+        totalRedacted: redacted.summary.totalRedacted,
+        counts: redacted.summary.counts,
+      });
+    }
+  }
   const modelId = payload.model;
   if (payload.images?.length && !modelSupportsInput(modelId, "image")) {
     res.status(400).json({

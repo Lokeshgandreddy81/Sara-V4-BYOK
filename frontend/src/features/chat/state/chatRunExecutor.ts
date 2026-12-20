@@ -1,4 +1,7 @@
-import { getProviderChatRequestConfig } from "../../customize/publicApi";
+import {
+  getProviderChatRequestConfig,
+  loadPrivacyPreferences,
+} from "../../customize/publicApi";
 import {
   authenticatedChatFetch,
   consumeChatStream,
@@ -1433,6 +1436,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       "X-Sara-Permission-Mode",
       isGoalDirective ? "auto" : (request.sandboxPolicy ?? "ask")
     );
+    if (loadPrivacyPreferences().redactPiiBeforeProvider) {
+      requestHeaders.set("X-Sara-Redact-Pii", "1");
+    }
     const requestInit = {
       method: "POST",
       headers: requestHeaders,

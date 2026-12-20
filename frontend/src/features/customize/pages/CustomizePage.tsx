@@ -32,6 +32,7 @@ import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
 import { MemoryManagerPanel } from "../components/MemoryManagerPanel";
+import { PrivacyDpdpPanel } from "../components/PrivacyDpdpPanel";
 import { UsageBudgetPanel } from "../components/UsageBudgetPanel";
 import { ProviderSignInRow } from "../components/ProviderSignIn";
 import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
@@ -2017,11 +2018,14 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onSignIn={() => void signIn()}
           />
         ) : activeCategory === "Memory" ? (
-          <MemoryManagerPanel
-            userId={userId}
-            searchQuery={searchQuery}
-            onSignIn={() => void signIn()}
-          />
+          <>
+            <PrivacyDpdpPanel />
+            <MemoryManagerPanel
+              userId={userId}
+              searchQuery={searchQuery}
+              onSignIn={() => void signIn()}
+            />
+          </>
         ) : activeCategory === "Usage" ? (
           <UsageBudgetPanel
             userId={userId}

@@ -15,3 +15,8 @@ export { fetchConnectors } from "./services/connectorStore";
 export { CatalogLogo } from "./components/CatalogLogo";
 export { DirectoryToolbar } from "./components/DirectoryToolbar";
 export { ConnectorCard, CONNECTOR_CARD_RETURN_KEY } from "./components/ConnectorCard";
+export {
+  loadPrivacyPreferences,
+  savePrivacyPreferences,
+  type PrivacyPreferences,
+} from "./services/privacyPreferences";
