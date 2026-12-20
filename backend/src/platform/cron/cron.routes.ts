@@ -66,10 +66,18 @@ export async function handleScheduledTasksCron(_req: Request, res: Response): Pr
     executedCount += 1;
   }
 
+  const durationMs = Date.now() - startTime;
+  logEvent("Cron scheduled-tasks tick completed", {
+    tasksProcessed: executedCount,
+    durationMs,
+    maxTasks,
+  });
+
   res.status(200).json({
     status: "ok",
     tasksProcessed: executedCount,
     executed: executedCount > 0,
+    durationMs,
     timestamp: new Date().toISOString(),
   });
 }

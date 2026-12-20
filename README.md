@@ -65,7 +65,7 @@ For a self-hosted containerized stack:
 
 1. Copy `.env.example` to `.env` on a fresh checkout.
 2. Fill `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from your Supabase project's **Settings → API Keys**.
-3. Generate the BYOK encryption key and set it as `BYOK_ENCRYPTION_KEY` in `.env` (keep this key stable and backed up; losing or rotating it makes saved provider credentials unreadable):
+3. Generate the BYOK encryption key and set it as `BYOK_ENCRYPTION_KEY` in `.env` (keep this key backed up; to rotate with zero downtime, move the previous key into `BYOK_FALLBACK_ENCRYPTION_KEYS`, set the new `BYOK_ENCRYPTION_KEY`, and re-encrypt records under the v2 envelope):
 
 ```bash
 openssl rand -base64 32

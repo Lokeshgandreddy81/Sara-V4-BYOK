@@ -1,4 +1,5 @@
 import { toPortableToolSchema } from "./toolSchema.js";
+import { planAnthropicCacheBreakpoints } from "./promptCachePlanner.js";
 import { getModelMeta, PROVIDER_CATALOG, resolveLiveModelId } from "@charan-interiors/contracts";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
@@ -188,30 +189,37 @@ export function createAnthropicSwarmToolTurnAdapter(
   const modelMaxTokens =
     getModelMeta(resolveLiveModelId(llmParams.modelId)).maxOutputTokens ?? 8192;
 
-  const buildRequest = (params: SwarmToolTurnParams, stream: boolean) => ({
-    url: `${credentials.baseUrl.replace(/\/+$/, "")}/messages`,
-    init: {
-      method: "POST",
-      signal: params.signal,
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": credentials.apiKey.replace(/[^\x21-\x7E]/g, ""),
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: credentials.upstreamModelId,
-        max_tokens: Math.min(modelMaxTokens, params.maxOutputTokens ?? modelMaxTokens),
-        system: params.systemPrompt,
-        messages: toAnthropicMessages(params.messages),
-        tools: params.tools.map((tool) => ({
-          name: tool.name,
-          description: tool.description,
-          input_schema: toPortableToolSchema(tool.inputSchema),
-        })),
-        ...(stream ? { stream: true } : {}),
-      }),
-    } satisfies RequestInit,
-  });
+  const buildRequest = (params: SwarmToolTurnParams, stream: boolean) => {
+    const planned = planAnthropicCacheBreakpoints({
+      system: params.systemPrompt,
+      messages: toAnthropicMessages(params.messages),
+      tools: params.tools.map((tool) => ({
+        name: tool.name,
+        description: tool.description,
+        input_schema: toPortableToolSchema(tool.inputSchema),
+      })),
+    });
+    return {
+      url: `${credentials.baseUrl.replace(/\/+$/, "")}/messages`,
+      init: {
+        method: "POST",
+        signal: params.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": credentials.apiKey.replace(/[^\x21-\x7E]/g, ""),
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: credentials.upstreamModelId,
+          max_tokens: Math.min(modelMaxTokens, params.maxOutputTokens ?? modelMaxTokens),
+          system: planned.system,
+          messages: planned.messages,
+          tools: planned.tools ?? [],
+          ...(stream ? { stream: true } : {}),
+        }),
+      } satisfies RequestInit,
+    };
+  };
 
   const assertOkResponse = async (response: Response) => {
     if (!response.ok) {

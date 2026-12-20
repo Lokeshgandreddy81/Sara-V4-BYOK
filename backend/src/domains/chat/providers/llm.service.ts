@@ -16,6 +16,8 @@ import {
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { AppError } from "../../../platform/errors/errors.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
+import { startGenAiSpan } from "../../../platform/observability/genAiTracer.js";
+import { planAnthropicCacheBreakpoints } from "./promptCachePlanner.js";
 
 export interface LlmGenerateParams {
   modelId: string;
@@ -621,6 +623,13 @@ export async function generateMultiProviderChatStream(
     providerFinishReason ??= "STREAM_INTERRUPTED";
   };
 
+  const genAiSpan = startGenAiSpan({
+    operationName: "chat_stream",
+    providerName: provider,
+    requestModel: upstreamModelId,
+  });
+
+  try {
   if (usesGeminiApi(provider)) {
     const contents = buildGeminiContents(params.messages, allImages);
     const ai = new GoogleGenAI({
@@ -807,6 +816,10 @@ export async function generateMultiProviderChatStream(
       reader.releaseLock();
     }
   } else if (provider === "anthropic") {
+    const plannedAnthropic = planAnthropicCacheBreakpoints({
+      system: params.systemInstruction,
+      messages: buildAnthropicMessages(params.messages, allImages),
+    });
     const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/messages`, {
       method: "POST",
       ...(params.signal ? { signal: params.signal } : {}),
@@ -820,8 +833,8 @@ export async function generateMultiProviderChatStream(
         max_tokens: maxTokens,
         ...(supportsNativeEffort ? { output_config: { effort: effectiveEffort } } : {}),
         stream: true,
-        system: params.systemInstruction,
-        messages: buildAnthropicMessages(params.messages, allImages),
+        system: plannedAnthropic.system,
+        messages: plannedAnthropic.messages,
       }),
     });
     try {
@@ -1057,15 +1070,25 @@ export async function generateMultiProviderChatStream(
     }
     throw new Error(`EMPTY_PROVIDER_RESPONSE:${provider}:The selected provider returned no text.`);
   }
+  const finishReason = providerFinishReason ?? googleFinishReason;
+  genAiSpan.end({
+    responseModel: modelUsed,
+    ...(usage?.inputTokens !== undefined ? { inputTokens: usage.inputTokens } : {}),
+    ...(usage?.outputTokens !== undefined ? { outputTokens: usage.outputTokens } : {}),
+    ...(usage?.cachedTokens !== undefined ? { cachedTokens: usage.cachedTokens } : {}),
+    ...(finishReason ? { finishReason } : {}),
+  });
   return {
     text,
     modelUsed,
     providerUsed: provider,
     ...(usage ? { usage } : {}),
-    ...(providerFinishReason || googleFinishReason
-      ? { finishReason: providerFinishReason ?? googleFinishReason }
-      : {}),
+    ...(finishReason ? { finishReason } : {}),
   };
+  } catch (error) {
+    genAiSpan.end({ error });
+    throw error;
+  }
 }
 
 function parseIpv4(ip: string): [number, number, number, number] | null {
@@ -1800,6 +1823,10 @@ async function callAnthropic(params: {
   const images = params.images || [];
   const cleanApiKey = params.apiKey.replace(/[^\x21-\x7E]/g, "");
   const endpoint = `${params.baseUrl.replace(/\/+$/, "")}/messages`;
+  const plannedAnthropic = planAnthropicCacheBreakpoints({
+    system: params.systemInstruction,
+    messages: buildAnthropicMessages(params.messages, images),
+  });
   const response = await fetchProvider(endpoint, {
     method: "POST",
     ...(params.signal ? { signal: params.signal } : {}),
@@ -1824,8 +1851,8 @@ async function callAnthropic(params: {
             tool_choice: { type: "tool", name: "return_json" },
           }
         : {}),
-      system: params.systemInstruction,
-      messages: buildAnthropicMessages(params.messages, images),
+      system: plannedAnthropic.system,
+      messages: plannedAnthropic.messages,
     }),
   });
 
@@ -2166,80 +2193,102 @@ export async function generateMultiProviderChat(
 
   logEvent(`Dispatching BYOK chat -> provider=${provider} model=${upstreamModelId}`);
 
-  if (provider === "anthropic") {
-    const generated = await callAnthropic({
+  const genAiSpan = startGenAiSpan({
+    operationName: "chat",
+    providerName: provider,
+    requestModel: upstreamModelId,
+  });
+
+  const finalizeResult = (result: LlmGenerateResult): LlmGenerateResult => {
+    genAiSpan.end({
+      responseModel: result.modelUsed,
+      ...(result.usage?.inputTokens !== undefined ? { inputTokens: result.usage.inputTokens } : {}),
+      ...(result.usage?.outputTokens !== undefined ? { outputTokens: result.usage.outputTokens } : {}),
+      ...(result.usage?.cachedTokens !== undefined ? { cachedTokens: result.usage.cachedTokens } : {}),
+      ...(result.finishReason ? { finishReason: result.finishReason } : {}),
+    });
+    return result;
+  };
+
+  try {
+    if (provider === "anthropic") {
+      const generated = await callAnthropic({
+        apiKey,
+        baseUrl,
+        model: upstreamModelId,
+        messages: params.messages,
+        systemInstruction: params.systemInstruction,
+        effort: effectiveEffort,
+        supportsNativeEffort,
+        maxTokens,
+        images: allImages,
+        signal: params.signal,
+        responseFormat: params.responseFormat,
+      });
+      return finalizeResult({
+        ...generated,
+        modelUsed: upstreamModelId,
+        providerUsed: provider,
+      });
+    }
+
+    if (provider === "amazon-bedrock") {
+      const generated = await callBedrockConverse({
+        apiKey,
+        baseUrl,
+        model: upstreamModelId,
+        messages: params.messages,
+        systemInstruction: params.systemInstruction,
+        maxTokens,
+        images: allImages,
+        signal: params.signal,
+      });
+      return finalizeResult({ ...generated, modelUsed: upstreamModelId, providerUsed: provider });
+    }
+
+    if (usesGeminiApi(provider)) {
+      const generated = await callGoogleGemini({
+        provider,
+        apiKey,
+        baseUrl,
+        model: upstreamModelId,
+        messages: params.messages,
+        systemInstruction: params.systemInstruction,
+        effort: effectiveEffort,
+        supportsNativeEffort,
+        maxTokens,
+        images: allImages,
+        signal: params.signal,
+        responseFormat: params.responseFormat,
+        allowLocalHttpForTests: params.allowLocalHttpForTests,
+      });
+      return finalizeResult({ ...generated, providerUsed: provider });
+    }
+
+    // OpenAI-compatible providers, including OpenRouter.
+    const generated = await callOpenAICompatible({
       apiKey,
       baseUrl,
       model: upstreamModelId,
+      modelId: effortModelId,
       messages: params.messages,
       systemInstruction: params.systemInstruction,
       effort: effectiveEffort,
-      supportsNativeEffort,
       maxTokens,
+      provider,
+      supportsNativeEffort,
       images: allImages,
       signal: params.signal,
       responseFormat: params.responseFormat,
     });
-    return {
+
+    return finalizeResult({
       ...generated,
       modelUsed: upstreamModelId,
       providerUsed: provider,
-    };
-  }
-
-  if (provider === "amazon-bedrock") {
-    const generated = await callBedrockConverse({
-      apiKey,
-      baseUrl,
-      model: upstreamModelId,
-      messages: params.messages,
-      systemInstruction: params.systemInstruction,
-      maxTokens,
-      images: allImages,
-      signal: params.signal,
     });
-    return { ...generated, modelUsed: upstreamModelId, providerUsed: provider };
+  } catch (error) {
+    genAiSpan.end({ error });
+    throw error;
   }
-
-  if (usesGeminiApi(provider)) {
-    const generated = await callGoogleGemini({
-      provider,
-      apiKey,
-      baseUrl,
-      model: upstreamModelId,
-      messages: params.messages,
-      systemInstruction: params.systemInstruction,
-      effort: effectiveEffort,
-      supportsNativeEffort,
-      maxTokens,
-      images: allImages,
-      signal: params.signal,
-      responseFormat: params.responseFormat,
-      allowLocalHttpForTests: params.allowLocalHttpForTests,
-    });
-    return { ...generated, providerUsed: provider };
-  }
-
-  // OpenAI-compatible providers, including OpenRouter.
-  const generated = await callOpenAICompatible({
-    apiKey,
-    baseUrl,
-    model: upstreamModelId,
-    modelId: effortModelId,
-    messages: params.messages,
-    systemInstruction: params.systemInstruction,
-    effort: effectiveEffort,
-    maxTokens,
-    provider,
-    supportsNativeEffort,
-    images: allImages,
-    signal: params.signal,
-    responseFormat: params.responseFormat,
-  });
-
-  return {
-    ...generated,
-    modelUsed: upstreamModelId,
-    providerUsed: provider,
-  };
 }

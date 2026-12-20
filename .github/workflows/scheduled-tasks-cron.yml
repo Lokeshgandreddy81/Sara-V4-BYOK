@@ -1,0 +1,29 @@
+name: Scheduled Tasks Sub-Daily Cron
+
+on:
+  schedule:
+    # Runs every 10 minutes so sub-daily schedules execute reliably on Vercel Hobby
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sara-scheduled-tasks-cron
+  cancel-in-progress: false
+
+jobs:
+  trigger-scheduled-tasks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger /api/cron/scheduled-tasks
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SARA_PRODUCTION_URL: ${{ vars.SARA_PRODUCTION_URL || 'https://www.tosara.in' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Skipping scheduled-tasks cron: CRON_SECRET repository secret is not configured."
+            exit 0
+          fi
+          curl -fsS --max-time 45 -X GET "${SARA_PRODUCTION_URL%/}/api/cron/scheduled-tasks" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "User-Agent: github-actions-cron/1.0"

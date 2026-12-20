@@ -122,6 +122,15 @@ To route your production domain (`tosara.in` and `www.tosara.in`) to Vercel:
 3. In Vercel: Add both `tosara.in` and `www.tosara.in`. Configure Vercel to redirect `tosara.in` to canonical `www.tosara.in`.
 4. Vercel automatically provisions and renews SSL certificates via Let's Encrypt once DNS records propagate.
 
+### 4.1 Cookie-Less Artifact Sandbox Domain (`tosara-sandbox.in` — Recommended Upgrade)
+
+`ArtifactPreviewPanel.tsx` currently isolates untrusted HTML/SVG artifacts inside an opaque-origin `<iframe sandbox="allow-scripts" referrerPolicy="no-referrer">` with an injected strict `<meta http-equiv="Content-Security-Policy">` (`connect-src 'none'; form-action 'none'; base-uri 'none'`). For full cross-origin process isolation matching Claude.ai (`*.claudeusercontent.com`), provision a separate eTLD+1 domain that never shares cookies or `localStorage` with `tosara.in`:
+
+1. Register a dedicated sandbox domain (e.g., `tosara-sandbox.in`) with **no** shared auth cookies.
+2. Point wildcard `*.tosara-sandbox.in` via `CNAME` to your artifact-frame host (e.g., Vercel or Cloudflare Workers) serving each artifact under a unique per-artifact subdomain (`<artifact-id>.tosara-sandbox.in`).
+3. Serve the sandbox host with `Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors https://www.tosara.in;`.
+4. Add `https://*.tosara-sandbox.in` to `frame-src` in `vercel.json` once provisioned.
+
 ---
 
 ## 5. Startup Sequence & Health Probes
@@ -233,6 +242,7 @@ jobs:
 - [ ] **Supabase Auth Redirect URLs Added**: Custom domain and Vercel preview domains whitelisted in Supabase Dashboard.
 - [ ] **GoDaddy DNS Records Propagated**: `CNAME` or `A` records verified with `dig` or `nslookup`.
 - [ ] **Health Check Responding**: `curl -f https://www.tosara.in/health` returns `{"status":"ok","database":"ok"}` with HTTP 200.
+- [ ] **Enforced CSP Active**: `curl -sI https://www.tosara.in/ | grep -i content-security-policy` returns enforced `Content-Security-Policy` (no `Report-Only`, no `'unsafe-eval'`, no `'unsafe-inline'` in `script-src`).
 - [ ] **Database Migrations Applied**: All migrations in `supabase/migrations/` executed against Supabase Postgres.
 
 ---
