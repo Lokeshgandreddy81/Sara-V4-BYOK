@@ -14,6 +14,8 @@ import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { AgentFocusHeader } from "./AgentFocusHeader";
 import { LiveBudgetPill } from "./LiveBudgetPill";
 import { SaveToMemoryModal } from "./SaveToMemoryModal";
+import { DueFlashcardsModal } from "./flashcards/DueFlashcardsModal";
+import { fetchDueFlashcards } from "../state/learningCardsApi";
 import {
   streamLocalChatCompletion,
   type LocalChatMessage,
@@ -2821,6 +2823,34 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const [linkedDocVersion, setLinkedDocVersion] = useState(0);
+  const [dueFlashcardsCount, setDueFlashcardsCount] = useState(0);
+  const [isDueFlashcardsOpen, setIsDueFlashcardsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!currentUserId) {
+      setDueFlashcardsCount(0);
+      return;
+    }
+    let cancelled = false;
+    const refreshDue = () => {
+      void fetchDueFlashcards(currentUserId)
+        .then((res) => {
+          if (!cancelled) setDueFlashcardsCount(res.totalDue);
+        })
+        .catch(() => {
+          // Quietly ignore transient network failures; pill stays hidden until loaded.
+        });
+    };
+    refreshDue();
+    const openDue = () => setIsDueFlashcardsOpen(true);
+    window.addEventListener("sara:flashcards-updated", refreshDue);
+    window.addEventListener("sara:open-due-flashcards", openDue);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("sara:flashcards-updated", refreshDue);
+      window.removeEventListener("sara:open-due-flashcards", openDue);
+    };
+  }, [currentUserId]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -5914,6 +5944,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           activeView={activeView}
           onSelectView={handleSelectView}
           onOpenCustomizeCategory={handleOpenCustomizeTab}
+          dueFlashcardsCount={dueFlashcardsCount}
+          onOpenDueFlashcards={() => setIsDueFlashcardsOpen(true)}
           remoteSearchResults={remoteSearchResults}
           isSearchingRemote={isSearchingRemote}
           onSearchQueryChange={setSidebarSearchQuery}
@@ -8099,6 +8131,26 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onQuickSwitcherToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         isShortcutsOpen={isShortcutsOpen}
         onCloseShortcuts={() => setIsShortcutsOpen(false)}
+      />
+
+      <DueFlashcardsModal
+        isOpen={isDueFlashcardsOpen}
+        userId={currentUserId}
+        onClose={() => setIsDueFlashcardsOpen(false)}
+        onOpenSourcePage={
+          activeLinkedDocument && !isTemporaryChat
+            ? (pageNumber, documentHash) => {
+                if (
+                  !documentHash ||
+                  normalizeChapterDocumentId(documentHash) ===
+                    normalizeChapterDocumentId(activeLinkedDocument.documentId)
+                ) {
+                  setPendingChapterPage({ pageNumber, requestId: Date.now() });
+                  handleSelectView("chapters");
+                }
+              }
+            : undefined
+        }
       />
 
       <SaveToMemoryModal

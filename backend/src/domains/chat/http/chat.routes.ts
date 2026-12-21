@@ -12,8 +12,11 @@ import {
   SqlLabSubmitRequestSchema,
   CommentSubagentPatchRequestSchema,
   CreateTeamPresetRequestSchema,
+  FlashcardBatchSaveRequestSchema,
+  FlashcardDraftRequestSchema,
   FlashcardRateRequestSchema,
   FlashcardRevealRequestSchema,
+  FlashcardUpdateRequestSchema,
   PromptGenieRequestSchema,
   RejectSubagentPatchRequestSchema,
   RequestSubagentPatchRevisionRequestSchema,
@@ -27,7 +30,11 @@ import {
 import {
   handleChat,
   handleChatStream,
+  handleDraftFlashcards,
+  handleGetFlashcardsDue,
   handleGetFlashcardsMastery,
+  handleSaveFlashcardBatch,
+  handleUpdateFlashcard,
   handleBuildInterruptedRunResume,
   handleGetRunStatus,
   handleResumeChatStream,
@@ -338,10 +345,33 @@ chatRouter.patch(
 );
 chatRouter.get("/chat/rules", handleGetRules);
 chatRouter.post("/chat/rules", validateBody(WorkspaceRulesRequestSchema), handleSaveRules);
+chatRouter.post(
+  "/chat/flashcards/draft",
+  chatRateLimiter,
+  validateBody(FlashcardDraftRequestSchema),
+  asyncHandler(handleDraftFlashcards)
+);
+chatRouter.post(
+  "/chat/flashcards/save",
+  chatRateLimiter,
+  validateBody(FlashcardBatchSaveRequestSchema),
+  asyncHandler(handleSaveFlashcardBatch)
+);
+chatRouter.get(
+  "/chat/flashcards/due",
+  chatRateLimiter,
+  asyncHandler(handleGetFlashcardsDue)
+);
 chatRouter.get(
   "/chat/flashcards/mastery",
   chatRateLimiter,
   asyncHandler(handleGetFlashcardsMastery)
+);
+chatRouter.patch(
+  "/chat/flashcards/:cardId",
+  chatRateLimiter,
+  validateBody(FlashcardUpdateRequestSchema),
+  asyncHandler(handleUpdateFlashcard)
 );
 chatRouter.post(
   "/chat/flashcards/:cardId/reveal",

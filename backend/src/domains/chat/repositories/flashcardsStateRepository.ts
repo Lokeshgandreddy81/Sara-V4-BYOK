@@ -69,6 +69,26 @@ export class FlashcardsStateRepository {
     }
   }
 
+  async listByUser(userId: string): Promise<FlashcardsConversationSnapshot[]> {
+    await this.ensureTable();
+    const rows = await this.db.all<StateRow>(
+      `SELECT state_json FROM flashcards_sessions WHERE user_id = ? ORDER BY updated_at DESC`,
+      [userId]
+    );
+    const snapshots: FlashcardsConversationSnapshot[] = [];
+    for (const row of rows) {
+      try {
+        const parsed = FlashcardsConversationSnapshotSchema.safeParse(JSON.parse(row.state_json));
+        if (parsed.success && parsed.data.ownerId === userId) {
+          snapshots.push(parsed.data as FlashcardsConversationSnapshot);
+        }
+      } catch {
+        // Skip corrupted snapshots rather than poisoning the user's entire due queue.
+      }
+    }
+    return snapshots;
+  }
+
   async save(userId: string, snapshot: FlashcardsConversationSnapshot): Promise<void> {
     await this.ensureTable();
     await this.db.run(

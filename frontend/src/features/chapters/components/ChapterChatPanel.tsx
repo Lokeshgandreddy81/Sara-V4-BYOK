@@ -51,6 +51,7 @@ import {
 import { commitForCurrentUser } from "../services/chapterChatIdentity";
 import { ChapterChatSources } from "./ChapterChatSources";
 import { ChapterChatThreadMenu } from "./ChapterChatThreadMenu";
+import { ChapterFlashcardDraftSheet } from "./ChapterFlashcardDraftSheet";
 import {
   activeChapterChatThread,
   addChapterChatThread,
@@ -317,6 +318,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     "idle" | "indexing" | "hybrid" | "lexical" | "error"
   >("idle");
   const [cloudIndexRetryNonce, setCloudIndexRetryNonce] = useState(0);
+  const [activeDraftMessageId, setActiveDraftMessageId] = useState<string | null>(null);
   const indexedDocumentKeyRef = useRef<string>("");
   const safeCloudDocumentId = normalizeChapterDocumentId(documentStorageId);
   const [isSending, setIsSending] = useState(false);
@@ -1353,13 +1355,20 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 Review answer
               </button>
             )}
-            {onStudyFlashcards && chapterMessage.content.trim().length > 0 && (
+            {(onStudyFlashcards || (userId && safeCloudDocumentId)) &&
+              chapterMessage.content.trim().length > 0 && (
               <button
                 type="button"
                 data-testid="practice-in-fsrs-button"
                 onClick={() => {
+                  if (userId && safeCloudDocumentId) {
+                    setActiveDraftMessageId((prev) =>
+                      prev === message.id ? null : message.id
+                    );
+                    return;
+                  }
                   const excerpt = chapterMessage.content.trim().slice(0, 1_800);
-                  onStudyFlashcards(
+                  onStudyFlashcards?.(
                     `/flashcards Create 5 active-recall flashcards from "${activeTitle}" (${pageRange}) grounded in this explanation:\n\n${excerpt}`
                   );
                 }}
@@ -1371,6 +1380,26 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
             )}
           </div>
         )}
+        {userId &&
+          safeCloudDocumentId &&
+          chapterMessage &&
+          activeDraftMessageId === message.id && (
+            <ChapterFlashcardDraftSheet
+              model={selectedModel}
+              documentHash={safeCloudDocumentId}
+              documentTitle={documentTitle || activeTitle || "Document"}
+              chapterTitle={activeTitle}
+              pageNumber={chapterMessage.citations?.[0]?.pageNumber ?? activeStartPage}
+              sourceText={chapterMessage.content}
+              userId={userId}
+              onClose={() => setActiveDraftMessageId(null)}
+              onSaved={() => {
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(new CustomEvent("sara:flashcards-updated"));
+                }
+              }}
+            />
+          )}
         {chapterMessage?.attachmentsUnavailable && (
           <p className="mt-2 text-[11px] text-[var(--text-weak)]">
             Reattach these files if you retry this question; file contents are not saved with chat

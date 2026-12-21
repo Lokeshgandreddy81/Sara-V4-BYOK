@@ -33,6 +33,11 @@ export function toLearnerFlashcard(card: Flashcard): LearnerFlashcard {
     ...(card.hint !== undefined ? { hint: card.hint } : {}),
     tags: [...card.tags],
     ...(card.propositionName !== undefined ? { propositionName: card.propositionName } : {}),
+    ...(card.sourceDocumentHash !== undefined
+      ? { sourceDocumentHash: card.sourceDocumentHash }
+      : {}),
+    ...(card.sourcePageNumber !== undefined ? { sourcePageNumber: card.sourcePageNumber } : {}),
+    ...(card.sourceExcerpt !== undefined ? { sourceExcerpt: card.sourceExcerpt } : {}),
     schedule: structuredClone(card.schedule),
     ...(card.latestRating !== undefined ? { latestRating: card.latestRating } : {}),
     ...(card.archived !== undefined ? { archived: card.archived } : {}),
@@ -48,6 +53,16 @@ export interface UpsertFlashcardInput {
   hint?: string | undefined;
   tags?: string[] | undefined;
   propositionName?: string | undefined;
+  sourceDocumentHash?: string | undefined;
+  sourcePageNumber?: number | undefined;
+  sourceExcerpt?: string | undefined;
+}
+
+export interface UpdateFlashcardInput {
+  front?: string | undefined;
+  back?: string | undefined;
+  hint?: string | null | undefined;
+  archived?: boolean | undefined;
 }
 
 export interface CreateDeckInput {
@@ -303,6 +318,15 @@ export class FlashcardsStore {
         existing.hint = item.hint?.trim() || undefined;
         existing.tags = item.tags ? [...item.tags] : existing.tags;
         existing.propositionName = item.propositionName?.trim() || existing.propositionName;
+        if (item.sourceDocumentHash !== undefined) {
+          existing.sourceDocumentHash = item.sourceDocumentHash.trim() || undefined;
+        }
+        if (item.sourcePageNumber !== undefined) {
+          existing.sourcePageNumber = item.sourcePageNumber;
+        }
+        if (item.sourceExcerpt !== undefined) {
+          existing.sourceExcerpt = item.sourceExcerpt.trim() || undefined;
+        }
         existing.updatedAt = now;
         saved.push(structuredClone(existing));
       } else {
@@ -315,6 +339,13 @@ export class FlashcardsStore {
           hint: item.hint?.trim() || undefined,
           tags: item.tags ? [...item.tags] : [],
           propositionName: item.propositionName?.trim() || undefined,
+          ...(item.sourceDocumentHash?.trim()
+            ? { sourceDocumentHash: item.sourceDocumentHash.trim() }
+            : {}),
+          ...(item.sourcePageNumber !== undefined
+            ? { sourcePageNumber: item.sourcePageNumber }
+            : {}),
+          ...(item.sourceExcerpt?.trim() ? { sourceExcerpt: item.sourceExcerpt.trim() } : {}),
           schedule: createSchedule(now),
           createdAt: now,
           updatedAt: now,
@@ -351,6 +382,28 @@ export class FlashcardsStore {
       cards.push(structuredClone(card));
     }
     return cards;
+  }
+
+  updateCard(cardId: string, updates: UpdateFlashcardInput, now = Date.now()): Flashcard | null {
+    const card = this.state.cards[cardId];
+    if (!card) return null;
+    if (updates.front !== undefined) {
+      const nextFront = updates.front.trim();
+      if (nextFront) card.front = nextFront;
+    }
+    if (updates.back !== undefined) {
+      const nextBack = updates.back.trim();
+      if (nextBack) card.back = nextBack;
+    }
+    if (updates.hint !== undefined) {
+      card.hint = updates.hint === null ? undefined : updates.hint.trim() || undefined;
+    }
+    if (updates.archived !== undefined) {
+      card.archived = updates.archived;
+    }
+    card.updatedAt = now;
+    this.commit();
+    return structuredClone(card);
   }
 
   archiveCard(cardId: string, archived = true, now = Date.now()): Flashcard | null {

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Eye, HelpCircle, Layers, RotateCcw } from "lucide-react";
+import { Archive, ArrowRight, CheckCircle2, Eye, HelpCircle, Layers, Pencil, RotateCcw } from "lucide-react";
 import type {
   Flashcard,
   FsrsIntervalPreviewMap,
@@ -15,10 +15,17 @@ export interface FlashcardReviewCardProps {
   sessionProgress?: { current: number; total: number; remaining: number } | undefined;
   intervalPreviewsByCardId?: Readonly<Record<string, FsrsIntervalPreviewMap>> | undefined;
   practiceMode?: boolean | undefined;
+  autoAdvanceOnRate?: boolean | undefined;
   initialFlipped?: boolean | undefined;
   initialShowHint?: boolean | undefined;
   onReveal?: ((cardId: string) => Promise<string>) | undefined;
   onRate?: ((cardId: string, rating: ReviewRating) => void) | undefined;
+  onUpdateCard?: (
+    cardId: string,
+    updates: { front: string; back: string; hint?: string | null }
+  ) => Promise<void>;
+  onArchiveCard?: ((cardId: string) => Promise<void>) | undefined;
+  onOpenSourcePage?: ((pageNumber: number, documentHash?: string) => void) | undefined;
   onComplete?: (() => void) | undefined;
 }
 
@@ -55,10 +62,14 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   sessionProgress,
   intervalPreviewsByCardId,
   practiceMode = false,
+  autoAdvanceOnRate = true,
   initialFlipped = false,
   initialShowHint = false,
   onReveal,
   onRate,
+  onUpdateCard,
+  onArchiveCard,
+  onOpenSourcePage,
   onComplete,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -68,6 +79,12 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   const [revealedBack, setRevealedBack] = useState<string | null>(null);
   const [revealing, setRevealing] = useState(false);
   const [revealError, setRevealError] = useState<string | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [draftFront, setDraftFront] = useState("");
+  const [draftBack, setDraftBack] = useState("");
+  const [draftHint, setDraftHint] = useState("");
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [isArchiving, setIsArchiving] = useState(false);
 
   const currentCard = cards[currentIndex];
   const remaining = Math.max(0, cards.length - currentIndex);
@@ -96,12 +113,57 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
     }
   }, [currentCard, flipped, revealing, onReveal]);
 
+  const handleStartEdit = useCallback(async () => {
+    if (!currentCard || !onUpdateCard) return;
+    setRevealError(null);
+    let backText = displayedBack;
+    if (backText === null && onReveal) {
+      setRevealing(true);
+      try {
+        backText = await onReveal(currentCard.id);
+        setRevealedBack(backText);
+      } catch (err) {
+        setRevealError(err instanceof Error ? err.message : "Could not load answer to edit.");
+        return;
+      } finally {
+        setRevealing(false);
+      }
+    }
+    setDraftFront(currentCard.front);
+    setDraftBack(backText ?? "");
+    setDraftHint(currentCard.hint ?? "");
+    setIsEditing(true);
+  }, [currentCard, displayedBack, onReveal, onUpdateCard]);
+
+  const handleSaveEdit = useCallback(async () => {
+    if (!currentCard || !onUpdateCard || isSavingEdit) return;
+    const nextFront = draftFront.trim();
+    const nextBack = draftBack.trim();
+    if (!nextFront || !nextBack) return;
+    setIsSavingEdit(true);
+    setRevealError(null);
+    try {
+      await onUpdateCard(currentCard.id, {
+        front: nextFront,
+        back: nextBack,
+        hint: draftHint.trim() || null,
+      });
+      setRevealedBack(nextBack);
+      setIsEditing(false);
+    } catch (err) {
+      setRevealError(err instanceof Error ? err.message : "Could not save edits.");
+    } finally {
+      setIsSavingEdit(false);
+    }
+  }, [currentCard, draftBack, draftFront, draftHint, isSavingEdit, onUpdateCard]);
+
   const advance = useCallback(() => {
     const step = advanceFlashcardQueue(currentIndex, cards.length);
     setFlipped(false);
     setShowHint(false);
     setRevealedBack(null);
     setRevealError(null);
+    setIsEditing(false);
     if (step.completed) {
       setCompleted(true);
       onComplete?.();
@@ -110,13 +172,29 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
     }
   }, [currentIndex, cards.length, onComplete]);
 
+  const handleArchive = useCallback(async () => {
+    if (!currentCard || !onArchiveCard || isArchiving) return;
+    setIsArchiving(true);
+    setRevealError(null);
+    try {
+      await onArchiveCard(currentCard.id);
+      advance();
+    } catch (err) {
+      setRevealError(err instanceof Error ? err.message : "Could not archive card.");
+    } finally {
+      setIsArchiving(false);
+    }
+  }, [advance, currentCard, isArchiving, onArchiveCard]);
+
   const handleRate = useCallback(
     (rating: ReviewRating) => {
       if (!currentCard || !flipped || practiceMode) return;
       onRate?.(currentCard.id, rating);
-      advance();
+      if (autoAdvanceOnRate) {
+        advance();
+      }
     },
-    [currentCard, flipped, practiceMode, onRate, advance]
+    [currentCard, flipped, practiceMode, autoAdvanceOnRate, onRate, advance]
   );
 
   useEffect(() => {
@@ -189,19 +267,125 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
               {currentCard.propositionName}
             </span>
           )}
+          {currentCard.sourcePageNumber &&
+            (onOpenSourcePage ? (
+              <button
+                type="button"
+                data-testid="flashcard-source-page-link"
+                title={currentCard.sourceExcerpt || `Open page ${currentCard.sourcePageNumber}`}
+                onClick={() =>
+                  onOpenSourcePage(currentCard.sourcePageNumber!, currentCard.sourceDocumentHash)
+                }
+                className="inline-flex cursor-pointer items-center gap-0.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums hover:text-[var(--text-strong,#161616)]"
+              >
+                p. {currentCard.sourcePageNumber}
+                <ArrowRight size={10} aria-hidden="true" />
+              </button>
+            ) : (
+              <span
+                data-testid="flashcard-source-page-pill"
+                title={currentCard.sourceExcerpt || undefined}
+                className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)] tabular-nums"
+              >
+                p. {currentCard.sourcePageNumber}
+              </span>
+            ))}
         </div>
-        <span
-          data-testid="flashcard-due-counter"
-          className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)]"
-        >
-          {displayCurrent} / {displayTotal} · {displayRemaining} remaining
-        </span>
+        <div className="inline-flex items-center gap-1">
+          {onUpdateCard && !isEditing && (
+            <button
+              type="button"
+              data-testid="flashcard-edit-btn"
+              aria-label="Edit flashcard"
+              title="Edit flashcard"
+              onClick={() => void handleStartEdit()}
+              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
+            >
+              <Pencil size={12} aria-hidden="true" />
+            </button>
+          )}
+          {onArchiveCard && (
+            <button
+              type="button"
+              data-testid="flashcard-archive-btn"
+              aria-label="Archive flashcard"
+              title="Archive card"
+              disabled={isArchiving}
+              onClick={() => void handleArchive()}
+              className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-rose-700 disabled:opacity-40"
+            >
+              <Archive size={12} aria-hidden="true" />
+            </button>
+          )}
+          <span
+            data-testid="flashcard-due-counter"
+            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)] tabular-nums"
+          >
+            {displayCurrent} / {displayTotal} · {displayRemaining} remaining
+          </span>
+        </div>
       </div>
 
       <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-4">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
-          Question
-        </div>
+        {isEditing ? (
+          <div data-testid="flashcard-inline-editor" className="space-y-2.5">
+            <div>
+              <label className="mb-1 block text-[10.5px] font-medium text-[var(--text-muted)]">
+                Question
+              </label>
+              <textarea
+                rows={2}
+                value={draftFront}
+                onChange={(event) => setDraftFront(event.target.value)}
+                className="w-full rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 py-1.5 text-[13px] text-[var(--text-strong)] outline-none focus:border-[var(--text-muted)]"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-[10.5px] font-medium text-[var(--text-muted)]">
+                Answer
+              </label>
+              <textarea
+                rows={2}
+                value={draftBack}
+                onChange={(event) => setDraftBack(event.target.value)}
+                className="w-full rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 py-1.5 text-[13px] text-[var(--text-strong)] outline-none focus:border-[var(--text-muted)]"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-[10.5px] font-medium text-[var(--text-muted)]">
+                Hint (optional)
+              </label>
+              <input
+                type="text"
+                value={draftHint}
+                onChange={(event) => setDraftHint(event.target.value)}
+                className="w-full rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 py-1.5 text-[12px] text-[var(--text-strong)] outline-none focus:border-[var(--text-muted)]"
+              />
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setIsEditing(false)}
+                className="cursor-pointer rounded-full border-0 bg-transparent px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak)] hover:text-[var(--text-strong)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                data-testid="flashcard-save-edit-btn"
+                disabled={isSavingEdit || !draftFront.trim() || !draftBack.trim()}
+                onClick={() => void handleSaveEdit()}
+                className="cursor-pointer rounded-full border-0 bg-[var(--text-strong)] px-3 py-1 text-[11.5px] font-medium text-[var(--surface-base)] disabled:opacity-40"
+              >
+                {isSavingEdit ? "Saving…" : "Save"}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
+              Question
+            </div>
         <div
           data-testid="flashcard-front"
           className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
@@ -262,6 +446,8 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
               </span>
             ))}
           </div>
+        )}
+          </>
         )}
       </div>
 

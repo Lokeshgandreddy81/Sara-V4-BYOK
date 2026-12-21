@@ -76,4 +76,52 @@ describe("flashcards and coding state on the local database", () => {
     assert.equal(record?.challenge.referenceSolution, "function f(x) { return x + 1; }");
     assert.equal(await repository.get("u2", "c1"), null, "another user cannot read it");
   });
+
+  it("lists all snapshots strictly scoped to the requesting user and skips corrupted rows", async () => {
+    const db = new Database(":memory:");
+    const repository = new FlashcardsStateRepository(db);
+    const t0 = Date.UTC(2026, 11, 22, 10);
+    const store = new FlashcardsStore();
+    const deck1 = store.createDeck({ ownerId: "u1", conversationId: "c1", title: "Deck 1" }, t0);
+    store.upsertCards(
+      deck1.id,
+      [
+        {
+          front: "What is RRF?",
+          back: "Reciprocal Rank Fusion",
+          sourceDocumentHash: "a".repeat(64),
+          sourcePageNumber: 12,
+        },
+      ],
+      t0
+    );
+    const deck2 = store.createDeck(
+      { ownerId: "u1", conversationId: "doc:abc", title: "PDF Deck" },
+      t0 + 1_000
+    );
+    store.upsertCards(deck2.id, [{ front: "Q2?", back: "A2" }], t0 + 1_000);
+    const deckOther = store.createDeck(
+      { ownerId: "u2", conversationId: "c-other", title: "Private" },
+      t0 + 2_000
+    );
+    store.upsertCards(deckOther.id, [{ front: "Secret?", back: "Nope" }], t0 + 2_000);
+
+    await repository.save("u1", store.exportConversationSnapshot("u1", "c1")!);
+    await repository.save("u1", store.exportConversationSnapshot("u1", "doc:abc")!);
+    await repository.save("u2", store.exportConversationSnapshot("u2", "c-other")!);
+    db.prepare(
+      `INSERT INTO flashcards_sessions (user_id, conversation_id, state_json, updated_at) VALUES (?, ?, ?, ?)`
+    ).run("u1", "corrupt", "{bad-json", t0 + 3_000);
+
+    const u1Snapshots = await repository.listByUser("u1");
+    assert.deepEqual(
+      u1Snapshots.map((s) => s.conversationId),
+      ["doc:abc", "c1"]
+    );
+    const u2Snapshots = await repository.listByUser("u2");
+    assert.deepEqual(
+      u2Snapshots.map((s) => s.conversationId),
+      ["c-other"]
+    );
+  });
 });

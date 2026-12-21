@@ -142,6 +142,28 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
     assert.ok(html.includes("8d"));
   });
 
+  it("renders source page jump pill and inline Edit/Archive controls when handlers are supplied", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(FlashcardReviewCard, {
+        cards: [
+          {
+            ...sampleCards[0]!,
+            sourceDocumentHash: "a".repeat(64),
+            sourcePageNumber: 19,
+            sourceExcerpt: "Atomicity guarantees all-or-nothing writes.",
+          },
+        ],
+        onOpenSourcePage: () => {},
+        onUpdateCard: async () => {},
+        onArchiveCard: async () => {},
+      })
+    );
+    assert.ok(html.includes('data-testid="flashcard-source-page-link"'));
+    assert.ok(html.includes("p. 19"));
+    assert.ok(html.includes('data-testid="flashcard-edit-btn"'));
+    assert.ok(html.includes('data-testid="flashcard-archive-btn"'));
+  });
+
   it("advances queue cleanly and renders completion state when queue is empty", () => {
     assert.deepEqual(advanceFlashcardQueue(0, 2), { nextIndex: 1, completed: false });
     assert.deepEqual(advanceFlashcardQueue(1, 2), { nextIndex: 2, completed: true });

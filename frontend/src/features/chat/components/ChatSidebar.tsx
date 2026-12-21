@@ -168,6 +168,8 @@ interface ChatSidebarProps {
       | "feedback"
   ) => void;
   onOpenCustomizeCategory?: (category: "Memory" | "Usage" | "Themes") => void;
+  dueFlashcardsCount?: number;
+  onOpenDueFlashcards?: () => void;
   forkLineageById?: Record<string, { parentId: string; parentTitle: string }>;
 }
 
@@ -295,6 +297,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     activeView = "chat",
     onSelectView,
     onOpenCustomizeCategory,
+    dueFlashcardsCount = 0,
+    onOpenDueFlashcards,
     forkLineageById = {},
   }) {
     const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
@@ -878,6 +882,19 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               )}
               {workspaceSpend && !trimmedSearchQuery && (
                 <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
+              )}
+              {dueFlashcardsCount > 0 && onOpenDueFlashcards && !trimmedSearchQuery && (
+                <button
+                  type="button"
+                  data-testid="sidebar-due-flashcards-pill"
+                  onClick={onOpenDueFlashcards}
+                  className="mb-2 flex w-full cursor-pointer items-center justify-between rounded-lg border-0 bg-[var(--surface-inset)] px-2.5 py-1.5 text-left text-[12px] font-medium text-[var(--text-strong)] transition-opacity hover:opacity-85"
+                >
+                  <span>Due Review</span>
+                  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-700 tabular-nums">
+                    {dueFlashcardsCount}
+                  </span>
+                </button>
               )}
               <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>

@@ -190,3 +190,48 @@ test("exportConversationSnapshot and restoreConversationSnapshot survive a resta
   assert.equal(storeB.getCard(cardA!.id)?.back, "Back A");
   assert.equal(storeB.listReviews({ deckId: deckA.id }).length, 1);
 });
+
+test("updateCard edits text/hint/archive while preserving FSRS schedule and provenance stays learner-safe", () => {
+  const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+  const store = new FlashcardsStore();
+  const deck = store.createDeck({ ownerId: "u1", conversationId: "doc:h1", title: "Book" }, t0);
+  const [card] = store.upsertCards(
+    deck.id,
+    [
+      {
+        front: "Old question?",
+        back: "Old answer",
+        hint: "Old hint",
+        sourceDocumentHash: "f".repeat(64),
+        sourcePageNumber: 42,
+        sourceExcerpt: "Grounded excerpt from page 42.",
+      },
+    ],
+    t0
+  );
+  const reviewed = store.recordReview({ cardId: card!.id, rating: 3, now: t0 });
+  const savedSchedule = structuredClone(reviewed.card.schedule);
+
+  const updated = store.updateCard(
+    card!.id,
+    { front: "Atomic question?", back: "Concise answer", hint: null, archived: false },
+    t0 + 5_000
+  );
+  assert.ok(updated);
+  assert.equal(updated.front, "Atomic question?");
+  assert.equal(updated.back, "Concise answer");
+  assert.equal(updated.hint, undefined);
+  assert.deepEqual(updated.schedule, savedSchedule);
+  assert.equal(updated.sourcePageNumber, 42);
+  assert.equal(updated.sourceDocumentHash, "f".repeat(64));
+
+  const learner = toLearnerFlashcard(updated);
+  const parsed = LearnerFlashcardSchema.parse(learner);
+  assert.equal("back" in parsed, false);
+  assert.equal(parsed.sourcePageNumber, 42);
+  assert.equal(parsed.sourceExcerpt, "Grounded excerpt from page 42.");
+
+  const archived = store.updateCard(card!.id, { archived: true }, t0 + 6_000);
+  assert.equal(archived?.archived, true);
+  assert.equal(store.getDueQueue({ deckIds: [deck.id] }, t0 + 6_000).dueCards.length, 0);
+});

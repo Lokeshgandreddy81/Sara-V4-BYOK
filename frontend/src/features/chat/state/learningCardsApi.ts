@@ -3,8 +3,11 @@ import type {
   CodingChallengeSubmitResponse,
   DebugLabRevealResponse,
   DebugLabSubmitResponse,
+  FlashcardDueQueueResponse,
   FlashcardRateResponse,
   FlashcardRevealResponse,
+  FlashcardUpdateRequest,
+  FlashcardUpdateResponse,
   ReviewRating,
   SqlLabRevealResponse,
   SqlLabSubmitResponse,
@@ -270,4 +273,36 @@ export async function fetchFlashcardsMastery(
     );
   }
   return (await response.json()) as FlashcardsMasteryResponse;
+}
+
+/** Fetches the learner's cross-thread / cross-book FSRS-6 due queue (no `back` field). */
+export async function fetchDueFlashcards(
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<FlashcardDueQueueResponse> {
+  const response = await fetcher("/api/chat/flashcards/due", { method: "GET" });
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(detail?.error || "Could not load due flashcards.");
+  }
+  return (await response.json()) as FlashcardDueQueueResponse;
+}
+
+/** Edits or archives an owned flashcard while keeping its FSRS-6 schedule intact. */
+export async function updateFlashcard(
+  cardId: string,
+  request: FlashcardUpdateRequest,
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<FlashcardUpdateResponse> {
+  const response = await fetcher(`/api/chat/flashcards/${encodeURIComponent(cardId)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  if (!response.ok) {
+    const detail = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(detail?.error || "Could not update flashcard.");
+  }
+  return (await response.json()) as FlashcardUpdateResponse;
 }

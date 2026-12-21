@@ -38,6 +38,9 @@ export const FlashcardSchema = z.object({
   hint: z.string().trim().max(2_000).optional(),
   tags: z.array(z.string().trim().min(1).max(64)).max(20).default([]),
   propositionName: z.string().trim().min(1).max(300).optional(),
+  sourceDocumentHash: z.string().trim().min(1).max(200).optional(),
+  sourcePageNumber: z.number().int().min(1).max(10_000).optional(),
+  sourceExcerpt: z.string().trim().min(1).max(500).optional(),
   schedule: FsrsStateSchema,
   latestRating: ReviewRatingSchema.optional(),
   archived: z.boolean().optional(),
@@ -107,6 +110,9 @@ export const GeneratedFlashcardDraftSchema = z
     hint: z.string().trim().min(1).max(2_000).optional(),
     tags: z.array(z.string().trim().min(1).max(64)).max(20).optional(),
     propositionName: z.string().trim().min(1).max(300).optional(),
+    sourceDocumentHash: z.string().trim().min(1).max(200).optional(),
+    sourcePageNumber: z.number().int().min(1).max(10_000).optional(),
+    sourceExcerpt: z.string().trim().min(1).max(500).optional(),
   })
   .strict();
 
@@ -140,6 +146,9 @@ export const LearnerFlashcardSchema = z
     hint: z.string().trim().max(2_000).optional(),
     tags: z.array(z.string().trim().min(1).max(64)).max(20).default([]),
     propositionName: z.string().trim().min(1).max(300).optional(),
+    sourceDocumentHash: z.string().trim().min(1).max(200).optional(),
+    sourcePageNumber: z.number().int().min(1).max(10_000).optional(),
+    sourceExcerpt: z.string().trim().min(1).max(500).optional(),
     schedule: FsrsStateSchema,
     latestRating: ReviewRatingSchema.optional(),
     archived: z.boolean().optional(),
@@ -214,6 +223,95 @@ export const FlashcardRateResponseSchema = z
     deduplicated: z.boolean(),
     nextDueCard: LearnerFlashcardSchema.optional(),
     intervalPreviews: FsrsIntervalPreviewMapSchema.optional(),
+  })
+  .strict();
+
+export const FlashcardUpdateRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    front: z.string().trim().min(1, "Flashcard front (question) is required.").max(8_000).optional(),
+    back: z.string().trim().min(1, "Flashcard back (answer) is required.").max(8_000).optional(),
+    hint: z.string().trim().max(2_000).nullable().optional(),
+    archived: z.boolean().optional(),
+  })
+  .strict()
+  .refine(
+    (req) =>
+      req.front !== undefined ||
+      req.back !== undefined ||
+      req.hint !== undefined ||
+      req.archived !== undefined,
+    { message: "Provide at least one field to update." }
+  );
+
+export const FlashcardUpdateResponseSchema = z
+  .object({
+    card: LearnerFlashcardSchema,
+    stats: DeckStatsSchema,
+  })
+  .strict();
+
+export const FlashcardDueQueueItemSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    deckId: z.string().trim().min(1).max(200),
+    deckTitle: z.string().trim().min(1).max(200),
+    card: LearnerFlashcardSchema,
+    intervalPreviews: FsrsIntervalPreviewMapSchema,
+  })
+  .strict();
+
+export const FlashcardDueQueueResponseSchema = z
+  .object({
+    totalDue: z.number().int().nonnegative(),
+    totalCards: z.number().int().nonnegative(),
+    dueCards: z.array(FlashcardDueQueueItemSchema),
+    nextDue: z.number().finite().nullable(),
+  })
+  .strict();
+
+export const FlashcardDraftRequestSchema = z
+  .object({
+    model: z.string().trim().min(1).max(200),
+    customModel: z.string().trim().min(1).max(200).optional(),
+    customProvider: z.string().trim().min(1).max(64).optional(),
+    documentHash: z.string().trim().min(1).max(200).optional(),
+    documentTitle: z.string().trim().min(1).max(300),
+    chapterTitle: z.string().trim().min(1).max(300),
+    pageNumber: z.number().int().min(1).max(10_000).optional(),
+    sourceExcerpt: z.string().trim().max(500).optional(),
+    sourceText: z.string().trim().min(10, "Provide source text to draft flashcards.").max(12_000),
+    count: z.number().int().min(1).max(5).default(3),
+  })
+  .strict();
+
+export const FlashcardDraftResponseSchema = z
+  .object({
+    cards: z.array(GeneratedFlashcardDraftSchema).max(5),
+  })
+  .strict();
+
+export const FlashcardBatchSaveRequestSchema = z
+  .object({
+    documentHash: z
+      .string()
+      .trim()
+      .regex(/^[a-zA-Z0-9._:-]{1,180}$/, "Invalid documentHash."),
+    deckTitle: z.string().trim().min(1, "Deck title is required.").max(200),
+    topic: z.string().trim().max(500).optional(),
+    cards: z
+      .array(GeneratedFlashcardDraftSchema)
+      .min(1, "Keep at least one card to save.")
+      .max(5, "Save at most 5 curated cards per batch."),
+  })
+  .strict();
+
+export const FlashcardBatchSaveResponseSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    deck: FlashcardDeckSchema,
+    savedCards: z.array(LearnerFlashcardSchema),
+    stats: DeckStatsSchema,
   })
   .strict();
 

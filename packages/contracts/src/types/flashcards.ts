@@ -63,6 +63,9 @@ export interface Flashcard {
   hint?: string | undefined;
   tags: string[];
   propositionName?: string | undefined;
+  sourceDocumentHash?: string | undefined;
+  sourcePageNumber?: number | undefined;
+  sourceExcerpt?: string | undefined;
   schedule: FsrsState;
   latestRating?: ReviewRating | undefined;
   archived?: boolean | undefined;
@@ -144,6 +147,9 @@ export interface LearnerFlashcard {
   hint?: string | undefined;
   tags: string[];
   propositionName?: string | undefined;
+  sourceDocumentHash?: string | undefined;
+  sourcePageNumber?: number | undefined;
+  sourceExcerpt?: string | undefined;
   schedule: FsrsState;
   latestRating?: ReviewRating | undefined;
   archived?: boolean | undefined;
@@ -185,6 +191,76 @@ export interface FlashcardRateResponse {
   deduplicated: boolean;
   nextDueCard?: LearnerFlashcard | undefined;
   intervalPreviews?: FsrsIntervalPreviewMap | undefined;
+}
+
+export interface FlashcardUpdateRequest {
+  conversationId: string;
+  front?: string | undefined;
+  back?: string | undefined;
+  hint?: string | null | undefined;
+  archived?: boolean | undefined;
+}
+
+export interface FlashcardUpdateResponse {
+  card: LearnerFlashcard;
+  stats: DeckStats;
+}
+
+export interface FlashcardDueQueueItem {
+  conversationId: string;
+  deckId: string;
+  deckTitle: string;
+  card: LearnerFlashcard;
+  intervalPreviews: FsrsIntervalPreviewMap;
+}
+
+export interface FlashcardDueQueueResponse {
+  totalDue: number;
+  totalCards: number;
+  dueCards: FlashcardDueQueueItem[];
+  nextDue: number | null;
+}
+
+export interface FlashcardDraftRequest {
+  model: string;
+  customModel?: string | undefined;
+  customProvider?: string | undefined;
+  documentHash?: string | undefined;
+  documentTitle: string;
+  chapterTitle: string;
+  pageNumber?: number | undefined;
+  sourceExcerpt?: string | undefined;
+  sourceText: string;
+  count?: number | undefined;
+}
+
+export interface FlashcardDraftCard {
+  front: string;
+  back: string;
+  hint?: string | undefined;
+  tags?: string[] | undefined;
+  propositionName?: string | undefined;
+  sourceDocumentHash?: string | undefined;
+  sourcePageNumber?: number | undefined;
+  sourceExcerpt?: string | undefined;
+}
+
+export interface FlashcardDraftResponse {
+  cards: FlashcardDraftCard[];
+}
+
+export interface FlashcardBatchSaveRequest {
+  documentHash: string;
+  deckTitle: string;
+  topic?: string | undefined;
+  cards: FlashcardDraftCard[];
+}
+
+export interface FlashcardBatchSaveResponse {
+  conversationId: string;
+  deck: FlashcardDeck;
+  savedCards: LearnerFlashcard[];
+  stats: DeckStats;
 }
 
 export interface PracticeQueueCard {

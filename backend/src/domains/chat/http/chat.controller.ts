@@ -28,8 +28,12 @@ import type {
   DebugLabSubmitRequest,
   SqlLabRevealRequest,
   SqlLabSubmitRequest,
+  FlashcardBatchSaveRequest,
+  FlashcardDraftRequest,
   FlashcardRateRequest,
   FlashcardRevealRequest,
+  FlashcardUpdateRequest,
+  FlashcardDueQueueItem,
   PromptGenieRequest,
   RejectSubagentPatchRequest,
   SelectiveRerunRequest,
@@ -184,7 +188,15 @@ import {
   loadTeachingPracticeState,
   saveTeachingPracticeState,
 } from "../application/teachingPracticePersistence.js";
-import { loadFlashcardsState, saveFlashcardsState } from "../application/flashcardsPersistence.js";
+import {
+  listFlashcardsSnapshotsForUser,
+  loadFlashcardsState,
+  saveFlashcardsState,
+} from "../application/flashcardsPersistence.js";
+import {
+  draftFlashcardsFromSource,
+  resolveDocumentDeckConversationId,
+} from "../application/flashcardsDraftService.js";
 import {
   loadCodingChallengeState,
   saveCodingChallengeState,
@@ -201,7 +213,7 @@ import {
 } from "../application/debugLabTools.js";
 import { sqlLabStore, executeSqlLabTool } from "../application/sqlLabTools.js";
 import { flashcardsStore, toLearnerFlashcard } from "../application/flashcardsStore.js";
-import { previewIntervals } from "../application/flashcardsScheduler.js";
+import { isDue, previewIntervals } from "../application/flashcardsScheduler.js";
 import {
   computeConceptMasterySummary,
   forecastRetentionCurve,
@@ -3696,6 +3708,175 @@ export async function handleRateFlashcard(req: Request, res: Response): Promise<
   });
 }
 
+/** Drafts up to 5 atomic, source-grounded flashcards using the user's BYOK model without writing to DB. */
+export async function handleDraftFlashcards(req: Request, res: Response): Promise<void> {
+  const body = req.body as FlashcardDraftRequest;
+  const modelRequest = {
+    model: body.model,
+    ...(body.customModel ? { customModel: body.customModel } : {}),
+    ...(body.customProvider ? { customProvider: body.customProvider as ProviderId } : {}),
+  };
+  let credential: Awaited<ReturnType<typeof resolveRequestProviderCredential>>;
+  try {
+    credential = await resolveRequestProviderCredential(req, modelRequest);
+  } catch (error: unknown) {
+    const status = error instanceof AppError ? error.statusCode : 400;
+    res.status(status).json({
+      error: isCredentialDecryptionFailure(error)
+        ? PROVIDER_CREDENTIAL_UNAVAILABLE
+        : redactSecretsString(
+            error instanceof Error ? error.message : "The selected model is unavailable."
+          ),
+      requestId: req.id,
+    });
+    return;
+  }
+  if (!requireUserCredential(req, res, modelRequest, credential.apiKey)) return;
+
+  try {
+    const cards = await draftFlashcardsFromSource(body, {
+      apiKey: credential.apiKey,
+      baseUrl: credential.baseUrl,
+      signal: AbortSignal.timeout(45_000),
+    });
+    res.status(200).json({ cards });
+  } catch (error: unknown) {
+    res.status(502).json({
+      error: redactSecretsString(
+        error instanceof Error ? error.message : "Could not draft flashcards."
+      ),
+      requestId: req.id,
+    });
+  }
+}
+
+/** Saves 1–5 human-curated flashcards directly into a document-scoped deck (`doc:<documentHash>`). */
+export async function handleSaveFlashcardBatch(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const body = req.body as FlashcardBatchSaveRequest;
+  const conversationId = resolveDocumentDeckConversationId(body.documentHash);
+  await loadFlashcardsState(identity.userId, conversationId);
+
+  const now = Date.now();
+  const deck =
+    flashcardsStore.findDeckByConversation(conversationId, identity.userId) ??
+    flashcardsStore.createDeck(
+      {
+        ownerId: identity.userId,
+        conversationId,
+        title: body.deckTitle,
+        ...(body.topic ? { topic: body.topic } : {}),
+      },
+      now
+    );
+
+  const saved = flashcardsStore.upsertCards(
+    deck.id,
+    body.cards.map((card) => ({
+      front: card.front,
+      back: card.back,
+      ...(card.hint ? { hint: card.hint } : {}),
+      ...(card.tags?.length ? { tags: card.tags } : {}),
+      ...(card.propositionName ? { propositionName: card.propositionName } : {}),
+      sourceDocumentHash: card.sourceDocumentHash || body.documentHash,
+      ...(card.sourcePageNumber !== undefined ? { sourcePageNumber: card.sourcePageNumber } : {}),
+      ...(card.sourceExcerpt ? { sourceExcerpt: card.sourceExcerpt } : {}),
+    })),
+    now
+  );
+  await saveFlashcardsState(identity.userId, conversationId);
+  const refreshedDeck = flashcardsStore.getDeck(deck.id) ?? deck;
+  const stats = flashcardsStore.getDeckStats(deck.id, now);
+  res.status(201).json({
+    conversationId,
+    deck: refreshedDeck,
+    savedCards: saved.map(toLearnerFlashcard),
+    stats,
+  });
+}
+
+/** Updates editable fields or archive state on an owned flashcard while preserving its FSRS schedule. */
+export async function handleUpdateFlashcard(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const cardId = req.params["cardId"]?.trim() ?? "";
+  if (!isSafeRouteId(cardId)) {
+    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
+    return;
+  }
+  const body = req.body as FlashcardUpdateRequest;
+  await loadFlashcardsState(identity.userId, body.conversationId);
+  const card = flashcardsStore.getCard(cardId);
+  if (!card) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  const deck = flashcardsStore.getDeck(card.deckId);
+  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  const now = Date.now();
+  const updated = flashcardsStore.updateCard(
+    card.id,
+    {
+      ...(body.front !== undefined ? { front: body.front } : {}),
+      ...(body.back !== undefined ? { back: body.back } : {}),
+      ...(body.hint !== undefined ? { hint: body.hint } : {}),
+      ...(body.archived !== undefined ? { archived: body.archived } : {}),
+    },
+    now
+  );
+  if (!updated) {
+    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
+    return;
+  }
+  await saveFlashcardsState(identity.userId, body.conversationId);
+  const stats = flashcardsStore.getDeckStats(deck.id, now);
+  res.status(200).json({
+    card: toLearnerFlashcard(updated),
+    stats,
+  });
+}
+
+/** Returns the authenticated user's cross-thread/cross-book FSRS-6 due queue directly from DB snapshots. */
+export async function handleGetFlashcardsDue(req: Request, res: Response): Promise<void> {
+  const identity = getRequestIdentity(req);
+  const snapshots = await listFlashcardsSnapshotsForUser(identity.userId);
+  const now = Date.now();
+  let totalCards = 0;
+  let nextDue: number | null = null;
+  const dueItems: FlashcardDueQueueItem[] = [];
+
+  for (const snapshot of snapshots) {
+    const deckById = new Map(snapshot.decks.map((deck) => [deck.id, deck]));
+    for (const card of Object.values(snapshot.cards)) {
+      if (card.archived) continue;
+      const deck = deckById.get(card.deckId);
+      if (!deck || deck.ownerId !== identity.userId) continue;
+      totalCards += 1;
+      if (isDue(card.schedule, now, snapshot.settings.dayStart)) {
+        dueItems.push({
+          conversationId: snapshot.conversationId,
+          deckId: deck.id,
+          deckTitle: deck.title,
+          card: toLearnerFlashcard(card),
+          intervalPreviews: previewIntervals(card.schedule, now, snapshot.settings),
+        });
+      } else if (nextDue === null || card.schedule.due < nextDue) {
+        nextDue = card.schedule.due;
+      }
+    }
+  }
+
+  dueItems.sort((a, b) => a.card.schedule.due - b.card.schedule.due);
+  res.status(200).json({
+    totalDue: dueItems.length,
+    totalCards,
+    dueCards: dueItems.slice(0, 50),
+    nextDue,
+  });
+}
+
 /** Returns stateful FSRS-6 concept mastery decay, 14-day forecast, and optional exam-readiness plan. */
 export async function handleGetFlashcardsMastery(req: Request, res: Response): Promise<void> {
   const identity = getRequestIdentity(req);
@@ -3709,18 +3890,30 @@ export async function handleGetFlashcardsMastery(req: Request, res: Response): P
   const rawHorizonDays =
     typeof req.query["horizonDays"] === "string" ? Number(req.query["horizonDays"]) : 14;
 
+  let cards;
   if (conversationId) {
     await loadFlashcardsState(identity.userId, conversationId);
+    const decks = flashcardsStore.listDecks({
+      ownerId: identity.userId,
+      conversationId,
+    });
+    const filteredDecks = deckId ? decks.filter((d) => d.id === deckId) : decks;
+    cards = filteredDecks.flatMap((deck) =>
+      flashcardsStore.listCardsByDeck(deck.id, { includeArchived: false })
+    );
+  } else {
+    const snapshots = await listFlashcardsSnapshotsForUser(identity.userId);
+    cards = snapshots.flatMap((snapshot) => {
+      const allowedDeckIds = new Set(
+        snapshot.decks
+          .filter((d) => d.ownerId === identity.userId && (!deckId || d.id === deckId))
+          .map((d) => d.id)
+      );
+      return Object.values(snapshot.cards).filter(
+        (card) => !card.archived && allowedDeckIds.has(card.deckId)
+      );
+    });
   }
-
-  const decks = flashcardsStore.listDecks({
-    ownerId: identity.userId,
-    ...(conversationId ? { conversationId } : {}),
-  });
-  const filteredDecks = deckId ? decks.filter((d) => d.id === deckId) : decks;
-  const cards = filteredDecks.flatMap((deck) =>
-    flashcardsStore.listCardsByDeck(deck.id, { includeArchived: false })
-  );
 
   const now = Date.now();
   const horizonDays = Number.isFinite(rawHorizonDays)

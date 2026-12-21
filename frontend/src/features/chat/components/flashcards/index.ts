@@ -6,3 +6,4 @@ export {
 export { FlashcardDeckSummary, type FlashcardDeckSummaryProps } from "./FlashcardDeckSummary";
 export { FlashcardReviewSession, type FlashcardReviewSessionProps } from "./FlashcardReviewSession";
 export { FsrsMasteryPanel, type FsrsMasteryPanelProps } from "./FsrsMasteryPanel";
+export { DueFlashcardsModal, type DueFlashcardsModalProps } from "./DueFlashcardsModal";
