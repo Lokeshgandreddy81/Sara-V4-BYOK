@@ -153,7 +153,20 @@ test("processChatStream streams live tokens during tool execution without duplic
   t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
     turnNumber += 1;
-    capturedSystems.push(String(body["system"] ?? ""));
+    const rawSystem = body["system"];
+    capturedSystems.push(
+      typeof rawSystem === "string"
+        ? rawSystem
+        : Array.isArray(rawSystem)
+          ? rawSystem
+              .map((block) =>
+                block && typeof block === "object" && "text" in block
+                  ? String((block as { text?: unknown }).text ?? "")
+                  : ""
+              )
+              .join("\n")
+          : ""
+    );
     const tools = Array.isArray(body["tools"])
       ? (body["tools"] as Array<{ name?: string }>).map((tool) => String(tool.name ?? ""))
       : [];

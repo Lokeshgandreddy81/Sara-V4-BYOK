@@ -85,6 +85,8 @@ export interface ChatWorkspaceScreensProps {
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
   loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
   preferredModel?: string | undefined;
+  initialCitationRequest?: { pageNumber: number; requestId: number } | null;
+  onConsumeInitialCitation?: () => void;
 }
 
 export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
@@ -119,6 +121,8 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onRelinkDocument,
   loadLinkedDocumentFile,
   preferredModel,
+  initialCitationRequest = null,
+  onConsumeInitialCitation,
 }) => {
   let screen: React.ReactNode = null;
 
@@ -256,6 +260,8 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
               onRelinkDocument={onRelinkDocument}
               loadLinkedDocumentFile={loadLinkedDocumentFile}
               preferredModel={preferredModel}
+              initialCitationRequest={initialCitationRequest}
+              onConsumeInitialCitation={onConsumeInitialCitation}
               chaptersFooterToggle={
                 linkedDocument ? (
                   <ChatChaptersModeToggle

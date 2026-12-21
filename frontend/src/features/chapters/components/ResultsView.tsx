@@ -108,6 +108,8 @@ interface ResultsViewProps {
   onBack?: () => void;
   footerToggle?: React.ReactNode;
   preferredModel?: string | undefined;
+  initialCitationRequest?: { pageNumber: number; requestId: number } | null;
+  onConsumeInitialCitation?: () => void;
   isEmbedded?: boolean;
 }
 
@@ -249,6 +251,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onBack,
   footerToggle,
   preferredModel,
+  initialCitationRequest = null,
+  onConsumeInitialCitation,
   isEmbedded = false,
 }) => {
   const navigate = useNavigate();
@@ -2373,6 +2377,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 onNewPile={onNewPile}
                 footerToggle={footerToggle}
                 preferredModel={preferredModel}
+                initialCitationRequest={initialCitationRequest}
+                onConsumeInitialCitation={onConsumeInitialCitation}
               />
             </ErrorBoundary>
           ) : isPdfDocument ? (

@@ -361,6 +361,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     ? `sara:chapter-chat:v1:${encodeURIComponent(userId ?? "guest")}:${documentStorageId}`
     : "";
   const loadedDocStorageKeyRef = useRef(historyStorageKey);
+  const cloudSyncHydratedKeyRef = useRef("");
+  const lastCloudSyncPayloadRef = useRef("");
   const historyStorageReady =
     Boolean(historyStorageKey) && loadedHistoryStorageKey === historyStorageKey;
   const activeThreadSlot = isDocumentScope ? "all-chapters" : chapterHistorySlot;
@@ -572,11 +574,117 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           chapterChatThreadsForStorage(collection),
         ])
       );
-      window.localStorage.setItem(historyStorageKey, JSON.stringify({ ...saved, ...serialized }));
+      const merged = { ...saved, ...serialized };
+      window.localStorage.setItem(historyStorageKey, JSON.stringify(merged));
+
+      // Debounced non-blocking cloud sync so Chapter Chat threads follow the user across devices.
+      if (!userId || !safeCloudDocumentId) return;
+      const syncKey = `${userId}:${safeCloudDocumentId}`;
+      if (cloudSyncHydratedKeyRef.current !== syncKey) return;
+      const hasMessages = Object.values(threadCollections).some((collection) =>
+        collection.threads.some((thread) => thread.messages.length > 0)
+      );
+      if (!hasMessages) return;
+      const payloadJson = JSON.stringify({ threads: merged });
+      if (payloadJson === lastCloudSyncPayloadRef.current) return;
+      const timer = window.setTimeout(() => {
+        lastCloudSyncPayloadRef.current = payloadJson;
+        void authenticatedChatFetch(
+          `/api/chat/chapter/threads/${encodeURIComponent(safeCloudDocumentId)}`,
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: payloadJson,
+          },
+          userId
+        ).catch(() => {
+          // Non-blocking: localStorage keeps the authoritative copy when offline.
+        });
+      }, 750);
+      return () => window.clearTimeout(timer);
     } catch {
       // A full or disabled storage quota must not interrupt chapter chat.
     }
-  }, [historyStorageReady, historyStorageKey, threadCollections]);
+  }, [historyStorageReady, historyStorageKey, threadCollections, userId, safeCloudDocumentId]);
+
+  // Hydrate Chapter Chat threads from Postgres on mount when local storage is missing slots.
+  useEffect(() => {
+    if (!historyStorageReady || !historyStorageKey || !userId || !safeCloudDocumentId) return;
+    const syncKey = `${userId}:${safeCloudDocumentId}`;
+    if (cloudSyncHydratedKeyRef.current === syncKey) return;
+    const controller = new AbortController();
+    let cancelled = false;
+
+    void authenticatedChatFetch(
+      `/api/chat/chapter/threads/${encodeURIComponent(safeCloudDocumentId)}`,
+      { method: "GET", signal: controller.signal },
+      userId
+    )
+      .then(async (response) => {
+        if (!response.ok || cancelled) return;
+        const data = (await response.json()) as {
+          threads?: Record<string, unknown> | null;
+        };
+        if (cancelled) return;
+        const remote = data.threads;
+        if (!remote || typeof remote !== "object" || Array.isArray(remote)) return;
+        const localRaw = window.localStorage.getItem(historyStorageKey);
+        const localSaved = localRaw ? (JSON.parse(localRaw) as Record<string, unknown>) : {};
+        const mergedRemoteFirst: Record<string, unknown> = { ...remote };
+        let adoptedRemoteSlot = false;
+        for (const slot of Object.keys(remote)) {
+          const localValue = localSaved[slot];
+          const localCollection = localValue
+            ? restoreChapterChatThreadCollection(localValue, [])
+            : null;
+          const localHasMessages = Boolean(
+            localCollection?.threads.some((t) => t.messages.length > 0)
+          );
+          if (!localHasMessages) {
+            adoptedRemoteSlot = true;
+          } else {
+            mergedRemoteFirst[slot] = localValue;
+          }
+        }
+        if (!adoptedRemoteSlot) return;
+        window.localStorage.setItem(historyStorageKey, JSON.stringify(mergedRemoteFirst));
+        const chapterSaved = mergedRemoteFirst[chapterHistorySlot] ?? mergedRemoteFirst[legacyRangeSlot];
+        const chapterCollection = restoreChapterChatThreadCollection(chapterSaved, []);
+        const documentCollection = restoreChapterChatThreadCollection(
+          mergedRemoteFirst["all-chapters"],
+          []
+        );
+        setThreadCollections((current) => ({
+          ...current,
+          [chapterHistorySlot]: chapterCollection,
+          "all-chapters": documentCollection,
+        }));
+        historyCallbacksRef.current.onHistoryChange(
+          activeChapterChatThread(chapterCollection)?.messages ?? []
+        );
+        historyCallbacksRef.current.onDocumentHistoryChange?.(
+          activeChapterChatThread(documentCollection)?.messages ?? []
+        );
+      })
+      .catch(() => {
+        // Offline or backend unavailable: localStorage continues seamlessly.
+      })
+      .finally(() => {
+        if (!cancelled) cloudSyncHydratedKeyRef.current = syncKey;
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [
+    historyStorageReady,
+    historyStorageKey,
+    userId,
+    safeCloudDocumentId,
+    chapterHistorySlot,
+    legacyRangeSlot,
+  ]);
 
   React.useEffect(() => {
     isMountedRef.current = true;

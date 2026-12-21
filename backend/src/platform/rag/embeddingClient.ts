@@ -5,7 +5,7 @@ import { redactSecretsString } from "../observability/logger.js";
  */
 export const DEFAULT_EMBEDDING_DIMENSIONS = 1536;
 
-export type EmbeddingProvider = "openai" | "google" | "openai-compatible";
+export type EmbeddingProvider = "openai" | "google" | "openrouter" | "openai-compatible";
 
 export type SafeFetchImpl = (
   url: string,
@@ -151,7 +151,12 @@ export async function embedTexts(
     return { model, dimensions, vectors };
   }
 
-  const base = (options.baseUrl?.trim() || "https://api.openai.com/v1").replace(/\/+$/, "");
+  const base = (
+    options.baseUrl?.trim() ||
+    (options.provider === "openrouter"
+      ? "https://openrouter.ai/api/v1"
+      : "https://api.openai.com/v1")
+  ).replace(/\/+$/, "");
   const endpoint = `${base}/embeddings`;
   const response = await doFetch(
     endpoint,
@@ -161,11 +166,16 @@ export async function embedTexts(
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${cleanApiKey}`,
+        ...(options.provider === "openrouter"
+          ? { "HTTP-Referer": "https://tosara.in", "X-Title": "Sara" }
+          : {}),
       },
       body: JSON.stringify({
         model,
         input: cleaned,
-        ...(options.provider === "openai" ? { dimensions } : {}),
+        ...(options.provider === "openai" || options.provider === "openrouter"
+          ? { dimensions }
+          : {}),
       }),
     },
     options.allowLocalHttpForTests
@@ -195,5 +205,7 @@ export async function embedTexts(
 }
 
 function defaultEmbeddingModel(provider: EmbeddingProvider): string {
-  return provider === "google" ? "gemini-embedding-001" : "text-embedding-3-small";
+  if (provider === "google") return "gemini-embedding-001";
+  if (provider === "openrouter") return "openai/text-embedding-3-small";
+  return "text-embedding-3-small";
 }

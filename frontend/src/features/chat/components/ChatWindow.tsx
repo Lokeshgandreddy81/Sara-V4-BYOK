@@ -681,6 +681,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [isReviewPaneOpen, setIsReviewPaneOpen] = useState(false);
   const [reviewFocusMessageId, setReviewFocusMessageId] = useState<string | null>(null);
   const [activeSourcesMessage, setActiveSourcesMessage] = useState<ChatMessage | null>(null);
+  const [pendingChapterPage, setPendingChapterPage] = useState<{
+    pageNumber: number;
+    requestId: number;
+  } | null>(null);
   const [activeWorkspacePanel, setActiveWorkspacePanel] = useState<WorkspacePanelPayload | null>(
     null
   );
@@ -5886,6 +5890,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onRelinkDocument={handleRelinkActiveThreadDocument}
         loadLinkedDocumentFile={latestPdfAttachmentRef ? loadLinkedDocumentFile : undefined}
         preferredModel={selectedModel}
+        initialCitationRequest={pendingChapterPage}
+        onConsumeInitialCitation={() => setPendingChapterPage(null)}
       />
 
       {isSidebarOpen && (
@@ -7247,6 +7253,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   <SourcesPanel
                     sources={activeSourcesMessage.sources}
                     onClose={() => setActiveSourcesMessage(null)}
+                    onOpenPageInChapters={
+                      activeLinkedDocument && !isTemporaryChat
+                        ? (pageNumber) => {
+                            setActiveSourcesMessage(null);
+                            setPendingChapterPage({ pageNumber, requestId: Date.now() });
+                            handleSelectView("chapters");
+                          }
+                        : undefined
+                    }
                   />
                 )}
                 {activeWorkspacePanel &&

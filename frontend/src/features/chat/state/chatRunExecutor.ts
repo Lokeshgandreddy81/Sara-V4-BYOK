@@ -3,6 +3,10 @@ import {
   loadPrivacyPreferences,
 } from "../../customize/publicApi";
 import {
+  getLinkedDocument,
+  normalizeChapterDocumentId,
+} from "../../chapters/publicApi";
+import {
   authenticatedChatFetch,
   consumeChatStream,
   formatChatRequestError,
@@ -1457,6 +1461,25 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       })),
       context: {
         docTitle,
+        ...(() => {
+          const linkedDoc =
+            !isTemporaryChat && targetId
+              ? getLinkedDocument(ownerUserId || "guest", targetId)
+              : null;
+          const activePdf = [...attachments]
+            .reverse()
+            .find(
+              (file) =>
+                (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name)
+            );
+          const uploadedPdf = uploadedPdfAttachments[uploadedPdfAttachments.length - 1];
+          const resolvedDocumentId =
+            linkedDoc?.documentId ||
+            normalizeChapterDocumentId(
+              uploadedPdf?.storagePath || activePdf?.storagePath || activePdf?.id || activePdf?.name
+            );
+          return resolvedDocumentId ? { documentId: resolvedDocumentId } : {};
+        })(),
         projectFiles: chatAttachmentsForContext(attachments),
         chapters: chapters.slice(0, 20).map((chapter) => ({
           title: chapter.merchant || `Chapter ${chapter.row}`,
@@ -1866,6 +1889,36 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         if (userMessageSavePromise) {
           await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
         }
+        return;
+      }
+      const isUnexpectedEmptyResponse =
+        !clarificationReceived &&
+        !permissionReceived &&
+        !resolvedResponseContent.trim() &&
+        requestProgress.mode !== "tasks" &&
+        requestProgress.mode !== "swarm" &&
+        Object.keys(streamModeMetadata).length === 0;
+      if (isUnexpectedEmptyResponse) {
+        const emptyFallback =
+          "The model returned an empty response. Retry, or switch models if this keeps happening.";
+        updateAssistant({
+          content: emptyFallback,
+          isStreaming: false,
+          generationStatus: "error",
+          timestamp: new Date().toISOString(),
+          model,
+        });
+        pendingStreamMessageId = null;
+        chatRunStore.updateRun(runKey, (run) => ({ ...run, isResponding: false }));
+        const snapshot = chatConversationStore.getSnapshot();
+        const viewedRunKey = snapshot.isTemporaryChat
+          ? snapshot.temporaryRunKey
+          : snapshot.activeConversationId;
+        chatRunStore.failRun(runKey, emptyFallback);
+        if (userMessageSavePromise) {
+          await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
+        }
+        void viewedRunKey;
         return;
       }
       const elapsedThinking = firstTokenAt

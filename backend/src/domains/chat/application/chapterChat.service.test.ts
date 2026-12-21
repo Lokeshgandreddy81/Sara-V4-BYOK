@@ -5,6 +5,7 @@ import type { ChapterChatRequest } from "@charan-interiors/contracts";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import {
   enrichChapterRequestWithHybridRag,
+  enrichMainChatWithHybridRag,
   extractStreamingChapterAnswer,
   resolveChapterCitations,
   resolveChapterConflictFindings,
@@ -301,4 +302,50 @@ test("extractStreamingChapterAnswer streams plain ANSWER text without leaking en
     extractStreamingChapterAnswer("ANSWER: Safe answer.\nABST"),
     "Safe answer."
   );
+});
+
+test("enrichMainChatWithHybridRag compresses indexed large PDFs to top-8 page-tagged excerpts and falls back cleanly", async () => {
+  const sqlite = new Database(":memory:");
+  const repo = new DocumentChunkRepository(sqlite, { driver: "sqlite" });
+  await repo.upsertDocumentChunks("user-main", {
+    documentId: "doc-prompt-v4",
+    documentTitle: "Prompt Engineering Volume 4",
+    chunks: [
+      {
+        chunkIndex: 0,
+        pageNumber: 3,
+        headingPath: "Chapter 1: Modality",
+        content: "Native-language reasoning preserves register distinctions across cultures.",
+      },
+      {
+        chunkIndex: 1,
+        pageNumber: 14,
+        headingPath: "Chapter 3: Governance",
+        content: "Evaluation harnesses prevent silent regressions in swarm architectures.",
+      },
+    ],
+  });
+
+  const hugePdfText = `--- Page 1 ---\n${"Intro filler ".repeat(600)}`;
+  const payload = {
+    model: "gemini-2.5-flash-lite",
+    messages: [
+      { role: "user" as const, content: "How do evaluation harnesses prevent regressions?" },
+    ],
+    context: {
+      docTitle: "Prompt Engineering Volume 4",
+      documentId: "doc-prompt-v4",
+      projectFiles: [{ name: "Prompt_Engineering_V4.pdf", content: hugePdfText }],
+    },
+  };
+
+  const enriched = await enrichMainChatWithHybridRag("user-main", payload, { repository: repo });
+  const enrichedFile = enriched.context?.projectFiles?.[0];
+  assert.ok(enrichedFile && typeof enrichedFile !== "string");
+  assert.ok(enrichedFile.content.length < 1_000, "Expected massive token reduction vs raw PDF");
+  assert.match(enrichedFile.content, /\[Page 14\]/);
+  assert.match(enrichedFile.content, /Evaluation harnesses prevent silent regressions/);
+
+  const untouched = await enrichMainChatWithHybridRag("user-other", payload, { repository: repo });
+  assert.equal(untouched, payload);
 });

@@ -68,6 +68,23 @@ export function extractTurnSources(params: {
     if (!name || seenTitles.has(`file:${name}`)) continue;
     seenTitles.add(`file:${name}`);
     const content = typeof file === "string" ? "" : file.content;
+    const pageMatches = content
+      ? [...content.matchAll(/^\[Page\s+(\d+)\](?:[^\n]*)\n([\s\S]{1,180})/gm)].slice(0, 6)
+      : [];
+    if (pageMatches.length > 0) {
+      const seenPages = new Set<string>();
+      for (const match of pageMatches) {
+        const pageNum = match[1];
+        if (!pageNum || seenPages.has(pageNum)) continue;
+        seenPages.add(pageNum);
+        results.push({
+          title: `${name} · p. ${pageNum}`,
+          kind: "chapter",
+          snippet: (match[2] ?? "").replace(/\s+/g, " ").trim().slice(0, 140),
+        });
+      }
+      continue;
+    }
     results.push({
       title: name,
       kind: "file",

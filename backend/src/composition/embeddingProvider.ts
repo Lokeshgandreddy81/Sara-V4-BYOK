@@ -17,8 +17,9 @@ export interface ResolvedUserEmbeddingCredential {
 
 /**
  * Resolves the user's preferred BYOK embedding credential from the encrypted vault.
- * Prefers OpenAI (`text-embedding-3-small`) then Google Gemini (`gemini-embedding-001`),
- * both producing L2-normalized 1536-dim vectors compatible with `document_chunks.embedding`.
+ * Prefers OpenAI (`text-embedding-3-small`), then Google Gemini (`gemini-embedding-001`),
+ * then OpenRouter (`openai/text-embedding-3-small`), all producing L2-normalized 1536-dim
+ * vectors compatible with `document_chunks.embedding`.
  */
 export async function resolveUserEmbeddingCredential(
   userId: string
@@ -43,6 +44,19 @@ export async function resolveUserEmbeddingCredential(
         provider: "google",
         apiKey: google.apiKey.trim(),
         ...(google.baseUrl ? { baseUrl: google.baseUrl } : {}),
+      };
+    }
+  } catch {
+    // Try next provider
+  }
+
+  try {
+    const openrouter = await getProviderCredential(userId, "openrouter");
+    if (openrouter?.apiKey?.trim()) {
+      return {
+        provider: "openrouter",
+        apiKey: openrouter.apiKey.trim(),
+        ...(openrouter.baseUrl ? { baseUrl: openrouter.baseUrl } : {}),
       };
     }
   } catch {

@@ -103,7 +103,7 @@ async function runSingleWorkload(params: {
   const controller = new AbortController();
   const runId = `bench_${mode}_${workload.id}`;
   const steerToken = `bench-steer-token-${mode}-${workload.id}`;
-  const userId = "bench-offline-user";
+  const userId = `bench-offline-user:${mode}:${workload.id}`;
 
   let firstEvidenceAtMs: number | null = null;
   let steeringInjectedAtMs: number | null = null;

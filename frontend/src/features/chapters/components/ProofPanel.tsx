@@ -65,6 +65,8 @@ interface ProofPanelProps {
   confidence?: number | undefined;
   footerToggle?: React.ReactNode;
   preferredModel?: string | undefined;
+  initialCitationRequest?: { pageNumber: number; requestId: number } | null;
+  onConsumeInitialCitation?: () => void;
 }
 
 const CATEGORIES: ReceiptCategory[] = ["Meals", "Travel", "Lodging", "Office", "Other"];
@@ -138,6 +140,8 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   confidence,
   footerToggle,
   preferredModel,
+  initialCitationRequest = null,
+  onConsumeInitialCitation,
 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const reviewDocumentIdentity = `${photo?.id ?? "document"}:${documentHash || ""}`;
@@ -260,6 +264,36 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   const [citationPage, setCitationPage] = useState<number | undefined>();
   const [citationRequestId, setCitationRequestId] = useState(0);
   const pendingCrossChapterCitationRef = useRef<{ row: number; pageNumber: number } | null>(null);
+  const handledInitialCitationIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!initialCitationRequest) return;
+    if (handledInitialCitationIdRef.current === initialCitationRequest.requestId) return;
+    handledInitialCitationIdRef.current = initialCitationRequest.requestId;
+    const { pageNumber } = initialCitationRequest;
+    const currentStart = row.start_page ?? 1;
+    const currentEnd = row.end_page ?? currentStart;
+    if (pageNumber >= currentStart && pageNumber <= currentEnd) {
+      setCitationPage(pageNumber);
+      setCitationRequestId((current) => current + 1);
+      onConsumeInitialCitation?.();
+      return;
+    }
+    const targetRow = allRowsInPhoto.find((candidate) => {
+      const start = candidate.start_page ?? 1;
+      const end = candidate.end_page ?? start;
+      return pageNumber >= start && pageNumber <= end;
+    });
+    if (targetRow) {
+      pendingCrossChapterCitationRef.current = { row: targetRow.row, pageNumber };
+      onSelectRow(targetRow.row);
+      onConsumeInitialCitation?.();
+    } else {
+      setCitationPage(pageNumber);
+      setCitationRequestId((current) => current + 1);
+      onConsumeInitialCitation?.();
+    }
+  }, [allRowsInPhoto, initialCitationRequest, onConsumeInitialCitation, onSelectRow, row.end_page, row.start_page]);
   const stableChapterIdentity =
     row.segment_id ||
     (typeof row.receipt_index_in_photo === "number"

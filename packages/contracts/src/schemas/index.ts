@@ -133,6 +133,7 @@ export const ChatRequestSchema = z.object({
   context: z
     .object({
       docTitle: z.string().max(500).optional(),
+      documentId: z.string().trim().min(1).max(200).optional(),
       projectInstructions: z.string().max(20_000).optional(),
       projectFiles: z
         .array(

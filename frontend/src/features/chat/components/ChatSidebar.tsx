@@ -39,6 +39,7 @@ import type {
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
 import { SidebarAgentCount, SidebarAgentList } from "./SidebarAgentNest";
 import { groupWorkspaceSessionsByConversation } from "../state/workspaceNavigation";
+import { groupConversationsByDate } from "../state/sidebarDateGroups";
 import { WorkspaceSpendPanel } from "./WorkspaceSpendPanel";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -1247,8 +1248,27 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     const activeProjects = projectGroups.filter(
                       (group) => group.sessions.length > 0 || group.name.trim().length > 0
                     );
+                    const recentDateGroups = groupConversationsByDate(recentConvs);
+                    const showDateHeaders =
+                      recentDateGroups.length > 1 ||
+                      (recentDateGroups.length === 1 && recentDateGroups[0]!.label !== "Today");
+                    const renderGroupedRecent = () =>
+                      showDateHeaders ? (
+                        <div className="space-y-2.5">
+                          {recentDateGroups.map((group) => (
+                            <div key={group.label} className="space-y-0.5">
+                              <div className="px-2 pb-0.5 text-[10.5px] font-medium text-[var(--text-muted,#747474)] select-none">
+                                {group.label}
+                              </div>
+                              {group.items.map(renderConvRow)}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        recentConvs.map(renderConvRow)
+                      );
                     if (pinnedConvs.length === 0 && activeProjects.length === 0) {
-                      return recentConvs.map(renderConvRow);
+                      return renderGroupedRecent();
                     }
                     return (
                       <div className="space-y-2">
@@ -1361,7 +1381,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                               <span>{recentExpanded ? "−" : "+"}</span>
                             </button>
                             {recentExpanded && (
-                              <div className="space-y-0.5">{recentConvs.map(renderConvRow)}</div>
+                              <div className="space-y-0.5">{renderGroupedRecent()}</div>
                             )}
                           </div>
                         )}

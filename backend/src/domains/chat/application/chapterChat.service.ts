@@ -1,4 +1,4 @@
-import type { ChapterChatRequest, ChatMessage } from "@charan-interiors/contracts";
+import type { ChapterChatRequest, ChatMessage, ChatRequest } from "@charan-interiors/contracts";
 import { getUnsupportedInputMessage, modelSupportsInput } from "@charan-interiors/contracts";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import { rerankHybridHits } from "../../../platform/rag/hybridReranker.js";
@@ -543,6 +543,100 @@ export async function enrichChapterRequestWithHybridRag(
     return { ...request, evidence };
   } catch {
     return request;
+  }
+}
+
+const MAIN_CHAT_RAG_MIN_FILE_CHARS = 6_000;
+
+/**
+ * Replaces bloated raw PDF text in main-chat `context.projectFiles` with top-8 hybrid RRF
+ * passages from `document_chunks` when the document is indexed, cutting token usage sharply
+ * while preserving explicit `[Page N]` markers for citations. Falls back untouched when unindexed.
+ */
+export async function enrichMainChatWithHybridRag(
+  userId: string | undefined,
+  payload: ChatRequest,
+  options?: {
+    repository?: DocumentChunkRepository;
+    embedQuery?: ((query: string) => Promise<number[] | null>) | undefined;
+  }
+): Promise<ChatRequest> {
+  const documentId = payload.context?.documentId?.trim();
+  const projectFiles = payload.context?.projectFiles;
+  if (!userId || !documentId || !projectFiles?.length) return payload;
+
+  const hasLargePdf = projectFiles.some(
+    (file) =>
+      typeof file !== "string" &&
+      file.content.length >= MAIN_CHAT_RAG_MIN_FILE_CHARS &&
+      (/\.pdf$/i.test(file.name) || /^---\s*Page\s+\d+\s*---$/m.test(file.content))
+  );
+  if (!hasLargePdf) return payload;
+
+  const latestUserQuestion =
+    [...payload.messages].reverse().find((msg) => msg.role === "user")?.content?.trim() ?? "";
+  if (!latestUserQuestion) return payload;
+
+  try {
+    const repository = options?.repository ?? new DocumentChunkRepository();
+    const status = await repository.getDocumentIndexStatus(userId, documentId);
+    if (!status.indexed) return payload;
+
+    let queryEmbedding: number[] | undefined;
+    if (status.hasEmbeddings && options?.embedQuery) {
+      try {
+        const vector = await options.embedQuery(latestUserQuestion);
+        if (vector && vector.length > 0) queryEmbedding = vector;
+      } catch {
+        queryEmbedding = undefined;
+      }
+    }
+
+    const stage1Hits = await repository.searchHybrid(userId, latestUserQuestion, {
+      documentId,
+      ...(queryEmbedding ? { queryEmbedding } : {}),
+      limit: 40,
+    });
+    if (stage1Hits.length === 0) return payload;
+
+    const reranked = await rerankHybridHits(latestUserQuestion, stage1Hits, { topN: 8 });
+    if (reranked.length === 0) return payload;
+
+    const compactExcerpt = reranked
+      .slice(0, 8)
+      .map((hit) => {
+        const pageTag =
+          typeof hit.pageNumber === "number" && hit.pageNumber > 0
+            ? `[Page ${Math.floor(hit.pageNumber)}]`
+            : "[Excerpt]";
+        const heading = hit.headingPath ? ` ${hit.headingPath}` : "";
+        return `${pageTag}${heading}\n${hit.content.trim().slice(0, 2_000)}`;
+      })
+      .join("\n\n---\n\n");
+
+    const updatedFiles = projectFiles.map((file) => {
+      if (
+        typeof file !== "string" &&
+        file.content.length >= MAIN_CHAT_RAG_MIN_FILE_CHARS &&
+        (/\.pdf$/i.test(file.name) || /^---\s*Page\s+\d+\s*---$/m.test(file.content))
+      ) {
+        return {
+          name: file.name,
+          content: `[Retrieved top-${Math.min(8, reranked.length)} relevant passages via Hybrid RAG — cite page numbers inline as (p. N)]\n\n${compactExcerpt}`,
+        };
+      }
+      return file;
+    });
+
+    return {
+      ...payload,
+      context: {
+        ...payload.context,
+        projectFiles: updatedFiles,
+      },
+    };
+  } catch {
+    return payload;
   }
 }
 

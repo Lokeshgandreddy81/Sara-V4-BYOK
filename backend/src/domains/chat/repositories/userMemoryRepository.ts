@@ -1063,7 +1063,9 @@ export class UserMemoryRepository {
         indexedChunkHits = rerankedHits.map((hit) => ({
           sourceType: "project_file" as const,
           sourceId: `${hit.documentId}#${hit.chunkIndex + 1}`,
-          title: hit.citation.citationLabel,
+          title: hit.headingPath
+            ? `${hit.documentTitle} · ${hit.headingPath}`
+            : hit.citation.citationLabel,
           snippet: hit.citation.excerpt,
           score: hit.rerankScore,
           bm25Score: hit.lexicalScore,

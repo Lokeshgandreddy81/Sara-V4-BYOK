@@ -19,6 +19,8 @@ export interface ChatChaptersScreenProps {
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
   loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
   preferredModel?: string | undefined;
+  initialCitationRequest?: { pageNumber: number; requestId: number } | null;
+  onConsumeInitialCitation?: () => void;
   chaptersFooterToggle?: React.ReactNode;
 }
 
@@ -37,6 +39,8 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   onRelinkDocument,
   loadLinkedDocumentFile,
   preferredModel,
+  initialCitationRequest = null,
+  onConsumeInitialCitation,
   chaptersFooterToggle,
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("chapters");
@@ -378,6 +382,8 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
           onBack={onClose}
           footerToggle={chaptersFooterToggle}
           preferredModel={preferredModel}
+          initialCitationRequest={initialCitationRequest}
+          onConsumeInitialCitation={onConsumeInitialCitation}
           isEmbedded={true}
         />
       )}

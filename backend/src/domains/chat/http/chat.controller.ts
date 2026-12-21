@@ -65,7 +65,13 @@ import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import {
   answerChapterQuestion,
   enrichChapterRequestWithHybridRag,
+  enrichMainChatWithHybridRag,
 } from "../application/chapterChat.service.js";
+import {
+  ChapterChatThreadRepository,
+  MAX_CHAPTER_THREADS_JSON_BYTES,
+  isValidChapterThreadDocumentId,
+} from "../repositories/chapterChatThreadRepository.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
   runAgenticWorkspaceTools,
@@ -582,6 +588,12 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
+    }
+    if (identity.userId && payload.context?.documentId) {
+      payload = await enrichMainChatWithHybridRag(identity.userId, payload, {
+        embedQuery: async (query: string) =>
+          (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+      });
     }
     const result = await processChat(payload, {
       injectedApiKey: credential.apiKey,
@@ -1175,6 +1187,12 @@ export async function handleChatStream(
     if (payload.chatMode === "side" && payload.sideParentConversationId) {
       // Read only: the side thread never saves the lesson's state.
       await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
+    }
+    if (identity.userId && payload.context?.documentId) {
+      payload = await enrichMainChatWithHybridRag(identity.userId, payload, {
+        embedQuery: async (query: string) =>
+          (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+      });
     }
     const piiDetokenizer = piiVault?.createStreamingDetokenizer() ?? null;
     const result = await processChatStream(
@@ -2335,6 +2353,60 @@ export async function handleChapterChatStream(
   } finally {
     clearInterval(pingInterval);
   }
+}
+
+const chapterChatThreadsRepo = new ChapterChatThreadRepository();
+
+export async function handleGetChapterChatThreads(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  const documentId =
+    typeof req.params["documentId"] === "string" ? req.params["documentId"].trim() : "";
+  if (!userId) {
+    res.status(401).json({ error: "Authentication required.", requestId: req.id });
+    return;
+  }
+  if (!isValidChapterThreadDocumentId(documentId)) {
+    res.status(400).json({ error: "A valid documentId is required.", requestId: req.id });
+    return;
+  }
+  const stored = await chapterChatThreadsRepo.get(userId, documentId);
+  res.json({
+    documentId,
+    threads: stored?.threads ?? null,
+    updatedAt: stored?.updatedAt ?? null,
+  });
+}
+
+export async function handleSaveChapterChatThreads(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  const documentId =
+    typeof req.params["documentId"] === "string" ? req.params["documentId"].trim() : "";
+  if (!userId) {
+    res.status(401).json({ error: "Authentication required.", requestId: req.id });
+    return;
+  }
+  if (!isValidChapterThreadDocumentId(documentId)) {
+    res.status(400).json({ error: "A valid documentId is required.", requestId: req.id });
+    return;
+  }
+  const body = req.body as { threads?: unknown } | undefined;
+  if (!body || !body.threads || typeof body.threads !== "object" || Array.isArray(body.threads)) {
+    res.status(400).json({ error: "A valid threads object is required.", requestId: req.id });
+    return;
+  }
+  const serialized = JSON.stringify(body.threads);
+  if (Buffer.byteLength(serialized, "utf8") > MAX_CHAPTER_THREADS_JSON_BYTES) {
+    res
+      .status(413)
+      .json({ error: "Chapter chat history exceeds the 1 MB sync limit.", requestId: req.id });
+    return;
+  }
+  const saved = await chapterChatThreadsRepo.upsert(
+    userId,
+    documentId,
+    body.threads as Record<string, unknown>
+  );
+  res.json(saved);
 }
 
 export function handleGetSkills(_req: Request, res: Response): void {

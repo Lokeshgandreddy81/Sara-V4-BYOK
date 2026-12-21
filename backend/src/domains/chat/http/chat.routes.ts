@@ -58,6 +58,8 @@ import {
   handleRollbackSubagentPatch,
   handleChapterChat,
   handleChapterChatStream,
+  handleGetChapterChatThreads,
+  handleSaveChapterChatThreads,
   handleGetChatPreferences,
   handleGetPromptGenieDefaults,
   handleGetSkills,
@@ -300,6 +302,17 @@ chatRouter.post(
   chatStreamLimiter,
   validateBody(ChapterChatRequestSchema),
   asyncHandler(handleChapterChatStream)
+);
+chatRouter.get(
+  "/chat/chapter/threads/:documentId",
+  requireSupabaseUser,
+  asyncHandler(handleGetChapterChatThreads)
+);
+chatRouter.put(
+  "/chat/chapter/threads/:documentId",
+  requireSupabaseUser,
+  chatRateLimiter,
+  asyncHandler(handleSaveChapterChatThreads)
 );
 chatRouter.get("/chat/skills", handleGetSkills);
 chatRouter.get("/chat/prompt-genie/defaults", handleGetPromptGenieDefaults);
