@@ -258,7 +258,11 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   const [citationPage, setCitationPage] = useState<number | undefined>();
   const [citationRequestId, setCitationRequestId] = useState(0);
   const pendingCrossChapterCitationRef = useRef<{ row: number; pageNumber: number } | null>(null);
-  const stableChapterIdentity = row.segment_id || row.id || String(row.row);
+  const stableChapterIdentity =
+    row.segment_id ||
+    (typeof row.receipt_index_in_photo === "number"
+      ? `idx-${row.receipt_index_in_photo}`
+      : `row-${row.row}`);
   const chapterChatKey = `${photo?.id ?? "document"}:${stableChapterIdentity}`;
 
   useEffect(() => {

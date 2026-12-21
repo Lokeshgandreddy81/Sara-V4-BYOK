@@ -72,28 +72,30 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-label={`${isOpen ? "Close" : "Open"} chapter chat menu${activeThread ? `, current chat ${activeThread.title}` : ""}`}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50"
+        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-weak)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:opacity-50"
       >
         <ChevronDown
           size={17}
           aria-hidden="true"
-          className={`shrink-0 text-neutral-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`shrink-0 text-[var(--text-muted)] transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       {isOpen && (
         <div
           role="dialog"
           aria-label="Manage chat threads"
-          className="absolute right-0 top-10 z-40 w-[min(18rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg"
+          className="absolute right-0 top-10 z-40 w-[min(18rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] text-[var(--text-strong)] shadow-lg"
         >
-          <div className="border-b border-neutral-100 px-3 py-2.5">
+          <div className="border-b border-[var(--border-weak)] px-3 py-2.5">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-neutral-900">{scopeName} chat</p>
-              <p className="mt-0.5 truncate text-[10px] text-neutral-500">{scopeTitle}</p>
+              <p className="text-[11px] font-semibold text-[var(--text-strong)]">
+                {scopeName} chat
+              </p>
+              <p className="mt-0.5 truncate text-[10px] text-[var(--text-weak)]">{scopeTitle}</p>
             </div>
           </div>
           <div
-            className="flex items-center gap-1 border-b border-neutral-100 px-3 py-1.5"
+            className="flex items-center gap-1 border-b border-[var(--border-weak)] px-3 py-1.5"
             role="tablist"
             aria-label="Chat scope"
           >
@@ -113,17 +115,17 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                   setRenamingThreadId(null);
                   setTitleDraft("");
                 }}
-                className={`h-7 flex-1 rounded-lg px-2 text-[10px] font-medium transition-colors ${
+                className={`h-7 flex-1 cursor-pointer rounded-lg border-0 px-2 text-[10px] font-medium transition-colors ${
                   scope === value
-                    ? "bg-neutral-900 text-white"
-                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                    ? "bg-[var(--surface-inset)] text-[var(--text-strong)]"
+                    : "bg-transparent text-[var(--text-weak)] hover:bg-[var(--surface-inset)]/60 hover:text-[var(--text-strong)]"
                 }`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div className="border-b border-neutral-100 px-3 py-1.5">
+          <div className="border-b border-[var(--border-weak)] px-3 py-1.5">
             <button
               type="button"
               onClick={() => {
@@ -131,7 +133,7 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                 setRenamingThreadId(null);
                 setTitleDraft("");
               }}
-              className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[11px] font-medium text-white transition-colors hover:bg-neutral-700"
+              className="inline-flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border-0 bg-[var(--text-strong)] px-3 text-[11px] font-medium text-[var(--surface-base)] transition-opacity hover:opacity-90"
             >
               <Plus size={13} aria-hidden="true" />
               New chat
@@ -142,7 +144,9 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
               <div
                 key={thread.id}
                 className={`flex items-center gap-1 rounded-xl p-1 ${
-                  thread.id === activeThreadId ? "bg-neutral-100" : "hover:bg-neutral-50"
+                  thread.id === activeThreadId
+                    ? "bg-[var(--surface-inset)]"
+                    : "hover:bg-[var(--surface-inset)]/60"
                 }`}
               >
                 {renamingThreadId === thread.id ? (
@@ -161,12 +165,12 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                       onChange={(event) => setTitleDraft(event.target.value)}
                       maxLength={60}
                       aria-label="Thread name"
-                      className="h-8 min-w-0 flex-1 rounded-lg border border-neutral-200 bg-white px-2 text-xs text-neutral-900 outline-none focus:border-neutral-400"
+                      className="h-8 min-w-0 flex-1 rounded-lg border border-[var(--border-weak)] bg-[var(--surface-base)] px-2 text-xs text-[var(--text-strong)] outline-none focus:border-[var(--text-weak)]"
                     />
                     <button
                       type="submit"
                       aria-label="Save thread name"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-700 hover:bg-white"
+                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-strong)] hover:bg-[var(--surface-base)]"
                     >
                       <Check size={14} />
                     </button>
@@ -177,7 +181,7 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                         setTitleDraft("");
                       }}
                       aria-label="Cancel rename"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 hover:bg-white"
+                      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-weak)] hover:bg-[var(--surface-base)] hover:text-[var(--text-strong)]"
                     >
                       <X size={14} />
                     </button>
@@ -189,11 +193,13 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                       onSelectThread(thread.id);
                       setIsOpen(false);
                     }}
-                    className="min-w-0 flex-1 truncate rounded-lg px-2 py-1.5 text-left text-[11px] font-medium text-neutral-800"
+                    className="min-w-0 flex-1 cursor-pointer truncate rounded-lg border-0 bg-transparent px-2 py-1.5 text-left text-[11px] font-medium text-[var(--text-strong)]"
                   >
                     {thread.title}
                     {thread.messages.length === 0 && (
-                      <span className="ml-1.5 text-[10px] font-normal text-neutral-400">Empty</span>
+                      <span className="ml-1.5 text-[10px] font-normal text-[var(--text-muted)]">
+                        Empty
+                      </span>
                     )}
                   </button>
                 )}
@@ -206,7 +212,7 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                         setTitleDraft(thread.title);
                       }}
                       aria-label={`Rename ${thread.title}`}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-white hover:text-neutral-900"
+                      className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak)] transition-colors hover:bg-[var(--surface-base)] hover:text-[var(--text-strong)]"
                     >
                       <Pencil size={13} />
                     </button>
@@ -214,7 +220,7 @@ export const ChapterChatThreadMenu: React.FC<ChapterChatThreadMenuProps> = ({
                       type="button"
                       onClick={() => onDeleteThread(thread.id)}
                       aria-label={`Delete ${thread.title}`}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-white hover:text-rose-700"
+                      className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak)] transition-colors hover:bg-[var(--surface-base)] hover:text-rose-500"
                     >
                       <Trash2 size={13} />
                     </button>

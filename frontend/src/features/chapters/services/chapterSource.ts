@@ -2,6 +2,7 @@ import { GlobalWorkerOptions } from "pdfjs-dist";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { loadPdfDocument } from "../../../app/files/pdfDocumentCache";
+import { createBoundedPassageId } from "./chapterRetrieval";
 
 GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -49,7 +50,7 @@ export interface ExtractChapterSourceOptions {
 }
 
 function createPassageId(documentId: string, chapterId: string, pageNumber: number) {
-  return `${documentId}:${chapterId}:page-${pageNumber}`;
+  return createBoundedPassageId(documentId, chapterId, pageNumber);
 }
 
 /**

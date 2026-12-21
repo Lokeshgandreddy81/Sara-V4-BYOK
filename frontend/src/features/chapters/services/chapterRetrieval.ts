@@ -10,6 +10,41 @@ export interface ChapterEvidence {
   text: string;
 }
 
+function stableHexDigest(input: string): string {
+  // Two independent 32-bit FNV-1a passes produce a deterministic 16-hex-char tag without WebCrypto.
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    h1 ^= code;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= code + (i & 0xff);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+}
+
+/** Keeps short IDs unchanged and deterministically bounds long IDs for strict API schemas. */
+export function boundChapterRequestId(rawId: string, maxLength = 160): string {
+  const trimmed = rawId.trim();
+  if (trimmed.length <= maxLength) return trimmed;
+  const digest = stableHexDigest(trimmed);
+  const suffix = `-${digest}`;
+  const prefixLength = Math.max(1, maxLength - suffix.length);
+  return `${trimmed.slice(0, prefixLength)}${suffix}`;
+}
+
+/** Keeps passage IDs compact enough that appending `:chunk-N` stays well under the 300-char contract cap. */
+export function createBoundedPassageId(
+  documentId: string,
+  chapterId: string,
+  pageNumber: number
+): string {
+  const full = `${documentId}:${chapterId}:page-${pageNumber}`;
+  if (full.length <= 240) return full;
+  return `${boundChapterRequestId(documentId, 64)}:${boundChapterRequestId(chapterId, 96)}:page-${pageNumber}`;
+}
+
 export function prepareChapterEvidence(
   passages: RetrievedChapterPassage[],
   images: ChapterPageImage[] = [],

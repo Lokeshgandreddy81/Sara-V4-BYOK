@@ -34,7 +34,11 @@ import {
   useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
-import { prepareChapterEvidence, retrieveChapterPassages } from "../services/chapterRetrieval";
+import {
+  boundChapterRequestId,
+  prepareChapterEvidence,
+  retrieveChapterPassages,
+} from "../services/chapterRetrieval";
 import {
   indexChapterDocumentFromPdf,
   normalizeChapterDocumentId,
@@ -98,6 +102,7 @@ interface ChapterChatPanelProps {
 
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
 const CHAPTER_MODEL_STORAGE_PREFIX = "sara:chapter-chat-model:v1:";
+const resolvedCloudIndexModeCache = new Map<string, "hybrid" | "lexical">();
 
 function resolveConnectedChapterModel(hasKey?: (provider: ProviderId) => boolean): AiModelId {
   if (hasKey) {
@@ -487,6 +492,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   };
 
   const sourceKey = `${activeChapterId}:${activeStartPage}:${activeEndPage}`;
+  const requestChapterId = boundChapterRequestId(sourceKey, 160);
+  const requestDocumentId = boundChapterRequestId(documentId, 160);
   const pageRange =
     activeStartPage === activeEndPage
       ? `page ${activeStartPage}`
@@ -626,8 +633,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       title: activeTitle,
       startPage: activeStartPage,
       endPage: activeEndPage,
-      documentId,
-      chapterId: sourceKey,
+      documentId: requestDocumentId,
+      chapterId: requestChapterId,
       signal: controller.signal,
     })
       .then(
@@ -646,14 +653,24 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       cancelled = true;
       controller.abort();
     };
-  }, [pdfUrl, activeTitle, activeStartPage, activeEndPage, sourceKey, activeChapterId, documentId]);
+  }, [pdfUrl, activeTitle, activeStartPage, activeEndPage, requestChapterId, requestDocumentId]);
 
   React.useEffect(() => {
     if (!userId || !pdfUrl || !safeCloudDocumentId) {
       setCloudIndexState("idle");
       return;
     }
-    const indexKey = `${userId}:${safeCloudDocumentId}:${pdfUrl}:${cloudIndexRetryNonce}`;
+    const cacheKey = `${userId}:${safeCloudDocumentId}`;
+    if (cloudIndexRetryNonce === 0) {
+      const cachedMode = resolvedCloudIndexModeCache.get(cacheKey);
+      if (cachedMode) {
+        setCloudIndexState(cachedMode);
+        return;
+      }
+    } else {
+      resolvedCloudIndexModeCache.delete(cacheKey);
+    }
+    const indexKey = `${cacheKey}:${pdfUrl}:${cloudIndexRetryNonce}`;
     if (indexedDocumentKeyRef.current === indexKey) return;
     indexedDocumentKeyRef.current = indexKey;
 
@@ -676,7 +693,9 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     }).then((status) => {
       if (cancelled) return;
       if (status?.indexed) {
-        setCloudIndexState(status.mode === "hybrid" ? "hybrid" : "lexical");
+        const mode = status.mode === "hybrid" ? "hybrid" : "lexical";
+        resolvedCloudIndexModeCache.set(cacheKey, mode);
+        setCloudIndexState(mode);
       } else {
         setCloudIndexState("error");
         if (indexedDocumentKeyRef.current === indexKey) {
@@ -861,8 +880,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         headers: provider.headers,
         signal: controller.signal,
         body: JSON.stringify({
-          chapterId: source.chapterId,
-          chapterTitle: source.title,
+          chapterId: boundChapterRequestId(source.chapterId, 160),
+          chapterTitle: source.title.trim().slice(0, 300) || "Chapter",
           ...(safeCloudDocumentId
             ? {
                 documentId: safeCloudDocumentId,
@@ -957,7 +976,12 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           ]);
           return;
         }
-        const firstDetail = error.details?.[0]?.message;
+        const firstIssue = error.details?.[0];
+        const firstDetail = firstIssue?.message
+          ? firstIssue.path
+            ? `${firstIssue.path}: ${firstIssue.message}`
+            : firstIssue.message
+          : "";
         const baseError = error.error || `Chapter chat failed (${response.status}).`;
         throw new Error(firstDetail ? `${baseError}: ${firstDetail}` : baseError);
       }
@@ -1103,13 +1127,27 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     };
   });
   if (isSending && streamingAnswer) {
-    chatMessages.push({
-      id: "__chapter-streaming__",
-      role: "assistant",
-      content: streamingAnswer,
-      timestamp: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-      isStreaming: true,
-    });
+    let streamingIndex = -1;
+    for (let i = chatMessages.length - 1; i >= 0; i -= 1) {
+      if (chatMessages[i]?.role === "assistant" && chatMessages[i]?.isStreaming) {
+        streamingIndex = i;
+        break;
+      }
+    }
+    if (streamingIndex >= 0) {
+      chatMessages[streamingIndex] = {
+        ...chatMessages[streamingIndex]!,
+        content: streamingAnswer,
+      };
+    } else {
+      chatMessages.push({
+        id: "__chapter-streaming__",
+        role: "assistant",
+        content: streamingAnswer,
+        timestamp: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+        isStreaming: true,
+      });
+    }
   }
 
   const renderChapterMessageSupplement = (message: ChatMessage) => {
@@ -1154,7 +1192,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 "compare-sources"
               )
             }
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-brand-blue-light hover:text-brand-purple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
           >
             <Layers size={12} aria-hidden="true" />
             Find agreements and conflicts
@@ -1175,7 +1213,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                     "knowledge-map"
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-brand-blue-light hover:text-brand-purple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
+                className="inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
               >
                 <Layers size={12} aria-hidden="true" />
                 Build knowledge map
@@ -1194,7 +1232,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                     "answer-review"
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-brand-blue-light hover:text-brand-purple focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple"
+                className="inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
               >
                 Review answer
               </button>
@@ -1202,7 +1240,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           </div>
         )}
         {chapterMessage?.attachmentsUnavailable && (
-          <p className="mt-2 text-[11px] text-neutral-500">
+          <p className="mt-2 text-[11px] text-[var(--text-weak)]">
             Reattach these files if you retry this question; file contents are not saved with chat
             history.
           </p>
@@ -1223,7 +1261,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 key={label}
                 type="button"
                 onClick={() => void sendQuestion(prompt, selectedModel)}
-                className="rounded-full border border-neutral-200/60 bg-neutral-100 hover:bg-neutral-200 px-3 py-1.5 text-[11px] font-medium text-neutral-700 hover:text-neutral-900 transition-colors cursor-pointer"
+                className="cursor-pointer rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)]"
               >
                 {label}
               </button>
