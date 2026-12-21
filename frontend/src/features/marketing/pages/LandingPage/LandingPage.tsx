@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { LandingView } from "../../components/LandingView";
-import { useAppContext } from "../../state/useAppContext";
+import { useAppContext } from "../../../chapters/publicApi";
 import { LandingPageErrorBoundary } from "./ErrorBoundary";
 
 export const LandingPageContent: React.FC = () => {

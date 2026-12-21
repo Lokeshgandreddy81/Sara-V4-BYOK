@@ -15,7 +15,7 @@ import { RequireAuth } from "./app/auth/RequireAuth";
 import { PageRoute } from "./app/components/PageRoute";
 import { lazyWithRetry } from "./app/components/lazyWithRetry";
 
-import { LandingPageSkeleton } from "./features/chapters/pages/LandingPage/loading";
+import { LandingPageSkeleton } from "./features/marketing/pages/LandingPage/loading";
 import { ResultsPageSkeleton } from "./features/chapters/pages/ResultsPage/loading";
 import { RoadmapPageSkeleton } from "./features/roadmaps/pages/RoadmapPage/loading";
 import { BenchmarksPageSkeleton } from "./features/benchmarks/pages/BenchmarksPage/loading";
@@ -25,27 +25,27 @@ import { ScheduledPageSkeleton } from "./features/scheduled/pages/ScheduledPage/
 import { CodingAgentsPageSkeleton } from "./features/benchmarks/pages/CodingAgentsPage/loading";
 
 const LandingPage = lazyWithRetry(() =>
-  import("./features/chapters/pages/LandingPage").then(({ LandingPage }) => ({
+  import("./features/marketing/pages/LandingPage").then(({ LandingPage }) => ({
     default: LandingPage,
   }))
 );
 const FeaturesPage = lazyWithRetry(() =>
-  import("./features/chapters/pages/publicApi").then(({ FeaturesPage }) => ({
+  import("./features/marketing/publicApi").then(({ FeaturesPage }) => ({
     default: FeaturesPage,
   }))
 );
 const PricingPage = lazyWithRetry(() =>
-  import("./features/chapters/pages/publicApi").then(({ PricingPage }) => ({
+  import("./features/marketing/publicApi").then(({ PricingPage }) => ({
     default: PricingPage,
   }))
 );
 const InsightsPage = lazyWithRetry(() =>
-  import("./features/chapters/pages/publicApi").then(({ InsightsPage }) => ({
+  import("./features/marketing/publicApi").then(({ InsightsPage }) => ({
     default: InsightsPage,
   }))
 );
 const DocsPage = lazyWithRetry(() =>
-  import("./features/chapters/pages/publicApi").then(({ DocsPage }) => ({
+  import("./features/marketing/publicApi").then(({ DocsPage }) => ({
     default: DocsPage,
   }))
 );

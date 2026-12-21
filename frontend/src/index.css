@@ -1275,6 +1275,10 @@ select:focus-visible,
   background-image: none;
 }
 
+[data-color-scheme="dark"] .study-desk {
+  background-color: var(--surface-base);
+}
+
 .study-stage {
   background-color: #ffffff;
   scrollbar-width: none !important;

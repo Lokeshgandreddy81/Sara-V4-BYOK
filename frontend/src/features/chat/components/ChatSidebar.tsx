@@ -6,7 +6,6 @@ import {
   Shapes,
   Briefcase,
   BarChart3,
-  BookOpen,
   GitFork,
   Loader2,
   Trash2,
@@ -650,7 +649,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const workspaceNavItems = [
       { key: "projects" as const, label: "Projects", icon: ProjectsIcon },
       { key: "artifacts" as const, label: "Artifacts", icon: Shapes },
-      { key: "chapters" as const, label: "Chapters", icon: BookOpen },
       { key: "customize" as const, label: "Customize", icon: Briefcase },
     ];
 

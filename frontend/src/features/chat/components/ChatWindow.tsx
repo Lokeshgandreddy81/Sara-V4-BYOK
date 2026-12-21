@@ -42,7 +42,49 @@ import { SourcesPanel } from "./SourcesPanel";
 import { RightWorkspacePanel } from "./RightWorkspacePanel";
 import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
 import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roadmaps/publicApi";
+import {
+  fetchChapterDocumentIndexStatus,
+  getLinkedDocument,
+  linkDocumentToThread,
+  normalizeChapterDocumentId,
+  THREAD_DOCUMENT_LINKS_EVENT,
+  type LinkedThreadDocument,
+  type LinkThreadDocumentInput,
+} from "../../chapters/publicApi";
+import { ChatChaptersModeToggle } from "./ChatChaptersModeToggle";
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
+
+function isPdfAttachmentFile(file: { name?: string; type?: string; mimeType?: string }): boolean {
+  return (
+    file.mimeType === "application/pdf" ||
+    file.type === "application/pdf" ||
+    (typeof file.name === "string" && /\.pdf$/i.test(file.name))
+  );
+}
+
+function estimatePdfPageCountFromContent(content?: string): number | undefined {
+  if (!content) return undefined;
+  const matches = content.match(/^---\s*Page\s+\d+\s*---$/gm);
+  return matches && matches.length > 0 ? matches.length : undefined;
+}
+
+function buildThreadDocInputFromPdf(pdfAtt: {
+  id?: string;
+  name: string;
+  storagePath?: string;
+  content?: string;
+}): LinkThreadDocumentInput | null {
+  const normalizedDocId = normalizeChapterDocumentId(
+    pdfAtt.storagePath || pdfAtt.id || pdfAtt.name
+  );
+  if (!normalizedDocId) return null;
+  const pageCount = estimatePdfPageCountFromContent(pdfAtt.content);
+  return {
+    documentId: normalizedDocId,
+    documentTitle: pdfAtt.name,
+    ...(pageCount ? { pageCount } : {}),
+  };
+}
 import { ChatWindowModals } from "./ChatWindowModals";
 import { formatContextMeterSummary } from "../state/contextCompaction";
 import {
@@ -2074,6 +2116,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setConversations((prev) => [newChat, ...prev]);
           setActiveConversationId(newId);
         }
+        if (!isTemporaryChat && targetConversationId) {
+          const pdfAtt = [...attachments].reverse().find((file) => isPdfAttachmentFile(file));
+          const linkInput = pdfAtt ? buildThreadDocInputFromPdf(pdfAtt) : null;
+          if (linkInput) {
+            linkDocumentToThread(currentUserId || "guest", targetConversationId, linkInput);
+          }
+        }
 
         const updateAssistant = (content: string, streaming: boolean) => {
           if (isTemporaryChat) {
@@ -2182,8 +2231,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         });
         sideExchanges = collected.exchanges;
       }
-      const run = (finalAttachments: ChatAttachmentFile[]) =>
-        chatRunStore.executeRun({
+      const run = (finalAttachments: ChatAttachmentFile[]) => {
+        if (!isTemporaryChat && activeConversationId) {
+          const pdfAtt = [...finalAttachments].reverse().find((file) => isPdfAttachmentFile(file));
+          const linkInput = pdfAtt ? buildThreadDocInputFromPdf(pdfAtt) : null;
+          if (linkInput) {
+            linkDocumentToThread(currentUserId || "guest", activeConversationId, linkInput);
+          }
+        }
+        return chatRunStore.executeRun({
           ...(outgoingChatMode ? { chatMode: outgoingChatMode } : {}),
           text,
           model,
@@ -2210,6 +2266,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           user: user?.uid ? { uid: user.uid } : null,
           chapters,
         });
+      };
       // Unsent ink on this conversation's drawing pad rides along with the message.
       const sheet = drawSheetsRef.current[sessionKey];
       if (!sheet || !isDrawingPending(sheet)) return run(attachments);
@@ -2762,6 +2819,109 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const currentMessages = useMemo(
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
+  );
+
+  const [linkedDocVersion, setLinkedDocVersion] = useState(0);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const bump = () => setLinkedDocVersion((v) => v + 1);
+    window.addEventListener(THREAD_DOCUMENT_LINKS_EVENT, bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener(THREAD_DOCUMENT_LINKS_EVENT, bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  const latestPdfAttachment = useMemo(() => {
+    for (let i = currentMessages.length - 1; i >= 0; i -= 1) {
+      const list = currentMessages[i]?.attachments;
+      if (!Array.isArray(list) || list.length === 0) continue;
+      for (let j = list.length - 1; j >= 0; j -= 1) {
+        const att = list[j];
+        if (att && isPdfAttachmentFile(att)) return att;
+      }
+    }
+    return null;
+  }, [currentMessages]);
+
+  const activeLinkedDocument = useMemo<LinkedThreadDocument | null>(() => {
+    void linkedDocVersion;
+    if (isTemporaryChat || !activeConversationId) return null;
+    const stored = getLinkedDocument(currentUserId || "guest", activeConversationId);
+    if (stored) return stored;
+    if (!latestPdfAttachment) return null;
+    const linkInput = buildThreadDocInputFromPdf(latestPdfAttachment);
+    if (!linkInput) return null;
+    return {
+      ...linkInput,
+      updatedAt: latestPdfAttachment.uploadedAt ?? Date.now(),
+    };
+  }, [
+    activeConversationId,
+    currentUserId,
+    isTemporaryChat,
+    latestPdfAttachment,
+    linkedDocVersion,
+  ]);
+
+  useEffect(() => {
+    if (isTemporaryChat || !activeConversationId || !latestPdfAttachment) return;
+    const scopeUserId = currentUserId || "guest";
+    if (getLinkedDocument(scopeUserId, activeConversationId)) return;
+    const linkInput = buildThreadDocInputFromPdf(latestPdfAttachment);
+    if (!linkInput) return;
+    linkDocumentToThread(scopeUserId, activeConversationId, linkInput);
+  }, [activeConversationId, currentUserId, isTemporaryChat, latestPdfAttachment]);
+
+  const checkedIndexStatusKeyRef = useRef<string | null>(null);
+  const activeLinkedDocumentId = activeLinkedDocument?.documentId ?? null;
+
+  useEffect(() => {
+    if (isTemporaryChat || !activeConversationId || !currentUserId || !activeLinkedDocumentId) {
+      return;
+    }
+    const statusKey = `${currentUserId}:${activeConversationId}:${activeLinkedDocumentId}`;
+    if (checkedIndexStatusKeyRef.current === statusKey) return;
+    checkedIndexStatusKeyRef.current = statusKey;
+
+    const controller = new AbortController();
+    const targetDocId = activeLinkedDocumentId;
+    const targetConvId = activeConversationId;
+    const targetUserId = currentUserId;
+
+    void fetchChapterDocumentIndexStatus(targetDocId, targetUserId, controller.signal).then(
+      (status) => {
+        if (controller.signal.aborted || !status) return;
+        const currentStored = getLinkedDocument(targetUserId, targetConvId);
+        if (!currentStored || currentStored.documentId !== targetDocId) return;
+        const isHybridIndexed = status.indexed === true && status.mode === "hybrid";
+        if (currentStored.hybridRagIndexed === isHybridIndexed) return;
+        linkDocumentToThread(targetUserId, targetConvId, {
+          documentId: currentStored.documentId,
+          documentTitle: currentStored.documentTitle,
+          ...(currentStored.pageCount ? { pageCount: currentStored.pageCount } : {}),
+          ...(currentStored.chapterCount ? { chapterCount: currentStored.chapterCount } : {}),
+          hybridRagIndexed: isHybridIndexed,
+        });
+      }
+    );
+
+    return () => {
+      controller.abort();
+      if (checkedIndexStatusKeyRef.current === statusKey) {
+        checkedIndexStatusKeyRef.current = null;
+      }
+    };
+  }, [activeConversationId, activeLinkedDocumentId, currentUserId, isTemporaryChat]);
+
+  const handleRelinkActiveThreadDocument = useCallback(
+    (nextDocument: LinkThreadDocumentInput) => {
+      if (isTemporaryChat || !activeConversationId) return;
+      linkDocumentToThread(currentUserId || "guest", activeConversationId, nextDocument);
+    },
+    [activeConversationId, currentUserId, isTemporaryChat]
   );
 
   useEffect(() => {
@@ -5663,6 +5823,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onCreateTeamPreset={handleCreateTeamPreset}
         onUpdateTeamPreset={handleUpdateTeamPreset}
         onDeleteTeamPreset={handleDeleteTeamPreset}
+        linkedDocument={activeLinkedDocument}
+        onRelinkDocument={handleRelinkActiveThreadDocument}
       />
 
       {isSidebarOpen && (
@@ -5984,8 +6146,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               )}
             </div>
 
-            {/* Center/Right: Find, Export Menu & Temporary Chat Toggle Button */}
+            {/* Center/Right: Centered Mode Toggle (PDF threads), Share & Overflow */}
             <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
+              {activeLinkedDocument && !isTemporaryChat && (
+                <ChatChaptersModeToggle
+                  activeMode="chat"
+                  documentTitle={activeLinkedDocument.documentTitle}
+                  className="md:absolute md:left-1/2 md:-translate-x-1/2"
+                  onSelectMode={(mode) => {
+                    if (mode === "chapters") handleSelectView("chapters");
+                  }}
+                />
+              )}
               {!isEmptyChat &&
                 (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
                   <button
@@ -6602,6 +6774,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       forkingMessageId={forkingMessageId}
                       findMatchedMessageIds={inThreadFindResult.matchedMessageIds}
                       activeFindMessageId={activeFindMessageId}
+                      linkedDocument={activeLinkedDocument}
+                      onOpenChapters={
+                        activeLinkedDocument ? () => handleSelectView("chapters") : undefined
+                      }
                     />
                   </DiagramPreviewContext.Provider>
                   {activeView === "chat" && currentMessages.length > 0 && (

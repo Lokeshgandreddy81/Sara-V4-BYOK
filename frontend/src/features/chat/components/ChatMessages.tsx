@@ -110,6 +110,8 @@ import {
   type RoadmapBlockNodeAction,
 } from "../../roadmaps/publicApi";
 import { EmbeddableBenchmarkBoard } from "../../benchmarks/publicApi";
+import type { LinkedThreadDocument } from "../../chapters/publicApi";
+import { InlineChaptersEntryCard } from "./InlineChaptersEntryCard";
 
 function introducesDebugLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
   const challengeId = messages[index]?.debug?.challenge?.id;
@@ -629,6 +631,8 @@ interface ChatMessagesProps {
     instruction?: string;
   }) => Promise<SelectiveRerunClientResult>;
   activeRunKey?: string;
+  linkedDocument?: LinkedThreadDocument | null;
+  onOpenChapters?: () => void;
 }
 
 const REFINE_MISS_OPTIONS: ReadonlyArray<{ reason: PromptGenieMissReason; label: string }> = [
@@ -739,10 +743,27 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     activeTeamPresetId,
     onSelectiveRerun,
     activeRunKey,
+    linkedDocument = null,
+    onOpenChapters,
   }) => {
     const checkpointBoundaryMessageId = checkpoint
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
       : undefined;
+    let latestPdfMessageId: string | undefined;
+    if (onOpenChapters) {
+      for (let idx = messages.length - 1; idx >= 0; idx -= 1) {
+        const candidate = messages[idx];
+        if (
+          candidate?.role === "user" &&
+          candidate.attachments?.some(
+            (file) => (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name)
+          )
+        ) {
+          latestPdfMessageId = candidate.id;
+          break;
+        }
+      }
+    }
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
     const [expandedSourcesId, setExpandedSourcesId] = useState<string | null>(null);
@@ -1537,6 +1558,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               )}
                               <MessageTimestamp timestamp={message.timestamp} />
                             </div>
+                            {onOpenChapters &&
+                              linkedDocument &&
+                              message.id === latestPdfMessageId && (
+                                <InlineChaptersEntryCard
+                                  documentTitle={linkedDocument.documentTitle}
+                                  pageCount={linkedDocument.pageCount}
+                                  chapterCount={linkedDocument.chapterCount}
+                                  hybridRagIndexed={linkedDocument.hybridRagIndexed}
+                                  onOpenChapters={onOpenChapters}
+                                />
+                              )}
                           </>
                         )}
                         {imageUploadProgress?.messageId === message.id && (

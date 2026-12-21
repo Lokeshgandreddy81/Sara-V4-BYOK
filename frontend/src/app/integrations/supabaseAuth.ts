@@ -10,6 +10,17 @@ function authCallbackUrl(nextPath: string): string {
 export function subscribeToChatAuth(
   callback: (user: User | null, event: AuthChangeEvent) => void
 ): () => void {
+  const isMockAuthEnabled = import.meta.env.DEV && import.meta.env.VITE_E2E_MOCK_AUTH === "true";
+  if (isMockAuthEnabled && window.localStorage.getItem("sara-e2e-signed-out") !== "true") {
+    callback(
+      {
+        id: "e2e-sara-mobile-user",
+        email: "mobile.audit@example.test",
+      } as User,
+      "INITIAL_SESSION"
+    );
+    return () => undefined;
+  }
   if (!supabase) {
     callback(null, "INITIAL_SESSION");
     return () => undefined;
