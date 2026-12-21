@@ -1,3 +1,4 @@
+/* global document, window */
 (function () {
   var root = document.documentElement;
   try {
@@ -77,7 +78,7 @@
 
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", bg);
-  } catch (_e) {
+  } catch {
     root.setAttribute("data-color-theme", "total-default");
     root.setAttribute("data-color-scheme", "light");
     root.setAttribute("data-zoom-scale", "85");

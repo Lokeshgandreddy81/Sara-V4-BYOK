@@ -98,7 +98,7 @@ test("invalid visual shows an error while AssistantResponse preserves surroundin
         "This explanation stays visible.\n\n```sara-ui:table\n{}\n```\n\nAnd this closing note stays too.",
     })
   );
-  assert.match(markup, /Visualization error/);
+  assert.match(markup, /Visualization fallback/);
   assert.match(markup, /This explanation stays visible\./);
   assert.match(markup, /And this closing note stays too\./);
 });
@@ -182,7 +182,7 @@ test("AssistantResponse renders a static assumption test and preserves adjacent 
       ].join("\n\n"),
     })
   );
-  assert.match(invalidMarkup, /Visualization error/);
+  assert.match(invalidMarkup, /Visualization fallback/);
   assert.match(invalidMarkup, /Opening context remains\./);
   assert.match(invalidMarkup, /Closing context remains\./);
 });
@@ -222,7 +222,7 @@ test("AssistantResponse renders comparison data when the recommendation discusse
     })
   );
 
-  assert.doesNotMatch(markup, /Visualization error/);
+  assert.doesNotMatch(markup, /Visualization fallback/);
   assert.match(markup, /comparison-workspace/);
   assert.match(markup, /Research summary stays visible\./);
   assert.match(markup, /Ather Rizta/);
@@ -877,7 +877,7 @@ test("unknown Ripple handlers show a visual error and preserve surrounding prose
       content: `Before tool.\n\n\`\`\`ripple\n${JSON.stringify({ version: "1.0", state: { amount: 2 }, ui: { type: "SaraCalculator", onClick: "fetch(secret)", props: { title: "Unsafe", resultLabel: "Result", expression: "state.amount", inputs: [{ id: "amount", label: "Amount", min: 0, max: 10 }] } } })}\n\`\`\`\n\nAfter tool.`,
     })
   );
-  assert.match(markup, /Visualization error/);
+  assert.match(markup, /Visualization fallback/);
   assert.match(markup, /Before tool\./);
   assert.match(markup, /After tool\./);
 });
@@ -899,7 +899,7 @@ test("invalid OpenUI expressions show a visual error and preserve the surroundin
     })
   );
 
-  assert.match(markup, /Visualization error/);
+  assert.match(markup, /Visualization fallback/);
   assert.match(markup, /Before remains\./);
   assert.match(markup, /After remains\./);
   assert.match(markup, /expressions and actions are not allowed/);
@@ -943,7 +943,7 @@ test("an A2UI component outside Sara's catalog shows a visual error and preserve
     })
   );
 
-  assert.match(markup, /Visualization error/);
+  assert.match(markup, /Visualization fallback/);
   assert.match(markup, /Intro remains\./);
   assert.match(markup, /Closing note remains\./);
   assert.doesNotMatch(markup, /<script>/);

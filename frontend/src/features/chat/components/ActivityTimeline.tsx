@@ -88,7 +88,7 @@ const FRIENDLY_TOOL_LABELS: Readonly<Record<string, string>> = {
 export function humanizeActivityText(raw: string): string {
   const cleaned = raw
     .replace(/[`*_~#>]+/g, "")
-    .replace(/[{}\[\]]/g, " ")
+    .replace(/[{}[\]]/g, " ")
     .replace(/\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b/gi, (token) => {
       const lower = token.toLowerCase();
       return FRIENDLY_TOOL_LABELS[lower] ?? lower.replace(/_/g, " ");
