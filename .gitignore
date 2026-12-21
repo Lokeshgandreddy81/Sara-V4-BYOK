@@ -83,7 +83,7 @@ venv/
 .venv/
 
 # Large assets & marketing
-marketing/
+/marketing/
 *.zip
 .vercel
 .env*
