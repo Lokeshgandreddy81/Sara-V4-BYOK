@@ -51,14 +51,18 @@ function hasInvalidAttachmentReference(
     mimeType?: string | undefined;
   }>
 ): boolean {
-  const allowedMimeTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-  return attachments.some(
-    (attachment) =>
-      attachment.storagePath !== undefined &&
-      (!isOwnedUploadPath(userId, attachment.storagePath, "image") ||
-        !attachment.mimeType ||
-        !allowedMimeTypes.has(attachment.mimeType))
-  );
+  const allowedImageMimeTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+  return attachments.some((attachment) => {
+    if (attachment.storagePath === undefined) return false;
+    if (!attachment.mimeType) return true;
+    if (attachment.mimeType === "application/pdf") {
+      return !isOwnedUploadPath(userId, attachment.storagePath, "pdf");
+    }
+    return (
+      !allowedImageMimeTypes.has(attachment.mimeType) ||
+      !isOwnedUploadPath(userId, attachment.storagePath, "image")
+    );
+  });
 }
 
 export async function listConversations(req: Request, res: Response): Promise<void> {

@@ -311,11 +311,9 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
       page.getByText("Walk me through the replication trade-offs in this chapter.")
     ).toBeVisible();
 
-    const headerToggle = page.getByTestId("chat-chapters-mode-toggle");
-    await expect(headerToggle).toBeVisible();
-    await expect(page.getByTestId("chat-session-telemetry").getByTestId("chat-chapters-mode-toggle")).toBeVisible();
-    await expect(page.getByTestId("mode-tab-chat")).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByTestId("mode-tab-chapters")).toHaveAttribute("aria-selected", "false");
+    // Single calm doorway in Main Chat: no footer Chat|Chapters toggle, no redundant Side panel link on PDF chip.
+    await expect(page.getByTestId("chat-chapters-mode-toggle")).toHaveCount(0);
+    await expect(page.getByTestId("open-document-side-panel")).toHaveCount(0);
 
     const inlineCard = page.getByTestId("inline-chapters-entry-card");
     await expect(inlineCard).toBeVisible();
@@ -369,9 +367,9 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     }
     await page.screenshot({ path: "/tmp/option-b-4-chapters-loaded.png", fullPage: false });
 
-    // 5. Return to Chat -> inline card still visible after re-link!
+    // 5. Return to Chat -> inline card still visible after re-link, no footer toggle clutter!
     await linkedChaptersFooter.getByTestId("mode-tab-chat").click();
-    await expect(page.getByTestId("chat-chapters-mode-toggle")).toBeVisible();
+    await expect(page.getByTestId("chat-chapters-mode-toggle")).toHaveCount(0);
     await expect(page.getByTestId("inline-chapters-entry-card")).toBeVisible();
 
     // 6. Multi-PDF thread: ONLY latest PDF turn renders the card, and real indexed=true shows Hybrid RAG pill.

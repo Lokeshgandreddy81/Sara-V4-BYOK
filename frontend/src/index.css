@@ -4254,7 +4254,15 @@ select:focus-visible,
   color: #57606a !important;
 }
 
-[data-show-timestamps="true"] [data-message-timestamp="true"],
+[data-message-timestamp="true"] {
+  display: none;
+}
+
+[data-show-timestamps="true"] [data-message-timestamp="true"] {
+  display: inline;
+  opacity: 1 !important;
+}
+
 [data-show-timestamps="true"] :has(> [data-message-timestamp="true"]) {
   opacity: 1 !important;
 }

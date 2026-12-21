@@ -1366,10 +1366,17 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           attachmentSignal.cleanup();
         }
         if (!attachmentSaveOk) {
+          const warning =
+            uploadedPdfAttachments.length > 0 && imageAttachments.length > 0
+              ? "Your attachments were sent, but couldn’t be saved to this message’s history."
+              : uploadedPdfAttachments.length > 0
+                ? uploadedPdfAttachments.length === 1
+                  ? "Your PDF was sent, but couldn’t be saved to this message’s history."
+                  : "Your PDFs were sent, but couldn’t be saved to this message’s history."
+                : "Your images were sent, but couldn’t be saved to this message’s history.";
           chatRunStore.updateRun(runKey, (run) => ({
             ...run,
-            saveMessageWarning:
-              "Your images were sent, but couldn’t be saved to this message’s history.",
+            saveMessageWarning: warning,
           }));
         } else {
           chatConversationStore.setConversations((previous) =>

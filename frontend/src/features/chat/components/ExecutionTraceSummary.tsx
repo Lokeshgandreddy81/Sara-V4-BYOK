@@ -22,12 +22,12 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
   const trace = deriveExecutionTraceView(message);
   if (!trace) return null;
 
-  const hasDetails =
-    Boolean(trace.tokens) ||
+  const hasSubstantiveActivity =
     trace.deltas.length > 0 ||
-    trace.toolSummaries.length > 0;
+    trace.toolSummaries.length > 0 ||
+    Boolean(trace.durationLabel);
 
-  if (!hasDetails) return null;
+  if (!hasSubstantiveActivity) return null;
 
   return (
     <div className={isLatest ? "chat-thinking-status" : ""}>
@@ -56,8 +56,8 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
         >
           {trace.tokens && (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
-              <span className="text-neutral-400">Tokens</span>
-              <span className="text-neutral-700">
+              <span className="text-[var(--text-muted)]">Tokens</span>
+              <span className="text-[var(--text-strong)]">
                 {trace.tokens.inputLabel} in
                 {trace.tokens.cachedLabel
                   ? ` · ${trace.tokens.cachedLabel} cached${
@@ -73,16 +73,16 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
 
           {trace.deltas.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
-              <span className="text-neutral-400">Outputs</span>
+              <span className="text-[var(--text-muted)]">Outputs</span>
               {trace.deltas.slice(0, 4).map((diff) => (
                 <button
                   key={diff.id}
                   type="button"
                   onClick={() => onOpenReviewPane?.(message.id)}
-                  className="inline-flex items-center gap-1 rounded-md bg-neutral-100/80 px-1.5 py-0.5 text-[11.5px] text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 border-0 cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 rounded-md border-0 bg-[var(--surface-inset)] px-1.5 py-0.5 text-[11.5px] text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-base)] cursor-pointer"
                 >
                   <span className="truncate max-w-[150px]">{diff.title}</span>
-                  <span className="font-mono text-[10.5px] text-emerald-700">
+                  <span className="font-mono text-[10.5px] text-emerald-500">
                     +{diff.linesAdded}
                   </span>
                 </button>
@@ -91,7 +91,7 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenReviewPane(message.id)}
-                  className="text-[11.5px] font-medium text-neutral-500 hover:text-neutral-900 border-0 bg-transparent cursor-pointer transition-colors"
+                  className="text-[11.5px] font-medium text-[var(--text-weak)] hover:text-[var(--text-strong)] border-0 bg-transparent cursor-pointer transition-colors"
                 >
                   Review →
                 </button>
@@ -101,16 +101,16 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
 
           {trace.toolSummaries.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5 tabular-nums">
-              <span className="font-medium text-neutral-700 mr-1">Tools</span>
+              <span className="font-medium text-[var(--text-strong)] mr-1">Tools</span>
               {trace.toolSummaries.map((tool, index) => (
                 <span
                   key={`${tool.name}-${index}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-neutral-200/80 bg-white px-1.5 py-0.5 text-[10.5px] text-neutral-600"
+                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-weak)] bg-[var(--surface-base)] px-1.5 py-0.5 text-[10.5px] text-[var(--text-weak)]"
                   title={tool.summary}
                 >
-                  <span className="font-mono text-neutral-800">{tool.name}</span>
+                  <span className="font-mono text-[var(--text-strong)]">{tool.name}</span>
                   {tool.durationLabel && (
-                    <span className="text-neutral-400">{tool.durationLabel}</span>
+                    <span className="text-[var(--text-muted)]">{tool.durationLabel}</span>
                   )}
                 </span>
               ))}

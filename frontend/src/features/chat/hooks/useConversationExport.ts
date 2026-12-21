@@ -51,6 +51,7 @@ export interface UseConversationExportResult {
   setIsHeaderExportMenuOpen: Dispatch<SetStateAction<boolean>>;
   copiedTranscript: boolean;
   exportActionError: string;
+  clearExportActionError: () => void;
   headerExportMenuRef: RefObject<HTMLDivElement | null>;
   copiedTranscriptTimeoutRef: RefObject<number | null>;
   activeExportTarget: ConversationExportTarget;
@@ -256,6 +257,7 @@ export function useConversationExport(
     setIsHeaderExportMenuOpen,
     copiedTranscript,
     exportActionError,
+    clearExportActionError: () => setExportActionError(""),
     headerExportMenuRef,
     copiedTranscriptTimeoutRef,
     activeExportTarget,

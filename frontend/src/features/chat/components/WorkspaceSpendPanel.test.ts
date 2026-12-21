@@ -25,6 +25,19 @@ test("WorkspaceSpendPanel omits itself when there are no runs and never invents 
     renderToStaticMarkup(React.createElement(WorkspaceSpendPanel, { spend: empty })),
     ""
   );
+  const negligibleEstimated: WorkspaceSpendDashboard = {
+    ...empty,
+    totals: {
+      ...empty.totals,
+      runsCount: 1,
+      measuredRunsCount: 1,
+      estimatedCostUsd: 0,
+    },
+  };
+  assert.equal(
+    renderToStaticMarkup(React.createElement(WorkspaceSpendPanel, { spend: negligibleEstimated })),
+    ""
+  );
   assert.equal(formatSpendBounds(undefined), null);
 });
 

@@ -98,6 +98,7 @@ interface ChapterChatPanelProps {
   onOpenProviders: () => void;
   onOpenCitation: (pageNumber: number) => void;
   footerToggle?: React.ReactNode;
+  preferredModel?: string | undefined;
 }
 
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
@@ -279,13 +280,18 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   onOpenProviders,
   onOpenCitation,
   footerToggle,
+  preferredModel,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
   const { hasKey } = useProviderKeys();
   const [scope, setScope] = useState<ChapterChatScope>("chapter");
-  const [selectedModel, setSelectedModel] = useState<AiModelId>(() =>
-    readSavedChapterModel(userId, hasKey)
+  const validPreferredModel =
+    preferredModel && getModelMeta(preferredModel as AiModelId)?.id
+      ? (preferredModel as AiModelId)
+      : null;
+  const [selectedModel, setSelectedModel] = useState<AiModelId>(
+    () => validPreferredModel ?? readSavedChapterModel(userId, hasKey)
   );
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
   const [composerDraftPrompt, setComposerDraftPrompt] = useState("");
@@ -297,8 +303,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     Record<string, Array<{ messages: ChapterChatMessage[]; prompt: string }>>
   >({});
   useEffect(() => {
-    setSelectedModel(readSavedChapterModel(userId, hasKey));
-  }, [hasKey, userId]);
+    setSelectedModel(validPreferredModel ?? readSavedChapterModel(userId, hasKey));
+  }, [hasKey, userId, validPreferredModel]);
   useModelCatalog(selectedModel.includes("/"));
   const supportsVision = getModelMeta(selectedModel).inputModalities?.includes("image") === true;
   const [source, setSource] = useState<ChapterSource | null>(null);

@@ -2247,6 +2247,27 @@ async function prepareTurnExecution(
     }
   }
   let messages = payload.messages;
+  const turnAttachedDocs = attachedDocuments(payload);
+  if (turnAttachedDocs.length > 0 && messages.length > 0) {
+    const lastIndex = messages.length - 1;
+    const lastMsg = messages[lastIndex];
+    if (lastMsg?.role === "user") {
+      const fileNames = turnAttachedDocs
+        .map((doc) => doc.name.trim())
+        .filter(Boolean)
+        .slice(0, 10)
+        .join(", ");
+      if (fileNames) {
+        messages = [
+          ...messages.slice(0, lastIndex),
+          {
+            ...lastMsg,
+            content: `[Attached file(s) in workspace context: ${fileNames} — answer directly from their contents when the user refers to "this", "the PDF", or asks to learn/summarize.]\n\n${lastMsg.content}`,
+          },
+        ];
+      }
+    }
+  }
   const imagePages = (
     payload as {
       imagePages?: LlmGenerateParams["imagePages"];

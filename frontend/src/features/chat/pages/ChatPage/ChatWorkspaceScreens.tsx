@@ -84,6 +84,7 @@ export interface ChatWorkspaceScreensProps {
   linkedDocument?: LinkedThreadDocument | null;
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
   loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
+  preferredModel?: string | undefined;
 }
 
 export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
@@ -117,6 +118,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   linkedDocument = null,
   onRelinkDocument,
   loadLinkedDocumentFile,
+  preferredModel,
 }) => {
   let screen: React.ReactNode = null;
 
@@ -253,6 +255,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
               linkedDocument={linkedDocument}
               onRelinkDocument={onRelinkDocument}
               loadLinkedDocumentFile={loadLinkedDocumentFile}
+              preferredModel={preferredModel}
               chaptersFooterToggle={
                 linkedDocument ? (
                   <ChatChaptersModeToggle

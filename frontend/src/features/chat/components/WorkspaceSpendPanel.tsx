@@ -46,6 +46,14 @@ export const WorkspaceSpendPanel: React.FC<WorkspaceSpendPanelProps> = ({
   }, [open]);
 
   if (spend.totals.runsCount === 0) return null;
+  if (
+    !defaultOpen &&
+    spend.totals.billedCostUsd === undefined &&
+    spend.totals.estimatedCostUsd !== undefined &&
+    spend.totals.estimatedCostUsd < 0.01
+  ) {
+    return null;
+  }
 
   const { totals, bounds } = spend;
   const summaryLabel =

@@ -107,6 +107,7 @@ interface ResultsViewProps {
   onNewPile: () => void;
   onBack?: () => void;
   footerToggle?: React.ReactNode;
+  preferredModel?: string | undefined;
   isEmbedded?: boolean;
 }
 
@@ -247,6 +248,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onNewPile,
   onBack,
   footerToggle,
+  preferredModel,
   isEmbedded = false,
 }) => {
   const navigate = useNavigate();
@@ -2370,6 +2372,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 exportSweeping={exportSweeping}
                 onNewPile={onNewPile}
                 footerToggle={footerToggle}
+                preferredModel={preferredModel}
               />
             </ErrorBoundary>
           ) : isPdfDocument ? (

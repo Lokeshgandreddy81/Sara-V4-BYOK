@@ -407,11 +407,86 @@ test("sent user messages render inline visible Edit, Revert, and Copy controls w
 
   assert.equal(markup.match(/data-slot="user-message-actions"/g)?.length, 2);
   assert.equal(markup.match(/aria-label="Edit input"/g)?.length, 2);
-  assert.equal(markup.match(/aria-label="Revert turn into composer"/g)?.length, 2);
   assert.equal(markup.match(/aria-label="Copy input"/g)?.length, 2);
+  assert.equal(markup.match(/aria-label="More message actions"/g)?.length, 2);
+  // Revert & Save to memory are tucked behind the labelled overflow menu rather than always bare.
+  assert.doesNotMatch(markup, /aria-label="Revert turn into composer"/);
+  assert.doesNotMatch(markup, /aria-label="Save to memory"/);
   assert.doesNotMatch(markup, /sm:opacity-0 sm:group-hover\/user-msg:opacity-100/);
   assert.doesNotMatch(markup, /sm:absolute sm:right-0 sm:top-full/);
   assert.doesNotMatch(markup, /-mt-3/);
+});
+
+test("ChatMessages never attaches InlineChaptersEntryCard to a mismatched PDF message", async () => {
+  registerHooks({
+    load(url, context, nextLoad) {
+      if (url.endsWith("katex/dist/katex.min.css")) {
+        return { format: "module", source: "export default {};", shortCircuit: true };
+      }
+      return nextLoad(url, context);
+    },
+  });
+  const { ChatMessages } = await import("./ChatMessages");
+
+  const mismatchedMarkup = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        {
+          id: "u-pdf",
+          role: "user",
+          content: "Study this",
+          attachments: [
+            {
+              id: "att-1",
+              name: "07_Prompt_Engineering_Masterclass.pdf",
+              size: 1024,
+              mimeType: "application/pdf",
+            },
+          ],
+        },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      linkedDocument: {
+        documentId: "16-prompt-chaining-mastery-bible-pdf",
+        documentTitle: "16_Prompt_Chaining_Mastery_Bible.pdf",
+        updatedAt: Date.now(),
+      },
+      onOpenChapters: () => {},
+    })
+  );
+  assert.doesNotMatch(mismatchedMarkup, /inline-chapters-entry-card/);
+
+  const matchedMarkup = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        {
+          id: "u-pdf-match",
+          role: "user",
+          content: "Study this",
+          attachments: [
+            {
+              id: "att-2",
+              name: "07_Prompt_Engineering_Masterclass.pdf",
+              size: 1024,
+              mimeType: "application/pdf",
+            },
+          ],
+        },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      linkedDocument: {
+        documentId: "a".repeat(64),
+        documentTitle: "07_Prompt_Engineering_Masterclass.pdf",
+        updatedAt: Date.now(),
+      },
+      onOpenChapters: () => {},
+    })
+  );
+  assert.match(matchedMarkup, /inline-chapters-entry-card/);
 });
 
 test("ChatMessages collapses consecutive unanswered user prompts even when wording differs", async () => {

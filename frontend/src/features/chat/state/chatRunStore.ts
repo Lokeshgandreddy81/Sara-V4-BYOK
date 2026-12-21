@@ -230,6 +230,15 @@ export class ChatRunStore {
     return true;
   }
 
+  clearSaveMessageWarning(runKey: string): boolean {
+    const resolvedRunKey = this.resolveKey(runKey);
+    const run = this.runs.get(resolvedRunKey);
+    if (!run || !run.saveMessageWarning) return false;
+    this.runs.set(resolvedRunKey, { ...run, saveMessageWarning: null });
+    this.publish();
+    return true;
+  }
+
   setRetry(runKey: string, retry: TurnRetryState | null): boolean {
     const resolvedRunKey = this.resolveKey(runKey);
     const run = this.runs.get(resolvedRunKey);

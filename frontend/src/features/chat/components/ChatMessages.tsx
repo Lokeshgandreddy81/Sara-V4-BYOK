@@ -158,6 +158,32 @@ function extractPanelArtifactPayload(content: string): WorkspacePanelPayload | n
 }
 import type { PermissionDecision } from "../state/permissionGate";
 
+function normalizeDocKey(raw: string | undefined): string {
+  if (!raw) return "";
+  return raw
+    .trim()
+    .replace(/[^a-zA-Z0-9._:-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 200)
+    .toLowerCase();
+}
+
+function pdfAttachmentMatchesLinkedDocument(
+  file: { id?: string; name: string; storagePath?: string; mimeType?: string; type?: string },
+  linkedDocument: { documentId: string; documentTitle: string }
+): boolean {
+  const isPdf = (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name);
+  if (!isPdf) return false;
+  const linkedId = normalizeDocKey(linkedDocument.documentId);
+  const candidateIds = [file.storagePath, file.id, file.name]
+    .map(normalizeDocKey)
+    .filter(Boolean);
+  if (linkedId && candidateIds.includes(linkedId)) return true;
+  const linkedTitle = linkedDocument.documentTitle.trim().toLowerCase();
+  const fileName = file.name.trim().toLowerCase();
+  return Boolean(linkedTitle && fileName && linkedTitle === fileName);
+}
+
 const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
   if (!timestamp) return null;
   const date = new Date(timestamp);
@@ -167,7 +193,7 @@ const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
       data-message-timestamp="true"
       dateTime={isValidDate ? timestamp : undefined}
       title={isValidDate ? date.toLocaleString() : undefined}
-      className="ml-1 text-[11px] leading-none text-neutral-400 tabular-nums font-mono"
+      className="ml-1 text-[11px] leading-none text-[var(--text-muted,#808080)] tabular-nums"
     >
       {isValidDate
         ? date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
@@ -750,13 +776,13 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
       : undefined;
     let latestPdfMessageId: string | undefined;
-    if (onOpenChapters) {
+    if (onOpenChapters && linkedDocument) {
       for (let idx = messages.length - 1; idx >= 0; idx -= 1) {
         const candidate = messages[idx];
         if (
           candidate?.role === "user" &&
-          candidate.attachments?.some(
-            (file) => (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name)
+          candidate.attachments?.some((file) =>
+            pdfAttachmentMatchesLinkedDocument(file, linkedDocument)
           )
         ) {
           latestPdfMessageId = candidate.id;
@@ -778,7 +804,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (!openMoreMenuId) return;
       const handlePointerDown = (event: PointerEvent) => {
         const target = event.target as HTMLElement | null;
-        if (target?.closest("[data-assistant-more-menu]")) return;
+        if (target?.closest("[data-assistant-more-menu], [data-user-more-menu]")) return;
         setOpenMoreMenuId(null);
       };
       const handleKeyDown = (event: KeyboardEvent) => {
@@ -1417,16 +1443,16 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 {message.content}
                               </div>
                             </CollapsibleMessageContent>
-                            {/* Action buttons down below the input text: edit & copy */}
+                            {/* Action buttons below the user prompt: edit, copy, and labelled overflow */}
                             <div
                               data-slot="user-message-actions"
-                              className="mt-1 flex h-6 items-center justify-end gap-1 select-none text-[var(--text-muted,#808080)] opacity-80 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
+                              className="mt-1 flex h-6 items-center justify-end gap-0.5 select-none text-[var(--text-muted,#808080)] opacity-55 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
                             >
                               {userBranchMeta?.[message.id] &&
                                 userBranchMeta[message.id]!.total > 1 &&
                                 onSelectUserBranch && (
                                   <div
-                                    className="mr-0.5 inline-flex items-center gap-0.5 rounded-full border border-neutral-200 bg-neutral-50/80 px-1 py-0.5 text-[11px] font-medium text-neutral-600 tabular-nums"
+                                    className="mr-0.5 inline-flex items-center gap-0.5 rounded-full border border-[var(--border-weak)] bg-[var(--surface-raised)] px-1 py-0.5 text-[11px] font-medium text-[var(--text-weak)] tabular-nums"
                                     role="group"
                                     aria-label="Prompt branches"
                                   >
@@ -1442,7 +1468,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                         isThinking || userBranchMeta[message.id]!.currentIndex <= 0
                                       }
                                       aria-label="Previous prompt branch"
-                                      className="p-0.5 rounded-full hover:bg-neutral-200/70 disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
+                                      className="p-0.5 rounded-full hover:bg-[var(--surface-inset)] disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
                                     >
                                       <ChevronLeft size={12} strokeWidth={2} />
                                     </button>
@@ -1464,7 +1490,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                           userBranchMeta[message.id]!.total - 1
                                       }
                                       aria-label="Next prompt branch"
-                                      className="p-0.5 rounded-full hover:bg-neutral-200/70 disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
+                                      className="p-0.5 rounded-full hover:bg-[var(--surface-inset)] disabled:opacity-35 disabled:cursor-not-allowed border-0 bg-transparent cursor-pointer"
                                     >
                                       <ChevronRight size={12} strokeWidth={2} />
                                     </button>
@@ -1489,34 +1515,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 }}
                                 title="Edit input"
                                 aria-label="Edit input"
-                                className="p-1 rounded-full hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                className="p-1 rounded-full bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
                               >
                                 <Pencil size={13} strokeWidth={1.75} />
                               </button>
-                              {onRevertMessage && (
-                                <button
-                                  type="button"
-                                  onClick={() => onRevertMessage(message.id)}
-                                  disabled={isThinking}
-                                  title="Revert turn into composer"
-                                  aria-label="Revert turn into composer"
-                                  className="p-1 rounded-full hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-40"
-                                >
-                                  <Undo2 size={13} strokeWidth={1.75} />
-                                </button>
-                              )}
-                              {onSaveToMemory && message.content.trim().length > 0 && (
-                                <button
-                                  type="button"
-                                  data-testid="save-message-to-memory"
-                                  onClick={() => onSaveToMemory(message.content, "user")}
-                                  title="Save to memory"
-                                  aria-label="Save to memory"
-                                  className="p-1 rounded-full hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                                >
-                                  <Brain size={13} strokeWidth={1.75} />
-                                </button>
-                              )}
                               <button
                                 type="button"
                                 onClick={() => handleCopy(message.id, message.content)}
@@ -1534,24 +1536,93 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                       ? "Copy failed"
                                       : "Copy input"
                                 }
-                                className="p-1 rounded-full hover:bg-neutral-200/60 hover:text-neutral-900 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                className="p-1 rounded-full bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
                               >
                                 {isCopied ? (
-                                  <Check size={12} className="text-neutral-900" strokeWidth={2} />
+                                  <Check
+                                    size={12}
+                                    className="text-[var(--text-strong)]"
+                                    strokeWidth={2}
+                                  />
                                 ) : copyFailedId === message.id ? (
                                   <CircleAlert
                                     size={13}
-                                    className="text-neutral-900"
+                                    className="text-[var(--text-strong)]"
                                     strokeWidth={1.75}
                                   />
                                 ) : (
                                   <Copy size={13} strokeWidth={1.75} />
                                 )}
                               </button>
+                              {(onRevertMessage ||
+                                (onSaveToMemory && message.content.trim().length > 0)) && (
+                                <div className="relative" data-user-more-menu>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setOpenMoreMenuId((prev) =>
+                                        prev === `user-more:${message.id}`
+                                          ? null
+                                          : `user-more:${message.id}`
+                                      )
+                                    }
+                                    aria-haspopup="menu"
+                                    aria-expanded={openMoreMenuId === `user-more:${message.id}`}
+                                    aria-label="More message actions"
+                                    title="More actions"
+                                    data-testid="user-message-more-actions"
+                                    className={`p-1 rounded-full transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)] ${
+                                      openMoreMenuId === `user-more:${message.id}`
+                                        ? "bg-[var(--surface-inset)] text-[var(--text-strong)]"
+                                        : "bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
+                                    }`}
+                                  >
+                                    <MoreHorizontal size={13} strokeWidth={1.75} />
+                                  </button>
+                                  {openMoreMenuId === `user-more:${message.id}` && (
+                                    <div
+                                      role="menu"
+                                      aria-label="Message actions"
+                                      className="absolute right-0 top-full mt-1 z-40 w-48 rounded-[10px] border border-[var(--border-weak)] bg-[var(--surface-raised)] p-1 space-y-0.5 shadow-lg text-[12px] text-[var(--text-weak)] animate-in fade-in zoom-in-95 duration-100"
+                                    >
+                                      {onRevertMessage && (
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          disabled={isThinking}
+                                          onClick={() => {
+                                            setOpenMoreMenuId(null);
+                                            onRevertMessage(message.id);
+                                          }}
+                                          className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] border-0 bg-transparent cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                                        >
+                                          <Undo2 size={13} strokeWidth={1.75} />
+                                          <span>Revert to composer</span>
+                                        </button>
+                                      )}
+                                      {onSaveToMemory && message.content.trim().length > 0 && (
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          data-testid="save-message-to-memory"
+                                          onClick={() => {
+                                            setOpenMoreMenuId(null);
+                                            onSaveToMemory(message.content, "user");
+                                          }}
+                                          className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] border-0 bg-transparent cursor-pointer"
+                                        >
+                                          <Brain size={13} strokeWidth={1.75} />
+                                          <span>Save to memory</span>
+                                        </button>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                               {copyFailedId === message.id && (
                                 <span
                                   role="status"
-                                  className="text-[11px] text-neutral-900 font-medium"
+                                  className="text-[11px] text-[var(--text-strong)] font-medium"
                                 >
                                   Copy failed
                                 </span>
@@ -2948,7 +3019,7 @@ function ChatFileAttachment({
           {formatFileSize(file.size)}
         </span>
         {action}
-        {!isImage && onOpenWorkspacePanel && (
+        {!isImage && !isPdf && onOpenWorkspacePanel && (
           <button
             type="button"
             data-testid="open-document-side-panel"

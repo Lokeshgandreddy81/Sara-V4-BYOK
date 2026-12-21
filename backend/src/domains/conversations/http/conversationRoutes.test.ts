@@ -434,3 +434,105 @@ test("conversations persist projectId across create, update, get, list, and fork
     "proj-workspace-1"
   );
 });
+
+test("PATCH /api/conversations/:id/messages/:messageId/attachments allows owned PDFs and rejects MIME/purpose mismatches", async (t) => {
+  const app = createApp();
+  const server: Server = createServer(app);
+  mockSupabaseUserLookup(t);
+
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  t.after(async () => {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve()))
+    );
+  });
+
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+  const baseUrl = `http://127.0.0.1:${address.port}/api/conversations`;
+  const uid = "conv-pdf-owner";
+  const headers = {
+    Authorization: `Bearer ${tokenFor(uid)}`,
+    "Content-Type": "application/json",
+  };
+
+  const createdRes = await nativeFetch(baseUrl, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ title: "PDF Thread", model: "gemini-2.5-flash-lite" }),
+  });
+  assert.equal(createdRes.status, 201);
+  const { conversation } = (await createdRes.json()) as { conversation: { id: string } };
+
+  const msgRes = await nativeFetch(`${baseUrl}/${conversation.id}/messages`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ role: "user", content: "Study this PDF", status: "complete" }),
+  });
+  assert.equal(msgRes.status, 201);
+  const { message } = (await msgRes.json()) as { message: { id: string } };
+
+  const pdfPath = `${uid}/pdf/11111111-1111-4111-8111-111111111111.pdf`;
+  const imgPath = `${uid}/image/22222222-2222-4222-8222-222222222222.png`;
+
+  const okPdfRes = await nativeFetch(`${baseUrl}/${conversation.id}/messages/${message.id}/attachments`, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify({
+      attachments: [
+        { name: "masterclass.pdf", size: 311400, mimeType: "application/pdf", storagePath: pdfPath },
+      ],
+    }),
+  });
+  assert.equal(okPdfRes.status, 204);
+
+  const mismatchPdfOnImage = await nativeFetch(
+    `${baseUrl}/${conversation.id}/messages/${message.id}/attachments`,
+    {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        attachments: [
+          { name: "spoof.pdf", size: 100, mimeType: "application/pdf", storagePath: imgPath },
+        ],
+      }),
+    }
+  );
+  assert.equal(mismatchPdfOnImage.status, 400);
+
+  const mismatchImageOnPdf = await nativeFetch(
+    `${baseUrl}/${conversation.id}/messages/${message.id}/attachments`,
+    {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        attachments: [
+          { name: "spoof.png", size: 100, mimeType: "image/png", storagePath: pdfPath },
+        ],
+      }),
+    }
+  );
+  assert.equal(mismatchImageOnPdf.status, 400);
+
+  const otherUserPdf = await nativeFetch(
+    `${baseUrl}/${conversation.id}/messages/${message.id}/attachments`,
+    {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        attachments: [
+          {
+            name: "other.pdf",
+            size: 100,
+            mimeType: "application/pdf",
+            storagePath: `someone-else/pdf/33333333-3333-4333-8333-333333333333.pdf`,
+          },
+        ],
+      }),
+    }
+  );
+  assert.equal(otherUserPdf.status, 400);
+});

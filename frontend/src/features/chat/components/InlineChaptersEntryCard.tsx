@@ -27,7 +27,7 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
     metaParts.push("Hybrid RAG");
   }
   if (metaParts.length === 0) {
-    metaParts.push("3-pane PDF reader");
+    metaParts.push("PDF document");
   }
   const metaSummary = metaParts.join(" · ");
 

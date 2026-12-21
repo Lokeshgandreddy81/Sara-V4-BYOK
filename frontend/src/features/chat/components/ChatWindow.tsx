@@ -51,7 +51,6 @@ import {
   type LinkedThreadDocument,
   type LinkThreadDocumentInput,
 } from "../../chapters/publicApi";
-import { ChatChaptersModeToggle } from "./ChatChaptersModeToggle";
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
 
 function isPdfAttachmentFile(file: { name?: string; type?: string; mimeType?: string }): boolean {
@@ -3147,6 +3146,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setIsHeaderExportMenuOpen,
     copiedTranscript,
     exportActionError,
+    clearExportActionError,
     headerExportMenuRef,
     copiedTranscriptTimeoutRef,
     activeExportTarget,
@@ -5885,6 +5885,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         linkedDocument={activeLinkedDocument}
         onRelinkDocument={handleRelinkActiveThreadDocument}
         loadLinkedDocumentFile={latestPdfAttachmentRef ? loadLinkedDocumentFile : undefined}
+        preferredModel={selectedModel}
       />
 
       {isSidebarOpen && (
@@ -6840,21 +6841,52 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     />
                   )}
                   {[
-                    artifactActionError,
-                    retryActionError,
-                    forkActionError,
-                    exportActionError,
-                    saveMessageWarning,
+                    {
+                      id: "artifact",
+                      message: artifactActionError,
+                      onDismiss: () => setArtifactActionError(""),
+                    },
+                    {
+                      id: "retry",
+                      message: retryActionError,
+                      onDismiss: () => setRetryActionError(""),
+                    },
+                    {
+                      id: "fork",
+                      message: forkActionError,
+                      onDismiss: () => setForkActionError(""),
+                    },
+                    {
+                      id: "export",
+                      message: exportActionError,
+                      onDismiss: clearExportActionError,
+                    },
+                    {
+                      id: "save-warning",
+                      message: saveMessageWarning,
+                      onDismiss: () => {
+                        if (currentRunKey) chatRunStore.clearSaveMessageWarning(currentRunKey);
+                      },
+                    },
                   ]
-                    .filter((banner): banner is string => Boolean(banner))
-                    .map((banner, index) => (
-                      <p
-                        key={`${index}-${banner}`}
+                    .filter((banner) => Boolean(banner.message))
+                    .map((banner) => (
+                      <div
+                        key={banner.id}
                         role="alert"
-                        className="mx-auto mb-3 w-[min(800px,calc(100%-2.5rem))] rounded-[10px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5 text-[12px] font-medium text-[var(--text-strong,#161616)] shadow-none"
+                        className="mx-auto mb-3 flex w-[min(800px,calc(100%-2.5rem))] items-center justify-between gap-3 rounded-[10px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2 text-[12px] font-medium text-[var(--text-strong,#161616)] shadow-none"
                       >
-                        {banner}
-                      </p>
+                        <span className="min-w-0 flex-1">{banner.message}</span>
+                        <button
+                          type="button"
+                          onClick={banner.onDismiss}
+                          aria-label="Dismiss notification"
+                          title="Dismiss"
+                          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
+                        >
+                          <X size={13} strokeWidth={1.9} aria-hidden="true" />
+                        </button>
+                      </div>
                     ))}
                   <div className="chat-preview-composer relative z-10 w-full min-w-0 shrink-0 animate-in fade-in duration-150 pt-3 pb-2 sm:pb-2.5 bg-gradient-to-t from-[var(--surface-base)] from-70% via-[var(--surface-base)]/95 to-transparent">
                     {activeConversationId && (
@@ -7175,52 +7207,38 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
                         />
-                        {currentMessages.length > 0 && (contextUsage || (activeLinkedDocument && !isTemporaryChat)) && (
-                          <div
-                            data-testid="chat-session-telemetry"
-                            className="chat-composer-column mt-1.5 flex w-full items-center justify-between gap-2 px-1 font-mono text-[10.5px] text-[var(--text-muted,#808080)] select-none"
-                          >
-                            <span className="truncate tabular-nums">
-                              {contextUsage ? (
-                                <>
-                                  {/* The composer shows the full model name from lg up; only
-                                      repeat it here where the composer abbreviates it. */}
-                                  <span className="lg:hidden">
-                                    {getModelMeta(selectedModel)?.name ?? selectedModel}
-                                    {" · "}
-                                  </span>
-                                  {
-                                    formatContextMeterSummary({
-                                      usedTokens: contextUsage.usedTokens,
-                                      limitTokens: contextUsage.limitTokens,
-                                    }).formattedUsed
-                                  }{" "}
-                                  /{" "}
-                                  {
-                                    formatContextMeterSummary({
-                                      usedTokens: contextUsage.usedTokens,
-                                      limitTokens: contextUsage.limitTokens,
-                                    }).formattedLimit
-                                  }
-                                </>
-                              ) : null}
-                            </span>
-                            {activeLinkedDocument && !isTemporaryChat ? (
-                              <ChatChaptersModeToggle
-                                activeMode="chat"
-                                documentTitle={activeLinkedDocument.documentTitle}
-                                className="font-sans"
-                                onSelectMode={(mode) => {
-                                  if (mode === "chapters") handleSelectView("chapters");
-                                }}
-                              />
-                            ) : (
-                              <span className="shrink-0">
-                                {isThinking ? "Streaming…" : "Ready · ⌘/ shortcuts"}
+                        {(() => {
+                          const showContextMeter = Boolean(
+                            contextUsage &&
+                              contextUsage.limitTokens > 0 &&
+                              contextUsage.usedTokens / contextUsage.limitTokens >= 0.6
+                          );
+                          if (currentMessages.length === 0 || !showContextMeter || !contextUsage) {
+                            return null;
+                          }
+                          return (
+                            <div
+                              data-testid="chat-session-telemetry"
+                              className="chat-composer-column mt-1.5 flex w-full items-center justify-between gap-2 px-1 font-mono text-[10.5px] text-[var(--text-muted,#808080)] select-none"
+                            >
+                              <span className="truncate tabular-nums">
+                                {
+                                  formatContextMeterSummary({
+                                    usedTokens: contextUsage.usedTokens,
+                                    limitTokens: contextUsage.limitTokens,
+                                  }).formattedUsed
+                                }{" "}
+                                /{" "}
+                                {
+                                  formatContextMeterSummary({
+                                    usedTokens: contextUsage.usedTokens,
+                                    limitTokens: contextUsage.limitTokens,
+                                  }).formattedLimit
+                                }
                               </span>
-                            )}
-                          </div>
-                        )}
+                            </div>
+                          );
+                        })()}
                       </>
                     )}
                   </div>
