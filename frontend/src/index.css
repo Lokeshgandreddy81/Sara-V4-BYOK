@@ -3862,13 +3862,13 @@ select:focus-visible,
 }
 
 [data-preview-theme="gemini-dark"] {
-  --swatch-canvas: #131314;
-  --swatch-base: #131314;
-  --swatch-raised: #1e1f20;
+  --swatch-canvas: #0f0f0f;
+  --swatch-base: #161616;
+  --swatch-raised: #1f1f1f;
   --swatch-accent: #a8c7fa;
   --swatch-border: rgba(255, 255, 255, 0.08);
-  --swatch-text: #e3e3e3;
-  --swatch-muted: #8e918f;
+  --swatch-text: #f5f5f5;
+  --swatch-muted: #9ea19f;
 }
 
 [data-preview-theme="light-visual-studio"] {
@@ -4025,10 +4025,10 @@ select:focus-visible,
   --swatch-canvas: #eee8d5;
   --swatch-base: #fdf6e3;
   --swatch-raised: #e5dfc8;
-  --swatch-accent: #b58900;
+  --swatch-accent: #8a6800;
   --swatch-border: #ddd6c1;
   --swatch-text: #073642;
-  --swatch-muted: #51666d;
+  --swatch-muted: #4c5f66;
 }
 
 [data-preview-theme="dark-high-contrast"] {

@@ -145,6 +145,12 @@ const CHAPTER_STARTER_PROMPTS = [
     detail: "Review the most important takeaways.",
     prompt: "What should I remember?",
   },
+  {
+    label: "Quiz & flashcards",
+    detail: "Create active-recall Q&A cards with page citations.",
+    prompt:
+      "Create 5 active-recall flashcards (Question / Answer) plus 2 quick test questions from this chapter, citing the exact page number for every card.",
+  },
 ] as const;
 
 const DOCUMENT_STARTER_PROMPTS = [

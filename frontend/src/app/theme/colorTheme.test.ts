@@ -318,7 +318,7 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(solarizedLight.scheme, "light");
   assert.equal(solarizedLight.tokens["--theme-bg-canvas"], "#eee8d5");
   assert.equal(solarizedLight.tokens["--surface-base"], "#fdf6e3");
-  assert.equal(solarizedLight.tokens["--accent-brand"], "#b58900");
+  assert.equal(solarizedLight.tokens["--accent-brand"], "#8a6800");
   assert.equal(solarizedLight.tokens["--theme-picker-row-selected-bg"], "#dfca88");
 
   const darkHighContrast = resolveColorTheme("dark-high-contrast");
@@ -511,12 +511,25 @@ function contrastRatio(a: string, b: string): number {
 test("every theme keeps secondary and muted text readable (WCAG AA 4.5:1)", () => {
   for (const theme of COLOR_THEMES) {
     const t = theme.tokens;
-    for (const surface of ["--theme-bg-canvas", "--surface-base"] as const) {
+    for (const surface of [
+      "--theme-bg-canvas",
+      "--surface-base",
+      "--surface-raised",
+      "--surface-inset",
+    ] as const) {
       assert.ok(
         contrastRatio(t["--text-muted"], t[surface]) >= 4.5,
         `${theme.id}: --text-muted on ${surface}`
       );
     }
+    assert.ok(
+      contrastRatio(t["--accent-brand"], t["--theme-bg-canvas"]) >= 3.0,
+      `${theme.id}: --accent-brand on --theme-bg-canvas`
+    );
+    assert.ok(
+      contrastRatio(t["--theme-focus-ring"], t["--theme-bg-canvas"]) >= 3.0,
+      `${theme.id}: --theme-focus-ring on --theme-bg-canvas`
+    );
     for (const surface of [
       "--theme-bg-canvas",
       "--surface-base",

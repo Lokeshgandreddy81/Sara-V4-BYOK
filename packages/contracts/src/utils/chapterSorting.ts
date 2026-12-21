@@ -464,6 +464,11 @@ export function stripChapterNumberPrefix(title: string, chapterNumber: unknown):
     if (num === target) {
       return leadDigits[2].trim() || raw;
     }
+    // PDFs sometimes glue a printed volume-wide number with zero separator ("CHAPTER 64Temporal Graphs")
+    // while the UI re-indexes chapters starting at 1; only strip when literally glued (no space/colon/dash).
+    if (/^\d+[A-Za-z]/.test(remainder)) {
+      return leadDigits[2].trim() || raw;
+    }
   }
 
   const romanCandidate = remainder.match(/^([IVXLCDMivxlcdm]+)[\s.:\u2013\u2014-]*(.*)$/);

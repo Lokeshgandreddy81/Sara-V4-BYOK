@@ -5,6 +5,13 @@ export function formatDisplayTitle(raw: string): string {
     .split("/")
     .pop()!
     .replace(/[-_]+/g, " ")
+    // Split glued PDF TOC text like "CONTENTSTable" or "TWOPart" without splitting "macOS"/"GraphQL".
+    .replace(/([A-Z]{2,})([A-Z][a-z])/g, "$1 $2")
+    // Separate glued chapter numbers like "CHAPTER 61Probabilistic" -> "CHAPTER 61 Probabilistic".
+    .replace(
+      /\b(chapter|chap|ch|section|sec|part|unit|module)(\s*\d+)([A-Za-z])/gi,
+      "$1$2 $3"
+    )
     .replace(/^\s*\d+[.)]?\s+/, "")
     .replace(/\s+/g, " ")
     .trim();

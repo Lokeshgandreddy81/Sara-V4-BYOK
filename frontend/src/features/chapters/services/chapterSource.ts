@@ -82,7 +82,8 @@ export async function extractChapterSource({
   let document: PDFDocumentProxy;
   try {
     document = await loadPdfDocument(url);
-  } catch {
+  } catch (error) {
+    console.error("Failed to open PDF for chapter text search:", error);
     throw new ChapterSourceError(
       "pdf_unavailable",
       "This PDF could not be opened for text search."
