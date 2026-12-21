@@ -276,31 +276,31 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   return (
     <section
       aria-label="Privacy and DPDP Act 2023 controls"
-      className="mx-auto mb-6 w-full max-w-7xl rounded-2xl border border-black/10 bg-white/80 p-5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-neutral-900/70"
+      className="mx-auto mb-6 w-full max-w-7xl rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-5 shadow-sm backdrop-blur-sm"
       data-testid="privacy-dpdp-panel"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/10 pb-4 dark:border-white/10">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-weak)] pb-4">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-sm font-semibold text-[var(--text-strong)]">
               Privacy &amp; India DPDP Act 2023 Controls
             </h2>
-            <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">
+            <p className="mt-0.5 text-xs text-[var(--text-weak)]">
               Mask personal identifiers before BYOK prompts and attached files leave Sara, and manage Rule 3 consent, 18+ attestation, export, and erasure.
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           {syncState === "synced" && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
               <CloudCheck className="h-3 w-3" />
               <span>Ledger Synced</span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak)] bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-weak)]">
             <Lock className="h-3 w-3" />
             <span>Policy {DPDP_POLICY_VERSION}</span>
           </span>
@@ -308,20 +308,20 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
       </div>
 
       {/* Standalone Rule 3 Notice (English / Hindi) */}
-      <div className="mt-4 rounded-xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="mt-4 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-            <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-strong)]">
+            <Globe className="h-3.5 w-3.5 text-emerald-700" />
             <span>{notice.title}</span>
           </div>
-          <div className="inline-flex rounded-lg border border-black/10 p-0.5 text-[11px] dark:border-white/10">
+          <div className="inline-flex rounded-lg border border-[var(--border-weak)] p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => setNoticeLang("en")}
               className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
                 noticeLang === "en"
-                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                  : "text-neutral-600 dark:text-neutral-400"
+                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
+                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
               }`}
             >
               English
@@ -331,31 +331,31 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               onClick={() => setNoticeLang("hi")}
               className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
                 noticeLang === "hi"
-                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                  : "text-neutral-600 dark:text-neutral-400"
+                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
+                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
               }`}
             >
               हिन्दी
             </button>
           </div>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 text-xs leading-relaxed text-[var(--text-weak)]">
           {notice.body}
         </p>
-        <p className="mt-1.5 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+        <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
           {notice.rights}
         </p>
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {/* Pre-BYOK PII Redaction Card */}
-        <div className="rounded-xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.02]">
+        <div className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="text-xs font-semibold text-[var(--text-strong)]">
                 Pre-BYOK PII Redaction
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-weak)]">
                 Deterministically masks Email, Phone (+91 / E.164), Aadhaar, PAN, Luhn-valid payment cards, and SSN across chat messages and attached text files before sending to third-party LLM providers.
               </p>
             </div>
@@ -367,7 +367,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
                 prefs.redactPiiBeforeProvider
                   ? "bg-emerald-600"
-                  : "bg-neutral-300 dark:bg-neutral-700"
+                  : "bg-[var(--border-weak)]"
               }`}
               data-testid="pii-redaction-toggle"
             >
@@ -380,12 +380,12 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px]">
             {prefs.redactPiiBeforeProvider ? (
-              <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Active on outgoing cloud BYOK messages &amp; attachments
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 text-neutral-500 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
                 <ShieldOff className="h-3.5 w-3.5" />
                 Off — prompts are sent as typed to your selected provider
               </span>
@@ -394,13 +394,13 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
         </div>
 
         {/* DPDP Purpose-Specific Consent Card */}
-        <div className="rounded-xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.02]">
+        <div className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+              <div className="text-xs font-semibold text-[var(--text-strong)]">
                 Purpose-Specific Consent Ledger
               </div>
-              <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                 {prefs.dpdpConsentGranted
                   ? `Consent recorded${formattedUpdatedAt ? ` · ${formattedUpdatedAt}` : ""}`
                   : formattedUpdatedAt
@@ -413,7 +413,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
                 <button
                   type="button"
                   onClick={() => handleConsentAction(false)}
-                  className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 dark:text-red-300 cursor-pointer"
+                  className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 cursor-pointer"
                 >
                   Withdraw
                 </button>
@@ -429,7 +429,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             </div>
           </div>
 
-          <div className="mt-3 space-y-1.5 text-xs text-neutral-700 dark:text-neutral-300">
+          <div className="mt-3 space-y-1.5 text-xs text-[var(--text-weak)]">
             {PURPOSE_KEYS.map(({ key, label }) => (
               <label
                 key={key}
@@ -449,21 +449,21 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
       </div>
 
       {/* Section 9 18+ Age Gate + Data Portability Export & Erasure */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/10 bg-black/[0.02] p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-3.5">
         <div className="flex items-center gap-2 text-xs">
           {ageStatus === "verified" ? (
-            <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
               <CheckCircle2 className="h-3.5 w-3.5" />
               18+ Attestation Verified (DPDP Sec. 9)
             </span>
           ) : ageStatus === "blocked" ? (
-            <span className="inline-flex items-center gap-1 font-medium text-red-700 dark:text-red-400">
+            <span className="inline-flex items-center gap-1 font-medium text-red-700">
               <AlertTriangle className="h-3.5 w-3.5" />
               Under-18 Cloud Processing Blocked (DPDP Sec. 9)
             </span>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="text-neutral-700 dark:text-neutral-300">
+              <span className="text-[var(--text-weak)]">
                 DPDP Sec. 9 Age Gate:
               </span>
               <button
@@ -476,7 +476,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               <button
                 type="button"
                 onClick={() => void handleAgeAttestation(false)}
-                className="rounded-lg border border-black/15 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:bg-black/5 dark:border-white/15 dark:text-neutral-300 cursor-pointer"
+                className="rounded-lg border border-[var(--border-weak)] bg-transparent px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong)] hover:bg-[var(--surface-inset)] cursor-pointer"
               >
                 Under 18
               </button>
@@ -488,7 +488,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           <button
             type="button"
             onClick={() => void handleExportData()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-800 hover:bg-black/5 dark:border-white/15 dark:bg-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong)] hover:bg-[var(--surface-inset)] cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export JSON</span>
@@ -507,7 +507,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               <button
                 type="button"
                 onClick={() => setErasureConfirmOpen(false)}
-                className="rounded-lg border border-black/15 px-2 py-1 text-[11px] text-neutral-600 dark:border-white/15 dark:text-neutral-300 cursor-pointer"
+                className="rounded-lg border border-[var(--border-weak)] bg-transparent px-2 py-1 text-[11px] text-[var(--text-weak)] hover:text-[var(--text-strong)] cursor-pointer"
               >
                 Cancel
               </button>
@@ -516,7 +516,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             <button
               type="button"
               onClick={() => setErasureConfirmOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 dark:text-red-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Erase My Data</span>
@@ -526,7 +526,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
       </div>
 
       {actionMessage && (
-        <p className="mt-2.5 text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+        <p className="mt-2.5 text-[11px] font-medium text-[var(--text-strong)]">
           {actionMessage}
         </p>
       )}

@@ -404,7 +404,7 @@ export const SessionNotesCard: React.FC<SessionNotesCardProps> = ({
               data-testid={`session-notes-highlight-${highlight.id}`}
               className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-amber-200/90 bg-amber-50/70 px-2.5 py-1 text-[11.5px] text-amber-950"
             >
-              <Sparkles size={11} className="shrink-0 text-amber-600" aria-hidden="true" />
+              <Sparkles size={11} className="shrink-0 text-amber-700" aria-hidden="true" />
               {highlight.label && (
                 <span className="shrink-0 rounded-full bg-amber-200/70 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-900">
                   {highlight.label}

@@ -128,7 +128,7 @@ function ItemList({
           </button>
         ))
       )}
-      {error && <p className="px-2.5 py-1 text-[11px] text-rose-600">{error}</p>}
+      {error && <p className="px-2.5 py-1 text-[11px] text-rose-700">{error}</p>}
       {onBrowse && (
         <button
           type="button"

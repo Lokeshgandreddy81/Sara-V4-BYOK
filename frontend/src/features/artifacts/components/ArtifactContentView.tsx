@@ -312,7 +312,7 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
           >
             {hasCopied ? (
               <>
-                <Check size={12} className="text-emerald-600" />
+                <Check size={12} className="text-emerald-700" />
                 <span className="text-emerald-700">Copied</span>
               </>
             ) : (

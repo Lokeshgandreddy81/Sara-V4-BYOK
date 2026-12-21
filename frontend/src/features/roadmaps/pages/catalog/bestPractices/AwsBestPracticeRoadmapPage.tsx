@@ -19,7 +19,7 @@ export const AwsBestPracticeRoadmapPage: React.FC<AwsBestPracticeRoadmapPageProp
   <BestPracticeRoadmapPage
     roadmapId="best-practice-aws"
     title="AWS Best Practices"
-    badgeIcon={<ShieldCheck size={14} className="text-emerald-600" />}
+    badgeIcon={<ShieldCheck size={14} className="text-emerald-700" />}
     sections={AWS_BEST_PRACTICE_SECTIONS}
     markers={AWS_BEST_PRACTICE_MARKERS}
     metrics={AWS_BEST_PRACTICE_METRICS}

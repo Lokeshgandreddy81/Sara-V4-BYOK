@@ -76,7 +76,7 @@ describe("learningCardsApi", () => {
     );
   });
 
-  it("fetches FSRS-7 mastery summary with optional examDate query parameters", async () => {
+  it("fetches FSRS-6 mastery summary with optional examDate query parameters", async () => {
     const calls: Array<{ url: string; body: unknown }> = [];
     const mockResponse = {
       totalCards: 4,

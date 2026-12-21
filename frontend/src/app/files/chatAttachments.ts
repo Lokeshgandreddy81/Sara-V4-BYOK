@@ -9,6 +9,24 @@ export interface ChatAttachmentFile {
   mimeType?: string;
   previewUrl?: string;
   storagePath?: string;
+  documentHash?: string;
+}
+
+/**
+ * Computes the canonical lowercase SHA-256 hex digest of raw PDF bytes,
+ * matching backend `pdf.service.ts` (`createHash("sha256")`).
+ */
+export async function computePdfSha256Hex(bytes: Uint8Array): Promise<string | undefined> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || bytes.byteLength === 0) return undefined;
+  try {
+    const copy = new Uint8Array(bytes.byteLength);
+    copy.set(bytes);
+    const digest = await subtle.digest("SHA-256", copy);
+    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return undefined;
+  }
 }
 
 export function revokeChatAttachmentPreviewUrls(
@@ -173,14 +191,17 @@ export async function readChatAttachments(
 
     try {
       let text = isPdf ? "" : await readFileText(file);
+      let documentHash: string | undefined;
       if (isPdf) {
         const [{ getDocument, GlobalWorkerOptions }, worker] = await Promise.all([
           import("pdfjs-dist"),
           import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
         ]);
         GlobalWorkerOptions.workerSrc = worker.default;
-        const document = await getDocument({ data: new Uint8Array(await readFileBytes(file)) })
-          .promise;
+        const pdfBytes = new Uint8Array(await readFileBytes(file));
+        // Hash before handing the buffer to pdf.js, which may transfer/detach it to its worker.
+        documentHash = await computePdfSha256Hex(pdfBytes);
+        const document = await getDocument({ data: pdfBytes }).promise;
         const pageText: string[] = [];
         try {
           for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
@@ -223,6 +244,7 @@ export async function readChatAttachments(
         uploadedAt: Date.now(),
         content,
         previewUrl,
+        ...(documentHash ? { documentHash } : {}),
       });
       if (content.length < text.length) {
         errors.push(`${file.name}: text was truncated to fit the 120 KB context limit.`);

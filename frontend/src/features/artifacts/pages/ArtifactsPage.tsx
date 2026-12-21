@@ -1374,7 +1374,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                 >
                   {copiedId === selectedArtifact.id ? (
                     <>
-                      <Check size={13} className="text-emerald-600" />
+                      <Check size={13} className="text-emerald-700" />
                       <span className="text-emerald-700">Copied</span>
                     </>
                   ) : (
@@ -1728,7 +1728,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
             )}
 
             {artifactError && (
-              <p role="alert" className="text-xs text-rose-600">
+              <p role="alert" className="text-xs text-rose-700">
                 {artifactError}
               </p>
             )}
@@ -1922,7 +1922,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                             setDeleteError("");
                             setDeleteTarget(selectedArtifact);
                           }}
-                          className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-[13px] text-rose-600 hover:bg-rose-50"
+                          className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-[13px] text-rose-700 hover:bg-rose-50"
                         >
                           <Trash2 size={15} /> Delete artifact
                         </button>
@@ -1975,7 +1975,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
               {deleteTarget.isShared ? " Anyone it was shared with will lose access." : ""}
             </p>
             {deleteError && (
-              <p role="alert" className="mt-3 text-sm text-rose-600">
+              <p role="alert" className="mt-3 text-sm text-rose-700">
                 {deleteError}
               </p>
             )}
@@ -2234,7 +2234,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
             </div>
 
             {artifactError && (
-              <p role="alert" className="text-xs text-rose-600">
+              <p role="alert" className="text-xs text-rose-700">
                 {artifactError}
               </p>
             )}

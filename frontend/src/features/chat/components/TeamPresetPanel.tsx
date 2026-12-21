@@ -347,7 +347,7 @@ function TeamPresetEditorModal({
                         type="button"
                         data-testid={`team-member-remove-${index}`}
                         onClick={() => onRemoveMember(index)}
-                        className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-red-600 hover:underline"
+                        className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-red-700 hover:underline"
                       >
                         Remove
                       </button>
@@ -746,7 +746,7 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                         data-testid={`team-preset-delete-${preset.id}`}
                         disabled={busy}
                         onClick={() => void onDeletePreset(preset.id)}
-                        className="cursor-pointer border-0 bg-transparent p-0 text-red-600 hover:underline"
+                        className="cursor-pointer border-0 bg-transparent p-0 text-red-700 hover:underline"
                       >
                         Delete
                       </button>
@@ -961,7 +961,7 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
                         data-testid={`team-preset-delete-${preset.id}`}
                         disabled={busy}
                         onClick={() => void onDeletePreset(preset.id)}
-                        className="cursor-pointer border-0 bg-transparent p-0 font-medium text-red-600 hover:underline"
+                        className="cursor-pointer border-0 bg-transparent p-0 font-medium text-red-700 hover:underline"
                       >
                         Delete
                       </button>

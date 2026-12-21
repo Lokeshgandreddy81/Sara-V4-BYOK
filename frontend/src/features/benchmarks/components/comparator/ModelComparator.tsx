@@ -416,7 +416,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 onClick={handleCopyLink}
                 className="inline-flex h-8 items-center gap-1.5 px-3 rounded-none bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
               >
-                {copied ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
+                {copied ? <Check size={12} className="text-emerald-700" /> : <Copy size={12} />}
                 <span>{copied ? "Link copied" : "Copy link"}</span>
               </button>
               {selectedModels.length > 2 && (

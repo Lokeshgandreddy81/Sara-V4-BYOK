@@ -39,7 +39,7 @@ export class BenchmarksPageErrorBoundary extends Component<Props, State> {
           role="alert"
           className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center"
         >
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4 border border-rose-100">
+          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center mb-4 border border-rose-100">
             <AlertCircle size={28} />
           </div>
           <h2 className="text-xl sm:text-2xl font-serif font-normal text-neutral-900 tracking-tight mb-2">

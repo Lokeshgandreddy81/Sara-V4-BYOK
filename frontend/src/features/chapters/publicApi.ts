@@ -4,7 +4,10 @@ export { useAppContext } from "./state/useAppContext";
 export type { ChatChaptersScreenProps } from "./pages/ChatChaptersScreen";
 export {
   fetchChapterDocumentIndexStatus,
+  indexChapterDocumentFromExtractedText,
+  indexChapterDocumentFromPdf,
   normalizeChapterDocumentId,
+  parseExtractedPdfPages,
 } from "./services/chapterIndexClient";
 export {
   THREAD_DOCUMENT_LINKS_EVENT,

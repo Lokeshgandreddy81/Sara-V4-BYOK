@@ -205,7 +205,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
               }`}
             />
             {!isLoopbackValid && (
-              <p className="mt-1 text-[11px] text-red-600">
+              <p className="mt-1 text-[11px] text-red-700">
                 Must be a loopback address (localhost, 127.0.0.1, or [::1]).
               </p>
             )}
@@ -272,7 +272,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             </div>
           )}
           {probeStatus.kind === "error" && (
-            <div className="inline-flex items-center gap-1.5 text-[12px] text-red-600">
+            <div className="inline-flex items-center gap-1.5 text-[12px] text-red-700">
               <XCircle className="h-3.5 w-3.5 shrink-0" />
               <span>{probeStatus.message}</span>
             </div>
@@ -304,7 +304,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             <div
               role="alert"
               data-testid="local-model-lna-recovery-banner"
-              className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-900"
+              className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] leading-relaxed text-amber-700"
             >
               <p className="font-medium">Local Network Access blocked</p>
               <p className="mt-0.5 text-[11.5px] opacity-90">{probeStatus.lnaRecoveryHint}</p>
@@ -317,12 +317,12 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
 
   return (
     <div className={className}>
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-black/10 dark:border-white/10">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-weak)]">
         <div>
-          <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="text-xs font-semibold text-[var(--text-strong)]">
             Browser-Direct Local Model
           </div>
-          <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
+          <div className="text-[11px] text-[var(--text-muted)]">
             Streams straight from localhost · ₹0 API cost
           </div>
         </div>
@@ -335,7 +335,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
             config.enabled
               ? "bg-emerald-600"
-              : "bg-neutral-300 dark:bg-neutral-700"
+              : "bg-[var(--border-weak)]"
           }`}
           data-testid="local-model-enable-switch"
         >
@@ -360,8 +360,8 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                 onClick={() => handleSelectPreset(presetId)}
                 className={`flex-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                   active
-                    ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
-                    : "border-black/10 bg-transparent text-neutral-600 hover:bg-black/[0.04] dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/[0.06]"
+                    ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700"
+                    : "border-[var(--border-weak)] bg-transparent text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
                 }`}
               >
                 {preset.name}
@@ -372,7 +372,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+            <label className="mb-1 block text-[11px] font-medium text-[var(--text-weak)]">
               Loopback Endpoint
             </label>
             <input
@@ -384,21 +384,21 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                 onChange({ ...config, baseUrl: e.target.value });
               }}
               placeholder={presetPlaceholder}
-              className={`w-full rounded-lg border bg-transparent px-2.5 py-1.5 text-xs text-neutral-900 outline-none dark:text-neutral-100 ${
+              className={`w-full rounded-lg border bg-transparent px-2.5 py-1.5 text-xs text-[var(--text-strong)] outline-none ${
                 isLoopbackValid
-                  ? "border-black/15 focus:border-emerald-500 dark:border-white/15"
+                  ? "border-[var(--border-weak)] focus:border-emerald-500"
                   : "border-red-500/60 focus:border-red-500"
               }`}
             />
             {!isLoopbackValid && (
-              <p className="mt-1 text-[10px] text-red-600 dark:text-red-400">
+              <p className="mt-1 text-[10px] text-red-700">
                 Must be a loopback address (localhost, 127.0.0.1, or [::1]).
               </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+            <label className="mb-1 block text-[11px] font-medium text-[var(--text-weak)]">
               Model ID
             </label>
             {discoveredModels.length > 0 ? (
@@ -408,7 +408,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                 onChange={(e) =>
                   onChange({ ...config, model: e.target.value })
                 }
-                className="w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs text-neutral-900 outline-none focus:border-emerald-500 dark:border-white/15 dark:bg-neutral-900 dark:text-neutral-100"
+                className="w-full rounded-lg border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 py-1.5 text-xs text-[var(--text-strong)] outline-none focus:border-emerald-500"
               >
                 {!discoveredModels.includes(config.model) && config.model && (
                   <option value={config.model}>{config.model}</option>
@@ -428,7 +428,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                   onChange({ ...config, model: e.target.value })
                 }
                 placeholder={LOCAL_MODEL_PRESETS[config.presetId].defaultModel}
-                className="w-full rounded-lg border border-black/15 bg-transparent px-2.5 py-1.5 text-xs text-neutral-900 outline-none focus:border-emerald-500 dark:border-white/15 dark:text-neutral-100"
+                className="w-full rounded-lg border border-[var(--border-weak)] bg-transparent px-2.5 py-1.5 text-xs text-[var(--text-strong)] outline-none focus:border-emerald-500"
               />
             )}
           </div>
@@ -439,7 +439,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             type="button"
             onClick={handleProbe}
             disabled={disabled || isProbing || !isLoopbackValid}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-black/15 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/15 dark:text-neutral-200 dark:hover:bg-white/[0.06] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-weak)] bg-transparent px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong)] hover:bg-[var(--surface-inset)] disabled:opacity-50 cursor-pointer"
           >
             {isProbing ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -450,7 +450,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           </button>
 
           {probeStatus.kind === "ok" && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate max-w-[220px]">
                 {probeStatus.message}
@@ -459,7 +459,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           )}
           {probeStatus.kind === "error" && (
             <span
-              className="inline-flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
+              className="inline-flex items-center gap-1 text-[11px] text-red-700"
               title={probeStatus.message}
             >
               <XCircle className="h-3.5 w-3.5 shrink-0" />
@@ -478,8 +478,8 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
                 capabilities.vision
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                  : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.08] dark:text-neutral-400"
+                  ? "bg-emerald-500/15 text-emerald-700"
+                  : "bg-[var(--surface-inset)] text-[var(--text-muted)]"
               }`}
             >
               {capabilities.vision ? "Vision" : "No Vision"}
@@ -487,17 +487,17 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             <span
               className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
                 capabilities.tools
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                  : "bg-black/[0.05] text-neutral-500 dark:bg-white/[0.08] dark:text-neutral-400"
+                  ? "bg-emerald-500/15 text-emerald-700"
+                  : "bg-[var(--surface-inset)] text-[var(--text-muted)]"
               }`}
             >
               {capabilities.tools ? "Tools" : "No Tools"}
             </span>
-            <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-white/[0.08] dark:text-neutral-300">
+            <span className="rounded-md bg-[var(--surface-inset)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-strong)] tabular-nums">
               {formatLocalContextLength(capabilities.contextLength)}
             </span>
             {capabilities.parameterSize && (
-              <span className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-neutral-600 dark:bg-white/[0.08] dark:text-neutral-400">
+              <span className="rounded-md bg-[var(--surface-inset)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-weak)]">
                 {capabilities.parameterSize}
               </span>
             )}
@@ -511,7 +511,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           <div
             role="alert"
             data-testid="local-cloud-egress-banner"
-            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"
+            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-700"
           >
             <p className="font-semibold">Switching local thread to BYOK cloud</p>
             <p className="mt-0.5 text-[10.5px] opacity-90">
@@ -524,7 +524,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           <div
             role="alert"
             data-testid="local-model-lna-recovery-banner"
-            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"
+            className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-700"
           >
             <p className="font-semibold">Local Network Access blocked</p>
             <p className="mt-0.5 text-[10.5px] opacity-90">
@@ -577,8 +577,8 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
         onClick={() => setIsOpen((prev) => !prev)}
         className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
           config.enabled
-            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
-            : "border-black/10 bg-transparent text-neutral-600 hover:bg-black/[0.05] dark:border-white/15 dark:text-neutral-300 dark:hover:bg-white/[0.08]"
+            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20"
+            : "border-[var(--border-weak)] bg-transparent text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
         }`}
         title={
           config.enabled
@@ -599,7 +599,7 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
         <div
           role="dialog"
           aria-label="Local model settings"
-          className="absolute bottom-full right-0 z-50 mb-2 w-80 rounded-2xl border border-black/10 bg-white p-3.5 text-left shadow-xl dark:border-white/15 dark:bg-neutral-900"
+          className="absolute bottom-full right-0 z-50 mb-2 w-80 rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-3.5 text-left shadow-xl"
         >
           <LocalModelSettingsPanel
             config={config}

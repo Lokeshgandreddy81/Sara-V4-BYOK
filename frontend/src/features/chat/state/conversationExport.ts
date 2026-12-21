@@ -18,6 +18,7 @@ export interface SanitizedExportAttachment {
   type?: string;
   mimeType?: string;
   storagePath?: string;
+  documentHash?: string;
   uploadedAt?: number;
 }
 
@@ -33,6 +34,7 @@ function sanitizeAttachment(attachment: ChatMessageAttachment): SanitizedExportA
     ...(attachment.type !== undefined ? { type: attachment.type } : {}),
     ...(attachment.mimeType !== undefined ? { mimeType: attachment.mimeType } : {}),
     ...(attachment.storagePath !== undefined ? { storagePath: attachment.storagePath } : {}),
+    ...(attachment.documentHash !== undefined ? { documentHash: attachment.documentHash } : {}),
     ...(attachment.uploadedAt !== undefined ? { uploadedAt: attachment.uploadedAt } : {}),
   };
 }

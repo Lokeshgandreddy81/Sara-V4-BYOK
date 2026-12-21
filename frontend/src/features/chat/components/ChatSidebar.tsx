@@ -608,7 +608,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setAccountMenuOpen(false);
                     void signOut();
                   }}
-                  className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                  className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                 >
                   <LogOut size={15} strokeWidth={1.7} className="shrink-0 text-red-500" />
                   <span className="flex-1">Log out</span>
@@ -1510,7 +1510,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     setMenuOpenId(null);
                     setMenuPosition(null);
                   }}
-                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 text-red-600 hover:bg-red-50 transition-colors cursor-pointer border-0"
+                  className="w-full h-8 text-left px-2.5 rounded-[3px] flex items-center gap-2.5 text-red-700 hover:bg-red-50 transition-colors cursor-pointer border-0"
                 >
                   <Trash2 size={13.5} strokeWidth={1.7} className="text-red-500 shrink-0" />
                   <span>Delete</span>

@@ -112,7 +112,7 @@ function WebSearchRow({
               type="button"
               disabled={busy}
               onClick={() => void run(() => removeWebSearchKey(userId))}
-              className={`${quietButtonClass} hover:text-rose-600`}
+              className={`${quietButtonClass} hover:text-rose-700`}
             >
               <Trash2 size={12} /> Remove
             </button>
@@ -192,7 +192,7 @@ function WebSearchRow({
           </p>
         </form>
       )}
-      {error && <p className="px-4 pb-3 text-[12px] text-rose-600 sm:px-5">{error}</p>}
+      {error && <p className="px-4 pb-3 text-[12px] text-rose-700 sm:px-5">{error}</p>}
     </section>
   );
 }
@@ -243,7 +243,7 @@ function CatalogCard({
 
         <span
           className={`provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] select-none sm:text-[12.5px] ${
-            needsReconnect ? "text-rose-600" : "text-neutral-600"
+            needsReconnect ? "text-rose-700" : "text-neutral-600"
           }`}
         >
           {connected ? (needsReconnect ? "Sign-in expired" : "Connected") : "Not connected"}
@@ -286,7 +286,7 @@ function CatalogCard({
                   disabled={busy}
                   onClick={onRemove}
                   aria-label={`Remove ${connector.name}`}
-                  className={`${quietButtonClass} hover:text-rose-600`}
+                  className={`${quietButtonClass} hover:text-rose-700`}
                 >
                   <Trash2 size={12} /> Remove
                 </button>

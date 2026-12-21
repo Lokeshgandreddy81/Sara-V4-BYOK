@@ -220,7 +220,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
           >
             <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3">
               <div className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted,#737373)]">
                   Focused Learning Path
                 </div>
                 <h2 className="m-0 truncate font-serif text-[16px] font-medium">{panelTitle}</h2>
@@ -247,7 +247,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
           >
             <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3">
               <div className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted,#737373)]">
                   AI Benchmarks
                 </div>
                 <h2 className="m-0 truncate font-serif text-[16px] font-medium">{panelTitle}</h2>

@@ -423,7 +423,7 @@ def build_extraction_result(
             segments.append(
                 Segment(
                     id=f"sec_{idx + 1}",
-                    title=r.entry.title.strip() or f"Section {idx + 1}",
+                    title=r.entry.title.lstrip(")]},;: \t").strip() or f"Section {idx + 1}",
                     segment_type="other",
                     display_number=None,
                     sort_order=float(idx + 1),
@@ -609,7 +609,7 @@ def build_extraction_result(
         segments_out.append(
             Segment(
                 id=seg_id,
-                title=r.entry.title.strip() or f"Segment {i + 1}",
+                title=r.entry.title.lstrip(")]},;: \t").strip() or f"Segment {i + 1}",
                 segment_type=r.segment_type,
                 display_number=r.display_number,
                 sort_order=float(i + 1),

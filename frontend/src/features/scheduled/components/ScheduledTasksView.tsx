@@ -1930,10 +1930,10 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                                 <div className="flex items-center gap-2">
                                   <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-800">
                                     {isSuccess && (
-                                      <CheckCircle2 size={12} className="text-emerald-600" />
+                                      <CheckCircle2 size={12} className="text-emerald-700" />
                                     )}
                                     {isFailed && (
-                                      <AlertCircle size={12} className="text-rose-600" />
+                                      <AlertCircle size={12} className="text-rose-700" />
                                     )}
                                     {isRunning && (
                                       <RotateCw

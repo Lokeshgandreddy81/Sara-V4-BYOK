@@ -161,6 +161,11 @@ def _is_sentence_fragment(text: str) -> bool:
     if not s:
         return True
 
+    # Leading closing delimiter or clause punctuation is a wrapped fragment,
+    # never the start of a chapter heading (e.g. ") and Adversarial Test Set").
+    if s[0] in (")", "]", "}", ",", ";", ":", "—", "–", "&", "+"):
+        return True
+
     # Lowercase continuation check: first alphabetic character must not be lowercase
     # unless it is a lowercase roman numeral prefix (e.g. "ii. Overview").
     first_alpha = next((ch for ch in s if ch.isalpha()), None)

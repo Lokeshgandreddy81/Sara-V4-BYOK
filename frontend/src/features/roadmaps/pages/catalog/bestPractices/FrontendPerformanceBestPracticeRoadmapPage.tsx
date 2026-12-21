@@ -21,7 +21,7 @@ export const FrontendPerformanceBestPracticeRoadmapPage: React.FC<
   <BestPracticeRoadmapPage
     roadmapId="best-practice-frontend-performance"
     title="Frontend Performance"
-    badgeIcon={<Gauge size={14} className="text-emerald-600" />}
+    badgeIcon={<Gauge size={14} className="text-emerald-700" />}
     sections={FRONTEND_PERFORMANCE_SECTIONS}
     markers={FRONTEND_PERFORMANCE_MARKERS}
     metrics={FRONTEND_PERFORMANCE_METRICS}

@@ -302,11 +302,11 @@ export const SqlLabCard: React.FC<SqlLabCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {vm.statusTone === "pass" ? (
-                <CheckCircle2 size={15} className="text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 size={15} className="text-emerald-700" aria-hidden="true" />
               ) : vm.statusTone === "fail" ? (
-                <XCircle size={15} className="text-rose-600" aria-hidden="true" />
+                <XCircle size={15} className="text-rose-700" aria-hidden="true" />
               ) : (
-                <AlertTriangle size={15} className="text-amber-600" aria-hidden="true" />
+                <AlertTriangle size={15} className="text-amber-700" aria-hidden="true" />
               )}
               <span
                 data-testid="sql-result-badge"

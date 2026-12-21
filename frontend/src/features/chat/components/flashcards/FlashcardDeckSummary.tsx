@@ -122,10 +122,10 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
             type="button"
             data-testid="deck-toggle-mastery-btn"
             onClick={() => setShowMastery((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 dark:text-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 cursor-pointer"
           >
             <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
-            <span>{showMastery ? "Hide Mastery" : "FSRS-7 Mastery"}</span>
+            <span>{showMastery ? "Hide Mastery" : "FSRS-6 Mastery"}</span>
           </button>
         </div>
       )}

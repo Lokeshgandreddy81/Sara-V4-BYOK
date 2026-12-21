@@ -153,7 +153,7 @@ export function ConnectorCard({
             <span
               className={`rounded-full border-0 px-2 py-0.5 text-[10.5px] font-medium ${
                 reconnect && state !== "connected"
-                  ? "bg-rose-500/15 text-rose-600"
+                  ? "bg-rose-500/15 text-rose-700"
                   : "bg-neutral-200/70 text-neutral-500"
               }`}
             >
@@ -229,7 +229,7 @@ export function ConnectorCard({
       {error && (
         <p
           role="alert"
-          className="border-t border-neutral-100 px-4 py-2.5 text-[12px] text-rose-600"
+          className="border-t border-neutral-100 px-4 py-2.5 text-[12px] text-rose-700"
         >
           {error}
         </p>

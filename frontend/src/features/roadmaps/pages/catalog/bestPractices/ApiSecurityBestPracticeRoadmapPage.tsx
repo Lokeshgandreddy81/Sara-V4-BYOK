@@ -21,7 +21,7 @@ export const ApiSecurityBestPracticeRoadmapPage: React.FC<
   <BestPracticeRoadmapPage
     roadmapId="best-practice-api-security"
     title="API Security Best Practices"
-    badgeIcon={<ShieldCheck size={14} className="text-emerald-600" />}
+    badgeIcon={<ShieldCheck size={14} className="text-emerald-700" />}
     sections={API_SECURITY_SECTIONS}
     markers={API_SECURITY_MARKERS}
     metrics={API_SECURITY_METRICS}

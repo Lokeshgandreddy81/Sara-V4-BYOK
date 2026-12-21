@@ -67,6 +67,7 @@ interface ProofPanelProps {
   preferredModel?: string | undefined;
   initialCitationRequest?: { pageNumber: number; requestId: number } | null;
   onConsumeInitialCitation?: () => void;
+  onStudyFlashcards?: ((prompt: string) => void) | undefined;
 }
 
 const CATEGORIES: ReceiptCategory[] = ["Meals", "Travel", "Lodging", "Office", "Other"];
@@ -142,6 +143,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   preferredModel,
   initialCitationRequest = null,
   onConsumeInitialCitation,
+  onStudyFlashcards,
 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const reviewDocumentIdentity = `${photo?.id ?? "document"}:${documentHash || ""}`;
@@ -1206,6 +1208,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                   onOpenProviders={() => onOpenProviders?.()}
                   footerToggle={footerToggle}
                   preferredModel={preferredModel}
+                  onStudyFlashcards={onStudyFlashcards}
                   onOpenCitation={(pageNumber) => {
                     const currentStart = row.start_page ?? 1;
                     const currentEnd = row.end_page ?? currentStart;

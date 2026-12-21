@@ -32,9 +32,9 @@ export const ChatToastStack: React.FC<ChatToastStackProps> = ({ toasts, onDismis
           }`}
         >
           {toast.tone === "success" ? (
-            <Check size={14} strokeWidth={2} className="shrink-0 text-emerald-600" />
+            <Check size={14} strokeWidth={2} className="shrink-0 text-emerald-700" />
           ) : toast.tone === "error" ? (
-            <AlertCircle size={14} strokeWidth={2} className="shrink-0 text-red-600" />
+            <AlertCircle size={14} strokeWidth={2} className="shrink-0 text-red-700" />
           ) : (
             <Info size={14} strokeWidth={2} className="shrink-0 text-[var(--text-muted,#808080)]" />
           )}

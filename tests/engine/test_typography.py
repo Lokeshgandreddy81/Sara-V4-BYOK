@@ -454,6 +454,30 @@ class TestTypographySignal(unittest.TestCase):
         self.assertEqual(by_title["Chapter 1: Architecture"].detected_level, 1)
         self.assertEqual(by_title["Core State Machine"].detected_level, 2)
 
+    def test_negative_wrapped_closing_paren_heading_fragment_rejected(self):
+        """Lines starting with stray closing delimiters or clause punctuation must never become chapter headings."""
+        pages = [
+            EnginePage(
+                page_index=0,
+                width=600,
+                height=800,
+                quality=PageQuality(char_count=200, non_printable_ratio=0.0),
+                lines=[
+                    EngineLine(line_id="p0_l0", text="Chapter 1: Evaluation", font_size=20.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.10, x1=0.6, y1=0.13), block_order=0),
+                    EngineLine(line_id="p0_l1", text=") and Adversarial Test Set (Techniques", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.22, x1=0.8, y1=0.25), block_order=1),
+                    EngineLine(line_id="p0_l2", text=") Adversarial Continuation", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.30, x1=0.7, y1=0.33), block_order=2),
+                    EngineLine(line_id="p0_l3", text=", Continued Clause", font_size=18.0, is_bold=True, font_name="Helvetica-Bold", bbox=NormalizedBBox(x0=0.1, y0=0.38, x1=0.6, y1=0.41), block_order=3),
+                    EngineLine(line_id="p0_l4", text="Body text paragraph for font baseline calibration.", font_size=10.5, is_bold=False, font_name="Times-Roman", bbox=NormalizedBBox(x0=0.1, y0=0.50, x1=0.9, y1=0.53), block_order=4),
+                ],
+            ),
+        ]
+        doc = DocModel(sha256="1" * 64, total_pages=1, body_font_size=10.5, text_density=0.2, top_whitespace_ratio=0.1, pages=pages)
+        cands = extract_typography_candidates(doc)
+        titles = [c.title for c in cands]
+        self.assertNotIn(") and Adversarial Test Set (Techniques", titles)
+        self.assertNotIn(") Adversarial Continuation", titles)
+        self.assertNotIn(", Continued Clause", titles)
+
 
 if __name__ == "__main__":
     unittest.main()

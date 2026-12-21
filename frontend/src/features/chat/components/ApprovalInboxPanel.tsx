@@ -29,8 +29,8 @@ const KIND_LABELS: Record<WorkspaceApprovalItem["kind"], string> = {
 };
 
 const KIND_PILL_CLASSES: Record<WorkspaceApprovalItem["kind"], string> = {
-  permission: "bg-amber-50 text-amber-800",
-  patch_review: "bg-sky-50 text-sky-800",
+  permission: "bg-amber-500/15 text-amber-700",
+  patch_review: "bg-sky-500/15 text-sky-700",
 };
 
 /**
@@ -77,7 +77,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
           <span>Approvals</span>
           <span
             data-testid="approval-inbox-count"
-            className="rounded-full bg-amber-100 px-1.5 py-0.2 text-[10px] font-semibold text-amber-900 tabular-nums"
+            className="rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[10px] font-semibold text-amber-700 tabular-nums"
           >
             {counts.all}
           </span>
@@ -108,10 +108,10 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                 aria-pressed={filter === tab.value}
                 data-testid={`approval-filter-${tab.value}`}
                 onClick={() => setFilter(tab.value)}
-                className={`inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors ${
+                className={`inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border-0 px-2 text-[11px] font-medium transition-colors ${
                   filter === tab.value
-                    ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-white"
-                    : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
+                    ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
+                    : "bg-[var(--surface-inset)] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
                 }`}
               >
                 {tab.label}
@@ -121,7 +121,10 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
           </div>
 
           {errorMessage && (
-            <p role="alert" className="rounded-md bg-rose-50 px-2 py-1 text-[11px] text-rose-800">
+            <p
+              role="alert"
+              className="rounded-md bg-rose-500/15 px-2 py-1 text-[11px] text-rose-500"
+            >
               {errorMessage}
             </p>
           )}
@@ -182,7 +185,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                         {shownResources.map((res) => (
                           <code
                             key={res}
-                            className="max-w-full truncate rounded bg-black/[0.04] px-1 py-0.5 font-mono text-[10px]"
+                            className="max-w-full truncate rounded bg-[var(--surface-inset)] px-1 py-0.5 font-mono text-[10px] text-[var(--text-strong)]"
                           >
                             {res}
                           </code>
@@ -220,7 +223,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                               type="button"
                               disabled={isBusy}
                               onClick={() => onResolvePermission?.(item, "approve_once")}
-                              className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                              className="cursor-pointer rounded-md border-0 bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-[var(--surface-base,#ffffff)] disabled:opacity-50"
                             >
                               Approve once
                             </button>
@@ -230,7 +233,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => onResolvePermission?.(item, "approve_for_run")}
-                                className="rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#171717)] disabled:opacity-50"
+                                className="cursor-pointer rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base)] px-2 py-1 text-[11px] font-medium text-[var(--text-strong,#171717)] disabled:opacity-50"
                               >
                                 Approve for run
                               </button>
@@ -239,7 +242,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                               type="button"
                               disabled={isBusy}
                               onClick={() => onResolvePermission?.(item, "deny")}
-                              className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                              className="cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 text-[11px] font-medium text-rose-500 hover:bg-rose-500/15 disabled:opacity-50"
                             >
                               Deny
                             </button>
@@ -250,7 +253,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                               type="button"
                               disabled={isBusy}
                               onClick={() => onApplyPatch?.(item)}
-                              className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+                              className="cursor-pointer rounded-md border-0 bg-[var(--text-strong,#171717)] px-2 py-1 text-[11px] font-medium text-[var(--surface-base,#ffffff)] disabled:opacity-50"
                             >
                               Accept all
                             </button>
@@ -258,7 +261,7 @@ export const ApprovalInboxPanel: React.FC<ApprovalInboxPanelProps> = ({
                               type="button"
                               disabled={isBusy}
                               onClick={() => onRejectPatch?.(item)}
-                              className="rounded-md px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                              className="cursor-pointer rounded-md border-0 bg-transparent px-2 py-1 text-[11px] font-medium text-rose-500 hover:bg-rose-500/15 disabled:opacity-50"
                             >
                               Reject
                             </button>

@@ -344,7 +344,7 @@ export const RoadmapTopicTutorPanel: React.FC<RoadmapTopicTutorPanelProps> = ({
                             />
                           )}
                           {hasAnswered && isChosen && !isCorrect && (
-                            <X size={13} className="shrink-0 text-red-600" aria-hidden="true" />
+                            <X size={13} className="shrink-0 text-red-700" aria-hidden="true" />
                           )}
                         </button>
                       );

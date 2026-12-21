@@ -15,27 +15,27 @@ export interface FsrsMasteryPanelProps {
 
 const BAND_STYLES: Record<FsrsMasteryBand, { badge: string; bar: string; label: string }> = {
   unseen: {
-    badge: "bg-black/[0.06] text-neutral-600 dark:bg-white/[0.08] dark:text-neutral-300",
+    badge: "bg-[var(--surface-inset)] text-[var(--text-weak)]",
     bar: "bg-neutral-400",
     label: "Unseen",
   },
   fragile: {
-    badge: "bg-red-500/15 text-red-700 dark:text-red-300",
+    badge: "bg-red-500/15 text-red-700",
     bar: "bg-red-500",
     label: "Fragile",
   },
   developing: {
-    badge: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+    badge: "bg-amber-500/15 text-amber-700",
     bar: "bg-amber-500",
     label: "Developing",
   },
   proficient: {
-    badge: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+    badge: "bg-sky-500/15 text-sky-700",
     bar: "bg-sky-500",
     label: "Proficient",
   },
   mastered: {
-    badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+    badge: "bg-emerald-500/15 text-emerald-700",
     bar: "bg-emerald-500",
     label: "Mastered",
   },
@@ -101,16 +101,16 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
   return (
     <section
       data-testid="fsrs-mastery-panel"
-      className="rounded-xl border border-black/10 bg-white p-3.5 text-xs shadow-sm dark:border-white/10 dark:bg-neutral-900"
+      className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-3.5 text-xs shadow-sm"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-          <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
-            FSRS-7 Memory Mastery
+          <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+          <h3 className="font-semibold text-[var(--text-strong)]">
+            FSRS-6 Memory Mastery
           </h3>
           {data && (
-            <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] text-neutral-600 dark:bg-white/[0.08] dark:text-neutral-300">
+            <span className="rounded-full bg-[var(--surface-inset)] px-2 py-0.5 text-[10px] text-[var(--text-weak)] tabular-nums">
               {data.totalCards} cards
             </span>
           )}
@@ -119,7 +119,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
           type="button"
           onClick={() => void loadMastery(examDate || undefined)}
           disabled={isLoading}
-          className="inline-flex items-center gap-1 rounded-md border border-black/10 px-2 py-0.5 text-[10.5px] font-medium text-neutral-600 hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-white/[0.06] cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-md border border-[var(--border-weak)] bg-transparent px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:opacity-50 cursor-pointer"
         >
           <RefreshCw className={`h-3 w-3 ${isLoading ? "animate-spin" : ""}`} />
           <span>Refresh</span>
@@ -127,7 +127,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
       </div>
 
       {error && (
-        <p role="alert" className="mt-2 text-[11px] text-red-600 dark:text-red-400">
+        <p role="alert" className="mt-2 text-[11px] text-red-700">
           {error}
         </p>
       )}
@@ -135,19 +135,19 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
       {data && data.totalCards > 0 && (
         <div className="mt-3 space-y-3">
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-black/[0.03] px-2.5 py-2 dark:bg-white/[0.04]">
-              <div className="flex items-center gap-1 text-[10px] text-neutral-500 dark:text-neutral-400">
+            <div className="rounded-lg bg-[var(--surface-inset)] px-2.5 py-2">
+              <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
                 <TrendingUp className="h-3 w-3" />
                 <span>Recall Today -&gt; Day 14</span>
               </div>
-              <p className="mt-0.5 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              <p className="mt-0.5 text-sm font-semibold text-[var(--text-strong)] tabular-nums">
                 {todayRetentionPct}% -&gt; {day14RetentionPct}%
               </p>
             </div>
-            <div className="rounded-lg bg-black/[0.03] px-2.5 py-2 dark:bg-white/[0.04]">
+            <div className="rounded-lg bg-[var(--surface-inset)] px-2.5 py-2">
               <label
                 htmlFor="fsrs-exam-date-input"
-                className="flex items-center gap-1 text-[10px] text-neutral-500 dark:text-neutral-400"
+                className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]"
               >
                 <CalendarClock className="h-3 w-3" />
                 <span>Target Exam Date</span>
@@ -157,7 +157,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
                 type="date"
                 value={examDate}
                 onChange={(e) => handleExamDateChange(e.target.value)}
-                className="mt-0.5 w-full rounded border border-black/10 bg-white px-1.5 py-0.5 text-[11px] text-neutral-900 outline-none focus:border-emerald-500 dark:border-white/15 dark:bg-neutral-950 dark:text-neutral-100"
+                className="mt-0.5 w-full rounded border border-[var(--border-weak)] bg-[var(--surface-base)] px-1.5 py-0.5 text-[11px] text-[var(--text-strong)] outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -165,14 +165,14 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
           {data.examReadiness && (
             <div
               data-testid="fsrs-exam-readiness-summary"
-              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-2 text-[11px] text-emerald-950 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-100"
+              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-2 text-[11px] text-emerald-700"
             >
               <div className="flex items-center justify-between font-semibold">
                 <span className="inline-flex items-center gap-1">
-                  <Flame className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-300" />
+                  <Flame className="h-3.5 w-3.5 text-emerald-700" />
                   Exam Readiness ({data.examReadiness.daysUntilExam}d left)
                 </span>
-                <span>
+                <span className="tabular-nums">
                   {Math.round(data.examReadiness.projectedExamRetention * 100)}% projected
                 </span>
               </div>
@@ -191,14 +191,14 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
               return (
                 <div
                   key={concept.conceptKey}
-                  className="rounded-lg border border-black/[0.06] px-2.5 py-1.5 dark:border-white/[0.07]"
+                  className="rounded-lg border border-[var(--border-weak)] px-2.5 py-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-medium text-neutral-800 dark:text-neutral-200">
+                    <span className="truncate font-medium text-[var(--text-strong)]">
                       {concept.conceptKey}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="text-[10.5px] text-neutral-500 dark:text-neutral-400">
+                      <span className="text-[10.5px] text-[var(--text-muted)] tabular-nums">
                         {concept.masteryScore}% · {concept.dueCount} due
                       </span>
                       <span
@@ -208,7 +208,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
                       </span>
                     </div>
                   </div>
-                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
+                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]">
                     <div
                       className={`h-full rounded-full transition-all ${style.bar}`}
                       style={{ width: `${Math.max(4, concept.masteryScore)}%` }}
@@ -222,8 +222,8 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
       )}
 
       {data && data.totalCards === 0 && (
-        <p className="mt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
-          Review flashcards in this session to track real-time FSRS-7 memory stability and exam
+        <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+          Review flashcards in this session to track real-time FSRS-6 memory stability and exam
           readiness.
         </p>
       )}

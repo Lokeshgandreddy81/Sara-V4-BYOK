@@ -1035,7 +1035,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                   type="button"
                   role="menuitem"
                   onClick={() => void handleClearAutoMemories()}
-                  className="flex h-8 w-full items-center gap-2.5 rounded-lg border-0 bg-transparent px-2.5 text-left text-[12px] text-rose-600 hover:bg-rose-500/10 cursor-pointer"
+                  className="flex h-8 w-full items-center gap-2.5 rounded-lg border-0 bg-transparent px-2.5 text-left text-[12px] text-rose-700 hover:bg-rose-500/10 cursor-pointer"
                 >
                   <Trash2 size={13} strokeWidth={1.75} />
                   <span>Clear auto-captured</span>
@@ -1422,7 +1422,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                   type="button"
                   data-testid="memory-empty-trash"
                   onClick={() => void handleEmptyTrash()}
-                  className="rounded-full border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-600 hover:bg-rose-500/15 cursor-pointer"
+                  className="rounded-full border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-500/15 cursor-pointer"
                 >
                   Empty Trash
                 </button>
@@ -1513,7 +1513,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/25 bg-rose-500/10 px-4 py-2.5 text-[12.5px] text-rose-600"
+          className="rounded-2xl border border-rose-500/25 bg-rose-500/10 px-4 py-2.5 text-[12.5px] text-rose-700"
         >
           {error}
         </div>
@@ -1586,7 +1586,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
               data-testid="memory-bulk-delete"
               disabled={bulkBusy}
               onClick={() => void handleBulkAction("delete")}
-              className="rounded-full border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-600 hover:bg-rose-500/15 disabled:opacity-50 cursor-pointer"
+              className="rounded-full border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-500/15 disabled:opacity-50 cursor-pointer"
             >
               Delete
             </button>
@@ -1776,7 +1776,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                         type="button"
                         title="Delete memory"
                         onClick={() => void handleDelete(mem.id)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-muted,#8a8a8a)] hover:bg-rose-500/10 hover:text-rose-600 cursor-pointer transition-colors"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-muted,#8a8a8a)] hover:bg-rose-500/10 hover:text-rose-700 cursor-pointer transition-colors"
                       >
                         <Trash2 size={13} strokeWidth={1.75} />
                       </button>

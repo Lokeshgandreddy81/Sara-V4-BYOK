@@ -585,7 +585,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
                 </button>
               )}
               {fileError && (
-                <p role="alert" className="text-xs text-rose-600">
+                <p role="alert" className="text-xs text-rose-700">
                   {fileError}
                 </p>
               )}

@@ -659,6 +659,7 @@ interface ChatMessagesProps {
   activeRunKey?: string;
   linkedDocument?: LinkedThreadDocument | null;
   onOpenChapters?: () => void;
+  onOpenPageInChapters?: (pageNumber: number) => void;
 }
 
 const REFINE_MISS_OPTIONS: ReadonlyArray<{ reason: PromptGenieMissReason; label: string }> = [
@@ -771,6 +772,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     activeRunKey,
     linkedDocument = null,
     onOpenChapters,
+    onOpenPageInChapters,
   }) => {
     const checkpointBoundaryMessageId = checkpoint
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
@@ -2176,6 +2178,47 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           </div>
                         )}
                       {renderMessageSupplement?.(message)}
+
+                      {hasCompletedResponse &&
+                        !isError &&
+                        !isStopped &&
+                        onOpenPageInChapters &&
+                        message.sources &&
+                        (() => {
+                          const citedPages = [
+                            ...new Set(
+                              message.sources.flatMap((src) => {
+                                if (src.url) return [];
+                                const match = src.title.match(/(?:·|\s)\bp\.\s*(\d+)\b/i);
+                                const pageNum = match?.[1] ? Number.parseInt(match[1], 10) : NaN;
+                                return Number.isFinite(pageNum) && pageNum > 0 ? [pageNum] : [];
+                              })
+                            ),
+                          ]
+                            .sort((a, b) => a - b)
+                            .slice(0, 8);
+                          if (citedPages.length === 0) return null;
+                          return (
+                            <div
+                              aria-label="Cited PDF pages"
+                              data-testid="inline-page-citations"
+                              className="mt-2 flex flex-wrap items-center gap-1.5"
+                            >
+                              {citedPages.map((pageNum) => (
+                                <button
+                                  key={pageNum}
+                                  type="button"
+                                  data-testid={`inline-cite-page-${pageNum}`}
+                                  onClick={() => onOpenPageInChapters(pageNum)}
+                                  title={`Open page ${pageNum} in Chapters`}
+                                  className="inline-flex h-6 cursor-pointer items-center rounded-full border-0 bg-[var(--surface-inset)] px-2.5 text-[11px] font-medium text-[var(--text-weak)] tabular-nums transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
+                                >
+                                  p. {pageNum}
+                                </button>
+                              ))}
+                            </div>
+                          );
+                        })()}
 
                       {hasCompletedResponse &&
                         !isThinkingOnThisResponse &&

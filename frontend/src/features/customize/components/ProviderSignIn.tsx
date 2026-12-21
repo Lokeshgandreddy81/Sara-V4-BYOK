@@ -87,7 +87,7 @@ export const ProviderSignInRow: React.FC<{
       {shown && (
         <p
           role={shown.tone === "error" ? "alert" : "status"}
-          className={`text-[11.5px] ${shown.tone === "error" ? "text-rose-600" : "text-neutral-700"}`}
+          className={`text-[11.5px] ${shown.tone === "error" ? "text-rose-700" : "text-neutral-700"}`}
         >
           {shown.text}
         </p>

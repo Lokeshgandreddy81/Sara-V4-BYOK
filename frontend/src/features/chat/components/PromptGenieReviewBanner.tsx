@@ -89,7 +89,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
         className="mx-3 mt-2.5 mb-1 flex items-center justify-between gap-2 rounded-[4px] border border-red-200/80 bg-red-50/70 px-2.5 py-1.5 text-[11.5px] text-red-900"
       >
         <div className="flex items-center gap-1.5 min-w-0">
-          <AlertCircle size={13} strokeWidth={1.9} className="shrink-0 text-red-600" />
+          <AlertCircle size={13} strokeWidth={1.9} className="shrink-0 text-red-700" />
           <span className="truncate">{error}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">

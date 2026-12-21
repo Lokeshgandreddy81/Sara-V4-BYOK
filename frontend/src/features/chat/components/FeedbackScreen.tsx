@@ -575,7 +575,7 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack }) => {
             </div>
           )}
 
-          {composerError && <p className="mt-1 text-[11.5px] text-rose-600">{composerError}</p>}
+          {composerError && <p className="mt-1 text-[11.5px] text-rose-700">{composerError}</p>}
           {composerNotice && (
             <p
               role="status"
@@ -858,7 +858,7 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack }) => {
                                   type="button"
                                   role="menuitem"
                                   onClick={() => handleDeleteFeedback(item.id)}
-                                  className="flex w-full items-center gap-2.5 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] transition hover:bg-[var(--surface-raised,#fafafa)] hover:text-rose-600 border-0 cursor-pointer"
+                                  className="flex w-full items-center gap-2.5 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] transition hover:bg-[var(--surface-raised,#fafafa)] hover:text-rose-700 border-0 cursor-pointer"
                                 >
                                   <Trash2 size={14} className="text-[var(--text-muted,#808080)]" />
                                   <span>Delete</span>

@@ -21,6 +21,7 @@ export interface ChatChaptersScreenProps {
   preferredModel?: string | undefined;
   initialCitationRequest?: { pageNumber: number; requestId: number } | null;
   onConsumeInitialCitation?: () => void;
+  onStudyFlashcards?: ((prompt: string) => void) | undefined;
   chaptersFooterToggle?: React.ReactNode;
 }
 
@@ -41,6 +42,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   preferredModel,
   initialCitationRequest = null,
   onConsumeInitialCitation,
+  onStudyFlashcards,
   chaptersFooterToggle,
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("chapters");
@@ -384,6 +386,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
           preferredModel={preferredModel}
           initialCitationRequest={initialCitationRequest}
           onConsumeInitialCitation={onConsumeInitialCitation}
+          onStudyFlashcards={onStudyFlashcards}
           isEmbedded={true}
         />
       )}

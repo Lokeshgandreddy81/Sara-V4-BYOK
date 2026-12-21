@@ -590,7 +590,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               <div className="mb-3 flex items-center gap-2">
                 <Heart
                   size={14}
-                  className="shrink-0 fill-emerald-600 text-emerald-600"
+                  className="shrink-0 fill-emerald-600 text-emerald-700"
                   aria-hidden="true"
                 />
                 <h3 className="text-[13px] font-semibold tracking-tight text-emerald-700">

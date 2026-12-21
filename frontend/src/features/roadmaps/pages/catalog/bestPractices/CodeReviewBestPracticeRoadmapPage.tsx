@@ -21,7 +21,7 @@ export const CodeReviewBestPracticeRoadmapPage: React.FC<CodeReviewBestPracticeR
   <BestPracticeRoadmapPage
     roadmapId="best-practice-code-review"
     title="Code Review Best Practices"
-    badgeIcon={<GitPullRequest size={14} className="text-emerald-600" />}
+    badgeIcon={<GitPullRequest size={14} className="text-emerald-700" />}
     sections={CODE_REVIEW_SECTIONS}
     markers={CODE_REVIEW_MARKERS}
     metrics={CODE_REVIEW_METRICS}

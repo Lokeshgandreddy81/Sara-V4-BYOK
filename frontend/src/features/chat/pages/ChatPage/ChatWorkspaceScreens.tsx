@@ -262,6 +262,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
               preferredModel={preferredModel}
               initialCitationRequest={initialCitationRequest}
               onConsumeInitialCitation={onConsumeInitialCitation}
+              onStudyFlashcards={onNavigateToChat}
               chaptersFooterToggle={
                 linkedDocument ? (
                   <ChatChaptersModeToggle

@@ -99,6 +99,7 @@ interface ChapterChatPanelProps {
   onOpenCitation: (pageNumber: number) => void;
   footerToggle?: React.ReactNode;
   preferredModel?: string | undefined;
+  onStudyFlashcards?: ((prompt: string) => void) | undefined;
 }
 
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
@@ -281,6 +282,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   onOpenCitation,
   footerToggle,
   preferredModel,
+  onStudyFlashcards,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -1349,6 +1351,22 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
               >
                 Review answer
+              </button>
+            )}
+            {onStudyFlashcards && chapterMessage.content.trim().length > 0 && (
+              <button
+                type="button"
+                data-testid="practice-in-fsrs-button"
+                onClick={() => {
+                  const excerpt = chapterMessage.content.trim().slice(0, 1_800);
+                  onStudyFlashcards(
+                    `/flashcards Create 5 active-recall flashcards from "${activeTitle}" (${pageRange}) grounded in this explanation:\n\n${excerpt}`
+                  );
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+              >
+                Practice in FSRS
+                <ArrowRight size={11} aria-hidden="true" />
               </button>
             )}
           </div>

@@ -3696,7 +3696,7 @@ export async function handleRateFlashcard(req: Request, res: Response): Promise<
   });
 }
 
-/** Returns stateful FSRS-7 concept mastery decay, 14-day forecast, and optional exam-readiness plan. */
+/** Returns stateful FSRS-6 concept mastery decay, 14-day forecast, and optional exam-readiness plan. */
 export async function handleGetFlashcardsMastery(req: Request, res: Response): Promise<void> {
   const identity = getRequestIdentity(req);
   const conversationId =

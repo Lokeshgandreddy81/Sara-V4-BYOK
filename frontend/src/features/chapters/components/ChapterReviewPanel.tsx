@@ -407,7 +407,7 @@ export const ChapterReviewPanel: React.FC<ChapterReviewPanelProps> = ({
           role="alert"
           className="flex items-center gap-2 border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-800"
         >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-red-600" />
+          <AlertTriangle className="h-4 w-4 shrink-0 text-red-700" />
           <span>{submissionError}</span>
         </div>
       )}

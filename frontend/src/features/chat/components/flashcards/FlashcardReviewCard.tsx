@@ -158,7 +158,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
         data-testid="flashcard-review-complete"
         className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-5 text-center"
       >
-        <div className="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+        <div className="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700">
           <CheckCircle2 size={18} strokeWidth={2} aria-hidden="true" />
         </div>
         <p className="text-sm font-semibold text-[var(--text-strong,#161616)]">
@@ -246,7 +246,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
         )}
 
         {revealError && (
-          <p data-testid="flashcard-reveal-error" className="mt-2 text-xs text-rose-600">
+          <p data-testid="flashcard-reveal-error" className="mt-2 text-xs text-rose-700">
             {revealError}
           </p>
         )}

@@ -489,6 +489,62 @@ test("ChatMessages never attaches InlineChaptersEntryCard to a mismatched PDF me
   assert.match(matchedMarkup, /inline-chapters-entry-card/);
 });
 
+test("ChatMessages renders compact clickable inline PDF page citation chips when onOpenPageInChapters is set", async () => {
+  registerHooks({
+    load(url, context, nextLoad) {
+      if (url.endsWith("katex/dist/katex.min.css")) {
+        return { format: "module", source: "export default {};", shortCircuit: true };
+      }
+      return nextLoad(url, context);
+    },
+  });
+  const { ChatMessages } = await import("./ChatMessages");
+
+  const markup = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        {
+          id: "a-cited",
+          role: "assistant",
+          content: "Evaluation harnesses prevent silent regressions.",
+          sources: [
+            { title: "Prompt_V4.pdf · p. 14", snippet: "Evaluation harnesses..." },
+            { title: "Prompt_V4.pdf · p. 3", snippet: "Modality..." },
+            { title: "Prompt_V4.pdf · p. 14", snippet: "Duplicate page deduped" },
+            { title: "Example", url: "https://example.com" },
+          ],
+        },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+      onOpenPageInChapters: () => {},
+    })
+  );
+
+  assert.match(markup, /data-testid="inline-page-citations"/);
+  assert.match(markup, /data-testid="inline-cite-page-3"/);
+  assert.match(markup, /data-testid="inline-cite-page-14"/);
+  assert.equal(markup.match(/data-testid="inline-cite-page-14"/g)?.length, 1);
+
+  const withoutHandler = renderToStaticMarkup(
+    createElement(ChatMessages, {
+      messages: [
+        {
+          id: "a-cited-no-handler",
+          role: "assistant",
+          content: "Evaluation harnesses prevent silent regressions.",
+          sources: [{ title: "Prompt_V4.pdf · p. 14", snippet: "Evaluation harnesses..." }],
+        },
+      ],
+      isThinking: false,
+      isResponding: false,
+      thinkingElapsedSeconds: 0,
+    })
+  );
+  assert.doesNotMatch(withoutHandler, /inline-page-citations/);
+});
+
 test("ChatMessages collapses consecutive unanswered user prompts even when wording differs", async () => {
   registerHooks({
     load(url, context, nextLoad) {

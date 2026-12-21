@@ -28,6 +28,7 @@ export type ChatMessageAttachment = {
   mimeType?: string;
   previewUrl?: string;
   storagePath?: string;
+  documentHash?: string;
 };
 
 export interface ChatSource {

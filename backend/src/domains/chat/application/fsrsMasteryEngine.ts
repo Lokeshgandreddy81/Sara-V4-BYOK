@@ -1,5 +1,5 @@
 /**
- * Stateful FSRS-7 Mastery Engine for LearnHarness & Roadmaps (Wave 15 — P2 Moat)
+ * Stateful FSRS-6 Mastery Engine for LearnHarness & Roadmaps (Wave 15 — P2 Moat)
  *
  * Layers real-time memory retrievability, concept-level mastery aggregation,
  * exam-date readiness forecasting, and load-balanced fuzz scheduling on top of

@@ -45,12 +45,17 @@ import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roa
 import {
   fetchChapterDocumentIndexStatus,
   getLinkedDocument,
+  indexChapterDocumentFromExtractedText,
+  indexChapterDocumentFromPdf,
   linkDocumentToThread,
   normalizeChapterDocumentId,
   THREAD_DOCUMENT_LINKS_EVENT,
   type LinkedThreadDocument,
   type LinkThreadDocumentInput,
 } from "../../chapters/publicApi";
+
+const MAIN_CHAT_AUTO_INDEX_MIN_CHARS = 6_000;
+const attemptedMainChatAutoIndexKeys = new Set<string>();
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
 
 function isPdfAttachmentFile(file: { name?: string; type?: string; mimeType?: string }): boolean {
@@ -71,10 +76,11 @@ function buildThreadDocInputFromPdf(pdfAtt: {
   id?: string;
   name: string;
   storagePath?: string;
+  documentHash?: string;
   content?: string;
 }): LinkThreadDocumentInput | null {
   const normalizedDocId = normalizeChapterDocumentId(
-    pdfAtt.storagePath || pdfAtt.id || pdfAtt.name
+    pdfAtt.documentHash || pdfAtt.storagePath || pdfAtt.id || pdfAtt.name
   );
   if (!normalizedDocId) return null;
   const pageCount = estimatePdfPageCountFromContent(pdfAtt.content);
@@ -234,13 +240,11 @@ import { extractPriorVersions, selectMessageVersion } from "../state/responseVer
 import { addUniqueQuote } from "../state/chatQuotes";
 import {
   getModelMeta,
-  type ChatClarificationRequest,
   type ChatPermissionActionKind,
   type ChatElicitationValue,
   type ChatPermissionRequest,
   type ChatSubagentNode,
   type ComputedRow,
-  type ConversationSearchHit,
   type SubagentPatchPreviewRecord,
 } from "@charan-interiors/contracts";
 import {
@@ -341,20 +345,12 @@ import { useConversationExport } from "../hooks/useConversationExport";
 import {
   useConversationHydration,
   usePendingSearchJump,
-  mergeHydratedMessages,
 } from "../hooks/useConversationHydration";
 import {
   buildClientForkConversation,
   mapStoredConversationToChatConversation,
   type StoredConversationInput,
 } from "../state/conversationFork";
-import {
-  buildExportFilename,
-  formatConversationAsJson,
-  formatConversationAsMarkdown,
-  triggerTextDownload,
-  type ConversationExportFormat,
-} from "../state/conversationExport";
 
 const DEFAULT_CHAT_MODEL: AiModelId = "openrouter-nemotron-3.5-lightning-free";
 
@@ -2885,6 +2881,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   const checkedIndexStatusKeyRef = useRef<string | null>(null);
   const activeLinkedDocumentId = activeLinkedDocument?.documentId ?? null;
+  const activeLinkedPdfRef = useRef(latestPdfAttachment);
+  activeLinkedPdfRef.current = latestPdfAttachment;
+  const hasLatestPdfPreviewUrl = Boolean(latestPdfAttachment?.previewUrl);
+  const hasLatestPdfExtractedText = Boolean(latestPdfAttachment?.content);
 
   useEffect(() => {
     if (isTemporaryChat || !activeConversationId || !currentUserId || !activeLinkedDocumentId) {
@@ -2899,20 +2899,88 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     const targetConvId = activeConversationId;
     const targetUserId = currentUserId;
 
+    const persistHybridStatus = (isHybridIndexed: boolean, pageCount?: number) => {
+      const currentStored = getLinkedDocument(targetUserId, targetConvId);
+      if (!currentStored || currentStored.documentId !== targetDocId) return;
+      const nextPageCount = currentStored.pageCount ?? pageCount;
+      if (
+        currentStored.hybridRagIndexed === isHybridIndexed &&
+        currentStored.pageCount === nextPageCount
+      ) {
+        return;
+      }
+      linkDocumentToThread(targetUserId, targetConvId, {
+        documentId: currentStored.documentId,
+        documentTitle: currentStored.documentTitle,
+        ...(nextPageCount ? { pageCount: nextPageCount } : {}),
+        ...(currentStored.chapterCount ? { chapterCount: currentStored.chapterCount } : {}),
+        hybridRagIndexed: isHybridIndexed,
+      });
+    };
+
     void fetchChapterDocumentIndexStatus(targetDocId, targetUserId, controller.signal).then(
-      (status) => {
+      async (status) => {
         if (controller.signal.aborted || !status) return;
-        const currentStored = getLinkedDocument(targetUserId, targetConvId);
-        if (!currentStored || currentStored.documentId !== targetDocId) return;
-        const isHybridIndexed = status.indexed === true && status.mode === "hybrid";
-        if (currentStored.hybridRagIndexed === isHybridIndexed) return;
-        linkDocumentToThread(targetUserId, targetConvId, {
-          documentId: currentStored.documentId,
-          documentTitle: currentStored.documentTitle,
-          ...(currentStored.pageCount ? { pageCount: currentStored.pageCount } : {}),
-          ...(currentStored.chapterCount ? { chapterCount: currentStored.chapterCount } : {}),
-          hybridRagIndexed: isHybridIndexed,
-        });
+        if (status.indexed) {
+          persistHybridStatus(status.mode === "hybrid");
+          return;
+        }
+        persistHybridStatus(false);
+
+        const pdfAtt = activeLinkedPdfRef.current;
+        if (!pdfAtt) return;
+        const pdfDocMatchesTarget = [
+          pdfAtt.documentHash,
+          pdfAtt.storagePath,
+          pdfAtt.id,
+          pdfAtt.name,
+        ].some((raw) => normalizeChapterDocumentId(raw) === targetDocId);
+        if (!pdfDocMatchesTarget) return;
+
+        const estimatedPages = estimatePdfPageCountFromContent(pdfAtt.content);
+        const contentLen = pdfAtt.content?.length ?? 0;
+        const canIndexFromLivePdf = Boolean(pdfAtt.previewUrl && pdfAtt.previewUrl.startsWith("blob:"));
+        if (
+          !canIndexFromLivePdf &&
+          contentLen < MAIN_CHAT_AUTO_INDEX_MIN_CHARS &&
+          (estimatedPages ?? 0) < 2
+        ) {
+          return;
+        }
+
+        const autoIndexKey = `${targetUserId}:${targetDocId}`;
+        if (attemptedMainChatAutoIndexKeys.has(autoIndexKey)) return;
+        attemptedMainChatAutoIndexKeys.add(autoIndexKey);
+
+        const docTitle = pdfAtt.name || activeLinkedDocument?.documentTitle || "Document";
+        let indexedStatus = canIndexFromLivePdf && pdfAtt.previewUrl
+          ? await indexChapterDocumentFromPdf({
+              pdfUrl: pdfAtt.previewUrl,
+              documentId: targetDocId,
+              documentTitle: docTitle,
+              userId: targetUserId,
+              forceReindex: true,
+              signal: controller.signal,
+            }).catch(() => null)
+          : null;
+
+        if (!indexedStatus?.indexed && !controller.signal.aborted && pdfAtt.content) {
+          indexedStatus = await indexChapterDocumentFromExtractedText({
+            documentId: targetDocId,
+            documentTitle: docTitle,
+            content: pdfAtt.content,
+            userId: targetUserId,
+            signal: controller.signal,
+          }).catch(() => null);
+        }
+
+        if (controller.signal.aborted) {
+          attemptedMainChatAutoIndexKeys.delete(autoIndexKey);
+          return;
+        }
+        if (indexedStatus?.indexed) {
+          persistHybridStatus(indexedStatus.mode === "hybrid", estimatedPages);
+        }
       }
     );
 
@@ -2922,7 +2990,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         checkedIndexStatusKeyRef.current = null;
       }
     };
-  }, [activeConversationId, activeLinkedDocumentId, currentUserId, isTemporaryChat]);
+  }, [
+    activeConversationId,
+    activeLinkedDocument?.documentTitle,
+    activeLinkedDocumentId,
+    currentUserId,
+    hasLatestPdfExtractedText,
+    hasLatestPdfPreviewUrl,
+    isTemporaryChat,
+  ]);
 
   const handleRelinkActiveThreadDocument = useCallback(
     (nextDocument: LinkThreadDocumentInput) => {
@@ -3153,7 +3229,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     clearExportActionError,
     headerExportMenuRef,
     copiedTranscriptTimeoutRef,
-    activeExportTarget,
     handleExportConversation,
     handleExportActiveChat,
     handleCopyActiveTranscript,
@@ -3213,8 +3288,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     closeInThreadFind,
     findQuery,
     setFindQuery,
-    findActiveIndex,
-    setFindActiveIndex,
     stepFindMatch,
     inThreadFindResult,
     safeFindActiveIndex,
@@ -6834,6 +6907,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       linkedDocument={activeLinkedDocument}
                       onOpenChapters={
                         activeLinkedDocument ? () => handleSelectView("chapters") : undefined
+                      }
+                      onOpenPageInChapters={
+                        activeLinkedDocument && !isTemporaryChat
+                          ? (pageNumber) => {
+                              setActiveSourcesMessage(null);
+                              setPendingChapterPage({ pageNumber, requestId: Date.now() });
+                              handleSelectView("chapters");
+                            }
+                          : undefined
                       }
                     />
                   </DiagramPreviewContext.Provider>

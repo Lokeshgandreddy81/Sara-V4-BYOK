@@ -926,7 +926,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(attachments.length > 0
         ? {
             attachments: attachments.map(
-              ({ id, name, size, type, previewUrl, base64Data, mimeType }) => ({
+              ({ id, name, size, type, previewUrl, base64Data, mimeType, documentHash }) => ({
                 id: id || `file-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                 name,
                 size,
@@ -938,6 +938,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                     : undefined),
                 base64Data,
                 mimeType,
+                ...(documentHash ? { documentHash } : {}),
               })
             ),
           }
@@ -1089,13 +1090,16 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         ...(userMessage.attachments?.length
           ? {
               metadata: {
-                attachments: userMessage.attachments.map(({ id, name, size, type, mimeType }) => ({
-                  id,
-                  name,
-                  size,
-                  type,
-                  mimeType,
-                })),
+                attachments: userMessage.attachments.map(
+                  ({ id, name, size, type, mimeType, documentHash }) => ({
+                    id,
+                    name,
+                    size,
+                    type,
+                    mimeType,
+                    ...(documentHash ? { documentHash } : {}),
+                  })
+                ),
               },
             }
           : {}),
@@ -1335,6 +1339,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             name: attachment.name,
             size: attachment.size,
             ...(attachment.type ? { type: attachment.type } : {}),
+            ...(attachment.documentHash ? { documentHash: attachment.documentHash } : {}),
             ...(uploadedImage
               ? {
                   mimeType: uploadedImage.mimeType,
@@ -1476,7 +1481,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           const resolvedDocumentId =
             linkedDoc?.documentId ||
             normalizeChapterDocumentId(
-              uploadedPdf?.storagePath || activePdf?.storagePath || activePdf?.id || activePdf?.name
+              activePdf?.documentHash ||
+                uploadedPdf?.storagePath ||
+                activePdf?.storagePath ||
+                activePdf?.id ||
+                activePdf?.name
             );
           return resolvedDocumentId ? { documentId: resolvedDocumentId } : {};
         })(),

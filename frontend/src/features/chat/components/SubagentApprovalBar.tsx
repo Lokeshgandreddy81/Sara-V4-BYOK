@@ -44,7 +44,7 @@ export function SubagentApprovalBar({
         size={14}
         strokeWidth={1.8}
         aria-hidden="true"
-        className="shrink-0 text-amber-600"
+        className="shrink-0 text-amber-700"
       />
       <span className="min-w-[min(100%,16rem)] flex-1 text-[12.5px] leading-5 text-[var(--text-weak,#5c5c5c)]">
         <span className="font-[530] text-[var(--text-strong,#161616)]">{request.title}</span>

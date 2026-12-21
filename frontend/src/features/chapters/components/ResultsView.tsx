@@ -110,6 +110,7 @@ interface ResultsViewProps {
   preferredModel?: string | undefined;
   initialCitationRequest?: { pageNumber: number; requestId: number } | null;
   onConsumeInitialCitation?: () => void;
+  onStudyFlashcards?: ((prompt: string) => void) | undefined;
   isEmbedded?: boolean;
 }
 
@@ -253,6 +254,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   preferredModel,
   initialCitationRequest = null,
   onConsumeInitialCitation,
+  onStudyFlashcards,
   isEmbedded = false,
 }) => {
   const navigate = useNavigate();
@@ -2379,6 +2381,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 preferredModel={preferredModel}
                 initialCitationRequest={initialCitationRequest}
                 onConsumeInitialCitation={onConsumeInitialCitation}
+                onStudyFlashcards={onStudyFlashcards}
               />
             </ErrorBoundary>
           ) : isPdfDocument ? (
@@ -2632,7 +2635,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 ) && (
                   <>
                     <span>·</span>
-                    <span className="text-amber-600 font-medium">
+                    <span className="text-amber-700 font-medium">
                       <RollingNumber value={reconciliation.crossDocumentDuplicatesCount!} />{" "}
                       cross-doc{" "}
                       {reconciliation.crossDocumentDuplicatesCount === 1 ? "match" : "matches"}

@@ -1572,7 +1572,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   onClick={() => handleRemoveProvider(provider.id)}
                                   disabled={isSaving}
                                   title="Disconnect key"
-                                  className="h-11 w-11 text-neutral-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer border-0 flex items-center justify-center shrink-0"
+                                  className="h-11 w-11 text-neutral-400 hover:text-rose-700 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer border-0 flex items-center justify-center shrink-0"
                                 >
                                   <Trash2 size={14} />
                                 </button>
@@ -2073,7 +2073,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                             </details>
                           </div>
                           {saveError && (
-                            <div className="lg:col-span-2 flex items-center justify-between text-[12px] text-rose-600">
+                            <div className="lg:col-span-2 flex items-center justify-between text-[12px] text-rose-700">
                               <span>{saveError}</span>
                               <button
                                 type="button"

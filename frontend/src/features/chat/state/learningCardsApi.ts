@@ -234,7 +234,7 @@ export interface FlashcardsMasteryResponse {
 }
 
 /**
- * Fetches stateful FSRS-7 concept mastery decay, retention forecast, and optional
+ * Fetches stateful FSRS-6 concept mastery decay, retention forecast, and optional
  * exam-date readiness plan for the authenticated learner.
  */
 export async function fetchFlashcardsMastery(

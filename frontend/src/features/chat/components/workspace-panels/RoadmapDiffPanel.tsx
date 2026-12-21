@@ -87,7 +87,7 @@ export const RoadmapDiffPanel: React.FC<RoadmapDiffPanelProps> = ({
       {nodes.map((node) => {
         const done = isCompletedStatus(effectiveProgress[node.id]);
         const chipClass = done
-          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
           : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]";
         const content = (
           <>
@@ -162,7 +162,7 @@ export const RoadmapDiffPanel: React.FC<RoadmapDiffPanelProps> = ({
           </span>
           <span
             data-testid="roadmap-diff-completed-badge"
-            className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-800 dark:text-emerald-300"
+            className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-emerald-700"
           >
             {completedCount} completed
           </span>

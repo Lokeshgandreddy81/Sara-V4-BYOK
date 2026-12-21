@@ -182,9 +182,9 @@ export const TeachbackScorecard: React.FC<TeachbackScorecardProps> = ({ session,
       >
         <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
           {verdict.misconceptionCaught ? (
-            <CheckCircle2 size={13.5} className="text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 size={13.5} className="text-emerald-700" aria-hidden="true" />
           ) : (
-            <AlertCircle size={13.5} className="text-amber-600" aria-hidden="true" />
+            <AlertCircle size={13.5} className="text-amber-700" aria-hidden="true" />
           )}
           <span>{vm.misconceptionLabel}</span>
         </div>
@@ -211,13 +211,13 @@ export const TeachbackScorecard: React.FC<TeachbackScorecardProps> = ({ session,
                   {inv.status === "covered" ? (
                     <CheckCircle2
                       size={13}
-                      className="shrink-0 text-emerald-600"
+                      className="shrink-0 text-emerald-700"
                       aria-hidden="true"
                     />
                   ) : inv.status === "partial" ? (
-                    <AlertCircle size={13} className="shrink-0 text-amber-600" aria-hidden="true" />
+                    <AlertCircle size={13} className="shrink-0 text-amber-700" aria-hidden="true" />
                   ) : (
-                    <XCircle size={13} className="shrink-0 text-rose-600" aria-hidden="true" />
+                    <XCircle size={13} className="shrink-0 text-rose-700" aria-hidden="true" />
                   )}
                   <span>{inv.statement}</span>
                 </span>

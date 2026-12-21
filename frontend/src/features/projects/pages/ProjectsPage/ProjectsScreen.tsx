@@ -1215,7 +1215,7 @@ export const ProjectsScreen: React.FC<{
                                   type="button"
                                   onClick={(e) => handleDeleteProject(project.id, e)}
                                   onKeyDown={(event) => event.stopPropagation()}
-                                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-rose-600 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 font-medium rounded-xl"
+                                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-rose-700 transition-colors hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 font-medium rounded-xl"
                                 >
                                   <Trash2 size={13} className="text-rose-500 shrink-0" />
                                   <span>Delete project</span>
@@ -1353,7 +1353,7 @@ export const ProjectsScreen: React.FC<{
                   onChange={handleModalFileUpload}
                 />
                 {modalFileError && (
-                  <p role="alert" className="text-xs text-rose-600">
+                  <p role="alert" className="text-xs text-rose-700">
                     {modalFileError}
                   </p>
                 )}

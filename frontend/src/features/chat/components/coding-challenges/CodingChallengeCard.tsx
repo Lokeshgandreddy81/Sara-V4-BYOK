@@ -224,11 +224,11 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {resultBadge.tone === "pass" ? (
-                <CheckCircle2 size={15} className="text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 size={15} className="text-emerald-700" aria-hidden="true" />
               ) : resultBadge.tone === "fail" ? (
-                <XCircle size={15} className="text-rose-600" aria-hidden="true" />
+                <XCircle size={15} className="text-rose-700" aria-hidden="true" />
               ) : (
-                <AlertTriangle size={15} className="text-amber-600" aria-hidden="true" />
+                <AlertTriangle size={15} className="text-amber-700" aria-hidden="true" />
               )}
               <span
                 data-testid="coding-result-badge"
@@ -263,9 +263,9 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 font-medium">
                       {c.passed ? (
-                        <CheckCircle2 size={13} className="text-emerald-600" aria-hidden="true" />
+                        <CheckCircle2 size={13} className="text-emerald-700" aria-hidden="true" />
                       ) : (
-                        <XCircle size={13} className="text-rose-600" aria-hidden="true" />
+                        <XCircle size={13} className="text-rose-700" aria-hidden="true" />
                       )}
                       <span>{c.name}</span>
                     </span>

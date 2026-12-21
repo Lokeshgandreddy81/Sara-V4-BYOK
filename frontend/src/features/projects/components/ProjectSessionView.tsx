@@ -544,7 +544,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                         setIsHeaderMenuOpen(false);
                         onDeleteSession(session.id);
                       }}
-                      className="w-full text-left px-3.5 py-2 text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 cursor-pointer font-medium transition-colors rounded-xl"
+                      className="w-full text-left px-3.5 py-2 text-rose-700 hover:bg-rose-50 flex items-center gap-2.5 cursor-pointer font-medium transition-colors rounded-xl"
                     >
                       <Trash2 size={13} />
                       <span>Delete session</span>
@@ -844,7 +844,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                   onChange={handleDrawerFileUpload}
                 />
                 {drawerFileError && (
-                  <p role="alert" className="text-xs text-rose-600">
+                  <p role="alert" className="text-xs text-rose-700">
                     {drawerFileError}
                   </p>
                 )}

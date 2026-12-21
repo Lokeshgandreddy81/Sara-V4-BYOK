@@ -944,7 +944,7 @@ export function AgentSwarmPanel({
                         <p
                           role="alert"
                           data-testid="selective-rerun-error"
-                          className="text-[11px] text-red-600"
+                          className="text-[11px] text-red-700"
                         >
                           {rerunError}
                         </p>
@@ -989,7 +989,7 @@ export function AgentSwarmPanel({
                                       </p>
                                     )}
                                     {member.error && (
-                                      <p className="mt-0.5 text-[11px] text-red-600">
+                                      <p className="mt-0.5 text-[11px] text-red-700">
                                         {member.error}
                                       </p>
                                     )}

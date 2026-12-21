@@ -75,8 +75,8 @@ export const WorkspaceBenchmarkPanel: React.FC<WorkspaceBenchmarkPanelProps> = (
               onClick={() => setActiveTab("comparator")}
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors ${
                 activeTab === "comparator"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
+                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
               }`}
             >
               <Scale className="h-3 w-3" />
@@ -87,8 +87,8 @@ export const WorkspaceBenchmarkPanel: React.FC<WorkspaceBenchmarkPanelProps> = (
               onClick={() => setActiveTab("evaluation")}
               className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium transition-colors ${
                 activeTab === "evaluation"
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
+                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
               }`}
             >
               <BarChart3 className="h-3 w-3" />
