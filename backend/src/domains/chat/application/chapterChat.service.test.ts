@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import Database from "better-sqlite3";
 import type { ChapterChatRequest } from "@charan-interiors/contracts";
+import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import {
+  enrichChapterRequestWithHybridRag,
   resolveChapterCitations,
   resolveChapterConflictFindings,
   resolveChapterAnswerReview,
@@ -215,4 +218,67 @@ test("answer review bounds output and is unavailable outside explicit review mod
   assert.equal(result.answerReview?.supportedPoints.length, 5);
   assert.equal(result.answerReview?.missingInformation.length, 5);
   assert.deepEqual(resolveChapterAnswerReview(request, {}), { citations: [] });
+});
+
+test("enrichChapterRequestWithHybridRag retrieves across chapters, isolates chapter scope, and falls back when unindexed", async () => {
+  const sqlite = new Database(":memory:");
+  const repo = new DocumentChunkRepository(sqlite, { driver: "sqlite" });
+  await repo.upsertDocumentChunks("user-a", {
+    documentId: "doc-book-1",
+    documentTitle: "Graph Engineering",
+    chunks: [
+      {
+        chunkIndex: 0,
+        pageNumber: 2,
+        headingPath: "Chapter 2: Foundations",
+        content: "Adjacency lists store outgoing edges compactly.",
+      },
+      {
+        chunkIndex: 1,
+        pageNumber: 12,
+        headingPath: "Chapter 8: Temporal Graphs",
+        content: "Temporal graphs extend adjacency lists with decay weights.",
+      },
+    ],
+  });
+
+  const baseReq = {
+    chapterId: "ch-8",
+    chapterTitle: "Chapter 8: Temporal Graphs",
+    documentId: "doc-book-1",
+    startPage: 10,
+    endPage: 14,
+    question: "How do decay weights relate to adjacency lists?",
+    model: "gemini-3.5-flash-lite",
+    history: [],
+    evidence: [{ id: "client-p1", pageNumber: 12, text: "Client fallback snippet." }],
+  } as ChapterChatRequest;
+
+  const docScoped = await enrichChapterRequestWithHybridRag(
+    "user-a",
+    { ...baseReq, searchScope: "document" },
+    { repository: repo }
+  );
+  assert.deepEqual(
+    docScoped.evidence.map((e) => e.pageNumber).sort((a, b) => a - b),
+    [2, 12]
+  );
+
+  const chapterScoped = await enrichChapterRequestWithHybridRag(
+    "user-a",
+    { ...baseReq, searchScope: "chapter" },
+    { repository: repo }
+  );
+  assert.deepEqual(
+    chapterScoped.evidence.map((e) => e.pageNumber),
+    [12]
+  );
+
+  // Another user or unindexed document falls back cleanly to client evidence.
+  const otherUser = await enrichChapterRequestWithHybridRag(
+    "user-b",
+    { ...baseReq, searchScope: "document" },
+    { repository: repo }
+  );
+  assert.deepEqual(otherUser.evidence, baseReq.evidence);
 });

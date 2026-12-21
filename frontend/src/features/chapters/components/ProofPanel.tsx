@@ -255,6 +255,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   } | null>(null);
   const [citationPage, setCitationPage] = useState<number | undefined>();
   const [citationRequestId, setCitationRequestId] = useState(0);
+  const pendingCrossChapterCitationRef = useRef<{ row: number; pageNumber: number } | null>(null);
   const stableChapterIdentity = row.segment_id || row.id || String(row.row);
   const chapterChatKey = `${photo?.id ?? "document"}:${stableChapterIdentity}`;
 
@@ -326,6 +327,13 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
 
   useEffect(() => {
     setReviewPreviewRange(null);
+    const pending = pendingCrossChapterCitationRef.current;
+    if (pending && pending.row === row.row) {
+      pendingCrossChapterCitationRef.current = null;
+      setCitationPage(pending.pageNumber);
+      setCitationRequestId((current) => current + 1);
+      return;
+    }
     setCitationPage(undefined);
   }, [reviewDocumentIdentity, row.row]);
 
@@ -1155,6 +1163,26 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                   }
                   onOpenProviders={() => onOpenProviders?.()}
                   onOpenCitation={(pageNumber) => {
+                    const currentStart = row.start_page ?? 1;
+                    const currentEnd = row.end_page ?? currentStart;
+                    if (pageNumber < currentStart || pageNumber > currentEnd) {
+                      const targetChapter = allRowsInPhoto.find(
+                        (candidate) =>
+                          isChapterItem(candidate) &&
+                          typeof candidate.start_page === "number" &&
+                          typeof candidate.end_page === "number" &&
+                          pageNumber >= candidate.start_page &&
+                          pageNumber <= candidate.end_page
+                      );
+                      if (targetChapter && targetChapter.row !== row.row && onSelectRow) {
+                        pendingCrossChapterCitationRef.current = {
+                          row: targetChapter.row,
+                          pageNumber,
+                        };
+                        onSelectRow(targetChapter.row);
+                        return;
+                      }
+                    }
                     setCitationPage(pageNumber);
                     setCitationRequestId((current) => current + 1);
                   }}

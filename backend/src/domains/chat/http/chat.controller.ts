@@ -62,7 +62,10 @@ import {
 } from "../application/chat.service.js";
 import { extractTurnSources } from "../application/turnSources.js";
 import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
-import { answerChapterQuestion } from "../application/chapterChat.service.js";
+import {
+  answerChapterQuestion,
+  enrichChapterRequestWithHybridRag,
+} from "../application/chapterChat.service.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
   runAgenticWorkspaceTools,
@@ -2198,6 +2201,15 @@ export async function handleChapterChat(
 
   const timeoutSignal = AbortSignal.timeout(CHAT_GENERATION_TIMEOUT_MS);
   try {
+    const uid = req.principal?.uid;
+    request = await enrichChapterRequestWithHybridRag(uid, request, {
+      ...(uid && request.documentId
+        ? {
+            embedQuery: async (query: string) =>
+              (await embedTextsForUser(uid, [query]))?.vectors[0] ?? null,
+          }
+        : {}),
+    });
     const result = await answerChapterQuestion(request, {
       ...(credential.apiKey ? { apiKey: credential.apiKey } : {}),
       ...(credential.baseUrl ? { baseUrl: credential.baseUrl } : {}),
@@ -2283,6 +2295,15 @@ export async function handleChapterChatStream(
 
   sendEvent("phase", { phase: "thinking" });
   try {
+    const uid = req.principal?.uid;
+    request = await enrichChapterRequestWithHybridRag(uid, request, {
+      ...(uid && request.documentId
+        ? {
+            embedQuery: async (query: string) =>
+              (await embedTextsForUser(uid, [query]))?.vectors[0] ?? null,
+          }
+        : {}),
+    });
     const result = await answerChapterQuestion(request, {
       ...(credential.apiKey ? { apiKey: credential.apiKey } : {}),
       ...(credential.baseUrl ? { baseUrl: credential.baseUrl } : {}),

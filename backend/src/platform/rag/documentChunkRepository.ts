@@ -99,6 +99,9 @@ export interface DocumentChunkHit {
 
 export interface HybridChunkSearchOptions {
   projectId?: string;
+  documentId?: string;
+  startPage?: number;
+  endPage?: number;
   queryEmbedding?: readonly number[];
   limit?: number;
   rrfK?: number;
@@ -407,6 +410,49 @@ export class DocumentChunkRepository {
     return Number(result.changes ?? 0);
   }
 
+  /** Summarizes whether `(userId, documentId)` is indexed and whether dense embeddings exist. */
+  async getDocumentIndexStatus(
+    userId: string,
+    documentId: string
+  ): Promise<{
+    documentId: string;
+    indexed: boolean;
+    chunkCount: number;
+    hasEmbeddings: boolean;
+    mode: "hybrid" | "lexical" | "none";
+    updatedAt: number | null;
+  }> {
+    await this.ensureSqliteTable();
+    const embeddingColumn = this.driver === "postgres" ? "embedding" : "embedding_json";
+    const rows = await this.db.all<{
+      chunk_count: number | string;
+      embedded_count: number | string | null;
+      latest_updated_at: number | string | null;
+    }>(
+      `SELECT
+         COUNT(*) AS chunk_count,
+         SUM(CASE WHEN ${embeddingColumn} IS NOT NULL THEN 1 ELSE 0 END) AS embedded_count,
+         MAX(updated_at) AS latest_updated_at
+       FROM document_chunks
+       WHERE user_id = ? AND document_id = ?`,
+      [userId, documentId]
+    );
+    const row = rows[0];
+    const chunkCount = Number(row?.chunk_count ?? 0);
+    const hasEmbeddings = Number(row?.embedded_count ?? 0) > 0;
+    return {
+      documentId,
+      indexed: chunkCount > 0,
+      chunkCount,
+      hasEmbeddings,
+      mode: chunkCount === 0 ? "none" : hasEmbeddings ? "hybrid" : "lexical",
+      updatedAt:
+        row?.latest_updated_at !== null && row?.latest_updated_at !== undefined
+          ? Number(row.latest_updated_at)
+          : null,
+    };
+  }
+
   /** Lists project IDs that already have pre-indexed chunks in `document_chunks` for `userId`. */
   async listIndexedProjectIds(userId: string): Promise<Set<string>> {
     await this.ensureSqliteTable();
@@ -460,10 +506,94 @@ export class DocumentChunkRepository {
       const vectorLiteral = hasEmbedding
         ? formatPgVectorLiteral(options.queryEmbedding!)
         : null;
-      const rows = await this.db.all<PostgresHybridRow>(
-        `SELECT * FROM match_document_chunks_hybrid(?, ?, ?::vector, ?, ?, ?)`,
-        [userId, trimmedQuery, vectorLiteral, options.projectId ?? null, limit, rrfK]
-      );
+      let rows: PostgresHybridRow[];
+      if (options.documentId) {
+        const filters = ["dc.user_id = ?", "dc.document_id = ?"];
+        const scopeParams: Array<string | number> = [userId, options.documentId];
+        if (typeof options.startPage === "number") {
+          filters.push("dc.page_number >= ?");
+          scopeParams.push(options.startPage);
+        }
+        if (typeof options.endPage === "number") {
+          filters.push("dc.page_number <= ?");
+          scopeParams.push(options.endPage);
+        }
+        const candidateLimit = Math.max(limit * 4, 40);
+        rows = await this.db.all<PostgresHybridRow>(
+          `WITH scoped AS (
+             SELECT
+               dc.id, dc.project_id, dc.document_id, dc.document_title,
+               dc.chunk_index, dc.page_number, dc.heading_path, dc.content,
+               dc.updated_at, dc.embedding, dc.fts
+             FROM document_chunks dc
+             WHERE ${filters.join(" AND ")}
+           ),
+           lexical AS (
+             SELECT
+               s.id,
+               ts_rank_cd(s.fts, websearch_to_tsquery('english', ?))::DOUBLE PRECISION AS lex_score,
+               ROW_NUMBER() OVER (
+                 ORDER BY ts_rank_cd(s.fts, websearch_to_tsquery('english', ?)) DESC, s.updated_at DESC
+               ) AS lex_rank
+             FROM scoped s
+             WHERE length(trim(coalesce(?, ''))) > 0
+               AND s.fts @@ websearch_to_tsquery('english', ?)
+             LIMIT ?
+           ),
+           semantic AS (
+             SELECT
+               s.id,
+               (1.0 - (s.embedding <=> ?::vector))::DOUBLE PRECISION AS sem_score,
+               ROW_NUMBER() OVER (
+                 ORDER BY s.embedding <=> ?::vector ASC, s.updated_at DESC
+               ) AS sem_rank
+             FROM scoped s
+             WHERE ?::vector IS NOT NULL
+               AND s.embedding IS NOT NULL
+             LIMIT ?
+           ),
+           fused AS (
+             SELECT
+               COALESCE(l.id, sem.id) AS id,
+               COALESCE(l.lex_score, 0.0)::DOUBLE PRECISION AS lexical_score,
+               COALESCE(sem.sem_score, 0.0)::DOUBLE PRECISION AS semantic_score,
+               (
+                 CASE WHEN l.lex_rank IS NOT NULL THEN 1.0 / (? + l.lex_rank) ELSE 0.0 END +
+                 CASE WHEN sem.sem_rank IS NOT NULL THEN 1.0 / (? + sem.sem_rank) ELSE 0.0 END
+               )::DOUBLE PRECISION AS rrf_score
+             FROM lexical l
+             FULL OUTER JOIN semantic sem ON l.id = sem.id
+           )
+           SELECT
+             s.id, s.project_id, s.document_id, s.document_title,
+             s.chunk_index, s.page_number, s.heading_path, s.content, s.updated_at,
+             f.lexical_score, f.semantic_score, f.rrf_score
+           FROM fused f
+           JOIN scoped s ON s.id = f.id
+           ORDER BY f.rrf_score DESC, f.semantic_score DESC, f.lexical_score DESC, s.updated_at DESC
+           LIMIT ?`,
+          [
+            ...scopeParams,
+            trimmedQuery,
+            trimmedQuery,
+            trimmedQuery,
+            trimmedQuery,
+            candidateLimit,
+            vectorLiteral,
+            vectorLiteral,
+            vectorLiteral,
+            candidateLimit,
+            rrfK,
+            rrfK,
+            limit,
+          ]
+        );
+      } else {
+        rows = await this.db.all<PostgresHybridRow>(
+          `SELECT * FROM match_document_chunks_hybrid(?, ?, ?::vector, ?, ?, ?)`,
+          [userId, trimmedQuery, vectorLiteral, options.projectId ?? null, limit, rrfK]
+        );
+      }
       return rows.map((row) => ({
         id: row.id,
         documentId: row.document_id,
@@ -483,21 +613,42 @@ export class DocumentChunkRepository {
       }));
     }
 
-    const rows = options.projectId
-      ? await this.db.all<RawChunkRow>(
-          `SELECT * FROM document_chunks
-           WHERE user_id = ? AND project_id = ?
-           ORDER BY updated_at DESC
-           LIMIT 2000`,
-          [userId, options.projectId]
-        )
-      : await this.db.all<RawChunkRow>(
-          `SELECT * FROM document_chunks
-           WHERE user_id = ?
-           ORDER BY updated_at DESC
-           LIMIT 2000`,
-          [userId]
-        );
+    let rows: RawChunkRow[];
+    if (options.documentId) {
+      const params: Array<string | number> = [userId, options.documentId];
+      const filters = ["user_id = ?", "document_id = ?"];
+      if (typeof options.startPage === "number") {
+        filters.push("page_number >= ?");
+        params.push(options.startPage);
+      }
+      if (typeof options.endPage === "number") {
+        filters.push("page_number <= ?");
+        params.push(options.endPage);
+      }
+      rows = await this.db.all<RawChunkRow>(
+        `SELECT * FROM document_chunks
+         WHERE ${filters.join(" AND ")}
+         ORDER BY chunk_index ASC
+         LIMIT 2000`,
+        params
+      );
+    } else {
+      rows = options.projectId
+        ? await this.db.all<RawChunkRow>(
+            `SELECT * FROM document_chunks
+             WHERE user_id = ? AND project_id = ?
+             ORDER BY updated_at DESC
+             LIMIT 2000`,
+            [userId, options.projectId]
+          )
+        : await this.db.all<RawChunkRow>(
+            `SELECT * FROM document_chunks
+             WHERE user_id = ?
+             ORDER BY updated_at DESC
+             LIMIT 2000`,
+            [userId]
+          );
+    }
 
     if (rows.length === 0) return [];
 

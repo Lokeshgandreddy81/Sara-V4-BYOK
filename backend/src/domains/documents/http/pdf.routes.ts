@@ -1,10 +1,14 @@
 import { Router } from "express";
 import {
+  IndexChapterDocumentRequestSchema,
   ParsePdfChaptersRequestSchema,
   SaveChapterCorrectionRequestSchema,
 } from "@charan-interiors/contracts";
 import {
+  handleDeleteDocumentIndex,
   handleGetChapterCorrection,
+  handleGetDocumentIndexStatus,
+  handleIndexChapterDocument,
   handleParsePdfChapters,
   handleSaveChapterCorrection,
 } from "./pdf.controller.js";
@@ -26,3 +30,19 @@ pdfRouter.post(
 );
 
 pdfRouter.get("/chapter-corrections", asyncHandler(handleGetChapterCorrection));
+
+pdfRouter.post(
+  "/documents/:documentId/index-chapters",
+  validateBody(IndexChapterDocumentRequestSchema),
+  asyncHandler(handleIndexChapterDocument)
+);
+
+pdfRouter.get(
+  "/documents/:documentId/index-status",
+  asyncHandler(handleGetDocumentIndexStatus)
+);
+
+pdfRouter.delete(
+  "/documents/:documentId/index",
+  asyncHandler(handleDeleteDocumentIndex)
+);

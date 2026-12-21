@@ -282,6 +282,8 @@ export const ChapterChatRequestSchema = z
   .object({
     chapterId: z.string().min(1).max(200),
     chapterTitle: z.string().trim().min(1).max(300),
+    documentId: z.string().trim().min(1).max(200).optional(),
+    searchScope: z.enum(["chapter", "document"]).optional(),
     startPage: z.number().int().positive(),
     endPage: z.number().int().positive(),
     question: z.string().trim().min(1).max(8_000),
@@ -1901,6 +1903,50 @@ export type CheckDuplicatesRequest = z.infer<typeof CheckDuplicatesRequestSchema
 export type ParsePdfChaptersRequest = z.infer<typeof ParsePdfChaptersRequestSchema>;
 export type ChatMessage = z.infer<typeof ChatMessageSchema>;
 export type ChatRequest = z.infer<typeof ChatRequestSchema>;
+export const IndexChapterDocumentPageSchema = z
+  .object({
+    pageNumber: z.number().int().positive(),
+    text: z.string().trim().min(1).max(25_000),
+    headingPath: z.string().trim().min(1).max(300).optional(),
+  })
+  .strict();
+
+export const IndexChapterDocumentChapterSchema = z
+  .object({
+    title: z.string().trim().min(1).max(300),
+    startPage: z.number().int().positive(),
+    endPage: z.number().int().positive(),
+  })
+  .strict()
+  .refine((chapter) => chapter.startPage <= chapter.endPage, {
+    message: "Chapter page range is reversed.",
+    path: ["endPage"],
+  });
+
+export const IndexChapterDocumentRequestSchema = z
+  .object({
+    documentTitle: z.string().trim().min(1).max(300),
+    pages: z.array(IndexChapterDocumentPageSchema).min(1).max(1_000),
+    chapters: z.array(IndexChapterDocumentChapterSchema).max(200).optional(),
+  })
+  .strict();
+
+export const ChapterDocumentIndexStatusSchema = z
+  .object({
+    documentId: z.string().min(1).max(200),
+    indexed: z.boolean(),
+    chunkCount: z.number().int().nonnegative(),
+    hasEmbeddings: z.boolean(),
+    mode: z.enum(["hybrid", "lexical", "none"]),
+    updatedAt: z.number().int().nonnegative().nullable(),
+  })
+  .strict();
+
+export type IndexChapterDocumentPage = z.infer<typeof IndexChapterDocumentPageSchema>;
+export type IndexChapterDocumentChapter = z.infer<typeof IndexChapterDocumentChapterSchema>;
+export type IndexChapterDocumentRequest = z.infer<typeof IndexChapterDocumentRequestSchema>;
+export type ChapterDocumentIndexStatus = z.infer<typeof ChapterDocumentIndexStatusSchema>;
+
 export type ChapterChatRequest = z.infer<typeof ChapterChatRequestSchema>;
 export type WorkspaceRulesRequest = z.infer<typeof WorkspaceRulesRequestSchema>;
 export type ApplySubagentPatchRequest = z.infer<typeof ApplySubagentPatchRequestSchema>;

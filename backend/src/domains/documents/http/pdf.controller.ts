@@ -1,8 +1,10 @@
 import type { Request, Response } from "express";
 import {
+  ChapterDocumentIndexStatusSchema,
   getChatModels,
   GetChapterCorrectionQuerySchema,
   GetChapterCorrectionResponseSchema,
+  type IndexChapterDocumentRequest,
   type ParsePdfChaptersRequest,
   type SaveChapterCorrectionRequest,
 } from "@charan-interiors/contracts";
@@ -11,6 +13,9 @@ import {
   getLatestChapterCorrection,
   saveChapterCorrection,
 } from "../application/chapterCorrections.service.js";
+import { indexChapterDocument } from "../application/chapterIndexing.service.js";
+import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
+import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import { extractHumanErrorMessage } from "../../../platform/errors/errors.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 import { classifyProviderFailure } from "../../chat/providers/providerErrors.js";
@@ -157,5 +162,95 @@ export async function handleGetChapterCorrection(req: Request, res: Response): P
     res
       .status(500)
       .json({ error: "Failed to retrieve saved chapter corrections.", requestId: req.id });
+  }
+}
+
+const VALID_DOCUMENT_ID = /^[a-zA-Z0-9._:-]{1,200}$/;
+
+function parseDocumentIdParam(req: Request, res: Response): string | null {
+  const raw = typeof req.params["documentId"] === "string" ? req.params["documentId"].trim() : "";
+  if (!VALID_DOCUMENT_ID.test(raw)) {
+    res.status(400).json({ error: "A valid documentId is required.", requestId: req.id });
+    return null;
+  }
+  return raw;
+}
+
+export async function handleIndexChapterDocument(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to index document chapters.", requestId: req.id });
+    return;
+  }
+  const documentId = parseDocumentIdParam(req, res);
+  if (!documentId) return;
+
+  try {
+    const payload = req.body as IndexChapterDocumentRequest;
+    const repository = new DocumentChunkRepository();
+    const status = await indexChapterDocument({
+      repository,
+      userId,
+      documentId,
+      request: payload,
+      embedBatch: (texts) => embedTextsForUser(userId, texts),
+    });
+    res.status(200).json(ChapterDocumentIndexStatusSchema.parse(status));
+  } catch (error: unknown) {
+    logEvent("ERROR POST /api/documents/:documentId/index-chapters", {
+      requestId: req.id,
+      userId,
+      documentId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    res.status(500).json({ error: "Failed to index document chapters.", requestId: req.id });
+  }
+}
+
+export async function handleGetDocumentIndexStatus(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to check document index status.", requestId: req.id });
+    return;
+  }
+  const documentId = parseDocumentIdParam(req, res);
+  if (!documentId) return;
+
+  try {
+    const repository = new DocumentChunkRepository();
+    const status = await repository.getDocumentIndexStatus(userId, documentId);
+    res.status(200).json(ChapterDocumentIndexStatusSchema.parse(status));
+  } catch (error: unknown) {
+    logEvent("ERROR GET /api/documents/:documentId/index-status", {
+      requestId: req.id,
+      userId,
+      documentId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    res.status(500).json({ error: "Failed to load document index status.", requestId: req.id });
+  }
+}
+
+export async function handleDeleteDocumentIndex(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to delete a document index.", requestId: req.id });
+    return;
+  }
+  const documentId = parseDocumentIdParam(req, res);
+  if (!documentId) return;
+
+  try {
+    const repository = new DocumentChunkRepository();
+    const deletedCount = await repository.deleteDocumentChunks(userId, documentId);
+    res.status(200).json({ documentId, deletedCount });
+  } catch (error: unknown) {
+    logEvent("ERROR DELETE /api/documents/:documentId/index", {
+      requestId: req.id,
+      userId,
+      documentId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    res.status(500).json({ error: "Failed to delete document index.", requestId: req.id });
   }
 }

@@ -36,6 +36,10 @@ import {
 } from "../../customize/publicApi";
 import { prepareChapterEvidence, retrieveChapterPassages } from "../services/chapterRetrieval";
 import {
+  indexChapterDocumentFromPdf,
+  normalizeChapterDocumentId,
+} from "../services/chapterIndexClient";
+import {
   extractChapterSource,
   renderChapterPageImages,
   type ChapterSource,
@@ -291,6 +295,9 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   const [sourceError, setSourceError] = useState("");
   const [attachmentError, setAttachmentError] = useState("");
   const [isExtracting, setIsExtracting] = useState(false);
+  const [cloudIndexState, setCloudIndexState] = useState<"idle" | "indexing" | "hybrid" | "lexical">("idle");
+  const indexedDocumentKeyRef = useRef<string>("");
+  const safeCloudDocumentId = normalizeChapterDocumentId(documentStorageId);
   const [isSending, setIsSending] = useState(false);
   const [chatPhase, setChatPhase] = useState<ChapterChatPhase>("searching");
   const [thinkingElapsedSeconds, setThinkingElapsedSeconds] = useState(0);
@@ -631,6 +638,48 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     };
   }, [pdfUrl, activeTitle, activeStartPage, activeEndPage, sourceKey, activeChapterId, documentId]);
 
+  React.useEffect(() => {
+    if (!userId || !pdfUrl || !safeCloudDocumentId) {
+      setCloudIndexState("idle");
+      return;
+    }
+    const indexKey = `${userId}:${safeCloudDocumentId}:${pdfUrl}`;
+    if (indexedDocumentKeyRef.current === indexKey) return;
+    indexedDocumentKeyRef.current = indexKey;
+
+    let cancelled = false;
+    const controller = new AbortController();
+    const resolvedTotalPages =
+      documentTotalPages ??
+      sourceChapters.reduce((max, ch) => Math.max(max, ch.endPage), endPage);
+
+    setCloudIndexState("indexing");
+    void indexChapterDocumentFromPdf({
+      pdfUrl,
+      documentId: safeCloudDocumentId,
+      documentTitle: documentTitle || title || "Document",
+      totalPages: resolvedTotalPages,
+      chapters: sourceChapters,
+      userId,
+      signal: controller.signal,
+    }).then((status) => {
+      if (cancelled) return;
+      if (status?.indexed) {
+        setCloudIndexState(status.mode === "hybrid" ? "hybrid" : "lexical");
+      } else {
+        setCloudIndexState("idle");
+        if (indexedDocumentKeyRef.current === indexKey) {
+          indexedDocumentKeyRef.current = "";
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [userId, pdfUrl, safeCloudDocumentId, documentTotalPages, sourceChapters, endPage, documentTitle, title]);
+
   async function sendQuestion(
     question: string,
     model: AiModelId,
@@ -793,6 +842,12 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         body: JSON.stringify({
           chapterId: source.chapterId,
           chapterTitle: source.title,
+          ...(safeCloudDocumentId
+            ? {
+                documentId: safeCloudDocumentId,
+                searchScope: isDocumentScope ? "document" : "chapter",
+              }
+            : {}),
           startPage: source.startPage,
           endPage: source.endPage,
           question: content,
@@ -1372,6 +1427,27 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           {pageRange && (
             <span className="shrink-0 font-mono text-[11px] text-[var(--text-weak,#71717a)] tabular-nums">
               {pageRange}
+            </span>
+          )}
+          {cloudIndexState === "indexing" && (
+            <span
+              className="hidden shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] sm:inline-flex"
+              title="Indexing full PDF for cross-chapter search"
+            >
+              Indexing…
+            </span>
+          )}
+          {(cloudIndexState === "hybrid" || cloudIndexState === "lexical") && (
+            <span
+              data-testid="chapter-cloud-index-badge"
+              className="hidden shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] sm:inline-flex"
+              title={
+                cloudIndexState === "hybrid"
+                  ? "Full-book hybrid vector + keyword index active"
+                  : "Full-book keyword index active"
+              }
+            >
+              {cloudIndexState === "hybrid" ? "Hybrid RAG" : "Indexed"}
             </span>
           )}
         </div>
