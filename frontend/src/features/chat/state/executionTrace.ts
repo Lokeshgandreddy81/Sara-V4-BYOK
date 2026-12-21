@@ -91,19 +91,19 @@ export function deriveExecutionTraceView(message: ChatMessage): ExecutionTraceVi
     return null;
   }
 
-  let headline: string;
-  if (toolCallsCount > 0) {
-    const parts = [
-      "Thought",
-      `${toolCallsCount} ${toolCallsCount === 1 ? "tool call" : "tool calls"}`,
-      ...(durationLabel ? [durationLabel] : []),
-    ];
-    headline = parts.join(" · ");
-  } else if (durationLabel) {
-    headline = `Thought for ${durationLabel}`;
-  } else {
-    headline = stepsCount > 1 ? `Thought · ${stepsCount} steps` : "Thought summary";
+  const summaryParts: string[] = [];
+  if (tokens) {
+    summaryParts.push(
+      `${tokens.inputLabel} in${tokens.cacheHitPercent !== undefined ? ` (${tokens.cacheHitPercent}% cached)` : ""} · ${tokens.outputLabel} out`
+    );
   }
+  if (deltas.length > 0) {
+    summaryParts.push(`${deltas.length} ${deltas.length === 1 ? "output" : "outputs"}`);
+  }
+  if (summaryParts.length === 0 && toolCallsCount > 0) {
+    summaryParts.push(`${toolCallsCount} ${toolCallsCount === 1 ? "tool call" : "tool calls"}`);
+  }
+  const headline = summaryParts.length > 0 ? summaryParts.join(" · ") : "Details";
 
   const toolSummaries = swarmToolEvents.slice(0, 6).map((event) => ({
     name: event.toolName,

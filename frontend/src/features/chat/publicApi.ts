@@ -26,3 +26,11 @@ export {
   saveLocalPromptGeniePreferences,
 } from "./state/promptGenieState";
 export { fetchPromptGeniePreferences, savePromptGeniePreferences } from "./services/promptGenieApi";
+export { LocalModelSettingsPanel } from "./components/LocalModelPopover";
+export {
+  LOCAL_MODEL_CONFIG_CHANGED_EVENT,
+  LOCAL_MODEL_STORAGE_KEY,
+  loadLocalModelConfig,
+  saveLocalModelConfig,
+  type LocalModelConfig,
+} from "./state/localModelStorage";

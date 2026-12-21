@@ -8,6 +8,7 @@ import {
   MermaidPayloadSchema,
   ProcessLifecyclePayloadSchema,
   RippleCalculatorPayloadSchema,
+  WidgetSandboxPayloadSchema,
 } from "../schemas/intelligentUi.js";
 import type {
   ChartVisualPayload,
@@ -35,7 +36,8 @@ export type ResolvedVisualType =
   | "execution_pipeline"
   | "comparison_table"
   | "chart"
-  | "ripple_calculator";
+  | "ripple_calculator"
+  | "widget";
 
 export interface VisualIssue {
   path: string;
@@ -99,6 +101,14 @@ function first(...values: unknown[]): unknown {
 
 function normalizeTypeName(name: string): ResolvedVisualType | undefined {
   const normalized = name.toLowerCase().replace(/[-_ ]/g, "").trim();
+  if (
+    normalized === "widget" ||
+    normalized === "widgetsandbox" ||
+    normalized === "sandbox" ||
+    normalized === "microapp" ||
+    normalized === "interactivewidget"
+  )
+    return "widget";
   if (normalized === "ripple" || normalized === "ripplecalculator") return "ripple_calculator";
   if (normalizeCompositePresentationInput({ type: normalized })) return "composite";
   if (
@@ -237,6 +247,7 @@ function inferType(
     Array.isArray(raw.rows)
   )
     return "comparison_table";
+  if (typeof raw.html === "string" && raw.html.trim().length > 0) return "widget";
   if (typeof raw.chart === "string" || typeof raw.code === "string") return "mermaid";
   return undefined;
 }
@@ -923,19 +934,31 @@ function normalizeChart(raw: RecordValue): unknown {
       : rawValues === undefined
         ? []
         : [rawValues];
+    const coerceChartNumber = (val: unknown): number | undefined => {
+      const direct = number(val);
+      if (direct !== undefined && !Number.isNaN(direct)) return direct;
+      if (typeof val === "string") {
+        const cleaned = val.trim().replace(/^[$€£¥₹+]/, "").replace(/%$/, "").replace(/,/g, "").trim();
+        if (cleaned && /^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+          const parsed = Number(cleaned);
+          if (Number.isFinite(parsed)) return parsed;
+        }
+      }
+      return direct;
+    };
     const values = valuesList.map((item) => {
       const point = record(item);
       if (point && point.y !== undefined) {
-        const parsedY = number(point.y);
+        const parsedY = coerceChartNumber(point.y);
         return parsedY === undefined ? Number.NaN : parsedY;
       }
-      const parsed = number(item);
+      const parsed = coerceChartNumber(item);
       return parsed === undefined ? Number.NaN : parsed;
     });
     const rawXValues = first(series.xValues, series.x_values, series.x);
     let xValues = Array.isArray(rawXValues)
       ? rawXValues.map((item) => {
-          const parsed = number(item);
+          const parsed = coerceChartNumber(item);
           return parsed === undefined ? Number.NaN : parsed;
         })
       : undefined;
@@ -945,7 +968,7 @@ function normalizeChart(raw: RecordValue): unknown {
       valuesList.every((item) => record(item)?.x !== undefined)
     ) {
       xValues = valuesList.map((item) => {
-        const parsedX = number(record(item)?.x);
+        const parsedX = coerceChartNumber(record(item)?.x);
         return parsedX === undefined ? Number.NaN : parsedX;
       });
     }
@@ -1204,6 +1227,34 @@ export function resolveIntelligentUi(payload: unknown, hint?: string): Intellige
       };
       schema = MermaidPayloadSchema;
       break;
+    case "widget": {
+      const rawHeight = number(first(source.initialHeight, source.initial_height, source.height));
+      const clampedHeight =
+        rawHeight !== undefined && Number.isFinite(rawHeight)
+          ? Math.max(120, Math.min(1600, Math.round(rawHeight)))
+          : undefined;
+      const rawProvenance = optionalText(source.provenance)?.toLowerCase();
+      const provenance =
+        rawProvenance === "tool" ||
+        rawProvenance === "calc" ||
+        rawProvenance === "sample" ||
+        rawProvenance === "interactive"
+          ? rawProvenance
+          : undefined;
+      candidate = {
+        type: "widget",
+        title: text(first(source.title, source.name), "Interactive Widget"),
+        subtitle: optionalText(first(source.subtitle, source.description)),
+        ...(clampedHeight !== undefined ? { initialHeight: clampedHeight } : {}),
+        ...(provenance ? { provenance } : {}),
+        css: typeof source.css === "string" ? source.css : undefined,
+        html: typeof source.html === "string" ? source.html : "",
+        js: typeof source.js === "string" ? source.js : undefined,
+        datasets: record(source.datasets),
+      };
+      schema = WidgetSandboxPayloadSchema;
+      break;
+    }
   }
 
   const parsed = schema.safeParse(candidate);

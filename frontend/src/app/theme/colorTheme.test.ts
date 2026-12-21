@@ -161,7 +161,7 @@ test("Per-theme settings persist independently and reset cleanly", () => {
 });
 
 test("Catalog contains all 21 Antigravity appearances with distinct palettes and exact tokens", () => {
-  assert.equal(COLOR_THEMES.length, 21);
+  assert.equal(COLOR_THEMES.length, 22);
   assert.deepEqual(
     COLOR_THEMES.map((t) => t.id),
     [
@@ -186,6 +186,7 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
       "dark-high-contrast",
       "light-high-contrast",
       "tokyo-night-storm",
+      "gemini-dark",
     ]
   );
 

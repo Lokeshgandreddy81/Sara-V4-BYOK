@@ -81,7 +81,7 @@ test("an archived swarm shows the saved thought duration once", async () => {
     })
   );
 
-  assert.equal(markup.match(/Thought for 15s/g)?.length, 1);
+  assert.doesNotMatch(markup, /Thought for 15s/);
   assert.doesNotMatch(markup, /Thought for 0s/);
 });
 
@@ -234,8 +234,8 @@ test("ChatMessages renders compact execution trace timing, tool call count, and 
     })
   );
 
-  assert.match(markup, /Thought · 3 tool calls · 14s/);
-  assert.match(markup, /Thought · 3 tool calls · 14s/);
+  assert.match(markup, /1\.2K in \(53% cached\) · 320 out · 1 output/);
+  assert.doesNotMatch(markup, /Thought · 3 tool calls · 14s/);
 });
 
 test("ChatMessages renders OpenCode-style split hairline dividers and hover-reveal footer on older turns", async () => {
@@ -377,7 +377,7 @@ test("completed assistant message does not permanently render model name in stat
   );
 
   assert.doesNotMatch(markup, /Gemini 3\.5 Flash-Lite/);
-  assert.match(markup, /14s/);
+  assert.doesNotMatch(markup, /tok\/s/);
 });
 
 test("sent user messages render inline visible Edit, Revert, and Copy controls without stacked-bubble overlap", async () => {
@@ -465,8 +465,8 @@ test("ChatMessages renders Refine prompt trigger only on completed non-error ass
       onRefinePromptFromMiss: () => {},
     })
   );
-  assert.match(withOriginatingUser, /data-testid="chat-refine-from-miss-trigger"/);
-  assert.match(withOriginatingUser, /aria-label="Refine prompt"/);
+  assert.match(withOriginatingUser, /aria-label="More response actions"/);
+  assert.doesNotMatch(withOriginatingUser, /data-testid="chat-refine-from-miss-trigger"/);
 
   const errorAssistant = renderToStaticMarkup(
     createElement(ChatMessages, {

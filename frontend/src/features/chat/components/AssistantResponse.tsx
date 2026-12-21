@@ -908,15 +908,15 @@ function StreamingVisualSkeleton({
         role="status"
         aria-live="polite"
         aria-label="Preparing chart"
-        className="my-4 w-full space-y-3 rounded-xl bg-neutral-50/80 p-4 text-neutral-900"
+        className="my-4 w-full space-y-3 rounded-xl border border-[var(--border-weak,rgba(255,255,255,0.1))] bg-[var(--surface-raised,rgba(255,255,255,0.03))] p-4 text-[var(--text-strong,#f4f4f5)]"
       >
-        <div className="h-4 w-40 animate-pulse rounded bg-neutral-200 motion-reduce:animate-none" />
+        <div className="h-4 w-40 animate-pulse rounded bg-[var(--surface-inset,rgba(255,255,255,0.08))] motion-reduce:animate-none" />
         <div className="flex h-28 items-end gap-3 pt-2">
           {[55, 85, 42, 70].map((height, idx) => (
             <div
               key={idx}
               style={{ height: `${height}%` }}
-              className="flex-1 animate-pulse rounded-t bg-neutral-200 motion-reduce:animate-none"
+              className="flex-1 animate-pulse rounded-t bg-[var(--surface-inset,rgba(255,255,255,0.08))] motion-reduce:animate-none"
             />
           ))}
         </div>
@@ -935,7 +935,10 @@ function StreamingVisualSkeleton({
       normalizedLang === "sara-ui:questionnaire" ||
       normalizedLang === "sara-ui:calculator" ||
       normalizedLang === "sara-ui:ripple" ||
-      normalizedLang === "ripple") &&
+      normalizedLang === "ripple" ||
+      normalizedLang === "sara-ui:widget" ||
+      normalizedLang === "widget" ||
+      normalizedLang === "sandbox") &&
     !repairStatus
   ) {
     const labelByKind: Record<string, string> = {
@@ -950,13 +953,26 @@ function StreamingVisualSkeleton({
       "sara-ui:calculator": "Preparing interactive calculator",
       "sara-ui:ripple": "Preparing interactive calculator",
       ripple: "Preparing interactive calculator",
+      "sara-ui:widget": "Preparing interactive widget",
+      widget: "Preparing interactive widget",
+      sandbox: "Preparing interactive widget",
     };
+    const isWidget =
+      normalizedLang === "sara-ui:widget" ||
+      normalizedLang === "widget" ||
+      normalizedLang === "sandbox";
     return (
       <DiagramRenderingState
         testId="intelligent-ui-skeleton"
         ariaLabel={labelByKind[normalizedLang] ?? "Preparing visual"}
         statusText={labelByKind[normalizedLang] ?? "Preparing visual…"}
-        badgeLabel={isStreamingDiagramLanguage(normalizedLang) ? "Diagram" : "Visual"}
+        badgeLabel={
+          isStreamingDiagramLanguage(normalizedLang)
+            ? "Diagram"
+            : isWidget
+              ? "Interactive Widget"
+              : "Visual"
+        }
       />
     );
   }

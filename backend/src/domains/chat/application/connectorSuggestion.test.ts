@@ -87,3 +87,23 @@ test("model-emitted sara-connector fences are stripped before appending authorit
   assert.ok(withAuthCard.includes('"id":"sentry"'));
   assert.ok(!withAuthCard.includes('"id":"github"'));
 });
+
+test("fenced SUGGEST_CONNECTOR text blocks are validated through the allowlist and converted to cards", () => {
+  const raw = [
+    "Connecting GitHub lets me access your repositories and recent commit history directly.",
+    "```SUGGEST_CONNECTOR",
+    '{"connector": "github", "reason": "View repositories and recent commits"}',
+    "```",
+  ].join("\n");
+
+  const recovered = appendConnectorCards(raw, [], new Set());
+  assert.ok(!recovered.includes("SUGGEST_CONNECTOR"));
+  assert.ok(recovered.includes("```sara-connector"));
+  assert.ok(recovered.includes('"id":"github"'));
+  assert.ok(recovered.includes('"reason":"View repositories and recent commits"'));
+
+  // Already-connected or unknown connectors are stripped without rendering a card.
+  const alreadyConnected = appendConnectorCards(raw, [], new Set(["github"]));
+  assert.ok(!alreadyConnected.includes("SUGGEST_CONNECTOR"));
+  assert.ok(!alreadyConnected.includes("sara-connector"));
+});

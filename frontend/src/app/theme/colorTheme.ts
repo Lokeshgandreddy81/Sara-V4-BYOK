@@ -11,6 +11,7 @@ export type ColorScheme = "dark" | "light";
 export type ColorThemeId =
   | "total-default"
   | "dark-modern"
+  | "gemini-dark"
   | "light-visual-studio"
   | "light-modern"
   | "light-plus"
@@ -1000,6 +1001,46 @@ export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
       "--theme-picker-popover-border": "rgba(169, 177, 214, 0.2)",
       "--theme-picker-badge-bg": "rgba(122, 162, 247, 0.18)",
       "--theme-picker-badge-fg": "#c0caf5",
+    },
+  },
+  {
+    id: "gemini-dark",
+    name: "Gemini Dark",
+    description: "Material 3 Dark Surface",
+    scheme: "dark",
+    tokens: {
+      "--theme-bg-canvas": "#131314",
+      "--theme-fg-default": "#e3e3e3",
+      "--surface-base": "#131314",
+      "--surface-raised": "#1e1f20",
+      "--surface-inset": "#28292a",
+      "--border-weak": "rgba(255, 255, 255, 0.08)",
+      "--text-strong": "#e3e3e3",
+      "--text-weak": "#c4c7c5",
+      "--text-muted": "#8e918f",
+      "--accent-brand": "#a8c7fa",
+      "--accent-brand-hover": "#d3e3fd",
+      "--theme-focus-ring": "#a8c7fa",
+      "--theme-code-bg": "#1e1f20",
+      "--theme-code-border": "rgba(255, 255, 255, 0.08)",
+      "--theme-picker-bg": "#1e1f20",
+      "--theme-picker-border": "rgba(255, 255, 255, 0.08)",
+      "--theme-picker-row-hover": "rgba(255, 255, 255, 0.05)",
+      "--theme-picker-row-selected-bg": "#28292a",
+      "--theme-picker-row-selected-border": "rgba(255, 255, 255, 0.12)",
+      "--theme-picker-row-name": "#e3e3e3",
+      "--theme-picker-row-selected-name": "#ffffff",
+      "--theme-picker-row-description": "#8e918f",
+      "--theme-picker-row-selected-description": "#c4c7c5",
+      "--theme-picker-row-meta": "#8e918f",
+      "--theme-picker-gear": "#8e918f",
+      "--theme-picker-gear-selected": "#e3e3e3",
+      "--theme-picker-gear-hover": "#ffffff",
+      "--theme-picker-gear-hover-bg": "rgba(255, 255, 255, 0.08)",
+      "--theme-picker-popover-bg": "#1e1f20",
+      "--theme-picker-popover-border": "rgba(255, 255, 255, 0.12)",
+      "--theme-picker-badge-bg": "#28292a",
+      "--theme-picker-badge-fg": "#e3e3e3",
     },
   },
 ];

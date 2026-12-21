@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { AgentSwarmPanel } from "./AgentSwarmPanel";
-import { ActivityTimeline } from "./ActivityTimeline";
+import { ActivityTimeline, humanizeActivityText } from "./ActivityTimeline";
 import type { LiveChatProgress } from "./thinkingProgress";
 
 interface ThinkingProgressIndicatorProps {
@@ -16,7 +16,7 @@ export function ThinkingProgressIndicator({
   progress,
   elapsedSeconds,
   isArchived = false,
-  defaultExpanded = true,
+  defaultExpanded = false,
   collapseAfterResponse = false,
 }: ThinkingProgressIndicatorProps) {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
@@ -25,7 +25,7 @@ export function ThinkingProgressIndicator({
   }, [collapseAfterResponse]);
   const statusLabel =
     progress.mode === "status" && progress.summary !== "Preparing your response"
-      ? progress.summary
+      ? humanizeActivityText(progress.summary) || "Thinking"
       : "Thinking";
   const displaySeconds = Math.floor(elapsedSeconds);
   const elapsed = `${String(Math.floor(displaySeconds / 60)).padStart(2, "0")}:${String(

@@ -55,14 +55,67 @@ function formatStepDuration(durationMs?: number): string | null {
   return `${(durationMs / 1000).toFixed(1)}s`;
 }
 
+const FRIENDLY_TOOL_LABELS: Readonly<Record<string, string>> = {
+  load_ui_schema: "Preparing visual layout",
+  render_ui: "Building visual",
+  web_search: "Searching the web",
+  search_web: "Searching the web",
+  fetch_url: "Reading web page",
+  read_url: "Reading web page",
+  browse_page: "Opening web page",
+  execute_sql: "Running query",
+  run_sql: "Running query",
+  read_file: "Reading file",
+  write_file: "Writing file",
+  edit_file: "Updating file",
+  patch_file: "Updating file",
+  list_files: "Listing files",
+  search_files: "Searching files",
+  grep_search: "Searching workspace",
+  run_command: "Running command",
+  memory_search: "Checking memory",
+  memory_save: "Saving to memory",
+  knowledge_search: "Searching knowledge",
+  rag_search: "Searching sources",
+  generate_chart: "Creating chart",
+  generate_diagram: "Creating diagram",
+};
+
+/**
+ * Cleans raw tool identifiers, Markdown symbols, and stray syntax noise so
+ * end-user thinking/activity lines always read like calm, human product copy.
+ */
+export function humanizeActivityText(raw: string): string {
+  const cleaned = raw
+    .replace(/[`*_~#>]+/g, "")
+    .replace(/[{}\[\]]/g, " ")
+    .replace(/\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b/gi, (token) => {
+      const lower = token.toLowerCase();
+      return FRIENDLY_TOOL_LABELS[lower] ?? lower.replace(/_/g, " ");
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return "";
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+export function formatToolLabel(toolName?: string): string {
+  if (!toolName) return "";
+  const normalized = toolName.trim().toLowerCase();
+  if (!normalized) return "";
+  if (FRIENDLY_TOOL_LABELS[normalized]) return FRIENDLY_TOOL_LABELS[normalized]!;
+  return humanizeActivityText(normalized);
+}
+
 function classifyToolActivity(activity: LiveChatActivity): {
   category: ToolCategory;
   verb: string;
   target: string;
   isCodeTarget: boolean;
 } {
-  const trimmed = activity.summary.trim();
-  const signal = `${activity.toolName ?? ""} ${trimmed}`.toLowerCase();
+  const rawTrimmed = activity.summary.trim();
+  const trimmed = humanizeActivityText(rawTrimmed);
+  const signal = `${activity.toolName ?? ""} ${rawTrimmed}`.toLowerCase();
 
   let category: ToolCategory = "generic";
   if (/\b(search|searching|searched|query|lookup|find|grep)\b/.test(signal)) {
@@ -89,8 +142,8 @@ function classifyToolActivity(activity: LiveChatActivity): {
   if (activity.toolName && activity.target) {
     return {
       category,
-      verb: activity.toolName,
-      target: activity.target,
+      verb: formatToolLabel(activity.toolName),
+      target: humanizeActivityText(activity.target),
       isCodeTarget,
     };
   }
@@ -335,7 +388,7 @@ function SingleActivityRow({ activity }: { activity: LiveChatActivity }) {
         ) : null}
 
         {isActive ? (
-          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[var(--accent-brand,#0047ff)]" />
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[var(--text-muted,#808080)]" />
         ) : isCompleted && activity.kind === "tool" ? (
           <Check
             size={12}

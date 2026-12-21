@@ -57,7 +57,8 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
       (loaded) => {
         if (active) setDoc(loaded);
       },
-      () => {
+      (error) => {
+        console.error("Failed to load PDF preview:", error);
         if (active) setFailed(true);
       }
     );

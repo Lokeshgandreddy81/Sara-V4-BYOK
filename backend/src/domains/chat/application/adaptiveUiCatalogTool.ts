@@ -11,6 +11,7 @@ export type UiFormatKey =
   | "a2ui"
   | "openui"
   | "ripple"
+  | "widget"
   | "diagrams"
   | "charts"
   | "gantt"
@@ -250,6 +251,15 @@ const UI_FORMAT_SPECS: Record<UiFormatKey, UiFormatSpec> = {
     rules:
       "Unique node IDs; unique edges referencing declared nodes; acyclic DAG (no self-loops or cycles); never infer links, statuses, dates, or schedule effects.",
   },
+  widget: {
+    category: "composed_surface",
+    fence: "```sara-ui:widget (JSON)",
+    when: "Bespoke interactive simulations, physics/math/algorithm playgrounds, or custom SVG/Canvas explainers beyond Tier 1 native primitives.",
+    contract:
+      '{"type":"widget","title":"...","subtitle?":"...","initialHeight":360,"provenance?":"calc"|"sample"|"tool","css?":"...","html":"...","js?":"..."}',
+    rules:
+      "Self-contained vanilla HTML/CSS/SVG/Canvas/JS rendered inside Sara's hardened sandboxed iframe (network/WebRTC blocked). Inherit live OKLCH CSS variables (`--surface-base`, `--surface-raised`, `--text-strong`, `--text-base`, `--border-weak`, `--sara-chart-1..8`). Use `window.SaraWidget?.sendFollowUp(...)` and `window.SaraWidget?.openLink(...)` for host bridge interactions.",
+  },
 };
 
 export const UI_FORMAT_KEYS = Object.keys(UI_FORMAT_SPECS) as UiFormatKey[];
@@ -282,6 +292,8 @@ const UI_FORMAT_ALIASES: Record<string, UiFormatKey> = {
   process_lifecycle: "lifecycle",
   "sara-ui:pipeline": "pipeline",
   execution_pipeline: "pipeline",
+  "sara-ui:widget": "widget",
+  sandbox: "widget",
 };
 
 export const COMPACT_ADAPTIVE_UI_INDEX = `<adaptive_intelligent_ui>

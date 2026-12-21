@@ -230,9 +230,9 @@ const PresentationBody: React.FC<{ body: string; className?: string }> = ({ body
 );
 
 const CALLOUT_TONE_CLASSES: Record<"insight" | "example" | "caution", string> = {
-  insight: "border-[#3b5cf6] bg-transparent",
-  example: "border-[var(--text-muted,#a3a3a3)] bg-transparent",
-  caution: "border-[#d97706] bg-transparent",
+  insight: "border-[var(--sara-blue-stroke,#3b5cf6)] bg-[var(--sara-blue-bg,rgba(59,92,246,0.08))]",
+  example: "border-[var(--sara-teal-stroke,#0d9488)] bg-[var(--sara-teal-bg,rgba(13,148,136,0.08))]",
+  caution: "border-[var(--sara-amber-stroke,#d97706)] bg-[var(--sara-amber-bg,rgba(217,119,6,0.08))]",
 };
 
 const PresentationBlockView: React.FC<{
@@ -275,18 +275,18 @@ const PresentationBlockView: React.FC<{
               {block.title}
             </h3>
           )}
-          <ol className="sara-composite-step-list grid gap-2 pl-0 sm:grid-cols-2">
+          <ol className="sara-composite-step-list grid gap-2.5 pl-0 sm:grid-cols-2">
             {block.steps.map((step, index) => (
               <li
                 key={`${step.title}-${index}`}
-                className="sara-composite-step flex gap-2 rounded-xl border-0 bg-neutral-100/80 p-3.5"
+                className="sara-composite-step flex gap-2.5 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-3.5"
               >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[11px] font-semibold tabular-nums text-white">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--sara-blue-stroke,#3b5cf6)] bg-[var(--sara-blue-bg,rgba(59,92,246,0.12))] text-[11px] font-semibold tabular-nums text-[var(--sara-blue-text,#1d4ed8)]">
                   {index + 1}
                 </span>
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-semibold text-neutral-900">{step.title}</h4>
-                  <p className="mt-1 text-[12.5px] leading-5 text-neutral-600">{step.body}</p>
+                  <h4 className="text-[13px] font-semibold text-[var(--text-strong,#161616)]">{step.title}</h4>
+                  <p className="mt-1 text-[12.5px] leading-5 text-[var(--text-weak,#5c5c5c)]">{step.body}</p>
                 </div>
               </li>
             ))}
@@ -307,26 +307,41 @@ const PresentationBlockView: React.FC<{
               {block.title}
             </h3>
           )}
-          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {block.items.map((item, index) => (
-              <section key={`${item.title}-${index}`} className="min-w-0">
-                <h4 className="font-serif text-[17px] leading-5 text-neutral-950">{item.title}</h4>
-                <p className="mt-2 text-[13px] leading-5 text-neutral-600">{item.summary}</p>
-                {item.points && item.points.length > 0 && (
-                  <ul className="mt-2.5 space-y-1.5">
-                    {item.points.map((point, pointIndex) => (
-                      <li
-                        key={`${point}-${pointIndex}`}
-                        className="flex gap-2 text-[12.5px] leading-5 text-neutral-700"
-                      >
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-neutral-400" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {block.items.map((item, index) => {
+              const accentVar = [
+                "var(--sara-blue-stroke, #3b5cf6)",
+                "var(--sara-teal-stroke, #0d9488)",
+                "var(--sara-purple-stroke, #7c3aed)",
+                "var(--sara-amber-stroke, #d97706)",
+              ][index % 4];
+              return (
+                <section
+                  key={`${item.title}-${index}`}
+                  className="min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-4"
+                  style={{ borderTopWidth: "2.5px", borderTopColor: accentVar }}
+                >
+                  <h4 className="font-serif text-[17px] leading-5 text-[var(--text-strong,#161616)]">{item.title}</h4>
+                  <p className="mt-2 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">{item.summary}</p>
+                  {item.points && item.points.length > 0 && (
+                    <ul className="mt-2.5 space-y-1.5">
+                      {item.points.map((point, pointIndex) => (
+                        <li
+                          key={`${point}-${pointIndex}`}
+                          className="flex gap-2 text-[12.5px] leading-5 text-[var(--text-weak,#404040)]"
+                        >
+                          <span
+                            className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: accentVar }}
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
           </div>
         </section>
       );
@@ -702,7 +717,7 @@ const SaraDiagramNode = ({ data }: NodeProps<Node<SaraDiagramNodeData>>) => {
 
   return (
     <div
-      className="relative h-full w-full rounded-lg bg-white px-4 pt-2.5 pb-4 shadow-[0_4px_18px_rgba(31,41,55,0.08)] ring-0"
+      className="relative h-full w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.1))] border-t-2 border-t-[var(--sara-blue-stroke,#3b5cf6)] bg-[var(--surface-base,#ffffff)] px-4 pt-2.5 pb-4 shadow-[0_4px_18px_rgba(0,0,0,0.08)]"
       role="group"
       aria-label={`${data.title}${data.detail ? `: ${data.detail}` : ""}`}
     >
@@ -821,10 +836,10 @@ const PresentationDiagram: React.FC<{ data: PresentationDiagramBlock }> = ({ dat
         target: edge.to,
         label: edge.label,
         type: "smoothstep",
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#737b87" },
-        style: { stroke: "#737b87", strokeWidth: 1.5 },
-        labelStyle: { fill: "#525a66", fontSize: direction === "TB" ? 14 : 12, fontWeight: 500 },
-        labelBgStyle: { fill: "#fff", fillOpacity: 0.94 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "var(--text-muted, #737b87)" },
+        style: { stroke: "var(--text-muted, #737b87)", strokeWidth: 1.5 },
+        labelStyle: { fill: "var(--text-strong, #525a66)", fontSize: direction === "TB" ? 14 : 12, fontWeight: 500 },
+        labelBgStyle: { fill: "var(--surface-base, #fff)", fillOpacity: 0.94 },
         labelBgPadding: [7, 4],
         labelBgBorderRadius: 6,
       })),
@@ -874,7 +889,7 @@ const PresentationDiagram: React.FC<{ data: PresentationDiagramBlock }> = ({ dat
             <FitDiagramOnLayoutChange
               signature={`${direction}:${Math.round(layout.width)}x${Math.round(layout.height)}`}
             />
-            <Background variant={BackgroundVariant.Dots} gap={22} size={1} color="#d8dde5" />
+            <Background variant={BackgroundVariant.Dots} gap={22} size={1} color="var(--border-weak, #d8dde5)" />
           </ReactFlow>
         </div>
       </ReactFlowProvider>

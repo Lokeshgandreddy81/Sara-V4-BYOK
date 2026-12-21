@@ -7,20 +7,16 @@ interface ChartVisualRendererProps {
   compactLabels?: boolean;
 }
 
-// Vibrant, accessible palette with high contrast and distinct series colors
+// Polarity-tuned, CVD-safe Okabe-Ito OKLCH palette (adapts cleanly to light & dark themes)
 const PALETTE = [
-  "#0047FF",
-  "#00A878",
-  "#F28C00",
-  "#7047EB",
-  "#E83E72",
-  "#008FB8",
-  "#D9482B",
-  "#1C65D8",
-  "#10B981",
-  "#8B5CF6",
-  "#F59E0B",
-  "#EC4899",
+  "var(--sara-chart-1, #0047FF)",
+  "var(--sara-chart-2, #F28C00)",
+  "var(--sara-chart-3, #00A878)",
+  "var(--sara-chart-4, #D9482B)",
+  "var(--sara-chart-5, #E83E72)",
+  "var(--sara-chart-6, #008FB8)",
+  "var(--sara-chart-7, #7047EB)",
+  "var(--sara-chart-8, #10B981)",
 ];
 const CATEGORY_PALETTE = PALETTE;
 const HEIGHT = 320;
@@ -442,8 +438,8 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
                 cx={cx}
                 cy={cy}
                 r={radius}
-                fill="#F8FAFC"
-                stroke="#E2E8F0"
+                fill="var(--surface-raised, #F8FAFC)"
+                stroke="var(--border-weak, #E2E8F0)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -467,7 +463,7 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
                 key={slice.index}
                 d={slice.path}
                 fill={slice.color}
-                stroke={focusedIndex === slice.index ? "#0F172A" : "#FFFFFF"}
+                stroke={focusedIndex === slice.index ? "var(--text-strong, #0F172A)" : "var(--surface-base, #FFFFFF)"}
                 strokeWidth={
                   focusedIndex === slice.index
                     ? "4"
@@ -513,7 +509,7 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
           {/* Doughnut center label */}
           {doughnut && (
             <>
-              <circle cx={cx} cy={cy} r={innerRadius - 1} fill="white" />
+              <circle cx={cx} cy={cy} r={innerRadius - 1} fill="var(--surface-base, #ffffff)" />
               <text
                 x={cx}
                 y={cy - 2}
@@ -577,8 +573,8 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
               onBlur={() => setHoveredIndex(null)}
               className={`flex min-w-0 items-center gap-2 rounded-md border-0 px-2 py-1 text-left text-xs transition-colors cursor-pointer ${
                 isHovered
-                  ? "bg-neutral-100 font-medium text-neutral-900 shadow-sm"
-                  : "text-neutral-700 hover:bg-neutral-50"
+                  ? "bg-[var(--surface-inset)] font-medium text-[var(--text-strong)]"
+                  : "text-[var(--text-weak)] hover:bg-[var(--surface-raised)]"
               }`}
             >
               <span
@@ -591,10 +587,10 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
               <span className="min-w-0 flex-1 break-words leading-4" title={slice.label}>
                 {slice.label}
               </span>
-              <strong className="ml-auto shrink-0 whitespace-nowrap tabular-nums text-neutral-900">
+              <strong className="ml-auto shrink-0 whitespace-nowrap tabular-nums text-[var(--text-strong)]">
                 {slice.value.toLocaleString()}
               </strong>
-              <span className="min-w-10 shrink-0 whitespace-nowrap text-right tabular-nums text-neutral-600">
+              <span className="min-w-10 shrink-0 whitespace-nowrap text-right tabular-nums text-[var(--text-muted)]">
                 {slice.formattedPercentage}
               </span>
             </button>
@@ -709,7 +705,8 @@ function CartesianChart({
                 x2={chartWidth - PLOT.right}
                 y1={y}
                 y2={y}
-                stroke={value === 0 ? "#CBD5E1" : "#F1F5F9"}
+                stroke={value === 0 ? "var(--text-muted, #CBD5E1)" : "var(--border-weak, #E2E8F0)"}
+                strokeOpacity={value === 0 ? 0.55 : 0.85}
                 strokeWidth={value === 0 ? 1.25 : 1}
                 strokeDasharray={value === 0 ? undefined : "4 5"}
               />
@@ -732,7 +729,7 @@ function CartesianChart({
             x2={hoveredPoint.x}
             y1={PLOT.top}
             y2={chartHeight - PLOT.bottom}
-            stroke="#94A3B8"
+            stroke="var(--border-weak, #94A3B8)"
             strokeWidth="1"
             strokeDasharray="3 3"
             opacity="0.45"
@@ -756,9 +753,9 @@ function CartesianChart({
                     y={value >= 0 ? y : baseline}
                     width={width}
                     height={height}
-                    rx="0"
+                    rx="4"
                     fill={barColorFor(entry, seriesIndex, index)}
-                    stroke={focusedPointKey === pointKey ? "#0F172A" : "none"}
+                    stroke={focusedPointKey === pointKey ? "var(--text-strong, #0F172A)" : "none"}
                     strokeWidth={focusedPointKey === pointKey ? 3 : 0}
                     className="cursor-crosshair transition-[filter] duration-150 hover:brightness-110"
                     tabIndex={0}
@@ -848,8 +845,8 @@ function CartesianChart({
                       cx={xForIndex(index)}
                       cy={yForValue(value)}
                       r={isHovered ? 6.5 : 4.5}
-                      fill="white"
-                      stroke={isFocused ? "#0F172A" : color}
+                      fill="var(--surface-base, #ffffff)"
+                      stroke={isFocused ? "var(--text-strong, #0F172A)" : color}
                       strokeWidth={isFocused ? 3.5 : isHovered ? 3 : 2.5}
                       tabIndex={0}
                       role="img"
@@ -901,7 +898,7 @@ function CartesianChart({
                   x2={x}
                   y1={PLOT.top}
                   y2={chartHeight - PLOT.bottom}
-                  stroke="#F1F5F9"
+                  stroke="var(--border-weak, #E2E8F0)"
                   strokeDasharray="4 5"
                 />
                 <text
@@ -932,7 +929,7 @@ function CartesianChart({
                   r="6"
                   fill={color}
                   fillOpacity="1"
-                  stroke={isFocused ? "#0F172A" : "white"}
+                  stroke={isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"}
                   strokeWidth={isFocused ? 3.5 : 2}
                   tabIndex={0}
                   role="img"
@@ -1068,7 +1065,7 @@ function RadarChart({ data }: { data: ChartVisualPayload }) {
             key={scale}
             d={gridPath(scale)}
             fill="none"
-            stroke="#E2E8F0"
+            stroke="var(--border-weak, #E2E8F0)"
             strokeDasharray={scale === 1 ? undefined : "3 4"}
           />
         ))}
@@ -1080,7 +1077,7 @@ function RadarChart({ data }: { data: ChartVisualPayload }) {
           };
           return (
             <g key={`${label}-${index}`}>
-              <line x1={cx} y1={cy} x2={edge.x} y2={edge.y} stroke="#E2E8F0" />
+              <line x1={cx} y1={cy} x2={edge.x} y2={edge.y} stroke="var(--border-weak, #E2E8F0)" />
               <text
                 x={textPosition.x}
                 y={textPosition.y}
@@ -1119,7 +1116,7 @@ function RadarChart({ data }: { data: ChartVisualPayload }) {
                     cy={y}
                     r="4.5"
                     fill={color}
-                    stroke={isFocused ? "#0F172A" : "white"}
+                    stroke={isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"}
                     strokeWidth={isFocused ? 3.5 : 2}
                     tabIndex={0}
                     role="img"
@@ -1191,8 +1188,8 @@ const ChartDataTableView: React.FC<{ data: ChartVisualPayload }> = ({ data }) =>
   const tableTitle = data.title?.trim() || `${chartTypeLabel(data.chartType)} chart`;
 
   return (
-    <details className="mt-3 w-full min-w-0 border-t border-neutral-200/80 pt-2 text-xs text-neutral-600">
-      <summary className="w-fit cursor-pointer font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-4 transition hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2">
+    <details className="mt-3 w-full min-w-0 border-t border-[var(--border-weak)] pt-2 text-xs text-[var(--text-weak)]">
+      <summary className="w-fit cursor-pointer font-medium text-[var(--text-weak)] underline decoration-[var(--border-weak)] underline-offset-4 transition hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)] focus-visible:ring-offset-2">
         View data table
       </summary>
       <div
@@ -1204,7 +1201,7 @@ const ChartDataTableView: React.FC<{ data: ChartVisualPayload }> = ({ data }) =>
         <table className="w-full min-w-[20rem] border-collapse text-left text-[11.5px] leading-5">
           <caption className="sr-only">{table.caption}</caption>
           <thead>
-            <tr className="bg-neutral-50 text-neutral-600">
+            <tr className="bg-[var(--surface-raised)] text-[var(--text-weak)]">
               {table.columns.map((column, index) => (
                 <th
                   key={`${column}-${index}`}
@@ -1218,17 +1215,17 @@ const ChartDataTableView: React.FC<{ data: ChartVisualPayload }> = ({ data }) =>
           </thead>
           <tbody>
             {table.rows.map((row, rowIndex) => (
-              <tr key={`${row.header}-${rowIndex}`} className="border-t border-neutral-200/70">
+              <tr key={`${row.header}-${rowIndex}`} className="border-t border-[var(--border-weak)]">
                 <th
                   scope="row"
-                  className="px-2.5 py-1.5 text-left font-medium text-neutral-800 [overflow-wrap:anywhere]"
+                  className="px-2.5 py-1.5 text-left font-medium text-[var(--text-strong)] [overflow-wrap:anywhere]"
                 >
                   {row.header}
                 </th>
                 {row.cells.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
-                    className="whitespace-nowrap px-2.5 py-1.5 text-right tabular-nums text-neutral-700"
+                    className="whitespace-nowrap px-2.5 py-1.5 text-right tabular-nums text-[var(--text-weak)]"
                   >
                     {cell}
                   </td>
@@ -1277,13 +1274,13 @@ export const ChartVisualRenderer: React.FC<ChartVisualRendererProps> = ({
   return (
     <figure className="chat-visual-column chat-breakout-surface @container my-4 border-0 bg-transparent p-0 shadow-none">
       <figcaption className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
-        <h3 className="font-serif text-[17px] font-normal tracking-tight text-neutral-900">
+        <h3 className="font-serif text-[17px] font-normal tracking-tight text-[var(--text-strong)]">
           {effectiveData.title || "Chart"}
         </h3>
         <div className="flex flex-wrap items-center gap-1.5">
           {canSwitchCartesianType ? (
             <div
-              className="inline-flex items-center gap-0.5 rounded-full bg-neutral-100/80 p-0.5"
+              className="inline-flex items-center gap-0.5 rounded-full bg-[var(--surface-raised)] p-0.5"
               role="group"
               aria-label="Chart type"
             >
@@ -1293,7 +1290,7 @@ export const ChartVisualRenderer: React.FC<ChartVisualRendererProps> = ({
                   type="button"
                   aria-pressed={chartType === mode}
                   onClick={() => setCartesianMode(mode)}
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 ${chartType === mode ? "bg-white text-neutral-900 shadow-xs" : "text-neutral-600 hover:text-neutral-900"}`}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)] ${chartType === mode ? "bg-[var(--surface-inset)] text-[var(--text-strong)]" : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"}`}
                 >
                   {mode === "bar" ? "Bar" : "Line"}
                 </button>
@@ -1314,7 +1311,7 @@ export const ChartVisualRenderer: React.FC<ChartVisualRendererProps> = ({
                   setCopyFeedback("failed");
                 }
               }}
-              className="inline-flex min-h-7 items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-200 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700"
+              className="inline-flex min-h-7 items-center gap-1 rounded-full bg-[var(--surface-inset)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak)] transition-colors hover:text-[var(--text-strong)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
             >
               {copyFeedback === "copied" ? (
                 <Check size={12} strokeWidth={2} aria-hidden="true" />
@@ -1377,7 +1374,7 @@ export const ChartVisualRenderer: React.FC<ChartVisualRendererProps> = ({
             {effectiveData.series.map((entry, index) => (
               <span
                 key={`${entry.label}-${index}`}
-                className="inline-flex min-w-0 max-w-full items-start gap-2 text-xs font-medium text-neutral-600"
+                className="inline-flex min-w-0 max-w-full items-start gap-2 text-xs font-medium text-[var(--text-weak)]"
               >
                 <span
                   className={`h-2.5 w-2.5 ${chartType === "bar" ? "rounded-xs" : "rounded-full"}`}

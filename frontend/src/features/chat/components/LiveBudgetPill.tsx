@@ -145,6 +145,8 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
   }, [isOpen]);
 
   if (!userId || !snapshot) return null;
+  // Stay hidden during normal usage; only surface when nearing or exceeding the budget cap.
+  if (snapshot.alertLevel === "ok" && !isOpen) return null;
 
   const isDowngrading =
     snapshot.autoDowngradeEnabled &&

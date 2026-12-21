@@ -111,20 +111,73 @@ export function stripConnectorCardFences(content: string): string {
     .trim();
 }
 
+const TEXT_SUGGEST_CONNECTOR_FENCE_PATTERN = new RegExp(
+  `(?:^|\\n)[ \\t]*(?:\`{3,}|~{3,})[ \\t]*${SUGGEST_CONNECTOR_TOOL}[^\\n]*\\n([\\s\\S]*?)(?:\\n[ \\t]*(?:\`{3,}|~{3,})[ \\t]*(?=\\n|$)|$)`,
+  "gi"
+);
+
+/**
+ * Extracts valid JSON payloads from fenced `SUGGEST_CONNECTOR` blocks written as plain text
+ * by smaller/free models that failed to emit a native tool call, and strips those raw blocks.
+ * Candidates are still validated through `createConnectorSuggestions` allowlist rules.
+ */
+export function extractTextConnectorSuggestions(
+  content: string,
+  connectedIds: ReadonlySet<string>
+): { cleaned: string; cards: ConnectorCardPayload[] } {
+  if (!content.toLowerCase().includes(SUGGEST_CONNECTOR_TOOL)) {
+    return { cleaned: content, cards: [] };
+  }
+  const collector = createConnectorSuggestions(connectedIds);
+  const cleaned = content
+    .replace(TEXT_SUGGEST_CONNECTOR_FENCE_PATTERN, (fullMatch, body: string) => {
+      try {
+        const parsed = JSON.parse(body.trim()) as unknown;
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          const input = parsed as Record<string, unknown>;
+          if (typeof input["connector"] === "string") {
+            collector.execute(input);
+            return "\n";
+          }
+        }
+      } catch {
+        // Leave non-JSON fences untouched so we never swallow real code examples.
+      }
+      return fullMatch;
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return { cleaned, cards: collector.cards };
+}
+
 /**
  * The reply with the cards appended, each as a fenced block the chat renders as a card. A reply
  * with no text of its own gets one plain sentence, so the card never stands alone unexplained.
  */
 export function appendConnectorCards(
   content: string,
-  cards: readonly ConnectorCardPayload[]
+  cards: readonly ConnectorCardPayload[],
+  connectedIds?: ReadonlySet<string>
 ): string {
-  const clean = stripConnectorCardFences(content);
-  if (cards.length === 0) return clean;
-  const blocks = cards.map(
+  let clean = stripConnectorCardFences(content);
+  const effectiveCards: ConnectorCardPayload[] = [...cards];
+  if (connectedIds) {
+    const recovered = extractTextConnectorSuggestions(clean, connectedIds);
+    clean = recovered.cleaned;
+    for (const card of recovered.cards) {
+      if (effectiveCards.length >= MAX_CARDS_PER_TURN) break;
+      if (!effectiveCards.some((existing) => existing.id === card.id)) {
+        effectiveCards.push(card);
+      }
+    }
+  }
+  if (effectiveCards.length === 0) return clean;
+  const blocks = effectiveCards.map(
     (card) => `\`\`\`${CONNECTOR_CARD_LANGUAGE}\n${JSON.stringify(card)}\n\`\`\``
   );
-  const names = cards.map((card) => getCatalogConnector(card.id)?.name ?? card.id).join(" and ");
+  const names = effectiveCards
+    .map((card) => getCatalogConnector(card.id)?.name ?? card.id)
+    .join(" and ");
   const lead = clean.trim() || `Connect ${names} so I can answer this, then ask again.`;
   return [lead, ...blocks].join("\n\n");
 }

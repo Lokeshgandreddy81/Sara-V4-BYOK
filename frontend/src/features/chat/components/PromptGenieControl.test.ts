@@ -49,12 +49,11 @@ test("resolvePromptGeniePresetLabel resolves built-in, custom, and fallback labe
   assert.equal(resolvePromptGeniePresetLabel("custom", "missing-id", customPresets), "Balanced");
 });
 
-test("PromptGenieControl disables trigger when draft is empty and enables it when non-empty", () => {
+test("PromptGenieControl hides trigger when draft is empty and shows compact Sara icon when non-empty", () => {
   const emptyHtml = renderToStaticMarkup(
     React.createElement(PromptGenieControl, createBaseProps({ hasDraft: false }))
   );
-  assert.match(emptyHtml, /data-testid="chat-prompt-genie-trigger"[^>]*disabled=""/);
-  assert.doesNotMatch(emptyHtml, /data-testid="prompt-genie-menu"/);
+  assert.equal(emptyHtml, "");
 
   const activeHtml = renderToStaticMarkup(
     React.createElement(
@@ -64,16 +63,17 @@ test("PromptGenieControl disables trigger when draft is empty and enables it whe
   );
   assert.doesNotMatch(activeHtml, /data-testid="chat-prompt-genie-trigger"[^>]*disabled=""/);
   assert.match(activeHtml, /aria-label="Refine prompt \(Code Spec, ⌘⇧U\)"/);
-  assert.match(activeHtml, />Refine<\/span>/);
+  assert.match(activeHtml, /border-0/);
+  assert.doesNotMatch(activeHtml, />Refine<\/span>/);
 });
 
-test("PromptGenieControl renders upgrading state as clickable Cancel trigger with aria-busy", () => {
+test("PromptGenieControl renders upgrading state as clickable Cancel icon trigger with aria-busy", () => {
   const html = renderToStaticMarkup(
     React.createElement(PromptGenieControl, createBaseProps({ hasDraft: false, isUpgrading: true }))
   );
   assert.match(html, /aria-busy="true"/);
   assert.match(html, /aria-label="Cancel prompt refine"/);
-  assert.match(html, />Cancel<\/span>/);
+  assert.match(html, /animate-spin/);
   assert.doesNotMatch(html, /data-testid="chat-prompt-genie-trigger"[^>]*disabled=""/);
 });
 

@@ -22,49 +22,38 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
   const trace = deriveExecutionTraceView(message);
   if (!trace) return null;
 
-  const reasoningText = message.reasoning?.trim();
   const hasDetails =
-    Boolean(reasoningText) ||
     Boolean(trace.tokens) ||
     trace.deltas.length > 0 ||
     trace.toolSummaries.length > 0;
 
+  if (!hasDetails) return null;
+
   return (
     <div className={isLatest ? "chat-thinking-status" : ""}>
       <div className="flex flex-wrap items-center gap-2">
-        {hasDetails ? (
-          <button
-            type="button"
-            onClick={() => setExpanded((open) => !open)}
-            aria-expanded={expanded}
-            className="chat-thinking-complete inline-flex items-center gap-1.5 rounded-full py-0.5 text-[13px] font-[440] text-[var(--text-muted,#808080)] hover:text-neutral-900 select-none leading-5 tabular-nums border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-          >
-            <span className="leading-5">{trace.headline}</span>
-            <ChevronDown
-              size={12}
-              aria-hidden="true"
-              className={`text-neutral-400 transition-transform duration-150 ${
-                expanded ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        ) : (
-          <div className="chat-thinking-complete inline-flex items-center gap-1.5 py-0.5 text-[13px] font-[440] text-[var(--text-muted,#808080)] select-none leading-5 tabular-nums">
-            <span className="leading-5">{trace.headline}</span>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setExpanded((open) => !open)}
+          aria-expanded={expanded}
+          className="inline-flex items-center gap-1.5 rounded-full py-0.5 text-[12px] font-[440] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] select-none leading-5 tabular-nums border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+        >
+          <span className="leading-5">{trace.headline}</span>
+          <ChevronDown
+            size={12}
+            aria-hidden="true"
+            className={`text-[var(--text-muted,#808080)] transition-transform duration-150 ${
+              expanded ? "rotate-180" : ""
+            }`}
+          />
+        </button>
       </div>
 
-      {expanded && hasDetails && (
+      {expanded && (
         <div
-          className="mt-1.5 space-y-1.5 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
-          aria-label="Execution trace details"
+          className="mt-1.5 space-y-1.5 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] text-[var(--text-weak,#5c5c5c)]"
+          aria-label="Run details"
         >
-          {reasoningText && (
-            <div className="text-[12px] leading-relaxed text-neutral-600 whitespace-pre-wrap">
-              {reasoningText}
-            </div>
-          )}
           {trace.tokens && (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
               <span className="text-neutral-400">Tokens</span>

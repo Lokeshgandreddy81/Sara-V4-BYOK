@@ -39,6 +39,14 @@ import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
 import { readProviderOAuthReturn } from "../services/providerOAuth";
 import { DIRECTORY_FILTER_SLOT_ID } from "../components/DirectoryToolbar";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
+import {
+  LocalModelSettingsPanel,
+  LOCAL_MODEL_CONFIG_CHANGED_EVENT,
+  LOCAL_MODEL_STORAGE_KEY,
+  loadLocalModelConfig,
+  saveLocalModelConfig,
+  type LocalModelConfig,
+} from "../../chat/publicApi";
 
 export type CustomizeCategory =
   "Skills" | "Connectors" | "Plugins" | "Providers" | "Memory" | "Usage" | "Themes";
@@ -113,6 +121,37 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   const currentUserIdRef = useRef<string | undefined>(userId);
   currentUserIdRef.current = userId;
   const [activeCategory, setActiveCategory] = useState<CustomizeCategory>(initialCategory);
+  const [isLocalModelsExpanded, setIsLocalModelsExpanded] = useState(false);
+  const [localModelConfig, setLocalModelConfig] = useState<LocalModelConfig>(() =>
+    loadLocalModelConfig()
+  );
+  const handleChangeLocalModelConfig = useCallback((next: LocalModelConfig) => {
+    setLocalModelConfig(saveLocalModelConfig(next));
+  }, []);
+  useEffect(() => {
+    const syncFromStorage = () => {
+      setLocalModelConfig(loadLocalModelConfig());
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === LOCAL_MODEL_STORAGE_KEY) {
+        syncFromStorage();
+      }
+    };
+    const handleLocalEvent = (event: Event) => {
+      const detail = (event as CustomEvent<LocalModelConfig>).detail;
+      if (detail) {
+        setLocalModelConfig(detail);
+      } else {
+        syncFromStorage();
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
+    };
+  }, []);
   const [subTab, setSubTab] = useState<CustomizeSubTab>("Discover");
   // A provider sign-in return opens that provider's card, so its progress is visible.
   const [expandedProviderId, setExpandedProviderId] = useState<ProviderId | null>(() =>
@@ -1220,6 +1259,64 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             )}
             {/* Flat provider list */}
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+              {/* Local Models (Browser-Direct) — styled identically to provider rows */}
+              <section
+                aria-label="Local models"
+                data-testid="providers-local-models-section"
+                className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50"
+              >
+                <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+                  <button
+                    type="button"
+                    aria-expanded={isLocalModelsExpanded}
+                    onClick={() => setIsLocalModelsExpanded((prev) => !prev)}
+                    className="flex min-w-0 items-center gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300 focus-visible:ring-offset-2 rounded-lg"
+                  >
+                    <CreatorLogo creator="ollama" size={24} title="Local Models" />
+                    <span className="min-w-0 text-[14px] font-medium text-neutral-900 max-lg:whitespace-normal max-lg:break-words lg:truncate sm:text-[14.5px]">
+                      Local Models
+                    </span>
+                  </button>
+
+                  <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
+                    <span>
+                      {localModelConfig.enabled
+                        ? `Connected · ${localModelConfig.model || "Local"}`
+                        : "Not connected"}
+                    </span>
+                  </span>
+
+                  <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 sm:col-span-1">
+                    <span className="text-[12px] text-neutral-400 select-none">
+                      Ollama / LM Studio
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`${isLocalModelsExpanded ? "Collapse" : "Edit"} Local Models settings`}
+                      onClick={() => setIsLocalModelsExpanded((prev) => !prev)}
+                      className="rounded-lg p-1 text-neutral-400 hover:text-neutral-800 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+                    >
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${
+                          isLocalModelsExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
+                </div>
+
+                {isLocalModelsExpanded && (
+                  <div className="px-4 pb-4 pt-1 sm:px-5 sm:pb-5 sm:pt-2">
+                    <LocalModelSettingsPanel
+                      variant="provider"
+                      config={localModelConfig}
+                      onChange={handleChangeLocalModelConfig}
+                    />
+                  </div>
+                )}
+              </section>
+
               {filteredProviders.map((provider) => {
                 const isRetired = isProviderRetired(provider.id);
                 const isUnreadable = unavailableProviders.includes(provider.id);

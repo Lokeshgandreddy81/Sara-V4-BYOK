@@ -1655,6 +1655,9 @@ function resolveProviderReasoningEffort(
 ): string | undefined {
   modelId = resolveLiveModelId(modelId);
   if (provider === "openai" || provider === "anthropic" || provider === "google") return effort;
+  if (provider === "openrouter" && getModelMeta(modelId).supportsReasoning === true) {
+    return effort === "xhigh" ? "high" : effort;
+  }
   if (provider === "xai" && modelId === "grok-4.7") return effort === "max" ? undefined : effort;
   if (provider === "kimi" && modelId === "kimi-k3.1-pro") {
     return effort === "low" || effort === "max" ? effort : "high";
@@ -1708,6 +1711,9 @@ function supportsNativeReasoningEffort(
 ): boolean {
   if (effortModelId !== "custom-model" && CURATED_MODELS.has(resolveLiveModelId(effortModelId))) {
     return supportsProviderReasoningEffort(provider, effortModelId);
+  }
+  if (provider === "openrouter") {
+    return getModelMeta(resolveLiveModelId(effortModelId)).supportsReasoning === true;
   }
   // Custom IDs and models.dev snapshot entries have no reviewed effort parameters, so they use
   // provider defaults unless the reasoning family is recognizable from the upstream id.
@@ -1932,7 +1938,10 @@ async function callOpenAICompatible(params: {
     headers: { "Content-Type": "application/json", ...chatRequest.headers },
     body: JSON.stringify({
       model: params.model,
-      ...(params.responseFormat === "json" ? { response_format: { type: "json_object" } } : {}),
+      ...(params.responseFormat === "json" &&
+      !(params.provider === "openrouter" && params.model.endsWith(":free"))
+        ? { response_format: { type: "json_object" } }
+        : {}),
       ...openAiCompatibleEffortPayload(
         params.provider,
         params.modelId,

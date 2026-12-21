@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Check, ChevronDown, LoaderCircle, Lock, Settings2, X } from "lucide-react";
+import { SaraLogoMark } from "../../benchmarks/publicApi";
 import type { PromptGenieCustomPreset, PromptGeniePresetId } from "@charan-interiors/contracts";
 import { formatPresetPreviewSnippet } from "../state/promptGenieMarkdownImport";
 import type { DraftLintQuickFix, DraftLintResult } from "../state/promptGenieLint";
@@ -138,13 +139,17 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
     lintResult?.status === "needs_clarity" &&
     lintResult.issues.length > 0;
 
+  if (!hasDraft && !isUpgrading && !isMenuOpen) {
+    return null;
+  }
+
   return (
     <div className="relative shrink-0 inline-flex items-center" ref={menuRef}>
       <div
-        className={`inline-flex h-[28px] items-center rounded-[6px] transition-colors ${
+        className={`inline-flex h-[28px] items-center rounded-full border-0 transition-colors ${
           isUpgrading || isMenuOpen
             ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-            : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+            : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
         }`}
       >
         <button
@@ -170,19 +175,20 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
               onTriggerUpgrade();
             }
           }}
-          className="h-[28px] inline-flex items-center gap-1.5 rounded-l-[6px] pl-2.5 pr-1 text-[12.5px] leading-[20px] font-[440] transition-colors cursor-pointer border-0 bg-transparent disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+          className="relative h-[28px] w-[28px] inline-flex items-center justify-center rounded-l-full border-0 bg-transparent transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
         >
-          {isUpgrading && (
+          {isUpgrading ? (
             <LoaderCircle size={13} strokeWidth={2} className="animate-spin shrink-0" />
+          ) : (
+            <SaraLogoMark size={14} color="currentColor" aria-hidden="true" />
           )}
-          {showLintSignal && (
+          {showLintSignal && !isUpgrading && (
             <span
               data-testid="prompt-genie-lint-dot"
               aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
+              className="absolute top-1.5 right-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-strong,#161616)]"
             />
           )}
-          <span>{isUpgrading ? "Cancel" : "Refine"}</span>
         </button>
 
         <button
@@ -193,9 +199,9 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
           aria-label="Prompt Refine presets and options"
           title="Prompt Refine presets and one-off tweaks"
           onClick={onToggleMenu}
-          className="h-[28px] w-[20px] inline-flex items-center justify-center rounded-r-[6px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+          className="h-[28px] w-[16px] -ml-1 inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
         >
-          <ChevronDown size={12} strokeWidth={1.9} aria-hidden="true" />
+          <ChevronDown size={11} strokeWidth={1.9} aria-hidden="true" />
         </button>
       </div>
 

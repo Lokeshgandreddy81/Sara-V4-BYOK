@@ -1064,16 +1064,16 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                   setIsResizingChapterSplit(true);
                 }}
                 onDoubleClick={() => setChapterChatWidthPct(38)}
-                className={`group relative z-30 flex w-2 shrink-0 cursor-col-resize items-center justify-center border-l border-[var(--border-weak,rgba(128,128,128,0.22))] bg-transparent transition-colors hover:bg-[var(--accent-brand,#3794ff)]/15 ${
-                  isResizingChapterSplit ? "bg-[var(--accent-brand,#3794ff)]/20" : ""
+                className={`group relative z-30 flex w-px shrink-0 cursor-col-resize items-center justify-center bg-[var(--border-weak,rgba(128,128,128,0.18))] transition-colors after:absolute after:inset-y-0 after:-left-1.5 after:-right-1.5 after:content-[''] hover:bg-[var(--text-muted,#808080)]/60 ${
+                  isResizingChapterSplit ? "bg-[var(--text-strong,#e3e3e3)]/60" : ""
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`h-8 w-0.5 rounded-full transition-colors ${
+                  className={`h-6 w-px rounded-full transition-colors ${
                     isResizingChapterSplit
-                      ? "bg-[var(--accent-brand,#3794ff)]"
-                      : "bg-[var(--border-weak,rgba(128,128,128,0.35))] group-hover:bg-[var(--accent-brand,#3794ff)]"
+                      ? "bg-[var(--text-strong,#e3e3e3)]/80"
+                      : "bg-transparent group-hover:bg-[var(--text-muted,#808080)]/80"
                   }`}
                 />
               </div>

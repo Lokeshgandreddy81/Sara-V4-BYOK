@@ -63,7 +63,6 @@ import {
 import { PromptGenieControl, resolvePromptGeniePresetLabel } from "./PromptGenieControl";
 import { PromptGenieReviewBanner } from "./PromptGenieReviewBanner";
 import { PreSendCostPill } from "./PreSendCostPill";
-import { LocalModelPopover } from "./LocalModelPopover";
 import type { LocalModelConfig } from "../state/localModelStorage";
 import {
   createInitialPromptGenieState,
@@ -320,6 +319,9 @@ const XAI_EFFORT_OPTIONS = EFFORT_OPTIONS.filter((option) => option.level !== "M
 const QWEN_EFFORT_OPTIONS = EFFORT_OPTIONS.filter((option) =>
   ["Low", "Medium", "High"].includes(option.level)
 );
+const OPENROUTER_REASONING_OPTIONS = EFFORT_OPTIONS.filter((option) =>
+  ["Low", "Medium", "High"].includes(option.level)
+);
 const OPENROUTER_NEMOTRON_ULTRA_OPTIONS = EFFORT_OPTIONS.filter((option) =>
   ["Medium", "High"].includes(option.level)
 );
@@ -363,6 +365,11 @@ const CURATED_MODELS = new Set<string>(CURATED_MODEL_IDS);
 const QUICK_PICK_SNAPSHOT_LIMIT = 4;
 
 function getEffortOptions(provider: string, modelId: AiModelId): EffortOption[] {
+  if (provider === "openrouter") {
+    return getModelMeta(modelId).supportsReasoning === true
+      ? OPENROUTER_REASONING_OPTIONS
+      : NO_EFFORT_OPTIONS;
+  }
   if (!CURATED_MODELS.has(modelId)) return NO_EFFORT_OPTIONS;
   if (provider === "google") return GOOGLE_EFFORT_OPTIONS;
   if (provider === "openai" || provider === "anthropic") return EFFORT_OPTIONS;
@@ -459,7 +466,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onExitDrawMode,
   onSelectTeachingPracticeMode,
   localModelConfig,
-  onChangeLocalModelConfig,
+  onChangeLocalModelConfig: _onChangeLocalModelConfig,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -2956,6 +2963,31 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             </button>
                           )}
 
+                          {showSwarmSelector && onChangeSwarmMode && (
+                            <button
+                              type="button"
+                              data-testid="plus-menu-routing-mode-toggle"
+                              onClick={() => {
+                                const currentIndex = SWARM_MODE_OPTIONS.findIndex(
+                                  (option) => option.mode === swarmMode
+                                );
+                                const nextOption =
+                                  SWARM_MODE_OPTIONS[(currentIndex + 1) % SWARM_MODE_OPTIONS.length] ??
+                                  SWARM_MODE_OPTIONS[0];
+                                onChangeSwarmMode(nextOption.mode);
+                                closePlusMenu();
+                              }}
+                              className="max-lg:min-h-[44px] lg:!min-h-0 w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                            >
+                              <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
+                                Routing mode
+                              </span>
+                              <span className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shrink-0">
+                                {activeSwarmOption.label}
+                              </span>
+                            </button>
+                          )}
+
                           {sandboxPolicy && onChangeSandboxPolicy && (
                             <button
                               type="button"
@@ -2966,7 +2998,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                 );
                                 closePlusMenu();
                               }}
-                              className="sm:hidden max-lg:min-h-[44px] lg:!min-h-0 w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                              className="max-lg:min-h-[44px] lg:!min-h-0 w-full text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between gap-2 hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                             >
                               <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
                                 Edit approvals
@@ -3163,57 +3195,65 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
             {/* Routing mode and model selection stay beside Add; send remains anchored at the far edge. */}
             <div className="-ms-1.5 flex min-w-0 flex-1 items-center gap-1 sm:ms-0 sm:gap-1.5">
-              {showSwarmSelector && (
+              {showSwarmSelector && (swarmMode !== "auto" || isSwarmMenuOpen) && (
                 <div className="relative shrink-0" ref={swarmMenuRef}>
-                  <button
-                    type="button"
-                    data-testid="chat-swarm-mode-trigger"
-                    aria-haspopup="menu"
-                    aria-expanded={isSwarmMenuOpen}
-                    aria-label={`Routing mode: ${activeSwarmOption.label}`}
-                    title={`Routing mode: ${activeSwarmOption.label} (Tab to cycle)`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (isSwarmMenuOpen) {
-                        setIsSwarmMenuOpen(false);
-                      } else {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const spaceBelow = window.innerHeight - rect.bottom;
-                        const spaceAbove = rect.top;
-                        setSwarmMenuDirection(
-                          spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
-                        );
-                        setIsModelDropdownOpen(false);
-                        setActiveSubmenu(null);
-                        setModelHoverCard(null);
-                        setIsPlusMenuOpen(false);
-                        setIsContextMenuOpen(false);
-                        setIsSandboxPolicyMenuOpen(false);
-                        setIsPromptGenieMenuOpen(false);
-                        if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
-                        setIsSwarmMenuOpen(true);
-                      }
-                    }}
-                    className={`h-[28px] shrink-0 inline-flex items-center gap-1.5 rounded-[6px] px-2 py-1 text-[13px] leading-[20px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                      swarmMode !== "auto"
-                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                        : isSwarmMenuOpen
-                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-[440]"
-                          : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                    }`}
-                  >
-                    {renderSwarmModeIcon(
-                      swarmMode,
-                      12.5,
-                      swarmMode === "auto"
-                        ? "shrink-0 -translate-y-[0.5px] animate-lock-snap"
-                        : "shrink-0"
+                  <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
+                    <button
+                      type="button"
+                      data-testid="chat-swarm-mode-trigger"
+                      aria-haspopup="menu"
+                      aria-expanded={isSwarmMenuOpen}
+                      aria-label={`Routing mode: ${activeSwarmOption.label}`}
+                      title={`Routing mode: ${activeSwarmOption.label} (Tab to cycle)`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isSwarmMenuOpen) {
+                          setIsSwarmMenuOpen(false);
+                        } else {
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          const spaceBelow = window.innerHeight - rect.bottom;
+                          const spaceAbove = rect.top;
+                          setSwarmMenuDirection(
+                            spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
+                          );
+                          setIsModelDropdownOpen(false);
+                          setActiveSubmenu(null);
+                          setModelHoverCard(null);
+                          setIsPlusMenuOpen(false);
+                          setIsContextMenuOpen(false);
+                          setIsSandboxPolicyMenuOpen(false);
+                          setIsPromptGenieMenuOpen(false);
+                          if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                          setIsSwarmMenuOpen(true);
+                        }
+                      }}
+                      className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                    >
+                      {renderSwarmModeIcon(
+                        swarmMode,
+                        12,
+                        swarmMode === "auto"
+                          ? "shrink-0 -translate-y-[0.5px] animate-lock-snap"
+                          : "shrink-0"
+                      )}
+                      <span>{activeSwarmOption.label}</span>
+                    </button>
+                    {swarmMode !== "auto" && (
+                      <button
+                        type="button"
+                        aria-label={`Reset routing mode from ${activeSwarmOption.label} to Auto`}
+                        title="Reset to Auto"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onChangeSwarmMode?.("auto");
+                          setIsSwarmMenuOpen(false);
+                        }}
+                        className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                      >
+                        <X size={11} strokeWidth={2} aria-hidden="true" />
+                      </button>
                     )}
-                    <span>{activeSwarmOption.label}</span>
-                    <kbd className="hidden md:inline-flex items-center rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-1 py-0 font-mono text-[9.5px] leading-[14px] text-[var(--text-muted,#808080)]">
-                      Tab
-                    </kbd>
-                  </button>
+                  </div>
 
                   {isSwarmMenuOpen && (
                     <div
@@ -3776,55 +3816,66 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   })()}
               </div>
 
-              {sandboxPolicy && onChangeSandboxPolicy && (
+              {sandboxPolicy && onChangeSandboxPolicy && (sandboxPolicy === "auto" || isSandboxPolicyMenuOpen) && (
                 <div className="hidden sm:block relative shrink-0" ref={sandboxPolicyMenuRef}>
-                  <button
-                    type="button"
-                    data-testid="chat-sandbox-policy-pill"
-                    aria-haspopup="menu"
-                    aria-expanded={isSandboxPolicyMenuOpen}
-                    aria-label={
-                      sandboxPolicy === "ask"
-                        ? "Approval gate: Ask before workspace edits"
-                        : "Approval gate: Auto-approve workspace edits"
-                    }
-                    title={
-                      sandboxPolicy === "ask"
-                        ? "Ask before workspace changes"
-                        : "Auto-approve workspace changes for this session"
-                    }
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (isSandboxPolicyMenuOpen) {
-                        setIsSandboxPolicyMenuOpen(false);
-                        setIsPromptGenieMenuOpen(false);
-                      } else {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const spaceBelow = window.innerHeight - rect.bottom;
-                        const spaceAbove = rect.top;
-                        setSandboxPolicyMenuDirection(
-                          spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
-                        );
-                        setIsModelDropdownOpen(false);
-                        setActiveSubmenu(null);
-                        setModelHoverCard(null);
-                        setIsPlusMenuOpen(false);
-                        setIsSwarmMenuOpen(false);
-                        setIsContextMenuOpen(false);
-                        if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
-                        setIsSandboxPolicyMenuOpen(true);
+                  <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
+                    <button
+                      type="button"
+                      data-testid="chat-sandbox-policy-pill"
+                      aria-haspopup="menu"
+                      aria-expanded={isSandboxPolicyMenuOpen}
+                      aria-label={
+                        sandboxPolicy === "ask"
+                          ? "Approval gate: Ask before workspace edits"
+                          : "Approval gate: Auto-approve workspace edits"
                       }
-                    }}
-                    className={`h-[28px] shrink-0 inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[13px] leading-[20px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer ${
-                      sandboxPolicy === "auto"
-                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                        : isSandboxPolicyMenuOpen
-                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-[440]"
-                          : "font-[440] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                    }`}
-                  >
-                    <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
-                  </button>
+                      title={
+                        sandboxPolicy === "ask"
+                          ? "Ask before workspace changes"
+                          : "Auto-approve workspace changes for this session"
+                      }
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (isSandboxPolicyMenuOpen) {
+                          setIsSandboxPolicyMenuOpen(false);
+                          setIsPromptGenieMenuOpen(false);
+                        } else {
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          const spaceBelow = window.innerHeight - rect.bottom;
+                          const spaceAbove = rect.top;
+                          setSandboxPolicyMenuDirection(
+                            spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
+                          );
+                          setIsModelDropdownOpen(false);
+                          setActiveSubmenu(null);
+                          setModelHoverCard(null);
+                          setIsPlusMenuOpen(false);
+                          setIsSwarmMenuOpen(false);
+                          setIsContextMenuOpen(false);
+                          if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                          setIsSandboxPolicyMenuOpen(true);
+                        }
+                      }}
+                      className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
+                    >
+                      <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
+                    </button>
+                    {sandboxPolicy === "auto" && (
+                      <button
+                        type="button"
+                        aria-label="Reset edit approval policy to Ask edits"
+                        title="Reset to Ask edits"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          requestSandboxPolicyChange("ask");
+                          setIsSandboxPolicyMenuOpen(false);
+                        }}
+                        className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                      >
+                        <X size={11} strokeWidth={2} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
 
                   {isSandboxPolicyMenuOpen && (
                     <div
@@ -4094,14 +4145,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     </div>
                   )}
                 </div>
-              )}
-
-              {!chapterContextLabel && localModelConfig && onChangeLocalModelConfig && (
-                <LocalModelPopover
-                  config={localModelConfig}
-                  onChange={onChangeLocalModelConfig}
-                  disabled={isThinking}
-                />
               )}
 
               {!chapterContextLabel && (

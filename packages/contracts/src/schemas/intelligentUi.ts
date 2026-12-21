@@ -1542,3 +1542,15 @@ export const MermaidPayloadSchema = z.object({
   title: z.string().max(500).optional(),
   chart: z.string().trim().min(1).max(100_000),
 });
+
+export const WidgetSandboxPayloadSchema = z.object({
+  type: z.literal("widget"),
+  title: nonEmptyText,
+  subtitle: z.string().trim().max(500).optional(),
+  initialHeight: z.number().finite().min(120).max(1600).optional(),
+  provenance: z.enum(["tool", "calc", "sample", "interactive"]).optional(),
+  css: z.string().max(40_000).optional(),
+  html: z.string().trim().min(1).max(120_000),
+  js: z.string().max(80_000).optional(),
+  datasets: z.record(z.string(), z.unknown()).optional(),
+});

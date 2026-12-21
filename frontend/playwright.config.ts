@@ -35,6 +35,7 @@ export default defineConfig({
     "frontend/e2e/connectors-panel.spec.ts",
     "frontend/e2e/composer-tool-menus.spec.ts",
     "frontend/e2e/memory-usage-navigation.spec.ts",
+    "frontend/e2e/widget-sandbox.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,

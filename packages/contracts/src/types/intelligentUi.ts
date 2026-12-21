@@ -12,7 +12,8 @@ export type IntelligentUiType =
   | "comparison_table"
   | "chart"
   | "composite"
-  | "ripple_calculator";
+  | "ripple_calculator"
+  | "widget";
 
 export interface RippleCalculatorPayload {
   type: "ripple_calculator";
@@ -476,6 +477,18 @@ export interface MermaidPayload {
   chart: string;
 }
 
+export interface WidgetSandboxPayload {
+  type: "widget";
+  title: string;
+  subtitle?: string;
+  initialHeight?: number;
+  provenance?: "tool" | "calc" | "sample" | "interactive";
+  css?: string;
+  html: string;
+  js?: string;
+  datasets?: Record<string, unknown>;
+}
+
 export type IntelligentUiPayload =
   | GanttChartPayload
   | ArrayVisualizerPayload
@@ -485,4 +498,5 @@ export type IntelligentUiPayload =
   | ChartVisualPayload
   | MermaidPayload
   | CompositePresentationPayload
-  | RippleCalculatorPayload;
+  | RippleCalculatorPayload
+  | WidgetSandboxPayload;

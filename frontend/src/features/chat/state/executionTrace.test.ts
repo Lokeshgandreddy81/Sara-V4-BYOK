@@ -25,7 +25,7 @@ test("deriveExecutionTraceView formats tool-call headline, cached token breakdow
 
   const view = deriveExecutionTraceView(message);
   assert.ok(view);
-  assert.equal(view.headline, "Thought · 3 tool calls · 14s");
+  assert.equal(view.headline, "1.2K in (50% cached) · 320 out · 1 output");
   assert.deepEqual(view.tokens, {
     inputLabel: "1.2K",
     cachedLabel: "600",
@@ -37,7 +37,7 @@ test("deriveExecutionTraceView formats tool-call headline, cached token breakdow
   assert.equal(view.totalLinesAdded, 2);
 });
 
-test("deriveExecutionTraceView preserves Thought for Xs format when no tool calls occurred", () => {
+test("deriveExecutionTraceView avoids duplicate Thought label when no tokens or outputs occurred", () => {
   const message: ChatMessage = {
     id: "m2",
     role: "assistant",
@@ -47,7 +47,7 @@ test("deriveExecutionTraceView preserves Thought for Xs format when no tool call
 
   const view = deriveExecutionTraceView(message);
   assert.ok(view);
-  assert.equal(view.headline, "Thought for 15s");
+  assert.equal(view.headline, "Details");
   assert.equal(view.tokens, undefined);
   assert.equal(view.deltas.length, 0);
 });

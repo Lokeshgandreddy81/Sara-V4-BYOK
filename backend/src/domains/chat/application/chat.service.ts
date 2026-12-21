@@ -98,6 +98,10 @@ import {
   runAgentSwarmOrchestration,
   type SwarmLlmDeps,
 } from "./agentSwarmOrchestrator.js";
+import {
+  buildRoutedIntelligentUiGuidance,
+  routeIntelligentUiPresentation,
+} from "./intelligentUiRouter.js";
 import { SwarmBudgetClock } from "./swarmBudgetClock.js";
 import {
   createSwarmToolTurnAdapter,
@@ -2127,6 +2131,7 @@ export function buildCompositeSystemInstruction(params: {
   promptTier?: "full" | "voice";
   adaptiveUiEnabled?: boolean;
   adaptiveUiMode?: "full" | "progressive" | undefined;
+  routedIntelligentUiGuidance?: string | null | undefined;
   planMode?: boolean | undefined;
   unattendedReadOnly?: boolean | undefined;
   sideQuestion?: boolean | undefined;
@@ -2145,6 +2150,8 @@ export function buildCompositeSystemInstruction(params: {
         ? COMPACT_ADAPTIVE_UI_INDEX
         : ADAPTIVE_INTELLIGENT_UI_INSTRUCTION
       : null;
+  const routedUiSection =
+    !isVoice && params.adaptiveUiEnabled ? (params.routedIntelligentUiGuidance ?? null) : null;
   return [
     // Progressive turns load format contracts on demand, so the base prompt drops its copy.
     // With adaptive UI disabled the turn runs without visual instructions at all.
@@ -2177,6 +2184,7 @@ export function buildCompositeSystemInstruction(params: {
                     : null,
     isVoice ? null : RESPONSE_TASK_PLAN_INSTRUCTION,
     adaptiveUiSection,
+    routedUiSection,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -2549,6 +2557,16 @@ async function prepareTurnExecution(
       isAdaptiveUiOn &&
       willUsePrimaryToolLoop &&
       resolveIntelligentUiPromptMode(process.env["INTELLIGENT_UI_PROMPT_MODE"]) === "progressive";
+    const routedIntelligentUiGuidance =
+      isAdaptiveUiOn && promptTier !== "voice"
+        ? buildRoutedIntelligentUiGuidance(
+            routeIntelligentUiPresentation({
+              userMessage: latestUserMessage,
+              modelId: model,
+              customModel,
+            })
+          )
+        : null;
     const teamPresetSection = options?.teamPreset
       ? buildTeamPresetSystemInstruction(options.teamPreset, options.teamMemberRoutes)
       : null;
@@ -2604,6 +2622,7 @@ async function prepareTurnExecution(
                         promptTier,
                         adaptiveUiEnabled: isAdaptiveUiOn,
                         adaptiveUiMode: useProgressiveAdaptiveUi ? "progressive" : "full",
+                        routedIntelligentUiGuidance,
                         planMode: isReadOnlyMode,
                         unattendedReadOnly: isUnattendedReadOnly,
                         sideQuestion: isSideQuestion,
@@ -2953,7 +2972,8 @@ export async function processChat(
           );
       const content = appendConnectorCards(
         presented,
-        "connectorCards" in loopResult ? loopResult.connectorCards : []
+        "connectorCards" in loopResult ? loopResult.connectorCards : [],
+        options?.userId ? new Set(options.connectedConnectorIds ?? []) : undefined
       );
       if (options?.userId) {
         try {
@@ -3435,8 +3455,12 @@ export async function processChatStream(
             }
           );
       const connectorCards = "connectorCards" in loopResult ? loopResult.connectorCards : [];
-      const content = appendConnectorCards(presented, connectorCards);
-      if (connectorCards.length > 0 && content !== presented) {
+      const content = appendConnectorCards(
+        presented,
+        connectorCards,
+        options?.userId ? new Set(options.connectedConnectorIds ?? []) : undefined
+      );
+      if (content !== presented) {
         // The cards stream too; the final content replaces the streamed text either way.
         onDelta(content.startsWith(presented) ? content.slice(presented.length) : content);
       }

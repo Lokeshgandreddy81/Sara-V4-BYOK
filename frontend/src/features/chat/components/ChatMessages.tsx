@@ -2143,37 +2143,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               )}
                             </button>
                           )}
-                          {hasCompletedResponse && !isError && onAddToNotes && (
-                            <button
-                              type="button"
-                              data-testid="add-response-to-notes"
-                              onClick={() => onAddToNotes(message.content, message.id)}
-                              title="Add to Notes"
-                              aria-label="Add response to notes"
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                            >
-                              <NotebookPen size={13} strokeWidth={1.75} />
-                            </button>
-                          )}
-                          {hasCompletedResponse && !isError && onSaveToMemory && (
-                            <button
-                              type="button"
-                              data-testid="save-message-to-memory"
-                              onClick={() => onSaveToMemory(message.content, "assistant")}
-                              title="Save to memory"
-                              aria-label="Save to memory"
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                            >
-                              <Brain size={13} strokeWidth={1.75} />
-                            </button>
-                          )}
-                          {hasCompletedResponse && !isError && (
-                            <SpeechPlaybackControl
-                              content={message.content}
-                              isStreaming={Boolean(message.isStreaming)}
-                              compact
-                            />
-                          )}
                           {message.retryPayload ? (
                             <button
                               type="button"
@@ -2238,77 +2207,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               </div>
                             );
                           })()}
-                          {(() => {
-                            if (!hasCompletedResponse || isError || !onRefinePromptFromMiss) {
-                              return null;
-                            }
-                            const originatingPrompt = findOriginatingUserPrompt(
-                              messages,
-                              messageIndex
-                            );
-                            if (!originatingPrompt) return null;
-                            const isRefineMenuOpen = openRefineMissId === message.id;
-                            return (
-                              <div className="relative" data-assistant-refine-miss-menu>
-                                <button
-                                  type="button"
-                                  data-testid="chat-refine-from-miss-trigger"
-                                  disabled={isThinking}
-                                  onClick={() => {
-                                    setOpenMoreMenuId(null);
-                                    setOpenRefineMissId((prev) =>
-                                      prev === message.id ? null : message.id
-                                    );
-                                  }}
-                                  aria-haspopup="menu"
-                                  aria-expanded={isRefineMenuOpen}
-                                  aria-label="Refine prompt"
-                                  title="Refine prompt"
-                                  className={`inline-flex h-7 items-center gap-1 rounded-[4px] px-2 text-[11px] font-medium transition-colors border-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                                    isRefineMenuOpen
-                                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-                                      : "text-[var(--text-muted,#808080)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                                  }`}
-                                >
-                                  <span>Refine prompt</span>
-                                </button>
-                                {isRefineMenuOpen && (
-                                  <div
-                                    role="menu"
-                                    data-testid="chat-refine-from-miss-menu"
-                                    aria-label="Why did this miss?"
-                                    className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[4px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
-                                  >
-                                    <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-neutral-400">
-                                      What missed?
-                                    </div>
-                                    {REFINE_MISS_OPTIONS.map((option) => (
-                                      <button
-                                        key={option.reason}
-                                        type="button"
-                                        role="menuitem"
-                                        data-testid={`chat-refine-miss-reason-${option.reason}`}
-                                        onClick={() => {
-                                          setOpenRefineMissId(null);
-                                          onRefinePromptFromMiss(
-                                            originatingPrompt,
-                                            { reason: option.reason },
-                                            message.id
-                                          );
-                                        }}
-                                        className="w-full flex items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                                      >
-                                        <span>{option.label}</span>
-                                      </button>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })()}
                           {hasCompletedResponse &&
                             !isError &&
                             ((message.canSaveArtifact !== false && Boolean(onSaveArtifact)) ||
+                              Boolean(onAddToNotes) ||
+                              Boolean(onSaveToMemory) ||
+                              Boolean(onRefinePromptFromMiss) ||
                               Boolean(onForkFromMessage) ||
                               Boolean(onMessageFeedback)) && (
                               <div className="relative" data-assistant-more-menu>
@@ -2383,6 +2287,60 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                         </span>
                                       </button>
                                     )}
+                                    {onAddToNotes && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        data-testid="add-response-to-notes"
+                                        onClick={() => {
+                                          setOpenMoreMenuId(null);
+                                          onAddToNotes(message.content, message.id);
+                                        }}
+                                        className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <NotebookPen size={13} strokeWidth={1.75} />
+                                        <span>Add to Notes</span>
+                                      </button>
+                                    )}
+                                    {onSaveToMemory && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        data-testid="save-message-to-memory"
+                                        onClick={() => {
+                                          setOpenMoreMenuId(null);
+                                          onSaveToMemory(message.content, "assistant");
+                                        }}
+                                        className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <Brain size={13} strokeWidth={1.75} />
+                                        <span>Save to memory</span>
+                                      </button>
+                                    )}
+                                    {onRefinePromptFromMiss &&
+                                      findOriginatingUserPrompt(messages, messageIndex) && (
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          data-testid="chat-refine-from-miss-trigger"
+                                          aria-label="Refine prompt"
+                                          disabled={isThinking}
+                                          onClick={() => {
+                                            setOpenMoreMenuId(null);
+                                            setOpenRefineMissId(message.id);
+                                          }}
+                                          className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                        >
+                                          <span>Refine prompt</span>
+                                        </button>
+                                      )}
+                                    <div className="px-1 py-0.5">
+                                      <SpeechPlaybackControl
+                                        content={message.content}
+                                        isStreaming={Boolean(message.isStreaming)}
+                                        compact
+                                      />
+                                    </div>
                                     {onForkFromMessage && (
                                       <button
                                         type="button"
@@ -2461,6 +2419,46 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     )}
                                   </div>
                                 )}
+                                {openRefineMissId === message.id &&
+                                  onRefinePromptFromMiss &&
+                                  (() => {
+                                    const originatingPrompt = findOriginatingUserPrompt(
+                                      messages,
+                                      messageIndex
+                                    );
+                                    if (!originatingPrompt) return null;
+                                    return (
+                                      <div
+                                        role="menu"
+                                        data-testid="chat-refine-from-miss-menu"
+                                        aria-label="Why did this miss?"
+                                        className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                      >
+                                        <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--text-muted,#808080)]">
+                                          What missed?
+                                        </div>
+                                        {REFINE_MISS_OPTIONS.map((option) => (
+                                          <button
+                                            key={option.reason}
+                                            type="button"
+                                            role="menuitem"
+                                            data-testid={`chat-refine-miss-reason-${option.reason}`}
+                                            onClick={() => {
+                                              setOpenRefineMissId(null);
+                                              onRefinePromptFromMiss(
+                                                originatingPrompt,
+                                                { reason: option.reason },
+                                                message.id
+                                              );
+                                            }}
+                                            className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                          >
+                                            <span>{option.label}</span>
+                                          </button>
+                                        ))}
+                                      </div>
+                                    );
+                                  })()}
                               </div>
                             )}
                           {forkingMessageId === message.id && (
@@ -2518,29 +2516,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               <span>Sources ({message.sources.length})</span>
                             </button>
                           )}
-                          <div className="hidden sm:inline-flex items-center gap-1 text-[12px] font-[440] text-[var(--text-muted,#808080)] tabular-nums select-none">
-                            {showFooterModelName && <span>{modelDisplayName}</span>}
-                            {showFooterModelName && thinkingDuration && (
-                              <span aria-hidden="true">·</span>
-                            )}
-                            {thinkingDuration && <span>{thinkingDuration}</span>}
-                            {typeof message.tokensPerSecond === "number" &&
-                              message.tokensPerSecond > 0 && (
-                                <>
-                                  {(showFooterModelName || thinkingDuration) && (
-                                    <span aria-hidden="true">·</span>
-                                  )}
-                                  <span>{message.tokensPerSecond} tok/s</span>
-                                </>
-                              )}
-                          </div>
+                          {showFooterModelName && (
+                            <span className="hidden sm:inline-flex items-center text-[12px] font-[440] text-[var(--text-muted,#808080)] select-none">
+                              {modelDisplayName}
+                            </span>
+                          )}
                         </div>
                         {hasCompletedResponse &&
                           !isError &&
                           (() => {
                             const turnDiffs = extractTurnDiffs(message);
-                            if (turnDiffs.length === 0) return null;
-                            const isDiffOpen = Boolean(expandedDiffTurnIds[message.id]);
+                            if (turnDiffs.length === 0 || !onOpenReviewPane) return null;
                             return (
                               <div
                                 data-slot="turn-outputs"
@@ -2548,37 +2534,11 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               >
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setExpandedDiffTurnIds((prev) => ({
-                                      ...prev,
-                                      [message.id]: !isDiffOpen,
-                                    }))
-                                  }
-                                  aria-expanded={isDiffOpen}
-                                  title="Code, diagrams & files in this answer"
-                                  className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-transparent px-2 text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                  onClick={() => onOpenReviewPane(message.id)}
+                                  className="hidden sm:inline-flex h-7 items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                                 >
-                                  <span className="font-medium tabular-nums">
-                                    {turnDiffs.length}{" "}
-                                    {turnDiffs.length === 1 ? "output" : "outputs"}
-                                  </span>
-                                  <ChevronDown
-                                    size={12}
-                                    className={`shrink-0 transition-transform ${
-                                      isDiffOpen ? "rotate-180" : ""
-                                    }`}
-                                    aria-hidden="true"
-                                  />
+                                  Review
                                 </button>
-                                {onOpenReviewPane && (
-                                  <button
-                                    type="button"
-                                    onClick={() => onOpenReviewPane(message.id)}
-                                    className="hidden sm:inline-flex h-7 items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                                  >
-                                    Review
-                                  </button>
-                                )}
                               </div>
                             );
                           })()}

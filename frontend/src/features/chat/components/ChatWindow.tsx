@@ -19,6 +19,8 @@ import {
   type LocalChatMessage,
 } from "../services/localModelClient";
 import {
+  LOCAL_MODEL_CONFIG_CHANGED_EVENT,
+  LOCAL_MODEL_STORAGE_KEY,
   loadLocalModelConfig,
   resolveActiveLocalModelEndpoint,
   saveLocalModelConfig,
@@ -28,7 +30,6 @@ import {
   loadLocalConversationsIdb,
   upsertLocalConversationIdb,
 } from "../state/localChatIdbStore";
-import { QuickWorkflowLauncher } from "./QuickWorkflowLauncher";
 import {
   AgentHandoffDagView,
   AgentWorkspaceLayoutMenu,
@@ -81,9 +82,9 @@ import {
   Download,
   FileText,
   GitFork,
-  Keyboard,
   Maximize2,
   Minimize2,
+  MoreHorizontal,
   PanelLeft,
   PanelRight,
   Pencil,
@@ -1065,6 +1066,30 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
   const handleChangeLocalModelConfig = useCallback((next: LocalModelConfig) => {
     setLocalModelConfig(saveLocalModelConfig(next));
+  }, []);
+  useEffect(() => {
+    const syncFromStorage = () => {
+      setLocalModelConfig(loadLocalModelConfig());
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === LOCAL_MODEL_STORAGE_KEY) {
+        syncFromStorage();
+      }
+    };
+    const handleLocalEvent = (event: Event) => {
+      const detail = (event as CustomEvent<LocalModelConfig>).detail;
+      if (detail) {
+        setLocalModelConfig(detail);
+      } else {
+        syncFromStorage();
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
+    };
   }, []);
   const [isLocalStreaming, setIsLocalStreaming] = useState(false);
   const localStreamAbortRef = useRef<AbortController | null>(null);
@@ -5990,23 +6015,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 )}
               {activeWorkspacePanel?.kind !== "roadmap" && (
                 <>
-                  {currentMessages.length > 0 && (
-                    <button
-                      type="button"
-                      data-testid="chat-find-trigger"
-                      aria-label="Find in chat"
-                      aria-pressed={isFindOpen}
-                      title="Find in chat (⌘F)"
-                      onClick={() => (isFindOpen ? closeInThreadFind() : openInThreadFind())}
-                      className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                        isFindOpen
-                          ? "bg-neutral-100 text-neutral-900"
-                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                      }`}
-                    >
-                      <Search size={15} strokeWidth={1.75} />
-                    </button>
-                  )}
                   {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
                     <button
                       type="button"
@@ -6024,8 +6032,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onClick={handleShareActiveSession}
                       className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
                         sharedConversationIds[activeConversation.id]
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                          : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                       }`}
                     >
                       {sharedConversationIds[activeConversation.id] ? (
@@ -6038,113 +6046,149 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       </span>
                     </button>
                   )}
-                  <QuickWorkflowLauncher
-                    userId={user?.uid}
-                    onInsertResult={(text) => {
-                      setComposerDraftPrompt(text);
-                      setComposerDraftNonce((n) => n + 1);
-                    }}
-                    onOpenPlugins={() => handleSelectView("plugins")}
-                  />
                   <LiveBudgetPill
                     userId={user?.uid}
                     conversationId={activeConversationId}
                     refreshTrigger={currentMessages.length}
                     onOpenUsage={handleOpenUsageTab}
                   />
-                  <button
-                    type="button"
-                    data-testid="chat-shortcuts-trigger"
-                    aria-label="Keyboard shortcuts"
-                    title="Keyboard shortcuts (⌘/)"
-                    onClick={() => setIsShortcutsOpen(true)}
-                    className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                  >
-                    <Keyboard size={15} strokeWidth={1.75} />
-                  </button>
-                  {currentMessages.length > 0 && (
-                    <div ref={headerExportMenuRef} className="relative hidden sm:block">
-                      <button
-                        type="button"
-                        data-testid="chat-export-trigger"
-                        aria-haspopup="menu"
-                        aria-expanded={isHeaderExportMenuOpen}
-                        aria-label="Export conversation"
-                        title="Export conversation"
-                        onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
-                        className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  <div ref={headerExportMenuRef} className="relative">
+                    <button
+                      type="button"
+                      data-testid="chat-header-more-trigger"
+                      aria-haspopup="menu"
+                      aria-expanded={isHeaderExportMenuOpen}
+                      aria-label="More chat options"
+                      title="More options"
+                      onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
+                      className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                    >
+                      <MoreHorizontal size={16} strokeWidth={1.75} />
+                    </button>
+                    {isHeaderExportMenuOpen && (
+                      <div
+                        role="menu"
+                        aria-label="More chat options"
+                        className="absolute right-0 top-full mt-1.5 w-56 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
                       >
-                        <Download size={15} strokeWidth={1.75} />
-                      </button>
-                      {isHeaderExportMenuOpen && (
-                        <div
-                          role="menu"
-                          aria-label="Export conversation"
-                          className="absolute right-0 top-full mt-1.5 w-52 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
-                        >
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              handleExportActiveChat("markdown");
-                              setIsHeaderExportMenuOpen(false);
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                          >
-                            <FileText
-                              size={14}
-                              strokeWidth={1.75}
-                              className="text-[var(--text-muted,#808080)] shrink-0"
+                        {currentMessages.length > 0 && (
+                          <>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              data-testid="chat-find-trigger"
+                              onClick={() => {
+                                setIsHeaderExportMenuOpen(false);
+                                if (isFindOpen) {
+                                  closeInThreadFind();
+                                } else {
+                                  openInThreadFind();
+                                }
+                              }}
+                              className="flex w-full items-center justify-between gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                            >
+                              <span className="flex items-center gap-2">
+                                <Search
+                                  size={14}
+                                  strokeWidth={1.75}
+                                  className="text-[var(--text-muted,#808080)] shrink-0"
+                                />
+                                <span>Find in chat</span>
+                              </span>
+                              <kbd className="font-mono text-[10px] text-[var(--text-muted,#808080)]">
+                                ⌘F
+                              </kbd>
+                            </button>
+                            <div
+                              className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                              role="separator"
                             />
-                            <span>Export as Markdown (.md)</span>
-                          </button>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              handleExportActiveChat("json");
-                              setIsHeaderExportMenuOpen(false);
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                          >
-                            <Download
-                              size={14}
-                              strokeWidth={1.75}
-                              className="text-[var(--text-muted,#808080)] shrink-0"
-                            />
-                            <span>Export as JSON (.json)</span>
-                          </button>
-                          <div
-                            className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
-                            role="separator"
-                          />
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              void handleCopyActiveTranscript();
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                          >
-                            {copiedTranscript ? (
-                              <Check
-                                size={14}
-                                strokeWidth={1.75}
-                                className="text-[var(--text-strong,#161616)] shrink-0"
-                              />
-                            ) : (
-                              <Copy
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                handleExportActiveChat("markdown");
+                                setIsHeaderExportMenuOpen(false);
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                            >
+                              <FileText
                                 size={14}
                                 strokeWidth={1.75}
                                 className="text-[var(--text-muted,#808080)] shrink-0"
                               />
-                            )}
-                            <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
+                              <span>Export as Markdown (.md)</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                handleExportActiveChat("json");
+                                setIsHeaderExportMenuOpen(false);
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                            >
+                              <Download
+                                size={14}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-muted,#808080)] shrink-0"
+                              />
+                              <span>Export as JSON (.json)</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                void handleCopyActiveTranscript();
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                            >
+                              {copiedTranscript ? (
+                                <Check
+                                  size={14}
+                                  strokeWidth={1.75}
+                                  className="text-[var(--text-strong,#161616)] shrink-0"
+                                />
+                              ) : (
+                                <Copy
+                                  size={14}
+                                  strokeWidth={1.75}
+                                  className="text-[var(--text-muted,#808080)] shrink-0"
+                                />
+                              )}
+                              <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
+                            </button>
+                            <div
+                              className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                              role="separator"
+                            />
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsHeaderExportMenuOpen(false);
+                            handleOpenUsageTab();
+                          }}
+                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                        >
+                          <span>Usage &amp; spend</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsHeaderExportMenuOpen(false);
+                            handleSelectView("plugins");
+                          }}
+                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                        >
+                          <span>Plugins &amp; workflows</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </>
               )}
               {/* Temporary Chat Toggle Button */}

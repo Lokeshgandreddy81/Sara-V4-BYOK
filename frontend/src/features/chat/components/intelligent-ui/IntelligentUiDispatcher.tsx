@@ -7,6 +7,7 @@ import { ExecutionPipelineRenderer } from "./ExecutionPipelineRenderer";
 import { GanttChartRenderer } from "./GanttChartRenderer";
 import { ProcessLifecycleRenderer } from "./ProcessLifecycleRenderer";
 import { RippleCalculatorSurface } from "./RippleCalculatorSurface";
+import { WidgetSandboxRenderer } from "./WidgetSandboxRenderer";
 import { ComparisonTableSurface } from "../../comparison-workspace/ComparisonTableSurface";
 import { resolveIntelligentUi, type VisualIssue } from "./intelligentUiResolution";
 import { createInteractiveUiStateKey, type InteractiveUiMessageScope } from "./interactiveUiState";
@@ -151,6 +152,21 @@ function renderVisual(
       );
     case "chart":
       return <ChartVisualRenderer data={payload} />;
+    case "widget": {
+      const stateKey = interactiveUiStateScope
+        ? createInteractiveUiStateKey({
+            ...interactiveUiStateScope,
+            blockId: interactiveUiBlockId ?? "widget-sandbox",
+          })
+        : undefined;
+      return (
+        <WidgetSandboxRenderer
+          data={payload}
+          onSelectSuggestion={onSelectSuggestion}
+          stateKey={stateKey}
+        />
+      );
+    }
     default:
       return null;
   }
@@ -222,13 +238,13 @@ const VisualError: React.FC<{
   rawContent?: string;
 }> = ({ message, issues, rawContent = "" }) => (
   <section
-    className="my-4 w-full text-sm text-rose-700"
+    className="my-4 w-full rounded-xl border border-[var(--border-weak,rgba(255,255,255,0.12))] bg-[var(--surface-raised,rgba(255,255,255,0.03))] px-4 py-3 text-sm text-[var(--text-base,#d4d4d8)]"
     role="alert"
-    aria-label="Visualization error"
+    aria-label="Visualization fallback"
   >
-    <p className="font-medium">{message}</p>
+    <p className="font-medium text-[var(--text-strong,#f4f4f5)]">{message}</p>
     {issues.length > 0 && (
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-5">
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-5 text-[var(--text-weak,#a1a1aa)]">
         {issues.map((issue, index) => (
           <li key={`${issue.path}-${index}`}>
             {issue.path ? `${issue.path}: ` : ""}
@@ -238,11 +254,11 @@ const VisualError: React.FC<{
       </ul>
     )}
     {rawContent.trim() && (
-      <details className="mt-2 text-xs text-neutral-600">
-        <summary className="w-fit cursor-pointer font-medium underline decoration-neutral-300 underline-offset-4">
+      <details className="mt-2 text-xs text-[var(--text-muted,#a1a1aa)]">
+        <summary className="w-fit cursor-pointer font-medium underline decoration-[var(--border-base,rgba(255,255,255,0.2))] underline-offset-4">
           Inspect presentation data
         </summary>
-        <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-neutral-50 px-3 py-2 font-mono text-[11px] leading-5">
+        <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-[var(--border-weak,rgba(255,255,255,0.08))] bg-[var(--surface-inset,rgba(0,0,0,0.22))] px-3 py-2 font-mono text-[11px] leading-5 text-[var(--text-base,#d4d4d8)]">
           {rawContent.slice(0, 20_000)}
         </pre>
       </details>

@@ -13,3 +13,4 @@ export {
   OpenCodeQuestionProgress,
 } from "./OpenCodeQuestionCard";
 export { IntelligentUiDispatcher } from "./IntelligentUiDispatcher";
+export { WidgetSandboxRenderer } from "./WidgetSandboxRenderer";

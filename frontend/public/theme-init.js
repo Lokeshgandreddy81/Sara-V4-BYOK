@@ -14,6 +14,7 @@
     };
     var darkIds = {
       "dark-modern": "#181818",
+      "gemini-dark": "#131314",
       "tokyo-night": "#16161e",
       "solarized-dark": "#00212b",
       "monokai-dimmed": "#1e1e1e",

@@ -13,6 +13,7 @@ export interface LocalModelConfig {
 }
 
 export const LOCAL_MODEL_STORAGE_KEY = "sara.chat.localModelConfig.v1";
+export const LOCAL_MODEL_CONFIG_CHANGED_EVENT = "sara:local-model-config-changed";
 
 export function createDefaultLocalModelConfig(
   presetId: LocalModelPresetId = "ollama-local",
@@ -143,6 +144,16 @@ export function saveLocalModelConfig(
       store.setItem(LOCAL_MODEL_STORAGE_KEY, JSON.stringify(sanitized));
     } catch {
       // Ignore quota / privacy mode storage errors.
+    }
+  }
+
+  if (storage === undefined && typeof window !== "undefined") {
+    try {
+      window.dispatchEvent(
+        new CustomEvent(LOCAL_MODEL_CONFIG_CHANGED_EVENT, { detail: sanitized }),
+      );
+    } catch {
+      // Ignore event dispatch errors in restricted environments.
     }
   }
 

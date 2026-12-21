@@ -13,6 +13,7 @@ const FENCE_LANG_BY_TYPE: Record<ResolvedVisualType, string> = {
   process_lifecycle: "sara-ui:lifecycle",
   execution_pipeline: "sara-ui:pipeline",
   mermaid: "mermaid",
+  widget: "sara-ui:widget",
 };
 
 function invalidStream(message: string): Error {

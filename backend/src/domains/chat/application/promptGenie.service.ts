@@ -620,11 +620,11 @@ export async function upgradePromptWithGenie(
   if (options.signal) {
     options.signal.addEventListener("abort", onParentAbort, { once: true });
   }
+  const modelLabel = modelMeta.name || target.customModel || target.modelId;
+  const timeoutMessage = `Prompt Genie timed out using ${modelLabel}. Please try again or pick a faster model in Customize Refine.`;
   const timeoutHandle = setTimeout(() => {
     timedOut = true;
-    controller.abort(
-      new PromptGenieError("Prompt Genie timed out. Please try again.", 504, "TIMEOUT")
-    );
+    controller.abort(new PromptGenieError(timeoutMessage, 504, "TIMEOUT"));
   }, timeoutMs);
 
   const startedAt = Date.now();
@@ -651,7 +651,7 @@ export async function upgradePromptWithGenie(
     });
   } catch (error) {
     if (timedOut) {
-      throw new PromptGenieError("Prompt Genie timed out. Please try again.", 504, "TIMEOUT");
+      throw new PromptGenieError(timeoutMessage, 504, "TIMEOUT");
     }
     throw error;
   } finally {

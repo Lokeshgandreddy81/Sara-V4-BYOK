@@ -195,7 +195,7 @@ function splitCompactMermaidStatements(source: string): string {
 }
 
 const VISUAL_JSON_LANG_RE =
-  /^(?:sara-ui(?::[\w-]+)?|json:[\w-]+|presentation|slides?|infographic|gantt|chart|pie|doughnut|donut|barchart|linechart|areachart|ripple|a2ui|openui)$/i;
+  /^(?:sara-ui(?::[\w-]+)?|json:[\w-]+|presentation|slides?|infographic|gantt|chart|pie|doughnut|donut|barchart|linechart|areachart|ripple|a2ui|openui|widget|sandbox)$/i;
 const VISUAL_BLOCK_KIND_RE =
   /^(?:diagram|chart|steps|plan|comparison|questionnaire|decision_guide|project_health|assumption_test|intelligence_activity|dependency_explorer|risk_scenario|constraint_tracker|stakeholder_impact|plan_consistency|decision_brief)$/i;
 
@@ -328,7 +328,7 @@ export function normalizeVisualFences(content: string): string {
 
     // 2. Compact single-line visual JSON fence: ```sara-ui:chart {...}``` (or ~~~...~~~)
     const compactJson =
-      /^ {0,3}(`{3,}|~{3,})[ \t]*(sara-ui(?::[\w-]+)?|json(?::[\w-]+)?|presentation|slides?|infographic|chart|gantt|pie|doughnut|donut|barchart|linechart|areachart|ripple)[ \t]+(\{[^\n]*\}|\[[^\n]*\])\s*\1\s*$/i.exec(
+      /^ {0,3}(`{3,}|~{3,})[ \t]*(sara-ui(?::[\w-]+)?|json(?::[\w-]+)?|presentation|slides?|infographic|chart|gantt|pie|doughnut|donut|barchart|linechart|areachart|ripple|widget|sandbox)[ \t]+(\{[^\n]*\}|\[[^\n]*\])\s*\1\s*$/i.exec(
         line
       );
     if (compactJson) {
@@ -700,6 +700,8 @@ const DIRECT_INTELLIGENT_UI_LANGS = new Set([
   "a2ui",
   "openui",
   "ripple",
+  "widget",
+  "sandbox",
   "slide",
   "slides",
   "infographic",
@@ -709,12 +711,13 @@ function inferBrokenVisualTypeFromJson(code: string): string | undefined {
   const declared = /"type"\s*:\s*"([a-zA-Z_-]+)"/i.exec(code)?.[1];
   if (
     declared &&
-    /chart|gantt|array|lifecycle|pipeline|comparison|table|mermaid|diagram|composite|presentation|ripple/i.test(
+    /chart|gantt|array|lifecycle|pipeline|comparison|table|mermaid|diagram|composite|presentation|ripple|widget|sandbox/i.test(
       declared
     )
   ) {
     return declared;
   }
+  if (/"html"\s*:/i.test(code) && /"title"\s*:/i.test(code)) return "widget";
   if (/"chartType"\s*:|"series"\s*:/i.test(code)) return "chart";
   if (/"processes"\s*:|"averageWaitingTime"\s*:/i.test(code)) return "gantt";
   if (/"targetStateId"\s*:|"states"\s*:/i.test(code)) return "lifecycle";
@@ -741,9 +744,10 @@ function hasVisualJsonObjectStructure(parsed: unknown): boolean {
   if (!raw) return false;
   return (
     (typeof raw.type === "string" &&
-      /chart|gantt|array|lifecycle|pipeline|comparison|table|mermaid|diagram|composite|presentation|ripple/i.test(
+      /chart|gantt|array|lifecycle|pipeline|comparison|table|mermaid|diagram|composite|presentation|ripple|widget|sandbox/i.test(
         raw.type
       )) ||
+    (typeof raw.html === "string" && typeof raw.title === "string") ||
     (typeof raw.kind === "string" && VISUAL_BLOCK_KIND_RE.test(raw.kind)) ||
     (typeof raw.expression === "string" && typeof raw.resultLabel === "string") ||
     (raw.version === "1.0" &&
@@ -967,7 +971,7 @@ function validateStructuredVisualObject(
 }
 
 const VISUAL_JSON_KEY_FALLBACK_RE =
-  /"(?:type|chartType|series|blocks|processes|states|stages|nodes|edges|slides|sections|panels|cards|expression|resultLabel|inputs|criteria|cells|columns|rows|array|items|chart|diagram|timeline|headers|ui|options|questions|choices)"\s*:/;
+  /"(?:type|chartType|series|blocks|processes|states|stages|nodes|edges|slides|sections|panels|cards|expression|resultLabel|inputs|criteria|cells|columns|rows|array|items|chart|diagram|timeline|headers|ui|options|questions|choices|html)"\s*:/;
 
 /**
  * Validates an entire assistant response against the requested visual intent.
