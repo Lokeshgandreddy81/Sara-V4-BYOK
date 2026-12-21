@@ -2834,17 +2834,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     };
   }, []);
 
-  const latestPdfAttachment = useMemo(() => {
+  const latestPdfAttachmentRef = useMemo(() => {
     for (let i = currentMessages.length - 1; i >= 0; i -= 1) {
-      const list = currentMessages[i]?.attachments;
-      if (!Array.isArray(list) || list.length === 0) continue;
+      const msg = currentMessages[i];
+      const list = msg?.attachments;
+      if (!msg || !Array.isArray(list) || list.length === 0) continue;
       for (let j = list.length - 1; j >= 0; j -= 1) {
         const att = list[j];
-        if (att && isPdfAttachmentFile(att)) return att;
+        if (att && isPdfAttachmentFile(att)) {
+          return { messageId: msg.id, attachmentIndex: j, attachment: att };
+        }
       }
     }
     return null;
   }, [currentMessages]);
+
+  const latestPdfAttachment = latestPdfAttachmentRef?.attachment ?? null;
 
   const activeLinkedDocument = useMemo<LinkedThreadDocument | null>(() => {
     void linkedDocVersion;
@@ -2923,6 +2928,60 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [activeConversationId, currentUserId, isTemporaryChat]
   );
+
+  const loadLinkedDocumentFile = useCallback(async (): Promise<File | null> => {
+    const ref = latestPdfAttachmentRef;
+    if (!ref) return null;
+    const fileName = ref.attachment.name || activeLinkedDocument?.documentTitle || "document.pdf";
+
+    // Fast path: live blob URL from the current session.
+    if (ref.attachment.previewUrl) {
+      try {
+        const localRes = await fetch(ref.attachment.previewUrl);
+        if (localRes.ok) {
+          const blob = await localRes.blob();
+          if (blob.size > 0) {
+            return new File([blob], fileName, { type: "application/pdf" });
+          }
+        }
+      } catch {
+        // Fall through to remote storage fetch if blob URL is no longer alive.
+      }
+    }
+
+    // Durable path: fetch persisted PDF bytes from Supabase Storage via authenticated backend route.
+    if (
+      ref.attachment.storagePath &&
+      user?.uid &&
+      activeConversationId &&
+      !isTemporaryChat &&
+      !isDraftConversationId(activeConversationId)
+    ) {
+      try {
+        const response = await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(activeConversationId)}/messages/${encodeURIComponent(ref.messageId)}/attachments/${ref.attachmentIndex}`,
+          {},
+          user.uid
+        );
+        if (response.ok) {
+          const blob = await response.blob();
+          if (blob.size > 0) {
+            return new File([blob], fileName, { type: "application/pdf" });
+          }
+        }
+      } catch {
+        return null;
+      }
+    }
+
+    return null;
+  }, [
+    activeConversationId,
+    activeLinkedDocument?.documentTitle,
+    isTemporaryChat,
+    latestPdfAttachmentRef,
+    user?.uid,
+  ]);
 
   useEffect(() => {
     const latest = [...currentMessages].reverse().find((msg) => {
@@ -5825,6 +5884,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onDeleteTeamPreset={handleDeleteTeamPreset}
         linkedDocument={activeLinkedDocument}
         onRelinkDocument={handleRelinkActiveThreadDocument}
+        loadLinkedDocumentFile={latestPdfAttachmentRef ? loadLinkedDocumentFile : undefined}
       />
 
       {isSidebarOpen && (

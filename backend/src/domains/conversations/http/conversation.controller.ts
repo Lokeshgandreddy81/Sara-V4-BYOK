@@ -17,6 +17,7 @@ import { getRequestIdentity } from "../../../platform/auth/identity.js";
 import {
   deleteUserUploads,
   downloadUserImage,
+  downloadUserPdf,
   isOwnedUploadPath,
 } from "../../../platform/storage/supabaseStorage.js";
 
@@ -229,11 +230,14 @@ export async function getConversationMessageAttachment(req: Request, res: Respon
     res.status(404).json({ error: "Attachment not found.", requestId: req.id });
     return;
   }
-  const bytes = await downloadUserImage(
-    req.principal!.uid,
-    attachment.storagePath,
-    attachment.mimeType
-  );
+  const bytes =
+    attachment.mimeType === "application/pdf"
+      ? await downloadUserPdf(req.principal!.uid, attachment.storagePath)
+      : await downloadUserImage(
+          req.principal!.uid,
+          attachment.storagePath,
+          attachment.mimeType
+        );
   res
     .set("Content-Type", attachment.mimeType)
     .set("Content-Disposition", "inline")

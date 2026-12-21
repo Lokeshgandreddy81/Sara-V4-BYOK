@@ -193,7 +193,8 @@ interface ChapterChatStreamResult {
 
 async function consumeChapterChatStream(
   response: Response,
-  onPhase: (phase: ChapterChatPhase) => void
+  onPhase: (phase: ChapterChatPhase) => void,
+  onDelta?: (partialAnswer: string) => void
 ): Promise<ChapterChatStreamResult> {
   if (!response.body) throw new Error("The chapter chat did not return a response stream.");
   const reader = response.body.getReader();
@@ -217,6 +218,8 @@ async function consumeChapterChatStream(
     }
     if (name === "phase" && (data.phase === "thinking" || data.phase === "responding")) {
       onPhase(data.phase);
+    } else if (name === "delta" && typeof data.answer === "string") {
+      onDelta?.(data.answer);
     } else if (name === "done") {
       result = data as unknown as ChapterChatStreamResult;
     } else if (name === "error") {
@@ -295,10 +298,14 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   const [sourceError, setSourceError] = useState("");
   const [attachmentError, setAttachmentError] = useState("");
   const [isExtracting, setIsExtracting] = useState(false);
-  const [cloudIndexState, setCloudIndexState] = useState<"idle" | "indexing" | "hybrid" | "lexical">("idle");
+  const [cloudIndexState, setCloudIndexState] = useState<
+    "idle" | "indexing" | "hybrid" | "lexical" | "error"
+  >("idle");
+  const [cloudIndexRetryNonce, setCloudIndexRetryNonce] = useState(0);
   const indexedDocumentKeyRef = useRef<string>("");
   const safeCloudDocumentId = normalizeChapterDocumentId(documentStorageId);
   const [isSending, setIsSending] = useState(false);
+  const [streamingAnswer, setStreamingAnswer] = useState("");
   const [chatPhase, setChatPhase] = useState<ChapterChatPhase>("searching");
   const [thinkingElapsedSeconds, setThinkingElapsedSeconds] = useState(0);
   const activeRequestControllerRef = React.useRef<AbortController | null>(null);
@@ -583,6 +590,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     userStoppedRequestRef.current = false;
     generationStartedAtRef.current = null;
     setIsSending(false);
+    setStreamingAnswer("");
     setChatPhase("searching");
     setThinkingElapsedSeconds(0);
     onHistoryChange([]);
@@ -643,7 +651,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       setCloudIndexState("idle");
       return;
     }
-    const indexKey = `${userId}:${safeCloudDocumentId}:${pdfUrl}`;
+    const indexKey = `${userId}:${safeCloudDocumentId}:${pdfUrl}:${cloudIndexRetryNonce}`;
     if (indexedDocumentKeyRef.current === indexKey) return;
     indexedDocumentKeyRef.current = indexKey;
 
@@ -661,13 +669,14 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       totalPages: resolvedTotalPages,
       chapters: sourceChapters,
       userId,
+      forceReindex: cloudIndexRetryNonce > 0,
       signal: controller.signal,
     }).then((status) => {
       if (cancelled) return;
       if (status?.indexed) {
         setCloudIndexState(status.mode === "hybrid" ? "hybrid" : "lexical");
       } else {
-        setCloudIndexState("idle");
+        setCloudIndexState("error");
         if (indexedDocumentKeyRef.current === indexKey) {
           indexedDocumentKeyRef.current = "";
         }
@@ -678,7 +687,17 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       cancelled = true;
       controller.abort();
     };
-  }, [userId, pdfUrl, safeCloudDocumentId, documentTotalPages, sourceChapters, endPage, documentTitle, title]);
+  }, [
+    userId,
+    pdfUrl,
+    safeCloudDocumentId,
+    documentTotalPages,
+    sourceChapters,
+    endPage,
+    documentTitle,
+    title,
+    cloudIndexRetryNonce,
+  ]);
 
   async function sendQuestion(
     question: string,
@@ -938,9 +957,19 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       requestStage = "receiving";
       if (!isCurrentIdentity()) return;
       setChatPhase("thinking");
-      const result = await consumeChapterChatStream(response, (phase) => {
-        if (isCurrentIdentity()) setChatPhase(phase);
-      });
+      setStreamingAnswer("");
+      const result = await consumeChapterChatStream(
+        response,
+        (phase) => {
+          if (isCurrentIdentity()) setChatPhase(phase);
+        },
+        (partialAnswer) => {
+          if (isMountedRef.current && isCurrentIdentity()) {
+            setChatPhase("responding");
+            setStreamingAnswer(partialAnswer);
+          }
+        }
+      );
       if (!isMountedRef.current || !isCurrentIdentity()) return;
       if (result.status === "generation-error") {
         publishRequestHistory([
@@ -1008,7 +1037,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         activeRequestControllerRef.current = null;
       }
       generationStartedAtRef.current = null;
-      if (isMountedRef.current && isCurrentIdentity()) setIsSending(false);
+      if (isMountedRef.current && isCurrentIdentity()) {
+        setStreamingAnswer("");
+        setIsSending(false);
+      }
     }
   }
 
@@ -1063,6 +1095,15 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           : undefined,
     };
   });
+  if (isSending && streamingAnswer) {
+    chatMessages.push({
+      id: "__chapter-streaming__",
+      role: "assistant",
+      content: streamingAnswer,
+      timestamp: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+      isStreaming: true,
+    });
+  }
 
   const renderChapterMessageSupplement = (message: ChatMessage) => {
     const messageIndex = visibleHistory.findIndex((entry) => entry.id === message.id);
@@ -1437,18 +1478,36 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               Indexing…
             </span>
           )}
-          {(cloudIndexState === "hybrid" || cloudIndexState === "lexical") && (
+          {cloudIndexState === "hybrid" && (
             <span
               data-testid="chapter-cloud-index-badge"
               className="hidden shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] sm:inline-flex"
-              title={
-                cloudIndexState === "hybrid"
-                  ? "Full-book hybrid vector + keyword index active"
-                  : "Full-book keyword index active"
-              }
+              title="Full-book hybrid vector + keyword index active"
             >
-              {cloudIndexState === "hybrid" ? "Hybrid RAG" : "Indexed"}
+              Hybrid RAG
             </span>
+          )}
+          {cloudIndexState === "lexical" && (
+            <button
+              type="button"
+              data-testid="chapter-cloud-index-badge"
+              onClick={() => setCloudIndexRetryNonce((n) => n + 1)}
+              className="hidden shrink-0 cursor-pointer rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
+              title="Keyword index active. Click to re-index (upgrades to Hybrid RAG if an OpenAI or Google key is connected)."
+            >
+              Indexed · Upgrade
+            </button>
+          )}
+          {cloudIndexState === "error" && (
+            <button
+              type="button"
+              data-testid="chapter-cloud-index-retry"
+              onClick={() => setCloudIndexRetryNonce((n) => n + 1)}
+              className="hidden shrink-0 cursor-pointer rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-weak,#71717a)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
+              title="Cloud indexing failed. Click to retry full-book indexing."
+            >
+              Index failed · Retry
+            </button>
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -1584,7 +1643,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           <ChatMessages
             messages={chatMessages}
             isThinking={isSending}
-            isResponding={false}
+            isResponding={Boolean(streamingAnswer)}
             thinkingElapsedSeconds={thinkingElapsedSeconds}
             thinkingLabel={`${thinkingStageLabel} · ${thinkingTimeLabel}`}
             onSelectActionChip={(chip, messageId) => {

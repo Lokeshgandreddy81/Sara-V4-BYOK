@@ -1265,8 +1265,56 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     );
     if (controller.signal.aborted) throw new DOMException("Upload cancelled", "AbortError");
     if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+
+    const uploadedPdfAttachments: Array<{
+      id: string;
+      mimeType: "application/pdf";
+      storagePath: string;
+    }> = [];
+    if (user && !isTemporaryChat && targetId && !isDraftConversationId(targetId)) {
+      const pdfCandidates = attachments.filter(
+        (attachment) =>
+          !attachment.storagePath &&
+          Boolean(attachment.previewUrl) &&
+          ((attachment.mimeType || attachment.type) === "application/pdf" ||
+            /\.pdf$/i.test(attachment.name))
+      );
+      if (pdfCandidates.length > 0) {
+        const uploaded = await Promise.all(
+          pdfCandidates.map(async (pdf) => {
+            try {
+              const localRes = await fetch(pdf.previewUrl!, { signal: controller.signal });
+              if (!localRes.ok) return null;
+              const blob = await localRes.blob();
+              if (blob.size === 0) return null;
+              const storagePath = await uploadBlobForProcessing(
+                blob,
+                pdf.name || "document.pdf",
+                "pdf",
+                user.uid,
+                controller.signal
+              );
+              return {
+                id: pdf.id,
+                mimeType: "application/pdf" as const,
+                storagePath,
+              };
+            } catch {
+              // Best-effort PDF persistence: never block sending the chat message.
+              return null;
+            }
+          })
+        );
+        for (const item of uploaded) {
+          if (item) uploadedPdfAttachments.push(item);
+        }
+      }
+    }
+    if (controller.signal.aborted) throw new DOMException("Upload cancelled", "AbortError");
+    if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+
     if (
-      imageAttachments.length > 0 &&
+      (imageAttachments.length > 0 || uploadedPdfAttachments.length > 0) &&
       user &&
       !isTemporaryChat &&
       targetId &&
@@ -1277,6 +1325,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       if (userMessageWasSaved) {
         const durableAttachments = attachments.map((attachment) => {
           const uploadedImage = imageAttachments.find((image) => image.id === attachment.id);
+          const uploadedPdf = uploadedPdfAttachments.find((pdf) => pdf.id === attachment.id);
           return {
             id: attachment.id,
             name: attachment.name,
@@ -1287,9 +1336,14 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                   mimeType: uploadedImage.mimeType,
                   storagePath: uploadedImage.storagePath,
                 }
-              : attachment.mimeType
-                ? { mimeType: attachment.mimeType }
-                : {}),
+              : uploadedPdf
+                ? {
+                    mimeType: uploadedPdf.mimeType,
+                    storagePath: uploadedPdf.storagePath,
+                  }
+                : attachment.mimeType
+                  ? { mimeType: attachment.mimeType }
+                  : {}),
           };
         });
         let attachmentSaveOk = false;

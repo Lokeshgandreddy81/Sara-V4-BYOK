@@ -119,6 +119,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
               size: 1_536_000,
               type: "application/pdf",
               mimeType: "application/pdf",
+              storagePath: "e2e-sara-mobile-user/pdf/book-b.pdf",
               uploadedAt: Date.now() - 20_000,
               content: "--- Page 1 ---\nPaxos.\n--- Page 2 ---\nRaft.\n",
             },
@@ -136,9 +137,10 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
 
     await page.route("**/api/documents/*/index-status", async (route) => {
       const url = new URL(route.request().url());
-      if (url.pathname.includes("/att-book-b/")) {
+      if (url.pathname.includes("book-b")) {
+        const match = url.pathname.match(/\/api\/documents\/([^/]+)\/index-status/);
         await fulfillJson(route, {
-          documentId: "att-book-b",
+          documentId: match?.[1] ?? "att-book-b",
           indexed: true,
           chunkCount: 18,
           hasEmbeddings: true,
@@ -159,20 +161,24 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     });
 
     await page.route("**/api/parse-pdf-chapters", async (route) => {
+      const body = route.request().postDataJSON() as { fileName?: string } | null;
+      const isBookB = body?.fileName === "BookB_Consensus.pdf";
       await fulfillJson(route, {
-        document_title: "DDIA Chapter 5 Replication",
-        document_hash: docHash,
+        document_title: isBookB ? "Book B Consensus" : "DDIA Chapter 5 Replication",
+        document_hash: isBookB ? "b".repeat(64) : docHash,
         total_pages: 1,
         total_chapters: 1,
         has_explicit_structure: true,
         extraction_status: "verified",
         chapters: [
           {
-            chapter_number: 5,
-            title: "Replication",
+            chapter_number: isBookB ? 1 : 5,
+            title: isBookB ? "Raft Consensus" : "Replication",
             start_page: 1,
             end_page: 1,
-            summary: "Leaders, followers, replication lag, and consistency models.",
+            summary: isBookB
+              ? "Leader election, log replication, and safety in Raft."
+              : "Leaders, followers, replication lag, and consistency models.",
           },
         ],
       });
@@ -218,6 +224,17 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
       }
       if (request.method() === "GET" && url.pathname === `/api/conversations/${pdfConvId}`) {
         await fulfillJson(route, { conversation: { messages: pdfMessages } });
+        return;
+      }
+      if (
+        request.method() === "GET" &&
+        url.pathname === `/api/conversations/${multiPdfConvId}/messages/msg-multi-u2/attachments/0`
+      ) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/pdf",
+          body: MINIMAL_VALID_PDF,
+        });
         return;
       }
       if (request.method() === "GET" && url.pathname === `/api/conversations/${multiPdfConvId}`) {
@@ -325,7 +342,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
       expect(chaptersToggleBox.x + chaptersToggleBox.width / 2).toBeGreaterThan(500);
     }
     await expect(page.getByText("Hybrid RAG ready")).toHaveCount(0);
-    await expect(page.getByText("continue discussing it.")).toBeVisible();
+    await expect(page.getByTestId("reattach-linked-pdf-button")).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-3-chapters-view.png", fullPage: false });
 
     // 4. Re-attach PDF -> transitions immediately into the real 3-pane ResultsView with parsed chapter & single Back button!
@@ -376,6 +393,16 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(multiCard).toContainText("2 pages");
     await expect(multiCard).toContainText("Hybrid RAG");
     await page.screenshot({ path: "/tmp/option-b-5-multi-pdf-hybrid.png", fullPage: false });
+
+    // 6b. Click "Open Chapters" on a saved-PDF thread (with storagePath): auto-loads directly into 3-pane reader with ZERO Re-attach prompt!
+    await multiCard.click();
+    await expect(page.getByTestId("chapters-linked-thread-header")).toBeVisible();
+    await expect(page.getByTestId("reattach-linked-pdf-button")).toHaveCount(0);
+    await expect(page.getByText("Couldn't analyze this PDF")).toHaveCount(0);
+    await expect(page.getByText("Raft Consensus").first()).toBeVisible();
+    await page.screenshot({ path: "/tmp/option-b-6-auto-loaded.png", fullPage: false });
+    await page.getByTestId("chapters-linked-thread-header").getByTestId("mode-tab-chat").click();
+    await expect(page.getByText("Now review the second indexed PDF.")).toBeVisible();
 
     // 7. Plain thread: zero toggle, zero inline card, zero leakage.
     await plainThreadBtn.click();

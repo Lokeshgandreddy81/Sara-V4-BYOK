@@ -546,6 +546,35 @@ export async function enrichChapterRequestWithHybridRag(
   }
 }
 
+const TRAILER_TAG_NAMES = ["CITATIONS:", "ABSTAINED:"];
+
+/**
+ * Extracts progressive display text from a plain-text `ANSWER: ...` chapter chat stream
+ * without leaking envelope labels (`ANSWER:`, `CITATIONS:`, `ABSTAINED:`) or partial tails.
+ */
+export function extractStreamingChapterAnswer(rawText: string): string {
+  const prefixMatch = rawText.match(/^\s*ANSWER:\s*/i);
+  if (!prefixMatch) return "";
+  let body = rawText.slice(prefixMatch[0].length);
+  const trailerIndex = body.search(/\n\s*(?:CITATIONS|ABSTAINED)\s*:/i);
+  if (trailerIndex >= 0) {
+    body = body.slice(0, trailerIndex);
+  } else {
+    // Hold back any trailing newline + partial trailer prefix (e.g. "\nCIT") until confirmed.
+    const lastNewline = body.lastIndexOf("\n");
+    if (lastNewline >= 0) {
+      const tailUpper = body.slice(lastNewline + 1).trimStart().toUpperCase();
+      if (
+        tailUpper.length > 0 &&
+        TRAILER_TAG_NAMES.some((tag) => tag.startsWith(tailUpper))
+      ) {
+        body = body.slice(0, lastNewline);
+      }
+    }
+  }
+  return body.trimEnd();
+}
+
 export async function answerChapterQuestion(
   request: ChapterChatRequest,
   options: {
@@ -553,6 +582,7 @@ export async function answerChapterQuestion(
     baseUrl?: string;
     signal?: AbortSignal;
     onGenerationStarted?: () => void;
+    onAnswerDelta?: (answer: string) => void;
   }
 ): Promise<ChapterChatResult> {
   if (
@@ -598,7 +628,23 @@ export async function answerChapterQuestion(
     injectedBaseUrl: options.baseUrl,
     signal: options.signal,
   };
-  const onDelta = () => {
+  let streamedRaw = "";
+  let lastEmittedAnswer = "";
+  const streamPlainAnswer = !request.analysisMode && Boolean(options.onAnswerDelta);
+  const onDelta = (delta: string) => {
+    if (!generationStarted) {
+      generationStarted = true;
+      options.onGenerationStarted?.();
+    }
+    if (!streamPlainAnswer || !delta) return;
+    streamedRaw += delta;
+    const nextAnswer = extractStreamingChapterAnswer(streamedRaw);
+    if (nextAnswer.length > lastEmittedAnswer.length) {
+      lastEmittedAnswer = nextAnswer;
+      options.onAnswerDelta?.(nextAnswer);
+    }
+  };
+  const onRepairDelta = () => {
     if (generationStarted) return;
     generationStarted = true;
     options.onGenerationStarted?.();
@@ -626,7 +672,7 @@ export async function answerChapterQuestion(
         },
       ],
     },
-    onDelta
+    onRepairDelta
   );
   result = parseChapterAnswer(repaired.text, request, repaired);
   return result ?? invalidGenerationResult(repaired);

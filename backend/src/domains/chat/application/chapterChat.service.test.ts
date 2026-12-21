@@ -5,6 +5,7 @@ import type { ChapterChatRequest } from "@charan-interiors/contracts";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import {
   enrichChapterRequestWithHybridRag,
+  extractStreamingChapterAnswer,
   resolveChapterCitations,
   resolveChapterConflictFindings,
   resolveChapterAnswerReview,
@@ -281,4 +282,23 @@ test("enrichChapterRequestWithHybridRag retrieves across chapters, isolates chap
     { repository: repo }
   );
   assert.deepEqual(otherUser.evidence, baseReq.evidence);
+});
+
+test("extractStreamingChapterAnswer streams plain ANSWER text without leaking envelope labels", () => {
+  assert.equal(extractStreamingChapterAnswer(""), "");
+  assert.equal(extractStreamingChapterAnswer("ANS"), "");
+  assert.equal(extractStreamingChapterAnswer("Unformatted preamble"), "");
+  assert.equal(extractStreamingChapterAnswer("ANSWER: Raft elects"), "Raft elects");
+  assert.equal(
+    extractStreamingChapterAnswer("ANSWER: Line one\n- bullet\nCIT"),
+    "Line one\n- bullet"
+  );
+  assert.equal(
+    extractStreamingChapterAnswer("ANSWER: Line one\nCITATIONS: P1\nABSTAINED: false"),
+    "Line one"
+  );
+  assert.equal(
+    extractStreamingChapterAnswer("ANSWER: Safe answer.\nABST"),
+    "Safe answer."
+  );
 });

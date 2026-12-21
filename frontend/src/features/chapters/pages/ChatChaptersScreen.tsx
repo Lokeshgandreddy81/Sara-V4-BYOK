@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Upload } from "lucide-react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Loader2, Upload } from "lucide-react";
 import { ResultsView } from "../components/ResultsView";
 import { useAppContext } from "../state/useAppContext";
 import { ChaptersIntroModal } from "../components/ChaptersIntroModal";
@@ -17,6 +17,7 @@ export interface ChatChaptersScreenProps {
   onOpenProviders?: () => void;
   linkedDocument?: LinkedThreadDocument | null;
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
+  loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
 }
 
 function matchesLinkedDocumentId(
@@ -32,14 +33,18 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   onOpenProviders,
   linkedDocument = null,
   onRelinkDocument,
+  loadLinkedDocumentFile,
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("chapters");
   const reattachInputRef = useRef<HTMLInputElement | null>(null);
   const [isDraggingPdf, setIsDraggingPdf] = useState(false);
+  const [isAutoLoadingPdf, setIsAutoLoadingPdf] = useState(false);
+  const [autoLoadUnavailable, setAutoLoadUnavailable] = useState(false);
   const reattachBaselineIdsRef = useRef<Set<string> | null>(null);
   const reattachedPhotoIdRef = useRef<string | null>(null);
   const reattachedUpgradedHashRef = useRef<string | null>(null);
   const previousTargetDocIdRef = useRef<string | null>(null);
+  const autoLoadAttemptedKeyRef = useRef<string | null>(null);
 
   const {
     photos,
@@ -171,99 +176,170 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
     linkedDocument && scopedPhotos.length === 0 && scopedEngineOutput.computedRows.length === 0
   );
 
-  const handleReattachFiles = (files: File[]) => {
-    const pdfs = files.filter(
-      (file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name)
-    );
-    if (pdfs.length === 0) return;
-    reattachBaselineIdsRef.current = new Set(photos.map((photo) => photo.id));
-    void handleAddFiles(pdfs);
-  };
+  const photosRef = useRef(photos);
+  photosRef.current = photos;
+
+  const handleReattachFiles = useCallback(
+    (files: File[]) => {
+      const pdfs = files.filter(
+        (file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name)
+      );
+      if (pdfs.length === 0) return;
+      reattachBaselineIdsRef.current = new Set(photosRef.current.map((photo) => photo.id));
+      void handleAddFiles(pdfs);
+    },
+    [handleAddFiles]
+  );
+
+  // Automatically hand off the chat thread's saved PDF bytes into Chapters when missing locally.
+  useEffect(() => {
+    if (!isLinkedFileMissingLocally || !targetDocumentId || !loadLinkedDocumentFile) {
+      setIsAutoLoadingPdf(false);
+      return;
+    }
+    const attemptKey = targetDocumentId;
+    if (autoLoadAttemptedKeyRef.current === attemptKey) return;
+    autoLoadAttemptedKeyRef.current = attemptKey;
+
+    let cancelled = false;
+    setIsAutoLoadingPdf(true);
+    setAutoLoadUnavailable(false);
+
+    void loadLinkedDocumentFile()
+      .then((file) => {
+        if (cancelled) return;
+        if (file) {
+          handleReattachFiles([file]);
+        } else {
+          setAutoLoadUnavailable(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAutoLoadUnavailable(true);
+      })
+      .finally(() => {
+        if (!cancelled) setIsAutoLoadingPdf(false);
+      });
+
+    return () => {
+      cancelled = true;
+      if (autoLoadAttemptedKeyRef.current === attemptKey) {
+        autoLoadAttemptedKeyRef.current = null;
+      }
+    };
+  }, [handleReattachFiles, isLinkedFileMissingLocally, loadLinkedDocumentFile, targetDocumentId]);
 
   return (
     <div className="flex-1 w-full h-full min-h-0 overflow-hidden flex flex-col bg-[var(--surface-base)] relative">
       {isLinkedFileMissingLocally && linkedDocument ? (
         <div className="flex-1 w-full flex items-center justify-center p-6 bg-[var(--surface-base)]">
-          <div
-            onDragOver={(event) => {
-              event.preventDefault();
-              setIsDraggingPdf(true);
-            }}
-            onDragLeave={() => setIsDraggingPdf(false)}
-            onDrop={(event) => {
-              event.preventDefault();
-              setIsDraggingPdf(false);
-              handleReattachFiles(Array.from(event.dataTransfer.files));
-            }}
-            className={`w-full max-w-[460px] rounded-2xl border-0 bg-[var(--surface-raised)] p-7 flex flex-col gap-5 transition-shadow ${
-              isDraggingPdf ? "ring-2 ring-[var(--accent-brand,var(--text-muted))]/50" : ""
-            }`}
-          >
-            <div className="flex items-start gap-3.5">
-              <span
+          {isAutoLoadingPdf ? (
+            <div
+              role="status"
+              data-testid="auto-loading-linked-pdf"
+              className="w-full max-w-[420px] rounded-2xl border-0 bg-[var(--surface-raised)] p-7 flex items-center gap-3.5"
+            >
+              <Loader2
+                size={18}
+                strokeWidth={1.9}
                 aria-hidden="true"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-inset)] text-[var(--text-strong)]"
-              >
-                <BookOpen size={18} strokeWidth={1.7} />
-              </span>
-              <div className="min-w-0 flex flex-col gap-1">
-                <h2 className="m-0 font-serif text-[21px] font-normal leading-snug text-[var(--text-strong)] break-words">
-                  {linkedDocument.documentTitle}
-                </h2>
-                <span className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
-                  {[
-                    linkedDocument.pageCount
-                      ? `${linkedDocument.pageCount} ${linkedDocument.pageCount === 1 ? "page" : "pages"}`
-                      : null,
-                    linkedDocument.chapterCount
-                      ? `${linkedDocument.chapterCount} ${linkedDocument.chapterCount === 1 ? "chapter" : "chapters"}`
-                      : null,
-                    linkedDocument.hybridRagIndexed ? "Hybrid RAG ready" : "Linked thread PDF",
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                className="shrink-0 animate-spin text-[var(--text-muted)]"
+              />
+              <div className="min-w-0 flex flex-col gap-0.5">
+                <span className="truncate text-[14px] font-medium text-[var(--text-strong)]">
+                  Opening {linkedDocument.documentTitle}
+                </span>
+                <span className="text-[12px] text-[var(--text-muted)]">
+                  Loading saved PDF into Chapters…
                 </span>
               </div>
             </div>
-            <p className="m-0 text-[13.5px] text-[var(--text-weak)] leading-relaxed">
-              {linkedDocument.hybridRagIndexed
-                ? "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue querying its cloud index."
-                : "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue discussing it."}
-            </p>
-            <input
-              ref={reattachInputRef}
-              type="file"
-              accept="application/pdf,.pdf"
-              className="hidden"
-              onChange={(event) => {
-                const files = event.target.files ? Array.from(event.target.files) : [];
-                if (files.length > 0) {
-                  handleReattachFiles(files);
-                }
-                event.target.value = "";
+          ) : (
+            <div
+              onDragOver={(event) => {
+                event.preventDefault();
+                setIsDraggingPdf(true);
               }}
-            />
-            <div className="flex items-center gap-2.5 pt-0.5">
-              <button
-                type="button"
-                data-testid="reattach-linked-pdf-button"
-                onClick={() => reattachInputRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-full border-0 bg-[var(--text-strong)] hover:opacity-90 px-4.5 py-2 text-[12.5px] font-medium text-[var(--surface-base)] transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
-              >
-                <Upload size={13} strokeWidth={2} aria-hidden="true" />
-                <span>Re-attach PDF</span>
-              </button>
-              {onClose ? (
+              onDragLeave={() => setIsDraggingPdf(false)}
+              onDrop={(event) => {
+                event.preventDefault();
+                setIsDraggingPdf(false);
+                handleReattachFiles(Array.from(event.dataTransfer.files));
+              }}
+              className={`w-full max-w-[520px] rounded-2xl border-0 bg-[var(--surface-raised)] p-7 flex flex-col gap-5 transition-shadow ${
+                isDraggingPdf ? "ring-2 ring-[var(--accent-brand,var(--text-muted))]/50" : ""
+              }`}
+            >
+              <div className="flex items-start gap-3.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-inset)] text-[var(--text-strong)]"
+                >
+                  <BookOpen size={18} strokeWidth={1.7} />
+                </span>
+                <div className="min-w-0 flex flex-col gap-1">
+                  <h2 className="m-0 font-serif text-[19px] font-normal leading-snug text-[var(--text-strong)] [overflow-wrap:anywhere]">
+                    {linkedDocument.documentTitle}
+                  </h2>
+                  <span className="text-[11.5px] text-[var(--text-muted)] tabular-nums">
+                    {[
+                      linkedDocument.pageCount
+                        ? `${linkedDocument.pageCount} ${linkedDocument.pageCount === 1 ? "page" : "pages"}`
+                        : null,
+                      linkedDocument.chapterCount
+                        ? `${linkedDocument.chapterCount} ${linkedDocument.chapterCount === 1 ? "chapter" : "chapters"}`
+                        : null,
+                      linkedDocument.hybridRagIndexed ? "Hybrid RAG ready" : "Linked thread PDF",
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </div>
+              </div>
+              <p className="m-0 text-[13.5px] text-[var(--text-weak)] leading-relaxed">
+                {autoLoadUnavailable
+                  ? linkedDocument.hybridRagIndexed
+                    ? "This older chat message doesn't have saved PDF bytes yet. Drop it here once to open the 3-pane reader, or switch back to Chat to continue querying its cloud index."
+                    : "This older chat message doesn't have saved PDF bytes yet. Drop it here once to open the 3-pane reader, or switch back to Chat to continue discussing it."
+                  : linkedDocument.hybridRagIndexed
+                    ? "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue querying its cloud index."
+                    : "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue discussing it."}
+              </p>
+              <input
+                ref={reattachInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                onChange={(event) => {
+                  const files = event.target.files ? Array.from(event.target.files) : [];
+                  if (files.length > 0) {
+                    handleReattachFiles(files);
+                  }
+                  event.target.value = "";
+                }}
+              />
+              <div className="flex items-center gap-2.5 pt-0.5">
                 <button
                   type="button"
-                  onClick={onClose}
-                  className="rounded-full border-0 bg-transparent px-3.5 py-2 text-[12.5px] font-medium text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer"
+                  data-testid="reattach-linked-pdf-button"
+                  onClick={() => reattachInputRef.current?.click()}
+                  className="inline-flex items-center gap-2 rounded-full border-0 bg-[var(--text-strong)] hover:opacity-90 px-4.5 py-2 text-[12.5px] font-medium text-[var(--surface-base)] transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
                 >
-                  Back to Chat
+                  <Upload size={13} strokeWidth={2} aria-hidden="true" />
+                  <span>Re-attach PDF</span>
                 </button>
-              ) : null}
+                {onClose ? (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="rounded-full border-0 bg-transparent px-3.5 py-2 text-[12.5px] font-medium text-[var(--text-weak)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer"
+                  >
+                    Back to Chat
+                  </button>
+                ) : null}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       ) : (
         <ResultsView

@@ -2309,6 +2309,7 @@ export async function handleChapterChatStream(
       ...(credential.baseUrl ? { baseUrl: credential.baseUrl } : {}),
       signal: requestSignal,
       onGenerationStarted: () => sendEvent("phase", { phase: "responding" }),
+      onAnswerDelta: (answer) => sendEvent("delta", { answer }),
     });
     sendEvent("done", result);
     endSseResponse(res);

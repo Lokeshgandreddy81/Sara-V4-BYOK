@@ -49,13 +49,16 @@ export async function indexChapterDocumentFromPdf(params: {
   totalPages: number;
   chapters?: readonly IndexChapterDocumentChapter[];
   userId: string;
+  forceReindex?: boolean;
   signal?: AbortSignal;
 }): Promise<ChapterDocumentIndexStatus | null> {
   const safeId = normalizeChapterDocumentId(params.documentId);
   if (!safeId || !params.userId || !params.pdfUrl) return null;
 
-  const existing = await fetchChapterDocumentIndexStatus(safeId, params.userId, params.signal);
-  if (existing?.indexed) return existing;
+  if (!params.forceReindex) {
+    const existing = await fetchChapterDocumentIndexStatus(safeId, params.userId, params.signal);
+    if (existing?.indexed) return existing;
+  }
   if (params.signal?.aborted) return null;
 
   const endPage = Math.max(1, Math.min(MAX_INDEX_PAGES, Math.floor(params.totalPages || 1)));

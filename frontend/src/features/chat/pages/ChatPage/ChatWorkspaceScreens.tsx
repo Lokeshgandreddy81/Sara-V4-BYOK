@@ -84,6 +84,7 @@ export interface ChatWorkspaceScreensProps {
   onDeleteTeamPreset?: (teamId: string) => Promise<boolean>;
   linkedDocument?: LinkedThreadDocument | null;
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
+  loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
 }
 
 export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
@@ -116,6 +117,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onDeleteTeamPreset,
   linkedDocument = null,
   onRelinkDocument,
+  loadLinkedDocumentFile,
 }) => {
   let screen: React.ReactNode = null;
 
@@ -301,6 +303,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
             <ChaptersScreen
               linkedDocument={linkedDocument}
               onRelinkDocument={onRelinkDocument}
+              loadLinkedDocumentFile={loadLinkedDocumentFile}
               onClose={() => onSelectView("chat")}
               onOpenProviders={onOpenProviders}
             />

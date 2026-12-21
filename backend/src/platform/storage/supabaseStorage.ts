@@ -136,6 +136,18 @@ export async function downloadUserImage(
   return bytes;
 }
 
+export async function downloadUserPdf(
+  userId: string,
+  objectPath: string
+): Promise<Buffer> {
+  const bytes = await downloadUserUpload(userId, objectPath, "pdf");
+  const headerSlice = bytes.subarray(0, 1024);
+  if (!headerSlice.includes(Buffer.from("%PDF-"))) {
+    throw new AppError("The uploaded PDF does not match its declared file type.", 415);
+  }
+  return bytes;
+}
+
 export async function deleteUserUploads(userId: string, objectPaths: string[]): Promise<void> {
   const ownedPaths = objectPaths.filter((objectPath) => isOwnedUploadPath(userId, objectPath));
   if (ownedPaths.length === 0) return;
