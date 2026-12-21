@@ -18,6 +18,7 @@ export interface ChatChaptersScreenProps {
   linkedDocument?: LinkedThreadDocument | null;
   onRelinkDocument?: (nextDocument: LinkThreadDocumentInput) => void;
   loadLinkedDocumentFile?: (() => Promise<File | null>) | undefined;
+  chaptersFooterToggle?: React.ReactNode;
 }
 
 function matchesLinkedDocumentId(
@@ -34,6 +35,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   linkedDocument = null,
   onRelinkDocument,
   loadLinkedDocumentFile,
+  chaptersFooterToggle,
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("chapters");
   const reattachInputRef = useRef<HTMLInputElement | null>(null);
@@ -340,6 +342,14 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
               </div>
             </div>
           )}
+          {chaptersFooterToggle ? (
+            <div
+              data-testid="chapters-linked-thread-footer"
+              className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center"
+            >
+              <div className="pointer-events-auto">{chaptersFooterToggle}</div>
+            </div>
+          ) : null}
         </div>
       ) : (
         <ResultsView
@@ -363,7 +373,8 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
           onRemovePhoto={handleRemovePhoto}
           onOpenProviders={onOpenProviders}
           onNewPile={handleNewPile}
-          onBack={linkedDocument ? undefined : onClose}
+          onBack={onClose}
+          footerToggle={chaptersFooterToggle}
           isEmbedded={true}
         />
       )}

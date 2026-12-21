@@ -6206,18 +6206,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               )}
             </div>
 
-            {/* Center/Right: Centered Mode Toggle (PDF threads), Share & Overflow */}
+            {/* Center/Right: Share & Overflow */}
             <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
-              {activeLinkedDocument && !isTemporaryChat && (
-                <ChatChaptersModeToggle
-                  activeMode="chat"
-                  documentTitle={activeLinkedDocument.documentTitle}
-                  className="md:absolute md:left-1/2 md:-translate-x-1/2"
-                  onSelectMode={(mode) => {
-                    if (mode === "chapters") handleSelectView("chapters");
-                  }}
-                />
-              )}
               {!isEmptyChat &&
                 (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
                   <button
@@ -7185,35 +7175,50 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
                         />
-                        {currentMessages.length > 0 && contextUsage && (
+                        {currentMessages.length > 0 && (contextUsage || (activeLinkedDocument && !isTemporaryChat)) && (
                           <div
                             data-testid="chat-session-telemetry"
-                            className="chat-composer-column mt-1.5 flex w-full items-center justify-between px-1 font-mono text-[10.5px] text-[var(--text-muted,#808080)] select-none"
+                            className="chat-composer-column mt-1.5 flex w-full items-center justify-between gap-2 px-1 font-mono text-[10.5px] text-[var(--text-muted,#808080)] select-none"
                           >
                             <span className="truncate tabular-nums">
-                              {/* The composer shows the full model name from lg up; only
-                                  repeat it here where the composer abbreviates it. */}
-                              <span className="lg:hidden">
-                                {getModelMeta(selectedModel)?.name ?? selectedModel}
-                                {" · "}
+                              {contextUsage ? (
+                                <>
+                                  {/* The composer shows the full model name from lg up; only
+                                      repeat it here where the composer abbreviates it. */}
+                                  <span className="lg:hidden">
+                                    {getModelMeta(selectedModel)?.name ?? selectedModel}
+                                    {" · "}
+                                  </span>
+                                  {
+                                    formatContextMeterSummary({
+                                      usedTokens: contextUsage.usedTokens,
+                                      limitTokens: contextUsage.limitTokens,
+                                    }).formattedUsed
+                                  }{" "}
+                                  /{" "}
+                                  {
+                                    formatContextMeterSummary({
+                                      usedTokens: contextUsage.usedTokens,
+                                      limitTokens: contextUsage.limitTokens,
+                                    }).formattedLimit
+                                  }
+                                </>
+                              ) : null}
+                            </span>
+                            {activeLinkedDocument && !isTemporaryChat ? (
+                              <ChatChaptersModeToggle
+                                activeMode="chat"
+                                documentTitle={activeLinkedDocument.documentTitle}
+                                className="font-sans"
+                                onSelectMode={(mode) => {
+                                  if (mode === "chapters") handleSelectView("chapters");
+                                }}
+                              />
+                            ) : (
+                              <span className="shrink-0">
+                                {isThinking ? "Streaming…" : "Ready · ⌘/ shortcuts"}
                               </span>
-                              {
-                                formatContextMeterSummary({
-                                  usedTokens: contextUsage.usedTokens,
-                                  limitTokens: contextUsage.limitTokens,
-                                }).formattedUsed
-                              }{" "}
-                              /{" "}
-                              {
-                                formatContextMeterSummary({
-                                  usedTokens: contextUsage.usedTokens,
-                                  limitTokens: contextUsage.limitTokens,
-                                }).formattedLimit
-                              }
-                            </span>
-                            <span className="shrink-0">
-                              {isThinking ? "Streaming…" : "Ready · ⌘/ shortcuts"}
-                            </span>
+                            )}
                           </div>
                         )}
                       </>

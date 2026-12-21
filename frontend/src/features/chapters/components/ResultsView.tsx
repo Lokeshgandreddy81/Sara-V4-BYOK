@@ -106,6 +106,7 @@ interface ResultsViewProps {
   onOpenProviders?: () => void;
   onNewPile: () => void;
   onBack?: () => void;
+  footerToggle?: React.ReactNode;
   isEmbedded?: boolean;
 }
 
@@ -245,6 +246,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onOpenProviders,
   onNewPile,
   onBack,
+  footerToggle,
   isEmbedded = false,
 }) => {
   const navigate = useNavigate();
@@ -2367,6 +2369,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 onExportCsv={handleExportCsv}
                 exportSweeping={exportSweeping}
                 onNewPile={onNewPile}
+                footerToggle={footerToggle}
               />
             </ErrorBoundary>
           ) : isPdfDocument ? (

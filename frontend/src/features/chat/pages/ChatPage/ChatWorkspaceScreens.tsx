@@ -1,5 +1,4 @@
 import React from "react";
-import { ArrowLeft, BookOpen } from "lucide-react";
 import { PageRoute } from "../../../../app/components/PageRoute";
 import { lazyWithRetry } from "../../../../app/components/lazyWithRetry";
 import { ChatScreenLoading } from "./screens/ChatScreenLoading";
@@ -249,61 +248,22 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
           name="Chapters"
           fallback={<ChatScreenLoading name="Chapters" />}
         >
-          <div className="flex flex-1 min-w-0 h-full flex-col overflow-hidden bg-[var(--surface-base)]">
-            {linkedDocument ? (
-              <header
-                data-testid="chapters-linked-thread-header"
-                className="relative flex min-h-[48px] shrink-0 items-center justify-between gap-3 border-b-0 bg-[var(--surface-base)] px-4 sm:px-5 py-2"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectView("chat")}
-                    aria-label="Back to chat"
-                    title="Back to chat"
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
-                  >
-                    <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
-                  </button>
-                  <BookOpen
-                    size={14}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="hidden sm:inline-block shrink-0 text-[var(--text-muted)]"
-                  />
-                  <span
-                    className="truncate text-[13px] font-medium text-[var(--text-strong)] max-w-[44vw] md:max-w-[30vw]"
-                    title={linkedDocument.documentTitle}
-                  >
-                    {linkedDocument.documentTitle}
-                  </span>
-                </div>
-                <ChatChaptersModeToggle
-                  activeMode="chapters"
-                  documentTitle={linkedDocument.documentTitle}
-                  className="md:absolute md:left-1/2 md:-translate-x-1/2"
-                  onSelectMode={(mode) => {
-                    if (mode === "chat") onSelectView("chat");
-                  }}
-                />
-                <div className="hidden md:flex shrink-0 items-center gap-2 text-[11.5px] text-[var(--text-muted)] tabular-nums select-none">
-                  {linkedDocument.pageCount ? (
-                    <span>
-                      {linkedDocument.pageCount}{" "}
-                      {linkedDocument.pageCount === 1 ? "page" : "pages"}
-                    </span>
-                  ) : null}
-                  {linkedDocument.pageCount && linkedDocument.hybridRagIndexed ? (
-                    <span aria-hidden="true">·</span>
-                  ) : null}
-                  {linkedDocument.hybridRagIndexed ? <span>Hybrid RAG</span> : null}
-                </div>
-              </header>
-            ) : null}
+          <div className="relative flex flex-1 min-w-0 h-full flex-col overflow-hidden bg-[var(--surface-base)]">
             <ChaptersScreen
               linkedDocument={linkedDocument}
               onRelinkDocument={onRelinkDocument}
               loadLinkedDocumentFile={loadLinkedDocumentFile}
+              chaptersFooterToggle={
+                linkedDocument ? (
+                  <ChatChaptersModeToggle
+                    activeMode="chapters"
+                    documentTitle={linkedDocument.documentTitle}
+                    onSelectMode={(mode) => {
+                      if (mode === "chat") onSelectView("chat");
+                    }}
+                  />
+                ) : undefined
+              }
               onClose={() => onSelectView("chat")}
               onOpenProviders={onOpenProviders}
             />

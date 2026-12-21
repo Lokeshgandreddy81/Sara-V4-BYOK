@@ -93,6 +93,7 @@ interface ChapterChatPanelProps {
   onToggleExpandWidth?: () => void;
   onOpenProviders: () => void;
   onOpenCitation: (pageNumber: number) => void;
+  footerToggle?: React.ReactNode;
 }
 
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
@@ -272,6 +273,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
   onToggleExpandWidth,
   onOpenProviders,
   onOpenCitation,
+  footerToggle,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -931,7 +933,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         : fetch("/api/chat/chapter/stream", requestInit));
       if (!isCurrentIdentity()) return;
       if (!response.ok) {
-        const error = (await response.json().catch(() => ({}))) as { error?: string };
+        const error = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          details?: Array<{ path?: string; message?: string }>;
+        };
         if (
           response.status === 401 &&
           typeof error.error === "string" &&
@@ -952,7 +957,9 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           ]);
           return;
         }
-        throw new Error(error.error || `Chapter chat failed (${response.status}).`);
+        const firstDetail = error.details?.[0]?.message;
+        const baseError = error.error || `Chapter chat failed (${response.status}).`;
+        throw new Error(firstDetail ? `${baseError}: ${firstDetail}` : baseError);
       }
       requestStage = "receiving";
       if (!isCurrentIdentity()) return;
@@ -1712,7 +1719,12 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         )}
       </main>
 
-      <div className="relative z-10 shrink-0 border-t border-[var(--border-weak,rgba(128,128,128,0.2))] bg-[var(--surface-base,#ffffff)]/90 px-3 pt-3 pb-4 sm:px-5">
+      <div
+        data-chapter-composer-wrap="true"
+        className={`relative z-10 shrink-0 border-t border-[var(--border-weak,rgba(128,128,128,0.2))] bg-[var(--surface-base,#ffffff)]/90 px-3 pt-3 sm:px-5 ${
+          footerToggle ? "pb-2.5" : "pb-4"
+        }`}
+      >
         <ChatInput
           draftScopeId={revertThreadKey}
           quotes={composerQuotes}
@@ -1780,6 +1792,14 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           }}
           chapterContextLabel={pageContextLabel}
         />
+        {footerToggle ? (
+          <div
+            data-testid="chapters-linked-thread-footer"
+            className="mt-2.5 flex w-full items-center justify-center"
+          >
+            {footerToggle}
+          </div>
+        ) : null}
       </div>
     </section>
   );

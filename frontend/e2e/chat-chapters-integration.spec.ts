@@ -313,9 +313,9 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
 
     const headerToggle = page.getByTestId("chat-chapters-mode-toggle");
     await expect(headerToggle).toBeVisible();
+    await expect(page.getByTestId("chat-session-telemetry").getByTestId("chat-chapters-mode-toggle")).toBeVisible();
     await expect(page.getByTestId("mode-tab-chat")).toHaveAttribute("aria-selected", "true");
     await expect(page.getByTestId("mode-tab-chapters")).toHaveAttribute("aria-selected", "false");
-    const chatToggleBox = await headerToggle.boundingBox();
 
     const inlineCard = page.getByTestId("inline-chapters-entry-card");
     await expect(inlineCard).toBeVisible();
@@ -325,35 +325,27 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(page.getByTestId("inline-open-chapters-cta")).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-2-pdf-linked-thread.png", fullPage: false });
 
-    // 3. Click "Open Chapters →" -> scoped Chapters view with truthful copy & NO Hybrid RAG Ready badge.
+    // 3. Click "Open Chapters →" -> full-screen Chapters view with NO top navbar and toggle below composer bottom-right!
     await inlineCard.click();
-    const linkedChaptersHeader = page.getByTestId("chapters-linked-thread-header");
-    await expect(linkedChaptersHeader).toBeVisible();
-    await expect(linkedChaptersHeader.getByTestId("mode-tab-chapters")).toHaveAttribute(
+    await expect(page.getByTestId("chapters-linked-thread-header")).toHaveCount(0);
+    const linkedChaptersFooter = page.getByTestId("chapters-linked-thread-footer");
+    await expect(linkedChaptersFooter).toBeVisible();
+    await expect(linkedChaptersFooter.getByTestId("mode-tab-chapters")).toHaveAttribute(
       "aria-selected",
       "true"
     );
-    const chaptersToggleBox = await linkedChaptersHeader
-      .getByTestId("chat-chapters-mode-toggle")
-      .boundingBox();
-    expect(chatToggleBox && chaptersToggleBox).toBeTruthy();
-    if (chatToggleBox && chaptersToggleBox) {
-      // Zero-jump header toggle alignment relative to the viewport (within 2px despite sidebar collapsing).
-      expect(chaptersToggleBox.x + chaptersToggleBox.width / 2).toBeGreaterThan(500);
-    }
     await expect(page.getByText("Hybrid RAG ready")).toHaveCount(0);
     await expect(page.getByTestId("reattach-linked-pdf-button")).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-3-chapters-view.png", fullPage: false });
 
-    // 4. Re-attach PDF -> transitions immediately into the real 3-pane ResultsView with parsed chapter & single Back button!
+    // 4. Re-attach PDF -> transitions immediately into full-screen 3-pane ResultsView!
     await page.locator('input[type="file"][accept="application/pdf,.pdf"]').setInputFiles({
       name: "DDIA_Chapter5_Replication.pdf",
       mimeType: "application/pdf",
       buffer: MINIMAL_VALID_PDF,
     });
     await expect(page.getByTestId("reattach-linked-pdf-button")).toHaveCount(0);
-    await expect(linkedChaptersHeader).toBeVisible();
-    await expect(page.getByRole("button", { name: "Back to chat" })).toHaveCount(1);
+    await expect(linkedChaptersFooter).toBeVisible();
     await expect(page.getByText("Couldn't analyze this PDF")).toHaveCount(0);
     await expect(page.getByText("Replication").first()).toBeVisible();
     await expect(page.getByRole("tab", { name: "Chapters" }).last()).toBeVisible();
@@ -365,18 +357,20 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
         return parsed["e2e-pdf-thread-2"]?.documentId ?? null;
       });
     }).toBe(docHash);
-    const separatorInfo = await page.evaluate(() => {
-      const sep = document.querySelector('[role="separator"][aria-label="Resize chapter chat panel"]');
-      if (!sep) return null;
-      const cs = getComputedStyle(sep);
-      const r = sep.getBoundingClientRect();
-      return { x: r.x, w: r.width, bg: cs.backgroundColor, border: cs.borderColor, borderLeftWidth: cs.borderLeftWidth };
-    });
-    console.log("SEPARATOR_INFO:", JSON.stringify(separatorInfo));
+    // Verify bottom-right toggle sits cleanly below composer without overlapping the composer send button.
+    const footerBox = await linkedChaptersFooter.boundingBox();
+    const composerSendBox = await page
+      .locator('[data-chapter-composer-wrap="true"] button[aria-label*="Send"], [data-chapter-composer-wrap="true"] button[type="submit"]')
+      .first()
+      .boundingBox()
+      .catch(() => null);
+    if (footerBox && composerSendBox) {
+      expect(footerBox.y).toBeGreaterThanOrEqual(composerSendBox.y + composerSendBox.height - 2);
+    }
     await page.screenshot({ path: "/tmp/option-b-4-chapters-loaded.png", fullPage: false });
 
     // 5. Return to Chat -> inline card still visible after re-link!
-    await linkedChaptersHeader.getByTestId("mode-tab-chat").click();
+    await linkedChaptersFooter.getByTestId("mode-tab-chat").click();
     await expect(page.getByTestId("chat-chapters-mode-toggle")).toBeVisible();
     await expect(page.getByTestId("inline-chapters-entry-card")).toBeVisible();
 
@@ -394,14 +388,15 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(multiCard).toContainText("Hybrid RAG");
     await page.screenshot({ path: "/tmp/option-b-5-multi-pdf-hybrid.png", fullPage: false });
 
-    // 6b. Click "Open Chapters" on a saved-PDF thread (with storagePath): auto-loads directly into 3-pane reader with ZERO Re-attach prompt!
+    // 6b. Click "Open Chapters" on a saved-PDF thread (with storagePath): auto-loads directly into full-screen 3-pane reader!
     await multiCard.click();
-    await expect(page.getByTestId("chapters-linked-thread-header")).toBeVisible();
+    await expect(page.getByTestId("chapters-linked-thread-header")).toHaveCount(0);
+    await expect(linkedChaptersFooter).toBeVisible();
     await expect(page.getByTestId("reattach-linked-pdf-button")).toHaveCount(0);
     await expect(page.getByText("Couldn't analyze this PDF")).toHaveCount(0);
     await expect(page.getByText("Raft Consensus").first()).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-6-auto-loaded.png", fullPage: false });
-    await page.getByTestId("chapters-linked-thread-header").getByTestId("mode-tab-chat").click();
+    await linkedChaptersFooter.getByTestId("mode-tab-chat").click();
     await expect(page.getByText("Now review the second indexed PDF.")).toBeVisible();
 
     // 7. Plain thread: zero toggle, zero inline card, zero leakage.

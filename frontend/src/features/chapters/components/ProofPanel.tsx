@@ -63,6 +63,7 @@ interface ProofPanelProps {
   pipelineVersion?: string | undefined;
   documentHash?: string | undefined;
   confidence?: number | undefined;
+  footerToggle?: React.ReactNode;
 }
 
 const CATEGORIES: ReceiptCategory[] = ["Meals", "Travel", "Lodging", "Office", "Other"];
@@ -134,6 +135,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
   pipelineVersion,
   documentHash,
   confidence,
+  footerToggle,
 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const reviewDocumentIdentity = `${photo?.id ?? "document"}:${documentHash || ""}`;
@@ -1162,6 +1164,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
                       : undefined
                   }
                   onOpenProviders={() => onOpenProviders?.()}
+                  footerToggle={footerToggle}
                   onOpenCitation={(pageNumber) => {
                     const currentStart = row.start_page ?? 1;
                     const currentEnd = row.end_page ?? currentStart;
