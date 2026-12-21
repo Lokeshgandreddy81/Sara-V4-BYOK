@@ -7,13 +7,15 @@ import {
   isBetaSwarmEnabled,
 } from "./spendCircuitBreaker.js";
 
-test("isBetaSwarmEnabled defaults to false unless explicitly opted in", () => {
+test("isBetaSwarmEnabled defaults to true and honors BETA_SWARM_ENABLED=false kill-switch", () => {
   const prev = process.env["BETA_SWARM_ENABLED"];
   delete process.env["BETA_SWARM_ENABLED"];
   try {
-    assert.equal(isBetaSwarmEnabled(), false);
+    assert.equal(isBetaSwarmEnabled(), true);
     assert.equal(isBetaSwarmEnabled(false), false);
     assert.equal(isBetaSwarmEnabled(true), true);
+    process.env["BETA_SWARM_ENABLED"] = "false";
+    assert.equal(isBetaSwarmEnabled(), false);
     process.env["BETA_SWARM_ENABLED"] = "true";
     assert.equal(isBetaSwarmEnabled(), true);
   } finally {

@@ -56,12 +56,13 @@ export function getIstWindowKeys(nowMs = Date.now()): { monthKey: string; dayKey
 }
 
 /**
- * Cut #1: DAG Swarm is default-OFF in production unless explicitly enabled via
- * `BETA_SWARM_ENABLED=true` or the user's `beta_swarm_enabled` flag.
+ * Production Swarm gate: enabled by default now that per-step INR spend caps and
+ * durable step checkpointing are wired into Swarm orchestration. Operators can
+ * still disable Swarm globally via `BETA_SWARM_ENABLED=false` (or per-user flag).
  */
 export function isBetaSwarmEnabled(userBetaFlag?: boolean): boolean {
   if (typeof userBetaFlag === "boolean") return userBetaFlag;
-  return process.env["BETA_SWARM_ENABLED"]?.trim().toLowerCase() === "true";
+  return process.env["BETA_SWARM_ENABLED"]?.trim().toLowerCase() !== "false";
 }
 
 /**

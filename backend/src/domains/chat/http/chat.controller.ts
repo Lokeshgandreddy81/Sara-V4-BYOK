@@ -10,6 +10,7 @@ import {
   estimateStepCostPaise,
   isBetaSwarmEnabled,
 } from "../../../platform/billing/spendCircuitBreaker.js";
+import { SwarmSpendCapExceededError } from "../application/swarmProductionGuard.js";
 import { getPrivacyLedger } from "../../../platform/privacy/privacyLedgerRepository.js";
 import type {
   ApplySubagentPatchRequest,
@@ -524,6 +525,43 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       baseUrl: credential.baseUrl,
     });
     if (!teamResolution.ok) return;
+    if (
+      payload.swarmMode === "swarm" &&
+      process.env["NODE_ENV"] === "production" &&
+      !isBetaSwarmEnabled()
+    ) {
+      res.status(403).json({
+        code: "BETA_SWARM_DISABLED",
+        error: "Multi-agent Swarm is disabled in production (BETA_SWARM_ENABLED=false).",
+        requestId: req.id,
+      });
+      return;
+    }
+    const totalChars = Array.isArray(payload.messages)
+      ? payload.messages.reduce(
+          (sum, msg) => sum + (typeof msg.content === "string" ? msg.content.length : 0),
+          0
+        )
+      : 0;
+    const estimatedPaise = estimateStepCostPaise({
+      inputTokens: Math.max(100, Math.ceil(totalChars / 4)),
+      outputTokens: 1000,
+      inputUsdPerMillion: 3,
+      outputUsdPerMillion: 15,
+    });
+    const reservation = await defaultSpendCircuitBreaker.checkAndReservePersistent({
+      userId: identity.userId,
+      estimatedPaise,
+    });
+    if (!reservation.allowed) {
+      res.status(402).json({
+        code: "SPEND_CAP_EXCEEDED",
+        reason: reservation.reason,
+        error: "Request blocked by INR spend circuit breaker.",
+        requestId: req.id,
+      });
+      return;
+    }
     const [crossProviderFallbacks, connectorTools] = await Promise.all([
       resolveCrossProviderFallbackCredentials(req, payload),
       resolveUserConnectorTools(req, fetchPublicHttpsOnce),
@@ -622,6 +660,9 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     res.status(status).json({
       error: errorText,
       ...(credentialUnavailable ? { code: "PROVIDER_CREDENTIAL_UNAVAILABLE" } : {}),
+      ...(error instanceof SwarmSpendCapExceededError
+        ? { code: error.code, reason: error.reason }
+        : {}),
       requestId: req.id,
     });
   }
@@ -978,7 +1019,7 @@ export async function handleChatStream(
     activeRun?.unregister();
     res.status(403).json({
       code: "BETA_SWARM_DISABLED",
-      error: "Multi-agent Swarm is disabled in production unless BETA_SWARM_ENABLED=true.",
+      error: "Multi-agent Swarm is disabled in production (BETA_SWARM_ENABLED=false).",
       requestId: req.id,
     });
     return;
@@ -1285,9 +1326,14 @@ export async function handleChatStream(
     });
     const publicError = timeoutSignal.aborted
       ? "This model took too long to respond. Try again or choose another model."
-      : publicProviderError(message);
+      : error instanceof SwarmSpendCapExceededError
+        ? error.message
+        : publicProviderError(message);
     sendEvent("error", {
       error: publicError,
+      ...(error instanceof SwarmSpendCapExceededError
+        ? { code: error.code, reason: error.reason }
+        : {}),
       partial: emittedAnyDelta,
       requestId: req.id,
       provider: providerForModelRequest(payload),

@@ -56,6 +56,15 @@ import {
 import type { SwarmToolTurnAdapter } from "./swarmToolTurnAdapter.js";
 import type { SwarmToolCoalescer, SwarmToolDefinition } from "./swarmWorkspaceTools.js";
 import type { SwarmSessionExtraTool, SwarmToolSessionBudgetLimits } from "./swarmToolSession.js";
+import type { SpendCircuitBreaker } from "../../../platform/billing/spendCircuitBreaker.js";
+import type { DurableStepCheckpointStore } from "../../../platform/cron/durableStepRunner.js";
+import {
+  createSwarmDurableRunner,
+  SwarmSpendCapExceededError,
+  SwarmSpendGuard,
+  wrapSwarmAdapterWithSpendGuard,
+  wrapSwarmDepsWithSpendGuard,
+} from "./swarmProductionGuard.js";
 
 const MAX_SPECIALIST_AGENTS = 12;
 const MIN_SPECIALIST_AGENTS = 2;
@@ -371,6 +380,9 @@ export interface RunAgentSwarmParams {
   onProgress?: ((event: ChatProgressEvent) => void) | undefined;
   onDelta?: ((delta: string) => void) | undefined;
   userId?: string | undefined;
+  runId?: string | undefined;
+  spendCircuitBreaker?: SpendCircuitBreaker | undefined;
+  stepCheckpoints?: DurableStepCheckpointStore | undefined;
   deps?: SwarmLlmDeps | undefined;
   resolveSupervisionMode?: ((runId: string) => SupervisionMode) | undefined;
   telemetrySink?: SwarmTelemetrySink | undefined;
@@ -851,7 +863,18 @@ async function runAgentSwarmOrchestrationInternal(
   telemetry: SwarmRunTelemetry,
   runStartedAt: number
 ): Promise<RunAgentSwarmResult> {
-  const deps = params.deps ?? DEFAULT_SWARM_DEPS;
+  const rawDeps = params.deps ?? DEFAULT_SWARM_DEPS;
+  const spendGuard = params.userId
+    ? new SwarmSpendGuard({
+        userId: params.userId,
+        ...(params.spendCircuitBreaker ? { breaker: params.spendCircuitBreaker } : {}),
+      })
+    : null;
+  const deps = spendGuard ? wrapSwarmDepsWithSpendGuard(rawDeps, spendGuard) : rawDeps;
+  const stepRunner = createSwarmDurableRunner({
+    runId: swarmId,
+    ...(params.stepCheckpoints ? { checkpoints: params.stepCheckpoints } : {}),
+  });
   if (params.dynamicLead) {
     telemetry.orchestrationMode = "dynamic_lead";
     telemetry.leadTurns = 0;
@@ -860,8 +883,23 @@ async function runAgentSwarmOrchestrationInternal(
     telemetry.interleavedLeadToolCalls = 0;
     telemetry.tools.available = params.dynamicLead.workspaceToolsEnabled;
     if (!params.dynamicLead.workspaceToolsEnabled) telemetry.tools.workspaceFileCountBucket = "0";
+    const rawDynamicLeadSession = params.dynamicLead.runAgentSession;
+    const guardedDynamicLeadSession =
+      rawDynamicLeadSession && spendGuard
+        ? wrapSwarmDepsWithSpendGuard(
+            {
+              generateChat: rawDeps.generateChat,
+              generateChatStream: rawDeps.generateChatStream,
+              runAgentSession: rawDynamicLeadSession,
+            },
+            spendGuard
+          ).runAgentSession
+        : rawDynamicLeadSession;
+    const effectiveDynamicLeadSession = guardedDynamicLeadSession ?? deps.runAgentSession;
     const result = await runDynamicLeadOrchestrator({
-      adapter: params.dynamicLead.adapter,
+      adapter: spendGuard
+        ? wrapSwarmAdapterWithSpendGuard(params.dynamicLead.adapter, spendGuard)
+        : params.dynamicLead.adapter,
       payload: params.payload,
       baseParams: params.baseParams,
       systemInstruction: params.systemInstruction,
@@ -881,9 +919,7 @@ async function runAgentSwarmOrchestrationInternal(
       ...(params.dynamicLead.extraSpecialistTools?.length
         ? { extraSpecialistTools: params.dynamicLead.extraSpecialistTools }
         : {}),
-      ...((params.dynamicLead.runAgentSession ?? deps.runAgentSession)
-        ? { runAgentSession: params.dynamicLead.runAgentSession ?? deps.runAgentSession }
-        : {}),
+      ...(effectiveDynamicLeadSession ? { runAgentSession: effectiveDynamicLeadSession } : {}),
       generateChat: deps.generateChat,
       generateChatStream: deps.generateChatStream,
       ...(params.onProgress ? { onProgress: params.onProgress } : {}),
@@ -1049,6 +1085,8 @@ async function runAgentSwarmOrchestrationInternal(
     agents.map((agent) => [agent.id, linkedAbortController(specialistParentSignal)])
   );
   const userCancelledAgents = new Set<string>();
+  const settledSpecialistCalls = new Set<string>();
+  let spendCapError: SwarmSpendCapExceededError | null = null;
   const updateToolSummary = (agent: ChatSubagentNode, slotIndex: number) => {
     const records = evidenceLedger.forSlot(slotIndex);
     if (records.length === 0) {
@@ -1076,7 +1114,9 @@ async function runAgentSwarmOrchestrationInternal(
     telemetry.supervision.checksQueued += 1;
     const review = async () => {
       if (phaseClosed || supervisionController.controller.signal.aborted) return;
-      const activeAgents = agents.filter((agent) => agent.status === "running");
+      const activeAgents = agents.filter(
+        (agent) => agent.status === "running" && !settledSpecialistCalls.has(agent.id)
+      );
       if (activeAgents.length === 0) {
         telemetry.supervision.checksSkippedStale += 1;
         return;
@@ -1156,8 +1196,12 @@ async function runAgentSwarmOrchestrationInternal(
         const decisionOffset = performance.now() - runStartedAt;
         telemetry.supervision.releaseTriggerLagMs.push(Math.max(0, decisionOffset - triggerOffset));
         const targetTelemetry = telemetry.specialists[releaseSlot];
-        if (target?.status !== "running") {
-          if (supervisionMode === "active" && target?.status === "completed" && targetTelemetry) {
+        if (target?.status !== "running" || settledSpecialistCalls.has(target.id)) {
+          if (
+            supervisionMode === "active" &&
+            (target?.status === "completed" || (target && settledSpecialistCalls.has(target.id))) &&
+            targetTelemetry
+          ) {
             targetTelemetry.outcome = "released_already_settled";
           }
           return;
@@ -1204,7 +1248,10 @@ async function runAgentSwarmOrchestrationInternal(
       if (supervisionMode !== "active") return;
       if (!decision.releaseAgentId || !decision.reason) return;
       const releasedAgent = agents.find(
-        (agent) => agent.id === decision.releaseAgentId && agent.status === "running"
+        (agent) =>
+          agent.id === decision.releaseAgentId &&
+          agent.status === "running" &&
+          !settledSpecialistCalls.has(agent.id)
       );
       if (!releasedAgent) return;
 
@@ -1435,9 +1482,17 @@ async function runAgentSwarmOrchestrationInternal(
               return runWithPhaseLease(Promise.resolve(call), specialistLease);
             };
             let res: Awaited<ReturnType<typeof invokeSpecialistCall>>;
+            const runAndMarkSettled = async () => {
+              const callResult = await invokeSpecialistCall();
+              settledSpecialistCalls.add(agent.id);
+              return callResult;
+            };
             try {
-              res = await invokeSpecialistCall();
+              res = await stepRunner.run(`specialist:${agent.id}`, runAndMarkSettled, {
+                maxAttempts: 1,
+              });
             } catch (firstErr) {
+              if (firstErr instanceof SwarmSpendCapExceededError) throw firstErr;
               const failureCategory = classifyProviderFailure(firstErr);
               const isTransient =
                 failureCategory === "rate_limit" ||
@@ -1459,7 +1514,9 @@ async function runAgentSwarmOrchestrationInternal(
               ) {
                 throw firstErr;
               }
-              res = await invokeSpecialistCall();
+              res = await stepRunner.run(`specialist:${agent.id}`, runAndMarkSettled, {
+                maxAttempts: 1,
+              });
             }
             if (userCancelledAgents.has(agent.id)) {
               const cancellation = new Error("Subagent stopped by user.");
@@ -1538,6 +1595,12 @@ async function runAgentSwarmOrchestrationInternal(
               `Subagent [${agent.name}]: Completed Round 1 analysis in ${Math.max(1, Math.round(durationMs / 1000))}s.`
             );
           } catch (err) {
+            if (err instanceof SwarmSpendCapExceededError) {
+              spendCapError ??= err;
+              for (const [id, entry] of agentControllers) {
+                if (id !== agent.id) entry.controller.abort(err);
+              }
+            }
             const durationMs = Date.now() - startedAt;
             const releaseReason = releaseReasons.get(agent.id);
             const phaseTimedOut =
@@ -1671,6 +1734,7 @@ async function runAgentSwarmOrchestrationInternal(
     );
   }
 
+  if (spendCapError) throw spendCapError;
   throwIfAborted(params.baseParams.signal);
 
   const completedAgents = agents.filter((a) => a.status === "completed");
@@ -1735,22 +1799,27 @@ async function runAgentSwarmOrchestrationInternal(
     const findingsText = findings.replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const auditPrompt = `Audit only these explicit verification triggers: ${verification.triggerReasons.join(", ")}. You are an adversarial auditor, not a peer reviewer. Do not praise, summarize, or rewrite. Check the specialist findings only for direct contradictions, unsupported leaps, or material coverage gaps relevant to the triggers. Return verdict "clean" with an empty issues array when the tension is superficial. Limit issues to four. Each issue must contain kind (contradiction | unsupported_claim | coverage_gap), one-sentence summary, affectedSlots (zero-based specialist indices), and concrete guidanceForSara.\n\n${findingsText}`;
     try {
-      const auditResponse = await runWithPhaseLease(
-        generateTieredChat(
-          deps.generateChat,
-          {
-            ...params.baseParams,
-            signal: verificationLease.signal,
-            messages: [{ role: "user", content: auditPrompt }],
-            systemInstruction:
-              'Return only JSON matching {"verdict":"clean|issues_found","issues":[{"kind":"contradiction|unsupported_claim|coverage_gap","summary":"...","affectedSlots":[0],"guidanceForSara":"..."}]}.',
-            responseFormat: "json",
-            maxOutputTokens: 700,
-          },
-          "verification",
-          telemetry
-        ),
-        verificationLease
+      const auditResponse = await stepRunner.run(
+        "verification:audit",
+        async () =>
+          runWithPhaseLease(
+            generateTieredChat(
+              deps.generateChat,
+              {
+                ...params.baseParams,
+                signal: verificationLease.signal,
+                messages: [{ role: "user", content: auditPrompt }],
+                systemInstruction:
+                  'Return only JSON matching {"verdict":"clean|issues_found","issues":[{"kind":"contradiction|unsupported_claim|coverage_gap","summary":"...","affectedSlots":[0],"guidanceForSara":"..."}]}.',
+                responseFormat: "json",
+                maxOutputTokens: 700,
+              },
+              "verification",
+              telemetry
+            ),
+            verificationLease
+          ),
+        { maxAttempts: 1 }
       );
       recordCallUsage(telemetry, "verification", auditResponse.usage);
       const parsedAudit = parseVerificationAudit(auditResponse.text);
@@ -1777,7 +1846,8 @@ async function runAgentSwarmOrchestrationInternal(
         }
         verificationAudit = parsedAudit;
       }
-    } catch {
+    } catch (auditErr) {
+      if (auditErr instanceof SwarmSpendCapExceededError) throw auditErr;
       if (params.baseParams.signal?.aborted) throwIfAborted(params.baseParams.signal);
       telemetry.verification.outcome = verificationLease.didPhaseTimeout() ? "timed_out" : "failed";
       recordCallUsage(telemetry, "verification", undefined);
@@ -1912,7 +1982,7 @@ ${dossier.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
 export async function runAgentSwarmOrchestration(
   params: RunAgentSwarmParams
 ): Promise<RunAgentSwarmResult> {
-  const runId = `swarm-${randomUUID().slice(0, 8)}`;
+  const runId = params.runId?.trim() || `swarm-${randomUUID().slice(0, 8)}`;
   const configuredSupervisionMode =
     params.resolveSupervisionMode?.(runId) ?? resolveConfiguredSupervisionMode(runId);
   const supervisionMode =
