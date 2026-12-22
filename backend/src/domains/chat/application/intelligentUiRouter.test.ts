@@ -12,8 +12,20 @@ test("classifies frontier, mid, and small BYOK models accurately", () => {
   assert.equal(classifyByokModelTier("gemini-2.5-pro"), "frontier");
   assert.equal(classifyByokModelTier("custom-model", "qwen3-14b-instruct"), "small");
   assert.equal(classifyByokModelTier("custom-model", "llama-3.2-8b"), "small");
-  assert.equal(classifyByokModelTier("gemini-2.5-flash-lite"), "small");
+  assert.equal(classifyByokModelTier("gemini-2.5-flash-lite"), "mid");
   assert.equal(classifyByokModelTier("gpt-4o-mini"), "mid");
+});
+
+test("routes Flash-Lite to Tier 2 widget for explicit interactive explainer prompts", () => {
+  const decision = routeIntelligentUiPresentation({
+    userMessage:
+      "Build an interactive visual explainer of how a Bloom filter works with sliders and bit array",
+    modelId: "gemini-2.5-flash-lite",
+  });
+  assert.equal(decision.modelTier, "mid");
+  assert.equal(decision.tier, 2);
+  assert.equal(decision.surface, "widget");
+  assert.equal(decision.downgradedFromTier2, undefined);
 });
 
 test("bypasses UI overhead (Tier 0 prose) for greetings, text-only, and pure code/debug prompts", () => {

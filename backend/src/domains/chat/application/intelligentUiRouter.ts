@@ -21,7 +21,7 @@ export interface IntelligentUiRouteDecision {
 }
 
 const SMALL_MODEL_RE =
-  /(?:\b(?:[1-9]|1[0-4])b\b|qwen[-_.\s]*(?:2\.5|3)?[-_.\s]*(?:7b|8b|14b)|llama[-_.\s]*3(?:\.[12])?[-_.\s]*(?:1b|3b|8b)|gemma[-_.\s]*(?:2|3)?[-_.\s]*(?:2b|4b|9b|12b)|phi[-_.\s]*[34]|mistral[-_.\s]*7b|flash[-_.\s]*lite|nano\b|tiny\b)/i;
+  /(?:\b(?:[1-9]|1[0-4])b\b|qwen[-_.\s]*(?:2\.5|3)?[-_.\s]*(?:7b|8b|14b)|llama[-_.\s]*3(?:\.[12])?[-_.\s]*(?:1b|3b|8b)|gemma[-_.\s]*(?:2|3)?[-_.\s]*(?:2b|4b|9b|12b)|phi[-_.\s]*[34]|mistral[-_.\s]*7b|nano\b|tiny\b)/i;
 
 const FRONTIER_MODEL_RE =
   /(?:claude[-_.\s]*(?:3\.7|4|opus|sonnet)|gpt[-_.\s]*(?:5|4\.1|4o(?!-mini))|\bo[134](?!-mini)\b|gemini[-_.\s]*(?:2\.5[-_.\s]*pro|3)|deepseek[-_.\s]*r1)/i;

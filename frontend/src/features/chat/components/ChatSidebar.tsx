@@ -896,19 +896,33 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </span>
                 </button>
               )}
-              <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
-                <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
-                {trimmedSearchQuery && isSearchingRemote && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
-                    <Loader2
-                      size={11}
-                      className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Searching…</span>
-                  </span>
-                )}
-              </div>
+              {(() => {
+                const showTodayInRecentsHeader =
+                  !trimmedSearchQuery &&
+                  !conversations.every((conversation) => conversation.isArchived) &&
+                  groupConversationsByDate(
+                    visibleConversations.filter((c) => !c.isPinned)
+                  )[0]?.label === "Today";
+                return (
+                  <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
+                    <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
+                    {trimmedSearchQuery && isSearchingRemote ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
+                        <Loader2
+                          size={11}
+                          className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Searching…</span>
+                      </span>
+                    ) : showTodayInRecentsHeader ? (
+                      <span className="text-[10.5px] font-medium text-[var(--text-muted,#747474)]">
+                        Today
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })()}
 
               <div className="flex flex-col gap-0.5">
                 {trimmedSearchQuery ? (
@@ -1274,9 +1288,11 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         <div className="space-y-2.5">
                           {recentDateGroups.map((group) => (
                             <div key={group.label} className="space-y-0.5">
-                              <div className="px-2 pb-0.5 text-[10.5px] font-medium text-[var(--text-muted,#747474)] select-none">
-                                {group.label}
-                              </div>
+                              {group.label !== "Today" && (
+                                <div className="px-2 pb-0.5 text-[10.5px] font-medium text-[var(--text-muted,#747474)] select-none">
+                                  {group.label}
+                                </div>
+                              )}
                               {group.items.map(renderConvRow)}
                             </div>
                           ))}
