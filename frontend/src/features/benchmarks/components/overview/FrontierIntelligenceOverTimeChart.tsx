@@ -259,6 +259,26 @@ const TIMELINE_MODELS_DATA: TimelineModelPoint[] = [
     displayDate: "November 10, 2026",
     score: 62,
   },
+  {
+    id: "anthropic-claude-opus-5-6-19",
+    name: "Claude Opus 5.6 (Max, Default Fallback)",
+    creatorId: "anthropic",
+    creatorName: "Anthropic",
+    color: "#cc785c",
+    dateStr: "2026-12-21",
+    displayDate: "December 21, 2026",
+    score: 65,
+  },
+  {
+    id: "anthropic-claude-sonnet-5-6-20",
+    name: "Claude Sonnet 5.6 (Max, Default Fallback)",
+    creatorId: "anthropic",
+    creatorName: "Anthropic",
+    color: "#cc785c",
+    dateStr: "2026-12-21",
+    displayDate: "December 21, 2026",
+    score: 59,
+  },
 
   // ── Meta (#0089f4) ──
   {

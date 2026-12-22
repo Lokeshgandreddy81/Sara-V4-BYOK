@@ -270,7 +270,7 @@ function TeamPresetEditorModal({
             type="button"
             onClick={onClose}
             aria-label="Close team modal"
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)]"
+            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong,#161616)]"
           >
             <X size={15} strokeWidth={1.85} aria-hidden="true" />
           </button>
@@ -298,7 +298,7 @@ function TeamPresetEditorModal({
                   setDraft((prev) => (prev ? { ...prev, name: event.target.value } : prev))
                 }
                 placeholder="e.g. Research & Review Squad"
-                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none"
+                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--text-strong)] focus:outline-none"
               />
             </label>
             <label className="block text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)]">
@@ -311,7 +311,7 @@ function TeamPresetEditorModal({
                   setDraft((prev) => (prev ? { ...prev, description: event.target.value } : prev))
                 }
                 placeholder="When to use this team"
-                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-card,#ffffff)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] focus:border-neutral-900 focus:outline-none"
+                className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base)] px-2.5 text-[12.5px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--text-strong)] focus:outline-none"
               />
             </label>
           </div>
@@ -656,7 +656,7 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                 data-testid="team-preset-new-button"
                 disabled={busy}
                 onClick={openCreateForm}
-                className="cursor-pointer rounded border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-card,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-50"
+                className="cursor-pointer rounded border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-50"
               >
                 + New
               </button>
@@ -687,8 +687,8 @@ export const TeamPresetPanel: React.FC<TeamPresetPanelProps> = ({
                     data-testid={`team-preset-row-${preset.id}`}
                     className={`rounded border px-2 py-1.5 ${
                       isActive
-                        ? "border-[var(--text-strong,#171717)] bg-[var(--surface-card,#ffffff)]"
-                        : "border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-card,#ffffff)]"
+                        ? "border-[var(--text-strong,#171717)] bg-[var(--surface-base)]"
+                        : "border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base)]"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1">

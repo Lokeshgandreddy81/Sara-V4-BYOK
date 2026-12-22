@@ -596,11 +596,25 @@ export const AA_ROBOTICS_V0_1_RESULTS: readonly EvaluationResult[] = [
 
 export const TERMINAL_BENCH_41_RESULTS: readonly EvaluationResult[] = [
   {
+    id: "claude-opus-5-6-max-terminal-bench-41",
+    name: "Claude Opus 5.6 (max, default fallback)",
+    creator: "anthropic",
+    value: 73.0,
+    modelId: "claude-opus-5-6-max-with-fallback",
+  },
+  {
     id: "kimi-k3-1-pro-terminal-bench-41",
     name: "Kimi K3.1 Pro",
     creator: "kimi",
     value: 68.2,
     modelId: "kimi-k3-1-pro",
+  },
+  {
+    id: "claude-sonnet-5-6-max-terminal-bench-41",
+    name: "Claude Sonnet 5.6 (max, default fallback)",
+    creator: "anthropic",
+    value: 67.9,
+    modelId: "claude-sonnet-5-6-max-with-fallback",
   },
   {
     id: "gpt-6-3-astra-xhigh-terminal-bench-41",
@@ -703,6 +717,20 @@ export const TERMINAL_BENCH_41_RESULTS: readonly EvaluationResult[] = [
 ];
 
 export const FRONTIERCODE_20_RESULTS: readonly EvaluationResult[] = [
+  {
+    id: "claude-opus-5-6-max-frontiercode-20",
+    name: "Claude Opus 5.6 (max, default fallback)",
+    creator: "anthropic",
+    value: 57.6,
+    modelId: "claude-opus-5-6-max-with-fallback",
+  },
+  {
+    id: "claude-sonnet-5-6-max-frontiercode-20",
+    name: "Claude Sonnet 5.6 (max, default fallback)",
+    creator: "anthropic",
+    value: 52.1,
+    modelId: "claude-sonnet-5-6-max-with-fallback",
+  },
   {
     id: "claude-fable-5-2-high-frontiercode-20",
     name: "Claude Fable 5.2 (high, default fallback)",

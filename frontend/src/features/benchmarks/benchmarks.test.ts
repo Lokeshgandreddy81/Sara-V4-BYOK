@@ -571,14 +571,14 @@ test("Artificial Analysis evaluation snapshots preserve full published leaderboa
 });
 
 test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => {
-  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 15);
+  assert.equal(TERMINAL_BENCH_41_RESULTS.length, 17);
   assert.deepEqual(
     TERMINAL_BENCH_41_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
+      ["Claude Opus 5.6 (max, default fallback)", 73.0],
       ["Kimi K3.1 Pro", 68.2],
+      ["Claude Sonnet 5.6 (max, default fallback)", 67.9],
       ["GPT-6.3 Astra (xhigh)", 66.7],
-      ["GPT-6.3 Astra (max)", 66.2],
-      ["GPT-6.2 Astra (xhigh)", 66.2],
     ]
   );
 
@@ -590,14 +590,14 @@ test("Terminal-Bench 4.1 snapshot matches AA's latest published leaders", () => 
 });
 
 test("FrontierCode 2.0 snapshot includes AA's latest published leaders", () => {
-  assert.equal(FRONTIERCODE_20_RESULTS.length, 15);
+  assert.equal(FRONTIERCODE_20_RESULTS.length, 17);
   assert.deepEqual(
     FRONTIERCODE_20_RESULTS.slice(0, 4).map(({ name, value }) => [name, value]),
     [
+      ["Claude Opus 5.6 (max, default fallback)", 57.6],
+      ["Claude Sonnet 5.6 (max, default fallback)", 52.1],
       ["Claude Fable 5.2 (high, default fallback)", 49.1],
       ["GPT-6.2 Astra (xhigh)", 49.0],
-      ["Claude Fable 5.2 (max, default fallback)", 48.8],
-      ["GPT-6.3 Astra (max)", 48.4],
     ]
   );
 });
