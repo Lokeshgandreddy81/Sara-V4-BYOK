@@ -64,9 +64,16 @@ const BenchmarksPage = lazyWithRetry(() =>
     default: BenchmarksPage,
   }))
 );
+const loadChatPage = () => import("./features/chat/pages/ChatPage");
 const ChatPage = lazyWithRetry(() =>
-  import("./features/chat/pages/ChatPage").then(({ ChatPage }) => ({ default: ChatPage }))
+  loadChatPage().then(({ ChatPage }) => ({ default: ChatPage }))
 );
+// Opening /chat directly: fetch the chat chunk alongside the session and profile
+// checks instead of after them, so the route skeleton rarely has to show. A
+// failure here is ignored; the lazy route retries and recovers on its own.
+if (typeof window !== "undefined" && window.location.pathname.startsWith("/chat")) {
+  void loadChatPage().catch(() => undefined);
+}
 const ProjectsPage = lazyWithRetry(() =>
   import("./features/projects/pages/ProjectsPage").then(({ ProjectsPage }) => ({
     default: ProjectsPage,

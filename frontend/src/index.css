@@ -6357,3 +6357,144 @@ select:focus-visible,
 [data-color-scheme="dark"] [class*="rounded-t-[6px]"][class*="origin-bottom"] {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
+
+/* Seasonal snow on the empty chat home (Dec 1 – Jan 6). Colours follow the
+   scheme, with overrides where a theme's canvas needs a warmer or brighter
+   flake; imported custom themes fall back to their scheme's defaults. */
+:root {
+  --sara-snow-flake: #a3bde4;
+  --sara-snow-opacity: 0.85;
+  --sara-snow-density: 1;
+  --sara-snow-drift-fill: rgb(221 232 248 / 0.96);
+  --sara-snow-drift-grain: 0.6;
+}
+
+[data-color-scheme="dark"] {
+  --sara-snow-flake: #e6edf7;
+  --sara-snow-opacity: 0.55;
+  --sara-snow-drift-fill: rgb(214 226 244 / 0.13);
+  --sara-snow-drift-grain: 0.16;
+}
+
+[data-color-theme="tokyo-night-light"] {
+  --sara-snow-flake: #7f9bd0;
+  --sara-snow-drift-fill: rgb(244 247 252 / 0.92);
+}
+
+[data-color-theme="solarized-light"] {
+  --sara-snow-flake: #93add4;
+  --sara-snow-drift-fill: rgb(250 250 246 / 0.96);
+}
+
+[data-color-theme="light-high-contrast"] {
+  --sara-snow-flake: #5f84bd;
+  --sara-snow-opacity: 0.55;
+  --sara-snow-density: 0.6;
+}
+
+[data-color-theme="dark-high-contrast"] {
+  --sara-snow-flake: #ffffff;
+  --sara-snow-opacity: 0.42;
+  --sara-snow-density: 0.6;
+  --sara-snow-drift-fill: rgb(255 255 255 / 0.12);
+}
+
+[data-color-theme="red"] {
+  --sara-snow-flake: #ffe3dc;
+  --sara-snow-drift-fill: rgb(255 226 218 / 0.14);
+}
+
+[data-color-theme="kimbie-dark"] {
+  --sara-snow-flake: #f2e4cc;
+  --sara-snow-drift-fill: rgb(242 228 204 / 0.13);
+}
+
+[data-color-theme="solarized-dark"] {
+  --sara-snow-flake: #eee8d5;
+  --sara-snow-opacity: 0.5;
+  --sara-snow-drift-fill: rgb(238 232 213 / 0.13);
+}
+
+[data-color-theme="abyss"],
+[data-color-theme="tomorrow-night-blue"] {
+  --sara-snow-flake: #d6e6ff;
+  --sara-snow-drift-fill: rgb(214 230 255 / 0.15);
+}
+
+[data-color-theme="tokyo-night"],
+[data-color-theme="tokyo-night-storm"] {
+  --sara-snow-flake: #c0caf5;
+  --sara-snow-drift-fill: rgb(192 202 245 / 0.15);
+}
+
+[data-color-theme="monokai"],
+[data-color-theme="monokai-dimmed"] {
+  --sara-snow-flake: #f8f8f2;
+  --sara-snow-opacity: 0.5;
+}
+
+/* Soft mound on the composer's top edge: a solid fill shaped by overlapping
+   radial masks, with a fine frost grain on top. */
+.sara-snow-drift {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--sara-snow-drift-fill);
+  /* Every lobe fades out before the element's edges, so the mound has no
+     straight sides. */
+  -webkit-mask-image:
+    radial-gradient(46% 42% at 50% 100%, #000 55%, transparent 100%),
+    radial-gradient(12% 52% at 13% 100%, #000 30%, transparent 100%),
+    radial-gradient(15% 70% at 29% 100%, #000 34%, transparent 100%),
+    radial-gradient(13% 62% at 45% 100%, #000 32%, transparent 100%),
+    radial-gradient(17% 92% at 64% 100%, #000 36%, transparent 100%),
+    radial-gradient(12% 66% at 80% 100%, #000 30%, transparent 100%),
+    radial-gradient(9% 48% at 90% 100%, #000 26%, transparent 100%);
+  mask-image:
+    radial-gradient(46% 42% at 50% 100%, #000 55%, transparent 100%),
+    radial-gradient(12% 52% at 13% 100%, #000 30%, transparent 100%),
+    radial-gradient(15% 70% at 29% 100%, #000 34%, transparent 100%),
+    radial-gradient(13% 62% at 45% 100%, #000 32%, transparent 100%),
+    radial-gradient(17% 92% at 64% 100%, #000 36%, transparent 100%),
+    radial-gradient(12% 66% at 80% 100%, #000 30%, transparent 100%),
+    radial-gradient(9% 48% at 90% 100%, #000 26%, transparent 100%);
+  animation: sara-snow-drift-in 700ms ease-out 650ms both;
+}
+
+.sara-snow-drift::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--sara-snow-drift-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.71 0 0 0 0 0.89 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes sara-snow-drift-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sara-snow-drift {
+    animation: none;
+  }
+}
+
+/* Auth/profile boot loader: invisible for the first 400ms so quick loads never
+   flash it; the background stays, so there is nothing to flicker. */
+.sara-boot-loader > * {
+  animation: sara-boot-loader-in 220ms ease-out 400ms both;
+}
+
+@keyframes sara-boot-loader-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

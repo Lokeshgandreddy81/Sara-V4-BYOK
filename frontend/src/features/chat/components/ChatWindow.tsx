@@ -121,6 +121,12 @@ const LazyDiagramPreviewTools = React.lazy(() =>
     default: m.DiagramPreviewTools,
   }))
 );
+const LazySnowCanvas = React.lazy(() =>
+  import("../../../app/seasonal/SeasonalSnowLayer").then((m) => ({ default: m.SnowCanvas }))
+);
+const LazySnowDrift = React.lazy(() =>
+  import("../../../app/seasonal/SeasonalSnowLayer").then((m) => ({ default: m.SnowDrift }))
+);
 import {
   Archive,
   ArrowLeft,
@@ -142,6 +148,7 @@ import {
   RotateCcw,
   Search,
   Share2,
+  Snowflake,
   Undo2,
   X,
   ZoomIn,
@@ -159,6 +166,8 @@ import {
   useProviderKeys,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { SeasonalGreeting } from "../../../app/seasonal/SeasonalGreeting";
+import { useSeasonalEffects } from "../../../app/seasonal/useSeasonalEffects";
 import {
   clearFirstChatGreeting,
   greetingText,
@@ -616,6 +625,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   onOpenScheduledTasks,
 }) => {
   const { user } = useChatAuth();
+  const seasonal = useSeasonalEffects();
   const currentUserId = user?.uid ?? null;
   const currentUserIdRef = useRef<string | null>(currentUserId);
   currentUserIdRef.current = currentUserId;
@@ -6525,6 +6535,22 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   </div>
                 </>
               )}
+              {isEmptyChat && seasonal.inSeason && (
+                <button
+                  type="button"
+                  onClick={() => seasonal.setEnabled(!seasonal.enabled)}
+                  title={seasonal.enabled ? "Turn off snow" : "Turn on snow"}
+                  aria-label="Snow effect"
+                  aria-pressed={seasonal.enabled}
+                  data-testid="seasonal-snow-toggle"
+                  className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                >
+                  <Snowflake
+                    size={15}
+                    className={seasonal.enabled ? "opacity-100" : "opacity-50"}
+                  />
+                </button>
+              )}
               {/* Temporary Chat Toggle Button */}
               {isEmptyChat && (
                 <button
@@ -6568,6 +6594,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
           {isEmptyChat ? (
             <div className="chat-empty-main relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[var(--surface-base)] select-none animate-in fade-in duration-200">
+              {seasonal.enabled && (
+                <React.Suspense fallback={null}>
+                  <LazySnowCanvas />
+                </React.Suspense>
+              )}
               <div className="relative z-10 flex w-full max-w-[72.5rem] min-w-0 -translate-y-10 flex-col items-center px-2 sm:px-6">
                 {/* Hero Heading */}
                 {isTemporaryChat ? (
@@ -6594,34 +6625,41 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   </div>
                 ) : (
                   <div className="mb-5 text-center animate-landing-hero">
-                    <h1
-                      aria-label="SARA"
-                      className="m-0 flex w-full justify-center leading-none"
-                      data-testid="chat-home-wordmark"
-                    >
-                      <span className="relative block w-[clamp(16rem,30vw,23rem)]">
-                        <svg
-                          viewBox="0 0 1083 288"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 h-full w-full"
-                        >
-                          <path
-                            className="sara-home-wordmark-backing"
-                            d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
+                    <SeasonalGreeting enabled={seasonal.enabled} displayName={user?.displayName}>
+                      <h1
+                        aria-label="SARA"
+                        className="m-0 flex w-full justify-center leading-none"
+                        data-testid="chat-home-wordmark"
+                      >
+                        <span className="relative block w-[clamp(16rem,30vw,23rem)]">
+                          <svg
+                            viewBox="0 0 1083 288"
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 h-full w-full"
+                          >
+                            <path
+                              className="sara-home-wordmark-backing"
+                              d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
+                            />
+                          </svg>
+                          <img
+                            src="/logos/sara-wordmark.svg"
+                            alt=""
+                            className="sara-home-wordmark-img relative z-10 block h-auto w-full"
                           />
-                        </svg>
-                        <img
-                          src="/logos/sara-wordmark.svg"
-                          alt=""
-                          className="sara-home-wordmark-img relative z-10 block h-auto w-full"
-                        />
-                      </span>
-                    </h1>
+                        </span>
+                      </h1>
+                    </SeasonalGreeting>
                   </div>
                 )}
 
                 {/* Centered Input Box */}
-                <div className="w-full animate-landing-composer">
+                <div className="relative w-full animate-landing-composer">
+                  {seasonal.enabled && (
+                    <React.Suspense fallback={null}>
+                      <LazySnowDrift />
+                    </React.Suspense>
+                  )}
                   {activeConversationId && (
                     <ContextCompactionControls
                       temporary={isTemporaryChat}

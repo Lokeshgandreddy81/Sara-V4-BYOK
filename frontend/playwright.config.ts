@@ -37,6 +37,8 @@ export default defineConfig({
     "frontend/e2e/memory-usage-navigation.spec.ts",
     "frontend/e2e/widget-sandbox.spec.ts",
     "frontend/e2e/chat-chapters-integration.spec.ts",
+    "frontend/e2e/seasonal-snow.spec.ts",
+    "frontend/e2e/boot-loading.spec.ts",
   ],
   fullyParallel: false,
   workers: 1,
