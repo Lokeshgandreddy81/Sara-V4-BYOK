@@ -47,7 +47,13 @@ import {
   rehydratePersistedPhotos,
   saveChapterSession,
 } from "../services/chapterSessionStorage";
-import { getProviderChatRequestConfig } from "../../customize/publicApi";
+import {
+  askToSendUnredactedImages,
+  confirmUnredactedImages,
+  getProviderChatRequestConfig,
+  isUnredactedImagesConsentRequired,
+  UNREDACTED_IMAGES_DECLINED_MESSAGE,
+} from "../../customize/publicApi";
 import { AppContext } from "./appContextState";
 import type { AppContextType } from "./appContextState";
 export type { AppContextType } from "./appContextState";
@@ -170,6 +176,10 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     accountUserId: string | null
   ): Promise<RawReceiptFromModel[]> => {
     const providerConfig = getProviderChatRequestConfig(receiptModel, accountUserId);
+    const headers = new Headers(providerConfig.headers);
+    if (!confirmUnredactedImages(headers, batch.length)) {
+      throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
+    }
     const photosForRequest = await Promise.all(
       batch.map(async (photo) => {
         const mimeType = photo.mimeType || "image/jpeg";
@@ -207,7 +217,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
 
     const requestInit: RequestInit = {
       method: "POST",
-      headers: providerConfig.headers,
+      headers,
       body: JSON.stringify(payload),
     };
     const idToken = await getSupabaseAccessToken();
@@ -226,10 +236,11 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     return Array.isArray(data.receipts) ? data.receipts : [];
   };
 
-  const requestParsePdf = async (
+  const requestParsePdfOnce = async (
     photo: UploadedPhoto,
-    accountUserId: string | null
-  ): Promise<ParsedPdfResult> => {
+    accountUserId: string | null,
+    headers: Headers
+  ): Promise<Response> => {
     const providerConfig = getProviderChatRequestConfig(receiptModel, accountUserId);
     const pdfBlob =
       photo.file || (photo.base64Data ? base64ToBlob(photo.base64Data, "application/pdf") : null);
@@ -264,19 +275,44 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
           ...providerConfig.customModelFields,
         };
 
+    new Headers(providerConfig.headers).forEach((value, name) => {
+      if (!headers.has(name)) headers.set(name, value);
+    });
     const requestInit: RequestInit = {
       method: "POST",
-      headers: providerConfig.headers,
+      headers,
       body: JSON.stringify(payload),
     };
     const idToken = await getSupabaseAccessToken();
     if (idToken && !accountUserId) {
       throw new Error("The signed-in account changed. Retry this PDF.");
     }
-    const response =
-      idToken && accountUserId
-        ? await authenticatedChatFetch("/api/parse-pdf-chapters", requestInit, accountUserId)
-        : await fetch("/api/parse-pdf-chapters", requestInit);
+    return idToken && accountUserId
+      ? authenticatedChatFetch("/api/parse-pdf-chapters", requestInit, accountUserId)
+      : fetch("/api/parse-pdf-chapters", requestInit);
+  };
+
+  const requestParsePdf = async (
+    photo: UploadedPhoto,
+    accountUserId: string | null
+  ): Promise<ParsedPdfResult> => {
+    let response = await requestParsePdfOnce(photo, accountUserId, new Headers());
+    // A scanned PDF is read as page images, which can't be redacted: ask, then send it again
+    // (the server discards each upload once it answers, so the retry uploads afresh).
+    if (response.status === 409) {
+      const errorData = await response
+        .clone()
+        .json()
+        .catch(() => ({}));
+      if (isUnredactedImagesConsentRequired(errorData)) {
+        const headers = new Headers();
+        // The server says redaction is on, whatever this device's copy says, so always ask.
+        if (!askToSendUnredactedImages(headers, "the scanned pages of this PDF")) {
+          throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
+        }
+        response = await requestParsePdfOnce(photo, accountUserId, headers);
+      }
+    }
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));

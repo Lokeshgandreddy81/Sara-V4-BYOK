@@ -9,6 +9,7 @@ import {
 import { ChatAuthContext, type ChatIdentity } from "./chatAuthState";
 import { chatRunStore, chatConversationStore, chatRunUiStore } from "../../features/chat/publicApi";
 import { endChatSession } from "./chatSignOut";
+import { syncPiiRedactionFromAccount } from "../../features/customize/publicApi";
 
 // A development-only identity for UI audits. Vite replaces DEV with false in
 // production builds, so this path cannot be enabled by production env values.
@@ -52,6 +53,19 @@ export const ChatAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     chatRunStore.setIdentity(userId);
     chatConversationStore.setIdentity(userId);
     chatRunUiStore.setIdentity(userId);
+  }, [user?.uid]);
+
+  // The redaction setting lives on the account and can change on another device: bring this
+  // device's copy up to date on sign-in and whenever the tab comes back into view.
+  useEffect(() => {
+    const userId = user?.uid;
+    if (!userId || isMockAuthEnabled) return;
+    void syncPiiRedactionFromAccount(userId);
+    const resync = () => {
+      if (document.visibilityState === "visible") void syncPiiRedactionFromAccount(userId);
+    };
+    document.addEventListener("visibilitychange", resync);
+    return () => document.removeEventListener("visibilitychange", resync);
   }, [user?.uid]);
 
   useEffect(() => {

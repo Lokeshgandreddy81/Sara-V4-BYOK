@@ -1,7 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import type { ComparisonTablePayload } from "@charan-interiors/contracts";
 import { ChevronDown, Trash2, Files, FileText, X, Edit2, Check, Plus } from "lucide-react";
-import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
+import {
+  confirmUnredactedImages,
+  getKeyForModel,
+  getProviderChatRequestConfig,
+  UNREDACTED_IMAGES_DECLINED_MESSAGE,
+} from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
   authenticatedChatFetch,
@@ -227,6 +232,10 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     try {
       const providerConfig = getProviderChatRequestConfig(model, user?.uid ?? null);
       const imageAttachments = chatImageAttachments([...attachments, ...(project.files || [])]);
+      const headers = new Headers(providerConfig.headers);
+      if (!confirmUnredactedImages(headers, imageAttachments)) {
+        throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
+      }
       const requestBody = JSON.stringify({
         messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
         ...(imageAttachments.length > 0 ? { images: imageAttachments } : {}),
@@ -244,7 +253,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
       });
       const requestInit = {
         method: "POST",
-        headers: providerConfig.headers,
+        headers,
         body: requestBody,
         signal: controller.signal,
       };

@@ -38,6 +38,7 @@ import { privacyRouter } from "./platform/privacy/privacy.routes.js";
 import { seedBuiltinSkills } from "./domains/skills/application/seedBuiltinSkills.js";
 import { uploadRouter } from "./platform/storage/upload.routes.js";
 import { asyncHandler } from "./platform/http/middleware/asyncHandler.js";
+import { providerPiiScope } from "./composition/providerPiiScope.js";
 import { assertSafeEnvironment } from "./platform/auth/identity.js";
 import { assertProductionConfig } from "./platform/config/startupCheck.js";
 import {
@@ -130,6 +131,8 @@ export function createApp(): Express {
       next();
     })
   );
+  // After auth (the placeholder key is per user) and before every route that can call a provider.
+  app.use("/api", asyncHandler(providerPiiScope));
   app.use("/api", uploadRouter);
   app.use("/api", analyticsRouter);
   app.use("/api", pdfRouter);

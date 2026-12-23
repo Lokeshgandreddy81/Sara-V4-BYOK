@@ -47,6 +47,8 @@ export interface AppendAuditLogInput {
 
 export interface PrivacyLedgerBackend {
   listConsents(userId: string): Promise<UserConsentRecord[]>;
+  /** The latest status recorded for one purpose, or null if none was ever recorded. */
+  latestConsentStatus(userId: string, purpose: string): Promise<ConsentStatus | null>;
   recordConsent(input: RecordConsentInput): Promise<UserConsentRecord>;
   listAuditLogs(userId: string, limit?: number): Promise<PrivacyAuditLogEntry[]>;
   appendAuditLog(input: AppendAuditLogInput): Promise<PrivacyAuditLogEntry>;
@@ -70,6 +72,15 @@ export class InMemoryPrivacyLedgerBackend implements PrivacyLedgerBackend {
     return Array.from(latestByPurpose.values()).sort((a, b) =>
       a.purpose.localeCompare(b.purpose)
     );
+  }
+
+  async latestConsentStatus(userId: string, purpose: string): Promise<ConsentStatus | null> {
+    let latest: UserConsentRecord | null = null;
+    for (const record of this.consents) {
+      if (record.userId !== userId || record.purpose !== purpose) continue;
+      if (!latest || record.grantedAt >= latest.grantedAt) latest = record;
+    }
+    return latest?.status ?? null;
   }
 
   async recordConsent(input: RecordConsentInput): Promise<UserConsentRecord> {
@@ -167,6 +178,19 @@ class PostgresPrivacyLedgerBackend implements PrivacyLedgerBackend {
       withdrawnAt: row.withdrawn_at !== null ? Number(row.withdrawn_at) : null,
       metadata: row.metadata_json ?? {},
     }));
+  }
+
+  async latestConsentStatus(userId: string, purpose: string): Promise<ConsentStatus | null> {
+    // Served by idx_user_consent_records_user_purpose (user_id, purpose, granted_at DESC).
+    const result = await queryPostgres<{ status: ConsentStatus }>(
+      `SELECT status
+       FROM public.user_consent_records
+       WHERE user_id = $1 AND purpose = $2
+       ORDER BY granted_at DESC
+       LIMIT 1`,
+      [userId, purpose]
+    );
+    return result.rows[0]?.status ?? null;
   }
 
   async recordConsent(input: RecordConsentInput): Promise<UserConsentRecord> {

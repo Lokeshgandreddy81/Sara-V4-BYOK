@@ -56,7 +56,10 @@ import {
   type TeamPreset,
 } from "@charan-interiors/contracts";
 import {
+  confirmUnredactedImages,
   getProviderChatRequestConfig,
+  shouldCheckAccountBeforeSendingImages,
+  syncPiiRedactionFromAccount,
   useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
@@ -1903,7 +1906,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
   };
 
-  const handleSubmit = () => {
+  const checkingAccountRef = useRef(false);
+  const submitAfterAccountCheckRef = useRef<() => void>(() => undefined);
+  const handleSubmit = (options: { accountChecked?: boolean } = {}) => {
+    if (checkingAccountRef.current) return;
     const queueing = isThinking && Boolean(onQueueMessage);
     if (
       !draftBelongsToCurrentIdentity ||
@@ -2044,6 +2050,29 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         ? "High"
         : selectedEffort
       : undefined;
+    // Ask here, while the composer still holds the images: declining keeps the text and the
+    // attachments. Images approved now are not asked about again when the request is sent.
+    const imagesToSend = localModelConfig?.enabled
+      ? []
+      : attachments.filter((a) => Boolean(a.base64Data));
+    if (
+      !options.accountChecked &&
+      userId &&
+      shouldCheckAccountBeforeSendingImages(imagesToSend.length)
+    ) {
+      // This device's copy says off, but redaction may have been turned on on another device:
+      // check the account first, then submit again with whatever the composer holds by then.
+      checkingAccountRef.current = true;
+      void syncPiiRedactionFromAccount(userId).finally(() => {
+        checkingAccountRef.current = false;
+        submitAfterAccountCheckRef.current();
+      });
+      return;
+    }
+    if (!confirmUnredactedImages(new Headers(), imagesToSend)) {
+      setFileError("Not sent: PII redaction is on, and images can't be redacted.");
+      return;
+    }
     const submit = queueing ? onQueueMessage! : onSendMessage;
     const didSend = submit(
       submissionText || fallbackText,
@@ -2077,6 +2106,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       textareaRef.current.style.height = "auto";
     }
   };
+  useEffect(() => {
+    submitAfterAccountCheckRef.current = () => handleSubmit({ accountChecked: true });
+  });
 
   const handleRemoveAttachment = (fileId: string) => {
     if (
@@ -4231,7 +4263,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   {onQueueMessage && (
                     <button
                       type="button"
-                      onClick={handleSubmit}
+                      onClick={() => handleSubmit()}
                       disabled={
                         isQueueFull ||
                         isSendDisabled ||
@@ -4300,7 +4332,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={handleSubmit}
+                  onClick={() => handleSubmit()}
                   disabled={
                     isSendDisabled ||
                     visibleIsReadingFiles ||

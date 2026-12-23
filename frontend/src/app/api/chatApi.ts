@@ -27,6 +27,13 @@ import {
   type SubagentPatchVerificationRecord,
 } from "@charan-interiors/contracts";
 import { getSupabaseAccessToken } from "../integrations/supabaseAuth";
+import {
+  applyPiiRedactionHeader,
+  askToSendUnredactedImages,
+  isUnredactedImagesConsentRequired,
+  rememberPiiRedactionOn,
+  UNREDACTED_IMAGES_CONSENT_HEADER,
+} from "../../features/customize/publicApi";
 import { consumeAiSdkUiMessageStream } from "./aiSdkUiMessageStream";
 import { createSseChunkReader, createSseFrameScanner, type SseFrame } from "./sseStreamScanner";
 
@@ -505,7 +512,53 @@ export async function authenticatedChatFetch(
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${token}`);
   if (expectedUserId) headers.set("X-Expected-User-Id", expectedUserId);
-  return fetcher(input, { ...init, headers });
+  // Every signed-in request carries the redaction choice, so uploads, indexing and every chat
+  // surface are redacted server-side, not only the main composer.
+  applyPiiRedactionHeader(headers);
+  const response = await fetcher(input, { ...init, headers });
+  return await resendWithImagesConsent(response, input, init, headers, fetcher);
+}
+
+function isResendableBody(body: RequestInit["body"]): boolean {
+  return (
+    body === undefined ||
+    body === null ||
+    typeof body === "string" ||
+    body instanceof FormData ||
+    body instanceof Blob ||
+    body instanceof URLSearchParams
+  );
+}
+
+/**
+ * Redaction can be on for the account while this device's copy still says off (changed on another
+ * device), so the server, not the composer, is the one to report images it won't send unasked. It
+ * answers before doing any work, so the same request is asked about and sent again; declining
+ * returns the server's answer for the caller to show.
+ */
+async function resendWithImagesConsent(
+  response: Response,
+  input: RequestInfo | URL,
+  init: RequestInit,
+  headers: Headers,
+  fetcher: typeof fetch
+): Promise<Response> {
+  if (
+    response.status !== 409 ||
+    headers.has(UNREDACTED_IMAGES_CONSENT_HEADER) ||
+    !isResendableBody(init.body)
+  ) {
+    return response;
+  }
+  const answer = (await response
+    .clone()
+    .json()
+    .catch(() => null)) as { resendable?: unknown } | null;
+  if (!isUnredactedImagesConsentRequired(answer) || answer?.resendable !== true) return response;
+  rememberPiiRedactionOn();
+  const consented = new Headers(headers);
+  if (!askToSendUnredactedImages(consented, "the images in this message")) return response;
+  return fetcher(input, { ...init, headers: consented });
 }
 
 export async function cancelSubagent(

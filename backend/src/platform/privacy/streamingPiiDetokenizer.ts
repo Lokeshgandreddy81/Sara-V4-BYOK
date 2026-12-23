@@ -1,11 +1,14 @@
 /**
  * Reversible Streaming PII Vault & 36-Char Sliding-Window SSE Detokenizer (P1-1).
  *
- * Replaces Indian & global PII (Aadhaar, PAN, Email, Phone, Luhn-valid Cards) with
- * deterministic ephemeral placeholders (`⟦SARA_PII:PAN_1⟧`) strictly in request-scoped RAM,
- * then restores raw values on the wire back to the browser even if placeholders are split
- * across arbitrary SSE chunk boundaries. Raw PII is never written to Postgres, OTel, or Sentry.
+ * Replaces Indian & global PII (Aadhaar, PAN, Email, Phone, Luhn-valid Cards) with keyed
+ * placeholders (`⟦SARA_PII:PAN_dpjmakblhocn⟧`) held in request-scoped RAM, then restores raw
+ * values even when a placeholder is split across stream chunks. The placeholder is an HMAC of
+ * the value under `placeholderKey`, so with a per-user key the same value gets the same
+ * placeholder on every request (stable prompts, prompt-cache hits) while the provider cannot
+ * reverse it. The value-to-placeholder map is never written to Postgres, OTel, or Sentry.
  */
+import { createHmac, randomBytes } from "node:crypto";
 
 export const PII_TOKEN_OPEN = "⟦SARA_PII:";
 export const PII_TOKEN_CLOSE = "⟧";
@@ -50,25 +53,45 @@ export interface StreamingPiiDetokenizer {
 export interface EphemeralPiiVault {
   tokenize: (text: string) => string;
   detokenizeComplete: (text: string) => string;
+  /** Restores raw values in every string of a JSON-like value (tool inputs, SSE event payloads). */
+  detokenizeDeep: <T>(value: T) => T;
   createStreamingDetokenizer: () => StreamingPiiDetokenizer;
   size: () => number;
   clear: () => void;
 }
 
-export function createEphemeralPiiVault(): EphemeralPiiVault {
+const PLACEHOLDER_DIGEST_CHARS = [12, 16] as const;
+
+export interface EphemeralPiiVaultOptions {
+  /** Keys placeholders; the same key gives the same placeholder for a value. Random if omitted. */
+  placeholderKey?: Uint8Array | undefined;
+}
+
+export function createEphemeralPiiVault(options: EphemeralPiiVaultOptions = {}): EphemeralPiiVault {
+  const placeholderKey = options.placeholderKey ?? randomBytes(32);
   const rawToToken = new Map<string, string>();
   const tokenToRaw = new Map<string, string>();
-  const counters = new Map<string, number>();
 
   const getOrCreateToken = (kind: string, raw: string): string => {
     const existing = rawToToken.get(raw);
     if (existing) return existing;
-    const nextCount = (counters.get(kind) ?? 0) + 1;
-    counters.set(kind, nextCount);
-    const token = `${PII_TOKEN_OPEN}${kind}_${nextCount}${PII_TOKEN_CLOSE}`;
-    rawToToken.set(raw, token);
-    tokenToRaw.set(token, raw);
-    return token;
+    // Letters a-p only (one per hex digit): no digit run inside a placeholder can ever match the
+    // phone, Aadhaar or card rules when text is tokenized again.
+    const digest = createHmac("sha256", placeholderKey)
+      .update(`${kind}:${raw}`)
+      .digest("hex")
+      .replace(/[0-9a-f]/g, (hex) => String.fromCharCode(97 + parseInt(hex, 16)));
+    // A longer digest resolves the (vanishingly rare) case of two values sharing a short one.
+    for (const length of PLACEHOLDER_DIGEST_CHARS) {
+      const token = `${PII_TOKEN_OPEN}${kind}_${digest.slice(0, length)}${PII_TOKEN_CLOSE}`;
+      const owner = tokenToRaw.get(token);
+      if (owner === undefined || owner === raw) {
+        rawToToken.set(raw, token);
+        tokenToRaw.set(token, raw);
+        return token;
+      }
+    }
+    throw new Error("PII placeholder collision could not be resolved.");
   };
 
   const tokenize = (text: string): string => {
@@ -86,8 +109,24 @@ export function createEphemeralPiiVault(): EphemeralPiiVault {
 
   const replaceTokensInString = (input: string): string => {
     if (tokenToRaw.size === 0 || !input.includes(PII_TOKEN_OPEN)) return input;
-    return input.replace(/⟦SARA_PII:[A-Z]+_\d+⟧/g, (token) => tokenToRaw.get(token) ?? token);
+    return input.replace(/⟦SARA_PII:[A-Z]+_[a-p]+⟧/g, (token) => tokenToRaw.get(token) ?? token);
   };
+
+  const detokenizeValue = (value: unknown): unknown => {
+    if (typeof value === "string") return replaceTokensInString(value);
+    if (Array.isArray(value)) return value.map(detokenizeValue);
+    if (value !== null && typeof value === "object") {
+      const proto = Object.getPrototypeOf(value);
+      if (proto !== Object.prototype && proto !== null) return value;
+      const out: Record<string, unknown> = {};
+      for (const [key, entry] of Object.entries(value)) out[key] = detokenizeValue(entry);
+      return out;
+    }
+    return value;
+  };
+
+  const detokenizeDeep = <T>(value: T): T =>
+    tokenToRaw.size === 0 ? value : (detokenizeValue(value) as T);
 
   const createStreamingDetokenizer = (): StreamingPiiDetokenizer => {
     let carry = "";
@@ -128,12 +167,12 @@ export function createEphemeralPiiVault(): EphemeralPiiVault {
   return {
     tokenize,
     detokenizeComplete: replaceTokensInString,
+    detokenizeDeep,
     createStreamingDetokenizer,
     size: () => tokenToRaw.size,
     clear: () => {
       rawToToken.clear();
       tokenToRaw.clear();
-      counters.clear();
     },
   };
 }

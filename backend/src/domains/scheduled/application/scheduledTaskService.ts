@@ -32,9 +32,11 @@ import {
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
 import { AppError } from "../../../platform/errors/errors.js";
+import { runInAccountPiiScope } from "../../../platform/privacy/accountPiiRedaction.js";
 import {
   ScheduledTaskRepository,
   type ClaimedScheduledRun,
+  type ScheduledTaskForExecution,
 } from "../repositories/scheduledTaskRepository.js";
 
 type ChatGenerator = typeof processChat;
@@ -272,6 +274,15 @@ export class ScheduledTaskService {
       }
       return;
     }
+    // No request is in flight here, so the account's saved privacy setting decides redaction.
+    await runInAccountPiiScope(task.userId, () => this.executeTask(run, task, maxDurationMs));
+  }
+
+  private async executeTask(
+    run: ClaimedScheduledRun,
+    task: ScheduledTaskForExecution,
+    maxDurationMs: number
+  ): Promise<void> {
     const timeoutSignal = AbortSignal.timeout(maxDurationMs);
 
     try {

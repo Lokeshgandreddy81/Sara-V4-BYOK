@@ -18,5 +18,17 @@ export { ConnectorCard, CONNECTOR_CARD_RETURN_KEY } from "./components/Connector
 export {
   loadPrivacyPreferences,
   savePrivacyPreferences,
+  applyPiiRedactionHeader,
+  askToSendUnredactedImages,
+  rememberPiiRedactionOn,
+  shouldCheckAccountBeforeSendingImages,
+  UNREDACTED_IMAGES_CONSENT_HEADER,
+  confirmUnredactedImages,
+  isUnredactedImagesConsentRequired,
+  UNREDACTED_IMAGES_DECLINED_MESSAGE,
   type PrivacyPreferences,
 } from "./services/privacyPreferences";
+export {
+  saveAccountPiiRedaction,
+  syncPiiRedactionFromAccount,
+} from "./services/privacyAccountSync";

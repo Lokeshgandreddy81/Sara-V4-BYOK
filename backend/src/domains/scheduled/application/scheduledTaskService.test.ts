@@ -935,3 +935,59 @@ test("ScheduledTaskService executes bound custom workflow without requiring a pr
     await wfRepo.delete("user-w9-sched", wf.id);
   }
 });
+
+test("scheduled runs follow the account's PII redaction setting, since no browser request is in flight", async () => {
+  process.env["BYOK_ENCRYPTION_KEY"] ??= Buffer.alloc(32, 3).toString("base64");
+  const { openChatDatabase } = await import("../../../platform/database/chatDatabase.js");
+  const { ScheduledTaskRepository } = await import("../repositories/scheduledTaskRepository.js");
+  const { getPrivacyLedger } = await import("../../../platform/privacy/privacyLedgerRepository.js");
+  const { PII_REDACTION_PURPOSE } =
+    await import("../../../platform/privacy/accountPiiRedaction.js");
+  const { activeProviderPiiVault } =
+    await import("../../../platform/privacy/providerPiiBoundary.js");
+  const userId = "user-scheduled-redaction";
+  const db = openChatDatabase(":memory:");
+  try {
+    const seen: Array<string | null> = [];
+    const service = new ScheduledTaskService(
+      new ScheduledTaskRepository(db),
+      {} as unknown as ConversationRepositoryDouble,
+      (async () => {
+        seen.push(activeProviderPiiVault()?.tokenize("priya@example.in") ?? null);
+        return { content: "ok", modelUsed: "deepseek-chat", providerUsed: "deepseek" };
+      }) as unknown as GeneratorDouble,
+      (async () => ({ apiKey: "sk-deepseek-user-key" })) as unknown as CredentialLoaderDouble
+    );
+    const created = await service.create(userId, {
+      title: "Digest",
+      prompt: "Summarize",
+      icon: "⏱️",
+      frequency: "daily",
+      time: "09:00",
+      timezone: "UTC",
+      isActive: true,
+      model: "custom-model",
+      customModel: "deepseek-chat",
+      customProvider: "deepseek",
+      effort: "Medium",
+      notifications: "Failed runs only",
+      startInNewChat: false,
+    });
+
+    await service.runNow(userId, created.id);
+    assert.equal(await service.executeNext(), true);
+    await getPrivacyLedger().recordConsent({
+      userId,
+      purpose: PII_REDACTION_PURPOSE,
+      policyVersion: "test",
+      status: "granted",
+    });
+    await service.runNow(userId, created.id);
+    assert.equal(await service.executeNext(), true);
+
+    assert.equal(seen[0], null, "setting off: the run is not redacted");
+    assert.match(String(seen[1]), /^⟦SARA_PII:EMAIL_[a-p]+⟧$/, "setting on: the run is redacted");
+  } finally {
+    db.close();
+  }
+});

@@ -12,7 +12,11 @@ import {
   Files,
   FolderOpen,
 } from "lucide-react";
-import { getProviderChatRequestConfig } from "../../../customize/publicApi";
+import {
+  confirmUnredactedImages,
+  getProviderChatRequestConfig,
+  UNREDACTED_IMAGES_DECLINED_MESSAGE,
+} from "../../../customize/publicApi";
 import { useChatAuth } from "../../../../app/auth/useChatAuth";
 import {
   authenticatedChatFetch,
@@ -583,9 +587,13 @@ export const ProjectsScreen: React.FC<{
         ...attachments,
         ...(targetProject.files || []),
       ]);
+      const headers = new Headers(providerConfig.headers);
+      if (!confirmUnredactedImages(headers, imageAttachments)) {
+        throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
+      }
       const requestInit = {
         method: "POST",
-        headers: providerConfig.headers,
+        headers,
         signal: controller.signal,
         body: JSON.stringify({
           messages: [{ role: "user", content: initialPrompt }],

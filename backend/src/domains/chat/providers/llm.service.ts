@@ -17,6 +17,12 @@ import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.
 import { AppError } from "../../../platform/errors/errors.js";
 import { logEvent, redactSecretsString } from "../../../platform/observability/logger.js";
 import { startGenAiSpan } from "../../../platform/observability/genAiTracer.js";
+import {
+  activeProviderPiiVault,
+  restoreProviderJsonResponse,
+  tokenizeProviderRequest,
+  unredactedImagesAllowed,
+} from "../../../platform/privacy/providerPiiBoundary.js";
 import { planAnthropicCacheBreakpoints } from "./promptCachePlanner.js";
 
 export interface LlmGenerateParams {
@@ -574,7 +580,27 @@ export function resolveGeminiThinkingLevel(
       : ThinkingLevel.HIGH;
 }
 
+/**
+ * Streams a chat completion. Under a provider PII vault, placeholders the model writes are restored
+ * before `onDelta` sees them, even when one is split across deltas.
+ */
 export async function generateMultiProviderChatStream(
+  params: LlmGenerateParams,
+  onDelta: (delta: string) => void
+): Promise<LlmGenerateResult> {
+  const vault = activeProviderPiiVault();
+  if (!vault) return streamMultiProviderChat(params, onDelta);
+  const detokenizer = vault.createStreamingDetokenizer();
+  const result = await streamMultiProviderChat(params, (delta) => {
+    const restored = detokenizer.push(delta);
+    if (restored) onDelta(restored);
+  });
+  const tail = detokenizer.flush();
+  if (tail) onDelta(tail);
+  return { ...result, text: vault.detokenizeComplete(result.text) };
+}
+
+async function streamMultiProviderChat(
   params: LlmGenerateParams,
   onDelta: (delta: string) => void
 ): Promise<LlmGenerateResult> {
@@ -1272,10 +1298,31 @@ function localHttpTestOptInEnabled(requested: boolean): boolean {
   return requested && process.env["NODE_ENV"] !== "production";
 }
 
+/**
+ * The one way Sara calls a model provider. With a provider PII vault in scope, the request body is
+ * tokenized here and a JSON response restored, so no caller can send real values by accident.
+ */
 export async function fetchProvider(
   url: string,
   init: RequestInit,
   allowLocalHttpForTests = false
+): Promise<Response> {
+  const vault = activeProviderPiiVault();
+  if (!vault) return fetchProviderWithRetry(url, init, allowLocalHttpForTests);
+  const response = await fetchProviderWithRetry(
+    url,
+    await tokenizeProviderRequest(init, vault, {
+      allowUnredactedImages: unredactedImagesAllowed(),
+    }),
+    allowLocalHttpForTests
+  );
+  return restoreProviderJsonResponse(response, vault);
+}
+
+async function fetchProviderWithRetry(
+  url: string,
+  init: RequestInit,
+  allowLocalHttpForTests: boolean
 ): Promise<Response> {
   const canReplayBody = init.body == null || typeof init.body === "string";
   let response: Response;
@@ -2173,6 +2220,14 @@ function requireProviderText(text: string | undefined, provider: ProviderId): st
  * Unified Multi-Provider Generation Dispatcher
  */
 export async function generateMultiProviderChat(
+  params: LlmGenerateParams
+): Promise<LlmGenerateResult> {
+  const result = await generateMultiProviderChatUnrestored(params);
+  const vault = activeProviderPiiVault();
+  return vault ? { ...result, text: vault.detokenizeComplete(result.text) } : result;
+}
+
+async function generateMultiProviderChatUnrestored(
   params: LlmGenerateParams
 ): Promise<LlmGenerateResult> {
   const { provider, upstreamModelId, apiKey, baseUrl } = resolveProviderCredentials(

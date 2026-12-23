@@ -1,10 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
-import { isPiiRedactionHeaderEnabled } from "../../../platform/privacy/chatPiiMiddleware.js";
-import {
-  createEphemeralPiiVault,
-  type EphemeralPiiVault,
-} from "../../../platform/privacy/streamingPiiDetokenizer.js";
+import { activeProviderPiiVault } from "../../../platform/privacy/providerPiiBoundary.js";
 import {
   defaultSpendCircuitBreaker,
   estimateStepCostPaise,
@@ -838,6 +834,25 @@ export function endSseResponse(
   res.end();
 }
 
+/** Logs that values were redacted for this turn: the count only, never the values. */
+function recordPiiRedaction(req: Request, totalRedacted: number): void {
+  logEvent("INFO /api/chat/stream pre_byok_pii_redacted", {
+    requestId: req.id,
+    totalRedacted,
+    reversible: true,
+  });
+  if (!req.principal?.uid) return;
+  void getPrivacyLedger()
+    .appendAuditLog({
+      userId: req.principal.uid,
+      action: "pre_byok_pii_redacted",
+      resourceType: "chat_stream",
+      requestId: req.id ?? null,
+      metadata: { totalRedacted, reversible: true },
+    })
+    .catch(() => {});
+}
+
 export async function handleChatStream(
   req: Request,
   res: Response,
@@ -846,59 +861,9 @@ export async function handleChatStream(
   const startTime = Date.now();
   const identity = getRequestIdentity(req);
   let payload = req.body as ChatRequest;
-  let piiVault: EphemeralPiiVault | null = null;
-  if (isPiiRedactionHeaderEnabled(readHeaderValue(req, "x-sara-redact-pii"))) {
-    piiVault = createEphemeralPiiVault();
-    if (Array.isArray(payload.messages) && payload.messages.length > 0) {
-      const vault = piiVault;
-      payload = {
-        ...payload,
-        messages: payload.messages.map((msg) =>
-          typeof msg.content === "string"
-            ? { ...msg, content: vault.tokenize(msg.content) }
-            : msg
-        ),
-      };
-    }
-    if (payload.context?.projectFiles && payload.context.projectFiles.length > 0) {
-      const vault = piiVault;
-      payload = {
-        ...payload,
-        context: {
-          ...payload.context,
-          projectFiles: payload.context.projectFiles.map((file) =>
-            typeof file === "string"
-              ? vault.tokenize(file)
-              : typeof file.content === "string"
-                ? { ...file, content: vault.tokenize(file.content) }
-                : file
-          ),
-        },
-      };
-    }
-    if (piiVault.size() > 0) {
-      res.setHeader("X-Sara-Pii-Redacted-Count", String(piiVault.size()));
-      logEvent("INFO /api/chat/stream pre_byok_pii_redacted", {
-        requestId: req.id,
-        totalRedacted: piiVault.size(),
-        reversible: true,
-      });
-      if (req.principal?.uid) {
-        void getPrivacyLedger()
-          .appendAuditLog({
-            userId: req.principal.uid,
-            action: "pre_byok_pii_redacted",
-            resourceType: "chat_stream",
-            requestId: req.id ?? null,
-            metadata: {
-              totalRedacted: piiVault.size(),
-              reversible: true,
-            },
-          })
-          .catch(() => {});
-      }
-    }
-  }
+  // Set by providerPiiScope when the user turned on "Redact PII before provider": every provider
+  // call this turn makes is tokenized on the way out and restored on the way back.
+  const piiVault = activeProviderPiiVault() ?? null;
   const modelId = payload.model;
   if (payload.images?.length && !modelSupportsInput(modelId, "image")) {
     res.status(400).json({
@@ -1177,7 +1142,9 @@ export async function handleChatStream(
       return;
     }
     flushPendingTokens();
-    writeSseEvent(event, data);
+    // Model clients already restore placeholders; this is the backstop for anything that reaches
+    // the browser by another path (tokens use the streaming detokenizer for the same reason).
+    writeSseEvent(event, piiVault ? piiVault.detokenizeDeep(data) : data);
   };
 
   try {
@@ -1377,6 +1344,7 @@ export async function handleChatStream(
       lastEventSeq: lastRecordedSeq,
     });
   } finally {
+    if (piiVault && piiVault.size() > 0) recordPiiRedaction(req, piiVault.size());
     piiVault?.clear();
     flushPendingTokens();
     replayStream?.finish();

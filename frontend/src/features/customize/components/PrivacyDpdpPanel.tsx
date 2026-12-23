@@ -14,11 +14,13 @@ import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import {
   DPDP_POLICY_VERSION,
   loadPrivacyPreferences,
+  PII_REDACTION_PURPOSE,
   setPiiRedactionEnabled,
   updateDpdpConsent,
   type DpdpConsentPurposes,
   type PrivacyPreferences,
 } from "../services/privacyPreferences";
+import { saveAccountPiiRedaction } from "../services/privacyAccountSync";
 
 export interface PrivacyDpdpPanelProps {
   userId?: string | null;
@@ -89,13 +91,19 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           }>;
         };
         if (cancelled || !Array.isArray(data.consents)) return;
-        if (data.consents.length > 0) {
-          const byPurpose = new Map(data.consents.map((item) => [item.purpose, item]));
+        const redaction = data.consents.find((item) => item.purpose === PII_REDACTION_PURPOSE);
+        if (redaction) {
+          setPrefs((prev) => setPiiRedactionEnabled(prev, redaction.status === "granted"));
+        }
+        // The redaction setting is stored in the same ledger but is not a DPDP processing consent.
+        const consents = data.consents.filter((item) => item.purpose !== PII_REDACTION_PURPOSE);
+        if (consents.length > 0) {
+          const byPurpose = new Map(consents.map((item) => [item.purpose, item]));
           if (byPurpose.get("age_18_plus_attestation")?.status === "granted") {
             setAgeStatus("verified");
           }
-          const latestTs = Math.max(...data.consents.map((item) => item.grantedAt || 0));
-          const anyGranted = data.consents.some((item) => item.status === "granted");
+          const latestTs = Math.max(...consents.map((item) => item.grantedAt || 0));
+          const anyGranted = consents.some((item) => item.status === "granted");
           setPrefs((prev) =>
             updateDpdpConsent(prev, {
               granted: anyGranted,
@@ -162,9 +170,16 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   };
 
   const handleToggleRedaction = () => {
-    setPrefs((prev) =>
-      setPiiRedactionEnabled(prev, !prev.redactPiiBeforeProvider)
-    );
+    const enabled = !prefs.redactPiiBeforeProvider;
+    setPrefs((prev) => setPiiRedactionEnabled(prev, enabled));
+    if (!userId) return;
+    void saveAccountPiiRedaction(userId, enabled).then((saved) => {
+      setActionMessage(
+        saved
+          ? null
+          : "Couldn't save this to your account, so it applies on this device only. Try again."
+      );
+    });
   };
 
   const handleTogglePurpose = (key: keyof DpdpConsentPurposes) => {
@@ -356,7 +371,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
                 Pre-BYOK PII Redaction
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-weak)]">
-                Deterministically masks Email, Phone (+91 / E.164), Aadhaar, PAN, Luhn-valid payment cards, and SSN across chat messages and attached text files before sending to third-party LLM providers.
+                Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card numbers in everything Sara sends to your model provider (messages, files, saved memories, and documents), then restores them in replies.
               </p>
             </div>
             <button
@@ -382,7 +397,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             {prefs.redactPiiBeforeProvider ? (
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Active on outgoing cloud BYOK messages &amp; attachments
+                On for everything sent to your provider. Images can&apos;t be redacted, so Sara asks before sending them.
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">

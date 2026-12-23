@@ -29,8 +29,10 @@ import {
   type EffortLevel,
 } from "../../chat";
 import {
+  confirmUnredactedImages,
   getKeyForModel,
   getProviderChatRequestConfig,
+  UNREDACTED_IMAGES_DECLINED_MESSAGE,
   useModelCatalog,
   useProviderKeys,
 } from "../../customize/publicApi";
@@ -993,9 +995,13 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       while (recentHistory.reduce((total, message) => total + message.content.length, 0) > 20_000) {
         recentHistory.shift();
       }
+      const headers = new Headers(provider.headers);
+      if (!confirmUnredactedImages(headers, [...imageAttachments, ...imagePages.map(() => ({}))])) {
+        throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
+      }
       const requestInit = {
         method: "POST",
-        headers: provider.headers,
+        headers,
         signal: controller.signal,
         body: JSON.stringify({
           chapterId: boundChapterRequestId(source.chapterId, 160),

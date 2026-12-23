@@ -17,6 +17,7 @@ import { indexChapterDocument } from "../application/chapterIndexing.service.js"
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import { extractHumanErrorMessage } from "../../../platform/errors/errors.js";
+import { ProviderImagesNeedConsentError } from "../../../platform/privacy/providerPiiBoundary.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 import { classifyProviderFailure } from "../../chat/providers/providerErrors.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
@@ -102,6 +103,8 @@ export async function handleParsePdfChapters(req: Request, res: Response): Promi
         ? "The saved provider key could not be opened. Re-enter it in Customize → Providers."
         : message,
       ...(credentialUnavailable ? { code: "PROVIDER_CREDENTIAL_UNAVAILABLE" } : {}),
+      // Scanned PDFs are read as page images; with PII redaction on the client asks, then retries.
+      ...(error instanceof ProviderImagesNeedConsentError ? { code: error.code } : {}),
       requestId: req.id,
     });
   }

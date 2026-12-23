@@ -1,4 +1,5 @@
 import {
+  confirmUnredactedImages,
   getProviderChatRequestConfig,
   loadPrivacyPreferences,
 } from "../../customize/publicApi";
@@ -839,6 +840,12 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     runKey = `draft:${crypto.randomUUID()}`;
     targetId = runKey;
   }
+  // Ask before anything is uploaded: with PII redaction on, images still go out as they are.
+  const privacyHeaders = new Headers();
+  if (!confirmUnredactedImages(privacyHeaders, chatImageAttachments(attachments))) {
+    chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
+    return;
+  }
   chatRunUiStore.dispatch({ type: "dismiss_diagram" });
   const ownerUserId = user?.uid ?? null;
   const controller = new AbortController();
@@ -1532,6 +1539,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     if (loadPrivacyPreferences().redactPiiBeforeProvider) {
       requestHeaders.set("X-Sara-Redact-Pii", "1");
     }
+    privacyHeaders.forEach((value, name) => requestHeaders.set(name, value));
     const requestInit = {
       method: "POST",
       headers: requestHeaders,
