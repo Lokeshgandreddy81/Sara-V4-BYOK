@@ -697,6 +697,15 @@ interface SseBackpressureState {
 }
 
 export const MAX_SSE_PENDING_CHUNKS = 512;
+/**
+ * Liveness frame for a run that is still being produced in this process. Unlike the `: ping`
+ * comment (which only keeps proxies and sockets open), it is a real SSE event, so it feeds the
+ * browser's event-idle watchdog: a reasoning model can think for minutes without text, and the
+ * watchdog must not mistake that for a dead stream. It carries no `id:`, so it never moves the
+ * client's resume cursor and is never recorded for replay.
+ */
+export const SSE_HEARTBEAT_FRAME = "event: heartbeat\ndata: {}\n\n";
+const SSE_KEEPALIVE_INTERVAL_MS = 15_000;
 export const MAX_SSE_DRAIN_WAIT_MS = 10_000;
 
 const sseBackpressureStates = new WeakMap<Response, SseBackpressureState>();
@@ -738,8 +747,8 @@ export function safeWriteSse(res: Response, chunk: string): void {
   if (res.destroyed || res.writableEnded) return;
   let state = sseBackpressureStates.get(res);
   if (state?.waitingDrain) {
-    // Keepalive comments are redundant while the socket buffer is already saturated.
-    if (chunk === ": ping\n\n") return;
+    // Keepalives are redundant while the socket buffer is already saturated.
+    if (chunk === ": ping\n\n" || chunk === SSE_HEARTBEAT_FRAME) return;
     if (state.queue.length >= MAX_SSE_PENDING_CHUNKS) {
       // Half-open or severely stalled client: drop the dead socket cleanly so the
       // decoupled run can finish in the background without leaking memory.
@@ -1080,8 +1089,16 @@ export async function handleChatStream(
       })
     : null;
   const pingInterval = setInterval(() => {
-    safeWriteSse(res, ": ping\n\n");
-  }, 15000);
+    // Heartbeat only while the run is inside its own budget and not cancelled. A run stuck past
+    // that (an await that ignores the signal) falls back to bare pings, so the browser's
+    // event-idle watchdog still catches it instead of waiting forever.
+    if (requestSignal.aborted) {
+      safeWriteSse(res, ": ping\n\n");
+      return;
+    }
+    safeWriteSse(res, SSE_HEARTBEAT_FRAME);
+    replayStream?.heartbeat();
+  }, SSE_KEEPALIVE_INTERVAL_MS);
   pingInterval.unref?.();
 
   res.on("close", () => {
@@ -1465,6 +1482,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
     ...(steerToken ? { steerToken } : {}),
     lastEventId,
     rehydrateProgress: readHeaderValue(req, "x-rehydrate-progress") === "1",
+    onHeartbeat: () => safeWriteSse(res, SSE_HEARTBEAT_FRAME),
     onEvent: (event) => {
       if (event === null) {
         if (pingRef.timer) clearInterval(pingRef.timer);
@@ -1499,7 +1517,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
 
   pingRef.timer = setInterval(() => {
     safeWriteSse(res, ": ping\n\n");
-  }, 15000);
+  }, SSE_KEEPALIVE_INTERVAL_MS);
   pingRef.timer.unref?.();
 
   res.on("close", () => {
@@ -3851,8 +3869,7 @@ export async function handleGetFlashcardsMastery(req: Request, res: Response): P
   const conversationId =
     typeof req.query["conversationId"] === "string" ? req.query["conversationId"].trim() : "";
   const deckId = typeof req.query["deckId"] === "string" ? req.query["deckId"].trim() : "";
-  const rawExamDate =
-    typeof req.query["examDate"] === "string" ? req.query["examDate"].trim() : "";
+  const rawExamDate = typeof req.query["examDate"] === "string" ? req.query["examDate"].trim() : "";
   const rawTargetRetention =
     typeof req.query["targetRetention"] === "string" ? Number(req.query["targetRetention"]) : 0.9;
   const rawHorizonDays =
@@ -3897,9 +3914,8 @@ export async function handleGetFlashcardsMastery(req: Request, res: Response): P
   let examReadiness;
   if (rawExamDate) {
     const numeric = Number(rawExamDate);
-    const examDateMs = Number.isFinite(numeric) && numeric > 1_000_000_000_000
-      ? numeric
-      : Date.parse(rawExamDate);
+    const examDateMs =
+      Number.isFinite(numeric) && numeric > 1_000_000_000_000 ? numeric : Date.parse(rawExamDate);
     if (Number.isFinite(examDateMs) && examDateMs > now) {
       examReadiness = planExamReadiness({
         cards,

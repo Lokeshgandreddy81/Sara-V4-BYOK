@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import test from "node:test";
 import type { Response as ExpressResponse } from "express";
-import { endSseResponse, MAX_SSE_PENDING_CHUNKS, safeWriteSse } from "./chat.controller.js";
+import {
+  endSseResponse,
+  MAX_SSE_PENDING_CHUNKS,
+  safeWriteSse,
+  SSE_HEARTBEAT_FRAME,
+} from "./chat.controller.js";
 import {
   clearInMemoryReplaysForTest,
   createChatStreamReplay,
@@ -54,6 +59,13 @@ test("pressure: safeWriteSse drops redundant pings while backpressured and destr
     safeWriteSse(res, ": ping\n\n");
   }
   assert.equal(mockRes.destroyed, false);
+
+  // Heartbeats are keepalives too: dropped while backpressured, never queued.
+  for (let i = 0; i < 1_000; i += 1) {
+    safeWriteSse(res, SSE_HEARTBEAT_FRAME);
+  }
+  assert.equal(mockRes.destroyed, false);
+  assert.equal(mockRes.written.includes(SSE_HEARTBEAT_FRAME), false);
 
   // Filling up to MAX_SSE_PENDING_CHUNKS queues cleanly without destroying.
   for (let i = 0; i < MAX_SSE_PENDING_CHUNKS; i += 1) {

@@ -944,6 +944,12 @@ export async function consumeChatStream(
       options?.onEventId?.(frame.id);
     }
     const eventName = frame.event;
+    if (eventName === "heartbeat") {
+      // The server is still producing this run (e.g. a reasoning model thinking before its first
+      // token). Unlike `: ping`, this proves the run is alive, so it feeds the event-idle watchdog.
+      notifyEventProgress();
+      return;
+    }
     const rawData = frame.data;
     if (!rawData) return;
     let data: Record<string, unknown>;

@@ -191,7 +191,10 @@ export async function consumeSseResponse(
   let dataLines: string[] = [];
   let full = "";
   let reachedEnd = false;
-  let receivedAnyFrame = false;
+  // The short steady-state timeouts start at the first text, not the first byte: providers often
+  // send a content-less opening frame (role, message_start) and then reason in silence, and that
+  // wait is still part of time-to-first-token.
+  let receivedAnyText = false;
   let lastFrameAt = Date.now();
 
   const dispatchFrame = () => {
@@ -204,7 +207,6 @@ export async function consumeSseResponse(
     currentEvent = "";
     dataLines = [];
     if (!data) return;
-    receivedAnyFrame = true;
     lastFrameAt = Date.now();
     if (data === "[DONE]") return;
 
@@ -226,6 +228,7 @@ export async function consumeSseResponse(
     onEvent?.(parsed, eventType);
     const delta = extract(parsed);
     if (delta) {
+      receivedAnyText = true;
       full += delta;
       onDelta(delta);
     }
@@ -275,15 +278,14 @@ export async function consumeSseResponse(
     }
   };
 
-  let receivedAnyChunk = false;
   try {
     while (true) {
       const effectiveChunkTimeoutMs =
         options?.chunkTimeoutMs ??
-        (receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS);
+        (receivedAnyText ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS);
       const effectiveEventBudgetMs =
         options?.eventTimeoutMs ??
-        (receivedAnyFrame ? DEFAULT_SSE_EVENT_TIMEOUT_MS : DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS);
+        (receivedAnyText ? DEFAULT_SSE_EVENT_TIMEOUT_MS : DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS);
       const remainingEventMs =
         effectiveEventBudgetMs > 0
           ? Math.max(0, effectiveEventBudgetMs - (Date.now() - lastFrameAt))
@@ -306,7 +308,6 @@ export async function consumeSseResponse(
         options?.signal,
         effectiveTimeoutMs
       );
-      receivedAnyChunk = true;
       pending += decoder.decode(value, { stream: !done });
       drainLines(done);
       if (done) {
@@ -656,352 +657,394 @@ async function streamMultiProviderChat(
   });
 
   try {
-  if (usesGeminiApi(provider)) {
-    const contents = buildGeminiContents(params.messages, allImages);
-    const ai = new GoogleGenAI({
-      apiKey: cleanApiKey,
-      httpOptions: {
-        baseUrl,
-        apiVersion: "",
-        fetch: geminiApiFetch(provider, cleanApiKey, params.allowLocalHttpForTests),
-      },
-    });
-    for (let geminiAttempt = 0; geminiAttempt < 2; geminiAttempt += 1) {
-      const stream = await ai.models.generateContentStream({
-        model: upstreamModelId,
-        contents,
-        config: {
-          ...(params.signal ? { abortSignal: params.signal } : {}),
-          maxOutputTokens: maxTokens,
-          systemInstruction: params.systemInstruction,
-          ...(supportsNativeEffort
-            ? { thinkingConfig: { thinkingLevel: resolveGeminiThinkingLevel(effectiveEffort) } }
-            : {}),
+    if (usesGeminiApi(provider)) {
+      const contents = buildGeminiContents(params.messages, allImages);
+      const ai = new GoogleGenAI({
+        apiKey: cleanApiKey,
+        httpOptions: {
+          baseUrl,
+          apiVersion: "",
+          fetch: geminiApiFetch(provider, cleanApiKey, params.allowLocalHttpForTests),
         },
       });
-      try {
-        const iterator = stream[Symbol.asyncIterator]();
-        let receivedAnyChunk = false;
-        while (true) {
-          const nextPromise = iterator.next();
-          const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
-            if (params.signal?.aborted) {
-              reject(
-                params.signal.reason instanceof Error
-                  ? params.signal.reason
-                  : new DOMException("The provider request was aborted.", "AbortError")
-              );
-              return;
-            }
-            let settled = false;
-            const cleanup = () => {
-              clearTimeout(timer);
-              params.signal?.removeEventListener("abort", onAbort);
-            };
-            const onAbort = () => {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              void iterator.return?.(undefined).catch(() => undefined);
-              reject(
-                params.signal?.reason instanceof Error
-                  ? params.signal.reason
-                  : new DOMException("The provider request was aborted.", "AbortError")
-              );
-            };
-            const timer = setTimeout(
-              () => {
+      for (let geminiAttempt = 0; geminiAttempt < 2; geminiAttempt += 1) {
+        const stream = await ai.models.generateContentStream({
+          model: upstreamModelId,
+          contents,
+          config: {
+            ...(params.signal ? { abortSignal: params.signal } : {}),
+            maxOutputTokens: maxTokens,
+            systemInstruction: params.systemInstruction,
+            ...(supportsNativeEffort
+              ? { thinkingConfig: { thinkingLevel: resolveGeminiThinkingLevel(effectiveEffort) } }
+              : {}),
+          },
+        });
+        try {
+          const iterator = stream[Symbol.asyncIterator]();
+          let receivedAnyChunk = false;
+          while (true) {
+            const nextPromise = iterator.next();
+            const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
+              if (params.signal?.aborted) {
+                reject(
+                  params.signal.reason instanceof Error
+                    ? params.signal.reason
+                    : new DOMException("The provider request was aborted.", "AbortError")
+                );
+                return;
+              }
+              let settled = false;
+              const cleanup = () => {
+                clearTimeout(timer);
+                params.signal?.removeEventListener("abort", onAbort);
+              };
+              const onAbort = () => {
                 if (settled) return;
                 settled = true;
                 cleanup();
                 void iterator.return?.(undefined).catch(() => undefined);
-                const err = new Error("Provider stream stalled (no data received).") as Error & {
-                  code?: string;
-                };
-                err.code = "ETIMEDOUT";
-                reject(err);
-              },
-              receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
-            );
-            params.signal?.addEventListener("abort", onAbort, { once: true });
-            nextPromise.then(
-              (result) => {
-                if (settled) return;
-                settled = true;
-                cleanup();
-                resolve(result);
-              },
-              (err) => {
-                if (settled) return;
-                settled = true;
-                cleanup();
-                reject(err);
-              }
-            );
-          });
-          if (step.done) break;
-          receivedAnyChunk = true;
-          const chunk = step.value;
-          const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> })
-            .candidates;
-          const nextFinishReason = safeProviderReason(candidates?.[0]?.finishReason);
-          if (nextFinishReason) googleFinishReason = nextFinishReason;
-          const promptFeedback = (chunk as { promptFeedback?: { blockReason?: unknown } })
-            .promptFeedback;
-          googleBlockReason ??= safeProviderReason(promptFeedback?.blockReason);
-          const usageMetadata = (
-            chunk as {
-              usageMetadata?: {
-                promptTokenCount?: unknown;
-                candidatesTokenCount?: unknown;
-                totalTokenCount?: unknown;
-                cachedContentTokenCount?: unknown;
+                reject(
+                  params.signal?.reason instanceof Error
+                    ? params.signal.reason
+                    : new DOMException("The provider request was aborted.", "AbortError")
+                );
               };
+              const timer = setTimeout(
+                () => {
+                  if (settled) return;
+                  settled = true;
+                  cleanup();
+                  void iterator.return?.(undefined).catch(() => undefined);
+                  const err = new Error("Provider stream stalled (no data received).") as Error & {
+                    code?: string;
+                  };
+                  err.code = "ETIMEDOUT";
+                  reject(err);
+                },
+                receivedAnyChunk
+                  ? DEFAULT_SSE_CHUNK_TIMEOUT_MS
+                  : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+              );
+              params.signal?.addEventListener("abort", onAbort, { once: true });
+              nextPromise.then(
+                (result) => {
+                  if (settled) return;
+                  settled = true;
+                  cleanup();
+                  resolve(result);
+                },
+                (err) => {
+                  if (settled) return;
+                  settled = true;
+                  cleanup();
+                  reject(err);
+                }
+              );
+            });
+            if (step.done) break;
+            receivedAnyChunk = true;
+            const chunk = step.value;
+            const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> })
+              .candidates;
+            const nextFinishReason = safeProviderReason(candidates?.[0]?.finishReason);
+            if (nextFinishReason) googleFinishReason = nextFinishReason;
+            const promptFeedback = (chunk as { promptFeedback?: { blockReason?: unknown } })
+              .promptFeedback;
+            googleBlockReason ??= safeProviderReason(promptFeedback?.blockReason);
+            const usageMetadata = (
+              chunk as {
+                usageMetadata?: {
+                  promptTokenCount?: unknown;
+                  candidatesTokenCount?: unknown;
+                  totalTokenCount?: unknown;
+                  cachedContentTokenCount?: unknown;
+                };
+              }
+            ).usageMetadata;
+            const parsedUsage = normalizeUsage(
+              usageMetadata?.promptTokenCount,
+              usageMetadata?.candidatesTokenCount,
+              usageMetadata?.totalTokenCount,
+              usageMetadata?.cachedContentTokenCount
+            );
+            if (parsedUsage) usage = parsedUsage;
+            const delta = chunk.text || "";
+            if (delta) {
+              emitDelta(delta);
             }
-          ).usageMetadata;
-          const parsedUsage = normalizeUsage(
-            usageMetadata?.promptTokenCount,
-            usageMetadata?.candidatesTokenCount,
-            usageMetadata?.totalTokenCount,
-            usageMetadata?.cachedContentTokenCount
-          );
-          if (parsedUsage) usage = parsedUsage;
-          const delta = chunk.text || "";
-          if (delta) {
-            emitDelta(delta);
           }
-        }
-        break;
-      } catch (error) {
-        if (
-          geminiAttempt === 0 &&
-          !text.trim() &&
-          !params.signal?.aborted &&
-          isTransientProviderNetworkError(error)
-        ) {
-          await waitForProviderRetry(params.signal);
-          continue;
-        }
-        recoverInterruptedStream(error);
-        break;
-      }
-    }
-    modelUsed = upstreamModelId;
-  } else if (provider === "amazon-bedrock") {
-    const response = await fetchBedrockConverse(
-      {
-        apiKey,
-        baseUrl,
-        model: upstreamModelId,
-        messages: params.messages,
-        systemInstruction: params.systemInstruction,
-        maxTokens,
-        images: allImages,
-        signal: params.signal,
-      },
-      "converse-stream"
-    );
-    if (!response.body) throw new Error("Provider returned no streaming body.");
-    const reader = response.body.getReader();
-    const events = new BedrockEventStream();
-    let reachedEnd = false;
-    let receivedAnyChunk = false;
-    try {
-      while (true) {
-        const { value, done } = await readStreamChunkWithTimeout(
-          reader,
-          params.signal,
-          receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
-        );
-        receivedAnyChunk = true;
-        if (done) {
-          reachedEnd = true;
-          events.finish();
+          break;
+        } catch (error) {
+          if (
+            geminiAttempt === 0 &&
+            !text.trim() &&
+            !params.signal?.aborted &&
+            isTransientProviderNetworkError(error)
+          ) {
+            await waitForProviderRetry(params.signal);
+            continue;
+          }
+          recoverInterruptedStream(error);
           break;
         }
-        for (const { type, payload } of events.push(value)) {
-          if (type === "contentBlockDelta" && typeof payload.delta?.text === "string") {
-            emitDelta(payload.delta.text);
-          } else if (type === "messageStop") {
-            providerFinishReason = safeProviderReason(payload.stopReason);
-          } else if (type === "metadata" && payload.usage) {
-            const counts = payload.usage;
-            usage = normalizeUsage(
-              counts.inputTokens,
-              counts.outputTokens,
-              counts.totalTokens,
-              counts.cacheReadInputTokens
-            );
+      }
+      modelUsed = upstreamModelId;
+    } else if (provider === "amazon-bedrock") {
+      const response = await fetchBedrockConverse(
+        {
+          apiKey,
+          baseUrl,
+          model: upstreamModelId,
+          messages: params.messages,
+          systemInstruction: params.systemInstruction,
+          maxTokens,
+          images: allImages,
+          signal: params.signal,
+        },
+        "converse-stream"
+      );
+      if (!response.body) throw new Error("Provider returned no streaming body.");
+      const reader = response.body.getReader();
+      const events = new BedrockEventStream();
+      let reachedEnd = false;
+      let receivedAnyChunk = false;
+      try {
+        while (true) {
+          const { value, done } = await readStreamChunkWithTimeout(
+            reader,
+            params.signal,
+            receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+          );
+          receivedAnyChunk = true;
+          if (done) {
+            reachedEnd = true;
+            events.finish();
+            break;
+          }
+          for (const { type, payload } of events.push(value)) {
+            if (type === "contentBlockDelta" && typeof payload.delta?.text === "string") {
+              emitDelta(payload.delta.text);
+            } else if (type === "messageStop") {
+              providerFinishReason = safeProviderReason(payload.stopReason);
+            } else if (type === "metadata" && payload.usage) {
+              const counts = payload.usage;
+              usage = normalizeUsage(
+                counts.inputTokens,
+                counts.outputTokens,
+                counts.totalTokens,
+                counts.cacheReadInputTokens
+              );
+            }
           }
         }
+      } catch (error) {
+        recoverInterruptedStream(error);
+      } finally {
+        if (!reachedEnd) await cancelStreamReaderBounded(reader);
+        reader.releaseLock();
       }
-    } catch (error) {
-      recoverInterruptedStream(error);
-    } finally {
-      if (!reachedEnd) await cancelStreamReaderBounded(reader);
-      reader.releaseLock();
-    }
-  } else if (provider === "anthropic") {
-    const plannedAnthropic = planAnthropicCacheBreakpoints({
-      system: params.systemInstruction,
-      messages: buildAnthropicMessages(params.messages, allImages),
-    });
-    const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/messages`, {
-      method: "POST",
-      ...(params.signal ? { signal: params.signal } : {}),
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": cleanApiKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: upstreamModelId,
-        max_tokens: maxTokens,
-        ...(supportsNativeEffort ? { output_config: { effort: effectiveEffort } } : {}),
-        stream: true,
-        system: plannedAnthropic.system,
-        messages: plannedAnthropic.messages,
-      }),
-    });
-    try {
-      text = await consumeSseResponse(
-        response,
-        (data) => {
-          const item = data as { type?: string; delta?: { type?: string; text?: string } };
-          return item.type === "content_block_delta" && item.delta?.type === "text_delta"
-            ? item.delta.text || null
-            : null;
+    } else if (provider === "anthropic") {
+      const plannedAnthropic = planAnthropicCacheBreakpoints({
+        system: params.systemInstruction,
+        messages: buildAnthropicMessages(params.messages, allImages),
+      });
+      const response = await fetchProvider(`${baseUrl.replace(/\/+$/, "")}/messages`, {
+        method: "POST",
+        ...(params.signal ? { signal: params.signal } : {}),
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": cleanApiKey,
+          "anthropic-version": "2023-06-01",
         },
-        emitDelta,
-        (data) => {
-          const item = data as {
-            type?: string;
-            message?: {
+        body: JSON.stringify({
+          model: upstreamModelId,
+          max_tokens: maxTokens,
+          ...(supportsNativeEffort ? { output_config: { effort: effectiveEffort } } : {}),
+          stream: true,
+          system: plannedAnthropic.system,
+          messages: plannedAnthropic.messages,
+        }),
+      });
+      try {
+        text = await consumeSseResponse(
+          response,
+          (data) => {
+            const item = data as { type?: string; delta?: { type?: string; text?: string } };
+            return item.type === "content_block_delta" && item.delta?.type === "text_delta"
+              ? item.delta.text || null
+              : null;
+          },
+          emitDelta,
+          (data) => {
+            const item = data as {
+              type?: string;
+              message?: {
+                usage?: {
+                  input_tokens?: unknown;
+                  output_tokens?: unknown;
+                  cache_read_input_tokens?: unknown;
+                };
+              };
+              delta?: { stop_reason?: unknown };
               usage?: {
                 input_tokens?: unknown;
                 output_tokens?: unknown;
                 cache_read_input_tokens?: unknown;
               };
             };
-            delta?: { stop_reason?: unknown };
-            usage?: {
-              input_tokens?: unknown;
-              output_tokens?: unknown;
-              cache_read_input_tokens?: unknown;
-            };
-          };
-          if (item.type !== "message_start" && item.type !== "message_delta") return;
-          if (item.type === "message_delta") {
-            providerFinishReason ??= safeProviderReason(item.delta?.stop_reason);
-          }
-          const sourceUsage = item.type === "message_start" ? item.message?.usage : item.usage;
-          if (typeof sourceUsage?.input_tokens === "number") {
-            anthropicInputTokens = sourceUsage.input_tokens;
-          }
-          if (typeof sourceUsage?.output_tokens === "number") {
-            anthropicOutputTokens = sourceUsage.output_tokens;
-          }
-          if (typeof sourceUsage?.cache_read_input_tokens === "number") {
-            anthropicCachedTokens = sourceUsage.cache_read_input_tokens;
-          }
-          usage =
-            normalizeUsage(
-              anthropicInputTokens,
-              anthropicOutputTokens,
-              undefined,
-              anthropicCachedTokens
-            ) ?? usage;
-        },
-        { signal: params.signal }
+            if (item.type !== "message_start" && item.type !== "message_delta") return;
+            if (item.type === "message_delta") {
+              providerFinishReason ??= safeProviderReason(item.delta?.stop_reason);
+            }
+            const sourceUsage = item.type === "message_start" ? item.message?.usage : item.usage;
+            if (typeof sourceUsage?.input_tokens === "number") {
+              anthropicInputTokens = sourceUsage.input_tokens;
+            }
+            if (typeof sourceUsage?.output_tokens === "number") {
+              anthropicOutputTokens = sourceUsage.output_tokens;
+            }
+            if (typeof sourceUsage?.cache_read_input_tokens === "number") {
+              anthropicCachedTokens = sourceUsage.cache_read_input_tokens;
+            }
+            usage =
+              normalizeUsage(
+                anthropicInputTokens,
+                anthropicOutputTokens,
+                undefined,
+                anthropicCachedTokens
+              ) ?? usage;
+          },
+          { signal: params.signal }
+        );
+      } catch (error) {
+        recoverInterruptedStream(error);
+      }
+    } else {
+      const chatRequest = openAiCompatibleChatRequest(
+        provider,
+        baseUrl,
+        upstreamModelId,
+        cleanApiKey
       );
-    } catch (error) {
-      recoverInterruptedStream(error);
-    }
-  } else {
-    const chatRequest = openAiCompatibleChatRequest(
-      provider,
-      baseUrl,
-      upstreamModelId,
-      cleanApiKey
-    );
-    const response = await fetchProvider(chatRequest.url, {
-      method: "POST",
-      ...(params.signal ? { signal: params.signal } : {}),
-      headers: { "Content-Type": "application/json", ...chatRequest.headers },
-      body: JSON.stringify({
-        model: upstreamModelId,
-        stream: true,
-        ...(provider === "openai" ? { stream_options: { include_usage: true } } : {}),
-        ...openAiCompatibleEffortPayload(
-          provider,
-          effortModelId,
-          effectiveEffort,
-          maxTokens,
-          supportsNativeEffort
-        ),
-        messages: buildOpenAiMessages(
-          params.messages,
-          allImages,
-          provider,
-          params.systemInstruction
-        ),
-      }),
-    });
-    try {
-      text = await consumeSseResponse(
-        response,
-        (data) => {
-          const item = data as {
-            choices?: Array<{
-              delta?: { content?: string | Array<{ text?: string }> };
-              finish_reason?: unknown;
-            }>;
-          };
-          const content = item.choices?.[0]?.delta?.content;
-          return typeof content === "string"
-            ? content
-            : Array.isArray(content)
-              ? content.map((part) => part.text || "").join("")
-              : null;
-        },
-        emitDelta,
-        (data) => {
-          const item = data as {
-            choices?: Array<{ finish_reason?: unknown }>;
-            usage?: {
-              prompt_tokens?: unknown;
-              completion_tokens?: unknown;
-              total_tokens?: unknown;
-              cached_tokens?: unknown;
-              prompt_tokens_details?: { cached_tokens?: unknown };
-            };
-          };
-          providerFinishReason ??= safeProviderReason(item.choices?.[0]?.finish_reason);
-          const parsedUsage = normalizeUsage(
-            item.usage?.prompt_tokens,
-            item.usage?.completion_tokens,
-            item.usage?.total_tokens,
-            item.usage?.prompt_tokens_details?.cached_tokens ?? item.usage?.cached_tokens
-          );
-          if (parsedUsage) usage = parsedUsage;
-        },
-        { signal: params.signal }
-      );
-    } catch (error) {
-      recoverInterruptedStream(error);
-    }
-  }
-  // If streaming finished without emitting any visible text, fall back once to non-streaming
-  // with a boosted token budget before failing the turn. This recovers from streaming chunk drops,
-  // reasoning models exhausting small streaming buffers, or empty SSE streams.
-  if (!text.trim() && !params.signal?.aborted) {
-    // Boost the budget for the retry, but never past the model's documented output limit.
-    const recoveryTokens = Math.max(maxTokens, Math.min(16384, modelMeta.maxOutputTokens ?? 16384));
-    try {
-      if (usesGeminiApi(provider)) {
-        if (!googleBlockReason && !googleFinishReason) {
-          const fallback = await callGoogleGemini({
+      const response = await fetchProvider(chatRequest.url, {
+        method: "POST",
+        ...(params.signal ? { signal: params.signal } : {}),
+        headers: { "Content-Type": "application/json", ...chatRequest.headers },
+        body: JSON.stringify({
+          model: upstreamModelId,
+          stream: true,
+          ...(provider === "openai" ? { stream_options: { include_usage: true } } : {}),
+          ...openAiCompatibleEffortPayload(
             provider,
+            effortModelId,
+            effectiveEffort,
+            maxTokens,
+            supportsNativeEffort
+          ),
+          messages: buildOpenAiMessages(
+            params.messages,
+            allImages,
+            provider,
+            params.systemInstruction
+          ),
+        }),
+      });
+      try {
+        text = await consumeSseResponse(
+          response,
+          (data) => {
+            const item = data as {
+              choices?: Array<{
+                delta?: { content?: string | Array<{ text?: string }> };
+                finish_reason?: unknown;
+              }>;
+            };
+            const content = item.choices?.[0]?.delta?.content;
+            return typeof content === "string"
+              ? content
+              : Array.isArray(content)
+                ? content.map((part) => part.text || "").join("")
+                : null;
+          },
+          emitDelta,
+          (data) => {
+            const item = data as {
+              choices?: Array<{ finish_reason?: unknown }>;
+              usage?: {
+                prompt_tokens?: unknown;
+                completion_tokens?: unknown;
+                total_tokens?: unknown;
+                cached_tokens?: unknown;
+                prompt_tokens_details?: { cached_tokens?: unknown };
+              };
+            };
+            providerFinishReason ??= safeProviderReason(item.choices?.[0]?.finish_reason);
+            const parsedUsage = normalizeUsage(
+              item.usage?.prompt_tokens,
+              item.usage?.completion_tokens,
+              item.usage?.total_tokens,
+              item.usage?.prompt_tokens_details?.cached_tokens ?? item.usage?.cached_tokens
+            );
+            if (parsedUsage) usage = parsedUsage;
+          },
+          { signal: params.signal }
+        );
+      } catch (error) {
+        recoverInterruptedStream(error);
+      }
+    }
+    // If streaming finished without emitting any visible text, fall back once to non-streaming
+    // with a boosted token budget before failing the turn. This recovers from streaming chunk drops,
+    // reasoning models exhausting small streaming buffers, or empty SSE streams.
+    if (!text.trim() && !params.signal?.aborted) {
+      // Boost the budget for the retry, but never past the model's documented output limit.
+      const recoveryTokens = Math.max(
+        maxTokens,
+        Math.min(16384, modelMeta.maxOutputTokens ?? 16384)
+      );
+      try {
+        if (usesGeminiApi(provider)) {
+          if (!googleBlockReason && !googleFinishReason) {
+            const fallback = await callGoogleGemini({
+              provider,
+              apiKey,
+              baseUrl,
+              model: upstreamModelId,
+              messages: params.messages,
+              systemInstruction: params.systemInstruction,
+              effort: effectiveEffort,
+              supportsNativeEffort,
+              maxTokens: recoveryTokens,
+              images: allImages,
+              signal: params.signal,
+            });
+            if (fallback.text?.trim()) {
+              text = fallback.text;
+              googleFinishReason ??= fallback.finishReason;
+              usage ??= fallback.usage;
+              onDelta(text);
+            }
+          }
+        } else if (provider === "amazon-bedrock") {
+          const fallback = await callBedrockConverse({
+            apiKey,
+            baseUrl,
+            model: upstreamModelId,
+            messages: params.messages,
+            systemInstruction: params.systemInstruction,
+            maxTokens: recoveryTokens,
+            images: allImages,
+            signal: params.signal,
+          });
+          if (fallback.text?.trim()) {
+            text = fallback.text;
+            providerFinishReason ??= fallback.finishReason;
+            usage ??= fallback.usage;
+            onDelta(text);
+          }
+        } else if (provider === "anthropic") {
+          const fallback = await callAnthropic({
             apiKey,
             baseUrl,
             model: upstreamModelId,
@@ -1015,102 +1058,69 @@ async function streamMultiProviderChat(
           });
           if (fallback.text?.trim()) {
             text = fallback.text;
-            googleFinishReason ??= fallback.finishReason;
+            providerFinishReason ??= fallback.finishReason;
+            usage ??= fallback.usage;
+            onDelta(text);
+          }
+        } else {
+          const fallback = await callOpenAICompatible({
+            apiKey,
+            baseUrl,
+            model: upstreamModelId,
+            messages: params.messages,
+            systemInstruction: params.systemInstruction,
+            effort: effectiveEffort,
+            supportsNativeEffort,
+            maxTokens: recoveryTokens,
+            provider,
+            modelId: effortModelId,
+            images: allImages,
+            signal: params.signal,
+          });
+          if (fallback.text?.trim()) {
+            text = fallback.text;
+            providerFinishReason ??= fallback.finishReason;
             usage ??= fallback.usage;
             onDelta(text);
           }
         }
-      } else if (provider === "amazon-bedrock") {
-        const fallback = await callBedrockConverse({
-          apiKey,
-          baseUrl,
-          model: upstreamModelId,
-          messages: params.messages,
-          systemInstruction: params.systemInstruction,
-          maxTokens: recoveryTokens,
-          images: allImages,
-          signal: params.signal,
-        });
-        if (fallback.text?.trim()) {
-          text = fallback.text;
-          providerFinishReason ??= fallback.finishReason;
-          usage ??= fallback.usage;
-          onDelta(text);
-        }
-      } else if (provider === "anthropic") {
-        const fallback = await callAnthropic({
-          apiKey,
-          baseUrl,
-          model: upstreamModelId,
-          messages: params.messages,
-          systemInstruction: params.systemInstruction,
-          effort: effectiveEffort,
-          supportsNativeEffort,
-          maxTokens: recoveryTokens,
-          images: allImages,
-          signal: params.signal,
-        });
-        if (fallback.text?.trim()) {
-          text = fallback.text;
-          providerFinishReason ??= fallback.finishReason;
-          usage ??= fallback.usage;
-          onDelta(text);
-        }
-      } else {
-        const fallback = await callOpenAICompatible({
-          apiKey,
-          baseUrl,
-          model: upstreamModelId,
-          messages: params.messages,
-          systemInstruction: params.systemInstruction,
-          effort: effectiveEffort,
-          supportsNativeEffort,
-          maxTokens: recoveryTokens,
-          provider,
-          modelId: effortModelId,
-          images: allImages,
-          signal: params.signal,
-        });
-        if (fallback.text?.trim()) {
-          text = fallback.text;
-          providerFinishReason ??= fallback.finishReason;
-          usage ??= fallback.usage;
-          onDelta(text);
+      } catch (fallbackError) {
+        if (!text.trim() && !googleBlockReason && !googleFinishReason && !providerFinishReason) {
+          throw fallbackError;
         }
       }
-    } catch (fallbackError) {
-      if (!text.trim() && !googleBlockReason && !googleFinishReason && !providerFinishReason) {
-        throw fallbackError;
+    }
+    if (!text.trim()) {
+      if (usesGeminiApi(provider) && googleBlockReason) {
+        throw new Error(`EMPTY_PROVIDER_RESPONSE:google:PROMPT_BLOCKED:${googleBlockReason}`);
       }
+      if (usesGeminiApi(provider) && googleFinishReason) {
+        throw new Error(`EMPTY_PROVIDER_RESPONSE:google:FINISH_REASON:${googleFinishReason}`);
+      }
+      if (providerFinishReason) {
+        throw new Error(
+          `EMPTY_PROVIDER_RESPONSE:${provider}:FINISH_REASON:${providerFinishReason}`
+        );
+      }
+      throw new Error(
+        `EMPTY_PROVIDER_RESPONSE:${provider}:The selected provider returned no text.`
+      );
     }
-  }
-  if (!text.trim()) {
-    if (usesGeminiApi(provider) && googleBlockReason) {
-      throw new Error(`EMPTY_PROVIDER_RESPONSE:google:PROMPT_BLOCKED:${googleBlockReason}`);
-    }
-    if (usesGeminiApi(provider) && googleFinishReason) {
-      throw new Error(`EMPTY_PROVIDER_RESPONSE:google:FINISH_REASON:${googleFinishReason}`);
-    }
-    if (providerFinishReason) {
-      throw new Error(`EMPTY_PROVIDER_RESPONSE:${provider}:FINISH_REASON:${providerFinishReason}`);
-    }
-    throw new Error(`EMPTY_PROVIDER_RESPONSE:${provider}:The selected provider returned no text.`);
-  }
-  const finishReason = providerFinishReason ?? googleFinishReason;
-  genAiSpan.end({
-    responseModel: modelUsed,
-    ...(usage?.inputTokens !== undefined ? { inputTokens: usage.inputTokens } : {}),
-    ...(usage?.outputTokens !== undefined ? { outputTokens: usage.outputTokens } : {}),
-    ...(usage?.cachedTokens !== undefined ? { cachedTokens: usage.cachedTokens } : {}),
-    ...(finishReason ? { finishReason } : {}),
-  });
-  return {
-    text,
-    modelUsed,
-    providerUsed: provider,
-    ...(usage ? { usage } : {}),
-    ...(finishReason ? { finishReason } : {}),
-  };
+    const finishReason = providerFinishReason ?? googleFinishReason;
+    genAiSpan.end({
+      responseModel: modelUsed,
+      ...(usage?.inputTokens !== undefined ? { inputTokens: usage.inputTokens } : {}),
+      ...(usage?.outputTokens !== undefined ? { outputTokens: usage.outputTokens } : {}),
+      ...(usage?.cachedTokens !== undefined ? { cachedTokens: usage.cachedTokens } : {}),
+      ...(finishReason ? { finishReason } : {}),
+    });
+    return {
+      text,
+      modelUsed,
+      providerUsed: provider,
+      ...(usage ? { usage } : {}),
+      ...(finishReason ? { finishReason } : {}),
+    };
   } catch (error) {
     genAiSpan.end({ error });
     throw error;
@@ -2267,8 +2277,12 @@ async function generateMultiProviderChatUnrestored(
     genAiSpan.end({
       responseModel: result.modelUsed,
       ...(result.usage?.inputTokens !== undefined ? { inputTokens: result.usage.inputTokens } : {}),
-      ...(result.usage?.outputTokens !== undefined ? { outputTokens: result.usage.outputTokens } : {}),
-      ...(result.usage?.cachedTokens !== undefined ? { cachedTokens: result.usage.cachedTokens } : {}),
+      ...(result.usage?.outputTokens !== undefined
+        ? { outputTokens: result.usage.outputTokens }
+        : {}),
+      ...(result.usage?.cachedTokens !== undefined
+        ? { cachedTokens: result.usage.cachedTokens }
+        : {}),
       ...(result.finishReason ? { finishReason: result.finishReason } : {}),
     });
     return result;

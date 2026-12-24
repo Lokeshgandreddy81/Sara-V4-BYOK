@@ -171,6 +171,41 @@ test("pressure: zombie : ping keepalive-only stream is caught by eventIdleTimeou
   }
 });
 
+test("pressure: a live run that thinks past eventIdleTimeoutMs survives on server heartbeats", async () => {
+  // A reasoning model can stay silent for minutes before its first token. The server proves the
+  // run is alive with `event: heartbeat` frames; only bare `: ping` comments mean a zombie.
+  const seenEvents: string[] = [];
+  let eventActivityCount = 0;
+  const heartbeats = Array.from({ length: 8 }, () => ({
+    delayMs: 20,
+    text: "event: heartbeat\ndata: {}\n\n",
+  }));
+  const response = createSseStreamResponse([
+    ': open\n\nid: 1\nevent: step\ndata: {"stepTitle":"Thinking"}\n\n',
+    ...heartbeats,
+    'id: 2\nevent: token\ndata: {"delta":"Answer"}\n\nid: 3\nevent: done\ndata: {"content":"Answer"}\n\n',
+  ]);
+
+  const content = await consumeChatStream(
+    response,
+    () => undefined,
+    (event) => {
+      seenEvents.push(event.type);
+    },
+    {
+      idleTimeoutMs: 1_000,
+      eventIdleTimeoutMs: 75,
+      onEventActivity: () => {
+        eventActivityCount += 1;
+      },
+    }
+  );
+
+  assert.equal(content, "Answer");
+  assert.deepEqual(seenEvents, ["step", "token", "done"], "heartbeats are not chat events");
+  assert.ok(eventActivityCount >= 8 + 3, "every heartbeat counts as event activity");
+});
+
 test("pressure: mid-sentence stall followed by endless : ping keepalives trips StreamStallError", async () => {
   let pingTimer: ReturnType<typeof setInterval> | undefined;
   let receivedText = "";

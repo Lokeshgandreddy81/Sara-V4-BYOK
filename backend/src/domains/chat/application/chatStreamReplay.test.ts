@@ -260,3 +260,131 @@ test("terminal done and finish lines never land on disk before earlier queued ev
     fs.rmSync(persistDir, { recursive: true, force: true });
   }
 });
+
+test("heartbeats reach resume streams of a live run without being recorded or moving the cursor", () => {
+  const runId = `replay-heartbeat-${Date.now()}`;
+  const handle = createChatStreamReplay({ runId, ownerId: "user-1" });
+  handle.record("step", { stepTitle: "Thinking" });
+
+  let heartbeats = 0;
+  const live: Array<BufferedSseEvent | null> = [];
+  const sub = subscribeChatStreamReplay({
+    runId,
+    ownerId: "user-1",
+    lastEventId: 1,
+    onEvent: (event) => live.push(event),
+    onHeartbeat: () => {
+      heartbeats += 1;
+    },
+  });
+  assert.equal(sub.status, "ok");
+
+  handle.heartbeat();
+  handle.heartbeat();
+  assert.equal(heartbeats, 2);
+  assert.deepEqual(live, [], "heartbeats are not replayable events");
+  assert.equal(handle.record("token", { delta: "Hi" }), 2, "heartbeats never consume an event id");
+
+  if (sub.status === "ok") sub.unsubscribe();
+  handle.heartbeat();
+  assert.equal(heartbeats, 2, "an unsubscribed stream stops receiving heartbeats");
+  handle.finish();
+});
+
+test("a run rebuilt from disk has no producer, so its resume stream never heartbeats", () => {
+  const persistDir = fs.mkdtempSync(path.join(os.tmpdir(), "replay-heartbeat-zombie-"));
+  const runId = `replay-zombie-${Date.now()}`;
+  try {
+    const handle = createChatStreamReplay({ runId, ownerId: "user-1", persistDir });
+    handle.record("progress", { type: "status", summary: "Thinking" });
+    // Simulate a restart: the producer is gone and the run is rebuilt from its log.
+    clearInMemoryReplaysForTest();
+
+    let heartbeats = 0;
+    const sub = subscribeChatStreamReplay({
+      runId,
+      ownerId: "user-1",
+      lastEventId: 0,
+      persistDir,
+      onEvent: () => undefined,
+      onHeartbeat: () => {
+        heartbeats += 1;
+      },
+    });
+    assert.equal(sub.status, "ok");
+    if (sub.status === "ok") assert.equal(sub.finished, false);
+    // The stale handle no longer owns the rebuilt entry.
+    handle.heartbeat();
+    assert.equal(heartbeats, 0);
+    if (sub.status === "ok") sub.unsubscribe();
+  } finally {
+    clearInMemoryReplaysForTest();
+    fs.rmSync(persistDir, { recursive: true, force: true });
+  }
+});
+
+test("resuming inside coalesced token events replays exactly the unseen text, never a repeat", () => {
+  const runId = `replay-coalesce-${Date.now()}`;
+  const handle = createChatStreamReplay({ runId, ownerId: "user-1" });
+  const deltas: string[] = [];
+  handle.record("step", { stepTitle: "Answering" });
+  // Well past the buffer cap, so the oldest tokens are coalesced several times over.
+  for (let i = 0; i < 1_800; i += 1) {
+    const delta = `<${i}>`;
+    deltas.push(delta);
+    handle.record("token", { delta });
+  }
+  // Token i has event id i + 2 (the step is id 1).
+  const textAfter = (cursor: number) => deltas.slice(Math.max(0, cursor - 1)).join("");
+
+  for (const cursor of [0, 1, 2, 3, 50, 64, 65, 66, 129, 300, 1_000, 1_700, 1_801]) {
+    const sub = subscribeChatStreamReplay({
+      runId,
+      ownerId: "user-1",
+      lastEventId: cursor,
+      onEvent: () => undefined,
+    });
+    assert.equal(sub.status, "ok");
+    if (sub.status !== "ok") continue;
+    const replayedText = sub.replayed
+      .filter((event) => event.event === "token")
+      .map((event) => (event.data as { delta: string }).delta)
+      .join("");
+    assert.equal(replayedText, textAfter(cursor), `cursor ${cursor}`);
+    sub.unsubscribe();
+  }
+  handle.finish();
+});
+
+test("a long run rebuilt from disk after a restart still replays its whole answer", async () => {
+  const persistDir = fs.mkdtempSync(path.join(os.tmpdir(), "replay-long-hydrate-"));
+  const runId = `replay-long-hydrate-${Date.now()}`;
+  try {
+    const handle = createChatStreamReplay({ runId, ownerId: "user-1", persistDir });
+    const deltas: string[] = [];
+    for (let i = 0; i < 1_800; i += 1) {
+      deltas.push(`<${i}>`);
+      handle.record("token", { delta: `<${i}>` });
+    }
+    handle.finish();
+    await settleReplayDiskWritesForTest();
+    clearInMemoryReplaysForTest();
+
+    const sub = subscribeChatStreamReplay({
+      runId,
+      ownerId: "user-1",
+      lastEventId: 0,
+      persistDir,
+      onEvent: () => undefined,
+    });
+    assert.equal(sub.status, "ok");
+    if (sub.status !== "ok") return;
+    const replayedText = sub.replayed
+      .map((event) => (event.data as { delta: string }).delta)
+      .join("");
+    assert.equal(replayedText, deltas.join(""));
+  } finally {
+    clearInMemoryReplaysForTest();
+    fs.rmSync(persistDir, { recursive: true, force: true });
+  }
+});

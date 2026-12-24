@@ -89,6 +89,12 @@ export async function consumeAiSdkUiMessageStream(
   };
 
   const handleFrame = (frame: SseFrame) => {
+    if (frame.event === "heartbeat") {
+      // Server liveness while the run is still being produced; not a message chunk.
+      resetEventIdleTimer();
+      options?.onEventActivity?.();
+      return;
+    }
     const rawData = frame.data;
     if (!rawData) return;
     resetEventIdleTimer();

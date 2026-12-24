@@ -24,6 +24,12 @@ export type StreamReplaySubscribeOutcome =
 export interface ChatStreamReplayHandle {
   readonly runId: string;
   record: (event: string, data: unknown) => number;
+  /**
+   * Tells attached resume streams the producer is still running, without recording an event.
+   * Only the in-process producer can call this, so a run rebuilt from disk after a restart
+   * (nothing is producing it any more) never heartbeats and its resume stream still times out.
+   */
+  heartbeat: () => void;
   finish: () => void;
   hasActiveSubscribers: () => boolean;
   onSubscriberAttached: (callback: () => void) => void;
@@ -38,6 +44,7 @@ interface ReplayEntry {
   finished: boolean;
   finishedAt: number | null;
   subscribers: Set<(event: BufferedSseEvent | null) => void>;
+  heartbeatSubscribers: Set<() => void>;
   onAttachCallbacks: Set<() => void>;
   logDir?: string;
   logPath?: string;
@@ -49,6 +56,81 @@ interface ReplayEntry {
 }
 
 const MAX_BUFFERED_EVENTS = 1_500;
+const MAX_COALESCES_PER_COMPACTION = 64;
+
+/**
+ * Where each original token event ends inside a coalesced token event: `end` is the delta length
+ * once event `id` is included. Lets a resume cursor that falls inside a coalesced event receive
+ * only the text it has not seen, instead of the whole chunk again.
+ */
+type TokenPieceEnds = ReadonlyArray<{ id: number; end: number }>;
+const coalescedTokenPieces = new WeakMap<BufferedSseEvent, TokenPieceEnds>();
+
+function tokenDelta(event: BufferedSseEvent | undefined): string | null {
+  if (!event || event.event !== "token") return null;
+  const delta = (event.data as { delta?: unknown } | null)?.delta;
+  return typeof delta === "string" ? delta : null;
+}
+
+function tokenPieceEnds(event: BufferedSseEvent, delta: string): TokenPieceEnds {
+  return coalescedTokenPieces.get(event) ?? [{ id: event.id, end: delta.length }];
+}
+
+/**
+ * Appends to a bounded buffer. When full, adjacent token events are coalesced from the oldest
+ * end so no text is dropped; only when nothing can be coalesced is the oldest event dropped.
+ */
+function appendBufferedEvent(
+  events: BufferedSseEvent[],
+  item: BufferedSseEvent
+): BufferedSseEvent[] {
+  if (events.length < MAX_BUFFERED_EVENTS) {
+    events.push(item);
+    return events;
+  }
+  let budget = MAX_COALESCES_PER_COMPACTION;
+  const compacted: BufferedSseEvent[] = [];
+  for (const current of events) {
+    const prev = compacted[compacted.length - 1];
+    const prevDelta = tokenDelta(prev);
+    const currentDelta = tokenDelta(current);
+    if (budget > 0 && prev && prevDelta !== null && currentDelta !== null) {
+      const merged: BufferedSseEvent = {
+        id: current.id,
+        event: "token",
+        data: { delta: prevDelta + currentDelta },
+      };
+      coalescedTokenPieces.set(merged, [
+        ...tokenPieceEnds(prev, prevDelta),
+        ...tokenPieceEnds(current, currentDelta).map((piece) => ({
+          id: piece.id,
+          end: prevDelta.length + piece.end,
+        })),
+      ]);
+      compacted[compacted.length - 1] = merged;
+      budget -= 1;
+    } else {
+      compacted.push(current);
+    }
+  }
+  if (budget === MAX_COALESCES_PER_COMPACTION) compacted.shift();
+  compacted.push(item);
+  return compacted;
+}
+
+/** The part of a buffered event a client whose cursor is `lastEventId` has not received yet. */
+function unseenPart(event: BufferedSseEvent, lastEventId: number): BufferedSseEvent | null {
+  const pieces = coalescedTokenPieces.get(event);
+  if (!pieces || pieces[0]!.id > lastEventId) return event;
+  let seenChars = 0;
+  for (const piece of pieces) {
+    if (piece.id > lastEventId) break;
+    seenChars = piece.end;
+  }
+  const delta = tokenDelta(event) ?? "";
+  if (seenChars >= delta.length) return null;
+  return { ...event, data: { ...(event.data as object), delta: delta.slice(seenChars) } };
+}
 const MAX_TRACKED_RUNS = 200;
 const COMPLETED_RUN_TTL_MS = 120_000;
 const replayEntries = new Map<string, ReplayEntry>();
@@ -182,7 +264,7 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
     if (header.kind !== "meta" || header.runId !== runId || typeof header.ownerId !== "string") {
       return null;
     }
-    const events: BufferedSseEvent[] = [];
+    let bufferedEvents: BufferedSseEvent[] = [];
     let finished = false;
     let finishedAt: number | null = null;
     let nextSeq = 0;
@@ -192,7 +274,11 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
         | { kind: "finish"; finishedAt: number };
       if (parsed.kind === "event" && typeof parsed.id === "number") {
         nextSeq = Math.max(nextSeq, parsed.id);
-        events.push({ id: parsed.id, event: parsed.event, data: parsed.data });
+        bufferedEvents = appendBufferedEvent(bufferedEvents, {
+          id: parsed.id,
+          event: parsed.event,
+          data: parsed.data,
+        });
       } else if (parsed.kind === "finish") {
         finished = true;
         finishedAt = typeof parsed.finishedAt === "number" ? parsed.finishedAt : Date.now();
@@ -209,10 +295,11 @@ function hydrateReplayFromDisk(runId: string, persistDir?: string): ReplayEntry 
         ? { steerTokenHash: header.steerTokenHash }
         : {}),
       nextSeq,
-      events: events.slice(-MAX_BUFFERED_EVENTS),
+      events: bufferedEvents,
       finished,
       finishedAt,
       subscribers: new Set(),
+      heartbeatSubscribers: new Set(),
       onAttachCallbacks: new Set(),
       logDir: paths.dir,
       logPath: paths.filePath,
@@ -231,6 +318,7 @@ function disposeReplayEntry(entry: ReplayEntry): void {
     entry.flushTimer = undefined;
   }
   entry.subscribers.clear();
+  entry.heartbeatSubscribers.clear();
   entry.onAttachCallbacks.clear();
 }
 
@@ -334,6 +422,7 @@ export function createChatStreamReplay(params: {
     finished: false,
     finishedAt: null,
     subscribers: new Set(),
+    heartbeatSubscribers: new Set(),
     onAttachCallbacks: new Set(),
     ...(paths ? { logDir: paths.dir, logPath: paths.filePath } : {}),
     pendingDiskLines: [],
@@ -365,45 +454,7 @@ export function createChatStreamReplay(params: {
     record: (event, data) => {
       entry.nextSeq += 1;
       const item: BufferedSseEvent = { id: entry.nextSeq, event, data };
-      if (entry.events.length >= MAX_BUFFERED_EVENTS) {
-        // Coalesce runs of adjacent token events starting from the oldest pair so we
-        // shrink the buffer without dropping middle text chunks.
-        let merged = false;
-        const compacted: BufferedSseEvent[] = [];
-        let coalesceBudget = 64;
-        for (let i = 0; i < entry.events.length; i += 1) {
-          const current = entry.events[i]!;
-          const prev = compacted[compacted.length - 1];
-          if (
-            coalesceBudget > 0 &&
-            prev &&
-            prev.event === "token" &&
-            current.event === "token" &&
-            typeof (prev.data as { delta?: unknown } | null)?.delta === "string" &&
-            typeof (current.data as { delta?: unknown } | null)?.delta === "string"
-          ) {
-            compacted[compacted.length - 1] = {
-              id: current.id,
-              event: "token",
-              data: {
-                delta:
-                  (prev.data as { delta: string }).delta +
-                  (current.data as { delta: string }).delta,
-              },
-            };
-            coalesceBudget -= 1;
-            merged = true;
-          } else {
-            compacted.push(current);
-          }
-        }
-        if (merged) {
-          entry.events = compacted;
-        } else {
-          entry.events.shift();
-        }
-      }
-      entry.events.push(item);
+      entry.events = appendBufferedEvent(entry.events, item);
       queueJsonlLine(
         entry,
         { kind: "event", ...item },
@@ -419,6 +470,16 @@ export function createChatStreamReplay(params: {
         }
       }
       return item.id;
+    },
+    heartbeat: () => {
+      if (entry.finished) return;
+      for (const subscriber of [...entry.heartbeatSubscribers]) {
+        try {
+          subscriber();
+        } catch {
+          entry.heartbeatSubscribers.delete(subscriber);
+        }
+      }
     },
     finish: () => {
       if (entry.finished) return;
@@ -441,6 +502,7 @@ export function createChatStreamReplay(params: {
         }
       }
       entry.subscribers.clear();
+      entry.heartbeatSubscribers.clear();
       entry.onAttachCallbacks.clear();
     },
     hasActiveSubscribers: () => entry.subscribers.size > 0,
@@ -463,6 +525,8 @@ export function subscribeChatStreamReplay(params: {
   rehydrateProgress?: boolean | undefined;
   persistDir?: string | undefined;
   onEvent: (event: BufferedSseEvent | null) => void;
+  /** Called while the run's producer is alive in this process; see `ChatStreamReplayHandle.heartbeat`. */
+  onHeartbeat?: (() => void) | undefined;
 }): StreamReplaySubscribeOutcome {
   pruneExpiredReplays(Date.now(), params.persistDir);
   let entry = replayEntries.get(params.runId);
@@ -481,11 +545,15 @@ export function subscribeChatStreamReplay(params: {
     }
   }
 
-  const replayed = entry.events.filter(
-    (item) =>
-      item.id > params.lastEventId ||
-      (params.rehydrateProgress === true && item.event === "progress")
-  );
+  const replayed: BufferedSseEvent[] = [];
+  for (const item of entry.events) {
+    if (item.id > params.lastEventId) {
+      const unseen = unseenPart(item, params.lastEventId);
+      if (unseen) replayed.push(unseen);
+    } else if (params.rehydrateProgress === true && item.event === "progress") {
+      replayed.push(item);
+    }
+  }
   if (entry.finished) {
     return {
       status: "ok",
@@ -496,6 +564,8 @@ export function subscribeChatStreamReplay(params: {
   }
 
   entry.subscribers.add(params.onEvent);
+  const onHeartbeat = params.onHeartbeat;
+  if (onHeartbeat) entry.heartbeatSubscribers.add(onHeartbeat);
   for (const callback of [...entry.onAttachCallbacks]) {
     try {
       callback();
@@ -509,6 +579,7 @@ export function subscribeChatStreamReplay(params: {
     finished: false,
     unsubscribe: () => {
       entry.subscribers.delete(params.onEvent);
+      if (onHeartbeat) entry.heartbeatSubscribers.delete(onHeartbeat);
     },
   };
 }
