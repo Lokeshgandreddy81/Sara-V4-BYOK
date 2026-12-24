@@ -213,6 +213,17 @@ export const ChatRequestSchema = z.object({
     )
     .max(20)
     .optional(),
+  /**
+   * The roadmap node a node action was clicked on. Catalog ids only: the server validates them
+   * against its concept index and never trusts titles from the client.
+   */
+  roadmapAnchor: z
+    .object({
+      roadmapId: z.string().trim().min(1).max(200),
+      nodeId: z.string().trim().min(1).max(300),
+    })
+    .strict()
+    .optional(),
   /** Structured answer to the open /teaching question; graded server-side. */
   questionAnswer: QuestionAnswerSubmissionSchema.optional(),
   /** Structured attempt on the active /practice problem; formatted server-side without revealing modelSolution. */

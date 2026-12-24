@@ -2431,6 +2431,7 @@ async function prepareTurnExecution(
       latestUserMessage,
       requestedMode: payload.chatMode,
       toolsAvailable: turnCanRunTools,
+      roadmapAnchor: payload.roadmapAnchor,
       questionAnswer: payload.questionAnswer,
       practiceAttempt: payload.practiceAttempt,
     });

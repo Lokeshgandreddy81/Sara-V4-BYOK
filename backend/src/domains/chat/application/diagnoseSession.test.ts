@@ -422,3 +422,75 @@ describe("/diagnose roadmap grounding and prompt", () => {
     assert.doesNotMatch(prompt, /# The probe\n/);
   });
 });
+
+describe("/diagnose from a roadmap node action", () => {
+  // "Git" is a node title in several roadmaps; a title search ranks another roadmap first.
+  const FRONTEND_GIT = { roadmapId: "frontend", nodeId: "git" };
+
+  it("a title search alone anchors to a different roadmap than the one clicked", () => {
+    const store = new TeachingPracticeSessionStore();
+    resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "/diagnose Git",
+      store,
+    });
+    executeDiagnoseRoadmapLookup(CONV, { topic: "Git" }, store);
+    assert.notEqual(store.getOrCreate(CONV).diagnostic?.anchor?.roadmapId, "frontend");
+  });
+
+  it("anchors on the clicked node and tells the model its exact ids", () => {
+    const store = new TeachingPracticeSessionStore();
+    const turn = resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "/diagnose Git",
+      roadmapAnchor: FRONTEND_GIT,
+      store,
+    });
+    assert.equal(turn.activeAgent, "diagnoser");
+    const diagnostic = turn.state.diagnostic;
+    assert.equal(diagnostic?.anchor?.roadmapId, "frontend");
+    assert.equal(diagnostic?.anchor?.nodeId, "git");
+    assert.equal(diagnostic?.roadmapLookedUp, true);
+    assert.equal(turn.metadata?.diagnostic?.anchor?.roadmapId, "frontend");
+    assert.ok(turn.answerForModel?.startsWith("/diagnose Git"));
+    assert.ok(turn.answerForModel?.includes('roadmapId "frontend"'));
+    assert.ok(turn.answerForModel?.includes('nodeId "git"'));
+
+    // A later title lookup by the model does not move the anchor.
+    executeDiagnoseRoadmapLookup(CONV, { topic: "Git" }, store);
+    assert.equal(store.getOrCreate(CONV).diagnostic?.anchor?.roadmapId, "frontend");
+  });
+
+  it("ignores ids that are not an exact catalog node and falls back to the lookup", () => {
+    for (const roadmapAnchor of [
+      { roadmapId: "frontend", nodeId: "not-a-real-node" },
+      { roadmapId: "front", nodeId: "git" },
+    ]) {
+      const store = new TeachingPracticeSessionStore();
+      const turn = resolveTeachingPracticeTurn({
+        conversationId: CONV,
+        latestUserMessage: "/diagnose Git",
+        roadmapAnchor,
+        store,
+      });
+      assert.equal(turn.activeAgent, "diagnoser");
+      assert.equal(turn.state.diagnostic?.anchor, undefined);
+      assert.equal(turn.state.diagnostic?.roadmapLookedUp, false);
+      assert.equal(turn.answerForModel, undefined);
+    }
+  });
+
+  it("only seeds on the turn that enters /diagnose", () => {
+    const store = new TeachingPracticeSessionStore();
+    store.enterTeachingMode(CONV, "Rust");
+    const turn = resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "go on",
+      requestedMode: "teaching",
+      roadmapAnchor: FRONTEND_GIT,
+      store,
+    });
+    assert.equal(turn.state.mode, "teaching");
+    assert.equal(turn.state.diagnostic, undefined);
+  });
+});

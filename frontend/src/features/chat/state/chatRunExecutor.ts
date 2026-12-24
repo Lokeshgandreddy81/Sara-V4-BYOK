@@ -3,10 +3,7 @@ import {
   getProviderChatRequestConfig,
   loadPrivacyPreferences,
 } from "../../customize/publicApi";
-import {
-  getLinkedDocument,
-  normalizeChapterDocumentId,
-} from "../../chapters/publicApi";
+import { getLinkedDocument, normalizeChapterDocumentId } from "../../chapters/publicApi";
 import {
   authenticatedChatFetch,
   consumeChatStream,
@@ -111,6 +108,8 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   practiceAttempt?: PracticeAttemptSubmission;
   /** /coding: the learner just submitted code for this challenge (graded server-side). */
   codingSubmission?: { challengeId: string };
+  /** The roadmap node a node action was clicked on (catalog ids; validated server-side). */
+  roadmapAnchor?: ChatRequest["roadmapAnchor"];
   /** Sticky slash-command mode for this message; "default" leaves the mode (the pill's exit). */
   chatMode?: ChatRequest["chatMode"];
   teamPresetId?: string;
@@ -1516,6 +1515,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(request.questionAnswer ? { questionAnswer: request.questionAnswer } : {}),
       ...(request.practiceAttempt ? { practiceAttempt: request.practiceAttempt } : {}),
       ...(request.codingSubmission ? { codingSubmission: request.codingSubmission } : {}),
+      ...(request.roadmapAnchor ? { roadmapAnchor: request.roadmapAnchor } : {}),
       ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),

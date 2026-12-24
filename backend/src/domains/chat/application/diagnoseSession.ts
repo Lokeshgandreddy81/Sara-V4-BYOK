@@ -92,6 +92,59 @@ export function executeDiagnoseRoadmapLookup(
   return result;
 }
 
+/**
+ * The catalog node a client-sent `{roadmapId, nodeId}` names, or undefined when the pair is not
+ * an exact catalog match. The lookup matches loosely, so only an exact id echo is accepted.
+ */
+export function resolveCatalogRoadmapAnchor(ids: {
+  roadmapId: string;
+  nodeId: string;
+}): DiagnosticRoadmapAnchor | undefined {
+  const result = executeLookupRoadmapNode({
+    roadmapId: ids.roadmapId,
+    nodeId: ids.nodeId,
+    includeGuide: false,
+    limit: 1,
+  });
+  const anchor = extractRoadmapAnchor(result.content);
+  return anchor?.roadmapId === ids.roadmapId && anchor.nodeId === ids.nodeId ? anchor : undefined;
+}
+
+/**
+ * Seeds the /diagnose anchor from the roadmap node the learner clicked, so the diagnostic targets
+ * that node instead of whichever roadmap a title search ranks first. Counts as the lookup.
+ * Returns the anchor when it was seeded.
+ */
+export function seedDiagnoseAnchorFromRequest(
+  conversationId: string,
+  ids: { roadmapId: string; nodeId: string },
+  store: TeachingPracticeSessionStore = teachingPracticeSessionStore
+): DiagnosticRoadmapAnchor | undefined {
+  const anchor = resolveCatalogRoadmapAnchor(ids);
+  if (!anchor) return undefined;
+  const recorded = store.recordRoadmapLookup(conversationId, anchor);
+  return recorded.ok && recorded.state.diagnostic?.anchor?.nodeId === anchor.nodeId
+    ? anchor
+    : undefined;
+}
+
+/**
+ * Appended to the learner's /diagnose message when the server seeded the anchor: names the exact
+ * node, with what a lookup would have returned, so the model does not search by title again.
+ */
+export function formatDiagnoseTargetForModel(anchor: DiagnosticRoadmapAnchor): string {
+  const lines = [
+    `[Diagnostic target, already looked up by the server — the node the learner clicked on the roadmap. ${formatAnchor(anchor)}`,
+  ];
+  if (anchor.previousNodeTitles?.length) {
+    lines.push(`Earlier nodes in this roadmap: ${anchor.previousNodeTitles.join(", ")}.`);
+  }
+  lines.push(
+    `Diagnose readiness for this node. Questions are unlocked; call lookup_roadmap_node only with roadmapId "${anchor.roadmapId}" and nodeId "${anchor.nodeId}" if you need more of its context.]`
+  );
+  return lines.join(" ");
+}
+
 /** Appended to a graded /diagnose answer so the model knows where the budget stands. */
 export function formatDiagnosticProgressForModel(diagnostic: DiagnosticSessionState): string {
   const answered = diagnostic.checks.length;

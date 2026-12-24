@@ -64,8 +64,10 @@ import {
 } from "./teachingPracticeState.js";
 import { getTeachingPracticeToolDefinitions } from "./teachingPracticeTools.js";
 import {
+  formatDiagnoseTargetForModel,
   formatDiagnosticProgressForModel,
   getDiagnoseLoopToolDefinitions,
+  seedDiagnoseAnchorFromRequest,
   type TeachingPracticeLoopTool,
 } from "./diagnoseSession.js";
 import {
@@ -220,6 +222,8 @@ export interface ResolveTeachingPracticeTurnParams {
    * /diagnose would only fail, and the session would stay stuck in a mode it cannot run.
    */
   toolsAvailable?: boolean | undefined;
+  /** The roadmap node a node action was clicked on; seeds the /diagnose anchor when valid. */
+  roadmapAnchor?: { roadmapId: string; nodeId: string } | undefined;
   store?: TeachingPracticeSessionStore | undefined;
 }
 
@@ -289,8 +293,21 @@ export function resolveTeachingPracticeTurn(
   let graded: ReturnType<typeof gradeQuestionAnswer> | undefined;
   let practiceAttemptModelText: string | undefined;
   let diagnosticAnswerModelText: string | undefined;
+  let diagnoseTargetModelText: string | undefined;
   if (parsedCommand) {
     state = store.setMode(params.conversationId, parsedCommand.mode, parsedCommand.topic);
+    if (state.mode === "diagnose" && params.roadmapAnchor) {
+      // A node action names its node by id: anchor there, not on a title search's first hit.
+      const anchor = seedDiagnoseAnchorFromRequest(
+        params.conversationId,
+        params.roadmapAnchor,
+        store
+      );
+      if (anchor) {
+        state = store.getOrCreate(params.conversationId);
+        diagnoseTargetModelText = `${params.latestUserMessage}\n\n${formatDiagnoseTargetForModel(anchor)}`;
+      }
+    }
   } else {
     const existing = store.getOrCreate(params.conversationId);
     // A client that missed the verdict turn's metadata still says "diagnose"; the session
@@ -359,7 +376,11 @@ export function resolveTeachingPracticeTurn(
     activeAgent === "diagnoser"
       ? getDiagnoseLoopToolDefinitions()
       : getTeachingPracticeToolDefinitions(activeAgent);
-  const answerForModel = diagnosticAnswerModelText ?? graded?.modelText ?? practiceAttemptModelText;
+  const answerForModel =
+    diagnosticAnswerModelText ??
+    graded?.modelText ??
+    practiceAttemptModelText ??
+    diagnoseTargetModelText;
 
   return {
     active: true,

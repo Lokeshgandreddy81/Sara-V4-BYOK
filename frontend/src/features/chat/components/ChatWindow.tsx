@@ -16,10 +16,7 @@ import { LiveBudgetPill } from "./LiveBudgetPill";
 import { SaveToMemoryModal } from "./SaveToMemoryModal";
 import { DueFlashcardsModal } from "./flashcards/DueFlashcardsModal";
 import { fetchDueFlashcards } from "../state/learningCardsApi";
-import {
-  streamLocalChatCompletion,
-  type LocalChatMessage,
-} from "../services/localModelClient";
+import { streamLocalChatCompletion, type LocalChatMessage } from "../services/localModelClient";
 import {
   LOCAL_MODEL_CONFIG_CHANGED_EVENT,
   LOCAL_MODEL_STORAGE_KEY,
@@ -28,10 +25,7 @@ import {
   saveLocalModelConfig,
   type LocalModelConfig,
 } from "../state/localModelStorage";
-import {
-  loadLocalConversationsIdb,
-  upsertLocalConversationIdb,
-} from "../state/localChatIdbStore";
+import { loadLocalConversationsIdb, upsertLocalConversationIdb } from "../state/localChatIdbStore";
 import {
   AgentHandoffDagView,
   AgentWorkspaceLayoutMenu,
@@ -206,6 +200,7 @@ import {
 import type { InboxPermissionDecision } from "./ApprovalInboxPanel";
 import type { PatchReviewActionState } from "./PatchReviewCard";
 import type {
+  ChatRequest,
   CreateTeamPresetRequest,
   SubagentAttemptRecord,
   TeamPreset,
@@ -248,6 +243,7 @@ import type {
   SwarmMode,
 } from "./chatTypes";
 import { extractPriorVersions, selectMessageVersion } from "../state/responseVersions";
+import { buildRoadmapNodeActionMessage } from "../state/roadmapNodeAction";
 import { addUniqueQuote } from "../state/chatQuotes";
 import {
   getModelMeta,
@@ -353,10 +349,7 @@ import {
 } from "../state/contextCompaction";
 import { useInThreadFind } from "../hooks/useInThreadFind";
 import { useConversationExport } from "../hooks/useConversationExport";
-import {
-  useConversationHydration,
-  usePendingSearchJump,
-} from "../hooks/useConversationHydration";
+import { useConversationHydration, usePendingSearchJump } from "../hooks/useConversationHydration";
 import {
   buildClientForkConversation,
   mapStoredConversationToChatConversation,
@@ -2018,7 +2011,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       quotes?: ChatQuote[],
       questionAnswer?: QuestionAnswerSubmission,
       practiceAttempt?: PracticeAttemptSubmission,
-      codingSubmission?: { challengeId: string }
+      codingSubmission?: { challengeId: string },
+      roadmapAnchor?: ChatRequest["roadmapAnchor"]
     ) => {
       if (isOpenNotesCommand(text)) {
         if (isTemporaryChat || !activeConversation || !user?.uid) {
@@ -2084,9 +2078,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           .filter((file) => typeof file.content === "string" && file.content.trim().length > 0)
           .map((file) => `[Attached file: ${file.name}]\n${file.content!.slice(0, 12_000)}`);
         const outgoingUserContent =
-          attachedTextBlocks.length > 0
-            ? `${attachedTextBlocks.join("\n\n")}\n\n${text}`
-            : text;
+          attachedTextBlocks.length > 0 ? `${attachedTextBlocks.join("\n\n")}\n\n${text}` : text;
         const historyForLocal: LocalChatMessage[] = [
           ...baseMessages
             .filter(
@@ -2157,7 +2149,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               )
             );
             if (!streaming && convId.startsWith("local:")) {
-              const finalMessages = [...baseMessages, userMsg, { ...assistantMsg, content, isStreaming: false }];
+              const finalMessages = [
+                ...baseMessages,
+                userMsg,
+                { ...assistantMsg, content, isStreaming: false },
+              ];
               void upsertLocalConversationIdb({
                 id: convId,
                 title: targetTitle,
@@ -2264,6 +2260,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ...(questionAnswer ? { questionAnswer } : {}),
           ...(practiceAttempt ? { practiceAttempt } : {}),
           ...(codingSubmission ? { codingSubmission } : {}),
+          ...(roadmapAnchor ? { roadmapAnchor } : {}),
           ...(sideExchanges.length > 0 ? { sideExchanges } : {}),
           sandboxPolicy,
           activeConversation,
@@ -2331,6 +2328,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       temporaryRunKey,
       user?.uid,
     ]
+  );
+
+  /** A roadmap node action: sends its message with the clicked node's catalog ids. */
+  const handleRoadmapNodeAction = useCallback(
+    (action: RoadmapBlockNodeAction, node: ResolvedRoadmapBlockNode) => {
+      const { text, roadmapAnchor } = buildRoadmapNodeActionMessage(action, node);
+      void handleSendMessage(
+        text,
+        selectedModel,
+        selectedEffort,
+        undefined,
+        [],
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        roadmapAnchor
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
   );
 
   const handleSubmitQuestionAnswer = useCallback(
@@ -2902,13 +2921,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       ...linkInput,
       updatedAt: latestPdfAttachment.uploadedAt ?? Date.now(),
     };
-  }, [
-    activeConversationId,
-    currentUserId,
-    isTemporaryChat,
-    latestPdfAttachment,
-    linkedDocVersion,
-  ]);
+  }, [activeConversationId, currentUserId, isTemporaryChat, latestPdfAttachment, linkedDocVersion]);
 
   useEffect(() => {
     if (isTemporaryChat || !activeConversationId || !latestPdfAttachment) return;
@@ -2979,7 +2992,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
         const estimatedPages = estimatePdfPageCountFromContent(pdfAtt.content);
         const contentLen = pdfAtt.content?.length ?? 0;
-        const canIndexFromLivePdf = Boolean(pdfAtt.previewUrl && pdfAtt.previewUrl.startsWith("blob:"));
+        const canIndexFromLivePdf = Boolean(
+          pdfAtt.previewUrl && pdfAtt.previewUrl.startsWith("blob:")
+        );
         if (
           !canIndexFromLivePdf &&
           contentLen < MAIN_CHAT_AUTO_INDEX_MIN_CHARS &&
@@ -2993,16 +3008,17 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         attemptedMainChatAutoIndexKeys.add(autoIndexKey);
 
         const docTitle = pdfAtt.name || activeLinkedDocument?.documentTitle || "Document";
-        let indexedStatus = canIndexFromLivePdf && pdfAtt.previewUrl
-          ? await indexChapterDocumentFromPdf({
-              pdfUrl: pdfAtt.previewUrl,
-              documentId: targetDocId,
-              documentTitle: docTitle,
-              userId: targetUserId,
-              forceReindex: true,
-              signal: controller.signal,
-            }).catch(() => null)
-          : null;
+        let indexedStatus =
+          canIndexFromLivePdf && pdfAtt.previewUrl
+            ? await indexChapterDocumentFromPdf({
+                pdfUrl: pdfAtt.previewUrl,
+                documentId: targetDocId,
+                documentTitle: docTitle,
+                userId: targetUserId,
+                forceReindex: true,
+                signal: controller.signal,
+              }).catch(() => null)
+            : null;
 
         if (!indexedStatus?.indexed && !controller.signal.aborted && pdfAtt.content) {
           indexedStatus = await indexChapterDocumentFromExtractedText({
@@ -6939,22 +6955,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onRevealSqlQuery={handleRevealSqlQuery}
                       onSqlGraded={handleSqlGraded}
                       onOpenWorkspacePanel={(panelPayload) => setActiveWorkspacePanel(panelPayload)}
-                      onRoadmapNodeAction={(
-                        action: RoadmapBlockNodeAction,
-                        node: ResolvedRoadmapBlockNode
-                      ) => {
-                        const promptByAction: Record<RoadmapBlockNodeAction, string> = {
-                          explain: `Explain "${node.nodeTitle}" from the ${node.roadmapTitle} roadmap`,
-                          diagnose: `/diagnose ${node.nodeTitle}`,
-                          practice: `/practice ${node.nodeTitle}`,
-                          flashcards: `/flashcards ${node.nodeTitle}`,
-                        };
-                        void handleSendMessage(
-                          promptByAction[action],
-                          selectedModel,
-                          selectedEffort
-                        );
-                      }}
+                      onRoadmapNodeAction={handleRoadmapNodeAction}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
                       onSelectUserBranch={handleSelectUserBranch}
@@ -7368,8 +7369,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         {(() => {
                           const showContextMeter = Boolean(
                             contextUsage &&
-                              contextUsage.limitTokens > 0 &&
-                              contextUsage.usedTokens / contextUsage.limitTokens >= 0.6
+                            contextUsage.limitTokens > 0 &&
+                            contextUsage.usedTokens / contextUsage.limitTokens >= 0.6
                           );
                           if (currentMessages.length === 0 || !showContextMeter || !contextUsage) {
                             return null;
@@ -7485,26 +7486,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             void navigator.clipboard.writeText(source);
                           }
                         }}
-                        onSelectRoadmapNode={(_roadmapId, _nodeId, nodeTitle) => {
+                        onSelectRoadmapNode={(roadmapId, nodeId, nodeTitle) => {
                           void handleSendMessage(
                             `Explain "${nodeTitle}" and how it connects to my learning path`,
                             selectedModel,
-                            selectedEffort
+                            selectedEffort,
+                            undefined,
+                            [],
+                            undefined,
+                            undefined,
+                            undefined,
+                            undefined,
+                            undefined,
+                            undefined,
+                            { roadmapId, nodeId }
                           );
                         }}
-                        onRoadmapNodeAction={(action, node) => {
-                          const promptByAction: Record<RoadmapBlockNodeAction, string> = {
-                            explain: `Explain "${node.nodeTitle}" from the ${node.roadmapTitle} roadmap`,
-                            diagnose: `/diagnose ${node.nodeTitle}`,
-                            practice: `/practice ${node.nodeTitle}`,
-                            flashcards: `/flashcards ${node.nodeTitle}`,
-                          };
-                          void handleSendMessage(
-                            promptByAction[action],
-                            selectedModel,
-                            selectedEffort
-                          );
-                        }}
+                        onRoadmapNodeAction={handleRoadmapNodeAction}
                       />
                     );
                   })()}
