@@ -704,10 +704,10 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                         {getSkillIcon(skill.name, 14)}
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+                        <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
                           {formatSkillTitle(skill.name)}
                         </div>
-                        <div className="truncate text-[11.5px] text-neutral-400">
+                        <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
                           {isBuiltinSkill(skill) ? "Built-in" : skill.sourceLabel || "Community"} ·{" "}
                           {formatSkillDescription(skill.description)}
                         </div>
@@ -817,7 +817,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+                        <span className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
                           {formatSkillTitle(skill.name)}
                         </span>
                         {getScopeBadge(skill)}
@@ -831,7 +831,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="truncate text-[11.5px] text-neutral-400">
+                      <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
                         {isBuiltinSkill(skill)
                           ? "Built-in"
                           : skill.scope === "org"

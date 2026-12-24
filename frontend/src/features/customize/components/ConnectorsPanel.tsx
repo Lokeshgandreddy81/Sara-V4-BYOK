@@ -92,10 +92,10 @@ function WebSearchRow({
             <Globe size={14} strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
-            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
               Web search
             </div>
-            <div className="truncate text-[11.5px] text-neutral-400">
+            <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
               Web search · Lets Sara search the web in chats with your own key (Tavily, Brave or
               Serper).
             </div>
@@ -232,10 +232,10 @@ function CatalogCard({
             size={24}
           />
           <div className="min-w-0">
-            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
               {connector.name}
             </div>
-            <div className="truncate text-[11.5px] text-neutral-400">
+            <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
               {connector.category} · {connector.description}
             </div>
           </div>
@@ -668,6 +668,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
         >
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <input
+              type="text"
               name="mcp-name"
               autoComplete="off"
               maxLength={32}

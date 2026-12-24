@@ -454,10 +454,10 @@ function PluginCard({
         <div className="flex min-w-0 items-center gap-3">
           <CatalogLogo id={plugin.id} name={plugin.name} category={plugin.category} size={24} />
           <div className="min-w-0">
-            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px]">
+            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
               {plugin.name}
             </div>
-            <div className="truncate text-[11.5px] text-neutral-400">
+            <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
               {plugin.category} · {plugin.description}
             </div>
           </div>
@@ -468,13 +468,13 @@ function PluginCard({
         </span>
 
         <div className="provider-row-actions col-span-2 flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:col-span-1 sm:flex-nowrap sm:justify-end sm:whitespace-nowrap">
-          <span className="min-w-0 truncate text-[12px] text-neutral-500 sm:text-[12.5px]">
+          <span className="min-w-0 truncate text-[12px] text-neutral-500 sm:text-[12.5px] max-md:whitespace-normal">
             {missing.length > 0 && onOpenConnectors ? (
               <button
                 type="button"
                 onClick={onOpenConnectors}
                 title={`Connect ${connectLabel}`}
-                className="max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-[12px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline"
+                className="max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-[12px] text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline max-md:whitespace-normal max-md:text-left"
               >
                 Connect {connectLabel}
               </button>
@@ -550,6 +550,7 @@ function PluginCard({
           >
             <input
               type="text"
+              autoComplete="off"
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               placeholder={`Target for ${plugin.name} (e.g. repo, topic, incident)`}
@@ -557,6 +558,7 @@ function PluginCard({
             />
             <input
               type="text"
+              autoComplete="off"
               value={focus}
               onChange={(e) => setFocus(e.target.value)}
               placeholder="Optional focus"
@@ -1150,6 +1152,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
           <div className="flex flex-wrap gap-2">
             <input
               type="text"
+              autoComplete="off"
               value={wfName}
               onChange={(e) => setWfName(e.target.value)}
               placeholder="Workflow name (e.g. Architecture Review)"
@@ -1157,6 +1160,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
             />
             <input
               type="text"
+              autoComplete="off"
               value={wfDesc}
               onChange={(e) => setWfDesc(e.target.value)}
               placeholder="Short description"
@@ -1208,6 +1212,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                 />
                 <input
                   type="text"
+                  autoComplete="off"
                   value={step.title}
                   onChange={(e) =>
                     setWfSteps((prev) =>
@@ -1219,6 +1224,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                 />
                 <input
                   type="text"
+                  autoComplete="off"
                   value={step.queryTemplate}
                   onChange={(e) =>
                     setWfSteps((prev) =>
@@ -1475,6 +1481,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="text"
+                      autoComplete="off"
                       value={customTargets[wf.id] ?? ""}
                       onChange={(e) =>
                         setCustomTargets((prev) => ({ ...prev, [wf.id]: e.target.value }))
@@ -1527,6 +1534,7 @@ export const CustomizePluginsTab: React.FC<CustomizePluginsTabProps> = ({
           <div className="flex flex-wrap items-center gap-1.5">
             <input
               type="search"
+              autoComplete="off"
               data-testid="workflow-runs-search"
               aria-label="Search workflow runs"
               value={runSearchQuery}

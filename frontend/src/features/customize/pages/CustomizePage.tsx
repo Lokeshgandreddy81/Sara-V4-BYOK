@@ -680,7 +680,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                         ? "Color Themes"
                         : activeCategory}
             </h1>
-            <p className="mt-1 text-[13px] text-[var(--text-muted)] line-clamp-2 sm:line-clamp-none">
+            <p className="mt-1 text-[13px] text-[var(--text-muted)]">
               {activeCategory === "Providers"
                 ? "Bring your own API keys for frontier reasoning, coding, and multimodal intelligence."
                 : activeCategory === "Skills"

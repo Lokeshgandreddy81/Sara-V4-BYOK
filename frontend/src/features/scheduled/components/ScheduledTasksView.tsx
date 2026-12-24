@@ -1834,6 +1834,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
                       )}
                       <input
                         type="search"
+                        autoComplete="off"
                         data-testid="scheduled-run-history-search"
                         aria-label="Search run history"
                         value={runHistorySearch}
