@@ -15,6 +15,10 @@ import { REVIEW_RATING_LABELS, REVIEW_RATINGS } from "@charan-interiors/contract
 /**
  * Selectively adapted from ts-fsrs 5.2.3 (FSRS-6) with the 5.3.1 (PR #315)
  * learning-step fix, ported verbatim from learnharness/plugins/flashcards/src/scheduler.cjs.
+ *
+ * The model is pinned: newer ts-fsrs releases default to FSRS-7, so never bump these weights
+ * by upgrading a dependency. Any change must update FSRS_MODEL.version and regenerate
+ * flashcardsScheduler.golden.json (see flashcardsScheduler.golden.test.ts).
  */
 const W = Object.freeze([
   0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835,
@@ -30,6 +34,14 @@ const round8 = (v: number): number => +v.toFixed(8);
 
 const DECAY = -W[20];
 const FACTOR = round8(Math.exp(Math.pow(DECAY, -1) * Math.log(0.9)) - 1);
+
+/** The one pinned FSRS model every scheduler and retrievability reader in Sara uses. */
+export const FSRS_MODEL = Object.freeze({
+  version: "FSRS-6 (ts-fsrs 5.2.3 + 5.3.1 learning-step fix)",
+  weights: W,
+  decay: DECAY,
+  factor: FACTOR,
+});
 
 const STATE_NAME_TO_CODE: Readonly<Record<FsrsStateName, 0 | 1 | 2 | 3>> = {
   new: 0,

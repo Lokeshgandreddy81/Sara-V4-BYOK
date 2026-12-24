@@ -1,0 +1,969 @@
+{
+  "model": "FSRS-6 (ts-fsrs 5.2.3 + 5.3.1 learning-step fix)",
+  "timezone": "UTC",
+  "cases": [
+    {
+      "name": "step 0 (new) graded 1",
+      "input": {
+        "due": 1791626400000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "new",
+        "last_review": null
+      },
+      "rating": 1,
+      "now": 1791626400000,
+      "expected": {
+        "due": 1791626460000,
+        "stability": 0.212,
+        "difficulty": 6.4133,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "learning",
+        "last_review": 1791626400000
+      }
+    },
+    {
+      "name": "step 0 (new) graded 2",
+      "input": {
+        "due": 1791626400000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "new",
+        "last_review": null
+      },
+      "rating": 2,
+      "now": 1791626400000,
+      "expected": {
+        "due": 1791626760000,
+        "stability": 1.2931,
+        "difficulty": 5.11217071,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "learning",
+        "last_review": 1791626400000
+      }
+    },
+    {
+      "name": "step 0 (new) graded 3",
+      "input": {
+        "due": 1791626400000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "new",
+        "last_review": null
+      },
+      "rating": 3,
+      "now": 1791626400000,
+      "expected": {
+        "due": 1791627000000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791626400000
+      }
+    },
+    {
+      "name": "step 0 (new) graded 4",
+      "input": {
+        "due": 1791626400000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 0,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "new",
+        "last_review": null
+      },
+      "rating": 4,
+      "now": 1791626400000,
+      "expected": {
+        "due": 1792296000000,
+        "stability": 8.2956,
+        "difficulty": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 8,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791626400000,
+        "dueDay": "2026-10-18"
+      }
+    },
+    {
+      "name": "step 1 (learning) graded 1",
+      "input": {
+        "due": 1791627000000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791626400000
+      },
+      "rating": 1,
+      "now": 1791627000000,
+      "expected": {
+        "due": 1791627060000,
+        "stability": 0.77508398,
+        "difficulty": 7.39450274,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "learning",
+        "last_review": 1791627000000
+      }
+    },
+    {
+      "name": "step 1 (learning) graded 2",
+      "input": {
+        "due": 1791627000000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791626400000
+      },
+      "rating": 2,
+      "now": 1791627000000,
+      "expected": {
+        "due": 1791627360000,
+        "stability": 1.33337872,
+        "difficulty": 4.75285849,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791627000000
+      }
+    },
+    {
+      "name": "step 1 (learning) graded 3",
+      "input": {
+        "due": 1791627000000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791626400000
+      },
+      "rating": 3,
+      "now": 1791627000000,
+      "expected": {
+        "due": 1791777600000,
+        "stability": 2.3065,
+        "difficulty": 2.11121424,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-12"
+      }
+    },
+    {
+      "name": "step 1 (learning) graded 4",
+      "input": {
+        "due": 1791627000000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 1,
+        "lapses": 0,
+        "learning_steps": 1,
+        "state": "learning",
+        "last_review": 1791626400000
+      },
+      "rating": 4,
+      "now": 1791627000000,
+      "expected": {
+        "due": 1791950400000,
+        "stability": 3.94605407,
+        "difficulty": 1,
+        "elapsed_days": 0,
+        "scheduled_days": 4,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-14"
+      }
+    },
+    {
+      "name": "step 2 (review) graded 1",
+      "input": {
+        "due": 1791777600000,
+        "stability": 2.3065,
+        "difficulty": 2.11121424,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-12"
+      },
+      "rating": 1,
+      "now": 1792058400000,
+      "expected": {
+        "due": 1792059000000,
+        "stability": 0.68273481,
+        "difficulty": 7.39223814,
+        "elapsed_days": 5,
+        "scheduled_days": 0,
+        "reps": 3,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792058400000
+      }
+    },
+    {
+      "name": "step 2 (review) graded 2",
+      "input": {
+        "due": 1791777600000,
+        "stability": 2.3065,
+        "difficulty": 2.11121424,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-12"
+      },
+      "rating": 2,
+      "now": 1792058400000,
+      "expected": {
+        "due": 1793073600000,
+        "stability": 11.85291529,
+        "difficulty": 4.74828477,
+        "elapsed_days": 5,
+        "scheduled_days": 12,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792058400000,
+        "dueDay": "2026-10-27"
+      }
+    },
+    {
+      "name": "step 2 (review) graded 3",
+      "input": {
+        "due": 1791777600000,
+        "stability": 2.3065,
+        "difficulty": 2.11121424,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-12"
+      },
+      "rating": 3,
+      "now": 1792058400000,
+      "expected": {
+        "due": 1793592000000,
+        "stability": 18.18015363,
+        "difficulty": 2.1043314,
+        "elapsed_days": 5,
+        "scheduled_days": 18,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792058400000,
+        "dueDay": "2026-11-02"
+      }
+    },
+    {
+      "name": "step 2 (review) graded 4",
+      "input": {
+        "due": 1791777600000,
+        "stability": 2.3065,
+        "difficulty": 2.11121424,
+        "elapsed_days": 0,
+        "scheduled_days": 2,
+        "reps": 2,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1791627000000,
+        "dueDay": "2026-10-12"
+      },
+      "rating": 4,
+      "now": 1792058400000,
+      "expected": {
+        "due": 1794801600000,
+        "stability": 32.03626588,
+        "difficulty": 1,
+        "elapsed_days": 5,
+        "scheduled_days": 32,
+        "reps": 3,
+        "lapses": 0,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792058400000,
+        "dueDay": "2026-11-16"
+      }
+    },
+    {
+      "name": "step 3 (relearning) graded 1",
+      "input": {
+        "due": 1792059000000,
+        "stability": 0.68273481,
+        "difficulty": 7.39223814,
+        "elapsed_days": 5,
+        "scheduled_days": 0,
+        "reps": 3,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792058400000
+      },
+      "rating": 1,
+      "now": 1792059000000,
+      "expected": {
+        "due": 1792059600000,
+        "stability": 0.24856267,
+        "difficulty": 9.12807478,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      }
+    },
+    {
+      "name": "step 3 (relearning) graded 2",
+      "input": {
+        "due": 1792059000000,
+        "stability": 0.68273481,
+        "difficulty": 7.39223814,
+        "elapsed_days": 5,
+        "scheduled_days": 0,
+        "reps": 3,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792058400000
+      },
+      "rating": 2,
+      "now": 1792059000000,
+      "expected": {
+        "due": 1792059900000,
+        "stability": 0.42760292,
+        "difficulty": 8.25407453,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      }
+    },
+    {
+      "name": "step 3 (relearning) graded 3",
+      "input": {
+        "due": 1792059000000,
+        "stability": 0.68273481,
+        "difficulty": 7.39223814,
+        "elapsed_days": 5,
+        "scheduled_days": 0,
+        "reps": 3,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792058400000
+      },
+      "rating": 3,
+      "now": 1792059000000,
+      "expected": {
+        "due": 1792123200000,
+        "stability": 0.73560626,
+        "difficulty": 7.38007427,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059000000,
+        "dueDay": "2026-10-16"
+      }
+    },
+    {
+      "name": "step 3 (relearning) graded 4",
+      "input": {
+        "due": 1792059000000,
+        "stability": 0.68273481,
+        "difficulty": 7.39223814,
+        "elapsed_days": 5,
+        "scheduled_days": 0,
+        "reps": 3,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792058400000
+      },
+      "rating": 4,
+      "now": 1792059000000,
+      "expected": {
+        "due": 1792123200000,
+        "stability": 1.2654651,
+        "difficulty": 6.50607402,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059000000,
+        "dueDay": "2026-10-16"
+      }
+    },
+    {
+      "name": "step 4 (relearning) graded 1",
+      "input": {
+        "due": 1792059900000,
+        "stability": 0.42760292,
+        "difficulty": 8.25407453,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      },
+      "rating": 1,
+      "now": 1792059900000,
+      "expected": {
+        "due": 1792060500000,
+        "stability": 0.16054465,
+        "difficulty": 9.41135454,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059900000
+      }
+    },
+    {
+      "name": "step 4 (relearning) graded 2",
+      "input": {
+        "due": 1792059900000,
+        "stability": 0.42760292,
+        "difficulty": 8.25407453,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      },
+      "rating": 2,
+      "now": 1792059900000,
+      "expected": {
+        "due": 1792060800000,
+        "stability": 0.27618532,
+        "difficulty": 8.82620169,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059900000
+      }
+    },
+    {
+      "name": "step 4 (relearning) graded 3",
+      "input": {
+        "due": 1792059900000,
+        "stability": 0.42760292,
+        "difficulty": 8.25407453,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      },
+      "rating": 3,
+      "now": 1792059900000,
+      "expected": {
+        "due": 1792123200000,
+        "stability": 0.47512222,
+        "difficulty": 8.24104882,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      }
+    },
+    {
+      "name": "step 4 (relearning) graded 4",
+      "input": {
+        "due": 1792059900000,
+        "stability": 0.42760292,
+        "difficulty": 8.25407453,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "reps": 4,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792059000000
+      },
+      "rating": 4,
+      "now": 1792059900000,
+      "expected": {
+        "due": 1792123200000,
+        "stability": 0.81735382,
+        "difficulty": 7.65589596,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      }
+    },
+    {
+      "name": "step 5 (review) graded 1",
+      "input": {
+        "due": 1792123200000,
+        "stability": 0.47512222,
+        "difficulty": 8.24104882,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      },
+      "rating": 1,
+      "now": 1792663200000,
+      "expected": {
+        "due": 1792663800000,
+        "stability": 0.24737471,
+        "difficulty": 9.40707307,
+        "elapsed_days": 7,
+        "scheduled_days": 0,
+        "reps": 6,
+        "lapses": 2,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1792663200000
+      }
+    },
+    {
+      "name": "step 5 (review) graded 2",
+      "input": {
+        "due": 1792123200000,
+        "stability": 0.47512222,
+        "difficulty": 8.24104882,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      },
+      "rating": 2,
+      "now": 1792663200000,
+      "expected": {
+        "due": 1792814400000,
+        "stability": 2.3048428,
+        "difficulty": 8.81755461,
+        "elapsed_days": 7,
+        "scheduled_days": 2,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-24"
+      }
+    },
+    {
+      "name": "step 5 (review) graded 3",
+      "input": {
+        "due": 1792123200000,
+        "stability": 0.47512222,
+        "difficulty": 8.24104882,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      },
+      "rating": 3,
+      "now": 1792663200000,
+      "expected": {
+        "due": 1792987200000,
+        "stability": 3.5175575,
+        "difficulty": 8.22803614,
+        "elapsed_days": 7,
+        "scheduled_days": 4,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-26"
+      }
+    },
+    {
+      "name": "step 5 (review) graded 4",
+      "input": {
+        "due": 1792123200000,
+        "stability": 0.47512222,
+        "difficulty": 8.24104882,
+        "elapsed_days": 0,
+        "scheduled_days": 1,
+        "reps": 5,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792059900000,
+        "dueDay": "2026-10-16"
+      },
+      "rating": 4,
+      "now": 1792663200000,
+      "expected": {
+        "due": 1793160000000,
+        "stability": 6.17329925,
+        "difficulty": 7.63851767,
+        "elapsed_days": 7,
+        "scheduled_days": 6,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-28"
+      }
+    },
+    {
+      "name": "step 6 (review) graded 1",
+      "input": {
+        "due": 1793160000000,
+        "stability": 6.17329925,
+        "difficulty": 7.63851767,
+        "elapsed_days": 7,
+        "scheduled_days": 6,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-28"
+      },
+      "rating": 1,
+      "now": 1794218400000,
+      "expected": {
+        "due": 1794219000000,
+        "stability": 1.21141161,
+        "difficulty": 9.20902519,
+        "elapsed_days": 18,
+        "scheduled_days": 0,
+        "reps": 7,
+        "lapses": 2,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1794218400000
+      }
+    },
+    {
+      "name": "step 6 (review) graded 2",
+      "input": {
+        "due": 1793160000000,
+        "stability": 6.17329925,
+        "difficulty": 7.63851767,
+        "elapsed_days": 7,
+        "scheduled_days": 6,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-28"
+      },
+      "rating": 2,
+      "now": 1794218400000,
+      "expected": {
+        "due": 1795579200000,
+        "stability": 15.84454957,
+        "difficulty": 8.41756635,
+        "elapsed_days": 18,
+        "scheduled_days": 16,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-11-25"
+      }
+    },
+    {
+      "name": "step 6 (review) graded 3",
+      "input": {
+        "due": 1793160000000,
+        "stability": 6.17329925,
+        "difficulty": 7.63851767,
+        "elapsed_days": 7,
+        "scheduled_days": 6,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-28"
+      },
+      "rating": 3,
+      "now": 1794218400000,
+      "expected": {
+        "due": 1796097600000,
+        "stability": 22.25452693,
+        "difficulty": 7.62610752,
+        "elapsed_days": 18,
+        "scheduled_days": 22,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-12-01"
+      }
+    },
+    {
+      "name": "step 6 (review) graded 4",
+      "input": {
+        "due": 1793160000000,
+        "stability": 6.17329925,
+        "difficulty": 7.63851767,
+        "elapsed_days": 7,
+        "scheduled_days": 6,
+        "reps": 6,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1792663200000,
+        "dueDay": "2026-10-28"
+      },
+      "rating": 4,
+      "now": 1794218400000,
+      "expected": {
+        "due": 1797307200000,
+        "stability": 36.29183057,
+        "difficulty": 6.83464869,
+        "elapsed_days": 18,
+        "scheduled_days": 36,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-12-15"
+      }
+    },
+    {
+      "name": "step 7 (review) graded 1",
+      "input": {
+        "due": 1795579200000,
+        "stability": 15.84454957,
+        "difficulty": 8.41756635,
+        "elapsed_days": 18,
+        "scheduled_days": 16,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-11-25"
+      },
+      "rating": 1,
+      "now": 1798106400000,
+      "expected": {
+        "due": 1798107000000,
+        "stability": 1.94580351,
+        "difficulty": 9.46509319,
+        "elapsed_days": 45,
+        "scheduled_days": 0,
+        "reps": 8,
+        "lapses": 2,
+        "learning_steps": 0,
+        "state": "relearning",
+        "last_review": 1798106400000
+      }
+    },
+    {
+      "name": "step 7 (review) graded 2",
+      "input": {
+        "due": 1795579200000,
+        "stability": 15.84454957,
+        "difficulty": 8.41756635,
+        "elapsed_days": 18,
+        "scheduled_days": 16,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-11-25"
+      },
+      "rating": 2,
+      "now": 1798106400000,
+      "expected": {
+        "due": 1800849600000,
+        "stability": 31.91578636,
+        "difficulty": 8.93473517,
+        "elapsed_days": 45,
+        "scheduled_days": 32,
+        "reps": 8,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1798106400000,
+        "dueDay": "2027-01-25"
+      }
+    },
+    {
+      "name": "step 7 (review) graded 3",
+      "input": {
+        "due": 1795579200000,
+        "stability": 15.84454957,
+        "difficulty": 8.41756635,
+        "elapsed_days": 18,
+        "scheduled_days": 16,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-11-25"
+      },
+      "rating": 3,
+      "now": 1798106400000,
+      "expected": {
+        "due": 1801800000000,
+        "stability": 42.56759046,
+        "difficulty": 8.40437715,
+        "elapsed_days": 45,
+        "scheduled_days": 43,
+        "reps": 8,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1798106400000,
+        "dueDay": "2027-02-05"
+      }
+    },
+    {
+      "name": "step 7 (review) graded 4",
+      "input": {
+        "due": 1795579200000,
+        "stability": 15.84454957,
+        "difficulty": 8.41756635,
+        "elapsed_days": 18,
+        "scheduled_days": 16,
+        "reps": 7,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1794218400000,
+        "dueDay": "2026-11-25"
+      },
+      "rating": 4,
+      "now": 1798106400000,
+      "expected": {
+        "due": 1803787200000,
+        "stability": 65.89413285,
+        "difficulty": 7.87401913,
+        "elapsed_days": 45,
+        "scheduled_days": 66,
+        "reps": 8,
+        "lapses": 1,
+        "learning_steps": 0,
+        "state": "review",
+        "last_review": 1798106400000,
+        "dueDay": "2027-02-28"
+      }
+    }
+  ]
+}

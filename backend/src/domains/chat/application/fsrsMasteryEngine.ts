@@ -1,25 +1,22 @@
 /**
- * Stateful FSRS-6 Mastery Engine for LearnHarness & Roadmaps (Wave 15 — P2 Moat)
+ * FSRS-6 mastery read-outs for the flashcard mastery panel only.
  *
- * Layers real-time memory retrievability, concept-level mastery aggregation,
- * exam-date readiness forecasting, and load-balanced fuzz scheduling on top of
- * Sara's FSRS schedule state so roadmap nodes and flashcards reflect actual
- * memory decay rather than static completion checkmarks.
+ * Layers retrievability, per-deck concept mastery, exam-date readiness forecasting and
+ * load-balanced interval picking on top of Sara's FSRS schedule state. It must not drive
+ * roadmap node status, colours or badges: the roadmaps × FSRS audit rejected mastery scores and
+ * decay styling on the map (specs/roadmaps-fsrs-sync, I8, F10, F12).
+ *
+ * Decay comes from the pinned scheduler model, never a local literal, so the two cannot drift.
  */
 
 import type { Flashcard, FsrsState } from "@charan-interiors/contracts";
-import { studyDay } from "./flashcardsScheduler.js";
+import { FSRS_MODEL, studyDay } from "./flashcardsScheduler.js";
 
 const DAY_MS = 86_400_000;
-const FSRS_DECAY = -0.1542;
+const FSRS_DECAY = FSRS_MODEL.decay;
 const FSRS_FACTOR = Math.exp((1 / FSRS_DECAY) * Math.log(0.9)) - 1;
 
-export type MasteryBand =
-  | "unseen"
-  | "fragile"
-  | "developing"
-  | "proficient"
-  | "mastered";
+export type MasteryBand = "unseen" | "fragile" | "developing" | "proficient" | "mastered";
 
 export interface ConceptMasterySummary {
   conceptKey: string;
@@ -76,10 +73,7 @@ function round4(v: number): number {
  * Computes real-time FSRS power-law retrievability R(t, S) in [0, 1].
  * Returns 0 for unseen (`new`) cards with no stability/review history.
  */
-export function computeRetrievability(
-  schedule: FsrsState,
-  atMs = Date.now()
-): number {
+export function computeRetrievability(schedule: FsrsState, atMs = Date.now()): number {
   if (schedule.state === "new" || schedule.stability <= 0 || schedule.last_review == null) {
     return 0;
   }
@@ -91,10 +85,7 @@ export function computeRetrievability(
 /**
  * Classifies a concept's 0–100 mastery score into a learner-facing mastery band.
  */
-export function classifyMasteryBand(
-  masteryScore: number,
-  reviewedCount: number
-): MasteryBand {
+export function classifyMasteryBand(masteryScore: number, reviewedCount: number): MasteryBand {
   if (reviewedCount === 0) return "unseen";
   if (masteryScore < 40) return "fragile";
   if (masteryScore < 65) return "developing";
@@ -186,7 +177,10 @@ export function computeConceptMasterySummary(
 
   // Weakest / most urgent concepts first so learners prioritize high-leverage review
   summaries.sort(
-    (a, b) => a.masteryScore - b.masteryScore || b.dueCount - a.dueCount || a.conceptKey.localeCompare(b.conceptKey)
+    (a, b) =>
+      a.masteryScore - b.masteryScore ||
+      b.dueCount - a.dueCount ||
+      a.conceptKey.localeCompare(b.conceptKey)
   );
   return summaries;
 }
@@ -299,10 +293,7 @@ export function selectLoadBalancedIntervalDays(params: {
     const dayKey = studyDay(nowMs + candidateDays * DAY_MS, dayStart);
     const load = params.existingDueCountsByStudyDay.get(dayKey) ?? 0;
 
-    if (
-      load < bestLoad ||
-      (load === bestLoad && Math.abs(delta) < Math.abs(bestDays - optimal))
-    ) {
+    if (load < bestLoad || (load === bestLoad && Math.abs(delta) < Math.abs(bestDays - optimal))) {
       bestLoad = load;
       bestDays = candidateDays;
       bestStudyDay = dayKey;
