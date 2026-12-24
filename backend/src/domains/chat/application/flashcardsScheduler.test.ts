@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import type {
   Flashcard,
@@ -21,6 +23,15 @@ import {
 } from "./flashcardsScheduler.js";
 
 const require = createRequire(import.meta.url);
+
+// The reference scheduler lives in the separate learnharness checkout next to this repo. Where it
+// is absent (CI, a fresh clone) the parity check is skipped rather than failing the suite.
+const LEARNHARNESS_SCHEDULER = fileURLToPath(
+  new URL("../../../../../../learnharness/plugins/flashcards/src/scheduler.cjs", import.meta.url)
+);
+const skipWithoutLearnharness = existsSync(LEARNHARNESS_SCHEDULER)
+  ? false
+  : `learnharness checkout not found at ${LEARNHARNESS_SCHEDULER}`;
 
 interface RefSchedule {
   due: number;
@@ -57,50 +68,56 @@ function toFsrsState(ref: RefSchedule): FsrsState {
   return out;
 }
 
-test("FSRS-6 rate() matches learnharness/plugins/flashcards/src/scheduler.cjs bit-for-bit across all 4 ratings and states", () => {
-  const ref = require("../../../../../../learnharness/plugins/flashcards/src/scheduler.cjs") as {
-    createSchedule: (now?: number) => RefSchedule;
-    rate: (
-      schedule: RefSchedule,
-      rating: number,
-      now?: number,
-      settings?: Record<string, unknown>
-    ) => RefSchedule;
-  };
+test(
+  "FSRS-6 rate() matches learnharness/plugins/flashcards/src/scheduler.cjs bit-for-bit across all 4 ratings and states",
+  {
+    skip: skipWithoutLearnharness,
+  },
+  () => {
+    const ref = require(LEARNHARNESS_SCHEDULER) as {
+      createSchedule: (now?: number) => RefSchedule;
+      rate: (
+        schedule: RefSchedule,
+        rating: number,
+        now?: number,
+        settings?: Record<string, unknown>
+      ) => RefSchedule;
+    };
 
-  const t0 = Date.UTC(2026, 9, 10, 10, 0, 0);
+    const t0 = Date.UTC(2026, 9, 10, 10, 0, 0);
 
-  // 1. New card graded with each of the 4 ratings (Again, Hard, Good, Easy)
-  for (const rating of [1, 2, 3, 4] as ReviewRating[]) {
-    const actual = rate(createSchedule(t0), rating, t0);
-    const expected = toFsrsState(ref.rate(ref.createSchedule(t0), rating, t0));
-    assert.deepEqual(actual, expected, `New card rating ${rating} must match learnharness`);
+    // 1. New card graded with each of the 4 ratings (Again, Hard, Good, Easy)
+    for (const rating of [1, 2, 3, 4] as ReviewRating[]) {
+      const actual = rate(createSchedule(t0), rating, t0);
+      const expected = toFsrsState(ref.rate(ref.createSchedule(t0), rating, t0));
+      assert.deepEqual(actual, expected, `New card rating ${rating} must match learnharness`);
+    }
+
+    // 2. Multi-step sequence: New -> Good (learning step 1) -> Good (graduates to review)
+    //    -> 5 days later -> Again (relearning + lapse) -> Good (back to review) -> Easy
+    const sequence: Array<{ rating: ReviewRating; offsetMs: number }> = [
+      { rating: 3, offsetMs: 0 },
+      { rating: 3, offsetMs: 10 * 60_000 },
+      { rating: 1, offsetMs: 5 * 86_400_000 },
+      { rating: 2, offsetMs: 5 * 86_400_000 + 10 * 60_000 },
+      { rating: 3, offsetMs: 5 * 86_400_000 + 25 * 60_000 },
+      { rating: 4, offsetMs: 12 * 86_400_000 },
+      { rating: 2, offsetMs: 30 * 86_400_000 },
+    ];
+
+    let actualState = createSchedule(t0);
+    let refState = ref.createSchedule(t0);
+
+    for (const step of sequence) {
+      const now = t0 + step.offsetMs;
+      actualState = rate(actualState, step.rating, now);
+      refState = ref.rate(refState, step.rating, now);
+      assert.deepEqual(actualState, toFsrsState(refState));
+    }
+    assert.equal(actualState.lapses, 1);
+    assert.equal(actualState.state, "review");
   }
-
-  // 2. Multi-step sequence: New -> Good (learning step 1) -> Good (graduates to review)
-  //    -> 5 days later -> Again (relearning + lapse) -> Good (back to review) -> Easy
-  const sequence: Array<{ rating: ReviewRating; offsetMs: number }> = [
-    { rating: 3, offsetMs: 0 },
-    { rating: 3, offsetMs: 10 * 60_000 },
-    { rating: 1, offsetMs: 5 * 86_400_000 },
-    { rating: 2, offsetMs: 5 * 86_400_000 + 10 * 60_000 },
-    { rating: 3, offsetMs: 5 * 86_400_000 + 25 * 60_000 },
-    { rating: 4, offsetMs: 12 * 86_400_000 },
-    { rating: 2, offsetMs: 30 * 86_400_000 },
-  ];
-
-  let actualState = createSchedule(t0);
-  let refState = ref.createSchedule(t0);
-
-  for (const step of sequence) {
-    const now = t0 + step.offsetMs;
-    actualState = rate(actualState, step.rating, now);
-    refState = ref.rate(refState, step.rating, now);
-    assert.deepEqual(actualState, toFsrsState(refState));
-  }
-  assert.equal(actualState.lapses, 1);
-  assert.equal(actualState.state, "review");
-});
+);
 
 test("preview() and previewIntervals() produce all 4 rating previews with human-readable labels", () => {
   const t0 = Date.UTC(2026, 9, 10, 10, 0, 0);
