@@ -51,7 +51,7 @@ Deferred with triggers: **F5, F7, F8**. Rejected: **F6, F10, F12, F13, F15, F19,
 | T6  | worker      | done   | `packages/contracts/src/{types,schemas}/flashcards.ts` (optional ids), `backend/src/domains/chat/application/flashcardsTools.ts`, `ChatWindow.tsx` (flashcards node action passes `roadmapAnchor` — after T1 merges), tests                                                                     | T1         | **F9.** New cards carry optional `roadmapId`/`nodeId` taken only from the lookup tool's JSON or the request's `roadmapAnchor`, validated (I1). Old cards parse unchanged. No FSRS state touched (I7). Done: ids come only from the request's validated `roadmapAnchor` (the lookup-tool path was not needed); only newly created cards are labelled; the frontend part already shipped with T1.                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | T7  | worker      | done   | `backend/src/domains/chat/application/{flashcardsScheduler.ts,fsrsMasteryEngine.ts}` (version constant, decay from weights, header), `flashcardsScheduler.test.ts`, new golden fixture                                                                                                          | —          | **F11, F22.** One pinned FSRS-6 model constant; `DECAY` read from the active weights; golden `rate()` fixture asserted in every run (C5); engine header says "flashcard mastery panel only". Done: `FSRS_MODEL` exported from the scheduler; mastery engine reads its decay; 32 golden vectors (TZ pinned to UTC) checked every run, and against learnharness where checked out.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | T8  | worker      | done   | `backend/src/domains/chat/application/roadmapContext.ts` (new) + test, `chat.service.ts` (context attach only), `frontend` roadmap panel turns passing `roadmapAnchor`                                                                                                                          | T1, T3, T5 | **F17, F18, F21.** `<roadmap_context>` built per I10 and appended to the current user turn only when `roadmapAnchor` is set. Tests: no answer keys or notes; orphan ids omitted; system prompt byte-identical with and without context. Rubric eval: ≥10 node-tied prompts graded with vs without context, results recorded here; cache-hit rate checked via `gen_ai.*`. Done, partly: block built and attached for every request with a valid `roadmapAnchor` (node actions and node explain; skipped on the /diagnose start turn, which carries the T1 note). **Not done:** the rubric eval and the cache-hit check need a live provider key, so they are open in Known Issues. Roadmap side panels were not wired: the topic chat panel uses the chapter-chat endpoint, and the tutor panel is not rendered anywhere. |
-| T9  | verifier    | queued | `specs/roadmaps-fsrs-sync/README.md` (Verification / Known Issues only)                                                                                                                                                                                                                         | T1–T8      | Independent review against I1–I10 and each DoD; required gates green.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| T9  | verifier    | done   | `specs/roadmaps-fsrs-sync/README.md` (Verification / Known Issues only)                                                                                                                                                                                                                         | T1–T8      | Independent review against I1–I10 and each DoD; required gates green.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 **Parallel lanes:** T1, T2 and T7 are independent and can run at once. T6 needs T1's contract
 field. T3 → T4 are sequential. T5 and T8 wait for their dependencies. `ChatWindow.tsx` and
@@ -104,8 +104,59 @@ and new slash commands (Rule 13).
 
 ## Verification
 
-_Filled in at closeout (T9)._
+**T9 independent verifier: PASS, no blocking defects** (2026-12-24). Read-only review of
+`0c1f1f47`, `42bf9bdd`, `4f2587c4`, `43557d17`, `7ac7dc92`, `c7d1c629`, `defeaf95`, `a60bfb08`
+against I1–I10, C1–C5 and each DoD. No rework round was needed (Rule 11).
+
+- Security (I4): all routes behind `requireSupabaseUser`, `user_id` only from `req.principal.uid`,
+  RLS on with `anon`/`authenticated` revoked, strict request schemas without diagnosis fields.
+- Guarded upsert: correct on SQLite and Postgres; the Postgres adapter maps `?` to `$n` and
+  returns `rowCount` as `changes`, so "stale" is reported correctly (checked by reading, not by a
+  Postgres test).
+- I5–I10 hold as specified. Deploying before the migration degrades to local-only progress with
+  queued changes and no data loss.
+- T7 golden vectors pass under UTC−8, UTC+5:30 and UTC+14.
+
+Coordinator gates on `a60bfb08` (repo root): `npm run typecheck` 0 errors; `npm test` all green
+(contracts 225/225, backend 1498 pass / 3 skipped — two learnharness cross-checks and the live
+Anthropic test — frontend 1047/1047, autonomous-sync 14/14); `npm run build` clean; `npm run lint`
+0 errors; `check:feature-boundaries`, `check:backend-domain-boundaries`,
+`check:knowledge-grounding` and `audit:secrets` pass. `format:check` fails on 91 older files outside
+this wave; every file this wave touched is formatted.
+
+**Deploy prerequisite:** apply `supabase/migrations/20261225000000_roadmap_node_progress.sql`
+to Supabase.
 
 ## Known Issues
 
-_Filled in at closeout._
+Open from the DoD:
+
+- **T8 rubric eval and cache-hit check not run.** Both need a live provider key. Run ≥10
+  node-tied prompts with and without `<roadmap_context>`, grade them, record results here, and
+  compare `gen_ai.*` cache-hit rates before and after.
+- **Roadmap side panels get no context.** The topic chat panel calls the chapter-chat endpoint;
+  the tutor panel is not rendered anywhere.
+- **Notes, proof links and checkpoint progress stay on the device.** Only status syncs.
+
+Non-blocking findings from T9:
+
+1. Two quick status changes to one node can land out of order on a multi-instance deploy, leaving
+   the server on the older one (`roadmapProgressSync.ts`, `sendNodeStatus`). Fix: send PUTs one at
+   a time per node.
+2. A click acknowledged while a roadmap is hydrating can briefly show the older server status
+   until the next open. Fix: skip nodes acknowledged after the GET was sent.
+3. One invalid import entry (a 400) or a persistent 500 makes the import re-send its whole payload
+   on every roadmap open. Fix: validate entries client-side and treat 400 as final.
+4. The import inserts one row per round trip; 5,000 rows on serverless Postgres could time out.
+   Fix: multi-row `INSERT … VALUES` in chunks.
+5. A typed `/diagnose` (no node click) still anchors on the title search's top hit, and T5 now
+   saves its record there. Fix: save only for anchors from a validated `roadmapAnchor` or an
+   exact-id lookup.
+6. `roadmapContext.ts` reads only the live node id, so a row saved under a renamed id shows as
+   "not started"; GET keeps only the newest row whole. No effect while the alias map is empty.
+7. The model-written diagnosis gap is fed back into the tutor context (clipped, brackets
+   stripped, own session only). Acceptable under F17.
+8. The Postgres path has no automated test; add one when CI has Postgres.
+9. Hydration saves on every open (merged `todo` entries differ from the sanitized copy), and the
+   per-turn block costs one cache miss on the next turn's history.
+10. Repo-wide `format:check` fails on 91 older files.
