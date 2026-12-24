@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import Database from "better-sqlite3";
 import { adaptSqliteDatabase } from "../../../platform/database/sqliteDatabaseClient.js";
+import { planAnthropicCacheBreakpoints } from "../providers/promptCachePlanner.js";
 import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
 import {
   attachRoadmapContextToLatestUserTurn,
@@ -87,4 +88,53 @@ test("the block joins only the latest user turn; system text and earlier turns a
   assert.equal(out[3]?.content, "Explain Git\n\n<roadmap_context>\nx\n</roadmap_context>");
   assert.deepEqual(attachRoadmapContextToLatestUserTurn(messages, undefined), messages);
   assert.equal(messages[3]?.content, "Explain Git", "the input is not mutated");
+});
+
+/**
+ * The block exists only in the turn that sends it; the client's history for the next turn does
+ * not carry it. That costs no cache reuse as long as no breakpoint ever covers the latest user
+ * turn: every prefix turn N caches must reappear byte-for-byte at the start of turn N+1.
+ */
+test("a roadmap_context block never breaks the next turn's cached prefix", () => {
+  const filler = "Earlier conversation about version control. ".repeat(40);
+  const history = [
+    { role: "user" as const, content: `First question. ${filler}` },
+    { role: "assistant" as const, content: `First answer. ${filler}` },
+    { role: "user" as const, content: `Second question. ${filler}` },
+    { role: "assistant" as const, content: `Second answer. ${filler}` },
+    { role: "user" as const, content: `Third question. ${filler}` },
+    { role: "assistant" as const, content: `Third answer. ${filler}` },
+  ];
+  const block = "<roadmap_context>\nNode: Git\n</roadmap_context>";
+  const system = "STABLE SYSTEM PROMPT ".repeat(80);
+
+  // Turn N: the node-tied question carries the block.
+  const turnN = attachRoadmapContextToLatestUserTurn(
+    [...history, { role: "user" as const, content: "Explain Git" }],
+    block
+  );
+  const plannedN = planAnthropicCacheBreakpoints({ system, messages: turnN });
+  assert.ok(plannedN.breakpointsPlaced >= 2, "the turn caches its history");
+  const lastN = plannedN.messages.at(-1);
+  assert.equal(typeof lastN?.content, "string", "the latest turn, with its block, is never cached");
+
+  // Turn N+1: the client's history has the question without the block.
+  const turnN1 = [
+    ...history,
+    { role: "user" as const, content: "Explain Git" },
+    { role: "assistant" as const, content: "Git tracks snapshots." },
+    { role: "user" as const, content: "And branches?" },
+  ];
+  const plain = (content: unknown) =>
+    typeof content === "string"
+      ? content
+      : (content as Array<{ text: string }>).map((part) => part.text).join("");
+  plannedN.messages.forEach((message, index) => {
+    if (typeof message.content === "string") return; // No breakpoint on this message.
+    const cachedPrefix = plannedN.messages
+      .slice(0, index + 1)
+      .map((m) => [m.role, plain(m.content)]);
+    const nextPrefix = turnN1.slice(0, index + 1).map((m) => [m.role, m.content]);
+    assert.deepEqual(nextPrefix, cachedPrefix, `prefix cached at message ${index} is reused`);
+  });
 });
