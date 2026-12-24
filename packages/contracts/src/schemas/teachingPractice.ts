@@ -402,6 +402,7 @@ export const ReadinessVerdictSchema = z.object({
 export const DiagnosticSessionStateSchema = z.object({
   roadmapLookedUp: z.boolean(),
   anchor: DiagnosticRoadmapAnchorSchema.optional(),
+  anchorConfirmed: z.boolean().optional(),
   posedCount: z.number().int().nonnegative(),
   checks: z.array(DiagnosticCheckSchema).max(DIAGNOSE_MAX_QUESTIONS),
   verdict: ReadinessVerdictSchema.optional(),

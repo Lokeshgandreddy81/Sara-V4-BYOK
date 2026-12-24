@@ -583,9 +583,14 @@ export class TeachingPracticeSessionStore {
    * Record that `lookup_roadmap_node` ran in a /diagnose session. The first matched node
    * becomes the anchor; later lookups (prerequisites) never move it.
    */
+  /**
+   * `confirmed` marks an anchor that is the exact node the learner chose (not a title search's top
+   * hit). Only the first anchor sticks, and with it whether it was confirmed.
+   */
   recordRoadmapLookup(
     conversationId: string,
-    anchor: DiagnosticRoadmapAnchor | undefined
+    anchor: DiagnosticRoadmapAnchor | undefined,
+    options: { confirmed?: boolean } = {}
   ): StateTransitionResult {
     const current = this.getOrCreate(conversationId);
     if (current.mode !== "diagnose" || !current.diagnostic) {
@@ -594,7 +599,9 @@ export class TeachingPracticeSessionStore {
     const diagnostic: DiagnosticSessionState = {
       ...current.diagnostic,
       roadmapLookedUp: true,
-      ...(!current.diagnostic.anchor && anchor ? { anchor } : {}),
+      ...(!current.diagnostic.anchor && anchor
+        ? { anchor, ...(options.confirmed ? { anchorConfirmed: true } : {}) }
+        : {}),
     };
     const next: TeachingPracticeSessionState = {
       ...current,

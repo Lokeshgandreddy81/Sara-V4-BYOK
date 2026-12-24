@@ -543,6 +543,47 @@ describe("/diagnose verdict on the roadmap node (T5)", () => {
     assert.ok(rows[0]?.diagnosedAt);
   });
 
+  function verdictAfterLookup(
+    store: TeachingPracticeSessionStore,
+    lookup: Record<string, unknown>
+  ) {
+    startDiagnose(store, "Git");
+    executeDiagnoseRoadmapLookup(CONV, lookup, store);
+    for (let i = 0; i < 2; i += 1) {
+      runTool(store, "probe", PROBE_INPUT);
+      resolveTeachingPracticeTurn({
+        conversationId: CONV,
+        latestUserMessage: "x",
+        requestedMode: "diagnose",
+        questionAnswer: { questionId: openQuestionId(store), kind: "probe", values: ["once"] },
+        store,
+      });
+    }
+    assert.equal(runTool(store, "diagnose_verdict", VERDICT_INPUT).ok, true);
+  }
+
+  it("does not save a typed /diagnose whose anchor is only a title search's top hit", async () => {
+    const store = new TeachingPracticeSessionStore();
+    const repo = makeRepo();
+    verdictAfterLookup(store, { query: "Git" });
+    const anchor = store.get(CONV)?.diagnostic?.anchor;
+    assert.ok(anchor, "the title search still anchors the diagnostic");
+    assert.notEqual(store.get(CONV)?.diagnostic?.anchorConfirmed, true);
+
+    assert.equal(await recordDiagnoseVerdictOnNode("u1", CONV, store, repo), false);
+    assert.deepEqual(await repo.list("u1", anchor.roadmapId), [], "no record on a guessed node");
+  });
+
+  it("saves when the model looked the node up by its exact ids", async () => {
+    const store = new TeachingPracticeSessionStore();
+    const repo = makeRepo();
+    verdictAfterLookup(store, { roadmapId: "frontend", nodeId: "git" });
+    assert.equal(store.get(CONV)?.diagnostic?.anchorConfirmed, true);
+
+    assert.equal(await recordDiagnoseVerdictOnNode("u1", CONV, store, repo), true);
+    assert.equal((await repo.get("u1", "frontend", "git"))?.diagnosisGap, VERDICT_INPUT.gap);
+  });
+
   it("writes nothing without a signed-in user, an anchor, or a verdict", async () => {
     const repo = makeRepo();
     const noVerdict = new TeachingPracticeSessionStore();

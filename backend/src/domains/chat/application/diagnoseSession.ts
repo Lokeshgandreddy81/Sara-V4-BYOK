@@ -91,7 +91,14 @@ export function executeDiagnoseRoadmapLookup(
   store: TeachingPracticeSessionStore = teachingPracticeSessionStore
 ): KnowledgeGroundingToolResult {
   const result = executeLookupRoadmapNode(input);
-  store.recordRoadmapLookup(conversationId, extractRoadmapAnchor(result.content));
+  const anchor = extractRoadmapAnchor(result.content);
+  // A lookup by exact ids (e.g. the ids the server's target note gave) names the learner's node;
+  // a title search only guesses, so its top hit is not confirmed.
+  const confirmed =
+    anchor !== undefined &&
+    input["roadmapId"] === anchor.roadmapId &&
+    input["nodeId"] === anchor.nodeId;
+  store.recordRoadmapLookup(conversationId, anchor, { confirmed });
   return result;
 }
 
@@ -125,7 +132,7 @@ export function seedDiagnoseAnchorFromRequest(
 ): DiagnosticRoadmapAnchor | undefined {
   const anchor = resolveCatalogRoadmapAnchor(ids);
   if (!anchor) return undefined;
-  const recorded = store.recordRoadmapLookup(conversationId, anchor);
+  const recorded = store.recordRoadmapLookup(conversationId, anchor, { confirmed: true });
   return recorded.ok && recorded.state.diagnostic?.anchor?.nodeId === anchor.nodeId
     ? anchor
     : undefined;
@@ -136,8 +143,9 @@ let defaultProgressRepo: RoadmapNodeProgressRepository | undefined;
 /**
  * After a successful diagnose_verdict, remembers it on the diagnosed node only, as a provisional
  * record ("checked {date} · gap: …"). It never changes the node's status and never credits other
- * nodes, including the verdict's `verified` list (specs/roadmaps-fsrs-sync, I6, I8, F14). A failed
- * write is logged and never fails the chat turn. Returns whether a record was written.
+ * nodes, including the verdict's `verified` list (specs/roadmaps-fsrs-sync, I6, I8, F14). Only a
+ * confirmed anchor is saved: a clicked node, or a lookup by exact ids. A failed write is logged and
+ * never fails the chat turn. Returns whether a record was written.
  */
 export async function recordDiagnoseVerdictOnNode(
   userId: string | null | undefined,
@@ -149,7 +157,9 @@ export async function recordDiagnoseVerdictOnNode(
   const diagnostic = store.get(conversationId)?.diagnostic;
   const anchor = diagnostic?.anchor;
   const verdict = diagnostic?.verdict;
-  if (!userId || !anchor || !verdict) return false;
+  // A typed /diagnose anchors on a title search's top hit, which may be another roadmap's node:
+  // only an anchor the learner chose exactly is saved on the map.
+  if (!userId || !anchor || !verdict || diagnostic?.anchorConfirmed !== true) return false;
   if (resolveCatalogNodeId(anchor.roadmapId, anchor.nodeId) !== anchor.nodeId) return false;
   try {
     await repo.recordDiagnosis(userId, anchor.roadmapId, anchor.nodeId, {

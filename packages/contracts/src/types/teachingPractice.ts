@@ -152,6 +152,12 @@ export interface DiagnosticSessionState {
   /** True once `lookup_roadmap_node` ran in this diagnose session (found or not). */
   roadmapLookedUp: boolean;
   anchor?: DiagnosticRoadmapAnchor | undefined;
+  /**
+   * True when the anchor is the exact node the learner chose (a clicked node's validated ids, or a
+   * lookup by exact ids), not a title search's top hit. Only a confirmed anchor gets its verdict
+   * saved on the roadmap. Server-only; never sent to the client.
+   */
+  anchorConfirmed?: boolean | undefined;
   /** Questions posed so far (open one included). */
   posedCount: number;
   checks: DiagnosticCheck[];

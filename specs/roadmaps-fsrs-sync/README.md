@@ -145,9 +145,7 @@ Non-blocking findings from T9:
 3. ~~One invalid import entry or a persistent 500 makes the import re-send everything on every roadmap open.~~ **Fixed:** entries are validated before sending (bad ones counted as rejected); a 4xx refusal other than 401/403/408/429 closes the import with a marker; server and network failures retry once per page load.
 4. The import inserts one row per round trip; 5,000 rows on serverless Postgres could time out.
    Fix: multi-row `INSERT … VALUES` in chunks.
-5. A typed `/diagnose` (no node click) still anchors on the title search's top hit, and T5 now
-   saves its record there. Fix: save only for anchors from a validated `roadmapAnchor` or an
-   exact-id lookup.
+5. ~~A typed `/diagnose` saved its record on the title search's top hit, possibly another roadmap's node.~~ **Fixed:** the session marks an anchor as confirmed only for a clicked node or a lookup by exact ids, and only a confirmed anchor's verdict is saved on the map.
 6. `roadmapContext.ts` reads only the live node id, so a row saved under a renamed id shows as
    "not started"; GET keeps only the newest row whole. No effect while the alias map is empty.
 7. The model-written diagnosis gap is fed back into the tutor context (clipped, brackets
