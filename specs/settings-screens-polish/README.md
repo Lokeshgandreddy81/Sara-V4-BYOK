@@ -56,9 +56,12 @@ Decisions:
 
 ## Known Issues
 
-1. The navy selected theme row is unchanged: `--theme-picker-row-selected-bg` (`#16385b`) is
-   pinned by `colorTheme.test.ts` and `color-theme-picker.spec.ts` as VS Code parity. Changing
-   it is a design decision to make explicitly, with those tests.
+1. ~~The navy selected theme row is unchanged.~~ **Fixed:** the selected row follows metric 3 and
+   8 in every theme: a soft `--surface-inset` fill, `--text-strong` name, `--text-muted`
+   description, and a check mark so selection never relies on colour alone. The four
+   `--theme-picker-row-selected-*` tokens (VS Code parity) are gone from all 22 themes, the
+   import mapping and `index.css`; saved custom themes that still carry them load unchanged. The
+   unit tests now require `--text-strong` on `--surface-inset` ≥ 4.5:1 in every theme.
 2. ~~`color-theme-picker.spec.ts` was already failing.~~ **Fixed:** it opens Themes from the
    account menu; the row-height check measures unzoomed CSS pixels (the default zoom is 85%); the
    Light (Visual Studio) token check reads the theme's own definition, which commit `45815dec`

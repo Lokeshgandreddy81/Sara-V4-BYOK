@@ -90,9 +90,6 @@ test("Selecting a theme persists across reload and reverting to Dark Modern rest
   // Revert to Dark Modern
   const reverted = setActiveColorTheme("dark-modern", storage);
   assert.equal(reverted.id, "dark-modern");
-  assert.equal(reverted.tokens["--theme-picker-row-selected-bg"], "#16385b");
-  assert.equal(reverted.tokens["--theme-picker-row-selected-name"], "#ffffff");
-  assert.equal(reverted.tokens["--theme-picker-row-selected-description"], "#d0d7de");
 
   unsubscribe();
 });
@@ -275,7 +272,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(darkVs.tokens["--theme-bg-canvas"], "#232325");
   assert.equal(darkVs.tokens["--surface-base"], "#1e1e1e");
   assert.equal(darkVs.tokens["--accent-brand"], "#0078d4");
-  assert.equal(darkVs.tokens["--theme-picker-row-selected-bg"], "#005a9e");
 
   const abyss = resolveColorTheme("abyss");
   assert.equal(abyss.name, "Abyss");
@@ -284,7 +280,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(abyss.tokens["--theme-bg-canvas"], "#060621");
   assert.equal(abyss.tokens["--surface-base"], "#000c18");
   assert.equal(abyss.tokens["--accent-brand"], "#2277ff");
-  assert.equal(abyss.tokens["--theme-picker-row-selected-bg"], "#08286b");
 
   const red = resolveColorTheme("red");
   assert.equal(red.name, "Red");
@@ -293,7 +288,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(red.tokens["--theme-bg-canvas"], "#330000");
   assert.equal(red.tokens["--surface-base"], "#390000");
   assert.equal(red.tokens["--accent-brand"], "#ffd0aa");
-  assert.equal(red.tokens["--theme-picker-row-selected-bg"], "#880000");
 
   const tomorrowNightBlue = resolveColorTheme("tomorrow-night-blue");
   assert.equal(tomorrowNightBlue.name, "Tomorrow Night Blue");
@@ -302,7 +296,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(tomorrowNightBlue.tokens["--theme-bg-canvas"], "#001c40");
   assert.equal(tomorrowNightBlue.tokens["--surface-base"], "#002451");
   assert.equal(tomorrowNightBlue.tokens["--accent-brand"], "#80baff");
-  assert.equal(tomorrowNightBlue.tokens["--theme-picker-row-selected-bg"], "#003f8e");
 
   const quietLight = resolveColorTheme("quiet-light");
   assert.equal(quietLight.name, "Quiet Light");
@@ -311,7 +304,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(quietLight.tokens["--theme-bg-canvas"], "#ededf5");
   assert.equal(quietLight.tokens["--surface-base"], "#f5f5f5");
   assert.equal(quietLight.tokens["--accent-brand"], "#705697");
-  assert.equal(quietLight.tokens["--theme-picker-row-selected-bg"], "#c4d9b1");
 
   const solarizedLight = resolveColorTheme("solarized-light");
   assert.equal(solarizedLight.name, "Solarized Light");
@@ -320,7 +312,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(solarizedLight.tokens["--theme-bg-canvas"], "#eee8d5");
   assert.equal(solarizedLight.tokens["--surface-base"], "#fdf6e3");
   assert.equal(solarizedLight.tokens["--accent-brand"], "#8a6800");
-  assert.equal(solarizedLight.tokens["--theme-picker-row-selected-bg"], "#dfca88");
 
   const darkHighContrast = resolveColorTheme("dark-high-contrast");
   assert.equal(darkHighContrast.name, "Dark High Contrast");
@@ -331,7 +322,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(darkHighContrast.tokens["--surface-base"], "#000000");
   assert.equal(darkHighContrast.tokens["--accent-brand"], "#6fc3df");
   assert.equal(darkHighContrast.tokens["--theme-focus-ring"], "#f38518");
-  assert.equal(darkHighContrast.tokens["--theme-picker-row-selected-bg"], "#383a49");
 
   const lightHighContrast = resolveColorTheme("light-high-contrast");
   assert.equal(lightHighContrast.name, "Light High Contrast");
@@ -342,7 +332,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(lightHighContrast.tokens["--surface-base"], "#fefefe");
   assert.equal(lightHighContrast.tokens["--accent-brand"], "#0f4a85");
   assert.equal(lightHighContrast.tokens["--theme-focus-ring"], "#b5200d");
-  assert.equal(lightHighContrast.tokens["--theme-picker-row-selected-bg"], "#e7edf3");
 
   const tokyoNightStorm = resolveColorTheme("tokyo-night-storm");
   assert.equal(tokyoNightStorm.name, "Tokyo Night Storm");
@@ -351,7 +340,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(tokyoNightStorm.tokens["--theme-bg-canvas"], "#1f2335");
   assert.equal(tokyoNightStorm.tokens["--surface-base"], "#24283b");
   assert.equal(tokyoNightStorm.tokens["--accent-brand"], "#7aa2f7");
-  assert.equal(tokyoNightStorm.tokens["--theme-picker-row-selected-bg"], "#2c324a");
 
   // All built-in appearances have distinct canvas colors
   const canvases = new Set(COLOR_THEMES.map((t) => t.tokens["--theme-bg-canvas"]));
@@ -378,10 +366,6 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
     lightThemes.length
   );
   assert.equal(
-    new Set(lightThemes.map((t) => t.tokens["--theme-picker-row-selected-bg"])).size,
-    lightThemes.length
-  );
-  assert.equal(
     new Set(lightThemes.map((t) => t.tokens["--accent-brand"])).size,
     lightThemes.length
   );
@@ -390,14 +374,10 @@ test("Catalog contains all 21 Antigravity appearances with distinct palettes and
   assert.equal(totalDefault.tokens["--accent-brand"], "#3b5cf6");
   assert.equal(vsLight.tokens["--surface-base"], "#f7f7f9");
   assert.equal(vsLight.tokens["--accent-brand"], "#007acc");
-  assert.equal(vsLight.tokens["--theme-picker-row-selected-bg"], "#0060c0");
-  assert.equal(vsLight.tokens["--theme-picker-row-selected-name"], "#ffffff");
   assert.equal(lightModern.tokens["--surface-base"], "#f9fafc");
   assert.equal(lightModern.tokens["--accent-brand"], "#005fb8");
-  assert.equal(lightModern.tokens["--theme-picker-row-selected-bg"], "#e4e6f1");
   assert.equal(lightPlus.tokens["--surface-base"], "#faf8f4");
   assert.equal(lightPlus.tokens["--accent-brand"], "#0066b8");
-  assert.equal(lightPlus.tokens["--theme-picker-row-selected-bg"], "#e5ddc9");
 
   // Verify switch -> reload -> revert for newly added screenshot appearances
   const storage = createMemoryStorage();
@@ -550,17 +530,11 @@ test("every theme keeps secondary and muted text readable (WCAG AA 4.5:1)", () =
       contrastRatio(t["--theme-picker-row-description"], t["--theme-picker-bg"]) >= 4.5,
       `${theme.id}: --theme-picker-row-description on --theme-picker-bg`
     );
+    // The selected picker row is --text-strong (name) and --text-muted (description) on
+    // --surface-inset; muted-on-inset is covered above.
     assert.ok(
-      contrastRatio(t["--theme-picker-row-selected-name"], t["--theme-picker-row-selected-bg"]) >=
-        4.5,
-      `${theme.id}: --theme-picker-row-selected-name on --theme-picker-row-selected-bg`
-    );
-    assert.ok(
-      contrastRatio(
-        t["--theme-picker-row-selected-description"],
-        t["--theme-picker-row-selected-bg"]
-      ) >= 4.5,
-      `${theme.id}: --theme-picker-row-selected-description on --theme-picker-row-selected-bg`
+      contrastRatio(t["--text-strong"], t["--surface-inset"]) >= 4.5,
+      `${theme.id}: --text-strong on --surface-inset (selected picker row)`
     );
   }
 });
@@ -609,7 +583,7 @@ test("index.css preview swatches and selection rules stay in sync with all built
 
 test("a custom theme saved with since-removed token keys still loads", () => {
   // Saved custom themes store their full token map, so ones saved before the row gear and
-  // settings popover were removed still carry those keys. They must load, minus the old keys.
+  // settings popover were removed, or before the selected row moved to Sara's soft fill, still carry those keys. They must load, minus the old keys.
   const saved = {
     name: "Saved Before Cleanup",
     mode: "dark",
@@ -619,6 +593,8 @@ test("a custom theme saved with since-removed token keys still loads", () => {
       "--theme-picker-gear-hover-bg": "rgba(255, 255, 255, 0.1)",
       "--theme-picker-popover-bg": "#252526",
       "--theme-picker-popover-border": "rgba(255, 255, 255, 0.16)",
+      "--theme-picker-row-selected-bg": "#16385b",
+      "--theme-picker-row-selected-name": "#ffffff",
     },
   };
   const result = parseImportedThemeJson(saved);
@@ -627,4 +603,5 @@ test("a custom theme saved with since-removed token keys still loads", () => {
   assert.equal(result.theme.tokens["--accent-brand"], "#ff5500");
   assert.equal("--theme-picker-gear" in result.theme.tokens, false);
   assert.equal("--theme-picker-popover-bg" in result.theme.tokens, false);
+  assert.equal("--theme-picker-row-selected-bg" in result.theme.tokens, false);
 });

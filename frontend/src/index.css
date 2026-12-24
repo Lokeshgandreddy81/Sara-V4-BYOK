@@ -509,12 +509,8 @@
   --theme-picker-bg: #222222;
   --theme-picker-border: rgba(255, 255, 255, 0.12);
   --theme-picker-row-hover: rgba(255, 255, 255, 0.06);
-  --theme-picker-row-selected-bg: #16385b;
-  --theme-picker-row-selected-border: #3d5167;
   --theme-picker-row-name: #d4dce4;
-  --theme-picker-row-selected-name: #ffffff;
   --theme-picker-row-description: #8b98a5;
-  --theme-picker-row-selected-description: #d0d7de;
   --theme-picker-badge-bg: rgba(255, 255, 255, 0.1);
   --theme-picker-badge-fg: #e6edf3;
 
@@ -582,12 +578,8 @@
   --theme-picker-bg: #ffffff;
   --theme-picker-border: rgba(0, 0, 0, 0.1);
   --theme-picker-row-hover: rgba(0, 0, 0, 0.04);
-  --theme-picker-row-selected-bg: #16385b;
-  --theme-picker-row-selected-border: #3d5167;
   --theme-picker-row-name: #161616;
-  --theme-picker-row-selected-name: #ffffff;
   --theme-picker-row-description: #52525b;
-  --theme-picker-row-selected-description: #d0d7de;
   --theme-picker-badge-bg: rgba(0, 0, 0, 0.06);
   --theme-picker-badge-fg: #161616;
 

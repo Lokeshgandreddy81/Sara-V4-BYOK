@@ -85,16 +85,23 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "light-modern");
     await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "light");
 
-    // Revert back to Dark Modern and verify the sampled palette is restored.
+    // Revert back to Dark Modern; the selected row is Sara's soft fill with a check mark.
     await openColorThemePicker(page);
-    await page.getByTestId("color-theme-row-dark-modern").click();
+    const darkRow = page.getByTestId("color-theme-row-dark-modern");
+    await darkRow.click();
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "dark-modern");
-    const selectedBg = await page.evaluate(() =>
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--theme-picker-row-selected-bg")
-        .trim()
-    );
-    expect(selectedBg.toLowerCase()).toBe("#16385b");
+    await expect(page.getByTestId("color-theme-check-dark-modern")).toBeVisible();
+    await expect(page.locator('[data-testid^="color-theme-check-"]')).toHaveCount(1);
+    const insetBg = await darkRow.evaluate((row) => {
+      const probe = document.createElement("div");
+      probe.style.background = "var(--surface-inset)";
+      row.appendChild(probe);
+      const value = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return value;
+    });
+    // Retries: the row's background fades in (transition-colors).
+    await expect(darkRow).toHaveCSS("background-color", insetBg);
   });
 
   test("switches to Light (Visual Studio), verifies screenshot tokens, persists across reload, and reverts", async ({
@@ -132,24 +139,12 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     const tokens = await page.evaluate(() => {
       const style = getComputedStyle(document.documentElement);
       return {
-        selectedBg: style.getPropertyValue("--theme-picker-row-selected-bg").trim().toLowerCase(),
-        selectedName: style
-          .getPropertyValue("--theme-picker-row-selected-name")
-          .trim()
-          .toLowerCase(),
-        selectedDesc: style
-          .getPropertyValue("--theme-picker-row-selected-description")
-          .trim()
-          .toLowerCase(),
         accent: style.getPropertyValue("--accent-brand").trim().toLowerCase(),
         meta: style.getPropertyValue("--theme-picker-row-meta").trim().toLowerCase(),
       };
     });
     const vsLight = COLOR_THEMES.find((theme) => theme.id === "light-visual-studio")!.tokens;
     expect(tokens).toEqual({
-      selectedBg: vsLight["--theme-picker-row-selected-bg"].toLowerCase(),
-      selectedName: vsLight["--theme-picker-row-selected-name"].toLowerCase(),
-      selectedDesc: vsLight["--theme-picker-row-selected-description"].toLowerCase(),
       accent: vsLight["--accent-brand"].toLowerCase(),
       meta: vsLight["--theme-picker-row-meta"].toLowerCase(),
     });

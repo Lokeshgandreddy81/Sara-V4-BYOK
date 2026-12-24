@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { RotateCcw, Trash2, Upload } from "lucide-react";
+import { Check, RotateCcw, Trash2, Upload } from "lucide-react";
 import {
   COLOR_THEMES,
   PICKER_ROW_HEIGHT_PX,
@@ -336,10 +336,10 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         commitSelection(theme.id);
                       }}
                       onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
-                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
+                      className={`group flex h-[48px] w-full items-center justify-between gap-3 rounded-[10px] px-3 shadow-none select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
                         isSelected
-                          ? "border-[var(--theme-picker-row-selected-border)] bg-[var(--theme-picker-row-selected-bg)]"
-                          : "border-transparent bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
+                          ? "bg-[var(--surface-inset)]"
+                          : "bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
                       }`}
                     >
                       <div className="min-w-0 flex-1 flex items-center overflow-hidden">
@@ -348,7 +348,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                             data-testid={`color-theme-name-${theme.id}`}
                             className={`min-w-0 shrink truncate text-[14px] font-medium leading-none sm:text-[14.5px] ${
                               isSelected
-                                ? "text-[var(--theme-picker-row-selected-name)]"
+                                ? "text-[var(--text-strong)]"
                                 : "text-[var(--theme-picker-row-name)]"
                             }`}
                           >
@@ -359,7 +359,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                               data-testid={`color-theme-description-${theme.id}`}
                               className={`min-w-0 shrink truncate whitespace-nowrap text-[12px] font-normal leading-none ${
                                 isSelected
-                                  ? "text-[var(--theme-picker-row-selected-description)]"
+                                  ? "text-[var(--text-muted)]"
                                   : "text-[var(--theme-picker-row-description)]"
                               }`}
                             >
@@ -369,7 +369,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                         </div>
                       </div>
 
-                      {(theme.metaLabel || theme.builtin === false) && (
+                      {(theme.metaLabel || theme.builtin === false || isSelected) && (
                         <div className="flex shrink-0 items-center gap-2">
                           {theme.metaLabel && (
                             <span
@@ -392,6 +392,15 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                             >
                               <Trash2 size={13} aria-hidden="true" />
                             </button>
+                          )}
+                          {isSelected && (
+                            <Check
+                              size={15}
+                              strokeWidth={2}
+                              aria-hidden="true"
+                              data-testid={`color-theme-check-${theme.id}`}
+                              className="shrink-0 text-[var(--text-strong)]"
+                            />
                           )}
                         </div>
                       )}
