@@ -90,6 +90,8 @@ const ProjectsIcon: React.FC<{ size?: number; strokeWidth?: number; className?: 
 
 interface ChatSidebarProps {
   conversations: ChatConversation[];
+  /** True until the saved chat list has loaded: Recents stays empty instead of claiming there are none. */
+  conversationsLoading?: boolean;
   activeConversationId: string;
   onSelectConversation: (id: string) => void;
   onOpenBranchInSidePane?: (parentId: string, branchId: string) => void;
@@ -256,6 +258,7 @@ export const ActiveRunsTray: React.FC<{
 export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
   function ChatSidebar({
     conversations,
+    conversationsLoading = false,
     activeConversationId,
     onSelectConversation,
     onOpenBranchInSidePane,
@@ -993,6 +996,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                       );
                     })
                   )
+                ) : conversationsLoading && conversations.length === 0 ? (
+                  <div aria-hidden="true" data-testid="chat-sidebar-recents-loading" />
                 ) : conversations.every((conversation) => conversation.isArchived) ? (
                   <div className="px-2 py-2.5 text-[12.5px] text-[var(--text-muted,#8c8c8c)] font-normal select-none">
                     No recent chats
@@ -1558,6 +1563,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const previousRuns = prev.activeRuns ?? [];
     const nextRuns = next.activeRuns ?? [];
     if (prev.isOpen !== next.isOpen) return false;
+    if (prev.conversationsLoading !== next.conversationsLoading) return false;
     if (prev.activeConversationId !== next.activeConversationId) return false;
     if (prev.activeRunKey !== next.activeRunKey) return false;
     if (prev.activeView !== next.activeView) return false;

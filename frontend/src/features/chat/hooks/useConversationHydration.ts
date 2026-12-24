@@ -50,6 +50,8 @@ interface UseConversationHydrationOptions {
 export interface UseConversationHydrationResult {
   loadedConversationsUserId: string | null;
   conversationsReady: boolean;
+  /** True until the saved chat list request has finished (loaded, refused or failed). */
+  conversationListLoading: boolean;
   remoteSearchResults: ConversationSearchHit[];
   isSearchingRemote: boolean;
   pendingSearchJump: { conversationId: string; messageId: string } | null;
@@ -75,6 +77,9 @@ export function useConversationHydration(
   } = options;
 
   const [loadedConversationsUserId, setLoadedConversationsUserId] = useState<string | null>(null);
+  const [settledConversationListUserId, setSettledConversationListUserId] = useState<string | null>(
+    null
+  );
   const [remoteSearchResults, setRemoteSearchResults] = useState<ConversationSearchHit[]>([]);
   const [isSearchingRemote, setIsSearchingRemote] = useState(false);
   const [pendingSearchJump, setPendingSearchJump] = useState<{
@@ -192,6 +197,8 @@ export function useConversationHydration(
         }
       } catch {
         /* offline state remains usable as temporary local chat */
+      } finally {
+        if (!cancelled) setSettledConversationListUserId(userId);
       }
     })();
     return () => {
@@ -329,6 +336,8 @@ export function useConversationHydration(
   return {
     loadedConversationsUserId,
     conversationsReady: loadedConversationsUserId === currentUserId,
+    conversationListLoading:
+      Boolean(currentUserId) && settledConversationListUserId !== currentUserId,
     remoteSearchResults,
     isSearchingRemote,
     pendingSearchJump,

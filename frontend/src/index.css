@@ -6470,10 +6470,15 @@ select:focus-visible,
   }
 }
 
-/* Auth/profile boot loader: invisible for the first 400ms so quick loads never
-   flash it; the background stays, so there is nothing to flicker. */
+/* Boot screen (BootScreen.tsx): invisible for the first 400ms so quick loads never
+   flash it; it has no fill of its own, so there is nothing to flicker. */
 .sara-boot-loader > * {
   animation: sara-boot-loader-in 220ms ease-out 400ms both;
+}
+
+/* Taking over from a boot screen that was already showing: no second fade. */
+.sara-boot-loader[data-reveal="instant"] > * {
+  animation: none;
 }
 
 @keyframes sara-boot-loader-in {

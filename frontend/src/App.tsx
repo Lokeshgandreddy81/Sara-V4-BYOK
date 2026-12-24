@@ -13,13 +13,14 @@ import { ChatAuthProvider } from "./app/auth/ChatAuthContext";
 import { useChatAuth } from "./app/auth/useChatAuth";
 import { RequireAuth } from "./app/auth/RequireAuth";
 import { PageRoute } from "./app/components/PageRoute";
+import { BootScreen } from "./app/components/BootScreen";
+import { hasStoredAuthSession } from "./app/integrations/supabaseAuth";
 import { lazyWithRetry } from "./app/components/lazyWithRetry";
 
 import { LandingPageSkeleton } from "./features/marketing/pages/LandingPage/loading";
 import { ResultsPageSkeleton } from "./features/chapters/pages/ResultsPage/loading";
 import { RoadmapPageSkeleton } from "./features/roadmaps/pages/RoadmapPage/loading";
 import { BenchmarksPageSkeleton } from "./features/benchmarks/pages/BenchmarksPage/loading";
-import { ChatPageSkeleton } from "./features/chat/pages/ChatPage/loading";
 import { ProjectsPageSkeleton } from "./features/projects/pages/ProjectsPage/loading";
 import { ScheduledPageSkeleton } from "./features/scheduled/pages/ScheduledPage/loading";
 import { CodingAgentsPageSkeleton } from "./features/benchmarks/pages/CodingAgentsPage/loading";
@@ -68,10 +69,14 @@ const loadChatPage = () => import("./features/chat/pages/ChatPage");
 const ChatPage = lazyWithRetry(() =>
   loadChatPage().then(({ ChatPage }) => ({ default: ChatPage }))
 );
-// Opening /chat directly: fetch the chat chunk alongside the session and profile
-// checks instead of after them, so the route skeleton rarely has to show. A
-// failure here is ignored; the lazy route retries and recovers on its own.
-if (typeof window !== "undefined" && window.location.pathname.startsWith("/chat")) {
+// Opening /chat directly, or / as a returning user (who is sent on to /chat): fetch the chat
+// chunk alongside the session and profile checks instead of after them, so the boot screen
+// rarely has to show. A failure here is ignored; the lazy route retries and recovers on its own.
+if (
+  typeof window !== "undefined" &&
+  (window.location.pathname.startsWith("/chat") ||
+    (window.location.pathname === "/" && hasStoredAuthSession()))
+) {
   void loadChatPage().catch(() => undefined);
 }
 const ProjectsPage = lazyWithRetry(() =>
@@ -142,7 +147,9 @@ const HomeRoute: React.FC<{ allowChatClose?: boolean }> = ({ allowChatClose = fa
     };
   }, [isChatCloseLanding, navigate, user]);
 
-  if (loading) return <LandingPageSkeleton />;
+  // A returning user is about to be sent to /chat: wait on the same quiet boot screen the chat
+  // uses, not the black landing-page skeleton, so opening Sara never flashes dark.
+  if (loading) return hasStoredAuthSession() ? <BootScreen /> : <LandingPageSkeleton />;
   if (user && !isChatCloseLanding) {
     return <Navigate to="/chat" replace />;
   }
@@ -283,7 +290,7 @@ export const AppShell: React.FC = () => {
           <Route
             path="/chat"
             element={
-              <PageRoute name="Chat" fallback={<ChatPageSkeleton />}>
+              <PageRoute name="Chat" fallback={<BootScreen />}>
                 <ChatPage chapters={engineOutput.computedRows} />
               </PageRoute>
             }

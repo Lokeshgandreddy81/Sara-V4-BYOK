@@ -1389,6 +1389,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const setConversations = chatConversationStore.setConversations;
   const {
     conversationsReady,
+    conversationListLoading,
     remoteSearchResults,
     isSearchingRemote,
     pendingSearchJump,
@@ -5878,6 +5879,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       <div className={isAgentsWorkspaceOpen ? "hidden" : "contents"}>
         <ChatSidebar
           conversations={conversationsWithRunStatus}
+          conversationsLoading={conversationListLoading}
           activeConversationId={isTemporaryChat ? "" : activeConversationId}
           onSelectConversation={(id) => {
             setIsTemporaryChat(false);

@@ -82,3 +82,67 @@ test("the server still wins when the cached state is stale", async ({ page }) =>
     await page.evaluate((uid) => localStorage.getItem(`sara_onboarding_done_v1_${uid}`), UID)
   ).toBeNull();
 });
+
+/** Records every loading screen that mounts while the page opens. */
+async function recordLoadingScreens(page: Page) {
+  await page.addInitScript(() => {
+    const seen = new Set<string>();
+    (window as unknown as { __loadingScreens: Set<string> }).__loadingScreens = seen;
+    new MutationObserver(() => {
+      for (const node of document.querySelectorAll('[role="status"]')) {
+        const label = node.getAttribute("aria-label") ?? node.getAttribute("data-testid") ?? "";
+        if (!label) continue;
+        const background = getComputedStyle(node).backgroundColor;
+        seen.add(`${label} bg=${background}`);
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  return () =>
+    page.evaluate(() => [
+      ...(window as unknown as { __loadingScreens: Set<string> }).__loadingScreens,
+    ]);
+}
+
+for (const path of ["/", "/chat"]) {
+  test(`opening ${path} as a returning user goes from the page background straight to chat`, async ({
+    page,
+  }) => {
+    await signedIn(page, { cachedDone: false });
+    await page.route("**/api/profile", (route) => route.fulfill({ json: DONE_PROFILE }));
+    const screens = await recordLoadingScreens(page);
+    await page.goto(path);
+    await expect(page.getByTestId("chat-composer-shell")).toBeVisible();
+    const seen = await screens();
+    // Only the boot screen may appear, and it has no fill of its own: no dark landing skeleton,
+    // no pulsing chat skeleton, no white panel over the page background.
+    for (const entry of seen) {
+      expect(entry).toMatch(/^Loading your workspace bg=rgba\(0, 0, 0, 0\)$/);
+    }
+  });
+}
+
+test("Recents stays empty while the chat list loads, instead of saying there are none", async ({
+  page,
+}) => {
+  await signedIn(page, { cachedDone: true });
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/api/conversations", async (route) => {
+    await gate;
+    await route.fulfill({ json: { conversations: [] } });
+  });
+  await page.goto("/chat");
+  await expect(page.getByTestId("chat-composer-shell")).toBeVisible();
+  await expect(page.getByTestId("chat-sidebar-recents-loading")).toBeAttached();
+  await expect(page.getByText("No recent chats")).toHaveCount(0);
+  release();
+  await expect(page.getByText("No recent chats")).toBeVisible();
+  await expect(page.getByTestId("chat-sidebar-recents-loading")).toHaveCount(0);
+});
+
+test("Recents says there are no chats when the list cannot be loaded", async ({ page }) => {
+  await signedIn(page, { cachedDone: true });
+  await page.route("**/api/conversations", (route) => route.abort());
+  await page.goto("/chat");
+  await expect(page.getByText("No recent chats")).toBeVisible();
+});

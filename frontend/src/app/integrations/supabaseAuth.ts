@@ -32,6 +32,29 @@ export function subscribeToChatAuth(
   return () => data.subscription.unsubscribe();
 }
 
+/** True when `storage` holds a Supabase session (its `sb-<project>-auth-token` key). */
+export function storageHasAuthSession(storage: Pick<Storage, "length" | "key">): boolean {
+  for (let index = 0; index < storage.length; index += 1) {
+    if (/^sb-.+-auth-token$/.test(storage.key(index) ?? "")) return true;
+  }
+  return false;
+}
+
+/**
+ * True when this browser holds a saved sign-in, read straight from storage so the first frame can
+ * tell a returning user from a visitor before Supabase finishes restoring (and maybe refreshing)
+ * the session. A hint for what to draw while waiting, never a substitute for the real check.
+ */
+export function hasStoredAuthSession(): boolean {
+  try {
+    const isMockAuthEnabled = import.meta.env.DEV && import.meta.env.VITE_E2E_MOCK_AUTH === "true";
+    if (isMockAuthEnabled) return window.localStorage.getItem("sara-e2e-signed-out") !== "true";
+    return storageHasAuthSession(window.localStorage);
+  } catch {
+    return false; // Storage unavailable: treat as a visitor.
+  }
+}
+
 export async function signInForChat(): Promise<void> {
   const { error } = await requireSupabase().auth.signInWithOAuth({
     provider: "google",
