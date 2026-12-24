@@ -150,4 +150,4 @@ Non-blocking findings from T9:
    stripped, own session only). Acceptable under F17.
 8. The Postgres path has no automated test; add one when CI has Postgres.
 9. ~~Hydration saved on every open.~~ **Fixed:** the merge treats a bare `todo` as no entry, as the store does, and saving happens only on a real change, so an in-sync open writes nothing and wakes no other tab. The cache-miss half was a false alarm: the prompt-cache planner never puts a breakpoint on the latest user turn, which is the only turn that carries the block, so every prefix one turn caches comes back unchanged in the next turn's history. A test in `roadmapContext.test.ts` runs two turns through the real planner and fails if a planner change ever caches the latest turn.
-10. Repo-wide `format:check` fails on 91 older files.
+10. ~~Repo-wide `format:check` fails on 91 older files.~~ **Fixed** in `2047fad6`: the 91 files were formatted, so `format:check` passes repo-wide.
