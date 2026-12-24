@@ -3,10 +3,7 @@ import {
   type FlashcardDraftCard,
   type FlashcardDraftRequest,
 } from "@charan-interiors/contracts";
-import {
-  generateMultiProviderChat,
-  type LlmGenerateParams,
-} from "../providers/llm.service.js";
+import { generateMultiProviderChat, type LlmGenerateParams } from "../providers/llm.service.js";
 import { FLASHCARD_CARD_WRITING } from "./flashcardsTools.js";
 
 const MAX_DRAFT_CARDS = 5;

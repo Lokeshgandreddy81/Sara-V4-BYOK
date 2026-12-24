@@ -10,7 +10,11 @@
  */
 
 import crypto from "node:crypto";
-import { getDatabaseClient, getDatabaseDriverName, type DatabaseClient } from "../database/databaseClient.js";
+import {
+  getDatabaseClient,
+  getDatabaseDriverName,
+  type DatabaseClient,
+} from "../database/databaseClient.js";
 
 export const DPDP_RULE3_NOTICE_VERSION = "dpdp-rules-2025-v1.0";
 export const DPDP_GRIEVANCE_SLA_DAYS = 90;
@@ -419,7 +423,10 @@ export class DpdpGrievanceTracker {
     return (this.tickets.get(userId) ?? []).map((t) => ({ ...t }));
   }
 
-  evaluateSla(ticket: DpdpGrievanceTicket, nowMs = Date.now()): {
+  evaluateSla(
+    ticket: DpdpGrievanceTicket,
+    nowMs = Date.now()
+  ): {
     daysRemaining: number;
     breached: boolean;
     approachingDeadline: boolean;
@@ -455,8 +462,14 @@ export function evaluatePreErasureWarning(params: {
   warningHours?: number;
 }): PreErasureWarningEvaluation {
   const nowMs = params.nowMs ?? Date.now();
-  const retentionDays = Math.max(1, Math.floor(params.retentionDays ?? DPDP_DEFAULT_INACTIVITY_RETENTION_DAYS));
-  const warningHours = Math.max(1, Math.floor(params.warningHours ?? DPDP_PRE_ERASURE_WARNING_HOURS));
+  const retentionDays = Math.max(
+    1,
+    Math.floor(params.retentionDays ?? DPDP_DEFAULT_INACTIVITY_RETENTION_DAYS)
+  );
+  const warningHours = Math.max(
+    1,
+    Math.floor(params.warningHours ?? DPDP_PRE_ERASURE_WARNING_HOURS)
+  );
 
   const erasureAtMs = params.lastActiveAtMs + retentionDays * 24 * 60 * 60 * 1_000;
   const remainingMs = erasureAtMs - nowMs;
@@ -638,7 +651,16 @@ export class PersistentDpdpGrievanceStore {
     await client.run(
       `INSERT INTO dpdp_grievances (id, user_id, category, summary, status, created_at, sla_due_at, resolved_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [ticket.id, ticket.userId, ticket.category, ticket.summary, ticket.status, ticket.createdAt, ticket.slaDueAt, null]
+      [
+        ticket.id,
+        ticket.userId,
+        ticket.category,
+        ticket.summary,
+        ticket.status,
+        ticket.createdAt,
+        ticket.slaDueAt,
+        null,
+      ]
     );
     return ticket;
   }

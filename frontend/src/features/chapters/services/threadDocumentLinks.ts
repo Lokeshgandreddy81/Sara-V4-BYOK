@@ -68,12 +68,15 @@ function sanitizeLinkedDocument(raw: unknown): LinkedThreadDocument | null {
   );
   if (!safeDocumentId) return null;
 
-  const rawTitle = typeof candidate.documentTitle === "string" ? candidate.documentTitle.trim() : "";
+  const rawTitle =
+    typeof candidate.documentTitle === "string" ? candidate.documentTitle.trim() : "";
   const documentTitle = (rawTitle || safeDocumentId).slice(0, 300);
   const pageCount = sanitizePositiveInt(candidate.pageCount);
   const chapterCount = sanitizePositiveInt(candidate.chapterCount);
   const updatedAt =
-    typeof candidate.updatedAt === "number" && Number.isFinite(candidate.updatedAt) && candidate.updatedAt > 0
+    typeof candidate.updatedAt === "number" &&
+    Number.isFinite(candidate.updatedAt) &&
+    candidate.updatedAt > 0
       ? Math.floor(candidate.updatedAt)
       : Date.now();
 
@@ -89,7 +92,10 @@ function sanitizeLinkedDocument(raw: unknown): LinkedThreadDocument | null {
   };
 }
 
-function readLinksMap(userId: string, storage: StorageLike | null): Record<string, LinkedThreadDocument> {
+function readLinksMap(
+  userId: string,
+  storage: StorageLike | null
+): Record<string, LinkedThreadDocument> {
   if (!storage) return {};
   const key = getStorageKey(userId);
   try {
@@ -140,9 +146,7 @@ function writeLinksMap(
   // Keep most recently updated entries bounded
   const boundedEntries =
     entries.length > MAX_STORED_LINKS_PER_USER
-      ? entries
-          .sort((a, b) => b[1].updatedAt - a[1].updatedAt)
-          .slice(0, MAX_STORED_LINKS_PER_USER)
+      ? entries.sort((a, b) => b[1].updatedAt - a[1].updatedAt).slice(0, MAX_STORED_LINKS_PER_USER)
       : entries;
 
   const boundedMap: Record<string, LinkedThreadDocument> = Object.fromEntries(boundedEntries);

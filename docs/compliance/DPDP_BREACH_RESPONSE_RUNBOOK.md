@@ -5,11 +5,11 @@
 
 ## 1. Statutory Deadlines
 
-| Authority / Recipient | Statutory Window | Trigger | Required Artifacts |
-| --- | --- | --- | --- |
-| **CERT-In** | **Within 6 hours** of noticing or being brought to notice | Any unauthorized access, credential vault compromise, data breach, or critical service intrusion | Incident type, affected systems, timestamp (IST), IOCs, containment actions taken |
-| **Data Protection Board of India (DPBI)** | **Initial intimation without delay; full report within 72 hours** | Any Personal Data Breach (unauthorized processing, disclosure, alteration, loss, or destruction of personal data) | Description, nature, extent, timing, likely impact, risk mitigation measures, remedial actions, DPO/Grievance contact |
-| **Affected Data Principals (Users)** | **Without delay** (parallel with initial DPBI notice) | Same Personal Data Breach trigger | Plain-language summary (English + user's chosen Eighth Schedule language), consequences, safety steps (e.g., rotate BYOK keys), Grievance Officer contact |
+| Authority / Recipient                     | Statutory Window                                                  | Trigger                                                                                                           | Required Artifacts                                                                                                                                        |
+| ----------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CERT-In**                               | **Within 6 hours** of noticing or being brought to notice         | Any unauthorized access, credential vault compromise, data breach, or critical service intrusion                  | Incident type, affected systems, timestamp (IST), IOCs, containment actions taken                                                                         |
+| **Data Protection Board of India (DPBI)** | **Initial intimation without delay; full report within 72 hours** | Any Personal Data Breach (unauthorized processing, disclosure, alteration, loss, or destruction of personal data) | Description, nature, extent, timing, likely impact, risk mitigation measures, remedial actions, DPO/Grievance contact                                     |
+| **Affected Data Principals (Users)**      | **Without delay** (parallel with initial DPBI notice)             | Same Personal Data Breach trigger                                                                                 | Plain-language summary (English + user's chosen Eighth Schedule language), consequences, safety steps (e.g., rotate BYOK keys), Grievance Officer contact |
 
 ## 2. Immediate Containment Checklist (T+0 to T+60 Minutes)
 
@@ -21,6 +21,7 @@
 ## 3. 6-Hour CERT-In Notification Checklist (T+1h to T+6h)
 
 Submit via CERT-In incident reporting portal / designated email with:
+
 - Entity name, contact person, phone, and Grievance Officer email.
 - Date and time of incident detection (in IST, UTC+05:30).
 - Affected infrastructure (Vercel serverless runtime, Supabase Postgres / Storage, third-party BYOK provider).

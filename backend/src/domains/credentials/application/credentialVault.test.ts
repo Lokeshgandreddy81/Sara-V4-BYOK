@@ -496,9 +496,7 @@ test("v2 envelope encryption format, legacy v1 backward compatibility, and batch
     // 1. New saves write v2 per-record DEK envelopes
     await saveProviderCredential(v2User, "openai", { apiKey: "sk-v2-secret" });
     const v2Row = db
-      .prepare(
-        "SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
-      )
+      .prepare("SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?")
       .get(v2User, "openai") as { ciphertext: Buffer };
     assert.equal(isEnvelopeV2Ciphertext(v2Row.ciphertext), true);
 
@@ -536,13 +534,14 @@ test("v2 envelope encryption format, legacy v1 backward compatibility, and batch
     // 4. Drop fallback KEK: every row must now decrypt under newKek alone and be v2
     delete process.env["BYOK_FALLBACK_ENCRYPTION_KEYS"];
     assert.equal((await getProviderCredential(v2User, "openai"))?.apiKey, "sk-v2-secret");
-    assert.equal((await getProviderCredential(legacyUser, "anthropic"))?.apiKey, "sk-ant-legacy-v1");
+    assert.equal(
+      (await getProviderCredential(legacyUser, "anthropic"))?.apiKey,
+      "sk-ant-legacy-v1"
+    );
     assert.equal((await getProviderCredential(freshUser, "google"))?.apiKey, "AIza-already-new-v2");
 
     const upgradedRow = db
-      .prepare(
-        "SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?"
-      )
+      .prepare("SELECT ciphertext FROM provider_credentials WHERE user_id = ? AND provider_id = ?")
       .get(legacyUser, "anthropic") as { ciphertext: Buffer };
     assert.equal(isEnvelopeV2Ciphertext(upgradedRow.ciphertext), true);
   } finally {

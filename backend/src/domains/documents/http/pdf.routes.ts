@@ -37,12 +37,6 @@ pdfRouter.post(
   asyncHandler(handleIndexChapterDocument)
 );
 
-pdfRouter.get(
-  "/documents/:documentId/index-status",
-  asyncHandler(handleGetDocumentIndexStatus)
-);
+pdfRouter.get("/documents/:documentId/index-status", asyncHandler(handleGetDocumentIndexStatus));
 
-pdfRouter.delete(
-  "/documents/:documentId/index",
-  asyncHandler(handleDeleteDocumentIndex)
-);
+pdfRouter.delete("/documents/:documentId/index", asyncHandler(handleDeleteDocumentIndex));

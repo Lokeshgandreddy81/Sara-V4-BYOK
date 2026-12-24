@@ -8,8 +8,31 @@ import {
 import { denseCosineSimilarity, formatPgVectorLiteral } from "./embeddingClient.js";
 
 const STOPWORDS = new Set([
-  "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have",
-  "in", "is", "it", "of", "on", "or", "that", "the", "to", "was", "were", "will", "with",
+  "a",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "by",
+  "for",
+  "from",
+  "has",
+  "have",
+  "in",
+  "is",
+  "it",
+  "of",
+  "on",
+  "or",
+  "that",
+  "the",
+  "to",
+  "was",
+  "were",
+  "will",
+  "with",
 ]);
 
 function tokenizeForLexical(text: string): string[] {
@@ -29,8 +52,7 @@ function rankCandidatesByBm25<T>(
   const queryTerms = [...new Set(tokenizeForLexical(query))];
   if (queryTerms.length === 0 || candidates.length === 0) return [];
   const N = candidates.length;
-  const avgDocLen =
-    candidates.reduce((sum, c) => sum + c.tokens.length, 0) / Math.max(1, N);
+  const avgDocLen = candidates.reduce((sum, c) => sum + c.tokens.length, 0) / Math.max(1, N);
   const k1 = 1.5;
   const b = 0.75;
 
@@ -273,8 +295,7 @@ export class DocumentChunkRepository {
     options?: { driver?: "postgres" | "sqlite" }
   ) {
     this.db = asDatabaseClient(db);
-    this.driver =
-      options?.driver ?? (db && !("all" in db) ? "sqlite" : getDatabaseDriverName());
+    this.driver = options?.driver ?? (db && !("all" in db) ? "sqlite" : getDatabaseDriverName());
   }
 
   private ensureSqliteTable(): Promise<void> {
@@ -503,9 +524,7 @@ export class DocumentChunkRepository {
     if (!trimmedQuery && !hasEmbedding) return [];
 
     if (this.driver === "postgres") {
-      const vectorLiteral = hasEmbedding
-        ? formatPgVectorLiteral(options.queryEmbedding!)
-        : null;
+      const vectorLiteral = hasEmbedding ? formatPgVectorLiteral(options.queryEmbedding!) : null;
       let rows: PostgresHybridRow[];
       if (options.documentId) {
         const filters = ["dc.user_id = ?", "dc.document_id = ?"];

@@ -79,7 +79,7 @@ test("saveLocalModelConfig and loadLocalModelConfig round-trip cleanly", () => {
       model: "deepseek-r1:8b",
       discoveredModels: ["deepseek-r1:8b", "llama3.2"],
     },
-    storage,
+    storage
   );
 
   assert.ok(storage.getItem(LOCAL_MODEL_STORAGE_KEY));
@@ -109,9 +109,8 @@ test("resolveActiveLocalModelEndpoint validates loopback URL and non-empty model
 });
 
 test("upsertLocalConversation and loadLocalConversations persist local chat history", async () => {
-  const { loadLocalConversations, upsertLocalConversation } = await import(
-    "./localModelStorage.ts"
-  );
+  const { loadLocalConversations, upsertLocalConversation } =
+    await import("./localModelStorage.ts");
   const storage = createMemoryStorage();
   upsertLocalConversation(
     {
@@ -124,7 +123,7 @@ test("upsertLocalConversation and loadLocalConversations persist local chat hist
         { id: "m2", role: "assistant", content: "Hello!", timestamp: "10:00", model: "llama3.2" },
       ],
     },
-    storage,
+    storage
   );
   const loaded = loadLocalConversations(storage);
   assert.equal(loaded.length, 1);

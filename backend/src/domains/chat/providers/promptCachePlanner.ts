@@ -55,7 +55,11 @@ export interface PlanAnthropicCacheOutput<
 }
 
 export function resolveMinCacheableChars(modelId?: string, explicitMinChars?: number): number {
-  if (typeof explicitMinChars === "number" && Number.isFinite(explicitMinChars) && explicitMinChars > 0) {
+  if (
+    typeof explicitMinChars === "number" &&
+    Number.isFinite(explicitMinChars) &&
+    explicitMinChars > 0
+  ) {
     return explicitMinChars;
   }
   if (modelId && /haiku/i.test(modelId)) {
@@ -158,10 +162,7 @@ export function planAnthropicCacheBreakpoints<
       targetIndices.add(penultimateIdx);
       breakpointsPlaced += 1;
 
-      if (
-        input.messages.length >= 6 &&
-        breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS
-      ) {
+      if (input.messages.length >= 6 && breakpointsPlaced < MAX_ANTHROPIC_CACHE_BREAKPOINTS) {
         const midIdx = Math.floor(penultimateIdx / 2);
         const midPrefixChars = input.messages
           .slice(0, midIdx + 1)

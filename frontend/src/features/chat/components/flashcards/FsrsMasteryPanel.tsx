@@ -106,9 +106,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
-          <h3 className="font-semibold text-[var(--text-strong)]">
-            FSRS-6 Memory Mastery
-          </h3>
+          <h3 className="font-semibold text-[var(--text-strong)]">FSRS-6 Memory Mastery</h3>
           {data && (
             <span className="rounded-full bg-[var(--surface-inset)] px-2 py-0.5 text-[10px] text-[var(--text-weak)] tabular-nums">
               {data.totalCards} cards

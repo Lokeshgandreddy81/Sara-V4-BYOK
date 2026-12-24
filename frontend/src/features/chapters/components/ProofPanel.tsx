@@ -295,7 +295,14 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
       setCitationRequestId((current) => current + 1);
       onConsumeInitialCitation?.();
     }
-  }, [allRowsInPhoto, initialCitationRequest, onConsumeInitialCitation, onSelectRow, row.end_page, row.start_page]);
+  }, [
+    allRowsInPhoto,
+    initialCitationRequest,
+    onConsumeInitialCitation,
+    onSelectRow,
+    row.end_page,
+    row.start_page,
+  ]);
   const stableChapterIdentity =
     row.segment_id ||
     (typeof row.receipt_index_in_photo === "number"

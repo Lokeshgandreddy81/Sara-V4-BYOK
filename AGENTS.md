@@ -106,9 +106,10 @@ Full protocols, escalation rules, Sara update guidelines, and copy-ready templat
 ## Rule 13 — Core Wedge Focus & Non-Core Feature Freeze (added 2026-12-20)
 
 13. **Defend the 10x Wedge; Freeze Sprawl:** Per [2026-12-20-sara-v4-brutal-audit.md](docs/audits/2026-12-20-sara-v4-brutal-audit.md), Sara V4's existential strategic risk is feature sprawl across a dozen overlapping surfaces for ~400 users. All engineering effort must concentrate on Sara's defensible **Core Wedge**:
-   - **BYOK Multi-Provider Workspace** (prompt caching, OTel `gen_ai.*` observability, envelope-encrypted vault, enforced CSP & sandboxed artifacts)
-   - **Source-Grounded Study & Hybrid RAG** (`chapter_engine`, `pgvector` HNSW + Postgres FTS RRF, project knowledge grounding)
-   - **Active Learning Engine** (LearnHarness + FSRS-6 spaced repetition)
+
+- **BYOK Multi-Provider Workspace** (prompt caching, OTel `gen_ai.*` observability, envelope-encrypted vault, enforced CSP & sandboxed artifacts)
+- **Source-Grounded Study & Hybrid RAG** (`chapter_engine`, `pgvector` HNSW + Postgres FTS RRF, project knowledge grounding)
+- **Active Learning Engine** (LearnHarness + FSRS-6 spaced repetition)
 
 - **Frozen Surfaces (Maintenance-Only — Zero New Features, UI Entrypoints, or Dependencies):**
   - `Receipts` scanner (`backend/src/domains/receipts/`)

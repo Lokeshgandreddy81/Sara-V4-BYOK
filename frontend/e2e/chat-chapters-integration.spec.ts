@@ -347,18 +347,22 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(page.getByText("Couldn't analyze this PDF")).toHaveCount(0);
     await expect(page.getByText("Replication").first()).toBeVisible();
     await expect(page.getByRole("tab", { name: "Chapters" }).last()).toBeVisible();
-    await expect.poll(async () => {
-      return page.evaluate(() => {
-        const raw = localStorage.getItem("sara:thread-doc-links:v1:e2e-sara-mobile-user");
-        if (!raw) return null;
-        const parsed = JSON.parse(raw) as Record<string, { documentId?: string }>;
-        return parsed["e2e-pdf-thread-2"]?.documentId ?? null;
-      });
-    }).toBe(docHash);
+    await expect
+      .poll(async () => {
+        return page.evaluate(() => {
+          const raw = localStorage.getItem("sara:thread-doc-links:v1:e2e-sara-mobile-user");
+          if (!raw) return null;
+          const parsed = JSON.parse(raw) as Record<string, { documentId?: string }>;
+          return parsed["e2e-pdf-thread-2"]?.documentId ?? null;
+        });
+      })
+      .toBe(docHash);
     // Verify bottom-right toggle sits cleanly below composer without overlapping the composer send button.
     const footerBox = await linkedChaptersFooter.boundingBox();
     const composerSendBox = await page
-      .locator('[data-chapter-composer-wrap="true"] button[aria-label*="Send"], [data-chapter-composer-wrap="true"] button[type="submit"]')
+      .locator(
+        '[data-chapter-composer-wrap="true"] button[aria-label*="Send"], [data-chapter-composer-wrap="true"] button[type="submit"]'
+      )
       .first()
       .boundingBox()
       .catch(() => null);

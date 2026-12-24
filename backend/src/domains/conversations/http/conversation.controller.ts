@@ -237,11 +237,7 @@ export async function getConversationMessageAttachment(req: Request, res: Respon
   const bytes =
     attachment.mimeType === "application/pdf"
       ? await downloadUserPdf(req.principal!.uid, attachment.storagePath)
-      : await downloadUserImage(
-          req.principal!.uid,
-          attachment.storagePath,
-          attachment.mimeType
-        );
+      : await downloadUserImage(req.principal!.uid, attachment.storagePath, attachment.mimeType);
   res
     .set("Content-Type", attachment.mimeType)
     .set("Content-Disposition", "inline")

@@ -37,7 +37,12 @@ test("ChapterChatThreadRepository round-trips per (userId, documentId) and isola
   assert.equal(loadedB, null);
 
   // Updates overwrite cleanly
-  await repo.upsert("user-a", "doc-1", { "all-chapters": { activeThreadId: "t2", threads: [] } }, 2_000);
+  await repo.upsert(
+    "user-a",
+    "doc-1",
+    { "all-chapters": { activeThreadId: "t2", threads: [] } },
+    2_000
+  );
   const reloaded = await repo.get("user-a", "doc-1");
   assert.equal(reloaded?.updatedAt, 2_000);
   assert.ok(reloaded && "all-chapters" in reloaded.threads);

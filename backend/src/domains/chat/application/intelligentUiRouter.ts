@@ -3,13 +3,7 @@ export type ByokModelTier = "frontier" | "mid" | "small";
 export type PresentationTier = 0 | 1 | 2;
 
 export type RoutedVisualSurface =
-  | "prose"
-  | "chart"
-  | "comparison"
-  | "calculator"
-  | "diagram"
-  | "composite"
-  | "widget";
+  "prose" | "chart" | "comparison" | "calculator" | "diagram" | "composite" | "widget";
 
 export interface IntelligentUiRouteDecision {
   tier: PresentationTier;

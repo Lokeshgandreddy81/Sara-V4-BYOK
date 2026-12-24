@@ -220,12 +220,14 @@ export interface LocalModelCapabilities {
 
 export function inferHeuristicLocalCapabilities(model: string): LocalModelCapabilities {
   const lower = model.trim().toLowerCase();
-  const vision = /(llava|vision|minicpm-v|qwen2\.?5-vl|qwen-vl|pixtral|gemma3|llama3\.2-vision|bakllava|moondream)/i.test(
-    lower
-  );
-  const tools = /(llama3\.[123]|qwen2\.5|qwen3|mistral|mixtral|deepseek|command-r|gemma3|hermes|firefunction)/i.test(
-    lower
-  );
+  const vision =
+    /(llava|vision|minicpm-v|qwen2\.?5-vl|qwen-vl|pixtral|gemma3|llama3\.2-vision|bakllava|moondream)/i.test(
+      lower
+    );
+  const tools =
+    /(llama3\.[123]|qwen2\.5|qwen3|mistral|mixtral|deepseek|command-r|gemma3|hermes|firefunction)/i.test(
+      lower
+    );
   return {
     model: model.trim(),
     vision,
@@ -251,7 +253,12 @@ export function formatLocalContextLength(contextLength: number | null): string {
 function extractContextLengthFromModelInfo(modelInfo: unknown): number | null {
   if (!modelInfo || typeof modelInfo !== "object") return null;
   for (const [key, value] of Object.entries(modelInfo as Record<string, unknown>)) {
-    if (key.endsWith(".context_length") && typeof value === "number" && Number.isFinite(value) && value > 0) {
+    if (
+      key.endsWith(".context_length") &&
+      typeof value === "number" &&
+      Number.isFinite(value) &&
+      value > 0
+    ) {
       return Math.floor(value);
     }
   }
@@ -281,8 +288,7 @@ export async function probeLocalModelCapabilities(
   const doFetch = options?.fetchImpl ?? fetch;
   const timeoutMs = options?.timeoutMs ?? 2_500;
   const rootUrl = normalized.replace(/\/v1$/i, "");
-  const preferLmStudio =
-    options?.presetId === "lmstudio-local" || /:1234(\/|$)/.test(rootUrl);
+  const preferLmStudio = options?.presetId === "lmstudio-local" || /:1234(\/|$)/.test(rootUrl);
 
   if (!preferLmStudio) {
     try {
@@ -363,12 +369,9 @@ export async function probeLocalModelCapabilities(
               : null;
         return {
           model: trimmedModel,
-          vision:
-            match.type === "vlm" || caps.includes("vision") || heuristic.vision,
+          vision: match.type === "vlm" || caps.includes("vision") || heuristic.vision,
           tools:
-            caps.length > 0
-              ? caps.includes("tool_use") || caps.includes("tools")
-              : heuristic.tools,
+            caps.length > 0 ? caps.includes("tool_use") || caps.includes("tools") : heuristic.tools,
           contextLength: loadedCtx,
           ...(typeof match.arch === "string" ? { family: match.arch } : {}),
           source: "lmstudio-models",

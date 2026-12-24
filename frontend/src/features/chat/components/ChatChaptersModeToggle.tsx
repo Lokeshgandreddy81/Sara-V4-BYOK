@@ -46,9 +46,7 @@ export const ChatChaptersModeToggle: React.FC<ChatChaptersModeToggleProps> = ({
         data-testid="mode-tab-chapters"
         onClick={() => onSelectMode("chapters")}
         title={
-          documentTitle
-            ? `Open ${documentTitle} in Chapters reader`
-            : "Open in Chapters reader"
+          documentTitle ? `Open ${documentTitle} in Chapters reader` : "Open in Chapters reader"
         }
         className={`inline-flex h-6 items-center gap-1.5 rounded-full border-0 px-2.5 text-[11.5px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))] ${
           activeMode === "chapters"

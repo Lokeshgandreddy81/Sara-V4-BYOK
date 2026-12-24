@@ -27,7 +27,7 @@ export const PreSendCostPill: React.FC<PreSendCostPillProps> = ({
         historyChars,
         attachmentChars,
       }),
-    [modelId, draftText, historyChars, attachmentChars],
+    [modelId, draftText, historyChars, attachmentChars]
   );
 
   if (isLocalModelActive) {
@@ -71,9 +71,7 @@ export const PreSendCostPill: React.FC<PreSendCostPillProps> = ({
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full border-0 px-2 py-0.5 text-[11px] font-medium select-none transition-colors bg-[var(--surface-inset,#f2f2f2)] ${
-        hasWarning
-          ? "text-[var(--text-strong,#161616)]"
-          : "text-[var(--text-weak,#5c5c5c)]"
+        hasWarning ? "text-[var(--text-strong,#161616)]" : "text-[var(--text-weak,#5c5c5c)]"
       }`}
       title={tooltipParts.join(" · ")}
       data-testid="pre-send-cost-pill"

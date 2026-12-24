@@ -72,7 +72,10 @@ function chunkPageText(
   targetChars = CHAPTER_CHUNK_TARGET_CHARS,
   overlapChars = CHAPTER_CHUNK_OVERLAP_CHARS
 ): string[] {
-  const normalized = text.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  const normalized = text
+    .replace(/\r\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
   if (!normalized) return [];
   if (normalized.length <= targetChars) return [normalized];
 

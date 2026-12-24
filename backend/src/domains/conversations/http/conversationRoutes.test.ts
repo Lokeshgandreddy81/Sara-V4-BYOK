@@ -478,15 +478,23 @@ test("PATCH /api/conversations/:id/messages/:messageId/attachments allows owned 
   const pdfPath = `${uid}/pdf/11111111-1111-4111-8111-111111111111.pdf`;
   const imgPath = `${uid}/image/22222222-2222-4222-8222-222222222222.png`;
 
-  const okPdfRes = await nativeFetch(`${baseUrl}/${conversation.id}/messages/${message.id}/attachments`, {
-    method: "PATCH",
-    headers,
-    body: JSON.stringify({
-      attachments: [
-        { name: "masterclass.pdf", size: 311400, mimeType: "application/pdf", storagePath: pdfPath },
-      ],
-    }),
-  });
+  const okPdfRes = await nativeFetch(
+    `${baseUrl}/${conversation.id}/messages/${message.id}/attachments`,
+    {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({
+        attachments: [
+          {
+            name: "masterclass.pdf",
+            size: 311400,
+            mimeType: "application/pdf",
+            storagePath: pdfPath,
+          },
+        ],
+      }),
+    }
+  );
   assert.equal(okPdfRes.status, 204);
 
   const mismatchPdfOnImage = await nativeFetch(

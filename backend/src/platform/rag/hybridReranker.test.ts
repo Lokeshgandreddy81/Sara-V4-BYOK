@@ -9,7 +9,9 @@ import {
 } from "./hybridReranker.js";
 import type { DocumentChunkHit } from "./documentChunkRepository.js";
 
-function makeHit(overrides: Partial<DocumentChunkHit> & { id: string; content: string }): DocumentChunkHit {
+function makeHit(
+  overrides: Partial<DocumentChunkHit> & { id: string; content: string }
+): DocumentChunkHit {
   return {
     documentId: "doc_1",
     documentTitle: "DPDP_Compliance_Guide.pdf",
@@ -38,7 +40,8 @@ test("rerankHybridHits uses lexical-fallback cleanly and boosts exact phrase & h
       chunkIndex: 4,
       pageNumber: 14,
       headingPath: "Section 9 > Verifiable Parental Consent",
-      content: "Under Section 9 of the DPDP Act, verifiable parental consent is mandatory for users under 18.",
+      content:
+        "Under Section 9 of the DPDP Act, verifiable parental consent is mandatory for users under 18.",
       score: 0.02,
     }),
   ];
@@ -54,7 +57,12 @@ test("rerankHybridHits uses lexical-fallback cleanly and boosts exact phrase & h
 test("rerankHybridHits invokes BYOK reranker when configured and falls back on upstream failure", async () => {
   const hits: DocumentChunkHit[] = [
     makeHit({ id: "chk_a", chunkIndex: 0, pageNumber: 1, content: "Alpha chunk about caching." }),
-    makeHit({ id: "chk_b", chunkIndex: 1, pageNumber: 7, content: "Beta chunk about Anthropic prompt caching breakpoints." }),
+    makeHit({
+      id: "chk_b",
+      chunkIndex: 1,
+      pageNumber: 7,
+      content: "Beta chunk about Anthropic prompt caching breakpoints.",
+    }),
   ];
 
   let calledEndpoint = "";
@@ -87,7 +95,8 @@ test("rerankHybridHits invokes BYOK reranker when configured and falls back on u
   assert.equal(ranked[0]?.rerankScore, 0.9642);
 
   // Automatic fallback when upstream returns 503
-  const failingFetch = (async () => new Response("unavailable", { status: 503 })) as unknown as typeof fetch;
+  const failingFetch = (async () =>
+    new Response("unavailable", { status: 503 })) as unknown as typeof fetch;
   const fallback = await rerankHybridHits("Anthropic prompt caching", hits, {
     topN: 2,
     reranker: {
@@ -114,7 +123,13 @@ test("contextualizeDocumentChunks prepends compact <50-token chapter context ide
 
   const chunks = contextualizeDocumentChunks(
     "Distributed Systems Handbook.pdf",
-    [{ chunkIndex: 0, content: "Election timeouts are randomized between 150ms and 300ms.", pageNumber: 88 }],
+    [
+      {
+        chunkIndex: 0,
+        content: "Election timeouts are randomized between 150ms and 300ms.",
+        pageNumber: 88,
+      },
+    ],
     { chapterTitle: "Chapter 4: Consensus" }
   );
 
@@ -141,5 +156,7 @@ test("formatRagContextWithCitations produces numbered context blocks and structu
   const formatted = formatRagContextWithCitations(ranked);
   assert.equal(formatted.citations.length, 1);
   assert.ok(formatted.contextBlock.includes("[1] [DPDP_Compliance_Guide.pdf · §Pooling]"));
-  assert.ok(formatted.contextBlock.includes("Supavisor transaction pooling requires prepare: false."));
+  assert.ok(
+    formatted.contextBlock.includes("Supavisor transaction pooling requires prepare: false.")
+  );
 });

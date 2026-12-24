@@ -136,10 +136,7 @@ export async function downloadUserImage(
   return bytes;
 }
 
-export async function downloadUserPdf(
-  userId: string,
-  objectPath: string
-): Promise<Buffer> {
+export async function downloadUserPdf(userId: string, objectPath: string): Promise<Buffer> {
   const bytes = await downloadUserUpload(userId, objectPath, "pdf");
   const headerSlice = bytes.subarray(0, 1024);
   if (!headerSlice.includes(Buffer.from("%PDF-"))) {

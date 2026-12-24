@@ -124,10 +124,7 @@ export const SourcesPanel: React.FC<SourcesPanelProps> = ({
                       </button>
                     ) : (
                       <div className="flex items-start gap-2.5 rounded-[8px] border border-[var(--border-weak)] bg-[var(--surface-base)] px-3 py-2.5 text-[13px]">
-                        <FileText
-                          size={14}
-                          className="mt-0.5 shrink-0 text-[var(--text-muted)]"
-                        />
+                        <FileText size={14} className="mt-0.5 shrink-0 text-[var(--text-muted)]" />
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <p className="truncate font-medium text-[var(--text-strong)]">
                             {src.title}

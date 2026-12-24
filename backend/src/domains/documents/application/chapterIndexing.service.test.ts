@@ -54,7 +54,10 @@ test("indexChapterDocument falls back cleanly to lexical mode when no embedding 
         { title: "Chapter 8: Temporal Graphs", startPage: 10, endPage: 14 },
       ],
       pages: [
-        { pageNumber: 2, text: "Foundations explain sparse adjacency list storage and CSR layouts." },
+        {
+          pageNumber: 2,
+          text: "Foundations explain sparse adjacency list storage and CSR layouts.",
+        },
         { pageNumber: 12, text: "Temporal graphs apply decay weights to historical edges." },
       ],
     },

@@ -30,7 +30,9 @@ function matchesLinkedDocumentId(
   ...candidateIds: Array<string | null | undefined>
 ): boolean {
   if (!targetId) return false;
-  return candidateIds.some((candidate) => normalizeChapterDocumentId(candidate ?? undefined) === targetId);
+  return candidateIds.some(
+    (candidate) => normalizeChapterDocumentId(candidate ?? undefined) === targetId
+  );
 }
 
 export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
@@ -120,8 +122,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
       reattachedUpgradedHashRef.current = trackedPhoto.documentHash;
       const photoRows = rows.filter(
         (row) =>
-          row.source_photo_id === trackedPhoto.id ||
-          row.document_hash === trackedPhoto.documentHash
+          row.source_photo_id === trackedPhoto.id || row.document_hash === trackedPhoto.documentHash
       );
       const maxEndPage = photoRows.reduce((max, row) => Math.max(max, row.end_page ?? 0), 0);
       const pageCount =

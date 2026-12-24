@@ -18,16 +18,15 @@ export class SwarmSpendCapExceededError extends AppError {
   readonly reason: SpendReservationReason;
 
   constructor(reason: SpendReservationReason) {
-    super(
-      `Swarm run halted by INR spend circuit breaker (${reason}).`,
-      402
-    );
+    super(`Swarm run halted by INR spend circuit breaker (${reason}).`, 402);
     this.name = "SwarmSpendCapExceededError";
     this.reason = reason;
   }
 }
 
-function estimateParamsInputChars(params: Pick<LlmGenerateParams, "messages" | "systemInstruction">): number {
+function estimateParamsInputChars(
+  params: Pick<LlmGenerateParams, "messages" | "systemInstruction">
+): number {
   let chars = typeof params.systemInstruction === "string" ? params.systemInstruction.length : 0;
   if (Array.isArray(params.messages)) {
     for (const msg of params.messages) {

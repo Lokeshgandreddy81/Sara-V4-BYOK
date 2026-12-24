@@ -81,7 +81,7 @@ test("buildDeferredToolCatalog cuts schema token bloat by >85% for Anthropic and
   assert.equal(anthropicOut.tools[1]?.["defer_loading"], true);
   assert.ok(
     anthropicOut.estimatedTokenSavingsPct >= 85,
-    `Expected >=85% token savings, got ${anthropicOut.estimatedTokenSavingsPct}%`,
+    `Expected >=85% token savings, got ${anthropicOut.estimatedTokenSavingsPct}%`
   );
 
   const openaiOut = buildDeferredToolCatalog(largeCatalog, "openai");
@@ -89,6 +89,6 @@ test("buildDeferredToolCatalog cuts schema token bloat by >85% for Anthropic and
   assert.equal(openaiOut.tools.length, 1);
   assert.ok(
     openaiOut.estimatedTokenSavingsPct >= 85,
-    `Expected >=85% token savings, got ${openaiOut.estimatedTokenSavingsPct}%`,
+    `Expected >=85% token savings, got ${openaiOut.estimatedTokenSavingsPct}%`
   );
 });

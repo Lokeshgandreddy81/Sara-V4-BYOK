@@ -298,10 +298,7 @@ test("extractStreamingChapterAnswer streams plain ANSWER text without leaking en
     extractStreamingChapterAnswer("ANSWER: Line one\nCITATIONS: P1\nABSTAINED: false"),
     "Line one"
   );
-  assert.equal(
-    extractStreamingChapterAnswer("ANSWER: Safe answer.\nABST"),
-    "Safe answer."
-  );
+  assert.equal(extractStreamingChapterAnswer("ANSWER: Safe answer.\nABST"), "Safe answer.");
 });
 
 test("enrichMainChatWithHybridRag compresses indexed large PDFs to top-8 page-tagged excerpts and falls back cleanly", async () => {

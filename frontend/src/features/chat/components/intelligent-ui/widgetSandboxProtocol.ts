@@ -117,7 +117,7 @@ export function postProcessWidgetHtml(rawHtml: string): string {
     .replace(/\s+src\s*=\s*(['"])\s*(?:https?:|\/\/)[^'"]*\1/gi, "")
     .replace(
       /\b(href|src|action|formaction|xlink:href)\s*=\s*(['"])\s*(?:javascript:|vbscript:|data\s*:\s*text\/html)[^'"]*\2/gi,
-      '$1=$2#$2'
+      "$1=$2#$2"
     )
     .trim();
 }

@@ -574,7 +574,10 @@ export async function enrichMainChatWithHybridRag(
   if (!hasLargePdf) return payload;
 
   const latestUserQuestion =
-    [...payload.messages].reverse().find((msg) => msg.role === "user")?.content?.trim() ?? "";
+    [...payload.messages]
+      .reverse()
+      .find((msg) => msg.role === "user")
+      ?.content?.trim() ?? "";
   if (!latestUserQuestion) return payload;
 
   try {
@@ -657,11 +660,11 @@ export function extractStreamingChapterAnswer(rawText: string): string {
     // Hold back any trailing newline + partial trailer prefix (e.g. "\nCIT") until confirmed.
     const lastNewline = body.lastIndexOf("\n");
     if (lastNewline >= 0) {
-      const tailUpper = body.slice(lastNewline + 1).trimStart().toUpperCase();
-      if (
-        tailUpper.length > 0 &&
-        TRAILER_TAG_NAMES.some((tag) => tag.startsWith(tailUpper))
-      ) {
+      const tailUpper = body
+        .slice(lastNewline + 1)
+        .trimStart()
+        .toUpperCase();
+      if (tailUpper.length > 0 && TRAILER_TAG_NAMES.some((tag) => tag.startsWith(tailUpper))) {
         body = body.slice(0, lastNewline);
       }
     }

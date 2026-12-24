@@ -231,8 +231,10 @@ const PresentationBody: React.FC<{ body: string; className?: string }> = ({ body
 
 const CALLOUT_TONE_CLASSES: Record<"insight" | "example" | "caution", string> = {
   insight: "border-[var(--sara-blue-stroke,#3b5cf6)] bg-[var(--sara-blue-bg,rgba(59,92,246,0.08))]",
-  example: "border-[var(--sara-teal-stroke,#0d9488)] bg-[var(--sara-teal-bg,rgba(13,148,136,0.08))]",
-  caution: "border-[var(--sara-amber-stroke,#d97706)] bg-[var(--sara-amber-bg,rgba(217,119,6,0.08))]",
+  example:
+    "border-[var(--sara-teal-stroke,#0d9488)] bg-[var(--sara-teal-bg,rgba(13,148,136,0.08))]",
+  caution:
+    "border-[var(--sara-amber-stroke,#d97706)] bg-[var(--sara-amber-bg,rgba(217,119,6,0.08))]",
 };
 
 const PresentationBlockView: React.FC<{
@@ -285,8 +287,12 @@ const PresentationBlockView: React.FC<{
                   {index + 1}
                 </span>
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-semibold text-[var(--text-strong,#161616)]">{step.title}</h4>
-                  <p className="mt-1 text-[12.5px] leading-5 text-[var(--text-weak,#5c5c5c)]">{step.body}</p>
+                  <h4 className="text-[13px] font-semibold text-[var(--text-strong,#161616)]">
+                    {step.title}
+                  </h4>
+                  <p className="mt-1 text-[12.5px] leading-5 text-[var(--text-weak,#5c5c5c)]">
+                    {step.body}
+                  </p>
                 </div>
               </li>
             ))}
@@ -321,8 +327,12 @@ const PresentationBlockView: React.FC<{
                   className="min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-4"
                   style={{ borderTopWidth: "2.5px", borderTopColor: accentVar }}
                 >
-                  <h4 className="font-serif text-[17px] leading-5 text-[var(--text-strong,#161616)]">{item.title}</h4>
-                  <p className="mt-2 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">{item.summary}</p>
+                  <h4 className="font-serif text-[17px] leading-5 text-[var(--text-strong,#161616)]">
+                    {item.title}
+                  </h4>
+                  <p className="mt-2 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
+                    {item.summary}
+                  </p>
                   {item.points && item.points.length > 0 && (
                     <ul className="mt-2.5 space-y-1.5">
                       {item.points.map((point, pointIndex) => (
@@ -838,7 +848,11 @@ const PresentationDiagram: React.FC<{ data: PresentationDiagramBlock }> = ({ dat
         type: "smoothstep",
         markerEnd: { type: MarkerType.ArrowClosed, color: "var(--text-muted, #737b87)" },
         style: { stroke: "var(--text-muted, #737b87)", strokeWidth: 1.5 },
-        labelStyle: { fill: "var(--text-strong, #525a66)", fontSize: direction === "TB" ? 14 : 12, fontWeight: 500 },
+        labelStyle: {
+          fill: "var(--text-strong, #525a66)",
+          fontSize: direction === "TB" ? 14 : 12,
+          fontWeight: 500,
+        },
         labelBgStyle: { fill: "var(--surface-base, #fff)", fillOpacity: 0.94 },
         labelBgPadding: [7, 4],
         labelBgBorderRadius: 6,
@@ -889,7 +903,12 @@ const PresentationDiagram: React.FC<{ data: PresentationDiagramBlock }> = ({ dat
             <FitDiagramOnLayoutChange
               signature={`${direction}:${Math.round(layout.width)}x${Math.round(layout.height)}`}
             />
-            <Background variant={BackgroundVariant.Dots} gap={22} size={1} color="var(--border-weak, #d8dde5)" />
+            <Background
+              variant={BackgroundVariant.Dots}
+              gap={22}
+              size={1}
+              color="var(--border-weak, #d8dde5)"
+            />
           </ReactFlow>
         </div>
       </ReactFlowProvider>

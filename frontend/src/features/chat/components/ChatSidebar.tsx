@@ -900,9 +900,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 const showTodayInRecentsHeader =
                   !trimmedSearchQuery &&
                   !conversations.every((conversation) => conversation.isArchived) &&
-                  groupConversationsByDate(
-                    visibleConversations.filter((c) => !c.isPinned)
-                  )[0]?.label === "Today";
+                  groupConversationsByDate(visibleConversations.filter((c) => !c.isPinned))[0]
+                    ?.label === "Today";
                 return (
                   <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
                     <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>

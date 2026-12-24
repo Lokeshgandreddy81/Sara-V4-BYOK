@@ -47,13 +47,7 @@
       zoomScale = "85";
     }
     var zoomValue =
-      zoomScale === "75"
-        ? "0.75"
-        : zoomScale === "85"
-          ? "0.85"
-          : zoomScale === "110"
-            ? "1.1"
-            : "1";
+      zoomScale === "75" ? "0.75" : zoomScale === "85" ? "0.85" : zoomScale === "110" ? "1.1" : "1";
 
     var textScale = storage.getItem("sara_color_theme_text_scale_v1");
     if (textScale !== "compact" && textScale !== "large") textScale = "default";

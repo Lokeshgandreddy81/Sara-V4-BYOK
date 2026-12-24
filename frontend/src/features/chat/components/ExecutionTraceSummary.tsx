@@ -23,9 +23,7 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
   if (!trace) return null;
 
   const hasSubstantiveActivity =
-    trace.deltas.length > 0 ||
-    trace.toolSummaries.length > 0 ||
-    Boolean(trace.durationLabel);
+    trace.deltas.length > 0 || trace.toolSummaries.length > 0 || Boolean(trace.durationLabel);
 
   if (!hasSubstantiveActivity) return null;
 

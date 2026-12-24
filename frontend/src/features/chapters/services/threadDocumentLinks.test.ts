@@ -73,7 +73,10 @@ test("isolates linked documents across different users", () => {
     storage
   );
 
-  assert.equal(getLinkedDocument("user-1", "conv-shared-id", storage)?.documentId, "book-alpha.pdf");
+  assert.equal(
+    getLinkedDocument("user-1", "conv-shared-id", storage)?.documentId,
+    "book-alpha.pdf"
+  );
   assert.equal(getLinkedDocument("user-2", "conv-shared-id", storage)?.documentId, "book-beta.pdf");
   assert.equal(getLinkedDocument("user-3", "conv-shared-id", storage), null);
 });
@@ -93,10 +96,19 @@ test("isolates linked documents across threads so switching threads never leaks 
     storage
   );
 
-  assert.equal(getLinkedDocument("user-1", "conv-pdf-1", storage)?.documentTitle, "Distributed Systems");
-  assert.equal(getLinkedDocument("user-1", "conv-pdf-2", storage)?.documentTitle, "Operating Systems");
+  assert.equal(
+    getLinkedDocument("user-1", "conv-pdf-1", storage)?.documentTitle,
+    "Distributed Systems"
+  );
+  assert.equal(
+    getLinkedDocument("user-1", "conv-pdf-2", storage)?.documentTitle,
+    "Operating Systems"
+  );
   assert.equal(getLinkedDocument("user-1", "conv-plain-chat", storage), null);
-  assert.deepEqual(Object.keys(listLinkedDocuments("user-1", storage)).sort(), ["conv-pdf-1", "conv-pdf-2"]);
+  assert.deepEqual(Object.keys(listLinkedDocuments("user-1", storage)).sort(), [
+    "conv-pdf-1",
+    "conv-pdf-2",
+  ]);
 });
 
 test("recovers gracefully from corrupted localStorage payloads", () => {
@@ -122,7 +134,16 @@ test("recovers gracefully from corrupted localStorage payloads", () => {
 
 test("rejects invalid document IDs and empty user/conversation IDs", () => {
   const storage = createMemoryStorage();
-  assert.equal(linkDocumentToThread("", "conv-1", { documentId: "a.pdf", documentTitle: "A" }, storage), null);
-  assert.equal(linkDocumentToThread("user-1", "  ", { documentId: "a.pdf", documentTitle: "A" }, storage), null);
-  assert.equal(linkDocumentToThread("user-1", "conv-1", { documentId: "///", documentTitle: "Bad" }, storage), null);
+  assert.equal(
+    linkDocumentToThread("", "conv-1", { documentId: "a.pdf", documentTitle: "A" }, storage),
+    null
+  );
+  assert.equal(
+    linkDocumentToThread("user-1", "  ", { documentId: "a.pdf", documentTitle: "A" }, storage),
+    null
+  );
+  assert.equal(
+    linkDocumentToThread("user-1", "conv-1", { documentId: "///", documentTitle: "Bad" }, storage),
+    null
+  );
 });

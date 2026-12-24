@@ -15,12 +15,7 @@
 
 import type { DocumentChunkHit, DocumentChunkInput } from "./documentChunkRepository.js";
 
-export type RerankerProviderId =
-  | "cohere"
-  | "voyage"
-  | "jina"
-  | "self-hosted"
-  | "lexical-fallback";
+export type RerankerProviderId = "cohere" | "voyage" | "jina" | "self-hosted" | "lexical-fallback";
 
 export interface RerankerConfig {
   provider: RerankerProviderId;
@@ -61,10 +56,7 @@ export const DEFAULT_RERANKER_MODELS: Record<
   "self-hosted": "BAAI/bge-reranker-v2-m3",
 };
 
-const RERANKER_ENV_KEYS: Record<
-  Exclude<RerankerProviderId, "lexical-fallback">,
-  string
-> = {
+const RERANKER_ENV_KEYS: Record<Exclude<RerankerProviderId, "lexical-fallback">, string> = {
   cohere: "SARA_COHERE_RERANK_ENDPOINT",
   voyage: "SARA_VOYAGE_RERANK_ENDPOINT",
   jina: "SARA_JINA_RERANK_ENDPOINT",
@@ -137,10 +129,7 @@ export function buildChunkCitation(
  * Zero-dependency lexical + phrase + heading + RRF rescorer used when no BYOK
  * reranker key is provided or as an automatic fail-safe fallback.
  */
-export function scoreCandidateLexically(
-  query: string,
-  hit: DocumentChunkHit
-): number {
+export function scoreCandidateLexically(query: string, hit: DocumentChunkHit): number {
   const queryLower = query.trim().toLowerCase();
   const queryTokens = [...new Set(tokenize(queryLower))];
   if (queryTokens.length === 0) return hit.score;
@@ -170,16 +159,11 @@ export function scoreCandidateLexically(
     bigramOverlap /= queryBigrams.size;
   }
 
-  const exactPhraseBonus =
-    queryLower.length >= 6 && contentLower.includes(queryLower) ? 0.35 : 0;
+  const exactPhraseBonus = queryLower.length >= 6 && contentLower.includes(queryLower) ? 0.35 : 0;
   const rrfNormalized = Math.min(1, hit.score * 25);
 
   const combined =
-    0.45 * coverage +
-    0.2 * bigramOverlap +
-    0.15 * rrfNormalized +
-    headingBoost +
-    exactPhraseBonus;
+    0.45 * coverage + 0.2 * bigramOverlap + 0.15 * rrfNormalized + headingBoost + exactPhraseBonus;
 
   return Math.round(Math.min(1, combined) * 10_000) / 10_000;
 }
@@ -199,8 +183,8 @@ async function callRemoteReranker(
   if (config.provider !== "self-hosted" && !config.apiKey?.trim()) return null;
 
   const model = config.model?.trim() || DEFAULT_RERANKER_MODELS[config.provider];
-  const documents = candidates.map((hit) =>
-    `${hit.documentTitle}${hit.headingPath ? ` (${hit.headingPath})` : ""}: ${hit.content}`
+  const documents = candidates.map(
+    (hit) => `${hit.documentTitle}${hit.headingPath ? ` (${hit.headingPath})` : ""}: ${hit.content}`
   );
 
   const headers: Record<string, string> = {
@@ -367,16 +351,16 @@ export function contextualizeDocumentChunks(
  * Formats reranked RAG hits into an LLM context block with numbered `[1]`, `[2]`
  * citation handles and page/section anchors.
  */
-export function formatRagContextWithCitations(
-  hits: readonly RerankedDocumentChunkHit[]
-): { contextBlock: string; citations: ChunkCitation[] } {
+export function formatRagContextWithCitations(hits: readonly RerankedDocumentChunkHit[]): {
+  contextBlock: string;
+  citations: ChunkCitation[];
+} {
   if (hits.length === 0) {
     return { contextBlock: "", citations: [] };
   }
   const citations = hits.map((h) => h.citation);
   const blocks = hits.map(
-    (hit) =>
-      `[${hit.citation.index}] ${hit.citation.citationLabel}\n${hit.content.trim()}`
+    (hit) => `[${hit.citation.index}] ${hit.citation.citationLabel}\n${hit.content.trim()}`
   );
   return {
     contextBlock: blocks.join("\n\n---\n\n"),

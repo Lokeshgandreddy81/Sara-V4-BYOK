@@ -10,10 +10,7 @@ import {
   probeLocalModels,
   shouldShowCloudEgressBanner,
 } from "../services/localModelClient";
-import {
-  type LocalModelConfig,
-  applyLocalModelPreset,
-} from "../state/localModelStorage";
+import { type LocalModelConfig, applyLocalModelPreset } from "../state/localModelStorage";
 
 export interface LocalModelPopoverProps {
   config: LocalModelConfig;
@@ -42,9 +39,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
   variant = "popover",
 }) => {
   const [isProbing, setIsProbing] = useState(false);
-  const [discoveredModels, setDiscoveredModels] = useState<string[]>(
-    config.discoveredModels ?? []
-  );
+  const [discoveredModels, setDiscoveredModels] = useState<string[]>(config.discoveredModels ?? []);
   const [capabilities, setCapabilities] = useState<LocalModelCapabilities | null>(null);
   const [probeStatus, setProbeStatus] = useState<{
     kind: "idle" | "ok" | "error";
@@ -118,10 +113,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
       setDiscoveredModels([]);
       setProbeStatus({
         kind: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "Could not reach local model server.",
+        message: error instanceof Error ? error.message : "Could not reach local model server.",
       });
     } finally {
       setIsProbing(false);
@@ -174,9 +166,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                   disabled={disabled}
                   onClick={() => handleSelectPreset(presetId)}
                   className={`rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors cursor-pointer disabled:opacity-50 ${
-                    active
-                      ? "bg-neutral-800 text-white"
-                      : "text-neutral-600 hover:text-neutral-900"
+                    active ? "bg-neutral-800 text-white" : "text-neutral-600 hover:text-neutral-900"
                   }`}
                 >
                   {preset.name}
@@ -234,9 +224,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           </div>
 
           <div>
-            <label className="mb-1.5 block text-[12px] font-medium text-neutral-700">
-              Model
-            </label>
+            <label className="mb-1.5 block text-[12px] font-medium text-neutral-700">Model</label>
             {discoveredModels.length > 0 ? (
               <select
                 disabled={disabled}
@@ -333,9 +321,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           aria-checked={config.enabled}
           onClick={handleToggleEnabled}
           className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50 ${
-            config.enabled
-              ? "bg-emerald-600"
-              : "bg-[var(--border-weak)]"
+            config.enabled ? "bg-emerald-600" : "bg-[var(--border-weak)]"
           }`}
           data-testid="local-model-enable-switch"
         >
@@ -405,9 +391,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
               <select
                 disabled={disabled}
                 value={config.model}
-                onChange={(e) =>
-                  onChange({ ...config, model: e.target.value })
-                }
+                onChange={(e) => onChange({ ...config, model: e.target.value })}
                 className="w-full rounded-lg border border-[var(--border-weak)] bg-[var(--surface-base)] px-2.5 py-1.5 text-xs text-[var(--text-strong)] outline-none focus:border-emerald-500"
               >
                 {!discoveredModels.includes(config.model) && config.model && (
@@ -424,9 +408,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
                 type="text"
                 disabled={disabled}
                 value={config.model}
-                onChange={(e) =>
-                  onChange({ ...config, model: e.target.value })
-                }
+                onChange={(e) => onChange({ ...config, model: e.target.value })}
                 placeholder={LOCAL_MODEL_PRESETS[config.presetId].defaultModel}
                 className="w-full rounded-lg border border-[var(--border-weak)] bg-transparent px-2.5 py-1.5 text-xs text-[var(--text-strong)] outline-none focus:border-emerald-500"
               />
@@ -452,9 +434,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
           {probeStatus.kind === "ok" && (
             <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate max-w-[220px]">
-                {probeStatus.message}
-              </span>
+              <span className="truncate max-w-[220px]">{probeStatus.message}</span>
             </span>
           )}
           {probeStatus.kind === "error" && (
@@ -463,9 +443,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
               title={probeStatus.message}
             >
               <XCircle className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate max-w-[220px]">
-                {probeStatus.message}
-              </span>
+              <span className="truncate max-w-[220px]">{probeStatus.message}</span>
             </span>
           )}
         </div>
@@ -527,9 +505,7 @@ export const LocalModelSettingsPanel: React.FC<LocalModelSettingsPanelProps> = (
             className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-700"
           >
             <p className="font-semibold">Local Network Access blocked</p>
-            <p className="mt-0.5 text-[10.5px] opacity-90">
-              {probeStatus.lnaRecoveryHint}
-            </p>
+            <p className="mt-0.5 text-[10.5px] opacity-90">{probeStatus.lnaRecoveryHint}</p>
           </div>
         )}
       </div>
@@ -549,10 +525,7 @@ export const LocalModelPopover: React.FC<LocalModelPopoverProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const handlePointerDown = (event: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };

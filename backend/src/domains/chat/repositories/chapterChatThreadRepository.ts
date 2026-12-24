@@ -1,4 +1,8 @@
-import { getDatabaseClient, getDatabaseDriverName, type DatabaseClient } from "../../../platform/database/databaseClient.js";
+import {
+  getDatabaseClient,
+  getDatabaseDriverName,
+  type DatabaseClient,
+} from "../../../platform/database/databaseClient.js";
 
 export const MAX_CHAPTER_THREADS_JSON_BYTES = 1_000_000;
 const SAFE_DOCUMENT_ID_RE = /^[a-zA-Z0-9._:-]{1,200}$/;

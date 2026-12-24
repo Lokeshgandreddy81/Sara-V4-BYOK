@@ -2182,8 +2182,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const isImageCapabilityBlocked =
     hasImageAttachments && !selectedModelSupportsImages && !localModelConfig?.enabled;
   const estimatedAttachmentChars = visibleAttachments.reduce(
-    (sum, file) =>
-      sum + (file.content ? file.content.length : Math.min(file.size ?? 0, 12_000)),
+    (sum, file) => sum + (file.content ? file.content.length : Math.min(file.size ?? 0, 12_000)),
     0
   );
   const estimatedHistoryChars = (contextUsage?.usedTokens ?? 0) * 4;
@@ -3004,8 +3003,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                   (option) => option.mode === swarmMode
                                 );
                                 const nextOption =
-                                  SWARM_MODE_OPTIONS[(currentIndex + 1) % SWARM_MODE_OPTIONS.length] ??
-                                  SWARM_MODE_OPTIONS[0];
+                                  SWARM_MODE_OPTIONS[
+                                    (currentIndex + 1) % SWARM_MODE_OPTIONS.length
+                                  ] ?? SWARM_MODE_OPTIONS[0];
                                 onChangeSwarmMode(nextOption.mode);
                                 closePlusMenu();
                               }}
@@ -3848,129 +3848,131 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   })()}
               </div>
 
-              {sandboxPolicy && onChangeSandboxPolicy && (sandboxPolicy === "auto" || isSandboxPolicyMenuOpen) && (
-                <div className="hidden sm:block relative shrink-0" ref={sandboxPolicyMenuRef}>
-                  <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
-                    <button
-                      type="button"
-                      data-testid="chat-sandbox-policy-pill"
-                      aria-haspopup="menu"
-                      aria-expanded={isSandboxPolicyMenuOpen}
-                      aria-label={
-                        sandboxPolicy === "ask"
-                          ? "Approval gate: Ask before workspace edits"
-                          : "Approval gate: Auto-approve workspace edits"
-                      }
-                      title={
-                        sandboxPolicy === "ask"
-                          ? "Ask before workspace changes"
-                          : "Auto-approve workspace changes for this session"
-                      }
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (isSandboxPolicyMenuOpen) {
-                          setIsSandboxPolicyMenuOpen(false);
-                          setIsPromptGenieMenuOpen(false);
-                        } else {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const spaceBelow = window.innerHeight - rect.bottom;
-                          const spaceAbove = rect.top;
-                          setSandboxPolicyMenuDirection(
-                            spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
-                          );
-                          setIsModelDropdownOpen(false);
-                          setActiveSubmenu(null);
-                          setModelHoverCard(null);
-                          setIsPlusMenuOpen(false);
-                          setIsSwarmMenuOpen(false);
-                          setIsContextMenuOpen(false);
-                          if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
-                          setIsSandboxPolicyMenuOpen(true);
-                        }
-                      }}
-                      className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
-                    >
-                      <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
-                    </button>
-                    {sandboxPolicy === "auto" && (
+              {sandboxPolicy &&
+                onChangeSandboxPolicy &&
+                (sandboxPolicy === "auto" || isSandboxPolicyMenuOpen) && (
+                  <div className="hidden sm:block relative shrink-0" ref={sandboxPolicyMenuRef}>
+                    <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
                       <button
                         type="button"
-                        aria-label="Reset edit approval policy to Ask edits"
-                        title="Reset to Ask edits"
+                        data-testid="chat-sandbox-policy-pill"
+                        aria-haspopup="menu"
+                        aria-expanded={isSandboxPolicyMenuOpen}
+                        aria-label={
+                          sandboxPolicy === "ask"
+                            ? "Approval gate: Ask before workspace edits"
+                            : "Approval gate: Auto-approve workspace edits"
+                        }
+                        title={
+                          sandboxPolicy === "ask"
+                            ? "Ask before workspace changes"
+                            : "Auto-approve workspace changes for this session"
+                        }
                         onClick={(e) => {
                           e.stopPropagation();
-                          requestSandboxPolicyChange("ask");
-                          setIsSandboxPolicyMenuOpen(false);
+                          if (isSandboxPolicyMenuOpen) {
+                            setIsSandboxPolicyMenuOpen(false);
+                            setIsPromptGenieMenuOpen(false);
+                          } else {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const spaceBelow = window.innerHeight - rect.bottom;
+                            const spaceAbove = rect.top;
+                            setSandboxPolicyMenuDirection(
+                              spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
+                            );
+                            setIsModelDropdownOpen(false);
+                            setActiveSubmenu(null);
+                            setModelHoverCard(null);
+                            setIsPlusMenuOpen(false);
+                            setIsSwarmMenuOpen(false);
+                            setIsContextMenuOpen(false);
+                            if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                            setIsSandboxPolicyMenuOpen(true);
+                          }
                         }}
-                        className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                        className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
                       >
-                        <X size={11} strokeWidth={2} aria-hidden="true" />
+                        <span>{sandboxPolicy === "auto" ? "Auto edits" : "Ask edits"}</span>
                       </button>
+                      {sandboxPolicy === "auto" && (
+                        <button
+                          type="button"
+                          aria-label="Reset edit approval policy to Ask edits"
+                          title="Reset to Ask edits"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requestSandboxPolicyChange("ask");
+                            setIsSandboxPolicyMenuOpen(false);
+                          }}
+                          className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                        >
+                          <X size={11} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+
+                    {isSandboxPolicyMenuOpen && (
+                      <div
+                        role="menu"
+                        aria-label="Edit approval policy"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`absolute right-0 w-56 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none ${
+                          sandboxPolicyMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
+                        }`}
+                      >
+                        {[
+                          {
+                            value: "ask" as const,
+                            label: "Ask edits",
+                            description: "Ask before workspace changes",
+                          },
+                          {
+                            value: "auto" as const,
+                            label: "Auto edits",
+                            description: "Auto-approve workspace changes",
+                          },
+                        ].map((option) => {
+                          const isActive = sandboxPolicy === option.value;
+                          return (
+                            <button
+                              key={option.value}
+                              type="button"
+                              role="menuitemradio"
+                              aria-checked={isActive}
+                              data-testid={`sandbox-policy-option-${option.value}`}
+                              onClick={() => {
+                                requestSandboxPolicyChange(option.value);
+                                setIsSandboxPolicyMenuOpen(false);
+                              }}
+                              className={`w-full text-left px-2 py-1.5 rounded-[3px] flex items-start justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                isActive
+                                  ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                                  : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                                  {option.label}
+                                </div>
+                                <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] leading-[15px]">
+                                  {option.description}
+                                </div>
+                              </div>
+                              {isActive && (
+                                <Check
+                                  size={13}
+                                  strokeWidth={2}
+                                  className="shrink-0 mt-0.5 text-[var(--text-strong,#161616)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
-
-                  {isSandboxPolicyMenuOpen && (
-                    <div
-                      role="menu"
-                      aria-label="Edit approval policy"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`absolute right-0 w-56 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none ${
-                        sandboxPolicyMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
-                      }`}
-                    >
-                      {[
-                        {
-                          value: "ask" as const,
-                          label: "Ask edits",
-                          description: "Ask before workspace changes",
-                        },
-                        {
-                          value: "auto" as const,
-                          label: "Auto edits",
-                          description: "Auto-approve workspace changes",
-                        },
-                      ].map((option) => {
-                        const isActive = sandboxPolicy === option.value;
-                        return (
-                          <button
-                            key={option.value}
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={isActive}
-                            data-testid={`sandbox-policy-option-${option.value}`}
-                            onClick={() => {
-                              requestSandboxPolicyChange(option.value);
-                              setIsSandboxPolicyMenuOpen(false);
-                            }}
-                            className={`w-full text-left px-2 py-1.5 rounded-[3px] flex items-start justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                              isActive
-                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-                                : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                            }`}
-                          >
-                            <div className="min-w-0">
-                              <div className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
-                                {option.label}
-                              </div>
-                              <div className="text-[11px] text-[var(--text-weak,#5c5c5c)] leading-[15px]">
-                                {option.description}
-                              </div>
-                            </div>
-                            {isActive && (
-                              <Check
-                                size={13}
-                                strokeWidth={2}
-                                className="shrink-0 mt-0.5 text-[var(--text-strong,#161616)]"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              )}
+                )}
 
               {showContextMeter && contextUsage && contextMeter && (
                 <div className="hidden relative shrink-0" ref={contextMenuRef}>

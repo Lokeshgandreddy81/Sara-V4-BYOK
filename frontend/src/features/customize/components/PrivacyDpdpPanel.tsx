@@ -64,9 +64,7 @@ const RULE3_NOTICES: Record<"en" | "hi", { title: string; body: string; rights: 
 };
 
 export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = null }) => {
-  const [prefs, setPrefs] = useState<PrivacyPreferences>(() =>
-    loadPrivacyPreferences()
-  );
+  const [prefs, setPrefs] = useState<PrivacyPreferences>(() => loadPrivacyPreferences());
   const [syncState, setSyncState] = useState<"local" | "syncing" | "synced">("local");
   const [noticeLang, setNoticeLang] = useState<"en" | "hi">("en");
   const [ageStatus, setAgeStatus] = useState<"unknown" | "verified" | "blocked">("unknown");
@@ -304,7 +302,8 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               Privacy &amp; India DPDP Act 2023 Controls
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-weak)]">
-              Mask personal identifiers before BYOK prompts and attached files leave Sara, and manage Rule 3 consent, 18+ attestation, export, and erasure.
+              Mask personal identifiers before BYOK prompts and attached files leave Sara, and
+              manage Rule 3 consent, 18+ attestation, export, and erasure.
             </p>
           </div>
         </div>
@@ -354,9 +353,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             </button>
           </div>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[var(--text-weak)]">
-          {notice.body}
-        </p>
+        <p className="mt-2 text-xs leading-relaxed text-[var(--text-weak)]">{notice.body}</p>
         <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
           {notice.rights}
         </p>
@@ -371,7 +368,9 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
                 Pre-BYOK PII Redaction
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-weak)]">
-                Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card numbers in everything Sara sends to your model provider (messages, files, saved memories, and documents), then restores them in replies.
+                Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card
+                numbers in everything Sara sends to your model provider (messages, files, saved
+                memories, and documents), then restores them in replies.
               </p>
             </div>
             <button
@@ -380,9 +379,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               aria-checked={prefs.redactPiiBeforeProvider}
               onClick={handleToggleRedaction}
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                prefs.redactPiiBeforeProvider
-                  ? "bg-emerald-600"
-                  : "bg-[var(--border-weak)]"
+                prefs.redactPiiBeforeProvider ? "bg-emerald-600" : "bg-[var(--border-weak)]"
               }`}
               data-testid="pii-redaction-toggle"
             >
@@ -397,7 +394,8 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             {prefs.redactPiiBeforeProvider ? (
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                On for everything sent to your provider. Images can&apos;t be redacted, so Sara asks before sending them.
+                On for everything sent to your provider. Images can&apos;t be redacted, so Sara asks
+                before sending them.
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
@@ -446,10 +444,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
 
           <div className="mt-3 space-y-1.5 text-xs text-[var(--text-weak)]">
             {PURPOSE_KEYS.map(({ key, label }) => (
-              <label
-                key={key}
-                className="flex items-center justify-between gap-2 cursor-pointer"
-              >
+              <label key={key} className="flex items-center justify-between gap-2 cursor-pointer">
                 <span>{label}</span>
                 <input
                   type="checkbox"
@@ -478,9 +473,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             </span>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="text-[var(--text-weak)]">
-                DPDP Sec. 9 Age Gate:
-              </span>
+              <span className="text-[var(--text-weak)]">DPDP Sec. 9 Age Gate:</span>
               <button
                 type="button"
                 onClick={() => void handleAgeAttestation(true)}
@@ -541,9 +534,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
       </div>
 
       {actionMessage && (
-        <p className="mt-2.5 text-[11px] font-medium text-[var(--text-strong)]">
-          {actionMessage}
-        </p>
+        <p className="mt-2.5 text-[11px] font-medium text-[var(--text-strong)]">{actionMessage}</p>
       )}
     </section>
   );

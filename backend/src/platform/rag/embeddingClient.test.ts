@@ -7,7 +7,9 @@ test("embedTexts supports OpenRouter openai/text-embedding-3-small with 1536 dim
   let capturedHeaders: Record<string, string> = {};
   let capturedBody: Record<string, unknown> = {};
 
-  const vector = Array.from({ length: DEFAULT_EMBEDDING_DIMENSIONS }, (_, i) => (i === 0 ? 3 : i === 1 ? 4 : 0));
+  const vector = Array.from({ length: DEFAULT_EMBEDDING_DIMENSIONS }, (_, i) =>
+    i === 0 ? 3 : i === 1 ? 4 : 0
+  );
 
   const result = await embedTexts(["hello world"], {
     provider: "openrouter",
@@ -16,10 +18,10 @@ test("embedTexts supports OpenRouter openai/text-embedding-3-small with 1536 dim
       capturedUrl = url;
       capturedHeaders = (init.headers ?? {}) as Record<string, string>;
       capturedBody = JSON.parse(String(init.body ?? "{}")) as Record<string, unknown>;
-      return new Response(
-        JSON.stringify({ data: [{ index: 0, embedding: vector }] }),
-        { status: 200, headers: { "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ data: [{ index: 0, embedding: vector }] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     },
   });
 

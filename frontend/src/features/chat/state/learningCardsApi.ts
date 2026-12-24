@@ -181,12 +181,7 @@ export function formatSqlSubmissionMessage(title: string, sql: string): string {
   return `My SQL query for **${title}**:\n\n\`\`\`sql\n${sql}\n\`\`\``;
 }
 
-export type FsrsMasteryBand =
-  | "unseen"
-  | "fragile"
-  | "developing"
-  | "proficient"
-  | "mastered";
+export type FsrsMasteryBand = "unseen" | "fragile" | "developing" | "proficient" | "mastered";
 
 export interface FsrsConceptMasteryItem {
   conceptKey: string;

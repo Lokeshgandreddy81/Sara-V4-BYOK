@@ -42,10 +42,7 @@ test("chapter document index endpoints fail closed with 401 when unauthenticated
   assert.equal(getRes.getStatus(), 401);
 
   const delRes = createMockRes();
-  await handleDeleteDocumentIndex(
-    { id: "r3", params: { documentId: "doc-1" } } as any,
-    delRes.res
-  );
+  await handleDeleteDocumentIndex({ id: "r3", params: { documentId: "doc-1" } } as any, delRes.res);
   assert.equal(delRes.getStatus(), 401);
 });
 

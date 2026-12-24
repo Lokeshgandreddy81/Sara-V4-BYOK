@@ -28,7 +28,7 @@ function assertSafeHeaderValue(field: string, value: string): string {
 }
 
 export function buildStatelessMcpHeaders(
-  options: StatelessMcpHeaderOptions,
+  options: StatelessMcpHeaderOptions
 ): Record<string, string> {
   const method = assertSafeHeaderValue("Mcp-Method", options.method);
   if (!method) {
@@ -37,7 +37,7 @@ export function buildStatelessMcpHeaders(
 
   const protocolVersion = assertSafeHeaderValue(
     "MCP-Protocol-Version",
-    options.protocolVersion ?? MCP_PROTOCOL_VERSION_2026,
+    options.protocolVersion ?? MCP_PROTOCOL_VERSION_2026
   );
 
   const headers: Record<string, string> = {};
@@ -76,7 +76,7 @@ export function isStatelessMcpProtocolVersion(version: string | undefined): bool
 }
 
 export function parseMcpProtocolVersion(
-  headers: Record<string, string | string[] | undefined>,
+  headers: Record<string, string | string[] | undefined>
 ): string | undefined {
   for (const [key, value] of Object.entries(headers)) {
     if (key.toLowerCase() === "mcp-protocol-version") {

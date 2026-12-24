@@ -49,10 +49,7 @@ describe("learning card sessions", () => {
   });
 
   it("treats markdown pipe tables as structured markdown so they are not clipped", () => {
-    assert.equal(
-      hasStructuredMarkdown("| Front | Back |\n| --- | --- |\n| Q | A |"),
-      true
-    );
+    assert.equal(hasStructuredMarkdown("| Front | Back |\n| --- | --- |\n| Q | A |"), true);
     assert.equal(hasStructuredMarkdown("Just plain prose."), false);
   });
 

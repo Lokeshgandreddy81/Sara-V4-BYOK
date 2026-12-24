@@ -938,7 +938,12 @@ function normalizeChart(raw: RecordValue): unknown {
       const direct = number(val);
       if (direct !== undefined && !Number.isNaN(direct)) return direct;
       if (typeof val === "string") {
-        const cleaned = val.trim().replace(/^[$€£¥₹+]/, "").replace(/%$/, "").replace(/,/g, "").trim();
+        const cleaned = val
+          .trim()
+          .replace(/^[$€£¥₹+]/, "")
+          .replace(/%$/, "")
+          .replace(/,/g, "")
+          .trim();
         if (cleaned && /^-?\d+(?:\.\d+)?$/.test(cleaned)) {
           const parsed = Number(cleaned);
           if (Number.isFinite(parsed)) return parsed;

@@ -34,7 +34,11 @@ export interface GenAiSpanEndOptions {
 
 export interface OtlpAttribute {
   key: string;
-  value: { stringValue: string } | { intValue: string } | { doubleValue: number } | { boolValue: boolean };
+  value:
+    | { stringValue: string }
+    | { intValue: string }
+    | { doubleValue: number }
+    | { boolValue: boolean };
 }
 
 export interface OtlpSpanRecord {
@@ -189,9 +193,7 @@ export function startGenAiSpan(options: GenAiSpanStartOptions): ActiveGenAiSpan 
   ];
 
   if (options.conversationId?.trim()) {
-    baseAttributes.push(
-      toOtlpAttribute("gen_ai.conversation.id", options.conversationId.trim())
-    );
+    baseAttributes.push(toOtlpAttribute("gen_ai.conversation.id", options.conversationId.trim()));
   }
 
   if (options.attributes) {

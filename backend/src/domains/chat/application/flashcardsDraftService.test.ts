@@ -17,7 +17,11 @@ test("parseFlashcardDraftResponse strips fences, enforces cap, skips invalid ite
     "```json",
     JSON.stringify({
       cards: [
-        { front: "What does RRF combine?", back: "Rankings from vector and lexical search.", hint: "Fusion method" },
+        {
+          front: "What does RRF combine?",
+          back: "Rankings from vector and lexical search.",
+          hint: "Fusion method",
+        },
         { front: "", back: "Should be skipped" },
         { front: "Default FSRS-6 decay?", back: "-0.1542" },
         { front: "Third?", back: "Three" },

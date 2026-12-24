@@ -93,11 +93,19 @@ test("verifyCronDispatchEnvelope enforces anti-replay timestamp skew bounds", ()
   const nowMs = 1_760_000_000_000;
   const nowSec = Math.floor(nowMs / 1_000);
 
-  const ok = verifyCronDispatchEnvelope({ dispatchedAtUnixSec: nowSec - 45, nowMs, maxSkewSeconds: 300 });
+  const ok = verifyCronDispatchEnvelope({
+    dispatchedAtUnixSec: nowSec - 45,
+    nowMs,
+    maxSkewSeconds: 300,
+  });
   assert.equal(ok.valid, true);
   assert.equal(ok.skewSeconds, 45);
 
-  const stale = verifyCronDispatchEnvelope({ dispatchedAtUnixSec: nowSec - 900, nowMs, maxSkewSeconds: 300 });
+  const stale = verifyCronDispatchEnvelope({
+    dispatchedAtUnixSec: nowSec - 900,
+    nowMs,
+    maxSkewSeconds: 300,
+  });
   assert.equal(stale.valid, false);
   assert.equal(stale.reason, "TIMESTAMP_SKEW_EXCEEDED");
 });

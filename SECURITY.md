@@ -5,6 +5,7 @@
 Please **do not** report security vulnerabilities through public GitHub issues.
 
 Instead, report them privately by emailing the maintainers (or via GitHub Private Vulnerability Reporting on this repository) with:
+
 - A clear description of the vulnerability and its potential impact.
 - Steps to reproduce or a minimal proof of concept.
 - Any affected files, endpoints, or versions.

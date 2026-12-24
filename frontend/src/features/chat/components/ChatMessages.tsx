@@ -175,9 +175,7 @@ function pdfAttachmentMatchesLinkedDocument(
   const isPdf = (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name);
   if (!isPdf) return false;
   const linkedId = normalizeDocKey(linkedDocument.documentId);
-  const candidateIds = [file.storagePath, file.id, file.name]
-    .map(normalizeDocKey)
-    .filter(Boolean);
+  const candidateIds = [file.storagePath, file.id, file.name].map(normalizeDocKey).filter(Boolean);
   if (linkedId && candidateIds.includes(linkedId)) return true;
   const linkedTitle = linkedDocument.documentTitle.trim().toLowerCase();
   const fileName = file.name.trim().toLowerCase();
@@ -241,8 +239,6 @@ const CheckpointDivider: React.FC<{
     </div>
   );
 };
-
-
 
 function getMessageHighlightClass(
   activeRoundedClass: "rounded-2xl" | "rounded-xl",

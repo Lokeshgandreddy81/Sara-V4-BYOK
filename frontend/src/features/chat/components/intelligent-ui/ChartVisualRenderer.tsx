@@ -463,7 +463,11 @@ function PolarChart({ data, doughnut = false }: { data: ChartVisualPayload; doug
                 key={slice.index}
                 d={slice.path}
                 fill={slice.color}
-                stroke={focusedIndex === slice.index ? "var(--text-strong, #0F172A)" : "var(--surface-base, #FFFFFF)"}
+                stroke={
+                  focusedIndex === slice.index
+                    ? "var(--text-strong, #0F172A)"
+                    : "var(--surface-base, #FFFFFF)"
+                }
                 strokeWidth={
                   focusedIndex === slice.index
                     ? "4"
@@ -929,7 +933,9 @@ function CartesianChart({
                   r="6"
                   fill={color}
                   fillOpacity="1"
-                  stroke={isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"}
+                  stroke={
+                    isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"
+                  }
                   strokeWidth={isFocused ? 3.5 : 2}
                   tabIndex={0}
                   role="img"
@@ -1116,7 +1122,9 @@ function RadarChart({ data }: { data: ChartVisualPayload }) {
                     cy={y}
                     r="4.5"
                     fill={color}
-                    stroke={isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"}
+                    stroke={
+                      isFocused ? "var(--text-strong, #0F172A)" : "var(--surface-base, #ffffff)"
+                    }
                     strokeWidth={isFocused ? 3.5 : 2}
                     tabIndex={0}
                     role="img"
@@ -1215,7 +1223,10 @@ const ChartDataTableView: React.FC<{ data: ChartVisualPayload }> = ({ data }) =>
           </thead>
           <tbody>
             {table.rows.map((row, rowIndex) => (
-              <tr key={`${row.header}-${rowIndex}`} className="border-t border-[var(--border-weak)]">
+              <tr
+                key={`${row.header}-${rowIndex}`}
+                className="border-t border-[var(--border-weak)]"
+              >
                 <th
                   scope="row"
                   className="px-2.5 py-1.5 text-left font-medium text-[var(--text-strong)] [overflow-wrap:anywhere]"

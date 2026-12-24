@@ -16,7 +16,7 @@ export const LOCAL_MODEL_STORAGE_KEY = "sara.chat.localModelConfig.v1";
 export const LOCAL_MODEL_CONFIG_CHANGED_EVENT = "sara:local-model-config-changed";
 
 export function createDefaultLocalModelConfig(
-  presetId: LocalModelPresetId = "ollama-local",
+  presetId: LocalModelPresetId = "ollama-local"
 ): LocalModelConfig {
   const preset = LOCAL_MODEL_PRESETS[presetId] ?? LOCAL_MODEL_PRESETS["ollama-local"];
   return {
@@ -56,8 +56,8 @@ export function sanitizeLocalModelConfig(raw: unknown): LocalModelConfig {
           candidate.discoveredModels
             .filter((item): item is string => typeof item === "string")
             .map((item) => item.trim())
-            .filter((item) => item.length > 0),
-        ),
+            .filter((item) => item.length > 0)
+        )
       ).slice(0, 64)
     : [];
 
@@ -72,7 +72,7 @@ export function sanitizeLocalModelConfig(raw: unknown): LocalModelConfig {
 
 export function applyLocalModelPreset(
   current: LocalModelConfig,
-  presetId: LocalModelPresetId,
+  presetId: LocalModelPresetId
 ): LocalModelConfig {
   const preset = LOCAL_MODEL_PRESETS[presetId] ?? LOCAL_MODEL_PRESETS["ollama-local"];
   return {
@@ -129,7 +129,7 @@ export function loadLocalModelConfig(storage?: StorageLike | null): LocalModelCo
 
 export function saveLocalModelConfig(
   config: LocalModelConfig,
-  storage?: StorageLike | null,
+  storage?: StorageLike | null
 ): LocalModelConfig {
   const sanitized = sanitizeLocalModelConfig(config);
   const store =
@@ -150,7 +150,7 @@ export function saveLocalModelConfig(
   if (storage === undefined && typeof window !== "undefined") {
     try {
       window.dispatchEvent(
-        new CustomEvent(LOCAL_MODEL_CONFIG_CHANGED_EVENT, { detail: sanitized }),
+        new CustomEvent(LOCAL_MODEL_CONFIG_CHANGED_EVENT, { detail: sanitized })
       );
     } catch {
       // Ignore event dispatch errors in restricted environments.
@@ -182,17 +182,13 @@ export interface PersistedLocalConversation {
 function resolveStorage(storage?: StorageLike | null): StorageLike | null {
   if (storage !== undefined) return storage;
   try {
-    return typeof window !== "undefined" && window.localStorage
-      ? window.localStorage
-      : null;
+    return typeof window !== "undefined" && window.localStorage ? window.localStorage : null;
   } catch {
     return null;
   }
 }
 
-export function loadLocalConversations(
-  storage?: StorageLike | null,
-): PersistedLocalConversation[] {
+export function loadLocalConversations(storage?: StorageLike | null): PersistedLocalConversation[] {
   const store = resolveStorage(storage);
   if (!store) return [];
   try {
@@ -207,7 +203,7 @@ export function loadLocalConversations(
           typeof item === "object" &&
           typeof (item as PersistedLocalConversation).id === "string" &&
           typeof (item as PersistedLocalConversation).title === "string" &&
-          Array.isArray((item as PersistedLocalConversation).messages),
+          Array.isArray((item as PersistedLocalConversation).messages)
       )
       .slice(0, MAX_PERSISTED_LOCAL_CONVERSATIONS);
   } catch {
@@ -217,7 +213,7 @@ export function loadLocalConversations(
 
 export function saveLocalConversations(
   conversations: readonly PersistedLocalConversation[],
-  storage?: StorageLike | null,
+  storage?: StorageLike | null
 ): PersistedLocalConversation[] {
   const capped = [...conversations]
     .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
@@ -235,10 +231,8 @@ export function saveLocalConversations(
 
 export function upsertLocalConversation(
   conversation: PersistedLocalConversation,
-  storage?: StorageLike | null,
+  storage?: StorageLike | null
 ): PersistedLocalConversation[] {
-  const existing = loadLocalConversations(storage).filter(
-    (item) => item.id !== conversation.id,
-  );
+  const existing = loadLocalConversations(storage).filter((item) => item.id !== conversation.id);
   return saveLocalConversations([conversation, ...existing], storage);
 }

@@ -87,7 +87,16 @@ export function classifyIpRange(rawAddress: string): string {
     // Unspecified ::
     if (groups.every((g) => g === 0)) return "unspecified";
     // Loopback ::1
-    if (g0 === 0 && g1 === 0 && g2 === 0 && g3 === 0 && g4 === 0 && g5 === 0 && g6 === 0 && g7 === 1) {
+    if (
+      g0 === 0 &&
+      g1 === 0 &&
+      g2 === 0 &&
+      g3 === 0 &&
+      g4 === 0 &&
+      g5 === 0 &&
+      g6 === 0 &&
+      g7 === 1
+    ) {
       return "loopback";
     }
     // IPv4-mapped IPv6 ::ffff:0:0/96 -> classify the embedded IPv4 address!
@@ -119,7 +128,10 @@ export function assertPublicUnicastIp(rawAddress: string): void {
 }
 
 export function assertSafeExternalHostname(hostname: string): void {
-  const lower = hostname.trim().toLowerCase().replace(/^\[|\]$/g, "");
+  const lower = hostname
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, "");
   if (
     !lower ||
     BLOCKED_HOSTNAMES.has(lower) ||
@@ -195,10 +207,7 @@ export function validateExternalUrl(rawUrl: string, expectedOrigin?: string): UR
  * and custom provider endpoints. Disables HTTP redirects and blocks all
  * non-unicast IPv4/IPv6 targets (including IPv4-mapped IPv6 & DNS rebinding).
  */
-export async function safeFetchExternal(
-  rawUrl: string,
-  opts: SafeFetchOptions = {}
-) {
+export async function safeFetchExternal(rawUrl: string, opts: SafeFetchOptions = {}) {
   const { expectedOrigin, maxResponseBytes = 5 * 1024 * 1024, ...rest } = opts;
   const target = validateExternalUrl(rawUrl, expectedOrigin);
   const res = await undiciFetch(target.href, {

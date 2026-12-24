@@ -40,13 +40,13 @@ test("buildStatelessMcpHeaders rejects empty method and CRLF injection", () => {
   assert.throws(() =>
     buildStatelessMcpHeaders({
       method: "tools/call\r\nX-Injected: 1",
-    }),
+    })
   );
   assert.throws(() =>
     buildStatelessMcpHeaders({
       method: "tools/call",
       extraHeaders: { "X-Custom": "ok\nInjected: bad" },
-    }),
+    })
   );
 });
 
@@ -57,12 +57,9 @@ test("isStatelessMcpProtocolVersion and parseMcpProtocolVersion validate protoco
   assert.equal(isStatelessMcpProtocolVersion("invalid"), false);
   assert.equal(isStatelessMcpProtocolVersion(undefined), false);
 
-  assert.equal(
-    parseMcpProtocolVersion({ "mcp-protocol-version": "2026-07-28" }),
-    "2026-07-28",
-  );
+  assert.equal(parseMcpProtocolVersion({ "mcp-protocol-version": "2026-07-28" }), "2026-07-28");
   assert.equal(
     parseMcpProtocolVersion({ "MCP-Protocol-Version": ["2026-07-28", "2025-03-26"] }),
-    "2026-07-28",
+    "2026-07-28"
   );
 });

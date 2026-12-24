@@ -139,8 +139,7 @@ export class DurableStepRunner {
       : createTraceparent(true);
     this.checkpoints = params.checkpoints ?? new InMemoryCheckpointStore();
     this.sleepImpl =
-      params.sleepImpl ??
-      ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+      params.sleepImpl ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   }
 
   getTraceparent(): string {
@@ -225,7 +224,8 @@ export class DurableStepRunner {
       }
     }
 
-    const errMsg = lastError instanceof Error ? lastError.message : String(lastError ?? "Step failed");
+    const errMsg =
+      lastError instanceof Error ? lastError.message : String(lastError ?? "Step failed");
     this.telemetry.push({
       runId: this.runId,
       stepId: cleanStepId,

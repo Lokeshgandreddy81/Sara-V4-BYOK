@@ -1,5 +1,14 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Archive, ArrowRight, CheckCircle2, Eye, HelpCircle, Layers, Pencil, RotateCcw } from "lucide-react";
+import {
+  Archive,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  HelpCircle,
+  Layers,
+  Pencil,
+  RotateCcw,
+} from "lucide-react";
 import type {
   Flashcard,
   FsrsIntervalPreviewMap,
@@ -386,67 +395,67 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
               Question
             </div>
-        <div
-          data-testid="flashcard-front"
-          className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
-        >
-          {currentCard.front}
-        </div>
-
-        {currentCard.hint && (
-          <div className="mt-3">
-            <button
-              type="button"
-              data-testid="flashcard-hint-toggle"
-              onClick={() => setShowHint((prev) => !prev)}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-muted,#737373)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
+            <div
+              data-testid="flashcard-front"
+              className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
             >
-              <HelpCircle size={12} strokeWidth={1.9} aria-hidden="true" />
-              <span>{showHint ? "Hide hint" : "Show hint"}</span>
-            </button>
-            {showHint && (
-              <p
-                data-testid="flashcard-hint"
-                className="mt-2 rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs text-[var(--text-muted,#737373)]"
+              {currentCard.front}
+            </div>
+
+            {currentCard.hint && (
+              <div className="mt-3">
+                <button
+                  type="button"
+                  data-testid="flashcard-hint-toggle"
+                  onClick={() => setShowHint((prev) => !prev)}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-muted,#737373)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                >
+                  <HelpCircle size={12} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{showHint ? "Hide hint" : "Show hint"}</span>
+                </button>
+                {showHint && (
+                  <p
+                    data-testid="flashcard-hint"
+                    className="mt-2 rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs text-[var(--text-muted,#737373)]"
+                  >
+                    {currentCard.hint}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {flipped && (
+              <div
+                data-testid="flashcard-back"
+                className="mt-4 border-t border-[var(--border-weak,rgba(0,0,0,0.1))] pt-3"
               >
-                {currentCard.hint}
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
+                  Answer
+                </div>
+                <div className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
+                  {displayedBack ?? "Answer unavailable."}
+                </div>
+              </div>
+            )}
+
+            {revealError && (
+              <p data-testid="flashcard-reveal-error" className="mt-2 text-xs text-rose-700">
+                {revealError}
               </p>
             )}
-          </div>
-        )}
 
-        {flipped && (
-          <div
-            data-testid="flashcard-back"
-            className="mt-4 border-t border-[var(--border-weak,rgba(0,0,0,0.1))] pt-3"
-          >
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
-              Answer
-            </div>
-            <div className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
-              {displayedBack ?? "Answer unavailable."}
-            </div>
-          </div>
-        )}
-
-        {revealError && (
-          <p data-testid="flashcard-reveal-error" className="mt-2 text-xs text-rose-700">
-            {revealError}
-          </p>
-        )}
-
-        {currentCard.tags.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1">
-            {currentCard.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted,#737373)]"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
+            {currentCard.tags.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1">
+                {currentCard.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted,#737373)]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </>
         )}
       </div>

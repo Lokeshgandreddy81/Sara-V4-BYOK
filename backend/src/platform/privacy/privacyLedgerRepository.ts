@@ -69,9 +69,7 @@ export class InMemoryPrivacyLedgerBackend implements PrivacyLedgerBackend {
         latestByPurpose.set(record.purpose, record);
       }
     }
-    return Array.from(latestByPurpose.values()).sort((a, b) =>
-      a.purpose.localeCompare(b.purpose)
-    );
+    return Array.from(latestByPurpose.values()).sort((a, b) => a.purpose.localeCompare(b.purpose));
   }
 
   async latestConsentStatus(userId: string, purpose: string): Promise<ConsentStatus | null> {

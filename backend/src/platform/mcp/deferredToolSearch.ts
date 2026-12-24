@@ -10,12 +10,7 @@
 
 export type McpToolRiskLevel = "read" | "write" | "destructive";
 
-export type DeferredToolProvider =
-  | "anthropic"
-  | "openai"
-  | "gemini"
-  | "deepseek"
-  | "generic";
+export type DeferredToolProvider = "anthropic" | "openai" | "gemini" | "deepseek" | "generic";
 
 export interface McpToolDefinition {
   name: string;
@@ -51,10 +46,7 @@ const WRITE_VERBS =
 const READ_ONLY_NAME_VERBS =
   /\b(get|list|read|fetch|search|find|query|view|show|describe|inspect|lookup|check|count|status)\b/i;
 
-export function classifyMcpToolRisk(
-  toolName: string,
-  description = "",
-): McpToolRiskLevel {
+export function classifyMcpToolRisk(toolName: string, description = ""): McpToolRiskLevel {
   const normalizedName = toolName.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_./-]+/g, " ");
   const combined = `${normalizedName} ${description}`;
 
@@ -88,7 +80,7 @@ export function tokenizeForBm25(text: string): string[] {
 export function searchDeferredMcpTools(
   catalog: readonly McpToolDefinition[],
   query: string,
-  topK = 5,
+  topK = 5
 ): DeferredToolSearchResult[] {
   const limit = Math.max(1, Math.min(50, Math.floor(topK)));
   const trimmedQuery = query.trim().toLowerCase();
@@ -115,8 +107,7 @@ export function searchDeferredMcpTools(
   });
 
   const N = docs.length;
-  const avgDocLen =
-    docs.reduce((sum, d) => sum + d.len, 0) / Math.max(1, N);
+  const avgDocLen = docs.reduce((sum, d) => sum + d.len, 0) / Math.max(1, N);
   const k1 = 1.5;
   const b = 0.75;
 
@@ -173,7 +164,7 @@ function estimateJsonTokens(value: unknown): number {
 
 export function buildDeferredToolCatalog(
   tools: readonly McpToolDefinition[],
-  provider: DeferredToolProvider,
+  provider: DeferredToolProvider
 ): DeferredToolCatalogOutput {
   const eagerFullTokens = Math.max(
     1,
@@ -182,8 +173,8 @@ export function buildDeferredToolCatalog(
         name: t.name,
         description: t.description,
         input_schema: t.inputSchema ?? { type: "object", properties: {} },
-      })),
-    ),
+      }))
+    )
   );
 
   let deferredCount = 0;
@@ -207,14 +198,11 @@ export function buildDeferredToolCatalog(
     }));
 
     // For Anthropic, deferred tools are not injected into the active prompt window until searched.
-    const activePayload = [
-      toolSearchTool,
-      ...mappedTools.filter((t) => !t.defer_loading),
-    ];
+    const activePayload = [toolSearchTool, ...mappedTools.filter((t) => !t.defer_loading)];
     const activeTokens = estimateJsonTokens(activePayload);
     const savingsPct = Math.max(
       0,
-      Math.min(99, Math.round(((eagerFullTokens - activeTokens) / eagerFullTokens) * 100)),
+      Math.min(99, Math.round(((eagerFullTokens - activeTokens) / eagerFullTokens) * 100))
     );
 
     return {
@@ -239,7 +227,8 @@ export function buildDeferredToolCatalog(
         properties: {
           query: {
             type: "string",
-            description: "Natural-language or tool-name query (e.g. 'github issue', 'calendar event').",
+            description:
+              "Natural-language or tool-name query (e.g. 'github issue', 'calendar event').",
           },
           top_k: {
             type: "integer",
@@ -267,7 +256,7 @@ export function buildDeferredToolCatalog(
   const activeTokens = estimateJsonTokens([toolSearchTool, ...alwaysLoadedTools]);
   const savingsPct = Math.max(
     0,
-    Math.min(99, Math.round(((eagerFullTokens - activeTokens) / eagerFullTokens) * 100)),
+    Math.min(99, Math.round(((eagerFullTokens - activeTokens) / eagerFullTokens) * 100))
   );
 
   return {

@@ -161,8 +161,7 @@ export const WidgetSandboxRenderer: React.FC<WidgetSandboxRendererProps> = ({
 
     hostPort.onmessage = (event: MessageEvent) => {
       const payload = event.data as
-        | { jsonrpc?: string; method?: string; params?: Record<string, unknown> }
-        | undefined;
+        { jsonrpc?: string; method?: string; params?: Record<string, unknown> } | undefined;
       if (!payload || payload.jsonrpc !== "2.0" || typeof payload.method !== "string") return;
       const params = payload.params ?? {};
 
@@ -242,7 +241,9 @@ export const WidgetSandboxRenderer: React.FC<WidgetSandboxRendererProps> = ({
     };
   }, []);
 
-  const provenanceBadge = data.provenance ? PROVENANCE_LABELS[data.provenance] : PROVENANCE_LABELS.interactive;
+  const provenanceBadge = data.provenance
+    ? PROVENANCE_LABELS[data.provenance]
+    : PROVENANCE_LABELS.interactive;
 
   const handleReload = () => {
     hasRuntimeFailureRef.current = false;

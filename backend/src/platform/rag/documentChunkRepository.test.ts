@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Database from "better-sqlite3";
-import {
-  chunkDocumentContent,
-  DocumentChunkRepository,
-} from "./documentChunkRepository.js";
+import { chunkDocumentContent, DocumentChunkRepository } from "./documentChunkRepository.js";
 import {
   denseCosineSimilarity,
   formatPgVectorLiteral,
@@ -101,7 +98,9 @@ test("DocumentChunkRepository fuses dense cosine + BM25 via RRF and enforces ten
     documentId: "doc-1",
     documentTitle: "Database Internals v2",
     projectId: "proj-1",
-    chunks: [{ chunkIndex: 0, content: "Updated content about pgvector IVFFlat and HNSW indexing." }],
+    chunks: [
+      { chunkIndex: 0, content: "Updated content about pgvector IVFFlat and HNSW indexing." },
+    ],
   });
   assert.equal(replaced.indexedCount, 1);
   assert.equal(await repo.deleteDocumentChunks("user-a", "doc-1"), 1);

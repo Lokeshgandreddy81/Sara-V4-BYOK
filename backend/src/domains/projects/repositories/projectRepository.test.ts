@@ -7,10 +7,7 @@ import { createProjectRepository } from "../../../composition/projectRepository.
 import { UserMemoryRepository } from "../../chat/repositories/userMemoryRepository.js";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 
-function createProject(
-  id: string,
-  overrides: Partial<ProjectSnapshot> = {}
-): ProjectSnapshot {
+function createProject(id: string, overrides: Partial<ProjectSnapshot> = {}): ProjectSnapshot {
   return {
     id,
     name: id,
@@ -137,11 +134,15 @@ test("ProjectRepository persists dense BYOK embeddings on save so semantic-only 
   });
 
   // Query has zero lexical overlap with the document text, relying purely on the persisted dense vector.
-  const hits = await memoryRepo.searchProjectAndChatKnowledge("owner-a", "completely unrelated words", {
-    projectId: "proj-semantic",
-    queryEmbedding: [1, 0, 0, 0],
-    limit: 5,
-  });
+  const hits = await memoryRepo.searchProjectAndChatKnowledge(
+    "owner-a",
+    "completely unrelated words",
+    {
+      projectId: "proj-semantic",
+      queryEmbedding: [1, 0, 0, 0],
+      limit: 5,
+    }
+  );
 
   assert.equal(hits.length, 1);
   assert.equal(hits[0]!.sourceType, "project_file");

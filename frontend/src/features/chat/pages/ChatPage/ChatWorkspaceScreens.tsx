@@ -12,10 +12,7 @@ import type {
   TeamPreset,
   UpdateTeamPresetRequest,
 } from "@charan-interiors/contracts";
-import type {
-  LinkedThreadDocument,
-  LinkThreadDocumentInput,
-} from "../../../chapters/publicApi";
+import type { LinkedThreadDocument, LinkThreadDocumentInput } from "../../../chapters/publicApi";
 import { ChatChaptersModeToggle } from "../../components/ChatChaptersModeToggle";
 
 const ProjectsScreen = lazyWithRetry(() =>

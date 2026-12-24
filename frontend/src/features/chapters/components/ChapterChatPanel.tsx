@@ -654,7 +654,8 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
         }
         if (!adoptedRemoteSlot) return;
         window.localStorage.setItem(historyStorageKey, JSON.stringify(mergedRemoteFirst));
-        const chapterSaved = mergedRemoteFirst[chapterHistorySlot] ?? mergedRemoteFirst[legacyRangeSlot];
+        const chapterSaved =
+          mergedRemoteFirst[chapterHistorySlot] ?? mergedRemoteFirst[legacyRangeSlot];
         const chapterCollection = restoreChapterChatThreadCollection(chapterSaved, []);
         const documentCollection = restoreChapterChatThreadCollection(
           mergedRemoteFirst["all-chapters"],
@@ -797,8 +798,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
     let cancelled = false;
     const controller = new AbortController();
     const resolvedTotalPages =
-      documentTotalPages ??
-      sourceChapters.reduce((max, ch) => Math.max(max, ch.endPage), endPage);
+      documentTotalPages ?? sourceChapters.reduce((max, ch) => Math.max(max, ch.endPage), endPage);
 
     setCloudIndexState("indexing");
     void indexChapterDocumentFromPdf({
@@ -1363,49 +1363,44 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
             )}
             {(onStudyFlashcards || (userId && safeCloudDocumentId)) &&
               chapterMessage.content.trim().length > 0 && (
-              <button
-                type="button"
-                data-testid="practice-in-fsrs-button"
-                onClick={() => {
-                  if (userId && safeCloudDocumentId) {
-                    setActiveDraftMessageId((prev) =>
-                      prev === message.id ? null : message.id
+                <button
+                  type="button"
+                  data-testid="practice-in-fsrs-button"
+                  onClick={() => {
+                    if (userId && safeCloudDocumentId) {
+                      setActiveDraftMessageId((prev) => (prev === message.id ? null : message.id));
+                      return;
+                    }
+                    const excerpt = chapterMessage.content.trim().slice(0, 1_800);
+                    onStudyFlashcards?.(
+                      `/flashcards Create 5 active-recall flashcards from "${activeTitle}" (${pageRange}) grounded in this explanation:\n\n${excerpt}`
                     );
-                    return;
-                  }
-                  const excerpt = chapterMessage.content.trim().slice(0, 1_800);
-                  onStudyFlashcards?.(
-                    `/flashcards Create 5 active-recall flashcards from "${activeTitle}" (${pageRange}) grounded in this explanation:\n\n${excerpt}`
-                  );
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
-              >
-                Practice in FSRS
-                <ArrowRight size={11} aria-hidden="true" />
-              </button>
-            )}
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
+                >
+                  Practice in FSRS
+                  <ArrowRight size={11} aria-hidden="true" />
+                </button>
+              )}
           </div>
         )}
-        {userId &&
-          safeCloudDocumentId &&
-          chapterMessage &&
-          activeDraftMessageId === message.id && (
-            <ChapterFlashcardDraftSheet
-              model={selectedModel}
-              documentHash={safeCloudDocumentId}
-              documentTitle={documentTitle || activeTitle || "Document"}
-              chapterTitle={activeTitle}
-              pageNumber={chapterMessage.citations?.[0]?.pageNumber ?? activeStartPage}
-              sourceText={chapterMessage.content}
-              userId={userId}
-              onClose={() => setActiveDraftMessageId(null)}
-              onSaved={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("sara:flashcards-updated"));
-                }
-              }}
-            />
-          )}
+        {userId && safeCloudDocumentId && chapterMessage && activeDraftMessageId === message.id && (
+          <ChapterFlashcardDraftSheet
+            model={selectedModel}
+            documentHash={safeCloudDocumentId}
+            documentTitle={documentTitle || activeTitle || "Document"}
+            chapterTitle={activeTitle}
+            pageNumber={chapterMessage.citations?.[0]?.pageNumber ?? activeStartPage}
+            sourceText={chapterMessage.content}
+            userId={userId}
+            onClose={() => setActiveDraftMessageId(null)}
+            onSaved={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("sara:flashcards-updated"));
+              }
+            }}
+          />
+        )}
         {chapterMessage?.attachmentsUnavailable && (
           <p className="mt-2 text-[11px] text-[var(--text-weak)]">
             Reattach these files if you retry this question; file contents are not saved with chat

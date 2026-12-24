@@ -52,7 +52,9 @@ export class ProjectRepository {
             try {
               embedded = await this.embedder(
                 userId,
-                rawChunks.map((c) => `${project.name} / ${file.name}\n${c.headingPath ?? ""}\n${c.content}`)
+                rawChunks.map(
+                  (c) => `${project.name} / ${file.name}\n${c.headingPath ?? ""}\n${c.content}`
+                )
               );
             } catch {
               embedded = null;
@@ -62,9 +64,7 @@ export class ProjectRepository {
             const vector = embedded?.vectors[idx];
             return {
               ...chunk,
-              ...(vector && embedded
-                ? { embedding: vector, embeddingModel: embedded.model }
-                : {}),
+              ...(vector && embedded ? { embedding: vector, embeddingModel: embedded.model } : {}),
             };
           });
           await this.chunks.upsertDocumentChunks(userId, {
@@ -139,7 +139,10 @@ export class ProjectRepository {
     if (newlyImported.length > 0) {
       await this.syncProjectChunks(userId, newlyImported, false);
     }
-    return { imported: newlyImported.length, skipped: request.projects.length - newlyImported.length };
+    return {
+      imported: newlyImported.length,
+      skipped: request.projects.length - newlyImported.length,
+    };
   }
 }
 

@@ -25,6 +25,7 @@ Thank you for contributing to Sara! This guide covers local setup, repository co
 ## Operating Rules
 
 Please follow [AGENTS.md](AGENTS.md) for architecture and scope guidelines:
+
 - Keep changes small, focused, and atomic.
 - Respect module and domain boundaries.
 - Do not add new features or dependencies to frozen surfaces (see Rule 13 in `AGENTS.md`).

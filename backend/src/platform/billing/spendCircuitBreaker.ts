@@ -6,7 +6,11 @@
  * backed by Postgres/SQLite persistence across serverless cold starts.
  */
 
-import { getDatabaseClient, getDatabaseDriverName, type DatabaseClient } from "../database/databaseClient.js";
+import {
+  getDatabaseClient,
+  getDatabaseDriverName,
+  type DatabaseClient,
+} from "../database/databaseClient.js";
 
 export const DEFAULT_USD_TO_INR = 85;
 export const DEFAULT_MONTHLY_CAP_PAISE = 50_000; // ₹500
@@ -26,10 +30,7 @@ export interface UserSpendLimitState {
 }
 
 export type SpendReservationReason =
-  | "OK"
-  | "PER_RUN_CAP_EXCEEDED"
-  | "DAILY_CAP_EXCEEDED"
-  | "MONTHLY_CAP_EXCEEDED";
+  "OK" | "PER_RUN_CAP_EXCEEDED" | "DAILY_CAP_EXCEEDED" | "MONTHLY_CAP_EXCEEDED";
 
 export interface SpendReservationResult {
   allowed: boolean;

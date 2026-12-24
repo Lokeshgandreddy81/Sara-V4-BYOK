@@ -78,7 +78,10 @@ test("WidgetSandboxRenderer executes JS under strict CSP, resizes, syncs themes,
   const cspErrors: string[] = [];
   page.on("pageerror", (err) => pageErrors.push(err.message));
   page.on("console", (msg) => {
-    if (msg.type() === "error" && /content security policy|unsafe-eval|evalerror/i.test(msg.text())) {
+    if (
+      msg.type() === "error" &&
+      /content security policy|unsafe-eval|evalerror/i.test(msg.text())
+    ) {
       cspErrors.push(msg.text());
     }
   });
