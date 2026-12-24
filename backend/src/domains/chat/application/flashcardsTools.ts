@@ -277,6 +277,8 @@ export interface FlashcardsToolContext {
   conversationId: string;
   store?: FlashcardsStore | undefined;
   now?: number | undefined;
+  /** The clicked roadmap node, already validated against the catalog; labels new cards (F9). */
+  roadmapNode?: { roadmapId: string; nodeId: string } | undefined;
 }
 
 export interface FlashcardsToolExecutionResult {
@@ -329,7 +331,7 @@ export function executeFlashcardsTool(
       );
     }
 
-    const savedCards = store.upsertCards(deck.id, input.cards, now);
+    const savedCards = store.upsertCards(deck.id, input.cards, now, context.roadmapNode);
     const updatedDeck = store.getDeck(deck.id) ?? deck;
     const stats = store.getDeckStats(deck.id, now);
     const firstCard = savedCards[0];

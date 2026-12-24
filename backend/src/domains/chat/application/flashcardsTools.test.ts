@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { FlashcardSchema } from "@charan-interiors/contracts";
+import { createSchedule } from "./flashcardsScheduler.js";
 import { FlashcardsStore } from "./flashcardsStore.js";
 import {
   FLASHCARD_CARD_WRITING,
@@ -92,4 +94,61 @@ test("executeFlashcardsTool validates inputs, creates decks/cards, and records F
   assert.equal(review.card?.schedule.reps, 1);
   assert.equal(review.stats?.dueNow, 0);
   assert.equal(review.stats?.retentionRate, 1);
+});
+
+test("new cards made from a roadmap node carry its ids; edits never relabel; FSRS state is untouched", () => {
+  const store = new FlashcardsStore();
+  const now = Date.UTC(2026, 11, 24, 10);
+  const card = { front: "What does git rebase rewrite?", back: "Commit history" };
+
+  const linked = executeFlashcardsTool(
+    "generate_flashcards",
+    { deckTitle: "Git", cards: [card] },
+    {
+      ownerId: "u1",
+      conversationId: "c-node",
+      store,
+      now,
+      roadmapNode: { roadmapId: "frontend", nodeId: "git" },
+    }
+  );
+  assert.equal(linked.ok, true);
+  const saved = linked.cards![0]!;
+  assert.equal(saved.roadmapId, "frontend");
+  assert.equal(saved.nodeId, "git");
+  assert.deepEqual(saved.schedule, createSchedule(now), "a node label never changes FSRS state");
+
+  const [edited] = store.upsertCards(
+    saved.deckId,
+    [{ ...card, id: saved.id, back: "Commit history (new SHAs)" }],
+    now,
+    { roadmapId: "backend", nodeId: "git" }
+  );
+  assert.equal(edited?.roadmapId, "frontend", "an edit keeps the original node");
+
+  const unlinked = executeFlashcardsTool(
+    "generate_flashcards",
+    { deckTitle: "Plain", cards: [card] },
+    { ownerId: "u1", conversationId: "c-plain", store, now }
+  );
+  assert.equal(unlinked.cards![0]!.roadmapId, undefined);
+  assert.equal(unlinked.cards![0]!.nodeId, undefined);
+});
+
+test("cards saved before node links still parse, and links survive a snapshot round-trip", () => {
+  const now = Date.UTC(2026, 11, 24, 10);
+  const base = {
+    id: "card-1",
+    deckId: "deck-1",
+    front: "Q",
+    back: "A",
+    tags: [],
+    schedule: createSchedule(now),
+    createdAt: now,
+    updatedAt: now,
+  };
+  assert.equal(FlashcardSchema.safeParse(base).success, true);
+  const parsed = FlashcardSchema.parse({ ...base, roadmapId: "frontend", nodeId: "git" });
+  assert.equal(parsed.roadmapId, "frontend");
+  assert.equal(parsed.nodeId, "git");
 });

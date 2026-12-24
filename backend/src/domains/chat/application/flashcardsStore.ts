@@ -297,10 +297,15 @@ export class FlashcardsStore {
     return true;
   }
 
+  /**
+   * `roadmapNode` labels newly created cards only; an edit never relabels an existing card. The
+   * caller must have validated it against the roadmap catalog.
+   */
   upsertCards(
     deckId: string,
     inputs: readonly UpsertFlashcardInput[],
-    now = Date.now()
+    now = Date.now(),
+    roadmapNode?: { roadmapId: string; nodeId: string }
   ): Flashcard[] {
     const deck = this.state.decks.find((d) => d.id === deckId);
     if (!deck) {
@@ -346,6 +351,7 @@ export class FlashcardsStore {
             ? { sourcePageNumber: item.sourcePageNumber }
             : {}),
           ...(item.sourceExcerpt?.trim() ? { sourceExcerpt: item.sourceExcerpt.trim() } : {}),
+          ...(roadmapNode ? { roadmapId: roadmapNode.roadmapId, nodeId: roadmapNode.nodeId } : {}),
           schedule: createSchedule(now),
           createdAt: now,
           updatedAt: now,

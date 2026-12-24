@@ -66,6 +66,9 @@ export interface Flashcard {
   sourceDocumentHash?: string | undefined;
   sourcePageNumber?: number | undefined;
   sourceExcerpt?: string | undefined;
+  /** Roadmap node the card was made for, set only from a validated catalog anchor. */
+  roadmapId?: string | undefined;
+  nodeId?: string | undefined;
   schedule: FsrsState;
   latestRating?: ReviewRating | undefined;
   archived?: boolean | undefined;

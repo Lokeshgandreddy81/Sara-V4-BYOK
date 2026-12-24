@@ -140,6 +140,7 @@ import {
   KNOWLEDGE_GROUNDING_TOOL_TRACE_SPECS,
   executeLookupRoadmapNode,
   executeOpenWorkspacePanel,
+  toCatalogRoadmapNode,
 } from "./knowledgeGroundingTools.js";
 import {
   EMBED_KNOWLEDGE_BLOCK_TOOL_DEFINITION,
@@ -744,6 +745,8 @@ async function runAnthropicSkillsToolLoop(params: {
   teachingPracticeTools?: TeachingPracticeLoopTool[] | undefined;
   /** True when /flashcards mode is active for this turn. */
   flashcardsMode?: boolean | undefined;
+  /** The clicked roadmap node, validated against the catalog; labels new flashcards (F9). */
+  roadmapNode?: { roadmapId: string; nodeId: string } | undefined;
   /** Scoped tool definitions for active /flashcards mode. */
   flashcardsTools?: FlashcardsAnthropicToolDefinition[] | undefined;
   /** True when /coding mode is active for this turn. */
@@ -1200,6 +1203,7 @@ async function runAnthropicSkillsToolLoop(params: {
         const fcResult = executeFlashcardsTool(toolName, toolInput, {
           ownerId: params.options.userId ?? "dev-user",
           conversationId: params.conversationId,
+          ...(params.roadmapNode ? { roadmapNode: params.roadmapNode } : {}),
         });
         return { content: JSON.stringify(fcResult), isError: !fcResult.ok };
       }
@@ -2952,6 +2956,7 @@ export async function processChat(
             ? {
                 flashcardsMode: true,
                 flashcardsTools: flashcardsTurn.tools,
+                roadmapNode: toCatalogRoadmapNode(payload.roadmapAnchor),
               }
             : {}),
           ...(codingTurn.active
@@ -3422,6 +3427,7 @@ export async function processChatStream(
             ? {
                 flashcardsMode: true,
                 flashcardsTools: flashcardsTurn.tools,
+                roadmapNode: toCatalogRoadmapNode(payload.roadmapAnchor),
               }
             : {}),
           ...(codingTurn.active

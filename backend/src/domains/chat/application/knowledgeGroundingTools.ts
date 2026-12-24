@@ -190,6 +190,16 @@ function loadNodeIdsByRoadmap(): Map<string, Set<string>> {
   return cachedNodeIdsByRoadmap;
 }
 
+/** The anchor itself when it names a live catalog node exactly, otherwise undefined (I1). */
+export function toCatalogRoadmapNode(
+  anchor: { roadmapId: string; nodeId: string } | undefined
+): { roadmapId: string; nodeId: string } | undefined {
+  if (!anchor) return undefined;
+  return resolveCatalogNodeId(anchor.roadmapId, anchor.nodeId) === anchor.nodeId
+    ? { roadmapId: anchor.roadmapId, nodeId: anchor.nodeId }
+    : undefined;
+}
+
 export function hasCatalogRoadmap(roadmapId: string): boolean {
   return loadNodeIdsByRoadmap().has(roadmapId);
 }

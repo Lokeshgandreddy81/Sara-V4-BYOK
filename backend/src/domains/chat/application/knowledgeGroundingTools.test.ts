@@ -13,6 +13,7 @@ import {
   executeOpenWorkspacePanel,
   hasCatalogRoadmap,
   resolveCatalogNodeId,
+  toCatalogRoadmapNode,
 } from "./knowledgeGroundingTools.js";
 import { createToolTraceRegistry, describeToolStart, extractToolResultTrace } from "./toolTrace.js";
 
@@ -285,4 +286,10 @@ test("resolveCatalogNodeId keeps live ids, follows rename aliases, and drops unk
   assert.equal(resolveCatalogNodeId("no-such-roadmap", "git"), null);
   assert.equal(hasCatalogRoadmap("frontend"), true);
   assert.equal(hasCatalogRoadmap("no-such-roadmap"), false);
+  assert.deepEqual(toCatalogRoadmapNode({ roadmapId: "frontend", nodeId: "git" }), {
+    roadmapId: "frontend",
+    nodeId: "git",
+  });
+  assert.equal(toCatalogRoadmapNode({ roadmapId: "frontend", nodeId: "nope" }), undefined);
+  assert.equal(toCatalogRoadmapNode(undefined), undefined);
 });

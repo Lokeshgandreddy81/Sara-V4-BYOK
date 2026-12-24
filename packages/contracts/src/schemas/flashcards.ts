@@ -41,6 +41,9 @@ export const FlashcardSchema = z.object({
   sourceDocumentHash: z.string().trim().min(1).max(200).optional(),
   sourcePageNumber: z.number().int().min(1).max(10_000).optional(),
   sourceExcerpt: z.string().trim().min(1).max(500).optional(),
+  /** Roadmap node the card was made for, set only from a validated catalog anchor (F9). */
+  roadmapId: z.string().trim().min(1).max(200).optional(),
+  nodeId: z.string().trim().min(1).max(300).optional(),
   schedule: FsrsStateSchema,
   latestRating: ReviewRatingSchema.optional(),
   archived: z.boolean().optional(),
@@ -229,7 +232,12 @@ export const FlashcardRateResponseSchema = z
 export const FlashcardUpdateRequestSchema = z
   .object({
     conversationId: z.string().trim().min(1).max(200),
-    front: z.string().trim().min(1, "Flashcard front (question) is required.").max(8_000).optional(),
+    front: z
+      .string()
+      .trim()
+      .min(1, "Flashcard front (question) is required.")
+      .max(8_000)
+      .optional(),
     back: z.string().trim().min(1, "Flashcard back (answer) is required.").max(8_000).optional(),
     hint: z.string().trim().max(2_000).nullable().optional(),
     archived: z.boolean().optional(),
