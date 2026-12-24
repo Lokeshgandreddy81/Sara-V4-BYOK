@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight, Check, CheckCircle2, Link2, Minus } from "lucide-react";
-import { checkpointTopicId } from "../services/roadmapProgressStore";
+import { checkpointTopicId, describeNodeDiagnosis } from "../services/roadmapProgressStore";
 import type { RoadmapProgressController } from "./RoadmapIdContext";
 import type { RoadmapTopicInspectorProps } from "./RoadmapTopicInspector";
 import type { RoadmapTopicStatus } from "../services/roadmapProgressStore";
@@ -126,6 +126,8 @@ export function buildInspectorProps(
     status: entry?.status ?? "todo",
     note: entry?.note ?? "",
     proofUrl: entry?.proofUrl ?? "",
+    diagnosisLine: describeNodeDiagnosis(entry),
+    ...(entry?.diagnosisNextStep ? { diagnosisNextStep: entry.diagnosisNextStep } : {}),
     topicIndex: controller.selectedIndex,
     totalTopics,
     hasPrevious: controller.hasPreviousTopic,

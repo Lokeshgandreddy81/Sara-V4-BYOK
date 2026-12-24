@@ -301,6 +301,26 @@ export function setCatalogTopicProofUrl(
   return next;
 }
 
+/**
+ * The learner-facing line for a node's provisional /diagnose record, e.g.
+ * "Checked 24 Dec 2026 · gap: effect dependency arrays". Only this server-held record may be
+ * called "checked"; `status` is always the learner's own claim (I9). Null when never diagnosed.
+ */
+export function describeNodeDiagnosis(
+  entry: Pick<RoadmapTopicProgressEntry, "diagnosedAt" | "diagnosisGap"> | undefined,
+  locale?: string
+): string | null {
+  if (!entry || typeof entry.diagnosedAt !== "number" || !Number.isFinite(entry.diagnosedAt)) {
+    return null;
+  }
+  const date = new Date(entry.diagnosedAt).toLocaleDateString(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  return entry.diagnosisGap ? `Checked ${date} · gap: ${entry.diagnosisGap}` : `Checked ${date}`;
+}
+
 export function cycleRoadmapTopicStatus(current?: RoadmapTopicStatus): RoadmapTopicStatus {
   if (current === "in_progress") return "completed";
   if (current === "completed") return "todo";

@@ -4,6 +4,7 @@ import {
   checkpointTopicId,
   cycleRoadmapTopicStatus,
   deriveRoadmapProgressKey,
+  describeNodeDiagnosis,
   flattenTreeSectionsToTopics,
   loadCatalogRoadmapProgress,
   resolveRoadmapNodeAlias,
@@ -192,4 +193,15 @@ test("a status change keeps the server's diagnosis record", () => {
   assert.equal(next["git"]?.diagnosisGap, "rebase");
   const reset = setCatalogTopicStatus("frontend", "git", "todo", "u1");
   assert.ok(reset["git"], "a todo entry with a diagnosis is kept");
+});
+
+test("describeNodeDiagnosis says 'checked' only for the server's diagnosis record", () => {
+  assert.equal(describeNodeDiagnosis(undefined), null);
+  assert.equal(describeNodeDiagnosis({}), null);
+  const at = Date.UTC(2026, 11, 24, 12);
+  assert.equal(
+    describeNodeDiagnosis({ diagnosedAt: at, diagnosisGap: "rebasing" }, "en-GB"),
+    "Checked 24 Dec 2026 · gap: rebasing"
+  );
+  assert.equal(describeNodeDiagnosis({ diagnosedAt: at }, "en-GB"), "Checked 24 Dec 2026");
 });

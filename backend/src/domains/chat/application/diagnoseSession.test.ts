@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import Database from "better-sqlite3";
+import { adaptSqliteDatabase } from "../../../platform/database/sqliteDatabaseClient.js";
+import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
 import { TeachingPracticeMetadataSchema } from "@charan-interiors/contracts";
 import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
 import {
   buildDiagnoseHandoffText,
   executeDiagnoseRoadmapLookup,
   extractRoadmapAnchor,
+  recordDiagnoseVerdictOnNode,
 } from "./diagnoseSession.js";
 import { executeLookupRoadmapNode } from "./knowledgeGroundingTools.js";
 import {
@@ -492,5 +496,71 @@ describe("/diagnose from a roadmap node action", () => {
     });
     assert.equal(turn.state.mode, "teaching");
     assert.equal(turn.state.diagnostic, undefined);
+  });
+});
+
+describe("/diagnose verdict on the roadmap node (T5)", () => {
+  function verdictOnClickedNode(store: TeachingPracticeSessionStore) {
+    resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "/diagnose Git",
+      roadmapAnchor: { roadmapId: "frontend", nodeId: "git" },
+      store,
+    });
+    for (let i = 0; i < 2; i += 1) {
+      runTool(store, "probe", PROBE_INPUT);
+      resolveTeachingPracticeTurn({
+        conversationId: CONV,
+        latestUserMessage: "x",
+        requestedMode: "diagnose",
+        questionAnswer: { questionId: openQuestionId(store), kind: "probe", values: ["once"] },
+        store,
+      });
+    }
+    assert.equal(runTool(store, "diagnose_verdict", VERDICT_INPUT).ok, true);
+  }
+
+  function makeRepo() {
+    return new RoadmapNodeProgressRepository(
+      adaptSqliteDatabase(new Database(":memory:")),
+      "sqlite"
+    );
+  }
+
+  it("records a provisional diagnosis on the anchor node only and leaves status alone", async () => {
+    const store = new TeachingPracticeSessionStore();
+    const repo = makeRepo();
+    await repo.setStatus("u1", "frontend", "git", "in_progress", { nowMs: 1_000 });
+    verdictOnClickedNode(store);
+
+    assert.equal(await recordDiagnoseVerdictOnNode("u1", CONV, store, repo), true);
+    const rows = await repo.list("u1", "frontend");
+    assert.equal(rows.length, 1, "no neighbour or verified node is touched");
+    assert.equal(rows[0]?.nodeId, "git");
+    assert.equal(rows[0]?.status, "in_progress", "status is learner-declared and unchanged");
+    assert.equal(rows[0]?.diagnosisGap, VERDICT_INPUT.gap);
+    assert.equal(rows[0]?.diagnosisNextStep, VERDICT_INPUT.nextStep);
+    assert.ok(rows[0]?.diagnosedAt);
+  });
+
+  it("writes nothing without a signed-in user, an anchor, or a verdict", async () => {
+    const repo = makeRepo();
+    const noVerdict = new TeachingPracticeSessionStore();
+    resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "/diagnose Git",
+      roadmapAnchor: { roadmapId: "frontend", nodeId: "git" },
+      store: noVerdict,
+    });
+    assert.equal(await recordDiagnoseVerdictOnNode("u1", CONV, noVerdict, repo), false);
+    assert.equal(
+      await recordDiagnoseVerdictOnNode("u1", CONV, new TeachingPracticeSessionStore(), repo),
+      false
+    );
+
+    const withVerdict = new TeachingPracticeSessionStore();
+    verdictOnClickedNode(withVerdict);
+    assert.equal(await recordDiagnoseVerdictOnNode(undefined, CONV, withVerdict, repo), false);
+    assert.deepEqual(await repo.list("u1", "frontend"), []);
   });
 });

@@ -39,6 +39,9 @@ export interface RoadmapTopicInspectorProps {
   note?: string;
   /** @deprecated Proof-of-work input removed from inspector; kept optional for caller compatibility. */
   proofUrl?: string;
+  /** Provisional /diagnose record for this node ("Checked {date} · gap: …"), or null. */
+  diagnosisLine?: string | null;
+  diagnosisNextStep?: string;
   topicIndex?: number;
   totalTopics?: number;
   hasPrevious?: boolean;
@@ -141,6 +144,8 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   roadmapId: explicitRoadmapId,
   nodeGuide: explicitNodeGuide,
   status,
+  diagnosisLine,
+  diagnosisNextStep,
   topicIndex,
   totalTopics,
   hasPrevious = false,
@@ -548,6 +553,22 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
                 );
               })}
             </div>
+            {diagnosisLine && (
+              <div
+                data-testid="roadmap-topic-diagnosis"
+                className="mt-2 rounded-[8px] border border-neutral-200 px-3 py-2 text-[12px] leading-5 text-neutral-600"
+              >
+                <p className="tabular-nums">
+                  <span className="mr-1.5 inline-flex items-center rounded-full border border-neutral-300 px-1.5 text-[10px] font-medium uppercase tracking-[0.08em] text-neutral-500">
+                    /diagnose
+                  </span>
+                  {diagnosisLine}
+                </p>
+                {diagnosisNextStep && (
+                  <p className="mt-1 text-neutral-500">Next: {diagnosisNextStep}</p>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Node overview / topic info */}

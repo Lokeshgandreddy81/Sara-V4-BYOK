@@ -5,9 +5,12 @@ import {
   type DiagnosticSessionState,
   type TeachingPracticeSessionState,
 } from "@charan-interiors/contracts";
+import { logEvent } from "../../../platform/observability/logger.js";
+import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
 import {
   LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
   executeLookupRoadmapNode,
+  resolveCatalogNodeId,
   type KnowledgeGroundingToolResult,
 } from "./knowledgeGroundingTools.js";
 import {
@@ -126,6 +129,41 @@ export function seedDiagnoseAnchorFromRequest(
   return recorded.ok && recorded.state.diagnostic?.anchor?.nodeId === anchor.nodeId
     ? anchor
     : undefined;
+}
+
+let defaultProgressRepo: RoadmapNodeProgressRepository | undefined;
+
+/**
+ * After a successful diagnose_verdict, remembers it on the diagnosed node only, as a provisional
+ * record ("checked {date} · gap: …"). It never changes the node's status and never credits other
+ * nodes, including the verdict's `verified` list (specs/roadmaps-fsrs-sync, I6, I8, F14). A failed
+ * write is logged and never fails the chat turn. Returns whether a record was written.
+ */
+export async function recordDiagnoseVerdictOnNode(
+  userId: string | null | undefined,
+  conversationId: string,
+  store: TeachingPracticeSessionStore = teachingPracticeSessionStore,
+  repo: RoadmapNodeProgressRepository = (defaultProgressRepo ??=
+    new RoadmapNodeProgressRepository())
+): Promise<boolean> {
+  const diagnostic = store.get(conversationId)?.diagnostic;
+  const anchor = diagnostic?.anchor;
+  const verdict = diagnostic?.verdict;
+  if (!userId || !anchor || !verdict) return false;
+  if (resolveCatalogNodeId(anchor.roadmapId, anchor.nodeId) !== anchor.nodeId) return false;
+  try {
+    await repo.recordDiagnosis(userId, anchor.roadmapId, anchor.nodeId, {
+      gap: verdict.gap,
+      nextStep: verdict.nextStep,
+    });
+    return true;
+  } catch (error) {
+    logEvent("ERROR /api/chat diagnose_verdict node record", {
+      conversationId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    return false;
+  }
 }
 
 /**

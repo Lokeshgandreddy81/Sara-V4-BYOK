@@ -253,6 +253,7 @@ import {
 import {
   buildDiagnoseHandoffText,
   executeDiagnoseRoadmapLookup,
+  recordDiagnoseVerdictOnNode,
   type TeachingPracticeLoopTool,
 } from "./diagnoseSession.js";
 
@@ -1208,6 +1209,9 @@ async function runAnthropicSkillsToolLoop(params: {
           toolName,
           input: toolInput,
         });
+        if (tpResult.ok && toolName === "diagnose_verdict") {
+          await recordDiagnoseVerdictOnNode(params.options.userId, params.conversationId);
+        }
         return {
           content: JSON.stringify(tpResult),
           isError: !tpResult.ok,
