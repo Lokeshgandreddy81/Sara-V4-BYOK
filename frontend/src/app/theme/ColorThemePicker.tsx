@@ -6,7 +6,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { RotateCcw, Trash2, Upload, X } from "lucide-react";
+import { RotateCcw, Trash2, Upload } from "lucide-react";
 import {
   COLOR_THEMES,
   PICKER_ROW_HEIGHT_PX,
@@ -34,7 +34,6 @@ import {
   updatePerThemeSettings,
   type ColorThemeDefinition,
   type ColorThemeId,
-  type PerThemeSettings,
   type ThemeCodeSyntaxTheme,
   type ThemeSidebarMode,
   type ThemeStreamingFeel,
@@ -55,26 +54,19 @@ export interface ColorThemePickerProps {
   heading?: string;
 }
 
-interface ThemeSettingsPopoverProps {
-  theme: ColorThemeDefinition;
-  settings: PerThemeSettings;
-  onUpdate: (patch: Partial<PerThemeSettings>) => void;
-  onReset: () => void;
-  onClose: () => void;
-}
-
 /** Sara's ink switch; a button so it can sit inside a <label> and take the label's name. */
-const ThemeSwitch = React.forwardRef<
-  HTMLButtonElement,
-  { checked: boolean; onChange: (next: boolean) => void; testId?: string }
->(function ThemeSwitch({ checked, onChange, testId }, ref) {
+function ThemeSwitch({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+}) {
   return (
     <button
-      ref={ref}
       type="button"
       role="switch"
       aria-checked={checked}
-      data-testid={testId}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-[16px] w-[28px] shrink-0 items-center rounded-full border-0 p-0 transition-colors cursor-pointer ${
         checked ? "bg-[var(--text-strong)]" : "bg-[var(--border-weak)]"
@@ -86,118 +78,6 @@ const ThemeSwitch = React.forwardRef<
         }`}
       />
     </button>
-  );
-});
-
-function ThemeSettingsPopover({
-  theme,
-  settings,
-  onUpdate,
-  onReset,
-  onClose,
-}: ThemeSettingsPopoverProps) {
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const firstControlRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    firstControlRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        onClose();
-      }
-    };
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target as Node | null;
-      if (dialogRef.current && target && !dialogRef.current.contains(target)) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown, true);
-    window.addEventListener("pointerdown", handlePointerDown, true);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown, true);
-      window.removeEventListener("pointerdown", handlePointerDown, true);
-    };
-  }, [onClose]);
-
-  return (
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-label={`${theme.name} theme settings`}
-      data-testid={`theme-settings-popover-${theme.id}`}
-      className="mt-2 rounded-[7px] border border-[var(--theme-picker-popover-border)] bg-[var(--theme-picker-popover-bg)] p-3.5 text-[var(--text-strong)]"
-    >
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-weak)]">
-        <div className="min-w-0">
-          <div className="text-[13px] font-semibold text-[var(--text-strong)] truncate">
-            {theme.name} Settings
-          </div>
-          <div className="text-[12px] text-[var(--text-muted)] truncate">
-            Preferences stored per color theme
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={`Close ${theme.name} settings`}
-          data-testid="theme-settings-close"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] border-0 bg-transparent text-[var(--theme-picker-gear)] hover:bg-[var(--theme-picker-gear-hover-bg)] hover:text-[var(--theme-picker-gear-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-focus-ring)] cursor-pointer"
-        >
-          <X size={16} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="mt-3 space-y-2.5">
-        <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
-          <span>High-contrast borders</span>
-          <ThemeSwitch
-            ref={firstControlRef}
-            checked={settings.highContrastBorders}
-            testId="theme-setting-high-contrast-borders"
-            onChange={(next) => onUpdate({ highContrastBorders: next })}
-          />
-        </label>
-
-        <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
-          <span>Show inline descriptions</span>
-          <ThemeSwitch
-            checked={settings.showDescriptions}
-            testId="theme-setting-show-descriptions"
-            onChange={(next) => onUpdate({ showDescriptions: next })}
-          />
-        </label>
-
-        <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
-          <span>Reduce motion</span>
-          <ThemeSwitch
-            checked={settings.reduceMotion}
-            testId="theme-setting-reduce-motion"
-            onChange={(next) => onUpdate({ reduceMotion: next })}
-          />
-        </label>
-      </div>
-
-      <div className="mt-3.5 pt-2.5 border-t border-[var(--border-weak)] flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onReset}
-          data-testid="theme-setting-reset"
-          className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-weak)] bg-transparent px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-weak)] hover:bg-[var(--theme-picker-row-hover)] hover:text-[var(--text-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-focus-ring)] cursor-pointer"
-        >
-          <RotateCcw size={13} aria-hidden="true" />
-          Reset defaults
-        </button>
-        <span className="rounded-full bg-[var(--theme-picker-badge-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--theme-picker-badge-fg)] capitalize">
-          {theme.scheme}
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -216,7 +96,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   const activeThemeId = selectedThemeId ?? snapshot.activeThemeId;
   const activeSettings = getPerThemeSettings(activeThemeId, snapshot);
 
-  const [settingsOpenThemeId, setSettingsOpenThemeId] = useState<ColorThemeId | null>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [importError, setImportError] = useState<string | null>(null);
 
@@ -327,30 +206,11 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
     [isVirtualized, visibleThemes]
   );
 
-  const closeSettingsPopover = useCallback(() => {
-    const returningThemeId = settingsOpenThemeId;
-    setSettingsOpenThemeId(null);
-    if (returningThemeId && typeof window !== "undefined") {
-      window.requestAnimationFrame(() => {
-        optionRefs.current.get(returningThemeId)?.focus();
-      });
-    }
-  }, [settingsOpenThemeId]);
-
   const handleOptionKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>, index: number, theme: ColorThemeDefinition) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         commitSelection(theme.id);
-        return;
-      }
-
-      if (event.key === "Escape") {
-        if (settingsOpenThemeId) {
-          event.preventDefault();
-          event.stopPropagation();
-          closeSettingsPopover();
-        }
         return;
       }
 
@@ -383,12 +243,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         }
       }
     },
-    [closeSettingsPopover, commitSelection, focusOptionAtIndex, settingsOpenThemeId, visibleThemes]
-  );
-
-  const settingsTheme = useMemo(
-    () => (settingsOpenThemeId ? (themes.find((t) => t.id === settingsOpenThemeId) ?? null) : null),
-    [settingsOpenThemeId, themes]
+    [commitSelection, focusOptionAtIndex, visibleThemes]
   );
 
   const activeThemeDefinition = useMemo(
@@ -832,16 +687,6 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           </div>
         </aside>
       </div>
-
-      {settingsTheme ? (
-        <ThemeSettingsPopover
-          theme={settingsTheme}
-          settings={getPerThemeSettings(settingsTheme.id, snapshot)}
-          onUpdate={(patch) => updatePerThemeSettings(settingsTheme.id, patch)}
-          onReset={() => resetPerThemeSettings(settingsTheme.id)}
-          onClose={closeSettingsPopover}
-        />
-      ) : null}
     </section>
   );
 };
