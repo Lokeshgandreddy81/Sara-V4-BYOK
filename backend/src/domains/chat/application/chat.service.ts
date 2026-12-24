@@ -252,6 +252,10 @@ import {
   withoutAnswerKeyPayload,
 } from "./teachingPracticeTools.js";
 import {
+  attachRoadmapContextToLatestUserTurn,
+  buildRoadmapContextBlock,
+} from "./roadmapContext.js";
+import {
   buildDiagnoseHandoffText,
   executeDiagnoseRoadmapLookup,
   recordDiagnoseVerdictOnNode,
@@ -2465,6 +2469,15 @@ async function prepareTurnExecution(
           index === lastUserIndex ? { ...m, content: `${m.content}\n\n${sideExchangesNote}` } : m
         );
       }
+    }
+    // A turn sent from a roadmap node: the model gets server-built node context in the current
+    // user turn (never the system prompt, so caching holds). The /diagnose start turn already
+    // carries the same anchor note, so it is skipped there.
+    if (payload.roadmapAnchor && teachingPracticeTurn.parsedCommand?.mode !== "diagnose") {
+      messages = attachRoadmapContextToLatestUserTurn(
+        messages,
+        await buildRoadmapContextBlock(payload.roadmapAnchor, options?.userId)
+      );
     }
     // A /coding submission: the model sees the stored grade (hidden tests as counts only).
     const codingRecord = payload.codingSubmission
