@@ -247,6 +247,7 @@ import {
   executeTeachingPracticeTool,
   getTeachingPracticeToolDefinitions,
   isTeachingPracticeToolName,
+  withoutAnswerKeyPayload,
 } from "./teachingPracticeTools.js";
 import {
   buildDiagnoseHandoffText,
@@ -1108,7 +1109,8 @@ async function runAnthropicSkillsToolLoop(params: {
         return undefined;
       }
     };
-    const emitLeadToolEvent = (event: ChatAgentToolEvent): void => {
+    const emitLeadToolEvent = (rawEvent: ChatAgentToolEvent): void => {
+      const event = withoutAnswerKeyPayload(rawEvent);
       params.options.onToolEvent?.(event);
       params.options.onProgress?.({
         type: "activity",

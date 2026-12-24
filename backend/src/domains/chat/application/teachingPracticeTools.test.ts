@@ -9,6 +9,7 @@ import {
   executeTeachingPracticeTool,
   getTeachingPracticeToolDefinitions,
   parseMermaidPlan,
+  withoutAnswerKeyPayload,
 } from "./teachingPracticeTools.js";
 
 describe("teachingPracticeTools", () => {
@@ -364,5 +365,42 @@ graph TD
     assert.equal(concludedMetadata.lastConcludedProblem?.modelSolution, secretSolution);
     assert.equal(concludedMetadata.lastConcludedProblem?.outcome, "solvedWithHints");
     assert.equal(TeachingPracticeMetadataSchema.safeParse(concludedMetadata).success, true);
+  });
+
+  it("keeps the answer key out of the live tool activity row", () => {
+    const store = new TeachingPracticeSessionStore(() => 1000);
+    store.enterTeachingMode("conv-activity", "derivatives");
+    const input = {
+      question: "What is the derivative of x^2?",
+      options: [{ label: "2x" }, { label: "x" }],
+      explanation: "Power rule",
+      correctAnswer: "2x",
+    };
+    const result = executeTeachingPracticeTool({
+      conversationId: "conv-activity",
+      toolName: "probe",
+      input,
+      store,
+    });
+    assert.equal(result.ok, true);
+    // The event as the provider tool loop emits it: input and result previews attached.
+    const emitted = {
+      id: "call-1",
+      agentId: "lead",
+      toolName: "probe",
+      status: "completed" as const,
+      summary: "Completed probe",
+      input: JSON.stringify(input, null, 2).slice(0, 400),
+      output: JSON.stringify(result).slice(0, 800),
+    };
+    assert.ok(emitted.input.includes("Power rule"), "fixture must carry the key to prove the fix");
+
+    const shown = JSON.stringify(withoutAnswerKeyPayload(emitted));
+    assert.ok(!shown.includes("Power rule"));
+    assert.ok(!shown.includes("correctAnswer"));
+    assert.ok(shown.includes("Completed probe"));
+
+    const otherTool = { ...emitted, toolName: "web_search", input: "{}", output: "results" };
+    assert.deepEqual(withoutAnswerKeyPayload(otherTool), otherTool);
   });
 });

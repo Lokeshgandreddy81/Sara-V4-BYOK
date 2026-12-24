@@ -12,6 +12,7 @@ import {
   normalizeQuestionRole,
   parseOptionsIfString,
   questionNeedsReveal,
+  type ChatAgentToolEvent,
   type ConcludeCardPayload,
   type ExplainCardPayload,
   type ProblemCardPayload,
@@ -58,6 +59,17 @@ const ALL_TOOL_NAME_SET = new Set<string>([
 
 export function isTeachingPracticeToolName(name: string): name is TeachingPracticeToolName {
   return ALL_TOOL_NAME_SET.has(name);
+}
+
+/**
+ * A teaching/practice tool's input and result carry the server-held answer key (`correctAnswer`,
+ * `explanation`, a problem's `modelSolution`), so its live activity row keeps only the name and
+ * summary. The learner sees the question through its card, which already strips the key.
+ */
+export function withoutAnswerKeyPayload(event: ChatAgentToolEvent): ChatAgentToolEvent {
+  if (!isTeachingPracticeToolName(event.toolName)) return event;
+  const { input: _input, output: _output, ...rest } = event;
+  return rest;
 }
 
 // ─── Mermaid Plan Parser (learnharness/src/agent/tools/mermaid-plan.ts parity) ─
