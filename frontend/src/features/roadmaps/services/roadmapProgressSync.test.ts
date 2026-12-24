@@ -54,6 +54,7 @@ function fakeServer() {
   const calls: Call[] = [];
   const putDelaysMs: number[] = [];
   let importStatus: number | undefined;
+  let getDelayMs = 0;
   let putsInFlight = 0;
   let maxPutsInFlight = 0;
   let offline = false;
@@ -87,6 +88,8 @@ function fakeServer() {
       const nodes = [...rows.entries()]
         .filter(([key]) => key.startsWith(`${roadmapId}/`))
         .map(([key, row]) => ({ nodeId: key.slice(roadmapId.length + 1), ...row }));
+      // The snapshot is taken on arrival; a slow response still carries it.
+      if (getDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, getDelayMs));
       return json({ roadmapId, nodes });
     }
     if (path === "/api/chat/roadmaps/progress/import") {
@@ -111,6 +114,9 @@ function fakeServer() {
     fetcher,
     putDelaysMs,
     maxPutsInFlight: () => maxPutsInFlight,
+    setGetDelayMs: (ms: number) => {
+      getDelayMs = ms;
+    },
     setImportStatus: (status: number | undefined) => {
       importStatus = status;
     },
@@ -369,4 +375,37 @@ test("a corrupt local entry is dropped and counted; the rest still import", asyn
     sent.entries.map((entry) => entry.nodeId),
     ["git"]
   );
+});
+
+test("a click made while a roadmap is loading is not reverted by the older server copy", async () => {
+  const server = fakeServer();
+  storage.set("roadmap_progress_import_v1:u1", "{}");
+  server.rows.set("frontend/git", { status: "todo", updatedAt: 500 });
+  server.setGetDelayMs(30);
+
+  const hydrating = hydrateRoadmapProgress("frontend", "u1", server.fetcher);
+  while (!server.calls.some((call) => call.method === "GET")) {
+    await new Promise((resolve) => setTimeout(resolve, 1));
+  }
+  // The learner clicks while the GET is in flight; the PUT is acknowledged before it returns.
+  setCatalogTopicStatus("frontend", "git", "completed", "u1");
+  assert.equal(
+    await pushRoadmapNodeStatus("frontend", "git", "completed", "u1", server.fetcher),
+    "applied"
+  );
+  assert.equal(await hydrating, true);
+
+  assert.equal(loadCatalogRoadmapProgress("frontend", "u1")["git"]?.status, "completed");
+  assert.equal(server.rows.get("frontend/git")?.status, "completed");
+});
+
+test("changes made before the load started still take the server's copy", async () => {
+  const server = fakeServer();
+  storage.set("roadmap_progress_import_v1:u1", "{}");
+  setCatalogTopicStatus("frontend", "git", "completed", "u1");
+  await pushRoadmapNodeStatus("frontend", "git", "completed", "u1", server.fetcher);
+  server.rows.set("frontend/git", { status: "skipped", updatedAt: 9_999 }); // Another device.
+
+  assert.equal(await hydrateRoadmapProgress("frontend", "u1", server.fetcher), true);
+  assert.equal(loadCatalogRoadmapProgress("frontend", "u1")["git"]?.status, "skipped");
 });

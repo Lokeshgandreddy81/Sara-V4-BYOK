@@ -53,12 +53,20 @@ type SendOutcome = "applied" | "stale" | "rejected" | "retry";
 
 /** Per-node send chains: a node's next PUT starts only after its previous one has finished. */
 const nodeSendChains = new Map<string, Promise<SendOutcome>>();
+/**
+ * Ordinal of the latest local status change per node (keyed like the send chains). Hydration
+ * uses it to spot changes made while its GET was in flight: that response predates them.
+ */
+const localChangeOrdinals = new Map<string, number>();
+let localChangeCounter = 0;
 /** Users whose import was already tried in this page load, so a failing import is not resent on every roadmap open. */
 const importAttemptedThisPageLoad = new Set<string>();
 
 /** Clears the page-load state above. Tests only. */
 export function resetRoadmapProgressSyncStateForTests(): void {
   nodeSendChains.clear();
+  localChangeOrdinals.clear();
+  localChangeCounter = 0;
   importAttemptedThisPageLoad.clear();
 }
 
@@ -248,6 +256,8 @@ export async function pushRoadmapNodeStatus(
     return "skipped";
   }
   const entry: OutboxEntry = { status, clientUpdatedAt: Date.now() };
+  localChangeCounter += 1;
+  localChangeOrdinals.set(`${userId}\n${outboxEntryKey(roadmapKey, nodeId)}`, localChangeCounter);
   updateOutbox(userId, (outbox) => {
     outbox[outboxEntryKey(roadmapKey, nodeId)] = entry;
   });
@@ -376,6 +386,8 @@ export async function hydrateRoadmapProgress(
   await flushOutbox(roadmapKey, userId, fetcher);
   await importLocalRoadmapProgressOnce(userId, fetcher);
 
+  // Anything the learner changes from here on is newer than the response this GET returns.
+  const requestedAfterChange = localChangeCounter;
   let response: Response;
   try {
     response = await fetcher(
@@ -394,11 +406,14 @@ export async function hydrateRoadmapProgress(
     return false;
   }
   const local = loadCatalogRoadmapProgress(roadmapKey, userId);
-  const merged = mergeServerRoadmapProgress(
-    local,
-    body.nodes ?? [],
-    pendingNodeIds(userId, roadmapKey)
-  );
+  const keepLocal = pendingNodeIds(userId, roadmapKey);
+  const chainPrefix = `${userId}\n${roadmapKey}\n`;
+  for (const [key, ordinal] of localChangeOrdinals) {
+    if (ordinal > requestedAfterChange && key.startsWith(chainPrefix)) {
+      keepLocal.add(key.slice(chainPrefix.length)); // Changed after the GET left: keep the click.
+    }
+  }
+  const merged = mergeServerRoadmapProgress(local, body.nodes ?? [], keepLocal);
   if (JSON.stringify(merged) !== JSON.stringify(local)) {
     saveCatalogRoadmapProgress(roadmapKey, merged, userId);
   }
