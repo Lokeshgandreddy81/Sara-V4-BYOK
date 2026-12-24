@@ -1,0 +1,65 @@
+# Settings screens polish: Memory, Usage, Themes
+
+Fast path (Rule 12): visual polish inside the existing design system. No new features, routes,
+data or dependencies; every control keeps its behaviour, labels, test ids and ARIA.
+
+## Problem
+
+The three account-menu screens drift from the rest of Sara (Projects, Customize > Providers):
+
+- **Memory:** the Privacy & DPDP block is a shadowed card holding four more bordered cards, wider
+  than and misaligned with the memory list below it, with off-brand green buttons. The memory list
+  sits in a narrower centred column, so the page has two left edges.
+- **Usage:** a toolbar of nine pills, a bordered status banner, section headings indented past the
+  page title, and monospace numbers mixed with sans.
+- **Themes:** the list is inset from the page title, the selected row is a heavy navy block, and
+  the appearance settings use native checkboxes.
+
+## Sara design metrics (taken from Projects and Customize > Providers)
+
+1. One left edge: content starts at the page title's left edge; no centred narrower columns.
+2. Editorial serif (`font-serif`) for page and section headings; sans for everything else.
+3. Flat surfaces: no shadows, no card-in-card. Structure comes from whitespace and hairline
+   dividers (`--border-weak`), not boxes.
+4. Pills: buttons and badges are `rounded-full`. Primary is ink (`--text-strong` fill), secondary
+   is a soft fill (`--surface-inset`), destructive is red text that fills only on confirm.
+5. Inputs are borderless soft fills (`--surface-inset`).
+6. Switches are ink when on, the same component everywhere; no native checkboxes.
+7. Numbers use `tabular-nums` in the sans face, not monospace.
+8. Monochrome: colour only for state (red for destructive or over budget, amber for warning).
+
+## Tasks
+
+| ID  | Task                                                                   | Write scope                                                                              | DoD                                                                                                |
+| --- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| T1  | Memory: flatten the Privacy block, align the memory list to one column | `frontend/src/features/customize/components/{PrivacyDpdpPanel,MemoryManagerPanel}.tsx`   | Metrics 1–8 hold in a screenshot; controls, labels and test ids unchanged                          |
+| T2  | Usage: quieter toolbar, flat status, aligned sections, tabular numbers | `frontend/src/features/customize/components/UsageBudgetPanel.tsx`                        | Same                                                                                               |
+| T3  | Themes: align the list, pill controls, switches for checkboxes         | `frontend/src/app/theme/ColorThemePicker.tsx`, the Themes wrapper in `CustomizePage.tsx` | Same; `ColorThemePicker.test.ts` passes                                                            |
+| T4  | Verify                                                                 | none                                                                                     | Repo gates, the two Playwright specs above and `memory-usage-navigation`, before/after screenshots |
+
+T1–T3 touch disjoint files and run in that order, each checked by screenshot before the next.
+
+## Status
+
+T1–T3 done; T4 verified (see the commit). Each screen was screenshotted before and after in the
+default light theme and in Dark Modern, and every restyled control was clicked through: the
+privacy switches, notice language, erase confirmation, the Usage Export menu (open, Escape,
+outside click), the window selector, the theme switches (by label and by switch) and theme choice.
+
+Decisions:
+
+- The switch and pill class names stay local to each panel rather than a new shared module, to
+  keep the change inside the files already in scope.
+- Usage's four export buttons became one Export menu with the same four actions.
+- Usage's hard-coded `neutral-*` colours and white boxes moved to theme tokens, so the screen now
+  follows dark themes instead of showing white cards.
+
+## Known Issues
+
+1. The navy selected theme row is unchanged: `--theme-picker-row-selected-bg` (`#16385b`) is
+   pinned by `colorTheme.test.ts` and `color-theme-picker.spec.ts` as VS Code parity. Changing
+   it is a design decision to make explicitly, with those tests.
+2. `color-theme-picker.spec.ts` was already failing before this change: it opened Themes from a
+   Customize tab that moved to the account menu. Its navigation is fixed here (the mobile
+   overflow test now passes), but three tests still expect per-row gear buttons that an earlier
+   commit removed, so they fail until the spec is updated to the current picker.

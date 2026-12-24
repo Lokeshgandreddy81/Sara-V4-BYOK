@@ -63,6 +63,32 @@ interface ThemeSettingsPopoverProps {
   onClose: () => void;
 }
 
+/** Sara's ink switch; a button so it can sit inside a <label> and take the label's name. */
+const ThemeSwitch = React.forwardRef<
+  HTMLButtonElement,
+  { checked: boolean; onChange: (next: boolean) => void; testId?: string }
+>(function ThemeSwitch({ checked, onChange, testId }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      data-testid={testId}
+      onClick={() => onChange(!checked)}
+      className={`relative inline-flex h-[16px] w-[28px] shrink-0 items-center rounded-full border-0 p-0 transition-colors cursor-pointer ${
+        checked ? "bg-[var(--text-strong)]" : "bg-[var(--border-weak)]"
+      }`}
+    >
+      <span
+        className={`inline-block h-[12px] w-[12px] rounded-full bg-[var(--surface-base)] shadow-xs transition-transform ${
+          checked ? "translate-x-[14px]" : "translate-x-[2px]"
+        }`}
+      />
+    </button>
+  );
+});
+
 function ThemeSettingsPopover({
   theme,
   settings,
@@ -71,7 +97,7 @@ function ThemeSettingsPopover({
   onClose,
 }: ThemeSettingsPopoverProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
-  const firstControlRef = useRef<HTMLInputElement | null>(null);
+  const firstControlRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     firstControlRef.current?.focus();
@@ -130,35 +156,29 @@ function ThemeSettingsPopover({
       <div className="mt-3 space-y-2.5">
         <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
           <span>High-contrast borders</span>
-          <input
+          <ThemeSwitch
             ref={firstControlRef}
-            type="checkbox"
             checked={settings.highContrastBorders}
-            onChange={(event) => onUpdate({ highContrastBorders: event.target.checked })}
-            data-testid="theme-setting-high-contrast-borders"
-            className="h-4 w-4 accent-[var(--accent-brand)] cursor-pointer"
+            testId="theme-setting-high-contrast-borders"
+            onChange={(next) => onUpdate({ highContrastBorders: next })}
           />
         </label>
 
         <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
           <span>Show inline descriptions</span>
-          <input
-            type="checkbox"
+          <ThemeSwitch
             checked={settings.showDescriptions}
-            onChange={(event) => onUpdate({ showDescriptions: event.target.checked })}
-            data-testid="theme-setting-show-descriptions"
-            className="h-4 w-4 accent-[var(--accent-brand)] cursor-pointer"
+            testId="theme-setting-show-descriptions"
+            onChange={(next) => onUpdate({ showDescriptions: next })}
           />
         </label>
 
         <label className="flex items-center justify-between gap-3 text-[13px] text-[var(--text-strong)] cursor-pointer">
           <span>Reduce motion</span>
-          <input
-            type="checkbox"
+          <ThemeSwitch
             checked={settings.reduceMotion}
-            onChange={(event) => onUpdate({ reduceMotion: event.target.checked })}
-            data-testid="theme-setting-reduce-motion"
-            className="h-4 w-4 accent-[var(--accent-brand)] cursor-pointer"
+            testId="theme-setting-reduce-motion"
+            onChange={(next) => onUpdate({ reduceMotion: next })}
           />
         </label>
       </div>
@@ -398,8 +418,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           }
           className={
             isVirtualized
-              ? "max-h-[420px] overflow-y-auto rounded-2xl border-0 bg-transparent p-1 cool-scrollbar"
-              : "space-y-1 rounded-2xl border-0 bg-transparent p-1"
+              ? "-mx-3 max-h-[420px] overflow-y-auto border-0 bg-transparent p-0 cool-scrollbar"
+              : "-mx-3 space-y-1 border-0 bg-transparent p-0"
           }
         >
           {visibleThemes.length === 0 ? (
@@ -529,7 +549,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       data-testid="theme-import"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border border-dashed border-[var(--border-weak)] bg-transparent px-3 text-left text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text-strong)] cursor-pointer"
+                      className="flex h-[48px] w-full items-center justify-between gap-3 rounded-[8px] border border-transparent bg-[var(--surface-raised)] px-3 text-left text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text-strong)] cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2 text-[13px] font-medium">
                         <Upload size={14} aria-hidden="true" />
@@ -641,7 +661,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               <div
                 role="group"
                 aria-label="Text size"
-                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+                className="inline-flex items-center rounded-full bg-[var(--surface-inset)] p-0.5"
               >
                 {(["compact", "default", "large"] as readonly ThemeTextScale[]).map((scale) => {
                   const active = snapshot.textScale === scale;
@@ -651,7 +671,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeTextScale(scale)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                      className={`rounded-full border-0 px-2.5 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
                           : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -668,7 +688,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               <div
                 role="group"
                 aria-label="Zoom size"
-                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+                className="inline-flex items-center rounded-full bg-[var(--surface-inset)] p-0.5"
               >
                 {THEME_ZOOM_SCALES.map((zoom: ThemeZoomScale) => {
                   const active = snapshot.zoomScale === zoom;
@@ -679,7 +699,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       aria-pressed={active}
                       data-testid={`theme-zoom-option-${zoom}`}
                       onClick={() => setColorThemeZoomScale(zoom)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${
+                      className={`rounded-full border-0 px-2.5 py-0.5 text-[11px] font-medium tabular-nums cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
                           : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -693,24 +713,20 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
             </div>
             <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
               <span>Match OS theme</span>
-              <input
-                type="checkbox"
+              <ThemeSwitch
                 checked={snapshot.systemSync}
-                onChange={(event) => setColorThemeSystemSync(event.target.checked)}
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+                onChange={(next) => setColorThemeSystemSync(next)}
               />
             </label>
             <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
               <span>Crisp borders</span>
-              <input
-                type="checkbox"
+              <ThemeSwitch
                 checked={activeSettings.highContrastBorders}
-                onChange={(event) =>
+                onChange={(next) =>
                   updatePerThemeSettings(activeThemeDefinition.id, {
-                    highContrastBorders: event.target.checked,
+                    highContrastBorders: next,
                   })
                 }
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
               />
             </label>
             <div className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)]">
@@ -718,7 +734,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               <div
                 role="group"
                 aria-label="Sidebar mode"
-                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+                className="inline-flex items-center rounded-full bg-[var(--surface-inset)] p-0.5"
               >
                 {(
                   [
@@ -733,7 +749,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeSidebarMode(mode)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
+                      className={`rounded-full border-0 px-2.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
                           : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -750,7 +766,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               <div
                 role="group"
                 aria-label="Code syntax theme"
-                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+                className="inline-flex items-center rounded-full bg-[var(--surface-inset)] p-0.5"
               >
                 {(["auto", "dark", "light"] as readonly ThemeCodeSyntaxTheme[]).map((syntax) => {
                   const active = snapshot.codeSyntaxTheme === syntax;
@@ -760,7 +776,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeCodeSyntaxTheme(syntax)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                      className={`rounded-full border-0 px-2.5 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
                           : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -777,7 +793,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
               <div
                 role="group"
                 aria-label="Streaming feel"
-                className="inline-flex items-center rounded-[6px] bg-[var(--surface-inset)] p-0.5"
+                className="inline-flex items-center rounded-full bg-[var(--surface-inset)] p-0.5"
               >
                 {(["smooth", "instant"] as readonly ThemeStreamingFeel[]).map((feel) => {
                   const active = snapshot.streamingFeel === feel;
@@ -787,7 +803,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setColorThemeStreamingFeel(feel)}
-                      className={`rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
+                      className={`rounded-full border-0 px-2.5 py-0.5 text-[11px] font-medium capitalize cursor-pointer transition-colors ${
                         active
                           ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
                           : "bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
@@ -801,20 +817,16 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
             </div>
             <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
               <span>Show timestamps</span>
-              <input
-                type="checkbox"
+              <ThemeSwitch
                 checked={snapshot.showTimestamps}
-                onChange={(event) => setColorThemeShowTimestamps(event.target.checked)}
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+                onChange={(next) => setColorThemeShowTimestamps(next)}
               />
             </label>
             <label className="flex items-center justify-between gap-2 text-[12.5px] text-[var(--text-weak)] cursor-pointer">
               <span>Zen mode</span>
-              <input
-                type="checkbox"
+              <ThemeSwitch
                 checked={snapshot.zenMode}
-                onChange={(event) => setColorThemeZenMode(event.target.checked)}
-                className="h-3.5 w-3.5 accent-[var(--accent-brand)] cursor-pointer"
+                onChange={(next) => setColorThemeZenMode(next)}
               />
             </label>
           </div>

@@ -18,11 +18,17 @@ async function seedSignedInSession(page: Page) {
   });
 }
 
-/** Customize is an in-app view (no /customize route), opened from the workspace nav. */
+/** Themes lives in the account menu on the navigation rail (no /themes route). */
 async function openColorThemePicker(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Customize", exact: true }).click();
-  await page.getByRole("button", { name: "Themes", exact: true }).click();
+  await page
+    .getByTestId("primary-navigation-rail-account")
+    .locator('button[aria-haspopup="menu"]')
+    .click();
+  await page
+    .getByRole("menu", { name: "Account menu" })
+    .getByRole("menuitem", { name: "Themes" })
+    .click();
   await expect(page.getByTestId("color-theme-picker")).toBeVisible();
 }
 

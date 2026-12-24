@@ -173,7 +173,7 @@ function DropdownSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`inline-flex ${heightCls} items-center justify-between gap-2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] font-medium text-[var(--text-strong,#171717)] transition-colors hover:bg-[var(--surface-inset,#efefef)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 cursor-pointer whitespace-nowrap`}
+        className={`inline-flex ${heightCls} items-center justify-between gap-2 rounded-full border border-transparent bg-[var(--surface-raised,#f7f7f8)] font-medium text-[var(--text-strong,#171717)] transition-colors hover:bg-[var(--surface-inset,#efefef)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400/50 cursor-pointer whitespace-nowrap`}
       >
         <span>{selected?.label ?? value}</span>
         <ChevronDown
@@ -795,7 +795,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
 
   if (!userId) {
     return (
-      <div className="mx-auto mt-8 flex w-full max-w-4xl flex-col items-center justify-center rounded-3xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] p-12 text-center">
+      <div className="mt-10 flex w-full max-w-5xl flex-col items-center justify-center border-t border-[var(--border-weak,rgba(0,0,0,0.08))] px-6 py-16 text-center">
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-inset,#ececec)] text-[var(--text-weak,#525252)]">
           <KeyRound size={22} strokeWidth={1.6} />
         </div>
@@ -818,7 +818,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
   }
 
   return (
-    <div className="mx-auto mt-6 flex w-full max-w-5xl flex-col gap-5">
+    <div className="mt-12 flex w-full max-w-5xl flex-col gap-5">
       {/* Hidden file input for backup import */}
       <input
         ref={importInputRef}
@@ -829,14 +829,13 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       />
 
       {/* Composer Card */}
-      <form
-        onSubmit={(e) => void handleAdd(e)}
-        className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col gap-3.5"
-      >
+      <form onSubmit={(e) => void handleAdd(e)} className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-[var(--text-strong,#171717)]">
-            <Brain size={15} strokeWidth={1.75} className="text-[var(--text-muted,#737373)]" />
-            <span>Add a memory</span>
+          <div className="min-w-0">
+            <h2 className="m-0 font-serif text-[20px] font-normal leading-tight text-[var(--text-strong,#171717)]">
+              Memories
+            </h2>
+            <p className="m-0 mt-1 text-[12.5px] text-[var(--text-muted,#737373)]">Add a memory</p>
           </div>
           <button
             type="button"
@@ -912,7 +911,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
               onChange={(e) => setLocalSearch(e.target.value)}
               placeholder="Search memories by keyword, concept, or #tag..."
               aria-label="Search memories"
-              className="h-9 w-full rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] pl-9 pr-4 text-[12.5px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#8a8a8a)] outline-none transition-colors focus:bg-[var(--surface-base,#ffffff)] focus:border-[var(--border-weak,rgba(0,0,0,0.2))]"
+              className="h-9 w-full rounded-full border border-transparent bg-[var(--surface-raised,#f7f7f8)] pl-9 pr-4 text-[12.5px] text-[var(--text-strong,#171717)] placeholder:text-[var(--text-muted,#8a8a8a)] outline-none transition-colors focus:bg-[var(--surface-base,#ffffff)] focus:border-[var(--border-weak,rgba(0,0,0,0.2))]"
             />
           </div>
 
@@ -936,7 +935,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
             className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors cursor-pointer ${
               trashOpen
                 ? "border-transparent bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
-                : "border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)]"
+                : "border-transparent bg-[var(--surface-raised,#f7f7f8)] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)]"
             }`}
           >
             <Trash2 size={12.5} strokeWidth={1.75} />
@@ -950,7 +949,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
               aria-haspopup="menu"
               aria-expanded={actionsMenuOpen}
               onClick={() => setActionsMenuOpen((prev) => !prev)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] text-[var(--text-weak,#525252)] transition-colors hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border-0 bg-[var(--surface-raised,#f7f7f8)] text-[var(--text-weak,#525252)] transition-colors hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
             >
               <MoreHorizontal size={14} strokeWidth={1.75} />
             </button>
@@ -1075,7 +1074,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
               className={`inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
                 pinnedOnly
                   ? "border-transparent bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
-                  : "border-[var(--border-weak,rgba(0,0,0,0.08))] bg-transparent text-[var(--text-weak,#525252)] hover:bg-[var(--surface-raised,#f5f5f5)] hover:text-[var(--text-strong,#171717)]"
+                  : "border-transparent bg-[var(--surface-raised,#f5f5f5)] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)]"
               }`}
             >
               <Pin size={11} strokeWidth={1.75} />
@@ -1104,13 +1103,13 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {/* Collapsible Live Prompt Injection Preview */}
       <div
         data-testid="memory-injection-preview"
-        className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] overflow-hidden"
+        className="rounded-2xl bg-[var(--surface-raised,#f7f7f8)] overflow-hidden"
       >
         <button
           type="button"
           onClick={() => setPreviewOpen((prev) => !prev)}
           aria-expanded={previewOpen}
-          className="flex w-full items-center justify-between gap-3 border-0 bg-transparent px-4 py-3 text-left transition-colors hover:bg-[var(--surface-raised,#f7f7f8)] cursor-pointer"
+          className="flex w-full items-center justify-between gap-3 border-0 bg-transparent px-4 py-3 text-left transition-colors hover:bg-[var(--surface-inset,#efefef)] cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <Eye
@@ -1129,7 +1128,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {injectionPreview && (
-              <span className="rounded-full bg-[var(--surface-inset,#efefef)] px-2 py-0.5 text-[10.5px] font-mono tabular-nums text-[var(--text-weak,#525252)]">
+              <span className="rounded-full bg-[var(--surface-inset,#efefef)] px-2 py-0.5 text-[10.5px] tabular-nums text-[var(--text-weak,#525252)]">
                 {injectionPreview.matchedCount}/{injectionPreview.totalMemories} ·{" "}
                 {injectionPreview.injectedChars} chars
               </span>
@@ -1239,7 +1238,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                     </div>
                     <pre
                       data-testid="memory-preview-block"
-                      className="m-0 max-h-48 overflow-auto rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-raised,#f7f7f8)] p-3 font-mono text-[11px] text-[var(--text-weak,#525252)] whitespace-pre-wrap"
+                      className="m-0 max-h-48 overflow-auto rounded-xl bg-[var(--surface-base,#ffffff)] p-3 font-mono text-[11px] text-[var(--text-weak,#525252)] whitespace-pre-wrap"
                     >
                       {injectionPreview.promptBlock}
                     </pre>
@@ -1256,7 +1255,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
         <div
           role="status"
           data-testid="memory-duplicates-banner"
-          className="flex flex-col gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
+          className="flex flex-col gap-2 rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
         >
           <div className="font-medium">
             {duplicates.length} near-duplicate memor{duplicates.length === 1 ? "y" : "ies"} detected
@@ -1309,7 +1308,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {conflicts.length > 0 && (
         <div
           role="status"
-          className="flex flex-col gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
+          className="flex flex-col gap-2 rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
         >
           <div className="flex items-center gap-1.5 font-medium">
             <AlertTriangle size={14} className="shrink-0 text-[var(--text-muted,#737373)]" />
@@ -1324,7 +1323,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
             return (
               <div
                 key={`${c.memoryAId}-${c.memoryBId}`}
-                className="flex flex-col gap-1.5 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-base,#ffffff)] px-3 py-2 text-[11.5px]"
+                className="flex flex-col gap-1.5 rounded-xl bg-[var(--surface-base,#ffffff)] px-3 py-2 text-[11.5px]"
               >
                 <div className="font-medium text-[var(--text-weak,#525252)]">{c.reason}</div>
                 {memA && memB && (
@@ -1365,7 +1364,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
         <div
           role="region"
           aria-label="Import dry-run preview"
-          className="flex flex-col gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
+          className="flex flex-col gap-2 rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-3 text-[12px] text-[var(--text-strong,#171717)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium">
@@ -1410,7 +1409,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {trashOpen && (
         <div
           data-testid="memory-trash-panel"
-          className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-4 space-y-2.5"
+          className="rounded-2xl bg-[var(--surface-raised,#f7f7f8)] p-4 space-y-2.5"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12.5px] font-medium text-[var(--text-strong,#171717)]">
@@ -1475,7 +1474,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
         <div
           role="status"
           data-testid="memory-undo-delete-banner"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[12px] text-[var(--text-strong,#171717)]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[12px] text-[var(--text-strong,#171717)]"
         >
           <span className="truncate">
             Deleted: <strong>{lastDeleted.content}</strong>
@@ -1504,7 +1503,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {backupNotice && (
         <div
           role="status"
-          className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[12px] text-[var(--text-strong,#171717)]"
+          className="rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[12px] text-[var(--text-strong,#171717)]"
         >
           {backupNotice}
         </div>
@@ -1513,7 +1512,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-rose-500/25 bg-rose-500/10 px-4 py-2.5 text-[12.5px] text-rose-700"
+          className="rounded-2xl bg-rose-500/10 px-4 py-2.5 text-[12.5px] text-rose-700"
         >
           {error}
         </div>
@@ -1523,7 +1522,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
       {selectedIds.size > 0 && (
         <div
           data-testid="memory-bulk-bar"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[11.5px]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[var(--surface-raised,#f7f7f8)] px-4 py-2.5 text-[11.5px]"
         >
           <div className="flex items-center gap-2">
             <span className="font-medium text-[var(--text-strong,#171717)] tabular-nums">
@@ -1596,15 +1595,15 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
 
       {/* Memory List */}
       {loading ? (
-        <div className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-raised,#f7f7f8)] p-10 text-center text-[12.5px] text-[var(--text-muted,#737373)]">
+        <div className="py-12 text-center text-[12.5px] text-[var(--text-muted,#737373)]">
           Loading saved memories...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-6 py-12 text-center">
+        <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
           <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-inset,#ededed)] text-[var(--text-muted,#737373)]">
             <Brain size={18} strokeWidth={1.6} />
           </div>
-          <p className="m-0 text-[13.5px] font-medium text-[var(--text-strong,#171717)]">
+          <p className="m-0 font-serif text-[18px] font-normal text-[var(--text-strong,#171717)]">
             {effectiveQuery ? `No memories matched "${effectiveQuery}"` : "No saved memories yet"}
           </p>
           <p className="mt-1 mb-0 max-w-sm text-[12.5px] text-[var(--text-muted,#737373)]">
@@ -1623,7 +1622,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                     setNewContent(starter.content);
                     setNewTags(starter.tags);
                   }}
-                  className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-3 text-[11.5px] font-medium text-[var(--text-weak,#525252)] transition-colors hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
+                  className="inline-flex h-7 items-center gap-1 rounded-full border-0 bg-[var(--surface-raised,#f5f5f5)] px-3 text-[11.5px] font-medium text-[var(--text-weak,#525252)] transition-colors hover:bg-[var(--surface-inset,#efefef)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
                 >
                   <Plus size={11} strokeWidth={2} />
                   <span>{starter.label}</span>
@@ -1633,13 +1632,13 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
           )}
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col">
           {filtered.map((mem) => {
             const isEditing = editingId === mem.id;
             return (
               <section
                 key={mem.id}
-                className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.07))] bg-[var(--surface-base,#ffffff)] px-4 py-3.5 sm:px-5 transition-colors hover:border-[var(--border-weak,rgba(0,0,0,0.14))]"
+                className="group border-t border-[var(--border-weak,rgba(0,0,0,0.08))] py-4 first:border-t-0"
               >
                 {isEditing ? (
                   <div className="flex flex-col gap-2.5">
@@ -1693,7 +1692,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                       aria-label={`Select memory ${mem.id}`}
                       checked={selectedIds.has(mem.id)}
                       onChange={() => toggleSelect(mem.id)}
-                      className="mt-1 h-4 w-4 shrink-0 rounded accent-neutral-800 cursor-pointer"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer rounded accent-[var(--text-strong,#171717)] opacity-60 transition-opacity checked:opacity-100 group-hover:opacity-100"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
@@ -1712,7 +1711,7 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                           </span>
                         )}
                         {conflictingIds.has(mem.id) && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f7f8)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-strong,#171717)]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-raised,#f7f7f8)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-strong,#171717)]">
                             <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
                             Conflict
                           </span>

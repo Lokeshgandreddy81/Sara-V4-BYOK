@@ -6,7 +6,6 @@ import {
   Download,
   Globe,
   Lock,
-  ShieldCheck,
   ShieldOff,
   Trash2,
 } from "lucide-react";
@@ -21,6 +20,52 @@ import {
   type PrivacyPreferences,
 } from "../services/privacyPreferences";
 import { saveAccountPiiRedaction } from "../services/privacyAccountSync";
+
+const ROW =
+  "flex flex-wrap items-start justify-between gap-x-8 gap-y-3 border-b border-[var(--border-weak)] py-5";
+const PILL_BADGE =
+  "inline-flex items-center gap-1 rounded-full bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-weak)]";
+const PILL_INK =
+  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[var(--text-strong)] px-3.5 text-[12px] font-medium text-[var(--surface-base)] transition-opacity hover:opacity-90 cursor-pointer";
+const PILL_SOFT =
+  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[var(--surface-inset)] px-3.5 text-[12px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--border-weak)] cursor-pointer";
+
+function InkSwitch({
+  checked,
+  onToggle,
+  label,
+  testId,
+  size = "md",
+}: {
+  checked: boolean;
+  onToggle: () => void;
+  label: string;
+  testId?: string;
+  size?: "sm" | "md";
+}) {
+  const track = size === "sm" ? "h-[16px] w-[28px]" : "h-[18px] w-[32px]";
+  const knob = size === "sm" ? "h-[12px] w-[12px]" : "h-[14px] w-[14px]";
+  const on = size === "sm" ? "translate-x-[14px]" : "translate-x-[16px]";
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={onToggle}
+      data-testid={testId}
+      className={`relative inline-flex ${track} shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+        checked ? "bg-[var(--text-strong)]" : "bg-[var(--border-weak)]"
+      }`}
+    >
+      <span
+        className={`inline-block ${knob} rounded-full bg-[var(--surface-base)] shadow-xs transition-transform ${
+          checked ? on : "translate-x-[2px]"
+        }`}
+      />
+    </button>
+  );
+}
 
 export interface PrivacyDpdpPanelProps {
   userId?: string | null;
@@ -289,252 +334,243 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   return (
     <section
       aria-label="Privacy and DPDP Act 2023 controls"
-      className="mx-auto mb-6 w-full max-w-7xl rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-raised)] p-5 shadow-sm backdrop-blur-sm"
+      className="mt-8 w-full max-w-5xl"
       data-testid="privacy-dpdp-panel"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-weak)] pb-4">
-        <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold text-[var(--text-strong)]">
-              Privacy &amp; India DPDP Act 2023 Controls
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--text-weak)]">
-              Mask personal identifiers before BYOK prompts and attached files leave Sara, and
-              manage Rule 3 consent, 18+ attestation, export, and erasure.
-            </p>
-          </div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="m-0 font-serif text-[20px] font-normal leading-tight text-[var(--text-strong)]">
+            Privacy
+          </h2>
+          <p className="m-0 mt-1 max-w-2xl text-[12.5px] leading-relaxed text-[var(--text-muted)]">
+            Mask personal identifiers before BYOK prompts and attached files leave Sara, and manage
+            Rule 3 consent, 18+ attestation, export, and erasure under India&apos;s DPDP Act 2023.
+          </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {syncState === "synced" && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+            <span className={PILL_BADGE}>
               <CloudCheck className="h-3 w-3" />
               <span>Ledger Synced</span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak)] bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-weak)]">
+          <span className={PILL_BADGE}>
             <Lock className="h-3 w-3" />
-            <span>Policy {DPDP_POLICY_VERSION}</span>
+            <span className="tabular-nums">Policy {DPDP_POLICY_VERSION}</span>
           </span>
         </div>
       </div>
 
-      {/* Standalone Rule 3 Notice (English / Hindi) */}
-      <div className="mt-4 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-strong)]">
-            <Globe className="h-3.5 w-3.5 text-emerald-700" />
-            <span>{notice.title}</span>
-          </div>
-          <div className="inline-flex rounded-lg border border-[var(--border-weak)] p-0.5 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setNoticeLang("en")}
-              className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
-                noticeLang === "en"
-                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
-                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => setNoticeLang("hi")}
-              className={`rounded-md px-2 py-0.5 font-medium cursor-pointer ${
-                noticeLang === "hi"
-                  ? "bg-[var(--text-strong)] text-[var(--surface-base)]"
-                  : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
-              }`}
-            >
-              हिन्दी
-            </button>
-          </div>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-[var(--text-weak)]">{notice.body}</p>
-        <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
-          {notice.rights}
-        </p>
-      </div>
-
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {/* Pre-BYOK PII Redaction Card */}
-        <div className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="text-xs font-semibold text-[var(--text-strong)]">
-                Pre-BYOK PII Redaction
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-weak)]">
-                Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card
-                numbers in everything Sara sends to your model provider (messages, files, saved
-                memories, and documents), then restores them in replies.
-              </p>
+      <div className="mt-5 border-t border-[var(--border-weak)]">
+        {/* Standalone Rule 3 Notice (English / Hindi) */}
+        <div className={ROW}>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-strong)]">
+              <Globe className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+              <span>{notice.title}</span>
             </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={prefs.redactPiiBeforeProvider}
-              onClick={handleToggleRedaction}
-              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                prefs.redactPiiBeforeProvider ? "bg-emerald-600" : "bg-[var(--border-weak)]"
-              }`}
-              data-testid="pii-redaction-toggle"
-            >
-              <span
-                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                  prefs.redactPiiBeforeProvider ? "translate-x-4.5" : "translate-x-1"
+            <p className="m-0 mt-1.5 max-w-3xl text-[12.5px] leading-relaxed text-[var(--text-weak)]">
+              {notice.body}
+            </p>
+            <p className="m-0 mt-1.5 max-w-3xl text-[11.5px] leading-relaxed text-[var(--text-muted)]">
+              {notice.rights}
+            </p>
+          </div>
+          <div
+            role="group"
+            aria-label="Notice language"
+            className="inline-flex shrink-0 rounded-full bg-[var(--surface-inset)] p-0.5 text-[11.5px]"
+          >
+            {(
+              [
+                ["en", "English"],
+                ["hi", "हिन्दी"],
+              ] as const
+            ).map(([lang, label]) => (
+              <button
+                key={lang}
+                type="button"
+                aria-pressed={noticeLang === lang}
+                onClick={() => setNoticeLang(lang)}
+                className={`rounded-full px-2.5 py-1 font-medium cursor-pointer transition-colors ${
+                  noticeLang === lang
+                    ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
+                    : "text-[var(--text-weak)] hover:text-[var(--text-strong)]"
                 }`}
-              />
-            </button>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px]">
-            {prefs.redactPiiBeforeProvider ? (
-              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                On for everything sent to your provider. Images can&apos;t be redacted, so Sara asks
-                before sending them.
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
-                <ShieldOff className="h-3.5 w-3.5" />
-                Off — prompts are sent as typed to your selected provider
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* DPDP Purpose-Specific Consent Card */}
-        <div className="rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="text-xs font-semibold text-[var(--text-strong)]">
-                Purpose-Specific Consent Ledger
-              </div>
-              <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                {prefs.dpdpConsentGranted
-                  ? `Consent recorded${formattedUpdatedAt ? ` · ${formattedUpdatedAt}` : ""}`
-                  : formattedUpdatedAt
-                    ? `Consent withdrawn · ${formattedUpdatedAt}`
-                    : "Not yet recorded"}
-              </p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {prefs.dpdpConsentGranted ? (
-                <button
-                  type="button"
-                  onClick={() => handleConsentAction(false)}
-                  className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 cursor-pointer"
-                >
-                  Withdraw
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => handleConsentAction(true)}
-                  className="rounded-lg border border-emerald-500/40 bg-emerald-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-emerald-700 cursor-pointer"
-                >
-                  Grant Consent
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-3 space-y-1.5 text-xs text-[var(--text-weak)]">
-            {PURPOSE_KEYS.map(({ key, label }) => (
-              <label key={key} className="flex items-center justify-between gap-2 cursor-pointer">
-                <span>{label}</span>
-                <input
-                  type="checkbox"
-                  checked={prefs.purposes[key]}
-                  onChange={() => handleTogglePurpose(key)}
-                  className="h-3.5 w-3.5 accent-emerald-600"
-                />
-              </label>
+              >
+                {label}
+              </button>
             ))}
           </div>
         </div>
-      </div>
 
-      {/* Section 9 18+ Age Gate + Data Portability Export & Erasure */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-3.5">
-        <div className="flex items-center gap-2 text-xs">
-          {ageStatus === "verified" ? (
-            <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              18+ Attestation Verified (DPDP Sec. 9)
-            </span>
-          ) : ageStatus === "blocked" ? (
-            <span className="inline-flex items-center gap-1 font-medium text-red-700">
-              <AlertTriangle className="h-3.5 w-3.5" />
-              Under-18 Cloud Processing Blocked (DPDP Sec. 9)
-            </span>
+        {/* Pre-BYOK PII Redaction */}
+        <div className={ROW}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-medium text-[var(--text-strong)]">
+              Pre-BYOK PII redaction
+            </div>
+            <p className="m-0 mt-1 max-w-3xl text-[12.5px] leading-relaxed text-[var(--text-weak)]">
+              Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card
+              numbers in everything Sara sends to your model provider (messages, files, saved
+              memories, and documents), then restores them in replies.
+            </p>
+            <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px]">
+              {prefs.redactPiiBeforeProvider ? (
+                <span className="inline-flex items-center gap-1 text-[var(--text-strong)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  On for everything sent to your provider. Images can&apos;t be redacted, so Sara
+                  asks before sending them.
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-[var(--text-muted)]">
+                  <ShieldOff className="h-3.5 w-3.5" />
+                  Off — prompts are sent as typed to your selected provider
+                </span>
+              )}
+            </div>
+          </div>
+          <InkSwitch
+            checked={prefs.redactPiiBeforeProvider}
+            onToggle={handleToggleRedaction}
+            label="Pre-BYOK PII redaction"
+            testId="pii-redaction-toggle"
+          />
+        </div>
+
+        {/* DPDP Purpose-Specific Consent */}
+        <div className={ROW}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-medium text-[var(--text-strong)]">
+              Purpose-specific consent
+            </div>
+            <p className="m-0 mt-1 text-[11.5px] tabular-nums text-[var(--text-muted)]">
+              {prefs.dpdpConsentGranted
+                ? `Consent recorded${formattedUpdatedAt ? ` · ${formattedUpdatedAt}` : ""}`
+                : formattedUpdatedAt
+                  ? `Consent withdrawn · ${formattedUpdatedAt}`
+                  : "Not yet recorded"}
+            </p>
+            <div className="mt-3 flex max-w-md flex-col gap-2.5">
+              {PURPOSE_KEYS.map(({ key, label }) => (
+                <div key={key} className="flex items-center justify-between gap-4">
+                  <span className="text-[12.5px] text-[var(--text-weak)]">{label}</span>
+                  <InkSwitch
+                    checked={prefs.purposes[key]}
+                    onToggle={() => handleTogglePurpose(key)}
+                    label={label}
+                    size="sm"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          {prefs.dpdpConsentGranted ? (
+            <button
+              type="button"
+              onClick={() => handleConsentAction(false)}
+              className={`${PILL_SOFT} text-red-500`}
+            >
+              Withdraw
+            </button>
           ) : (
-            <div className="flex items-center gap-2">
-              <span className="text-[var(--text-weak)]">DPDP Sec. 9 Age Gate:</span>
-              <button
-                type="button"
-                onClick={() => void handleAgeAttestation(true)}
-                className="rounded-lg border border-emerald-500/40 bg-emerald-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-emerald-700 cursor-pointer"
-              >
-                Confirm 18+
-              </button>
+            <button type="button" onClick={() => handleConsentAction(true)} className={PILL_INK}>
+              Grant Consent
+            </button>
+          )}
+        </div>
+
+        {/* Section 9 18+ Age Gate */}
+        <div className={ROW}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-medium text-[var(--text-strong)]">
+              Age (DPDP Sec. 9)
+            </div>
+            <p className="m-0 mt-1 text-[12.5px] text-[var(--text-weak)]">
+              {ageStatus === "verified" ? (
+                <span className="inline-flex items-center gap-1 text-[var(--text-strong)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  18+ Attestation Verified (DPDP Sec. 9)
+                </span>
+              ) : ageStatus === "blocked" ? (
+                <span className="inline-flex items-center gap-1 text-red-500">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  Under-18 Cloud Processing Blocked (DPDP Sec. 9)
+                </span>
+              ) : (
+                "Sara is for adults. Confirm your age before using cloud models."
+              )}
+            </p>
+          </div>
+          {ageStatus !== "verified" && ageStatus !== "blocked" && (
+            <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => void handleAgeAttestation(false)}
-                className="rounded-lg border border-[var(--border-weak)] bg-transparent px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong)] hover:bg-[var(--surface-inset)] cursor-pointer"
+                className={PILL_SOFT}
               >
                 Under 18
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleAgeAttestation(true)}
+                className={PILL_INK}
+              >
+                Confirm 18+
               </button>
             </div>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void handleExportData()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong)] hover:bg-[var(--surface-inset)] cursor-pointer"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span>Export JSON</span>
-          </button>
-
-          {erasureConfirmOpen ? (
-            <div className="flex items-center gap-1.5">
+        {/* Data Portability Export & Erasure */}
+        <div className={ROW}>
+          <div className="min-w-0 flex-1">
+            <div className="text-[13px] font-medium text-[var(--text-strong)]">Your data</div>
+            <p className="m-0 mt-1 text-[12.5px] text-[var(--text-weak)]">
+              Download everything Sara holds about you, or erase it.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+            <button type="button" onClick={() => void handleExportData()} className={PILL_SOFT}>
+              <Download className="h-3.5 w-3.5" />
+              <span>Export JSON</span>
+            </button>
+            {erasureConfirmOpen ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setErasureConfirmOpen(false)}
+                  className={PILL_SOFT}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleErasure()}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-red-600 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-red-700 cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Confirm Erasure</span>
+                </button>
+              </>
+            ) : (
               <button
                 type="button"
-                onClick={() => void handleErasure()}
-                className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-red-700 cursor-pointer"
+                onClick={() => setErasureConfirmOpen(true)}
+                className={`${PILL_SOFT} text-red-500 hover:text-red-600`}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                <span>Confirm Erasure</span>
+                <span>Erase My Data</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setErasureConfirmOpen(false)}
-                className="rounded-lg border border-[var(--border-weak)] bg-transparent px-2 py-1 text-[11px] text-[var(--text-weak)] hover:text-[var(--text-strong)] cursor-pointer"
-              >
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setErasureConfirmOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-medium text-red-700 hover:bg-red-500/15 cursor-pointer"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              <span>Erase My Data</span>
-            </button>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
       {actionMessage && (
-        <p className="mt-2.5 text-[11px] font-medium text-[var(--text-strong)]">{actionMessage}</p>
+        <p role="status" className="m-0 mt-3 text-[12px] text-[var(--text-strong)]">
+          {actionMessage}
+        </p>
       )}
     </section>
   );

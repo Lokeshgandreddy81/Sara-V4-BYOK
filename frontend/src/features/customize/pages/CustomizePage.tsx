@@ -2130,7 +2130,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onOpenConversation={onOpenConversation}
           />
         ) : activeCategory === "Themes" ? (
-          <div className="mx-auto mt-10 w-full max-w-7xl">
+          <div className="mt-8 w-full">
             <ColorThemePicker />
           </div>
         ) : (
