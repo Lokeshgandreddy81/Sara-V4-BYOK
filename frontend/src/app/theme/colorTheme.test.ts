@@ -19,6 +19,7 @@ import {
   subscribeColorTheme,
   updatePerThemeSettings,
   type StorageLike,
+  parseImportedThemeJson,
 } from "./colorTheme.js";
 
 function createMemoryStorage(): StorageLike & { store: Map<string, string> } {
@@ -604,4 +605,26 @@ test("index.css preview swatches and selection rules stay in sync with all built
       `index.css must define [data-color-theme="${theme.id}"] ::selection`
     );
   }
+});
+
+test("a custom theme saved with since-removed token keys still loads", () => {
+  // Saved custom themes store their full token map, so ones saved before the row gear and
+  // settings popover were removed still carry those keys. They must load, minus the old keys.
+  const saved = {
+    name: "Saved Before Cleanup",
+    mode: "dark",
+    colors: {
+      "--accent-brand": "#ff5500",
+      "--theme-picker-gear": "#9aa7b4",
+      "--theme-picker-gear-hover-bg": "rgba(255, 255, 255, 0.1)",
+      "--theme-picker-popover-bg": "#252526",
+      "--theme-picker-popover-border": "rgba(255, 255, 255, 0.16)",
+    },
+  };
+  const result = parseImportedThemeJson(saved);
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.theme.tokens["--accent-brand"], "#ff5500");
+  assert.equal("--theme-picker-gear" in result.theme.tokens, false);
+  assert.equal("--theme-picker-popover-bg" in result.theme.tokens, false);
 });
