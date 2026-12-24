@@ -147,3 +147,23 @@ jobs:
             END IF;
           END $$;
           SQL
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Contracts
+        run: npm run build -w packages/contracts
+
+      - name: Roadmap Progress Repository on Postgres
+        working-directory: backend
+        env:
+          TEST_POSTGRES_URL: postgres://postgres@localhost:5432/sara_test
+          PGPASSWORD: postgres
+          NODE_ENV: test
+        run: node --import tsx --test src/domains/chat/repositories/roadmapNodeProgressRepository.postgres.test.ts

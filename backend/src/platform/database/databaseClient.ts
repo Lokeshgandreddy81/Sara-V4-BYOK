@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import type { Database as BetterSqliteDatabase } from "better-sqlite3";
-import { queryPostgres, withPostgresTransaction } from "./postgres.js";
+import type { Pool } from "pg";
+import { getPostgresPool, queryPostgres, withPostgresTransaction } from "./postgres.js";
 import { getChatDatabase as getSqliteDatabase } from "./chatDatabase.js";
 
 export interface DatabaseResult {
@@ -115,7 +116,7 @@ export function adaptSqliteDatabase(database: BetterSqliteDatabase): DatabaseCli
   return createSqliteClient(database);
 }
 
-function createPostgresClient(): DatabaseClient {
+function createPostgresClient(getPool: () => Pool = getPostgresPool): DatabaseClient {
   const client: DatabaseClient = {
     prepare(sql) {
       return {
@@ -127,20 +128,28 @@ function createPostgresClient(): DatabaseClient {
     all: async <Row extends object = Record<string, unknown>>(
       sql: string,
       values: readonly unknown[] = []
-    ): Promise<Row[]> => (await queryPostgres<Row>(sql, values)).rows,
+    ): Promise<Row[]> => (await queryPostgres<Row>(sql, values, getPool())).rows,
     get: async <Row extends object = Record<string, unknown>>(
       sql: string,
       values: readonly unknown[] = []
-    ): Promise<Row | undefined> => (await queryPostgres<Row>(sql, values)).rows[0],
+    ): Promise<Row | undefined> => (await queryPostgres<Row>(sql, values, getPool())).rows[0],
     run: async (sql, values = []) => ({
-      changes: (await queryPostgres(sql, values)).rowCount ?? 0,
+      changes: (await queryPostgres(sql, values, getPool())).rowCount ?? 0,
     }),
     transaction: (operation) => {
-      const run = () => withPostgresTransaction(async () => operation(client));
+      const run = () => withPostgresTransaction(async () => operation(client), getPool);
       return Object.assign(run, { immediate: run });
     },
   };
   return client;
+}
+
+/**
+ * The production Postgres adapter (placeholders, rowCount, transactions) over a caller's pool.
+ * For tests against a disposable Postgres; production uses getDatabaseClient().
+ */
+export function createPostgresDatabaseClient(pool: Pool): DatabaseClient {
+  return createPostgresClient(() => pool);
 }
 
 let client: DatabaseClient | undefined;

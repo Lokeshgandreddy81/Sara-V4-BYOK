@@ -128,15 +128,18 @@ function postgresPlaceholders(sql: string): string {
 export async function queryPostgres<Row extends object = Record<string, unknown>>(
   sql: string,
   values: readonly unknown[] = [],
-  executor: SqlExecutor = getPostgresPool()
+  executor?: SqlExecutor
 ): Promise<QueryResult<Row>> {
-  return (transactionClient.getStore()?.client ?? executor).query<Row>(postgresPlaceholders(sql), [
-    ...values,
-  ]);
+  return (transactionClient.getStore()?.client ?? executor ?? getPostgresPool()).query<Row>(
+    postgresPlaceholders(sql),
+    [...values]
+  );
 }
 
+/** `getPool` defaults to the DATABASE_URL pool; tests pass their own (see createPostgresDatabaseClient). */
 export async function withPostgresTransaction<T>(
-  operation: (client: PoolClient) => Promise<T>
+  operation: (client: PoolClient) => Promise<T>,
+  getPool: () => Pool = getPostgresPool
 ): Promise<T> {
   const nested = transactionClient.getStore();
   if (nested) {
@@ -153,7 +156,7 @@ export async function withPostgresTransaction<T>(
     }
   }
 
-  const client = await getPostgresPool().connect();
+  const client = await getPool().connect();
   let discardClient = false;
   try {
     await client.query("BEGIN");
