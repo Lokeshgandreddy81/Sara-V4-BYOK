@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import Database from "better-sqlite3";
 import { adaptSqliteDatabase } from "../../../platform/database/sqliteDatabaseClient.js";
-import { RoadmapNodeProgressRepository } from "./roadmapNodeProgressRepository.js";
+import {
+  IMPORT_ROWS_PER_STATEMENT,
+  RoadmapNodeProgressRepository,
+} from "./roadmapNodeProgressRepository.js";
 
 function makeRepo(): RoadmapNodeProgressRepository {
   return new RoadmapNodeProgressRepository(adaptSqliteDatabase(new Database(":memory:")), "sqlite");
@@ -99,4 +102,58 @@ test("a diagnosis record never changes status or its write guard", async () => {
   const later = await repo.setStatus("u1", "frontend", "git", "completed", { nowMs: 2_000 });
   assert.equal(later.result, "applied", "a diagnosis must not block the learner's next write");
   assert.equal(later.node.diagnosedAt, 9_000, "a status write keeps the diagnosis");
+});
+
+test("a full 5,000-entry import runs as a few multi-row statements with exact counts", async () => {
+  const sqlite = new Database(":memory:");
+  let importStatements = 0;
+  const prepare = sqlite.prepare.bind(sqlite);
+  sqlite.prepare = ((sql: string) => {
+    if (/INSERT INTO roadmap_node_progress[\s\S]*DO NOTHING/.test(sql)) importStatements += 1;
+    return prepare(sql);
+  }) as typeof sqlite.prepare;
+  const repo = new RoadmapNodeProgressRepository(adaptSqliteDatabase(sqlite), "sqlite");
+
+  // Two rows already on the server must survive; one entry is duplicated in the batch.
+  await repo.setStatus("u1", "frontend", "node-0", "todo", { nowMs: 1 });
+  await repo.setStatus("u1", "frontend", "node-1", "skipped", { nowMs: 1 });
+  const entries = Array.from({ length: 4_999 }, (_, i) => ({
+    roadmapId: "frontend",
+    nodeId: `node-${i}`,
+    status: "completed" as const,
+    clientUpdatedAt: 10,
+  }));
+  entries.push({
+    roadmapId: "frontend",
+    nodeId: "node-7",
+    status: "completed",
+    clientUpdatedAt: 20,
+  });
+
+  const outcome = await repo.importStatuses("u1", entries, 5_000);
+  assert.deepEqual(outcome, { imported: 4_997, skipped: 3 });
+  assert.equal(importStatements, Math.ceil(4_999 / IMPORT_ROWS_PER_STATEMENT));
+
+  const rows = await repo.list("u1", "frontend");
+  assert.equal(rows.length, 4_999);
+  const byId = new Map(rows.map((row) => [row.nodeId, row.status]));
+  assert.equal(byId.get("node-0"), "todo", "existing server rows win");
+  assert.equal(byId.get("node-1"), "skipped");
+  assert.equal(byId.get("node-4998"), "completed");
+});
+
+test("an import that fails part-way leaves nothing behind", async () => {
+  const sqlite = new Database(":memory:");
+  const repo = new RoadmapNodeProgressRepository(adaptSqliteDatabase(sqlite), "sqlite");
+  await repo.list("u1", "frontend"); // creates the table
+  const entries = Array.from({ length: IMPORT_ROWS_PER_STATEMENT + 5 }, (_, i) => ({
+    roadmapId: "frontend",
+    nodeId: `node-${i}`,
+    status: "completed" as const,
+  }));
+  // The last row breaks the status CHECK constraint, failing the second statement.
+  entries.push({ roadmapId: "frontend", nodeId: "bad", status: "mastered" as never });
+
+  await assert.rejects(repo.importStatuses("u1", entries));
+  assert.deepEqual(await repo.list("u1", "frontend"), [], "the first chunk was rolled back");
 });

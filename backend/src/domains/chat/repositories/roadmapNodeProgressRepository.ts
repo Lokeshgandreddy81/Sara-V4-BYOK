@@ -17,6 +17,12 @@ import {
  */
 
 const DIAGNOSIS_TEXT_MAX = 500;
+/**
+ * Rows per multi-row import INSERT: 150 rows × 6 parameters = 900 placeholders, under SQLite's
+ * historical 999-variable limit and far under Postgres's 65,535. A full 5,000-entry import is 34
+ * statements instead of 5,000 round trips.
+ */
+export const IMPORT_ROWS_PER_STATEMENT = 150;
 
 interface ProgressRow {
   node_id: string;
@@ -165,7 +171,9 @@ export class RoadmapNodeProgressRepository {
 
   /**
    * One-time import of a browser's saved statuses. The server always wins: an existing row (even a
-   * `todo` reset) is kept. Duplicates in the batch are collapsed first, keeping the newest.
+   * `todo` reset) is kept. Duplicates in the batch are collapsed first, keeping the newest. Rows go
+   * in as multi-row INSERTs inside one transaction, so a failure leaves nothing half-imported and
+   * the client simply retries.
    */
   async importStatuses(
     userId: string,
@@ -184,24 +192,27 @@ export class RoadmapNodeProgressRepository {
     const client = this.getClient();
     await this.ensureSchema(client);
     const updatedAt = serverNow(nowMs);
+    const rows = [...newest.values()];
     let imported = 0;
     await client.transaction(async (tx) => {
-      for (const entry of newest.values()) {
+      for (let start = 0; start < rows.length; start += IMPORT_ROWS_PER_STATEMENT) {
+        const chunk = rows.slice(start, start + IMPORT_ROWS_PER_STATEMENT);
         const outcome = await tx.run(
           `INSERT INTO roadmap_node_progress
              (user_id, roadmap_id, node_id, status, updated_at, client_updated_at)
-           VALUES (?, ?, ?, ?, ?, ?)
+           VALUES ${chunk.map(() => "(?, ?, ?, ?, ?, ?)").join(", ")}
            ON CONFLICT (user_id, roadmap_id, node_id) DO NOTHING`,
-          [
+          chunk.flatMap((entry) => [
             userId,
             entry.roadmapId,
             entry.nodeId,
             entry.status,
             updatedAt,
             entry.clientUpdatedAt ?? null,
-          ]
+          ])
         );
-        imported += outcome.changes > 0 ? 1 : 0;
+        // With DO NOTHING, both drivers count only the rows actually inserted.
+        imported += outcome.changes;
       }
     })();
     return { imported, skipped: entries.length - imported };
