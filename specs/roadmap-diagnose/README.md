@@ -46,6 +46,7 @@ Decisions and their rationale live in [choices.md](choices.md).
 | T4  | coordinator | done   | `frontend/src/features/chat/components/{composerAutocomplete.ts,ChatInput.tsx,ChatWindow.tsx,ChatMessages.tsx,TeachingPracticeModePill.tsx}`, `frontend/src/features/chat/components/teaching-practice/ReadinessVerdictCard.tsx` (new), `frontend/src/features/chat/state/{modeMetadata.ts,teachingPracticeMessage.ts}`, tests | T1         | `/diagnose` in autocomplete + executeSlashCommand; direct submit forwards to backend; sticky mode round-trips; pill shows "Diagnose · n/3"; question card renders in diagnose mode; verdict card renders once.                                            |
 | T5  | verifier    | done   | `specs/roadmap-diagnose/README.md` (Known Issues / verification only)                                                                                                                                                                                                                                                          | T1–T4      | Independent review against invariants; required gates green.                                                                                                                                                                                              |
 | T6  | coordinator | done   | `backend/src/domains/chat/application/teachingPracticeTools.ts` (`withoutAnswerKeyPayload`), its test, `chat.service.ts` (`emitLeadToolEvent` only)                                                                                                                                                                            | T5         | Rework round 1 for T5 finding F1: teaching/practice tool activity events carry no `input`/`output`; regression test proves a probe's key never reaches the emitted row.                                                                                   |
+| T7  | coordinator | done   | `backend/src/domains/chat/application/slashCommands.ts`, `chat.service.ts` (turn tool-capability + unavailable path only), `diagnoseSession.test.ts`                                                                                                                                                                           | T5         | Known issue F2: an unavailable readiness phrase stays plain chat; an explicitly entered mode is released on `MODE_UNAVAILABLE`; tests pin both and that an active mode is kept.                                                                           |
 
 Gates after each slice: the owning workspace's tests + root `npm run typecheck`.
 Final gates (repo root): `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`,
@@ -72,11 +73,12 @@ code-path evidence; I1 FAILED on one path, fixed in rework round 1 (T6).
 
 Non-blocking T5 findings, logged per Rule 11 (not fixed in rework):
 
-- **F2:** a readiness phrase on a turn that cannot run tools switches the in-memory session to
-  diagnose before `MODE_UNAVAILABLE` is thrown, and the error path never persists, so follow-up
-  plain messages keep failing. Worst on the shared `"ephemeral"` key (no `conversationId`), which
-  is process-wide. Follow-up: only parse readiness phrases when `conversationId` is set and tools
-  are available.
+- **F2 (fixed, T7):** a readiness phrase on a turn that cannot run tools switched the in-memory
+  session to diagnose before `MODE_UNAVAILABLE` was thrown, so follow-up plain messages kept
+  failing (worst on the shared `"ephemeral"` key). Now a readiness phrase on such a turn is plain
+  chat (`toolsAvailable`), and a mode an explicit slash command entered on an unavailable turn is
+  released before the error (`releaseUnavailableTeachingPracticeTurn`); an already-active mode is
+  kept.
 - **F3:** C6's phrase list also matches non-learning readiness questions ("am I ready for
   lunch?"). Accepted by C6; track false positives.
 - **F4:** `ReadinessVerdictCard` keys `verified` items by text and the verdict schema does not

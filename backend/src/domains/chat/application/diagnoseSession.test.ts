@@ -11,6 +11,7 @@ import { executeLookupRoadmapNode } from "./knowledgeGroundingTools.js";
 import {
   parseReadinessCheckIntent,
   parseTeachingPracticeSlashCommand,
+  releaseUnavailableTeachingPracticeTurn,
   resolveTeachingPracticeTurn,
   teachingPracticeUnavailableReason,
 } from "./slashCommands.js";
@@ -112,6 +113,63 @@ describe("/diagnose parsing", () => {
     });
     assert.equal(midLesson.activeAgent, "prober");
     assert.equal(midLesson.state.mode, "teaching");
+  });
+
+  it("answers a readiness question as plain chat when the turn cannot run tools", () => {
+    const store = new TeachingPracticeSessionStore();
+    const readiness = resolveTeachingPracticeTurn({
+      conversationId: "ephemeral",
+      latestUserMessage: "Am I ready for Kubernetes?",
+      toolsAvailable: false,
+      store,
+    });
+    assert.equal(readiness.active, false);
+    assert.equal(readiness.state.mode, "default");
+
+    // The next plain message is not trapped in a diagnostic it could never run.
+    const followUp = resolveTeachingPracticeTurn({
+      conversationId: "ephemeral",
+      latestUserMessage: "What is a closure in JS?",
+      toolsAvailable: false,
+      store,
+    });
+    assert.equal(followUp.active, false);
+    assert.equal(followUp.state.mode, "default");
+
+    // An explicit /diagnose still enters, so the learner is told why it cannot run; the turn
+    // then releases the mode it entered, and the next message is plain chat again.
+    const explicit = resolveTeachingPracticeTurn({
+      conversationId: "ephemeral",
+      latestUserMessage: "/diagnose Kubernetes",
+      toolsAvailable: false,
+      store,
+    });
+    assert.equal(explicit.activeAgent, "diagnoser");
+    releaseUnavailableTeachingPracticeTurn(explicit, "ephemeral", store);
+    const afterRelease = resolveTeachingPracticeTurn({
+      conversationId: "ephemeral",
+      latestUserMessage: "What is a closure in JS?",
+      toolsAvailable: false,
+      store,
+    });
+    assert.equal(afterRelease.active, false);
+    assert.equal(afterRelease.state.mode, "default");
+  });
+
+  it("keeps a mode that was already active when a turn cannot run it", () => {
+    const store = new TeachingPracticeSessionStore();
+    store.enterTeachingMode(CONV, "Rust");
+    const turn = resolveTeachingPracticeTurn({
+      conversationId: CONV,
+      latestUserMessage: "lifetimes next please",
+      requestedMode: "teaching",
+      toolsAvailable: false,
+      store,
+    });
+    assert.equal(turn.active, true);
+    releaseUnavailableTeachingPracticeTurn(turn, CONV, store);
+    assert.equal(store.getOrCreate(CONV).mode, "teaching");
+    assert.equal(store.getOrCreate(CONV).topic, "Rust");
   });
 
   it("names Diagnose when the request cannot run tools", () => {

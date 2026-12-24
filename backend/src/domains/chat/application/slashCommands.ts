@@ -214,6 +214,12 @@ export interface ResolveTeachingPracticeTurnParams {
   questionAnswer?: QuestionAnswerSubmission | undefined;
   /** Structured attempt on the active /practice problem, from the learner's problem card. */
   practiceAttempt?: PracticeAttemptSubmission | undefined;
+  /**
+   * Whether this turn could run the diagnoser's tools (saved conversation, own API key, a
+   * tool-capable model). When false, a readiness question is answered as plain chat: entering
+   * /diagnose would only fail, and the session would stay stuck in a mode it cannot run.
+   */
+  toolsAvailable?: boolean | undefined;
   store?: TeachingPracticeSessionStore | undefined;
 }
 
@@ -271,8 +277,10 @@ export function resolveTeachingPracticeTurn(
 
   const parsedCommand =
     parseTeachingPracticeSlashCommand(params.latestUserMessage) ??
-    // A readiness question starts /diagnose only from plain chat, never mid-session.
+    // A readiness question starts /diagnose only from plain chat, never mid-session, and only
+    // when the turn can run it.
     (params.requestedMode === undefined &&
+    params.toolsAvailable !== false &&
     store.getOrCreate(params.conversationId).mode === "default"
       ? parseReadinessCheckIntent(params.latestUserMessage)
       : null);
@@ -707,6 +715,19 @@ export const MODE_UNAVAILABLE_PREFIX = "MODE_UNAVAILABLE:";
  * reason this request cannot run them, or null when it can, so the learner gets a clear
  * message instead of a prompt that asks for tools the model was never given.
  */
+/**
+ * Undoes a mode this turn entered when the turn cannot run it. The learner is shown why, and their
+ * next message is plain chat again instead of failing the same way until they type /exit.
+ * A mode that was already active is kept, so switching back to a capable model resumes it.
+ */
+export function releaseUnavailableTeachingPracticeTurn(
+  turn: ResolvedTeachingPracticeTurn,
+  conversationId: string,
+  store: TeachingPracticeSessionStore = teachingPracticeSessionStore
+): void {
+  if (turn.parsedCommand) store.resetToDefaultMode(conversationId);
+}
+
 export function teachingPracticeUnavailableReason(params: {
   mode: "teaching" | "practice" | "diagnose";
   hasConversation: boolean;

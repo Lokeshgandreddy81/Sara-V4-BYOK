@@ -204,6 +204,7 @@ import {
   resolveTeachbackTurn,
   MODE_UNAVAILABLE_PREFIX,
   resolveTeachingPracticeTurn,
+  releaseUnavailableTeachingPracticeTurn,
   teachingPracticeUnavailableReason,
 } from "./slashCommands.js";
 import {
@@ -2419,10 +2420,17 @@ async function prepareTurnExecution(
       latestUserMessage,
       requestedMode: payload.chatMode,
     });
+    // What every tool-running mode needs from this request, whatever the mode.
+    const turnCanRunTools =
+      !sideTurn.active &&
+      Boolean(payload.conversationId) &&
+      Boolean(options?.injectedApiKey) &&
+      supportsSwarmToolsForModel(model, customProvider);
     const teachingPracticeTurn = resolveTeachingPracticeTurn({
       conversationId: payload.conversationId ?? "ephemeral",
       latestUserMessage,
       requestedMode: payload.chatMode,
+      toolsAvailable: turnCanRunTools,
       questionAnswer: payload.questionAnswer,
       practiceAttempt: payload.practiceAttempt,
     });
@@ -2472,10 +2480,7 @@ async function prepareTurnExecution(
     }
     // Images stay with the tool loop: the model was checked above to accept image input.
     const canRunPrimaryToolLoop =
-      !sideTurn.active &&
-      Boolean(payload.conversationId) &&
-      Boolean(options?.injectedApiKey) &&
-      supportsSwarmToolsForModel(model, customProvider) &&
+      turnCanRunTools &&
       (conversationSkills.length > 0 ||
         isMultiagentToolsEnabled() ||
         teachingPracticeTurn.active ||
@@ -2495,7 +2500,13 @@ async function prepareTurnExecution(
         hasApiKey: Boolean(options?.injectedApiKey),
         modelSupportsTools: supportsSwarmToolsForModel(model, customProvider),
       });
-      if (reason) throw new Error(`${MODE_UNAVAILABLE_PREFIX}${reason}`);
+      if (reason) {
+        releaseUnavailableTeachingPracticeTurn(
+          teachingPracticeTurn,
+          payload.conversationId ?? "ephemeral"
+        );
+        throw new Error(`${MODE_UNAVAILABLE_PREFIX}${reason}`);
+      }
     }
     const isPlanMode = isPlanRequest(payload, latestUserMessage);
     const isGrillMeMode = isGrillMeRequest(latestUserMessage);
