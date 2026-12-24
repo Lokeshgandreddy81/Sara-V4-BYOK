@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { COLOR_THEMES } from "../src/app/theme/colorTheme";
 
 async function seedSignedInSession(page: Page) {
   await page.addInitScript(() => {
@@ -20,7 +21,9 @@ async function seedSignedInSession(page: Page) {
 
 /** Themes lives in the account menu on the navigation rail (no /themes route). */
 async function openColorThemePicker(page: Page) {
-  await page.goto("/");
+  // Navigate only on first use: after a reload the app restores its own view, and a second
+  // goto("/") races that redirect (WebKit reports it as an interrupted navigation).
+  if (page.url() === "about:blank") await page.goto("/");
   await page
     .getByTestId("primary-navigation-rail-account")
     .locator('button[aria-haspopup="menu"]')
@@ -60,19 +63,17 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
       "Antigravity Default Light"
     );
 
-    // A3: Row geometry (44-52px), gear hit target >= 32x32, description never wraps.
+    // A3: Row geometry (44-52 CSS px) and a description that never wraps. The workspace zoom
+    // (85% by default) scales rendered boxes, so measure in unzoomed CSS pixels.
+    const zoom = await page.evaluate(() => Number(document.documentElement.style.zoom) || 1);
     const rowBox = await defaultRow.boundingBox();
-    const gearBox = await page.getByTestId("color-theme-gear-total-default").boundingBox();
     const descriptionBox = await page
       .getByTestId("color-theme-description-total-default")
       .boundingBox();
     expect(rowBox).not.toBeNull();
-    expect(gearBox).not.toBeNull();
     expect(descriptionBox).not.toBeNull();
-    expect(rowBox!.height).toBeGreaterThanOrEqual(44);
-    expect(rowBox!.height).toBeLessThanOrEqual(52);
-    expect(gearBox!.width).toBeGreaterThanOrEqual(32);
-    expect(gearBox!.height).toBeGreaterThanOrEqual(32);
+    expect(rowBox!.height / zoom).toBeGreaterThanOrEqual(44);
+    expect(rowBox!.height / zoom).toBeLessThanOrEqual(52);
     expect(descriptionBox!.height).toBeLessThan(rowBox!.height);
 
     // A2: Select Light Modern, verify instant application & reload persistence.
@@ -144,12 +145,13 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
         meta: style.getPropertyValue("--theme-picker-row-meta").trim().toLowerCase(),
       };
     });
+    const vsLight = COLOR_THEMES.find((theme) => theme.id === "light-visual-studio")!.tokens;
     expect(tokens).toEqual({
-      selectedBg: "#e8e8e8",
-      selectedName: "#000000",
-      selectedDesc: "#2e2e2e",
-      accent: "#275eb2",
-      meta: "#8d949d",
+      selectedBg: vsLight["--theme-picker-row-selected-bg"].toLowerCase(),
+      selectedName: vsLight["--theme-picker-row-selected-name"].toLowerCase(),
+      selectedDesc: vsLight["--theme-picker-row-selected-description"].toLowerCase(),
+      accent: vsLight["--accent-brand"].toLowerCase(),
+      meta: vsLight["--theme-picker-row-meta"].toLowerCase(),
     });
 
     // Reload preserves selection
@@ -163,9 +165,7 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "dark-modern");
   });
 
-  test("supports full keyboard navigation and gear settings popover focus return", async ({
-    page,
-  }) => {
+  test("supports full keyboard navigation and per-theme appearance settings", async ({ page }) => {
     await seedSignedInSession(page);
     await openColorThemePicker(page);
 
@@ -176,14 +176,24 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     await page.keyboard.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "light-visual-studio");
 
-    // A5: Gear opens per-theme settings, Escape closes and returns focus to that gear.
-    const vsGear = page.getByTestId("color-theme-gear-light-visual-studio");
-    await vsGear.click();
-    const popover = page.getByTestId("theme-settings-popover-light-visual-studio");
-    await expect(popover).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(popover).toHaveCount(0);
-    await expect(vsGear).toBeFocused();
+    // A5: Appearance settings apply to the active theme only and follow it.
+    const html = page.locator("html");
+    const crispBorders = page.getByRole("switch", { name: "Crisp borders" });
+    await expect(crispBorders).toHaveAttribute("aria-checked", "false");
+    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "false");
+
+    await crispBorders.click();
+    await expect(crispBorders).toHaveAttribute("aria-checked", "true");
+    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "true");
+
+    await page.getByTestId("color-theme-row-dark-modern").click();
+    await expect(html).toHaveAttribute("data-color-theme", "dark-modern");
+    await expect(crispBorders).toHaveAttribute("aria-checked", "false");
+    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "false");
+
+    await page.getByTestId("color-theme-row-light-visual-studio").click();
+    await expect(crispBorders).toHaveAttribute("aria-checked", "true");
+    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "true");
   });
 
   test("renders cleanly without horizontal overflow at mobile 390x844 and narrow 320px widths", async ({

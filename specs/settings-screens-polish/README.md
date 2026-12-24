@@ -59,7 +59,9 @@ Decisions:
 1. The navy selected theme row is unchanged: `--theme-picker-row-selected-bg` (`#16385b`) is
    pinned by `colorTheme.test.ts` and `color-theme-picker.spec.ts` as VS Code parity. Changing
    it is a design decision to make explicitly, with those tests.
-2. `color-theme-picker.spec.ts` was already failing before this change: it opened Themes from a
-   Customize tab that moved to the account menu. Its navigation is fixed here (the mobile
-   overflow test now passes), but three tests still expect per-row gear buttons that an earlier
-   commit removed, so they fail until the spec is updated to the current picker.
+2. ~~`color-theme-picker.spec.ts` was already failing.~~ **Fixed:** it opens Themes from the
+   account menu; the row-height check measures unzoomed CSS pixels (the default zoom is 85%); the
+   Light (Visual Studio) token check reads the theme's own definition, which commit `45815dec`
+   retuned; and the removed per-row gear test is replaced by one for the per-theme Appearance
+   setting (Crisp borders applies to the active theme only and follows it). The settings popover
+   it used to open (`ThemeSettingsPopover`) is no longer reachable from the UI.
