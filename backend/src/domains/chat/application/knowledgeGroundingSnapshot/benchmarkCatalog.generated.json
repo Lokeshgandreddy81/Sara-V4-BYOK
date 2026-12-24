@@ -4106,6 +4106,128 @@
       }
     },
     {
+      "id": "claude-opus-5-6-max-with-fallback",
+      "name": "Claude Opus 5.6 (max with fallback)",
+      "creator": "anthropic",
+      "creatorDisplayName": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "weightsType": "proprietary",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "isReasoningModel": true,
+      "reasoningType": "extended-thinking",
+      "modalities": [
+        "text",
+        "vision"
+      ],
+      "quality": {
+        "intelligenceIndex": 65,
+        "mmluPro": null,
+        "gpqaDiamond": null,
+        "sweBenchVerified": null,
+        "humanitiesLastExam": null,
+        "chatbotArenaElo": null,
+        "omniscienceAccuracy": null,
+        "omniscienceNonHallucination": null,
+        "math500": null,
+        "briefcaseV11": null,
+        "gdpvalAa": null,
+        "terminalBench40": 73,
+        "terminalBench41": 73,
+        "frontierCode20": 57.6,
+        "analystAgentAa": null,
+        "itBenchAa": null,
+        "automationBenchAa": null,
+        "harveyLabAa": 2219,
+        "gdpPdfAllPass": null,
+        "hleDiamond": null,
+        "terminalBenchScience01": 79.3
+      },
+      "performance": {
+        "outputSpeedTokensPerSec": {
+          "median": 127
+        },
+        "ttftSeconds": null,
+        "endToEnd500TokensSec": null
+      },
+      "pricing": {
+        "blendedPricePer1M": 8,
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "cacheHitPricePer1M": 0.4,
+        "costPerTaskUsd": null
+      },
+      "summary": "Claude Opus 5.6 (max with fallback) released December 21, 2026 by Anthropic. #1 on Artificial Analysis Intelligence Index v5.1 (65/100), FrontierCode 2.0: 57.6%, Terminal-Bench 4.1: 73.0%, Terminal-Bench-Science 0.1: 79.3%, throughput: 127 tok/s.",
+      "tags": [
+        "reasoning",
+        "frontier",
+        "coding",
+        "agentic"
+      ],
+      "officialUrl": "https://artificialanalysis.ai"
+    },
+    {
+      "id": "claude-sonnet-5-6-max-with-fallback",
+      "name": "Claude Sonnet 5.6 (max with fallback)",
+      "creator": "anthropic",
+      "creatorDisplayName": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "weightsType": "proprietary",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "isReasoningModel": true,
+      "reasoningType": "extended-thinking",
+      "modalities": [
+        "text",
+        "vision"
+      ],
+      "quality": {
+        "intelligenceIndex": 59,
+        "mmluPro": null,
+        "gpqaDiamond": null,
+        "sweBenchVerified": null,
+        "humanitiesLastExam": null,
+        "chatbotArenaElo": null,
+        "omniscienceAccuracy": null,
+        "omniscienceNonHallucination": null,
+        "math500": null,
+        "briefcaseV11": null,
+        "gdpvalAa": null,
+        "terminalBench40": 67.9,
+        "terminalBench41": 67.9,
+        "frontierCode20": 52.1,
+        "analystAgentAa": null,
+        "itBenchAa": null,
+        "automationBenchAa": null,
+        "harveyLabAa": 2109,
+        "gdpPdfAllPass": null,
+        "hleDiamond": null,
+        "terminalBenchScience01": 58.7
+      },
+      "performance": {
+        "outputSpeedTokensPerSec": {
+          "median": 167
+        },
+        "ttftSeconds": null,
+        "endToEnd500TokensSec": null
+      },
+      "pricing": {
+        "blendedPricePer1M": 4,
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
+        "cacheHitPricePer1M": 0.2,
+        "costPerTaskUsd": null
+      },
+      "summary": "Claude Sonnet 5.6 (max with fallback) released December 21, 2026 by Anthropic. Intelligence score: 59/100 (Artificial Analysis v5.1), FrontierCode 2.0: 52.1%, Terminal-Bench 4.1: 67.9%, Terminal-Bench-Science 0.1: 58.7%, throughput: 167 tok/s.",
+      "tags": [
+        "reasoning",
+        "coding",
+        "agentic",
+        "fast"
+      ],
+      "officialUrl": "https://artificialanalysis.ai"
+    },
+    {
       "id": "claude-opus-5-5-max-with-fallback",
       "name": "Claude Opus 5.5 (max with fallback)",
       "creator": "anthropic",
@@ -36124,6 +36246,20 @@
       "badge": "Legacy",
       "results": [
         {
+          "modelId": "claude-opus-5-6-max-with-fallback",
+          "modelName": "Claude Opus 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 73,
+          "date": "2026-12-21"
+        },
+        {
+          "modelId": "claude-sonnet-5-6-max-with-fallback",
+          "modelName": "Claude Sonnet 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 67.9,
+          "date": "2026-12-21"
+        },
+        {
           "modelId": "kimi-k3-1-pro",
           "modelName": "Kimi K3.1 Pro",
           "creatorDisplayName": "Moonshot AI",
@@ -36514,10 +36650,22 @@
       "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
       "results": [
         {
+          "modelId": "claude-opus-5-6-max-with-fallback",
+          "modelName": "Claude Opus 5.6 (max, default fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 73
+        },
+        {
           "modelId": "kimi-k3-1-pro",
           "modelName": "Kimi K3.1 Pro",
           "creatorDisplayName": "Kimi",
           "value": 68.2
+        },
+        {
+          "modelId": "claude-sonnet-5-6-max-with-fallback",
+          "modelName": "Claude Sonnet 5.6 (max, default fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 67.9
         },
         {
           "modelId": "gpt-6-3-astra-xhigh",
@@ -36615,6 +36763,18 @@
       "badge": "Index v5.0.2",
       "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
       "results": [
+        {
+          "modelId": "claude-opus-5-6-max-with-fallback",
+          "modelName": "Claude Opus 5.6 (max, default fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 57.6
+        },
+        {
+          "modelId": "claude-sonnet-5-6-max-with-fallback",
+          "modelName": "Claude Sonnet 5.6 (max, default fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 52.1
+        },
         {
           "modelId": "claude-fable-5-2-high-frontiercode-20",
           "modelName": "Claude Fable 5.2 (high, default fallback)",
@@ -36974,6 +37134,20 @@
       "decimalPlaces": 1,
       "sourceUrl": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
       "results": [
+        {
+          "modelId": "claude-opus-5-6-max-with-fallback",
+          "modelName": "Claude Opus 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 2219,
+          "date": "2026-12-21"
+        },
+        {
+          "modelId": "claude-sonnet-5-6-max-with-fallback",
+          "modelName": "Claude Sonnet 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 2109,
+          "date": "2026-12-21"
+        },
         {
           "modelId": "astra-for-law-6-2-max",
           "modelName": "Astra for Law 6.2 (Max)",
@@ -38495,6 +38669,13 @@
           "date": "2026-12-11"
         },
         {
+          "modelId": "claude-opus-5-6-max-with-fallback",
+          "modelName": "Claude Opus 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 79.3,
+          "date": "2026-12-21"
+        },
+        {
           "modelId": "gpt-6-3-astra-persistent",
           "modelName": "GPT-6.3 Astra (Persistent)",
           "creatorDisplayName": "OpenAI",
@@ -38633,6 +38814,13 @@
           "creatorDisplayName": "Anthropic",
           "value": 59,
           "date": "2026-09-22"
+        },
+        {
+          "modelId": "claude-sonnet-5-6-max-with-fallback",
+          "modelName": "Claude Sonnet 5.6 (max with fallback)",
+          "creatorDisplayName": "Anthropic",
+          "value": 58.7,
+          "date": "2026-12-21"
         },
         {
           "modelId": "gpt-6-1-sol-max",
