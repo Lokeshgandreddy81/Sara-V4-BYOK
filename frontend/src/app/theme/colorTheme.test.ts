@@ -7,6 +7,7 @@ import {
   COLOR_THEME_TOKEN_KEYS,
   COLOR_THEME_ZOOM_SCALE_KEY,
   DEFAULT_COLOR_THEME_ID,
+  FULL_ZOOM_VIEWPORT_QUERY,
   applyColorThemeToElement,
   getColorThemeSnapshot,
   getPerThemeSettings,
@@ -459,7 +460,7 @@ test("index.html pre-paint bootstrap stays in sync with every built-in theme", (
   assert.equal(lightIds.size + darkIds.size, COLOR_THEMES.length, "no stale theme entries");
 });
 
-test("zoomScale defaults to 85, persists across reload, and ignores invalid values", () => {
+test("zoomScale defaults to 85 on desktop, persists across reload, and ignores invalid values", () => {
   const storage = createMemoryStorage();
   initializeColorTheme(storage);
   assert.equal(getColorThemeSnapshot().zoomScale, "85");
@@ -476,6 +477,59 @@ test("zoomScale defaults to 85, persists across reload, and ignores invalid valu
   storage.setItem(COLOR_THEME_ZOOM_SCALE_KEY, "999");
   initializeColorTheme(storage);
   assert.equal(getColorThemeSnapshot().zoomScale, "85");
+});
+
+test("phones and tablets default to 100% zoom until a zoom is picked", (t) => {
+  let touchViewport = true;
+  const zoomListeners = new Set<() => void>();
+  const fakeWindow = {
+    matchMedia: (query: string) => ({
+      get matches() {
+        return query === FULL_ZOOM_VIEWPORT_QUERY && touchViewport;
+      },
+      addEventListener: (_type: string, listener: () => void) => {
+        if (query === FULL_ZOOM_VIEWPORT_QUERY) zoomListeners.add(listener);
+      },
+      removeEventListener: (_type: string, listener: () => void) => {
+        zoomListeners.delete(listener);
+      },
+    }),
+  };
+  const globals = globalThis as { window?: unknown };
+  const previousWindow = globals.window;
+  globals.window = fakeWindow;
+  t.after(() => {
+    globals.window = previousWindow;
+  });
+  const resize = (touch: boolean) => {
+    touchViewport = touch;
+    for (const listener of zoomListeners) listener();
+  };
+
+  const storage = createMemoryStorage();
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+
+  resize(false);
+  assert.equal(getColorThemeSnapshot().zoomScale, "85", "a desktop-width window uses 85%");
+  resize(true);
+  assert.equal(getColorThemeSnapshot().zoomScale, "100");
+
+  setColorThemeZoomScale("85", storage);
+  resize(false);
+  resize(true);
+  assert.equal(getColorThemeSnapshot().zoomScale, "85", "a picked zoom wins on every viewport");
+  initializeColorTheme(storage);
+  assert.equal(getColorThemeSnapshot().zoomScale, "85");
+
+  const bootstrapScript = fs.readFileSync(
+    new URL("../../../public/theme-init.js", import.meta.url),
+    "utf8"
+  );
+  assert.ok(
+    bootstrapScript.includes(`matchMedia("${FULL_ZOOM_VIEWPORT_QUERY}")`),
+    "public/theme-init.js must use the same default-zoom viewport query"
+  );
 });
 
 function relativeLuminance(hex: string): number {

@@ -1185,13 +1185,30 @@ function saveTextScale(
   }
 }
 
-function loadZoomScale(storage: StorageLike | null = getDefaultStorage()): ThemeZoomScale {
-  if (!storage) return "85";
+/**
+ * Viewports where the compact 85% desktop zoom would shrink touch targets below 44px and
+ * 16px inputs below the size that stops iOS Safari zooming on focus. Mirrored in
+ * public/theme-init.js.
+ */
+export const FULL_ZOOM_VIEWPORT_QUERY = "(max-width: 1023px), (pointer: coarse)";
+
+/** The zoom used until the person picks one: 85% on desktop, 100% on phones and tablets. */
+function defaultZoomScale(): ThemeZoomScale {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia(FULL_ZOOM_VIEWPORT_QUERY).matches ? "100" : "85";
+  }
+  return "85";
+}
+
+function loadChosenZoomScale(
+  storage: StorageLike | null = getDefaultStorage()
+): ThemeZoomScale | null {
+  if (!storage) return null;
   try {
     const raw = storage.getItem(COLOR_THEME_ZOOM_SCALE_KEY);
-    return raw === "75" || raw === "85" || raw === "100" || raw === "110" ? raw : "85";
+    return raw === "75" || raw === "85" || raw === "100" || raw === "110" ? raw : null;
   } catch {
-    return "85";
+    return null;
   }
 }
 
@@ -1276,7 +1293,7 @@ export function applyColorThemeToDocument(
   themeId: ColorThemeId,
   settings?: PerThemeSettings,
   textScale: ThemeTextScale = currentSnapshot?.textScale ?? "default",
-  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? "85",
+  zoomScale: ThemeZoomScale = currentSnapshot?.zoomScale ?? defaultZoomScale(),
   extras?: {
     sidebarMode?: ThemeSidebarMode;
     codeSyntaxTheme?: ThemeCodeSyntaxTheme;
@@ -1332,7 +1349,9 @@ function createInitialSnapshot(
   const customThemes = loadCustomThemes(storage);
   const systemSync = loadSystemSync(storage);
   const textScale = loadTextScale(storage);
-  const zoomScale = loadZoomScale(storage);
+  const chosenZoomScale = loadChosenZoomScale(storage);
+  hasChosenZoomScale = chosenZoomScale !== null;
+  const zoomScale = chosenZoomScale ?? defaultZoomScale();
   const sidebarMode = loadStoredEnum<ThemeSidebarMode>(
     COLOR_THEME_SIDEBAR_MODE_KEY,
     ["pinned", "auto-hide"],
@@ -1371,8 +1390,37 @@ function createInitialSnapshot(
   };
 }
 
+let hasChosenZoomScale = false;
 let currentSnapshot: ColorThemeSnapshot = createInitialSnapshot();
 let systemMediaCleanup: (() => void) | null = null;
+let zoomMediaCleanup: (() => void) | null = null;
+
+/** Keep the default zoom in step with the viewport until the person picks a zoom. */
+function ensureZoomMediaSubscription() {
+  if (
+    zoomMediaCleanup ||
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return;
+  }
+  const mql = window.matchMedia(FULL_ZOOM_VIEWPORT_QUERY);
+  const handler = () => {
+    if (hasChosenZoomScale) return;
+    const zoomScale = defaultZoomScale();
+    if (zoomScale === currentSnapshot.zoomScale) return;
+    currentSnapshot = { ...currentSnapshot, zoomScale };
+    applyColorThemeToDocument(
+      currentSnapshot.activeThemeId,
+      currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
+      currentSnapshot.textScale,
+      zoomScale
+    );
+    notifyListeners();
+  };
+  mql.addEventListener("change", handler);
+  zoomMediaCleanup = () => mql.removeEventListener("change", handler);
+}
 
 function ensureSystemMediaSubscription() {
   if (
@@ -1434,6 +1482,7 @@ export function initializeColorTheme(
 ): ColorThemeDefinition {
   currentSnapshot = createInitialSnapshot(storage);
   ensureSystemMediaSubscription();
+  ensureZoomMediaSubscription();
   applyColorThemeToDocument(
     currentSnapshot.activeThemeId,
     currentSnapshot.settingsByTheme[currentSnapshot.activeThemeId],
@@ -1642,6 +1691,7 @@ export function setColorThemeZoomScale(
   storage: StorageLike | null = getDefaultStorage()
 ): ThemeZoomScale {
   saveZoomScale(scale, storage);
+  hasChosenZoomScale = true;
   currentSnapshot = {
     ...currentSnapshot,
     zoomScale: scale,

@@ -1,6 +1,17 @@
 /* global document, window */
 (function () {
   var root = document.documentElement;
+  // Until a zoom is picked: 85% on desktop, 100% on phones and tablets (keeps 44px touch
+  // targets). Mirrors FULL_ZOOM_VIEWPORT_QUERY in src/app/theme/colorTheme.ts.
+  var defaultZoomScale = "85";
+  try {
+    if (window.matchMedia && window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches) {
+      defaultZoomScale = "100";
+    }
+  } catch {
+    // Keep the desktop default.
+  }
+  var defaultZoomValue = defaultZoomScale === "100" ? "1" : "0.85";
   try {
     var storage = window.localStorage;
     var lightIds = {
@@ -44,7 +55,7 @@
 
     var zoomScale = storage.getItem("sara_color_theme_zoom_scale_v1");
     if (zoomScale !== "75" && zoomScale !== "85" && zoomScale !== "100" && zoomScale !== "110") {
-      zoomScale = "85";
+      zoomScale = defaultZoomScale;
     }
     var zoomValue =
       zoomScale === "75" ? "0.75" : zoomScale === "85" ? "0.85" : zoomScale === "110" ? "1.1" : "1";
@@ -75,12 +86,12 @@
   } catch {
     root.setAttribute("data-color-theme", "total-default");
     root.setAttribute("data-color-scheme", "light");
-    root.setAttribute("data-zoom-scale", "85");
+    root.setAttribute("data-zoom-scale", defaultZoomScale);
     root.setAttribute("data-text-scale", "default");
     root.style.setProperty("--theme-bg-canvas", "#fbfcfe");
     root.style.setProperty("--theme-fg-default", "#161616");
-    root.style.setProperty("--sara-zoom-scale", "0.85");
-    root.style.zoom = "0.85";
+    root.style.setProperty("--sara-zoom-scale", defaultZoomValue);
+    root.style.zoom = defaultZoomValue;
     root.style.setProperty("color-scheme", "light");
   }
 })();
