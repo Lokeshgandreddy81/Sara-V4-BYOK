@@ -11,6 +11,8 @@ import {
   KNOWLEDGE_GROUNDING_TOOL_TRACE_SPECS,
   executeLookupRoadmapNode,
   executeOpenWorkspacePanel,
+  hasCatalogRoadmap,
+  resolveCatalogNodeId,
 } from "./knowledgeGroundingTools.js";
 import { createToolTraceRegistry, describeToolStart, extractToolResultTrace } from "./toolTrace.js";
 
@@ -270,4 +272,17 @@ test("executeOpenWorkspacePanel resolves roadmap aliases, node slices, and bench
   });
   assert.equal(unknownRoadmap.isError, true);
   assert.equal(unknownRoadmap.workspacePanel, undefined);
+});
+
+test("resolveCatalogNodeId keeps live ids, follows rename aliases, and drops unknown or retired ids", () => {
+  const aliases = {
+    frontend: { "old-git": "git-renamed", "git-renamed": "git", "dropped-node": null },
+  };
+  assert.equal(resolveCatalogNodeId("frontend", "git"), "git");
+  assert.equal(resolveCatalogNodeId("frontend", "old-git", aliases), "git");
+  assert.equal(resolveCatalogNodeId("frontend", "dropped-node", aliases), null);
+  assert.equal(resolveCatalogNodeId("frontend", "never-existed", aliases), null);
+  assert.equal(resolveCatalogNodeId("no-such-roadmap", "git"), null);
+  assert.equal(hasCatalogRoadmap("frontend"), true);
+  assert.equal(hasCatalogRoadmap("no-such-roadmap"), false);
 });

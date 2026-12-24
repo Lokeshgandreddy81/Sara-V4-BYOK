@@ -33,6 +33,7 @@ export * from "./flashcards.js";
 export * from "./codingChallenges.js";
 export * from "./sessionNotes.js";
 export * from "./drawingPad.js";
+export * from "./roadmapProgress.js";
 export * from "./richCodeBlocks.js";
 export * from "./sideChat.js";
 export * from "./debugLab.js";

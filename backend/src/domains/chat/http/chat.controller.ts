@@ -13,6 +13,9 @@ import type {
   BranchSubagentRequest,
   ChapterChatRequest,
   ChatRequest,
+  ImportRoadmapProgressRequest,
+  RoadmapNodeProgress,
+  SetRoadmapNodeStatusRequest,
   ChatSubagentNode,
   ChatSubagentStatus,
   ChatSwarmState,
@@ -72,6 +75,8 @@ import {
   MAX_CHAPTER_THREADS_JSON_BYTES,
   isValidChapterThreadDocumentId,
 } from "../repositories/chapterChatThreadRepository.js";
+import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
+import { hasCatalogRoadmap, resolveCatalogNodeId } from "../application/knowledgeGroundingTools.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
   runAgenticWorkspaceTools,
@@ -2405,6 +2410,87 @@ export async function handleSaveChapterChatThreads(req: Request, res: Response):
     body.threads as Record<string, unknown>
   );
   res.json(saved);
+}
+
+const roadmapNodeProgressRepo = new RoadmapNodeProgressRepository();
+
+function routeParam(req: Request, name: string): string {
+  const value = req.params[name];
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/**
+ * GET /chat/roadmaps/:roadmapId/progress — the signed-in learner's per-node statuses. Rows whose
+ * node was renamed are reported under the new id; rows for unknown or retired nodes are filtered
+ * out, never deleted (specs/roadmaps-fsrs-sync, I1).
+ */
+export async function handleGetRoadmapProgress(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  const roadmapId = routeParam(req, "roadmapId");
+  if (!userId) {
+    res.status(401).json({ error: "Authentication required.", requestId: req.id });
+    return;
+  }
+  if (!hasCatalogRoadmap(roadmapId)) {
+    res.status(404).json({ error: "Unknown roadmap.", requestId: req.id });
+    return;
+  }
+  const byNode = new Map<string, RoadmapNodeProgress>();
+  for (const row of await roadmapNodeProgressRepo.list(userId, roadmapId)) {
+    const liveId = resolveCatalogNodeId(roadmapId, row.nodeId);
+    if (!liveId) continue;
+    const existing = byNode.get(liveId);
+    if (!existing || row.updatedAt > existing.updatedAt) {
+      byNode.set(liveId, { ...row, nodeId: liveId });
+    }
+  }
+  res.json({ roadmapId, nodes: [...byNode.values()] });
+}
+
+/** PUT /chat/roadmaps/:roadmapId/nodes/:nodeId — status only (C3); stale writes change nothing. */
+export async function handleSetRoadmapNodeStatus(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  const roadmapId = routeParam(req, "roadmapId");
+  if (!userId) {
+    res.status(401).json({ error: "Authentication required.", requestId: req.id });
+    return;
+  }
+  const nodeId = resolveCatalogNodeId(roadmapId, routeParam(req, "nodeId"));
+  if (!nodeId) {
+    res.status(404).json({ error: "Unknown roadmap node.", requestId: req.id });
+    return;
+  }
+  const body = req.body as SetRoadmapNodeStatusRequest;
+  const saved = await roadmapNodeProgressRepo.setStatus(userId, roadmapId, nodeId, body.status, {
+    ...(body.clientUpdatedAt !== undefined ? { clientUpdatedAt: body.clientUpdatedAt } : {}),
+  });
+  res.json(saved);
+}
+
+/** POST /chat/roadmaps/progress/import — one-time upload; existing server rows always win (I5). */
+export async function handleImportRoadmapProgress(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Authentication required.", requestId: req.id });
+    return;
+  }
+  const body = req.body as ImportRoadmapProgressRequest;
+  const valid: ImportRoadmapProgressRequest["entries"] = [];
+  for (const entry of body.entries) {
+    const nodeId = resolveCatalogNodeId(entry.roadmapId, entry.nodeId);
+    if (nodeId) valid.push({ ...entry, nodeId });
+  }
+  const outcome = await roadmapNodeProgressRepo.importStatuses(userId, valid);
+  const rejected = body.entries.length - valid.length;
+  // The F5 trigger (chapter-roadmap sync) is measured from these events: see the spec README.
+  logEvent("INFO /api/chat/roadmaps/progress/import", {
+    requestId: req.id,
+    userId,
+    ...outcome,
+    rejected,
+    localOnlyRoadmapCount: body.localOnlyRoadmapCount ?? 0,
+  });
+  res.json({ ...outcome, rejected });
 }
 
 export function handleGetSkills(_req: Request, res: Response): void {

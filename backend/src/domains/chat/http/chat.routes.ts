@@ -4,6 +4,8 @@ import {
   BranchSubagentRequestSchema,
   ChapterChatRequestSchema,
   ChatRequestSchema,
+  ImportRoadmapProgressRequestSchema,
+  SetRoadmapNodeStatusRequestSchema,
   CodingChallengeRevealRequestSchema,
   CodingChallengeSubmitRequestSchema,
   DebugLabRevealRequestSchema,
@@ -67,6 +69,9 @@ import {
   handleChapterChatStream,
   handleGetChapterChatThreads,
   handleSaveChapterChatThreads,
+  handleGetRoadmapProgress,
+  handleImportRoadmapProgress,
+  handleSetRoadmapNodeStatus,
   handleGetChatPreferences,
   handleGetPromptGenieDefaults,
   handleGetSkills,
@@ -321,6 +326,28 @@ chatRouter.put(
   chatRateLimiter,
   asyncHandler(handleSaveChapterChatThreads)
 );
+// Roadmap node progress is a click-per-write surface: its own budget, so it never eats chat's.
+const roadmapProgressRateLimiter = createChatRateLimiter({ maxRequests: 240 });
+chatRouter.get(
+  "/chat/roadmaps/:roadmapId/progress",
+  requireSupabaseUser,
+  roadmapProgressRateLimiter,
+  asyncHandler(handleGetRoadmapProgress)
+);
+chatRouter.put(
+  "/chat/roadmaps/:roadmapId/nodes/:nodeId",
+  requireSupabaseUser,
+  roadmapProgressRateLimiter,
+  validateBody(SetRoadmapNodeStatusRequestSchema),
+  asyncHandler(handleSetRoadmapNodeStatus)
+);
+chatRouter.post(
+  "/chat/roadmaps/progress/import",
+  requireSupabaseUser,
+  roadmapProgressRateLimiter,
+  validateBody(ImportRoadmapProgressRequestSchema),
+  asyncHandler(handleImportRoadmapProgress)
+);
 chatRouter.get("/chat/skills", handleGetSkills);
 chatRouter.get("/chat/prompt-genie/defaults", handleGetPromptGenieDefaults);
 chatRouter.post(
@@ -357,11 +384,7 @@ chatRouter.post(
   validateBody(FlashcardBatchSaveRequestSchema),
   asyncHandler(handleSaveFlashcardBatch)
 );
-chatRouter.get(
-  "/chat/flashcards/due",
-  chatRateLimiter,
-  asyncHandler(handleGetFlashcardsDue)
-);
+chatRouter.get("/chat/flashcards/due", chatRateLimiter, asyncHandler(handleGetFlashcardsDue));
 chatRouter.get(
   "/chat/flashcards/mastery",
   chatRateLimiter,

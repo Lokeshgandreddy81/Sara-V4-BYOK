@@ -138,6 +138,10 @@ function buildSnapshotFiles(): Map<string, Buffer> {
     "roadmapConceptIndex.generated.json",
     fs.readFileSync(path.join(ROADMAP_DATA_DIR, "roadmapConceptIndex.json"))
   );
+  files.set(
+    "roadmapNodeIdAliases.generated.json",
+    fs.readFileSync(path.join(ROADMAP_DATA_DIR, "roadmapNodeIdAliases.json"))
+  );
   const guidesDir = path.join(ROADMAP_DATA_DIR, "nodeGuides");
   for (const name of fs.readdirSync(guidesDir).sort()) {
     if (name.endsWith(".json")) {

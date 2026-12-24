@@ -175,6 +175,51 @@ function loadConceptIndex(): Record<string, ConceptIndexTuple[]> {
   return cachedConceptIndex;
 }
 
+let cachedNodeIdsByRoadmap: Map<string, Set<string>> | null = null;
+let cachedNodeIdAliases: Record<string, Record<string, string | null>> | null = null;
+
+function loadNodeIdsByRoadmap(): Map<string, Set<string>> {
+  if (!cachedNodeIdsByRoadmap) {
+    cachedNodeIdsByRoadmap = new Map(
+      Object.entries(loadConceptIndex()).map(([roadmapId, tuples]) => [
+        roadmapId,
+        new Set(tuples.map((tuple) => tuple[0])),
+      ])
+    );
+  }
+  return cachedNodeIdsByRoadmap;
+}
+
+export function hasCatalogRoadmap(roadmapId: string): boolean {
+  return loadNodeIdsByRoadmap().has(roadmapId);
+}
+
+/**
+ * Maps a stored (roadmapId, nodeId) to the live catalog node id: the id itself when it is live,
+ * the target of its rename alias chain (roadmapNodeIdAliases.json) when it was renamed, and null
+ * when it is unknown or retired. Node ids are frozen (specs/roadmaps-fsrs-sync, I1/I2).
+ */
+export function resolveCatalogNodeId(
+  roadmapId: string,
+  nodeId: string,
+  aliasMap?: Record<string, Record<string, string | null>>
+): string | null {
+  const live = loadNodeIdsByRoadmap().get(roadmapId);
+  if (!live) return null;
+  cachedNodeIdAliases ??=
+    readSnapshotJson<Record<string, Record<string, string | null>>>(
+      "roadmapNodeIdAliases.generated.json"
+    ) ?? {};
+  const aliases = (aliasMap ?? cachedNodeIdAliases)[roadmapId] ?? {};
+  let current: string | null = nodeId;
+  for (let hop = 0; current !== null && hop < 10; hop += 1) {
+    if (live.has(current)) return current;
+    if (!Object.prototype.hasOwnProperty.call(aliases, current)) return null;
+    current = aliases[current] ?? null;
+  }
+  return null;
+}
+
 function loadNodeGuidesForRoadmap(roadmapId: string): Record<string, NodeGuideEntry> {
   const cached = cachedNodeGuides.get(roadmapId);
   if (cached) {
