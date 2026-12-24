@@ -14,6 +14,7 @@ import {
   type RoadmapTopicDescriptor,
   type RoadmapTopicStatus,
 } from "../services/roadmapProgressStore";
+import { hydrateRoadmapProgress, pushRoadmapNodeStatus } from "../services/roadmapProgressSync";
 
 const RoadmapIdContext = createContext<string | undefined>(undefined);
 const RoadmapInitialTopicContext = createContext<string | undefined>(undefined);
@@ -111,6 +112,13 @@ export function useRoadmapProgressController(
     return subscribeToCatalogRoadmapProgress(roadmapKey, setProgress, userId);
   }, [roadmapKey, userId]);
 
+  // Signed-in learners: reconcile with the server copy. The local copy stays the offline fallback,
+  // and a successful merge reaches this hook through the subscription above.
+  useEffect(() => {
+    if (!userId) return;
+    void hydrateRoadmapProgress(roadmapKey, userId).catch(() => undefined);
+  }, [roadmapKey, userId]);
+
   useEffect(() => {
     if (initialTopicId && topics.some((topic) => topic.id === initialTopicId)) {
       setSelectedTopicId(initialTopicId);
@@ -164,6 +172,7 @@ export function useRoadmapProgressController(
     (topicId: string, status: RoadmapTopicStatus) => {
       const next = setCatalogTopicStatus(roadmapKey, topicId, status, userId);
       setProgress(next);
+      void pushRoadmapNodeStatus(roadmapKey, topicId, status, userId).catch(() => undefined);
     },
     [roadmapKey, userId]
   );
@@ -174,6 +183,7 @@ export function useRoadmapProgressController(
       const nextStatus = cycleRoadmapTopicStatus(current);
       const next = setCatalogTopicStatus(roadmapKey, topicId, nextStatus, userId);
       setProgress(next);
+      void pushRoadmapNodeStatus(roadmapKey, topicId, nextStatus, userId).catch(() => undefined);
     },
     [progress, roadmapKey, userId]
   );

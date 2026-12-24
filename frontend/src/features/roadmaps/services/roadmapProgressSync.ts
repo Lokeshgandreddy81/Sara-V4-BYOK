@@ -1,0 +1,341 @@
+/**
+ * Server sync for catalog roadmap progress (specs/roadmaps-fsrs-sync, T4).
+ *
+ * localStorage stays the instant, offline copy; the server is the source of truth for status.
+ * - Every status change becomes one per-node PUT. Until the server acknowledges it, the change
+ *   waits in a per-user outbox, so an offline edit survives reloads and is not overwritten when
+ *   the roadmap next hydrates.
+ * - Hydration flushes that roadmap's outbox, runs the one-time import, then merges server status
+ *   (and the server-only /diagnose record) into the local copy. Notes and proof links stay local.
+ * - The one-time import uploads only this signed-in user's catalog roadmaps. Chapter-PDF roadmaps
+ *   and guest ("anonymous") progress are never sent; chapter roadmaps are only counted (I5).
+ * Guests are untouched: every entry point returns early without a user id.
+ */
+import type {
+  ImportRoadmapProgressRequest,
+  ImportRoadmapProgressResponse,
+  RoadmapNodeProgress,
+  RoadmapProgressResponse,
+  SetRoadmapNodeStatusResponse,
+} from "@charan-interiors/contracts";
+import { ROADMAP_CATALOG } from "../data/roadmapCatalog";
+import {
+  listStoredRoadmapKeys,
+  loadCatalogRoadmapProgress,
+  resolveRoadmapNodeAlias,
+  saveCatalogRoadmapProgress,
+  type RoadmapProgressMap,
+  type RoadmapTopicStatus,
+} from "./roadmapProgressStore";
+
+export type RoadmapProgressFetcher = (
+  path: string,
+  init: RequestInit,
+  userId: string
+) => Promise<Response>;
+
+const defaultFetcher: RoadmapProgressFetcher = async (path, init, userId) => {
+  const { authenticatedChatFetch } = await import("../../../app/api/chatApi");
+  return authenticatedChatFetch(path, init, userId);
+};
+
+const OUTBOX_KEY_PREFIX = "roadmap_progress_outbox_v1:";
+const IMPORT_MARKER_PREFIX = "roadmap_progress_import_v1:";
+const IMPORT_BATCH_SIZE = 5_000;
+const CATALOG_ROADMAP_IDS = new Set(ROADMAP_CATALOG.map((entry) => entry.id));
+
+interface OutboxEntry {
+  status: RoadmapTopicStatus;
+  clientUpdatedAt: number;
+}
+type Outbox = Record<string, OutboxEntry>;
+
+export interface RoadmapProgressImportResult {
+  imported: number;
+  skipped: number;
+  rejected: number;
+  localOnlyRoadmaps: number;
+}
+
+/** Only catalog roadmaps sync; chapter-PDF roadmaps are keyed by title and stay local (F5). */
+export function isServerSyncedRoadmap(roadmapKey: string): boolean {
+  return CATALOG_ROADMAP_IDS.has(roadmapKey);
+}
+
+/** Checkpoints are progress keys but not catalog nodes, so they stay local. */
+export function isServerSyncedNode(nodeId: string): boolean {
+  return Boolean(nodeId) && !nodeId.startsWith("checkpoint:");
+}
+
+function storage(): Storage | null {
+  return typeof window !== "undefined" && window.localStorage ? window.localStorage : null;
+}
+
+function outboxKey(userId: string): string {
+  return `${OUTBOX_KEY_PREFIX}${encodeURIComponent(userId)}`;
+}
+
+function outboxEntryKey(roadmapKey: string, nodeId: string): string {
+  return `${roadmapKey}\n${nodeId}`;
+}
+
+function readOutbox(userId: string): Outbox {
+  try {
+    const raw = storage()?.getItem(outboxKey(userId));
+    const parsed = raw ? (JSON.parse(raw) as unknown) : null;
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Outbox) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeOutbox(userId: string, outbox: Outbox): void {
+  try {
+    if (Object.keys(outbox).length === 0) storage()?.removeItem(outboxKey(userId));
+    else storage()?.setItem(outboxKey(userId), JSON.stringify(outbox));
+  } catch {
+    // A full quota only costs the retry; the local copy already holds the change.
+  }
+}
+
+function updateOutbox(userId: string, change: (outbox: Outbox) => void): void {
+  const outbox = readOutbox(userId);
+  change(outbox);
+  writeOutbox(userId, outbox);
+}
+
+function pendingNodeIds(userId: string, roadmapKey: string): Set<string> {
+  const prefix = `${roadmapKey}\n`;
+  return new Set(
+    Object.keys(readOutbox(userId))
+      .filter((key) => key.startsWith(prefix))
+      .map((key) => key.slice(prefix.length))
+  );
+}
+
+/**
+ * Server status wins for every node except ones with an unacknowledged local change. The server's
+ * provisional /diagnose record is mirrored as-is. Local notes, proof links and local-only nodes
+ * (checkpoints, nodes the server never saw) are kept.
+ */
+export function mergeServerRoadmapProgress(
+  local: RoadmapProgressMap,
+  serverNodes: readonly RoadmapNodeProgress[],
+  pending: ReadonlySet<string> = new Set()
+): RoadmapProgressMap {
+  const merged: RoadmapProgressMap = { ...local };
+  for (const node of serverNodes) {
+    const existing = local[node.nodeId];
+    const status = pending.has(node.nodeId) && existing ? existing.status : node.status;
+    merged[node.nodeId] = {
+      status,
+      ...(existing?.note ? { note: existing.note } : {}),
+      ...(existing?.proofUrl ? { proofUrl: existing.proofUrl } : {}),
+      updatedAt: existing ? Math.max(existing.updatedAt, node.updatedAt) : node.updatedAt,
+      ...(node.diagnosedAt !== undefined ? { diagnosedAt: node.diagnosedAt } : {}),
+      ...(node.diagnosisGap ? { diagnosisGap: node.diagnosisGap } : {}),
+      ...(node.diagnosisNextStep ? { diagnosisNextStep: node.diagnosisNextStep } : {}),
+    };
+  }
+  return merged;
+}
+
+function applyServerNode(roadmapKey: string, userId: string, node: RoadmapNodeProgress): void {
+  const local = loadCatalogRoadmapProgress(roadmapKey, userId);
+  saveCatalogRoadmapProgress(
+    roadmapKey,
+    mergeServerRoadmapProgress(local, [node], pendingNodeIds(userId, roadmapKey)),
+    userId
+  );
+}
+
+async function sendNodeStatus(
+  roadmapKey: string,
+  nodeId: string,
+  entry: OutboxEntry,
+  userId: string,
+  fetcher: RoadmapProgressFetcher
+): Promise<"applied" | "stale" | "rejected" | "retry"> {
+  let response: Response;
+  try {
+    response = await fetcher(
+      `/api/chat/roadmaps/${encodeURIComponent(roadmapKey)}/nodes/${encodeURIComponent(nodeId)}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: entry.status, clientUpdatedAt: entry.clientUpdatedAt }),
+      },
+      userId
+    );
+  } catch {
+    return "retry";
+  }
+  const key = outboxEntryKey(roadmapKey, nodeId);
+  const dropIfUnchanged = () =>
+    updateOutbox(userId, (outbox) => {
+      if (outbox[key]?.clientUpdatedAt === entry.clientUpdatedAt) delete outbox[key];
+    });
+  if (response.status === 400 || response.status === 404) {
+    dropIfUnchanged(); // Not a catalog node: retrying can never succeed.
+    return "rejected";
+  }
+  if (!response.ok) return "retry";
+  dropIfUnchanged();
+  try {
+    const body = (await response.json()) as SetRoadmapNodeStatusResponse;
+    if (body.result === "stale") applyServerNode(roadmapKey, userId, body.node);
+    return body.result;
+  } catch {
+    return "applied";
+  }
+}
+
+/** Queues one learner status change for the server and tries to send it now. */
+export async function pushRoadmapNodeStatus(
+  roadmapKey: string,
+  nodeId: string,
+  status: RoadmapTopicStatus,
+  userId: string | null | undefined,
+  fetcher: RoadmapProgressFetcher = defaultFetcher
+): Promise<"applied" | "stale" | "rejected" | "retry" | "skipped"> {
+  if (!userId || !isServerSyncedRoadmap(roadmapKey) || !isServerSyncedNode(nodeId)) {
+    return "skipped";
+  }
+  const entry: OutboxEntry = { status, clientUpdatedAt: Date.now() };
+  updateOutbox(userId, (outbox) => {
+    outbox[outboxEntryKey(roadmapKey, nodeId)] = entry;
+  });
+  return sendNodeStatus(roadmapKey, nodeId, entry, userId, fetcher);
+}
+
+async function flushOutbox(
+  roadmapKey: string,
+  userId: string,
+  fetcher: RoadmapProgressFetcher
+): Promise<void> {
+  const prefix = `${roadmapKey}\n`;
+  for (const [key, entry] of Object.entries(readOutbox(userId))) {
+    if (!key.startsWith(prefix)) continue;
+    const outcome = await sendNodeStatus(
+      roadmapKey,
+      key.slice(prefix.length),
+      entry,
+      userId,
+      fetcher
+    );
+    if (outcome === "retry") return; // Offline: keep the rest queued.
+  }
+}
+
+/** Uploads this browser's saved catalog progress once per user. Server rows always win. */
+export async function importLocalRoadmapProgressOnce(
+  userId: string | null | undefined,
+  fetcher: RoadmapProgressFetcher = defaultFetcher
+): Promise<RoadmapProgressImportResult | null> {
+  const store = storage();
+  if (!userId || !store) return null;
+  const markerKey = `${IMPORT_MARKER_PREFIX}${encodeURIComponent(userId)}`;
+  if (store.getItem(markerKey)) return null;
+
+  const entries: ImportRoadmapProgressRequest["entries"] = [];
+  let localOnlyRoadmaps = 0;
+  for (const roadmapKey of listStoredRoadmapKeys(userId)) {
+    if (!isServerSyncedRoadmap(roadmapKey)) {
+      localOnlyRoadmaps += 1;
+      continue;
+    }
+    for (const [nodeId, entry] of Object.entries(loadCatalogRoadmapProgress(roadmapKey, userId))) {
+      const liveId = resolveRoadmapNodeAlias(roadmapKey, nodeId);
+      if (!liveId || !isServerSyncedNode(liveId) || entry.status === "todo") continue;
+      entries.push({
+        roadmapId: roadmapKey,
+        nodeId: liveId,
+        status: entry.status,
+        ...(entry.updatedAt > 0 ? { clientUpdatedAt: Math.floor(entry.updatedAt) } : {}),
+      });
+    }
+  }
+
+  const result: RoadmapProgressImportResult = {
+    imported: 0,
+    skipped: 0,
+    rejected: 0,
+    localOnlyRoadmaps,
+  };
+  if (entries.length > 0 || localOnlyRoadmaps > 0) {
+    for (let start = 0; start === 0 || start < entries.length; start += IMPORT_BATCH_SIZE) {
+      const body: ImportRoadmapProgressRequest = {
+        entries: entries.slice(start, start + IMPORT_BATCH_SIZE),
+        ...(start === 0 ? { localOnlyRoadmapCount: localOnlyRoadmaps } : {}),
+      };
+      let response: Response;
+      try {
+        response = await fetcher(
+          "/api/chat/roadmaps/progress/import",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          },
+          userId
+        );
+      } catch {
+        return null; // Try again next time; the import is idempotent on the server.
+      }
+      if (!response.ok) return null;
+      const counts = (await response.json()) as ImportRoadmapProgressResponse;
+      result.imported += counts.imported;
+      result.skipped += counts.skipped;
+      result.rejected += counts.rejected;
+    }
+  }
+
+  try {
+    store.setItem(markerKey, JSON.stringify({ ...result, at: Date.now() }));
+  } catch {
+    // Without the marker the next import is a server-side no-op, so nothing is lost.
+  }
+  return result;
+}
+
+/**
+ * Brings one catalog roadmap's local copy in line with the server. Returns false when the server
+ * could not be reached, in which case the local copy is left as the offline fallback.
+ */
+export async function hydrateRoadmapProgress(
+  roadmapKey: string,
+  userId: string | null | undefined,
+  fetcher: RoadmapProgressFetcher = defaultFetcher
+): Promise<boolean> {
+  if (!userId || !isServerSyncedRoadmap(roadmapKey)) return false;
+  await flushOutbox(roadmapKey, userId, fetcher);
+  await importLocalRoadmapProgressOnce(userId, fetcher);
+
+  let response: Response;
+  try {
+    response = await fetcher(
+      `/api/chat/roadmaps/${encodeURIComponent(roadmapKey)}/progress`,
+      { method: "GET" },
+      userId
+    );
+  } catch {
+    return false;
+  }
+  if (!response.ok) return false;
+  let body: RoadmapProgressResponse;
+  try {
+    body = (await response.json()) as RoadmapProgressResponse;
+  } catch {
+    return false;
+  }
+  const local = loadCatalogRoadmapProgress(roadmapKey, userId);
+  const merged = mergeServerRoadmapProgress(
+    local,
+    body.nodes ?? [],
+    pendingNodeIds(userId, roadmapKey)
+  );
+  if (JSON.stringify(merged) !== JSON.stringify(local)) {
+    saveCatalogRoadmapProgress(roadmapKey, merged, userId);
+  }
+  return true;
+}

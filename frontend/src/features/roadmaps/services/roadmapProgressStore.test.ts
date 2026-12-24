@@ -6,6 +6,7 @@ import {
   deriveRoadmapProgressKey,
   flattenTreeSectionsToTopics,
   loadCatalogRoadmapProgress,
+  resolveRoadmapNodeAlias,
   setCatalogTopicNote,
   setCatalogTopicProofUrl,
   setCatalogTopicStatus,
@@ -168,4 +169,27 @@ test("setCatalogTopicProofUrl persists proof-of-work URLs and flattenTreeSection
   assert.equal(flattened[1]?.id, cpId);
   assert.equal(flattened[1]?.kind, "checkpoint");
   assert.equal(flattened[1]?.title, "Build a multi-env Terraform module");
+});
+
+test("resolveRoadmapNodeAlias follows renames and retires dropped nodes", () => {
+  const aliases = { frontend: { "old-git": "git-v2", "git-v2": "git", gone: null } };
+  assert.equal(resolveRoadmapNodeAlias("frontend", "git", aliases), "git");
+  assert.equal(resolveRoadmapNodeAlias("frontend", "old-git", aliases), "git");
+  assert.equal(resolveRoadmapNodeAlias("frontend", "gone", aliases), null);
+  assert.equal(resolveRoadmapNodeAlias("backend", "old-git", aliases), "old-git");
+});
+
+test("a status change keeps the server's diagnosis record", () => {
+  installMemoryStorage();
+  window.localStorage.setItem(
+    "roadmap_node_progress_v1:u1:frontend",
+    JSON.stringify({
+      git: { status: "todo", updatedAt: 1, diagnosedAt: 50, diagnosisGap: "rebase" },
+    })
+  );
+  assert.equal(loadCatalogRoadmapProgress("frontend", "u1")["git"]?.diagnosedAt, 50);
+  const next = setCatalogTopicStatus("frontend", "git", "completed", "u1");
+  assert.equal(next["git"]?.diagnosisGap, "rebase");
+  const reset = setCatalogTopicStatus("frontend", "git", "todo", "u1");
+  assert.ok(reset["git"], "a todo entry with a diagnosis is kept");
 });

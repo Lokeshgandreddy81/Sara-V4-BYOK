@@ -1,3 +1,5 @@
+import roadmapNodeIdAliases from "../data/roadmapNodeIdAliases.json";
+
 export type RoadmapTopicStatus = "todo" | "in_progress" | "completed" | "skipped";
 
 export interface RoadmapTopicProgressEntry {
@@ -5,6 +7,53 @@ export interface RoadmapTopicProgressEntry {
   note?: string;
   proofUrl?: string;
   updatedAt: number;
+  /**
+   * Provisional /diagnose record, written only by the server and mirrored here on hydration.
+   * It is a routing hint, never mastery, and never changes `status` (specs/roadmaps-fsrs-sync, I6).
+   */
+  diagnosedAt?: number;
+  diagnosisGap?: string;
+  diagnosisNextStep?: string;
+}
+
+type DiagnosisFields = Pick<
+  RoadmapTopicProgressEntry,
+  "diagnosedAt" | "diagnosisGap" | "diagnosisNextStep"
+>;
+
+function diagnosisFieldsOf(entry: Partial<RoadmapTopicProgressEntry> | undefined): DiagnosisFields {
+  if (!entry || typeof entry.diagnosedAt !== "number" || !Number.isFinite(entry.diagnosedAt)) {
+    return {};
+  }
+  return {
+    diagnosedAt: entry.diagnosedAt,
+    ...(typeof entry.diagnosisGap === "string" && entry.diagnosisGap
+      ? { diagnosisGap: entry.diagnosisGap.slice(0, 500) }
+      : {}),
+    ...(typeof entry.diagnosisNextStep === "string" && entry.diagnosisNextStep
+      ? { diagnosisNextStep: entry.diagnosisNextStep.slice(0, 500) }
+      : {}),
+  };
+}
+
+const NODE_ID_ALIASES = roadmapNodeIdAliases as Record<string, Record<string, string | null>>;
+
+/**
+ * Follows a renamed node id to its current id (roadmapNodeIdAliases.json). Returns the id itself
+ * when it was never renamed and null when the node was retired. Ids are frozen (I2).
+ */
+export function resolveRoadmapNodeAlias(
+  roadmapKey: string,
+  nodeId: string,
+  aliasMap: Record<string, Record<string, string | null>> = NODE_ID_ALIASES
+): string | null {
+  const aliases = aliasMap[roadmapKey];
+  let current: string | null = nodeId;
+  for (let hop = 0; aliases && current !== null && hop < 10; hop += 1) {
+    if (!Object.prototype.hasOwnProperty.call(aliases, current)) return current;
+    current = aliases[current] ?? null;
+  }
+  return current;
 }
 
 export type RoadmapProgressMap = Record<string, RoadmapTopicProgressEntry>;
@@ -71,6 +120,22 @@ function getStorageKey(roadmapKey: string, userId?: string | null): string {
   return `${STORAGE_KEY_PREFIX}${encodeURIComponent(scope)}:${encodeURIComponent(roadmapKey)}`;
 }
 
+/** Roadmap keys this browser has saved progress for under one signed-in user (never "anonymous"). */
+export function listStoredRoadmapKeys(userId: string): string[] {
+  if (typeof window === "undefined" || !window.localStorage || !userId.trim()) return [];
+  const prefix = `${STORAGE_KEY_PREFIX}${encodeURIComponent(userId.trim())}:`;
+  const keys: string[] = [];
+  try {
+    for (let index = 0; index < window.localStorage.length; index += 1) {
+      const key = window.localStorage.key(index);
+      if (key?.startsWith(prefix)) keys.push(decodeURIComponent(key.slice(prefix.length)));
+    }
+  } catch {
+    return [];
+  }
+  return keys;
+}
+
 function sanitizeProgressMap(raw: unknown): RoadmapProgressMap {
   if (!raw || typeof raw !== "object") return {};
   const result: RoadmapProgressMap = {};
@@ -89,12 +154,14 @@ function sanitizeProgressMap(raw: unknown): RoadmapProgressMap {
       typeof candidate.updatedAt === "number" && Number.isFinite(candidate.updatedAt)
         ? candidate.updatedAt
         : 0;
-    if (status === "todo" && !note && !proofUrl) continue;
+    const diagnosis = diagnosisFieldsOf(candidate);
+    if (status === "todo" && !note && !proofUrl && diagnosis.diagnosedAt === undefined) continue;
     result[nodeId] = {
       status,
       ...(note ? { note } : {}),
       ...(proofUrl ? { proofUrl } : {}),
       updatedAt,
+      ...diagnosis,
     };
   }
   return result;
@@ -108,7 +175,15 @@ export function loadCatalogRoadmapProgress(
   try {
     const raw = window.localStorage.getItem(getStorageKey(roadmapKey, userId));
     if (!raw) return {};
-    return sanitizeProgressMap(JSON.parse(raw));
+    const stored = sanitizeProgressMap(JSON.parse(raw));
+    const progress: RoadmapProgressMap = {};
+    for (const [nodeId, entry] of Object.entries(stored)) {
+      const liveId = resolveRoadmapNodeAlias(roadmapKey, nodeId);
+      if (!liveId) continue;
+      const existing = progress[liveId];
+      if (!existing || entry.updatedAt > existing.updatedAt) progress[liveId] = entry;
+    }
+    return progress;
   } catch {
     return {};
   }
@@ -151,7 +226,13 @@ export function setCatalogTopicStatus(
   const current = loadCatalogRoadmapProgress(roadmapKey, userId);
   const existing = current[topicId];
   const next: RoadmapProgressMap = { ...current };
-  if (status === "todo" && !existing?.note && !existing?.proofUrl) {
+  const diagnosis = diagnosisFieldsOf(existing);
+  if (
+    status === "todo" &&
+    !existing?.note &&
+    !existing?.proofUrl &&
+    diagnosis.diagnosedAt === undefined
+  ) {
     delete next[topicId];
   } else {
     next[topicId] = {
@@ -159,6 +240,7 @@ export function setCatalogTopicStatus(
       ...(existing?.proofUrl ? { proofUrl: existing.proofUrl } : {}),
       status,
       updatedAt: Date.now(),
+      ...diagnosis,
     };
   }
   saveCatalogRoadmapProgress(roadmapKey, next, userId);
@@ -176,7 +258,8 @@ export function setCatalogTopicNote(
   const trimmed = note.trimEnd();
   const next: RoadmapProgressMap = { ...current };
   const status = existing?.status ?? "todo";
-  if (!trimmed && !existing?.proofUrl && status === "todo") {
+  const diagnosis = diagnosisFieldsOf(existing);
+  if (!trimmed && !existing?.proofUrl && status === "todo" && !diagnosis.diagnosedAt) {
     delete next[topicId];
   } else {
     next[topicId] = {
@@ -184,6 +267,7 @@ export function setCatalogTopicNote(
       ...(trimmed ? { note: trimmed } : {}),
       ...(existing?.proofUrl ? { proofUrl: existing.proofUrl } : {}),
       updatedAt: Date.now(),
+      ...diagnosis,
     };
   }
   saveCatalogRoadmapProgress(roadmapKey, next, userId);
@@ -201,7 +285,8 @@ export function setCatalogTopicProofUrl(
   const trimmed = proofUrl.trim().slice(0, 500);
   const next: RoadmapProgressMap = { ...current };
   const status = existing?.status ?? "todo";
-  if (!trimmed && !existing?.note && status === "todo") {
+  const diagnosis = diagnosisFieldsOf(existing);
+  if (!trimmed && !existing?.note && status === "todo" && !diagnosis.diagnosedAt) {
     delete next[topicId];
   } else {
     next[topicId] = {
@@ -209,6 +294,7 @@ export function setCatalogTopicProofUrl(
       ...(existing?.note ? { note: existing.note } : {}),
       ...(trimmed ? { proofUrl: trimmed } : {}),
       updatedAt: Date.now(),
+      ...diagnosis,
     };
   }
   saveCatalogRoadmapProgress(roadmapKey, next, userId);
@@ -243,14 +329,23 @@ export function subscribeToCatalogRoadmapProgress(
     }
   };
 
+  // Another tab wrote this roadmap (for example after its own server sync): reload from storage.
+  const handleStorageEvent = (event: Event) => {
+    if ((event as StorageEvent).key === storageKey) {
+      callback(loadCatalogRoadmapProgress(roadmapKey, userId));
+    }
+  };
+
   if (typeof window !== "undefined") {
     window.addEventListener(PROGRESS_UPDATE_EVENT, handleCustomEvent);
+    window.addEventListener("storage", handleStorageEvent);
   }
 
   return () => {
     listenersByStorageKey.get(storageKey)?.delete(callback);
     if (typeof window !== "undefined") {
       window.removeEventListener(PROGRESS_UPDATE_EVENT, handleCustomEvent);
+      window.removeEventListener("storage", handleStorageEvent);
     }
   };
 }
