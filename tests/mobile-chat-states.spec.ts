@@ -81,51 +81,83 @@ async function installChatFixtures(page: Page, withHistory = false) {
 }
 
 async function expectSurfaceInsideViewport(page: Page, width: number) {
-  const result = await page.evaluate(() => ({
-    documentWidth: document.documentElement.scrollWidth,
-    bodyWidth: document.body.scrollWidth,
-    offscreen: Array.from(
-      document.querySelectorAll("button, [role=button], [role=menuitem], input, textarea")
-    )
-      .filter((element) => {
-        const rect = element.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        return (
-          rect.width > 0 &&
-          rect.height > 0 &&
-          style.visibility !== "hidden" &&
-          (rect.left < -1 ||
+  const result = await page.evaluate(() => {
+    // A control scrolled out of view inside a scrollable menu or panel is still reachable by
+    // scrolling that container, so judge the container's box instead of the control's.
+    const reachableRect = (element: Element) => {
+      let rect = element.getBoundingClientRect();
+      for (
+        let node = element.parentElement;
+        node && node !== document.body;
+        node = node.parentElement
+      ) {
+        const { overflowX, overflowY } = getComputedStyle(node);
+        const scrolls =
+          /auto|scroll/.test(`${overflowX} ${overflowY}`) &&
+          (node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth);
+        if (!scrolls) continue;
+        const box = node.getBoundingClientRect();
+        if (
+          rect.top < box.top ||
+          rect.bottom > box.bottom ||
+          rect.left < box.left ||
+          rect.right > box.right
+        )
+          rect = box;
+      }
+      return rect;
+    };
+    return {
+      // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+      // to viewport px before comparing with the viewport width.
+      documentWidth: Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      bodyWidth: Math.round(
+        document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      offscreen: Array.from(
+        document.querySelectorAll("button, [role=button], [role=menuitem], input, textarea")
+      )
+        .filter((element) => {
+          const size = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          if (size.width <= 0 || size.height <= 0 || style.visibility === "hidden") return false;
+          const rect = reachableRect(element);
+          return (
+            rect.left < -1 ||
             rect.right > innerWidth + 1 ||
             rect.top < -1 ||
-            rect.bottom > innerHeight + 1)
-        );
-      })
-      .map((element) => ({
-        label: element.getAttribute("aria-label") || element.textContent?.trim().slice(0, 50),
-        rect: (() => {
-          const r = element.getBoundingClientRect();
-          return [r.left, r.top, r.right, r.bottom];
-        })(),
-      })),
-    undersized: Array.from(document.querySelectorAll("button, [role=button], [role=menuitem]"))
-      .filter((element) => {
-        const rect = element.getBoundingClientRect();
-        const style = getComputedStyle(element);
-        return (
-          rect.width > 0 &&
-          rect.height > 0 &&
-          style.visibility !== "hidden" &&
-          (rect.width < 44 || rect.height < 44)
-        );
-      })
-      .map((element) => ({
-        label: element.getAttribute("aria-label") || element.textContent?.trim().slice(0, 50),
-        box: (() => {
-          const r = element.getBoundingClientRect();
-          return [r.width, r.height];
-        })(),
-      })),
-  }));
+            rect.bottom > innerHeight + 1
+          );
+        })
+        .map((element) => ({
+          label: element.getAttribute("aria-label") || element.textContent?.trim().slice(0, 50),
+          rect: (() => {
+            const r = reachableRect(element);
+            return [r.left, r.top, r.right, r.bottom];
+          })(),
+        })),
+      undersized: Array.from(document.querySelectorAll("button, [role=button], [role=menuitem]"))
+        .filter((element) => {
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          return (
+            rect.width > 0 &&
+            rect.height > 0 &&
+            style.visibility !== "hidden" &&
+            (rect.width < 44 || rect.height < 44)
+          );
+        })
+        .map((element) => ({
+          label: element.getAttribute("aria-label") || element.textContent?.trim().slice(0, 50),
+          box: (() => {
+            const r = element.getBoundingClientRect();
+            return [r.width, r.height];
+          })(),
+        })),
+    };
+  });
   expect(result.documentWidth, "page must not scroll horizontally").toBeLessThanOrEqual(width);
   expect(result.bodyWidth, "body must not scroll horizontally").toBeLessThanOrEqual(width);
   expect(result.offscreen, "visible controls must remain reachable in the viewport").toEqual([]);

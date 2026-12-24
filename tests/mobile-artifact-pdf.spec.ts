@@ -129,8 +129,14 @@ async function assertDialogFits(
       right: rect.right,
       top: rect.top,
       bottom: rect.bottom,
-      pageWidth: document.documentElement.scrollWidth,
-      bodyWidth: document.body.scrollWidth,
+      // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+      // to viewport px before comparing with the viewport width.
+      pageWidth: Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      bodyWidth: Math.round(
+        document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
       viewportWidth: innerWidth,
       smallTargets: Array.from(
         element.querySelectorAll("button, a[href], input, select, textarea, [role=button]")
@@ -410,8 +416,14 @@ test.describe("artifact and document mobile states", () => {
       await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
       const metrics = await page.evaluate(() => ({
         width: innerWidth,
-        pageWidth: document.documentElement.scrollWidth,
-        bodyWidth: document.body.scrollWidth,
+        // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+        // to viewport px before comparing with the viewport width.
+        pageWidth: Math.round(
+          document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+        ),
+        bodyWidth: Math.round(
+          document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+        ),
         smallTargets: Array.from(
           document.querySelectorAll("button, a[href], input, select, textarea")
         )

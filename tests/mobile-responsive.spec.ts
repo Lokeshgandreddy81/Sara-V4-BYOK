@@ -339,8 +339,14 @@ async function inspect(
       .map((image) => image.getAttribute("src"));
     return {
       viewportWidth: innerWidth,
-      documentWidth: document.documentElement.scrollWidth,
-      bodyWidth: document.body.scrollWidth,
+      // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+      // to viewport px before comparing with the viewport width.
+      documentWidth: Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      bodyWidth: Math.round(
+        document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
       title: document.title,
       visibleTextCharacters: document.body.innerText.trim().length,
       visibleInteractiveCount: interactive.length,
@@ -418,8 +424,12 @@ test.describe("Sara mobile responsive route audit", () => {
           await page.goto(route.path, { waitUntil: "domcontentloaded" });
           if (route.path === "/image-arena")
             await page.waitForURL(/\/benchmarks(?:$|\?)/, { timeout: 15_000 });
+          // Wait for the page itself: the boot screen and textless route skeletons render
+          // before it, and the boot screen's label alone would count as content.
           await page.waitForFunction(
-            () => (document.querySelector("#root")?.textContent || "").trim().length > 0,
+            () =>
+              !document.querySelector('[data-testid="boot-loader"]') &&
+              document.body.innerText.trim().length > 0,
             null,
             { timeout: 15_000 }
           );

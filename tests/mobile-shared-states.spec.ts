@@ -75,8 +75,14 @@ async function inspectState(page: Page, width: number, name: string) {
         };
       });
     return {
-      doc: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth,
+      // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+      // to viewport px before comparing with the viewport width.
+      doc: Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      body: Math.round(
+        document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
       offscreen: targets.filter((target) => target.width > innerWidth + 1),
       smallTargets: targets.filter((target) => target.width < 44 || target.height < 44),
       inputs: Array.from(document.querySelectorAll("input,select,textarea"))

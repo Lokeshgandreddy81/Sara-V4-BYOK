@@ -178,8 +178,14 @@ async function inspectState(page: Page, label: string, viewport: (typeof viewpor
     const missingInputMetadata = Array.from(document.querySelectorAll("input"))
       .filter(visible)
       .filter((el) => !el.getAttribute("type") || !el.getAttribute("autocomplete"));
+    // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+    // to viewport px before comparing with the viewport width.
     const pageOverflow =
-      document.documentElement.scrollWidth > innerWidth || document.body.scrollWidth > innerWidth;
+      Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ) > innerWidth ||
+      Math.round(document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)) >
+        innerWidth;
     const clipped = Array.from(document.querySelectorAll("body *"))
       .filter(visible)
       .some((el) => {

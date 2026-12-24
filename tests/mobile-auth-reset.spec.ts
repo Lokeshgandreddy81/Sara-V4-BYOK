@@ -59,8 +59,14 @@ async function assertResponsiveForm(page: Page, width: number, name: string) {
     }));
     return {
       viewport: innerWidth,
-      document: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth,
+      // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+      // to viewport px before comparing with the viewport width.
+      document: Math.round(
+        document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
+      body: Math.round(
+        document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+      ),
       targets,
       inputs,
     };
