@@ -140,13 +140,10 @@ Open from the DoD:
 
 Non-blocking findings from T9:
 
-1. Two quick status changes to one node can land out of order on a multi-instance deploy, leaving
-   the server on the older one (`roadmapProgressSync.ts`, `sendNodeStatus`). Fix: send PUTs one at
-   a time per node.
+1. ~~Two quick status changes to one node can land out of order.~~ **Fixed:** a node's sends now go out one at a time, each carrying its latest change; different nodes still send in parallel.
 2. A click acknowledged while a roadmap is hydrating can briefly show the older server status
    until the next open. Fix: skip nodes acknowledged after the GET was sent.
-3. One invalid import entry (a 400) or a persistent 500 makes the import re-send its whole payload
-   on every roadmap open. Fix: validate entries client-side and treat 400 as final.
+3. ~~One invalid import entry or a persistent 500 makes the import re-send everything on every roadmap open.~~ **Fixed:** entries are validated before sending (bad ones counted as rejected); a 4xx refusal other than 401/403/408/429 closes the import with a marker; server and network failures retry once per page load.
 4. The import inserts one row per round trip; 5,000 rows on serverless Postgres could time out.
    Fix: multi-row `INSERT … VALUES` in chunks.
 5. A typed `/diagnose` (no node click) still anchors on the title search's top hit, and T5 now

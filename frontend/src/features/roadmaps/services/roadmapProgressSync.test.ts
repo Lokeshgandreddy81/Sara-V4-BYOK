@@ -6,6 +6,7 @@ import {
   importLocalRoadmapProgressOnce,
   mergeServerRoadmapProgress,
   pushRoadmapNodeStatus,
+  resetRoadmapProgressSyncStateForTests,
   type RoadmapProgressFetcher,
 } from "./roadmapProgressSync.js";
 
@@ -44,10 +45,17 @@ interface Call {
   body?: unknown;
 }
 
-/** A fake server: per-node rows, the T3 guard semantics, and a switch to go offline. */
+/**
+ * A fake server: per-node rows, the T3 guard semantics, a switch to go offline, per-PUT delays
+ * (a slow instance stamps its write later), and an override for the import's HTTP status.
+ */
 function fakeServer() {
   const rows = new Map<string, { status: string; updatedAt: number; diagnosedAt?: number }>();
   const calls: Call[] = [];
+  const putDelaysMs: number[] = [];
+  let importStatus: number | undefined;
+  let putsInFlight = 0;
+  let maxPutsInFlight = 0;
   let offline = false;
   let clock = 1_000;
   const json = (body: unknown, status = 200) =>
@@ -63,9 +71,14 @@ function fakeServer() {
     if (put && method === "PUT") {
       const [roadmapId, nodeId] = [decodeURIComponent(put[1]!), decodeURIComponent(put[2]!)];
       if (nodeId === "not-a-node") return json({ error: "Unknown roadmap node." }, 404);
-      clock += 1;
+      putsInFlight += 1;
+      maxPutsInFlight = Math.max(maxPutsInFlight, putsInFlight);
+      const delay = putDelaysMs.shift() ?? 0;
+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+      clock += 1; // The server clock stamps the write when it reaches the database.
       const { status } = body as { status: string };
       rows.set(`${roadmapId}/${nodeId}`, { status, updatedAt: clock });
+      putsInFlight -= 1;
       return json({ result: "applied", node: { nodeId, status, updatedAt: clock } });
     }
     const get = /^\/api\/chat\/roadmaps\/([^/]+)\/progress$/.exec(path);
@@ -77,6 +90,7 @@ function fakeServer() {
       return json({ roadmapId, nodes });
     }
     if (path === "/api/chat/roadmaps/progress/import") {
+      if (importStatus !== undefined) return json({ error: "refused" }, importStatus);
       const { entries } = body as { entries: Array<{ roadmapId: string; nodeId: string }> };
       let imported = 0;
       for (const entry of entries as Array<{ roadmapId: string; nodeId: string; status: string }>) {
@@ -95,6 +109,11 @@ function fakeServer() {
     rows,
     calls,
     fetcher,
+    putDelaysMs,
+    maxPutsInFlight: () => maxPutsInFlight,
+    setImportStatus: (status: number | undefined) => {
+      importStatus = status;
+    },
     setOffline: (value: boolean) => {
       offline = value;
     },
@@ -104,6 +123,7 @@ function fakeServer() {
 let storage: Map<string, string>;
 beforeEach(() => {
   storage = installMemoryStorage();
+  resetRoadmapProgressSyncStateForTests();
 });
 
 test("guests never talk to the server", async () => {
@@ -250,4 +270,103 @@ test("merge keeps a pending local status over the server's", () => {
     new Set(["git"])
   );
   assert.equal(merged["git"]?.status, "completed");
+});
+
+test("quick changes to one node reach the server in click order, even when a send is slow", async () => {
+  const server = fakeServer();
+  server.putDelaysMs.push(30, 0); // The first send lands on a slow instance.
+  const first = pushRoadmapNodeStatus("frontend", "git", "completed", "u1", server.fetcher);
+  const second = pushRoadmapNodeStatus("frontend", "git", "todo", "u1", server.fetcher);
+  await Promise.all([first, second]);
+
+  assert.equal(server.maxPutsInFlight(), 1, "one node never has two sends in flight");
+  assert.equal(server.rows.get("frontend/git")?.status, "todo", "the last click wins");
+  assert.equal(storage.has("roadmap_progress_outbox_v1:u1"), false);
+});
+
+test("changes made while a send is in flight collapse into one send of the latest", async () => {
+  const server = fakeServer();
+  server.putDelaysMs.push(20);
+  await Promise.all([
+    pushRoadmapNodeStatus("frontend", "git", "in_progress", "u1", server.fetcher),
+    pushRoadmapNodeStatus("frontend", "git", "completed", "u1", server.fetcher),
+    pushRoadmapNodeStatus("frontend", "git", "skipped", "u1", server.fetcher),
+  ]);
+  const puts = server.calls.filter((call) => call.method === "PUT");
+  assert.ok(puts.length <= 2, `expected at most 2 sends, got ${puts.length}`);
+  assert.deepEqual(puts.at(-1)?.body, {
+    status: "skipped",
+    clientUpdatedAt: (puts.at(-1)?.body as { clientUpdatedAt: number }).clientUpdatedAt,
+  });
+  assert.equal(server.rows.get("frontend/git")?.status, "skipped");
+});
+
+test("different nodes still send in parallel", async () => {
+  const server = fakeServer();
+  server.putDelaysMs.push(20, 20);
+  await Promise.all([
+    pushRoadmapNodeStatus("frontend", "git", "completed", "u1", server.fetcher),
+    pushRoadmapNodeStatus("frontend", "html", "completed", "u1", server.fetcher),
+  ]);
+  assert.equal(server.maxPutsInFlight(), 2);
+});
+
+test("an import the server refuses as invalid is closed, not resent", async () => {
+  const server = fakeServer();
+  storage.set(
+    "roadmap_node_progress_v1:u1:frontend",
+    JSON.stringify({
+      git: { status: "completed", updatedAt: 100 },
+      html: { status: "completed", updatedAt: 100 },
+    })
+  );
+  server.setImportStatus(400);
+  const result = await importLocalRoadmapProgressOnce("u1", server.fetcher);
+  assert.deepEqual(result, { imported: 0, skipped: 0, rejected: 2, localOnlyRoadmaps: 0 });
+  const marker = JSON.parse(storage.get("roadmap_progress_import_v1:u1") ?? "{}") as Record<
+    string,
+    unknown
+  >;
+  assert.equal(marker["refusedByServer"], true);
+
+  resetRoadmapProgressSyncStateForTests(); // Even after a reload it stays closed.
+  assert.equal(await importLocalRoadmapProgressOnce("u1", server.fetcher), null);
+  assert.equal(server.calls.length, 1);
+});
+
+test("a server error is retried once per page load, not on every roadmap open", async () => {
+  const server = fakeServer();
+  storage.set(
+    "roadmap_node_progress_v1:u1:frontend",
+    JSON.stringify({ git: { status: "completed", updatedAt: 100 } })
+  );
+  server.setImportStatus(500);
+  assert.equal(await importLocalRoadmapProgressOnce("u1", server.fetcher), null);
+  assert.equal(await importLocalRoadmapProgressOnce("u1", server.fetcher), null);
+  assert.equal(server.calls.length, 1, "no resend in the same page load");
+  assert.equal(storage.has("roadmap_progress_import_v1:u1"), false);
+
+  resetRoadmapProgressSyncStateForTests(); // The next page load tries again and succeeds.
+  server.setImportStatus(undefined);
+  const result = await importLocalRoadmapProgressOnce("u1", server.fetcher);
+  assert.equal(result?.imported, 1);
+  assert.equal(server.calls.length, 2);
+});
+
+test("a corrupt local entry is dropped and counted; the rest still import", async () => {
+  const server = fakeServer();
+  storage.set(
+    "roadmap_node_progress_v1:u1:frontend",
+    JSON.stringify({
+      git: { status: "completed", updatedAt: 100 },
+      ["x".repeat(400)]: { status: "completed", updatedAt: 100 },
+    })
+  );
+  const result = await importLocalRoadmapProgressOnce("u1", server.fetcher);
+  assert.deepEqual(result, { imported: 1, skipped: 0, rejected: 1, localOnlyRoadmaps: 0 });
+  const sent = server.calls[0]?.body as { entries: Array<{ nodeId: string }> };
+  assert.deepEqual(
+    sent.entries.map((entry) => entry.nodeId),
+    ["git"]
+  );
 });

@@ -7,16 +7,20 @@
  *   the roadmap next hydrates.
  * - Hydration flushes that roadmap's outbox, runs the one-time import, then merges server status
  *   (and the server-only /diagnose record) into the local copy. Notes and proof links stay local.
+ * - Writes to one node go out one at a time, and each send carries that node's latest change, so
+ *   the server sees a node's changes in click order even across server instances.
  * - The one-time import uploads only this signed-in user's catalog roadmaps. Chapter-PDF roadmaps
- *   and guest ("anonymous") progress are never sent; chapter roadmaps are only counted (I5).
+ *   and guest ("anonymous") progress are never sent; chapter roadmaps are only counted (I5). A
+ *   rejected request is final; a server or network failure is retried once per page load.
  * Guests are untouched: every entry point returns early without a user id.
  */
-import type {
-  ImportRoadmapProgressRequest,
-  ImportRoadmapProgressResponse,
-  RoadmapNodeProgress,
-  RoadmapProgressResponse,
-  SetRoadmapNodeStatusResponse,
+import {
+  ImportRoadmapProgressRequestSchema,
+  type ImportRoadmapProgressRequest,
+  type ImportRoadmapProgressResponse,
+  type RoadmapNodeProgress,
+  type RoadmapProgressResponse,
+  type SetRoadmapNodeStatusResponse,
 } from "@charan-interiors/contracts";
 import { ROADMAP_CATALOG } from "../data/roadmapCatalog";
 import {
@@ -43,6 +47,20 @@ const OUTBOX_KEY_PREFIX = "roadmap_progress_outbox_v1:";
 const IMPORT_MARKER_PREFIX = "roadmap_progress_import_v1:";
 const IMPORT_BATCH_SIZE = 5_000;
 const CATALOG_ROADMAP_IDS = new Set(ROADMAP_CATALOG.map((entry) => entry.id));
+const ImportEntrySchema = ImportRoadmapProgressRequestSchema.shape.entries.element;
+
+type SendOutcome = "applied" | "stale" | "rejected" | "retry";
+
+/** Per-node send chains: a node's next PUT starts only after its previous one has finished. */
+const nodeSendChains = new Map<string, Promise<SendOutcome>>();
+/** Users whose import was already tried in this page load, so a failing import is not resent on every roadmap open. */
+const importAttemptedThisPageLoad = new Set<string>();
+
+/** Clears the page-load state above. Tests only. */
+export function resetRoadmapProgressSyncStateForTests(): void {
+  nodeSendChains.clear();
+  importAttemptedThisPageLoad.clear();
+}
 
 interface OutboxEntry {
   status: RoadmapTopicStatus;
@@ -155,7 +173,7 @@ async function sendNodeStatus(
   entry: OutboxEntry,
   userId: string,
   fetcher: RoadmapProgressFetcher
-): Promise<"applied" | "stale" | "rejected" | "retry"> {
+): Promise<SendOutcome> {
   let response: Response;
   try {
     response = await fetcher(
@@ -190,6 +208,34 @@ async function sendNodeStatus(
   }
 }
 
+/**
+ * Sends this node's latest queued change once any earlier send for the node has finished. When
+ * the turn comes and the outbox has nothing for the node, a previous send already delivered the
+ * newest change.
+ */
+function sendLatestNodeStatus(
+  roadmapKey: string,
+  nodeId: string,
+  userId: string,
+  fetcher: RoadmapProgressFetcher
+): Promise<SendOutcome> {
+  const chainKey = `${userId}\n${outboxEntryKey(roadmapKey, nodeId)}`;
+  const previous = nodeSendChains.get(chainKey) ?? Promise.resolve<SendOutcome>("applied");
+  const next = previous
+    .catch(() => "retry" as const)
+    .then(() => {
+      const latest = readOutbox(userId)[outboxEntryKey(roadmapKey, nodeId)];
+      return latest
+        ? sendNodeStatus(roadmapKey, nodeId, latest, userId, fetcher)
+        : ("applied" as const);
+    });
+  nodeSendChains.set(chainKey, next);
+  void next.finally(() => {
+    if (nodeSendChains.get(chainKey) === next) nodeSendChains.delete(chainKey);
+  });
+  return next;
+}
+
 /** Queues one learner status change for the server and tries to send it now. */
 export async function pushRoadmapNodeStatus(
   roadmapKey: string,
@@ -205,7 +251,7 @@ export async function pushRoadmapNodeStatus(
   updateOutbox(userId, (outbox) => {
     outbox[outboxEntryKey(roadmapKey, nodeId)] = entry;
   });
-  return sendNodeStatus(roadmapKey, nodeId, entry, userId, fetcher);
+  return sendLatestNodeStatus(roadmapKey, nodeId, userId, fetcher);
 }
 
 async function flushOutbox(
@@ -214,17 +260,21 @@ async function flushOutbox(
   fetcher: RoadmapProgressFetcher
 ): Promise<void> {
   const prefix = `${roadmapKey}\n`;
-  for (const [key, entry] of Object.entries(readOutbox(userId))) {
+  for (const key of Object.keys(readOutbox(userId))) {
     if (!key.startsWith(prefix)) continue;
-    const outcome = await sendNodeStatus(
+    const outcome = await sendLatestNodeStatus(
       roadmapKey,
       key.slice(prefix.length),
-      entry,
       userId,
       fetcher
     );
     if (outcome === "retry") return; // Offline: keep the rest queued.
   }
+}
+
+/** A 4xx that resending cannot fix (bad or oversized payload), unlike auth, timeout or rate limits. */
+function isFinalImportRefusal(status: number): boolean {
+  return status >= 400 && status < 500 && ![401, 403, 408, 429].includes(status);
 }
 
 /** Uploads this browser's saved catalog progress once per user. Server rows always win. */
@@ -235,10 +285,12 @@ export async function importLocalRoadmapProgressOnce(
   const store = storage();
   if (!userId || !store) return null;
   const markerKey = `${IMPORT_MARKER_PREFIX}${encodeURIComponent(userId)}`;
-  if (store.getItem(markerKey)) return null;
+  if (store.getItem(markerKey) || importAttemptedThisPageLoad.has(userId)) return null;
+  importAttemptedThisPageLoad.add(userId);
 
   const entries: ImportRoadmapProgressRequest["entries"] = [];
   let localOnlyRoadmaps = 0;
+  let invalidLocally = 0;
   for (const roadmapKey of listStoredRoadmapKeys(userId)) {
     if (!isServerSyncedRoadmap(roadmapKey)) {
       localOnlyRoadmaps += 1;
@@ -247,21 +299,25 @@ export async function importLocalRoadmapProgressOnce(
     for (const [nodeId, entry] of Object.entries(loadCatalogRoadmapProgress(roadmapKey, userId))) {
       const liveId = resolveRoadmapNodeAlias(roadmapKey, nodeId);
       if (!liveId || !isServerSyncedNode(liveId) || entry.status === "todo") continue;
-      entries.push({
+      // A corrupt local entry must not sink the whole import: drop it here, count it as rejected.
+      const parsed = ImportEntrySchema.safeParse({
         roadmapId: roadmapKey,
         nodeId: liveId,
         status: entry.status,
         ...(entry.updatedAt > 0 ? { clientUpdatedAt: Math.floor(entry.updatedAt) } : {}),
       });
+      if (parsed.success) entries.push(parsed.data);
+      else invalidLocally += 1;
     }
   }
 
   const result: RoadmapProgressImportResult = {
     imported: 0,
     skipped: 0,
-    rejected: 0,
+    rejected: invalidLocally,
     localOnlyRoadmaps,
   };
+  let refusedByServer = false;
   if (entries.length > 0 || localOnlyRoadmaps > 0) {
     for (let start = 0; start === 0 || start < entries.length; start += IMPORT_BATCH_SIZE) {
       const body: ImportRoadmapProgressRequest = {
@@ -280,9 +336,15 @@ export async function importLocalRoadmapProgressOnce(
           userId
         );
       } catch {
-        return null; // Try again next time; the import is idempotent on the server.
+        return null; // Network failure: try again on the next page load (idempotent on the server).
       }
-      if (!response.ok) return null;
+      if (isFinalImportRefusal(response.status)) {
+        // Resending the same entries can never succeed: count them and close the import.
+        result.rejected += body.entries.length;
+        refusedByServer = true;
+        continue;
+      }
+      if (!response.ok) return null; // Server or auth failure: try again on the next page load.
       const counts = (await response.json()) as ImportRoadmapProgressResponse;
       result.imported += counts.imported;
       result.skipped += counts.skipped;
@@ -291,7 +353,10 @@ export async function importLocalRoadmapProgressOnce(
   }
 
   try {
-    store.setItem(markerKey, JSON.stringify({ ...result, at: Date.now() }));
+    store.setItem(
+      markerKey,
+      JSON.stringify({ ...result, ...(refusedByServer ? { refusedByServer } : {}), at: Date.now() })
+    );
   } catch {
     // Without the marker the next import is a server-side no-op, so nothing is lost.
   }
