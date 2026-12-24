@@ -149,6 +149,5 @@ Non-blocking findings from T9:
 7. The model-written diagnosis gap is fed back into the tutor context (clipped, brackets
    stripped, own session only). Acceptable under F17.
 8. The Postgres path has no automated test; add one when CI has Postgres.
-9. Hydration saves on every open (merged `todo` entries differ from the sanitized copy), and the
-   per-turn block costs one cache miss on the next turn's history.
+9. ~~Hydration saved on every open.~~ **Fixed:** the merge treats a bare `todo` as no entry, as the store does, and saving happens only on a real change, so an in-sync open writes nothing and wakes no other tab. Still open: the per-turn `<roadmap_context>` block costs one cache miss on the next turn's history.
 10. Repo-wide `format:check` fails on 91 older files.

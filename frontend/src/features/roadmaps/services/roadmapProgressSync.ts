@@ -153,7 +153,7 @@ export function mergeServerRoadmapProgress(
   for (const node of serverNodes) {
     const existing = local[node.nodeId];
     const status = pending.has(node.nodeId) && existing ? existing.status : node.status;
-    merged[node.nodeId] = {
+    const entry = {
       status,
       ...(existing?.note ? { note: existing.note } : {}),
       ...(existing?.proofUrl ? { proofUrl: existing.proofUrl } : {}),
@@ -162,8 +162,32 @@ export function mergeServerRoadmapProgress(
       ...(node.diagnosisGap ? { diagnosisGap: node.diagnosisGap } : {}),
       ...(node.diagnosisNextStep ? { diagnosisNextStep: node.diagnosisNextStep } : {}),
     };
+    // A bare `todo` (no note, link or diagnosis) means "no entry", exactly as the store saves it.
+    const isBareTodo =
+      entry.status === "todo" && !entry.note && !entry.proofUrl && entry.diagnosedAt === undefined;
+    if (isBareTodo) delete merged[node.nodeId];
+    else merged[node.nodeId] = entry;
   }
   return merged;
+}
+
+/** Same nodes with the same fields and values, whatever order the keys were written in. */
+function sameRoadmapProgress(a: RoadmapProgressMap, b: RoadmapProgressMap): boolean {
+  const canonical = (map: RoadmapProgressMap) =>
+    JSON.stringify(
+      Object.keys(map)
+        .sort()
+        .map((nodeId) => {
+          const entry = map[nodeId] as unknown as Record<string, unknown>;
+          return [
+            nodeId,
+            Object.keys(entry)
+              .sort()
+              .map((field) => [field, entry[field]]),
+          ];
+        })
+    );
+  return canonical(a) === canonical(b);
 }
 
 function applyServerNode(roadmapKey: string, userId: string, node: RoadmapNodeProgress): void {
@@ -414,7 +438,8 @@ export async function hydrateRoadmapProgress(
     }
   }
   const merged = mergeServerRoadmapProgress(local, body.nodes ?? [], keepLocal);
-  if (JSON.stringify(merged) !== JSON.stringify(local)) {
+  // Saving notifies this tab's listeners and every other open tab, so only save a real change.
+  if (!sameRoadmapProgress(merged, local)) {
     saveCatalogRoadmapProgress(roadmapKey, merged, userId);
   }
   return true;

@@ -409,3 +409,31 @@ test("changes made before the load started still take the server's copy", async 
   assert.equal(await hydrateRoadmapProgress("frontend", "u1", server.fetcher), true);
   assert.equal(loadCatalogRoadmapProgress("frontend", "u1")["git"]?.status, "skipped");
 });
+
+test("opening a roadmap that is already in sync saves nothing", async () => {
+  const server = fakeServer();
+  storage.set("roadmap_progress_import_v1:u1", "{}");
+  server.rows.set("frontend/git", { status: "todo", updatedAt: 500 }); // A reset from another device.
+  server.rows.set("frontend/html", { status: "completed", updatedAt: 600 });
+  server.rows.set("frontend/css", { status: "todo", updatedAt: 700, diagnosedAt: 650 });
+
+  assert.equal(await hydrateRoadmapProgress("frontend", "u1", server.fetcher), true);
+  const progressKey = "roadmap_node_progress_v1:u1:frontend";
+  const afterFirstOpen = storage.get(progressKey);
+  assert.ok(afterFirstOpen, "the first open stores the server's progress");
+
+  let writes = 0;
+  const setItem = window.localStorage.setItem.bind(window.localStorage);
+  window.localStorage.setItem = (key: string, value: string) => {
+    if (key === progressKey) writes += 1;
+    setItem(key, value);
+  };
+  assert.equal(await hydrateRoadmapProgress("frontend", "u1", server.fetcher), true);
+  assert.equal(await hydrateRoadmapProgress("frontend", "u1", server.fetcher), true);
+  assert.equal(writes, 0, "nothing changed, so nothing is saved or broadcast to other tabs");
+  assert.equal(storage.get(progressKey), afterFirstOpen);
+
+  const progress = loadCatalogRoadmapProgress("frontend", "u1");
+  assert.equal(progress["git"], undefined, "a bare todo is the same as no entry");
+  assert.equal(progress["css"]?.diagnosedAt, 650, "a todo with a diagnosis is kept");
+});
