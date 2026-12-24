@@ -145,8 +145,7 @@ Non-blocking findings from T9:
 3. ~~One invalid import entry or a persistent 500 makes the import re-send everything on every roadmap open.~~ **Fixed:** entries are validated before sending (bad ones counted as rejected); a 4xx refusal other than 401/403/408/429 closes the import with a marker; server and network failures retry once per page load.
 4. ~~The import inserted one row per round trip, so 5,000 rows on serverless Postgres could time out.~~ **Fixed:** rows go in as multi-row INSERTs of 150 (34 statements for 5,000) in one transaction, so a failure leaves nothing half-imported. A worst-case 5,000-entry body (about 2.8 MB) fits the 4 MB JSON limit.
 5. ~~A typed `/diagnose` saved its record on the title search's top hit, possibly another roadmap's node.~~ **Fixed:** the session marks an anchor as confirmed only for a clicked node or a lookup by exact ids, and only a confirmed anchor's verdict is saved on the map.
-6. `roadmapContext.ts` reads only the live node id, so a row saved under a renamed id shows as
-   "not started"; GET keeps only the newest row whole. No effect while the alias map is empty.
+6. ~~`roadmapContext.ts` read only the live node id, and GET kept only the newest row whole.~~ **Fixed:** both read through `roadmapProgressView.ts`, which folds rows under old ids into the live node: status from the newest write, the /diagnose record from the newest diagnosis.
 7. The model-written diagnosis gap is fed back into the tutor context (clipped, brackets
    stripped, own session only). Acceptable under F17.
 8. The Postgres path has no automated test; add one when CI has Postgres.

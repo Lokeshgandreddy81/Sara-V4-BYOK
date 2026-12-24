@@ -76,6 +76,7 @@ import {
   isValidChapterThreadDocumentId,
 } from "../repositories/chapterChatThreadRepository.js";
 import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
+import { loadLiveRoadmapProgress } from "../application/roadmapProgressView.js";
 import { hasCatalogRoadmap, resolveCatalogNodeId } from "../application/knowledgeGroundingTools.js";
 import { isValidApiKey } from "../../../platform/config/index.js";
 import {
@@ -2435,16 +2436,8 @@ export async function handleGetRoadmapProgress(req: Request, res: Response): Pro
     res.status(404).json({ error: "Unknown roadmap.", requestId: req.id });
     return;
   }
-  const byNode = new Map<string, RoadmapNodeProgress>();
-  for (const row of await roadmapNodeProgressRepo.list(userId, roadmapId)) {
-    const liveId = resolveCatalogNodeId(roadmapId, row.nodeId);
-    if (!liveId) continue;
-    const existing = byNode.get(liveId);
-    if (!existing || row.updatedAt > existing.updatedAt) {
-      byNode.set(liveId, { ...row, nodeId: liveId });
-    }
-  }
-  res.json({ roadmapId, nodes: [...byNode.values()] });
+  const nodes = await loadLiveRoadmapProgress(roadmapNodeProgressRepo, userId, roadmapId);
+  res.json({ roadmapId, nodes });
 }
 
 /** PUT /chat/roadmaps/:roadmapId/nodes/:nodeId — status only (C3); stale writes change nothing. */

@@ -11,6 +11,7 @@
 import type { RoadmapNodeProgress } from "@charan-interiors/contracts";
 import { RoadmapNodeProgressRepository } from "../repositories/roadmapNodeProgressRepository.js";
 import { resolveCatalogRoadmapAnchor } from "./diagnoseSession.js";
+import { loadLiveNodeProgress } from "./roadmapProgressView.js";
 
 const STATUS_LABELS: Record<RoadmapNodeProgress["status"], string> = {
   todo: "not started",
@@ -47,7 +48,8 @@ export async function buildRoadmapContextBlock(
   let progress: RoadmapNodeProgress | null = null;
   if (userId) {
     try {
-      progress = await repo.get(userId, anchor.roadmapId, anchor.nodeId);
+      // Includes rows saved under the node's old ids, so a rename never reads as "not started".
+      progress = await loadLiveNodeProgress(repo, userId, anchor.roadmapId, anchor.nodeId);
     } catch {
       progress = null; // Context is a nicety; a database hiccup must not fail the turn.
     }
