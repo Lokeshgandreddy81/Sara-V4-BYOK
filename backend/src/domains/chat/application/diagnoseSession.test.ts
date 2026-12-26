@@ -9,15 +9,14 @@ import {
   buildDiagnoseHandoffText,
   executeDiagnoseRoadmapLookup,
   extractRoadmapAnchor,
+  getDiagnoseLoopToolDefinitions,
   recordDiagnoseVerdictOnNode,
 } from "./diagnoseSession.js";
 import { executeLookupRoadmapNode } from "./knowledgeGroundingTools.js";
 import {
   parseReadinessCheckIntent,
   parseTeachingPracticeSlashCommand,
-  releaseUnavailableTeachingPracticeTurn,
   resolveTeachingPracticeTurn,
-  teachingPracticeUnavailableReason,
 } from "./slashCommands.js";
 import {
   TeachingPracticeSessionStore,
@@ -139,53 +138,6 @@ describe("/diagnose parsing", () => {
     });
     assert.equal(followUp.active, false);
     assert.equal(followUp.state.mode, "default");
-
-    // An explicit /diagnose still enters, so the learner is told why it cannot run; the turn
-    // then releases the mode it entered, and the next message is plain chat again.
-    const explicit = resolveTeachingPracticeTurn({
-      conversationId: "ephemeral",
-      latestUserMessage: "/diagnose Kubernetes",
-      toolsAvailable: false,
-      store,
-    });
-    assert.equal(explicit.activeAgent, "diagnoser");
-    releaseUnavailableTeachingPracticeTurn(explicit, "ephemeral", store);
-    const afterRelease = resolveTeachingPracticeTurn({
-      conversationId: "ephemeral",
-      latestUserMessage: "What is a closure in JS?",
-      toolsAvailable: false,
-      store,
-    });
-    assert.equal(afterRelease.active, false);
-    assert.equal(afterRelease.state.mode, "default");
-  });
-
-  it("keeps a mode that was already active when a turn cannot run it", () => {
-    const store = new TeachingPracticeSessionStore();
-    store.enterTeachingMode(CONV, "Rust");
-    const turn = resolveTeachingPracticeTurn({
-      conversationId: CONV,
-      latestUserMessage: "lifetimes next please",
-      requestedMode: "teaching",
-      toolsAvailable: false,
-      store,
-    });
-    assert.equal(turn.active, true);
-    releaseUnavailableTeachingPracticeTurn(turn, CONV, store);
-    assert.equal(store.getOrCreate(CONV).mode, "teaching");
-    assert.equal(store.getOrCreate(CONV).topic, "Rust");
-  });
-
-  it("names Diagnose when the request cannot run tools", () => {
-    assert.match(
-      teachingPracticeUnavailableReason({
-        mode: "diagnose",
-        hasConversation: true,
-        hasApiKey: false,
-        modelSupportsTools: true,
-      }) ?? "",
-      /^Diagnose mode needs your own API key/
-    );
   });
 });
 
@@ -196,11 +148,12 @@ describe("/diagnose turn and tool gating", () => {
     assert.equal(turn.active, true);
     assert.equal(turn.activeAgent, "diagnoser");
     assert.deepEqual(
-      turn.tools.map((tool) => tool.name),
+      getDiagnoseLoopToolDefinitions().map((tool) => tool.name),
       ["lookup_roadmap_node", "probe", "recall", "diagnose_verdict"]
     );
-    assert.match(turn.systemPrompt ?? "", /call `lookup_roadmap_node`/);
-    assert.match(turn.systemPrompt ?? "", /`diagnose_verdict`/);
+    const systemPrompt = composeTeachingPracticePrompt("diagnoser");
+    assert.match(systemPrompt, /call `lookup_roadmap_node`/);
+    assert.match(systemPrompt, /`diagnose_verdict`/);
     assert.deepEqual(turn.metadata?.diagnostic, { asked: 0, answered: 0, maxQuestions: 3 });
     assert.equal(TeachingPracticeMetadataSchema.safeParse(turn.metadata).success, true);
   });

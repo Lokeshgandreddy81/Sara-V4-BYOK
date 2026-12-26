@@ -14,11 +14,7 @@ import { createDoomLoopGuard } from "./doomLoopGuard.js";
 import { EvidenceLedger } from "./evidenceLedger.js";
 import { runProviderToolLoop } from "./providerToolLoop.js";
 import { createSwarmToolSession, SWARM_TOOL_SESSION_LIMITS } from "./swarmToolSession.js";
-import type {
-  SwarmToolTurnAdapter,
-  SwarmToolTurnParams,
-  SwarmToolTurnResult,
-} from "./swarmToolTurnAdapter.js";
+import type { SwarmToolTurnAdapter, SwarmToolTurnResult } from "./swarmToolTurnAdapter.js";
 import type { SwarmToolDefinition } from "./swarmWorkspaceTools.js";
 import { SPILL_DIR_NAME } from "./toolOutputSpill.js";
 import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
@@ -229,7 +225,7 @@ test("streaming tool turn dispatches tool_call_ready concurrently before stream 
   assert.equal(result.streamedDelta, true);
   assert.equal(result.finalText, "Final answer.");
   assert.equal(result.finalText.includes("Checking files..."), false);
-  assert.deepEqual(streamedDeltas, ["Checking ", "files...", "Final ", "answer."]);
+  assert.deepEqual(streamedDeltas, ["Checking ", "files...", "\n\nFinal ", "answer."]);
   assert.deepEqual(result.usage, {
     inputTokens: 240,
     outputTokens: 35,
@@ -360,83 +356,87 @@ test("permissionCoordinator enforces deny and ask suspension, and doomLoopGuard 
   }
 });
 
-test("workspaceDir spills oversized tool outputs and prunes stale tool results on older turns", async () => {
+/** A run that reads `files` one per step, then answers; returns what each request held. */
+async function readFilesOneByOne(params: {
+  files: string[];
+  contextBudgetTokens?: number;
+  workspaceDir?: string;
+}) {
+  const requests: string[][] = [];
+  const adapter: SwarmToolTurnAdapter = {
+    providerId: "anthropic",
+    modelUsed: "claude-sonnet-5-5",
+    async runToolTurn({ messages }) {
+      requests.push(
+        messages.flatMap(({ content }) =>
+          Array.isArray(content)
+            ? content
+                .filter((block) => block["type"] === "tool_result")
+                .map((block) => String(block["content"]))
+            : []
+        )
+      );
+      const next = requests.length - 1;
+      return next < params.files.length
+        ? makeTurnResult({
+            stopReason: "tool_use",
+            toolCalls: [{ id: `c${next}`, name: "read_file", input: { path: `f${next}.ts` } }],
+          })
+        : makeTurnResult({ text: "Read them all." });
+    },
+  };
+  const result = await runProviderToolLoop({
+    adapter,
+    messages: [{ role: "user", content: "Read the files" }],
+    systemInstruction: "Read.",
+    conversationId: "conv-memory",
+    tools: DUMMY_TOOLS,
+    ...(params.contextBudgetTokens ? { contextBudgetTokens: params.contextBudgetTokens } : {}),
+    ...(params.workspaceDir ? { workspaceDir: params.workspaceDir } : {}),
+    executeCustomTool: async (_name, input) => ({
+      content: params.files[Number(String(input["path"]).match(/\d+/)?.[0])]!,
+    }),
+  });
+  return { requests, result };
+}
+
+test("a run keeps every result it has read while there is room", async () => {
+  const files = Array.from({ length: 12 }, (_, index) => `file ${index} `.repeat(500));
+  const { requests } = await readFilesOneByOne({ files });
+  assert.deepEqual(requests.at(-1), files);
+});
+
+test("a run short of room clears its oldest results once, and keeps the newest", async () => {
+  const files = Array.from({ length: 12 }, (_, index) => `file ${index} `.repeat(500));
+  const { requests } = await readFilesOneByOne({ files, contextBudgetTokens: 10_000 });
+
+  const cleared = requests.map(
+    (results) => results.filter((text) => /^\[Pruned/.test(text)).length
+  );
+  const clearings = cleared.filter((count, step) => step > 0 && count > cleared[step - 1]!).length;
+  assert.equal(cleared[5], 0, "nothing is cleared before the budget is used up");
+  assert.ok(clearings >= 1 && clearings <= 2, `cleared in few batches, not each step: ${cleared}`);
+  for (const [step, results] of requests.entries()) {
+    assert.deepEqual(results.slice(-3), files.slice(Math.max(0, step - 3), step), "newest kept");
+  }
+  assert.match(requests.at(-1)![0]!, /call the tool again if you need it/);
+});
+
+test("a result too long to send is saved, and the model gets its beginning and end", async () => {
   const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "provider-loop-spill-"));
-  const seenTurnMessages: Array<SwarmToolTurnParams["messages"]> = [];
-  let turnIndex = 0;
-
   try {
-    const hugeOutput = Array.from(
-      { length: 220 },
-      (_, i) => `LINE_${i + 1}: ${"x".repeat(40)}`
-    ).join("\n");
-    const mediumOutput = "M".repeat(1_200);
-
-    const adapter: SwarmToolTurnAdapter = {
-      providerId: "anthropic",
-      modelUsed: "claude-sonnet-5-5",
-      async runToolTurn(params) {
-        seenTurnMessages.push(structuredClone(params.messages));
-        turnIndex += 1;
-        if (turnIndex === 1) {
-          return makeTurnResult({
-            stopReason: "tool_use",
-            toolCalls: [{ id: "t1", name: "read_file", input: { path: "huge.log" } }],
-          });
-        }
-        if (turnIndex === 2) {
-          return makeTurnResult({
-            stopReason: "tool_use",
-            toolCalls: [{ id: "t2", name: "read_file", input: { path: "medium.log" } }],
-          });
-        }
-        if (turnIndex === 3) {
-          return makeTurnResult({
-            stopReason: "tool_use",
-            toolCalls: [{ id: "t3", name: "read_file", input: { path: "recent.log" } }],
-          });
-        }
-        return makeTurnResult({ text: "Pruned and spilled cleanly." });
-      },
-    };
-
-    const result = await runProviderToolLoop({
-      adapter,
-      messages: [{ role: "user", content: "Inspect logs" }],
-      systemInstruction: "Inspect.",
-      conversationId: "conv-spill-prune",
-      tools: DUMMY_TOOLS,
+    const long = Array.from({ length: 4_000 }, (_, i) => `LINE_${i + 1}: ${"x".repeat(40)}`);
+    const { requests } = await readFilesOneByOne({
+      files: [long.join("\n"), "short"],
       workspaceDir,
-      pruneKeepRecentTurns: 2,
-      executeCustomTool: async (_name, input) => {
-        if (input["path"] === "huge.log") return { content: hugeOutput };
-        if (input["path"] === "medium.log") return { content: mediumOutput };
-        return { content: "short recent output" };
-      },
     });
-
-    assert.equal(result.finalText, "Pruned and spilled cleanly.");
-    // Turn 1 output spilled to .sara-tool-outputs/
-    const firstTraceOutput = result.toolTraces[0]?.output ?? "";
-    assert.match(firstTraceOutput, /saved to "\.sara-tool-outputs\//);
-    const match = firstTraceOutput.match(/\.sara-tool-outputs\/[a-zA-Z0-9._-]+/);
-    assert.ok(match, "expected relative spill path in trace output");
-    const saved = await fs.readFile(path.join(workspaceDir, match[0]), "utf8");
-    assert.equal(saved, hugeOutput);
-    const dirEntries = await fs.readdir(path.join(workspaceDir, SPILL_DIR_NAME));
-    assert.equal(dirEntries.length, 1);
-
-    // By turn 4 (after 3 assistant turns), turn 1's >900-char spilled preview is pruned with receipt
-    const turn4Messages = seenTurnMessages[3]!;
-    const turn1ToolResultMsg = turn4Messages[2]!;
-    const turn1ToolResultBlock = (turn1ToolResultMsg.content as Array<Record<string, unknown>>)[0]!;
-    assert.match(String(turn1ToolResultBlock["content"]), /^\[Pruned tool output:/);
-    assert.match(String(turn1ToolResultBlock["content"]), /saved: \.sara-tool-outputs\//);
-
-    // Turn 2 & Turn 3 (within keepRecentTurns: 2) remain unpruned!
-    const turn2ToolResultMsg = turn4Messages[4]!;
-    const turn2ToolResultBlock = (turn2ToolResultMsg.content as Array<Record<string, unknown>>)[0]!;
-    assert.equal(turn2ToolResultBlock["content"], mediumOutput);
+    const [sent, short] = requests.at(-1)!;
+    assert.ok(sent!.includes("LINE_1:") && sent!.includes("LINE_4000:"));
+    assert.ok(sent!.length < long.join("\n").length / 2);
+    assert.equal(short, "short");
+    const saved = sent!.match(/\.sara-tool-outputs\/[a-zA-Z0-9._-]+/)?.[0];
+    assert.ok(saved, "the model is told where the whole result is");
+    assert.equal(await fs.readFile(path.join(workspaceDir, saved), "utf8"), long.join("\n"));
   } finally {
     await fs.rm(workspaceDir, { recursive: true, force: true });
   }
@@ -633,7 +633,7 @@ test("swarmToolSession supports custom budgetLimits (>3 steps), transient retry,
   };
 
   const session = createSwarmToolSession({ adapter, tools: [readTool] });
-  const hugeExtraOutput = Array.from({ length: 180 }, (_, idx) => `NOTE_${idx + 1}`).join("\n");
+  const hugeExtraOutput = "a note on the board\n".repeat(SWARM_TOOL_SESSION_LIMITS.maxOutputChars);
 
   try {
     const result = await session.run({
@@ -927,7 +927,7 @@ test("runProviderToolLoop never fabricates Task completed on incomplete empty po
   assert.equal(zeroToolEmptyResult.finalText, "");
 });
 
-test("tool slots: a queued call never narrates as executing, and an approval wait frees its slot", async () => {
+test("tool slots: a queued call never shows as running, and an approval wait frees its slot", async () => {
   let turnIndex = 0;
   const adapter: SwarmToolTurnAdapter = {
     providerId: "openai",
@@ -961,7 +961,6 @@ test("tool slots: a queued call never narrates as executing, and an approval wai
     conversationId: "conv-slots",
     tools: DUMMY_TOOLS,
     maxConcurrentTools: 1,
-    onActivity: (summary) => timeline.push(`activity:${summary}`),
     onToolEvent: (event) => toolEvents.push(event),
     executeCustomTool: async (name, _input, _signal, context) => {
       timeline.push(`start:${name}`);
@@ -983,11 +982,8 @@ test("tool slots: a queued call never narrates as executing, and an approval wai
   assert.equal(result.finalText, "Both done.");
   // read_file queues as soon as Write takes the only slot, and runs only once Write steps out.
   assert.deepEqual(timeline, [
-    "activity:Queued read_file",
-    "activity:Executing Write",
     "start:Write",
     "approval:waiting",
-    "activity:Executing read_file",
     "start:read_file",
     "end:read_file",
     "end:Write",

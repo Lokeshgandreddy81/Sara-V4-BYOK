@@ -80,6 +80,31 @@ export function pickChatModeMetadata(message: ChatModeMetadata): ChatModeMetadat
   return parseChatModeMetadata(message as Record<string, unknown>);
 }
 
+/** What an answer without text is about, as when Sara only asks a question. */
+function cardText(message: ChatModeMetadata): string {
+  const { teachingPractice: lesson, coding, debug, sql, teachback, flashcards } = message;
+  return (
+    lesson?.openQuestion?.question ??
+    lesson?.activeProblem?.statement ??
+    lesson?.lastConcludedProblem?.verdict ??
+    (lesson?.plan && ["Learning plan", lesson.topic].filter(Boolean).join(": ")) ??
+    (coding ?? debug ?? sql)?.challenge?.title ??
+    teachback?.session?.topic ??
+    flashcards?.deck?.title ??
+    ""
+  );
+}
+
+/** The text to save an answer with; a saved message needs one, also if it is only a card. */
+export function textToSave(message: ChatMessage): string {
+  return message.content.trim() ? message.content : cardText(message);
+}
+
+/** The text above the card of an answer, which must not say the same as the card. */
+export function textBesideCard(message: ChatMessage): string {
+  return message.content === cardText(message) ? "" : message.content;
+}
+
 export type StickyChatMode =
   | "teaching"
   | "practice"

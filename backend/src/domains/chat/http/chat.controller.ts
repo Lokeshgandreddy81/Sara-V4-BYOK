@@ -1,12 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import { activeProviderPiiVault } from "../../../platform/privacy/providerPiiBoundary.js";
-import {
-  defaultSpendCircuitBreaker,
-  estimateStepCostPaise,
-  isBetaSwarmEnabled,
-} from "../../../platform/billing/spendCircuitBreaker.js";
-import { SwarmSpendCapExceededError } from "../application/swarmProductionGuard.js";
 import { getPrivacyLedger } from "../../../platform/privacy/privacyLedgerRepository.js";
 import type {
   ApplySubagentPatchRequest,
@@ -21,18 +15,7 @@ import type {
   ChatSwarmState,
   CommentSubagentPatchRequest,
   CreateTeamPresetRequest,
-  CodingChallengeRevealRequest,
-  CodingChallengeSubmitRequest,
-  DebugLabRevealRequest,
-  DebugLabSubmitRequest,
-  SqlLabRevealRequest,
-  SqlLabSubmitRequest,
-  FlashcardBatchSaveRequest,
   FlashcardDraftRequest,
-  FlashcardRateRequest,
-  FlashcardRevealRequest,
-  FlashcardUpdateRequest,
-  FlashcardDueQueueItem,
   PromptGenieRequest,
   RejectSubagentPatchRequest,
   SelectiveRerunRequest,
@@ -63,12 +46,12 @@ import {
   processChatStream,
   verifyConversationSubagentPatch,
 } from "../application/chat.service.js";
+import { describeSearch, loadTurnFiles } from "../application/turnFiles.js";
 import { extractTurnSources } from "../application/turnSources.js";
 import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import {
   answerChapterQuestion,
   enrichChapterRequestWithHybridRag,
-  enrichMainChatWithHybridRag,
 } from "../application/chapterChat.service.js";
 import {
   ChapterChatThreadRepository,
@@ -104,7 +87,10 @@ import {
 import { SKILLS } from "../application/skillRegistry.js";
 import { actionableProviderError, classifyProviderFailure } from "../providers/providerErrors.js";
 import { deleteUserUploads, downloadUserImage } from "../../../platform/storage/supabaseStorage.js";
-import { ConversationRepository } from "../../conversations/repositories/conversationRepository.js";
+import {
+  attachedFilesOf,
+  ConversationRepository,
+} from "../../conversations/repositories/conversationRepository.js";
 import { ChatPreferencesRepository } from "../repositories/chatPreferencesRepository.js";
 import {
   MEMORY_CATEGORIES,
@@ -186,41 +172,7 @@ import {
   type SubagentRunTranscriptMessage,
 } from "../repositories/subagentRunRepository.js";
 import { TeamPresetRepository } from "../repositories/teamPresetRepository.js";
-import {
-  loadTeachingPracticeState,
-  saveTeachingPracticeState,
-} from "../application/teachingPracticePersistence.js";
-import {
-  listFlashcardsSnapshotsForUser,
-  loadFlashcardsState,
-  saveFlashcardsState,
-} from "../application/flashcardsPersistence.js";
-import {
-  draftFlashcardsFromSource,
-  resolveDocumentDeckConversationId,
-} from "../application/flashcardsDraftService.js";
-import {
-  loadCodingChallengeState,
-  saveCodingChallengeState,
-} from "../application/codingChallengePersistence.js";
-import {
-  codingChallengeStore,
-  executeCodingChallengeTool,
-} from "../application/codingChallengesTools.js";
-import {
-  debugLabStore,
-  executeDebugLabTool,
-  loadDebugLabState,
-  saveDebugLabState,
-} from "../application/debugLabTools.js";
-import { sqlLabStore, executeSqlLabTool } from "../application/sqlLabTools.js";
-import { flashcardsStore, toLearnerFlashcard } from "../application/flashcardsStore.js";
-import { isDue, previewIntervals } from "../application/flashcardsScheduler.js";
-import {
-  computeConceptMasterySummary,
-  forecastRetentionCurve,
-  planExamReadiness,
-} from "../application/fsrsMasteryEngine.js";
+import { draftFlashcardsFromSource } from "../application/flashcardsDraftService.js";
 import {
   computeSelectiveRerunPlan,
   executeSelectiveRerun,
@@ -411,8 +363,27 @@ async function resolveTeamPresetForRequest(
   return { ok: true, teamPreset, teamMemberRoutes: resolved.routes };
 }
 
+/** The question as numbers, for finding text with the same meaning. Uses the user's own key. */
+async function embedQueryForUser(userId: string, query: string) {
+  return (await embedTextsForUser(userId, [query]))?.vectors[0] ?? null;
+}
+
 function publicProviderError(message: string): string {
   return actionableProviderError(message);
+}
+
+const TEAMWORK_TURNED_OFF = {
+  code: "BETA_SWARM_DISABLED",
+  error:
+    "Teamwork is turned off on this server. Choose another mode, then send your message again.",
+};
+
+/** Teamwork is on, unless whoever runs the server set `BETA_SWARM_ENABLED=false`. */
+function isTeamworkTurnedOff(): boolean {
+  return (
+    process.env["NODE_ENV"] === "production" &&
+    process.env["BETA_SWARM_ENABLED"]?.trim().toLowerCase() === "false"
+  );
 }
 
 async function resolveStoredChatImages(
@@ -429,42 +400,33 @@ async function resolveStoredChatImages(
   const conversation = conversationId
     ? await new ConversationRepository().get(userId, conversationId)
     : null;
-  const referencedPaths = new Set(
-    (conversation?.messages ?? []).flatMap((message) => {
-      const attachments = message.metadata["attachments"];
-      if (!Array.isArray(attachments)) return [];
-      return attachments.flatMap((attachment) =>
-        attachment &&
-        typeof attachment === "object" &&
-        "storagePath" in attachment &&
-        typeof attachment.storagePath === "string"
-          ? [attachment.storagePath]
-          : []
-      );
-    })
-  );
-  const isPersisted = storagePaths.every((path) => referencedPaths.has(path));
-  let cleaned = false;
-  const cleanup = () => {
-    if (cleaned) return;
-    cleaned = true;
-    void deleteUserUploads(userId, storagePaths);
-  };
-  if (!isPersisted) {
+  const saved = attachedFilesOf(conversation?.messages ?? []).storagePaths;
+  const unsaved = storagePaths.filter((path) => !saved.has(path));
+  if (unsaved.length > 0) {
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      void deleteUserUploads(userId, unsaved);
+    };
     res.once("finish", cleanup);
     res.once("close", cleanup);
   }
-  return {
-    ...payload,
-    images: await Promise.all(
-      images.map(async (image) => {
-        if (!image.storagePath) return image;
-        const bytes = await downloadUserImage(userId, image.storagePath, image.mimeType);
-        const { storagePath: _storagePath, ...inlineImage } = image;
-        return { ...inlineImage, base64Data: bytes.toString("base64") };
-      })
-    ),
-  };
+  const loaded = await Promise.all(
+    images.map(async (image) => {
+      if (!image.storagePath) return [image];
+      const { storagePath, ...inlineImage } = image;
+      try {
+        const bytes = await downloadUserImage(userId, storagePath, image.mimeType);
+        return [{ ...inlineImage, base64Data: bytes.toString("base64") }];
+      } catch (error) {
+        // A photo from earlier in the chat may be deleted by now. The question doesn't need it.
+        if (image.isEarlier) return [];
+        throw error;
+      }
+    })
+  );
+  return { ...payload, images: loaded.flat() };
 }
 
 async function resolveStoredChapterImages(
@@ -548,41 +510,8 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       baseUrl: credential.baseUrl,
     });
     if (!teamResolution.ok) return;
-    if (
-      payload.swarmMode === "swarm" &&
-      process.env["NODE_ENV"] === "production" &&
-      !isBetaSwarmEnabled()
-    ) {
-      res.status(403).json({
-        code: "BETA_SWARM_DISABLED",
-        error: "Multi-agent Swarm is disabled in production (BETA_SWARM_ENABLED=false).",
-        requestId: req.id,
-      });
-      return;
-    }
-    const totalChars = Array.isArray(payload.messages)
-      ? payload.messages.reduce(
-          (sum, msg) => sum + (typeof msg.content === "string" ? msg.content.length : 0),
-          0
-        )
-      : 0;
-    const estimatedPaise = estimateStepCostPaise({
-      inputTokens: Math.max(100, Math.ceil(totalChars / 4)),
-      outputTokens: 1000,
-      inputUsdPerMillion: 3,
-      outputUsdPerMillion: 15,
-    });
-    const reservation = await defaultSpendCircuitBreaker.checkAndReservePersistent({
-      userId: identity.userId,
-      estimatedPaise,
-    });
-    if (!reservation.allowed) {
-      res.status(402).json({
-        code: "SPEND_CAP_EXCEEDED",
-        reason: reservation.reason,
-        error: "Request blocked by INR spend circuit breaker.",
-        requestId: req.id,
-      });
+    if (payload.swarmMode === "swarm" && isTeamworkTurnedOff()) {
+      res.status(403).json({ ...TEAMWORK_TURNED_OFF, requestId: req.id });
       return;
     }
     const [crossProviderFallbacks, connectorTools] = await Promise.all([
@@ -595,24 +524,16 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       payload.conversationId
     );
 
-    await loadTeachingPracticeState(identity.userId, payload.conversationId);
-    await loadFlashcardsState(identity.userId, payload.conversationId);
-    await loadCodingChallengeState(identity.userId, payload.conversationId);
-    await loadDebugLabState(identity.userId, payload.conversationId);
-    if (payload.chatMode === "side" && payload.sideParentConversationId) {
-      // Read only: the side thread never saves the lesson's state.
-      await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
-    }
-    if (identity.userId && payload.context?.documentId) {
-      payload = await enrichMainChatWithHybridRag(identity.userId, payload, {
-        embedQuery: async (query: string) =>
-          (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
-      });
-    }
+    const files = await loadTurnFiles({
+      payload,
+      userId: req.principal?.uid,
+      embedQuery: (query) => embedQueryForUser(identity.userId, query),
+    });
     const result = await processChat(payload, {
       injectedApiKey: credential.apiKey,
       injectedBaseUrl: credential.baseUrl,
       ...connectorTools,
+      files,
       ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
       ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
       ...(teamResolution.teamMemberRoutes?.length
@@ -623,8 +544,7 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       orgId: identity.orgId,
       ...(identity.userId
         ? {
-            embedQuery: async (query: string) =>
-              (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+            embedQuery: (query: string) => embedQueryForUser(identity.userId, query),
           }
         : {}),
       ...(payload.conversationId
@@ -638,14 +558,10 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
       ...(priorSwarmContext.digest ? { priorSwarmDigest: priorSwarmContext.digest } : {}),
       ...(priorSwarmContext.threads.length ? { priorSwarmThreads: priorSwarmContext.threads } : {}),
     });
-    await saveTeachingPracticeState(identity.userId, payload.conversationId);
-    await saveFlashcardsState(identity.userId, payload.conversationId);
-    await saveCodingChallengeState(identity.userId, payload.conversationId);
-    await saveDebugLabState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted || res.writableEnded) return;
     const sources = extractTurnSources({
       content: result.content,
-      payload,
+      files,
       swarmState: result.swarmState,
     });
     res.json({
@@ -689,9 +605,6 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
     res.status(status).json({
       error: errorText,
       ...(credentialUnavailable ? { code: "PROVIDER_CREDENTIAL_UNAVAILABLE" } : {}),
-      ...(error instanceof SwarmSpendCapExceededError
-        ? { code: error.code, reason: error.reason }
-        : {}),
       requestId: req.id,
     });
   }
@@ -699,10 +612,15 @@ export async function handleChat(req: Request, res: Response, _next: NextFunctio
 
 interface SseBackpressureState {
   queue: string[];
+  queuedChars: number;
   waitingDrain: boolean;
 }
 
-export const MAX_SSE_PENDING_CHUNKS = 512;
+/**
+ * How far a slow client may fall behind before it is dropped. Counted by size, not by event:
+ * tokens arrive in tiny events, so a count would drop a phone after a short network pause.
+ */
+export const MAX_SSE_PENDING_CHARS = 4_000_000;
 /**
  * Liveness frame for a run that is still being produced in this process. Unlike the `: ping`
  * comment (which only keeps proxies and sockets open), it is a real SSE event, so it feeds the
@@ -716,27 +634,26 @@ export const MAX_SSE_DRAIN_WAIT_MS = 10_000;
 
 const sseBackpressureStates = new WeakMap<Response, SseBackpressureState>();
 
+function clearSseQueue(state: SseBackpressureState): void {
+  state.queue.length = 0;
+  state.queuedChars = 0;
+}
+
 function flushSseQueue(res: Response, state: SseBackpressureState): void {
   state.waitingDrain = false;
-  while (state.queue.length > 0) {
-    if (res.destroyed || res.writableEnded) {
-      state.queue.length = 0;
-      return;
-    }
-    const nextChunk = state.queue.shift()!;
-    try {
-      const canContinue = res.write(nextChunk);
-      if (!canContinue) {
-        state.waitingDrain = true;
-        if (typeof res.once === "function") {
-          res.once("drain", () => flushSseQueue(res, state));
-        }
-        return;
+  if (state.queue.length === 0) return;
+  const pending = state.queue.join("");
+  clearSseQueue(state);
+  if (res.destroyed || res.writableEnded) return;
+  try {
+    if (!res.write(pending)) {
+      state.waitingDrain = true;
+      if (typeof res.once === "function") {
+        res.once("drain", () => flushSseQueue(res, state));
       }
-    } catch {
-      state.queue.length = 0;
-      return;
     }
+  } catch {
+    // Ignore EPIPE / reset errors when the peer closes mid-write.
   }
 }
 
@@ -755,10 +672,10 @@ export function safeWriteSse(res: Response, chunk: string): void {
   if (state?.waitingDrain) {
     // Keepalives are redundant while the socket buffer is already saturated.
     if (chunk === ": ping\n\n" || chunk === SSE_HEARTBEAT_FRAME) return;
-    if (state.queue.length >= MAX_SSE_PENDING_CHUNKS) {
+    if (state.queuedChars + chunk.length > MAX_SSE_PENDING_CHARS) {
       // Half-open or severely stalled client: drop the dead socket cleanly so the
       // decoupled run can finish in the background without leaking memory.
-      state.queue.length = 0;
+      clearSseQueue(state);
       state.waitingDrain = false;
       if (typeof res.destroy === "function") {
         res.destroy();
@@ -766,17 +683,18 @@ export function safeWriteSse(res: Response, chunk: string): void {
       return;
     }
     state.queue.push(chunk);
+    state.queuedChars += chunk.length;
     return;
   }
   try {
     const canContinue = res.write(chunk);
     if (!canContinue) {
       if (!state) {
-        state = { queue: [], waitingDrain: true };
+        state = { queue: [], queuedChars: 0, waitingDrain: true };
         sseBackpressureStates.set(res, state);
         if (typeof res.once === "function") {
           res.once("close", () => {
-            state!.queue.length = 0;
+            clearSseQueue(state!);
             state!.waitingDrain = false;
           });
         }
@@ -828,7 +746,7 @@ export function endSseResponse(
         drainTimer = setTimeout(() => {
           if (settled) return;
           cleanup();
-          state.queue.length = 0;
+          clearSseQueue(state);
           state.waitingDrain = false;
           if (!res.destroyed && !res.writableEnded) {
             if (typeof res.destroy === "function") {
@@ -1017,46 +935,10 @@ export async function handleChatStream(
     return;
   }
 
-  if (
-    payload.swarmMode === "swarm" &&
-    process.env["NODE_ENV"] === "production" &&
-    !isBetaSwarmEnabled()
-  ) {
+  if (payload.swarmMode === "swarm" && isTeamworkTurnedOff()) {
     cleanupEarlyDisconnectListeners();
     activeRun?.unregister();
-    res.status(403).json({
-      code: "BETA_SWARM_DISABLED",
-      error: "Multi-agent Swarm is disabled in production (BETA_SWARM_ENABLED=false).",
-      requestId: req.id,
-    });
-    return;
-  }
-
-  const totalChars = Array.isArray(payload.messages)
-    ? payload.messages.reduce(
-        (sum, msg) => sum + (typeof msg.content === "string" ? msg.content.length : 0),
-        0
-      )
-    : 0;
-  const estimatedPaise = estimateStepCostPaise({
-    inputTokens: Math.max(100, Math.ceil(totalChars / 4)),
-    outputTokens: 1000,
-    inputUsdPerMillion: 3,
-    outputUsdPerMillion: 15,
-  });
-  const reservation = await defaultSpendCircuitBreaker.checkAndReservePersistent({
-    userId: identity.userId,
-    estimatedPaise,
-  });
-  if (!reservation.allowed) {
-    cleanupEarlyDisconnectListeners();
-    activeRun?.unregister();
-    res.status(402).json({
-      code: "SPEND_CAP_EXCEEDED",
-      reason: reservation.reason,
-      error: "Request blocked by INR spend circuit breaker.",
-      requestId: req.id,
-    });
+    res.status(403).json({ ...TEAMWORK_TURNED_OFF, requestId: req.id });
     return;
   }
 
@@ -1121,6 +1003,8 @@ export async function handleChatStream(
   let lastRecordedSeq = 0;
   let pendingTokenDelta = "";
   let tokenFlushScheduled = false;
+  /** Lets the browser place each step where it happened in the answer. */
+  let sentTextLength = 0;
 
   const writeSseEvent = (event: string, data: unknown) => {
     const seq = replayStream ? replayStream.record(event, data) : (fallbackEventSeq += 1);
@@ -1170,6 +1054,12 @@ export async function handleChatStream(
     writeSseEvent(event, piiVault ? piiVault.detokenizeDeep(data) : data);
   };
 
+  /** Tells anyone else watching this run, such as a second tab, that it is over. */
+  const finishCancelled = () => {
+    sendEvent("error", { error: "This response was stopped.", code: "RUN_CANCELLED" });
+    decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
+  };
+
   try {
     const toolTraces = runAgenticWorkspaceTools(payload);
     sendEvent("step", {
@@ -1182,18 +1072,18 @@ export async function handleChatStream(
     const serverOverheadMs = upstreamStartTime - startTime;
     const progressTaskTitles = new Map<string, string>();
 
-    await loadTeachingPracticeState(identity.userId, payload.conversationId);
-    await loadFlashcardsState(identity.userId, payload.conversationId);
-    await loadCodingChallengeState(identity.userId, payload.conversationId);
-    await loadDebugLabState(identity.userId, payload.conversationId);
-    if (payload.chatMode === "side" && payload.sideParentConversationId) {
-      // Read only: the side thread never saves the lesson's state.
-      await loadTeachingPracticeState(identity.userId, payload.sideParentConversationId);
-    }
-    if (identity.userId && payload.context?.documentId) {
-      payload = await enrichMainChatWithHybridRag(identity.userId, payload, {
-        embedQuery: async (query: string) =>
-          (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+    const files = await loadTurnFiles({
+      payload,
+      userId: req.principal?.uid,
+      embedQuery: (query) => embedQueryForUser(identity.userId, query),
+    });
+    const search = describeSearch(files);
+    if (search) {
+      sendEvent("progress", {
+        type: "activity",
+        ...search,
+        textOffset: 0,
+        startedAtMs: Date.now() - startTime,
       });
     }
     const piiDetokenizer = piiVault?.createStreamingDetokenizer() ?? null;
@@ -1203,6 +1093,7 @@ export async function handleChatStream(
         injectedApiKey: credential.apiKey,
         injectedBaseUrl: credential.baseUrl,
         ...connectorTools,
+        files,
         ...(crossProviderFallbacks.length > 0 ? { crossProviderFallbacks } : {}),
         ...(teamResolution.teamPreset ? { teamPreset: teamResolution.teamPreset } : {}),
         ...(teamResolution.teamMemberRoutes?.length
@@ -1215,8 +1106,7 @@ export async function handleChatStream(
         orgId: identity.orgId,
         ...(identity.userId
           ? {
-              embedQuery: async (query: string) =>
-                (await embedTextsForUser(identity.userId, [query]))?.vectors[0] ?? null,
+              embedQuery: (query: string) => embedQueryForUser(identity.userId, query),
             }
           : {}),
         runId: clientRunId ?? undefined,
@@ -1234,8 +1124,16 @@ export async function handleChatStream(
         ...(priorSwarmContext.threads.length
           ? { priorSwarmThreads: priorSwarmContext.threads }
           : {}),
-        ...(activeRun ? { consumeSteeringNotes: activeRun.consumeSteeringNotes } : {}),
+        steering: activeRun?.steering,
         onProgress: (progress) => {
+          if (progress.type === "activity") {
+            sendEvent("progress", {
+              ...progress,
+              textOffset: sentTextLength,
+              startedAtMs: Date.now() - startTime,
+            });
+            return;
+          }
           if (progress.type === "plan") {
             progress.tasks.forEach((task) => progressTaskTitles.set(task.id, task.title));
           }
@@ -1246,8 +1144,7 @@ export async function handleChatStream(
             progress.type === "swarm_agent_update" ||
             progress.type === "swarm_tool_update" ||
             progress.type === "swarm_message" ||
-            progress.type === "swarm_phase" ||
-            progress.type === "activity"
+            progress.type === "swarm_phase"
           ) {
             sendEvent("progress", progress);
             return;
@@ -1267,7 +1164,6 @@ export async function handleChatStream(
       },
       (delta) => {
         if (!emittedAnyDelta) {
-          activeRun?.markFinalStreaming();
           const firstTokenTime = Date.now();
           const upstreamTimeToFirstTokenMs = firstTokenTime - upstreamStartTime;
           const totalTimeToFirstTokenMs = firstTokenTime - startTime;
@@ -1285,16 +1181,13 @@ export async function handleChatStream(
         }
         const cleanDelta = piiDetokenizer ? piiDetokenizer.push(delta) : delta;
         if (cleanDelta) sendEvent("token", { delta: cleanDelta });
+        sentTextLength += cleanDelta.length;
         emittedAnyDelta = true;
       }
     );
 
-    await saveTeachingPracticeState(identity.userId, payload.conversationId);
-    await saveFlashcardsState(identity.userId, payload.conversationId);
-    await saveCodingChallengeState(identity.userId, payload.conversationId);
-    await saveDebugLabState(identity.userId, payload.conversationId);
     if (abortController.signal.aborted) {
-      decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
+      finishCancelled();
       return;
     }
 
@@ -1304,7 +1197,7 @@ export async function handleChatStream(
 
     const sources = extractTurnSources({
       content: finalContent,
-      payload,
+      files,
       swarmState: result.swarmState,
     });
     sendEvent("done", {
@@ -1334,7 +1227,7 @@ export async function handleChatStream(
     decoupledRun?.markTerminal("completed", { lastEventSeq: lastRecordedSeq });
   } catch (error: unknown) {
     if (abortController.signal.aborted) {
-      decoupledRun?.markTerminal("cancelled", { lastEventSeq: lastRecordedSeq });
+      finishCancelled();
       return;
     }
     const elapsedMs = Date.now() - startTime;
@@ -1349,14 +1242,12 @@ export async function handleChatStream(
     });
     const publicError = timeoutSignal.aborted
       ? "This model took too long to respond. Try again or choose another model."
-      : error instanceof SwarmSpendCapExceededError
-        ? error.message
+      : error instanceof AppError
+        ? // Sara's own words, for example about the budget that the user set.
+          redactSecretsString(message)
         : publicProviderError(message);
     sendEvent("error", {
       error: publicError,
-      ...(error instanceof SwarmSpendCapExceededError
-        ? { code: error.code, reason: error.reason }
-        : {}),
       partial: emittedAnyDelta,
       requestId: req.id,
       provider: providerForModelRequest(payload),
@@ -1474,12 +1365,20 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
   const lastEventId =
     Number.isSafeInteger(parsedLastEventId) && parsedLastEventId >= 0 ? parsedLastEventId : 0;
 
-  const writeBufferedEvent = (event: { id: number; event: string; data: unknown }) => {
-    safeWriteSse(
-      res,
-      `id: ${event.id}\nevent: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`
-    );
-  };
+  // A restart leaves the log of a run nobody is producing any more. Attaching to it would only
+  // ever send pings, so report it gone and let the client ask for its resume plan.
+  const checkpoint = getBackgroundRunCheckpoint({
+    runId,
+    ownerId: identity.userId,
+    ...(steerToken ? { steerToken } : {}),
+  });
+  if (checkpoint.status === "ok" && checkpoint.checkpoint.status === "interrupted") {
+    res.status(404).json({ ok: false, status: "interrupted" });
+    return;
+  }
+
+  const toSseFrame = (event: { id: number; event: string; data: unknown }) =>
+    `id: ${event.id}\nevent: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`;
 
   const pingRef: { timer?: ReturnType<typeof setInterval> } = {};
   const outcome = subscribeChatStreamReplay({
@@ -1495,7 +1394,7 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
         endSseResponse(res);
         return;
       }
-      writeBufferedEvent(event);
+      safeWriteSse(res, toSseFrame(event));
     },
   });
 
@@ -1510,11 +1409,8 @@ export async function handleResumeChatStream(req: Request, res: Response): Promi
 
   const unsubscribe = outcome.unsubscribe;
   configureSseResponse(res);
-  safeWriteSse(res, ": open\n\n");
-
-  for (const buffered of outcome.replayed) {
-    writeBufferedEvent(buffered);
-  }
+  // One write: event by event, a long replay would itself look like a client falling behind.
+  safeWriteSse(res, `: open\n\n${outcome.replayed.map(toSseFrame).join("")}`);
 
   if (outcome.finished) {
     endSseResponse(res);
@@ -1592,7 +1488,7 @@ export async function handleSteerActiveRun(req: Request, res: Response): Promise
     res.status(404).json({ ok: false, status: outcome });
     return;
   }
-  if (outcome === "already_streaming_final") {
+  if (outcome === "too_many_waiting") {
     res.status(409).json({ ok: false, status: outcome });
     return;
   }
@@ -3698,81 +3594,6 @@ export async function handleSelectiveRerunTeam(req: Request, res: Response): Pro
   }
 }
 
-/** Reveals the back of a single owned flashcard after explicit learner action. */
-export async function handleRevealFlashcard(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const cardId = req.params["cardId"]?.trim() ?? "";
-  if (!isSafeRouteId(cardId)) {
-    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as FlashcardRevealRequest;
-  await loadFlashcardsState(identity.userId, body.conversationId);
-  const card = flashcardsStore.getCard(cardId);
-  if (!card) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  const deck = flashcardsStore.getDeck(card.deckId);
-  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  res.status(200).json({
-    cardId: card.id,
-    back: card.back,
-  });
-}
-
-/** Records an FSRS rating for an owned flashcard and returns the next learner-safe due card. */
-export async function handleRateFlashcard(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const cardId = req.params["cardId"]?.trim() ?? "";
-  if (!isSafeRouteId(cardId)) {
-    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as FlashcardRateRequest;
-  await loadFlashcardsState(identity.userId, body.conversationId);
-  const card = flashcardsStore.getCard(cardId);
-  if (!card) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  const deck = flashcardsStore.getDeck(card.deckId);
-  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  const now = Date.now();
-  const review = flashcardsStore.recordReview({
-    cardId: card.id,
-    rating: body.rating,
-    ...(body.requestId ? { requestId: body.requestId } : {}),
-    now,
-  });
-  await saveFlashcardsState(identity.userId, body.conversationId);
-  const stats = flashcardsStore.getDeckStats(deck.id, now);
-  const dueQueue = flashcardsStore.getDueQueue({ deckIds: [deck.id] }, now);
-  const nextDueCard = dueQueue.dueCards[0];
-  res.status(200).json({
-    card: toLearnerFlashcard(review.card),
-    reviewLog: review.reviewLog,
-    deduplicated: review.deduplicated,
-    stats,
-    ...(nextDueCard
-      ? {
-          nextDueCard: toLearnerFlashcard(nextDueCard),
-          intervalPreviews: previewIntervals(
-            nextDueCard.schedule,
-            now,
-            flashcardsStore.getSettings()
-          ),
-        }
-      : {}),
-  });
-}
-
 /** Drafts up to 5 atomic, source-grounded flashcards using the user's BYOK model without writing to DB. */
 export async function handleDraftFlashcards(req: Request, res: Response): Promise<void> {
   const body = req.body as FlashcardDraftRequest;
@@ -3813,424 +3634,6 @@ export async function handleDraftFlashcards(req: Request, res: Response): Promis
       requestId: req.id,
     });
   }
-}
-
-/** Saves 1–5 human-curated flashcards directly into a document-scoped deck (`doc:<documentHash>`). */
-export async function handleSaveFlashcardBatch(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const body = req.body as FlashcardBatchSaveRequest;
-  const conversationId = resolveDocumentDeckConversationId(body.documentHash);
-  await loadFlashcardsState(identity.userId, conversationId);
-
-  const now = Date.now();
-  const deck =
-    flashcardsStore.findDeckByConversation(conversationId, identity.userId) ??
-    flashcardsStore.createDeck(
-      {
-        ownerId: identity.userId,
-        conversationId,
-        title: body.deckTitle,
-        ...(body.topic ? { topic: body.topic } : {}),
-      },
-      now
-    );
-
-  const saved = flashcardsStore.upsertCards(
-    deck.id,
-    body.cards.map((card) => ({
-      front: card.front,
-      back: card.back,
-      ...(card.hint ? { hint: card.hint } : {}),
-      ...(card.tags?.length ? { tags: card.tags } : {}),
-      ...(card.propositionName ? { propositionName: card.propositionName } : {}),
-      sourceDocumentHash: card.sourceDocumentHash || body.documentHash,
-      ...(card.sourcePageNumber !== undefined ? { sourcePageNumber: card.sourcePageNumber } : {}),
-      ...(card.sourceExcerpt ? { sourceExcerpt: card.sourceExcerpt } : {}),
-    })),
-    now
-  );
-  await saveFlashcardsState(identity.userId, conversationId);
-  const refreshedDeck = flashcardsStore.getDeck(deck.id) ?? deck;
-  const stats = flashcardsStore.getDeckStats(deck.id, now);
-  res.status(201).json({
-    conversationId,
-    deck: refreshedDeck,
-    savedCards: saved.map(toLearnerFlashcard),
-    stats,
-  });
-}
-
-/** Updates editable fields or archive state on an owned flashcard while preserving its FSRS schedule. */
-export async function handleUpdateFlashcard(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const cardId = req.params["cardId"]?.trim() ?? "";
-  if (!isSafeRouteId(cardId)) {
-    res.status(400).json({ error: "Invalid cardId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as FlashcardUpdateRequest;
-  await loadFlashcardsState(identity.userId, body.conversationId);
-  const card = flashcardsStore.getCard(cardId);
-  if (!card) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  const deck = flashcardsStore.getDeck(card.deckId);
-  if (!deck || deck.ownerId !== identity.userId || deck.conversationId !== body.conversationId) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  const now = Date.now();
-  const updated = flashcardsStore.updateCard(
-    card.id,
-    {
-      ...(body.front !== undefined ? { front: body.front } : {}),
-      ...(body.back !== undefined ? { back: body.back } : {}),
-      ...(body.hint !== undefined ? { hint: body.hint } : {}),
-      ...(body.archived !== undefined ? { archived: body.archived } : {}),
-    },
-    now
-  );
-  if (!updated) {
-    res.status(404).json({ error: "Flashcard not found.", requestId: req.id });
-    return;
-  }
-  await saveFlashcardsState(identity.userId, body.conversationId);
-  const stats = flashcardsStore.getDeckStats(deck.id, now);
-  res.status(200).json({
-    card: toLearnerFlashcard(updated),
-    stats,
-  });
-}
-
-/** Returns the authenticated user's cross-thread/cross-book FSRS-6 due queue directly from DB snapshots. */
-export async function handleGetFlashcardsDue(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const snapshots = await listFlashcardsSnapshotsForUser(identity.userId);
-  const now = Date.now();
-  let totalCards = 0;
-  let nextDue: number | null = null;
-  const dueItems: FlashcardDueQueueItem[] = [];
-
-  for (const snapshot of snapshots) {
-    const deckById = new Map(snapshot.decks.map((deck) => [deck.id, deck]));
-    for (const card of Object.values(snapshot.cards)) {
-      if (card.archived) continue;
-      const deck = deckById.get(card.deckId);
-      if (!deck || deck.ownerId !== identity.userId) continue;
-      totalCards += 1;
-      if (isDue(card.schedule, now, snapshot.settings.dayStart)) {
-        dueItems.push({
-          conversationId: snapshot.conversationId,
-          deckId: deck.id,
-          deckTitle: deck.title,
-          card: toLearnerFlashcard(card),
-          intervalPreviews: previewIntervals(card.schedule, now, snapshot.settings),
-        });
-      } else if (nextDue === null || card.schedule.due < nextDue) {
-        nextDue = card.schedule.due;
-      }
-    }
-  }
-
-  dueItems.sort((a, b) => a.card.schedule.due - b.card.schedule.due);
-  res.status(200).json({
-    totalDue: dueItems.length,
-    totalCards,
-    dueCards: dueItems.slice(0, 50),
-    nextDue,
-  });
-}
-
-/** Returns stateful FSRS-6 concept mastery decay, 14-day forecast, and optional exam-readiness plan. */
-export async function handleGetFlashcardsMastery(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const conversationId =
-    typeof req.query["conversationId"] === "string" ? req.query["conversationId"].trim() : "";
-  const deckId = typeof req.query["deckId"] === "string" ? req.query["deckId"].trim() : "";
-  const rawExamDate = typeof req.query["examDate"] === "string" ? req.query["examDate"].trim() : "";
-  const rawTargetRetention =
-    typeof req.query["targetRetention"] === "string" ? Number(req.query["targetRetention"]) : 0.9;
-  const rawHorizonDays =
-    typeof req.query["horizonDays"] === "string" ? Number(req.query["horizonDays"]) : 14;
-
-  let cards;
-  if (conversationId) {
-    await loadFlashcardsState(identity.userId, conversationId);
-    const decks = flashcardsStore.listDecks({
-      ownerId: identity.userId,
-      conversationId,
-    });
-    const filteredDecks = deckId ? decks.filter((d) => d.id === deckId) : decks;
-    cards = filteredDecks.flatMap((deck) =>
-      flashcardsStore.listCardsByDeck(deck.id, { includeArchived: false })
-    );
-  } else {
-    const snapshots = await listFlashcardsSnapshotsForUser(identity.userId);
-    cards = snapshots.flatMap((snapshot) => {
-      const allowedDeckIds = new Set(
-        snapshot.decks
-          .filter((d) => d.ownerId === identity.userId && (!deckId || d.id === deckId))
-          .map((d) => d.id)
-      );
-      return Object.values(snapshot.cards).filter(
-        (card) => !card.archived && allowedDeckIds.has(card.deckId)
-      );
-    });
-  }
-
-  const now = Date.now();
-  const horizonDays = Number.isFinite(rawHorizonDays)
-    ? Math.max(1, Math.min(60, Math.floor(rawHorizonDays)))
-    : 14;
-  const targetRetention = Number.isFinite(rawTargetRetention)
-    ? Math.max(0.5, Math.min(0.99, rawTargetRetention))
-    : 0.9;
-
-  const concepts = computeConceptMasterySummary(cards, now);
-  const forecast = forecastRetentionCurve(cards, { nowMs: now, horizonDays });
-
-  let examReadiness;
-  if (rawExamDate) {
-    const numeric = Number(rawExamDate);
-    const examDateMs =
-      Number.isFinite(numeric) && numeric > 1_000_000_000_000 ? numeric : Date.parse(rawExamDate);
-    if (Number.isFinite(examDateMs) && examDateMs > now) {
-      examReadiness = planExamReadiness({
-        cards,
-        examDateMs,
-        nowMs: now,
-        targetRetention,
-      });
-    }
-  }
-
-  res.status(200).json({
-    totalCards: cards.length,
-    concepts,
-    forecast,
-    ...(examReadiness ? { examReadiness } : {}),
-  });
-}
-
-/** Grades a learner code submission for an owned coding challenge. */
-export async function handleSubmitCodingChallenge(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as CodingChallengeSubmitRequest;
-  await loadCodingChallengeState(identity.userId, body.conversationId);
-  const record = codingChallengeStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
-    return;
-  }
-  const result = await executeCodingChallengeTool(
-    "grade_coding_submission",
-    {
-      challengeId,
-      code: body.code,
-      ...(body.thinking !== undefined ? { thinking: body.thinking } : {}),
-      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
-    },
-    {
-      conversationId: body.conversationId,
-      ownerId: identity.userId,
-    }
-  );
-  if (result.isError || !result.grade) {
-    res.status(400).json({ error: result.content, requestId: req.id });
-    return;
-  }
-  await saveCodingChallengeState(identity.userId, body.conversationId);
-  const challenge = codingChallengeStore.getSanitizedChallenge(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
-    return;
-  }
-  res.status(200).json({ grade: result.grade, challenge });
-}
-
-/** Reveals the reference solution and hidden test cases for an owned coding challenge. */
-export async function handleRevealCodingSolution(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as CodingChallengeRevealRequest;
-  await loadCodingChallengeState(identity.userId, body.conversationId);
-  const record = codingChallengeStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
-    return;
-  }
-  const challenge = codingChallengeStore.revealSolution(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "Coding challenge not found.", requestId: req.id });
-    return;
-  }
-  await saveCodingChallengeState(identity.userId, body.conversationId);
-  res.status(200).json({ challenge });
-}
-
-/** Grades a learner patch submission for an owned debug-lab challenge. */
-export async function handleSubmitDebugLab(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as DebugLabSubmitRequest;
-  await loadDebugLabState(identity.userId, body.conversationId);
-  const record = debugLabStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
-    return;
-  }
-  const result = await executeDebugLabTool(
-    "grade_debug_patch",
-    {
-      challengeId,
-      code: body.code,
-      ...(body.hypothesis !== undefined ? { hypothesis: body.hypothesis } : {}),
-      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
-    },
-    {
-      conversationId: body.conversationId,
-      ownerId: identity.userId,
-    }
-  );
-  if (result.isError || !result.grade) {
-    res.status(400).json({ error: result.content, requestId: req.id });
-    return;
-  }
-  await saveDebugLabState(identity.userId, body.conversationId);
-  const challenge = debugLabStore.getSanitizedChallenge(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
-    return;
-  }
-  res.status(200).json({ grade: result.grade, challenge });
-}
-
-/** Reveals the reference fix and hidden regression tests for an owned debug-lab challenge. */
-export async function handleRevealDebugLab(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as DebugLabRevealRequest;
-  await loadDebugLabState(identity.userId, body.conversationId);
-  const record = debugLabStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
-    return;
-  }
-  const challenge = debugLabStore.revealSolution(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "Debug lab challenge not found.", requestId: req.id });
-    return;
-  }
-  await saveDebugLabState(identity.userId, body.conversationId);
-  res.status(200).json({ challenge });
-}
-
-/** Grades a learner SQL query submission for an owned SQL lab challenge. */
-export async function handleSubmitSqlLab(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as SqlLabSubmitRequest;
-  const record = sqlLabStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
-    return;
-  }
-  const result = executeSqlLabTool(
-    "grade_sql_query",
-    {
-      challengeId,
-      sql: body.sql,
-      ...(body.revealSolution !== undefined ? { revealSolution: body.revealSolution } : {}),
-    },
-    {
-      conversationId: body.conversationId,
-      ownerId: identity.userId,
-    }
-  );
-  if (result.isError || !result.grade) {
-    res.status(400).json({ error: result.content, requestId: req.id });
-    return;
-  }
-  const challenge = sqlLabStore.getSanitizedChallenge(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
-    return;
-  }
-  res.status(200).json({ grade: result.grade, challenge });
-}
-
-/** Reveals the reference SQL and expected output for an owned SQL lab challenge. */
-export async function handleRevealSqlLab(req: Request, res: Response): Promise<void> {
-  const identity = getRequestIdentity(req);
-  const challengeId = req.params["challengeId"]?.trim() ?? "";
-  if (!isSafeRouteId(challengeId)) {
-    res.status(400).json({ error: "Invalid challengeId.", requestId: req.id });
-    return;
-  }
-  const body = req.body as SqlLabRevealRequest;
-  const record = sqlLabStore.getRecord(challengeId);
-  if (
-    !record ||
-    !identity.userId ||
-    record.ownerId !== identity.userId ||
-    record.conversationId !== body.conversationId
-  ) {
-    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
-    return;
-  }
-  const challenge = sqlLabStore.revealSolution(challengeId);
-  if (!challenge) {
-    res.status(404).json({ error: "SQL lab challenge not found.", requestId: req.id });
-    return;
-  }
-  res.status(200).json({ challenge });
 }
 
 // ─── Wave 3: Persistent Memory Manager, Plugin Workflow Runner & Usage Budgets ───

@@ -93,7 +93,7 @@ test("UsageBudgetRepository tracks chat and scheduled runs, isolates users, and 
     const exceeded = await repo.getUsageSummary("user-spend", { days: 30, now });
     assert.equal(exceeded.alert.level, "exceeded");
     assert.equal(exceeded.alert.remainingUsd, 0);
-    assert.match(exceeded.alert.message, /exceeded/i);
+    assert.match(exceeded.alert.message, /more than your \$10\.00 budget/);
   } finally {
     db.close();
   }
@@ -143,7 +143,7 @@ test("UsageBudgetRepository enforces optional hard monthly budget cap on paid mo
       (err: unknown) => {
         assert.ok(err instanceof AppError);
         assert.equal(err.statusCode, 402);
-        assert.match(err.message, /hard budget cap/i);
+        assert.match(err.message, /monthly budget that you set \(\$5\.50 of \$5\.00 spent\)/);
         return true;
       }
     );

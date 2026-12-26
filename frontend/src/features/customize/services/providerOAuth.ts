@@ -66,6 +66,28 @@ export async function completeProviderOAuth(
   if (!response.ok) throw await errorFrom(response, "Couldn't finish signing in.");
 }
 
+const RETURN_TO_KEY = "sara_after_provider_sign_in";
+
+/** Signing in always ends on the Providers page. This remembers the chat it was started from. */
+export function returnHereAfterSignIn(): void {
+  try {
+    sessionStorage.setItem(RETURN_TO_KEY, window.location.pathname + window.location.search);
+  } catch {
+    // Without storage, the user goes back to the chat themselves.
+  }
+}
+
+/** The page to go back to, once. Only ever a page of this app. */
+export function takeReturnAfterSignIn(): string | null {
+  try {
+    const path = sessionStorage.getItem(RETURN_TO_KEY);
+    sessionStorage.removeItem(RETURN_TO_KEY);
+    return path && /^\/(?![/\\])/.test(path) ? path : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Sign-in return parameters on the Providers page URL, if this page load is one. */
 export function readProviderOAuthReturn(search: string): {
   code?: string;

@@ -1,4 +1,8 @@
-import { FlashcardsMetadataSchema, type FlashcardsMetadata } from "@charan-interiors/contracts";
+import {
+  FlashcardsMetadataSchema,
+  type FlashcardsMetadata,
+  type LearnerFlashcard,
+} from "@charan-interiors/contracts";
 import type { ChatMessage } from "../components/chatTypes";
 
 /** Validates `flashcards` metadata from a stream `done` event or persisted message. */
@@ -38,4 +42,24 @@ export function introducesDueFlashcard(messages: readonly ChatMessage[], index: 
     return previous.flashcards.dueCard?.id !== dueCardId;
   }
   return true;
+}
+
+/** The review goes on under the last answer that set a card, and only there. */
+export function showsFlashcardReview(messages: readonly ChatMessage[], index: number): boolean {
+  if (!introducesDueFlashcard(messages, index)) return false;
+  return !messages.some((_, later) => later > index && introducesDueFlashcard(messages, later));
+}
+
+/** What the last answer with a deck says about the cards of this chat. */
+export function latestFlashcards(messages: readonly ChatMessage[]): FlashcardsMetadata | undefined {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const flashcards = messages[i]?.flashcards;
+    if (flashcards?.deck) return flashcards;
+  }
+  return undefined;
+}
+
+/** Changes with every review, so that a card that comes back starts with its question again. */
+export function flashcardViewKey({ id, schedule }: LearnerFlashcard): string {
+  return `${id}:${schedule.reps}`;
 }

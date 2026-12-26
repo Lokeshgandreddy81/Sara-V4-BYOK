@@ -178,6 +178,14 @@ const MAX_APPROVED_IMAGE_IDS = 200;
 
 type ImageToSend = { id?: string };
 
+/** Whether an image may go to the provider without asking the user about it. */
+export function mayBeSent(image: ImageToSend): boolean {
+  return (
+    !loadPrivacyPreferences().redactPiiBeforeProvider ||
+    Boolean(image.id && approvedImageIds.has(image.id))
+  );
+}
+
 /**
  * Images are sent to the provider as they are: redaction covers text only. With redaction on, asks
  * before a request carries images and, if the user agrees, marks the request so the server lets it

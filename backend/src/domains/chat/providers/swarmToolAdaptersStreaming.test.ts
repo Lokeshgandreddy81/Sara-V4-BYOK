@@ -858,7 +858,7 @@ test("Gemini and Anthropic streamToolTurn recover via non-streaming when SSE fin
   assert.equal(anthropicResult.text, "Recovered Anthropic response.");
 });
 
-test("consumeSseFrames rejects with ETIMEDOUT when stream stalls past chunkTimeoutMs", async () => {
+test("consumeSseFrames rejects with ETIMEDOUT when the stream stalls", async () => {
   const stalledResponse = new Response(
     new ReadableStream<Uint8Array>({
       start(controller) {
@@ -875,8 +875,8 @@ test("consumeSseFrames rejects with ETIMEDOUT when stream stalls past chunkTimeo
     consumeSseFrames(
       stalledResponse,
       new AbortController().signal,
-      (frame) => frames.push(frame.data),
-      25
+      (frame) => void frames.push(frame.data),
+      { firstOutputMs: 25 }
     ),
     (err: unknown) =>
       err instanceof Error &&

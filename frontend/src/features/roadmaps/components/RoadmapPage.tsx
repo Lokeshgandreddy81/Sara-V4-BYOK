@@ -33,7 +33,7 @@ export const RoadmapPage: React.FC<RoadmapPageProps> = ({
       } explore-screen bg-[var(--surface-base)] font-sans text-[var(--text-strong)] animate-in fade-in duration-150 flex flex-col`}
     >
       {/* Top Navigation Bar with Breadcrumb */}
-      <div className="sticky top-0 z-50 flex items-center justify-between px-6 py-2.5 bg-[var(--surface-base)]/95 backdrop-blur-xs select-none border-b border-[var(--border-weak)]">
+      <div className="sticky top-0 z-20 flex items-center justify-between pl-15 pr-6 md:pl-9 max-md:py-1.5 py-2.5 bg-[var(--surface-base)]/95 backdrop-blur-xs select-none border-b border-[var(--border-weak)]">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"

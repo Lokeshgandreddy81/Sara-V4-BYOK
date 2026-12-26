@@ -12,17 +12,7 @@ import {
   Files,
   FolderOpen,
 } from "lucide-react";
-import {
-  confirmUnredactedImages,
-  getProviderChatRequestConfig,
-  UNREDACTED_IMAGES_DECLINED_MESSAGE,
-} from "../../../customize/publicApi";
 import { useChatAuth } from "../../../../app/auth/useChatAuth";
-import {
-  authenticatedChatFetch,
-  consumeChatStream,
-  formatChatRequestError,
-} from "../../../../app/api/chatApi";
 import type {
   ProjectItem,
   ProjectSession,
@@ -35,16 +25,21 @@ import {
   shouldPersistProjectsLocally,
   shouldShowProjectsLoading,
 } from "../../components/projectIdentity";
+import { ProjectFilesNotice } from "../../components/ProjectFilesNotice";
+import {
+  askInProject,
+  attachmentsForMessage,
+  ProviderKeyMissingError,
+} from "../../components/projectQuestion";
+import { useProjectFiles } from "../../components/useProjectFiles";
 import { ProjectWorkspaceView } from "../../components/ProjectWorkspaceView";
 import { ProjectSessionView } from "../../components/ProjectSessionView";
 import {
-  chatAttachmentsForContext,
-  chatImageAttachments,
-  readChatAttachments,
   revokeChatAttachmentPreviewUrls,
   type ChatAttachmentFile,
 } from "../../../../app/files/chatAttachments";
-import type { EffortLevel } from "../../../chat";
+import type { AiModelId, EffortLevel } from "../../../chat";
+import { fetchAccountProviders } from "../../../customize/publicApi";
 import {
   getLocalProjects,
   clearSharedLocalProjects,
@@ -195,7 +190,10 @@ export const ProjectsScreen: React.FC<{
   const [newDesc, setNewDesc] = useState("");
   const [newContext, setNewContext] = useState("");
   const [modalFiles, setModalFiles] = useState<ProjectFile[]>([]);
-  const [modalFileError, setModalFileError] = useState("");
+  const { addFiles: addModalFiles, notice: modalFilesNotice } = useProjectFiles(
+    modalFiles,
+    (files) => setModalFiles((prev) => [...prev, ...files])
+  );
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const sortMenuRef = useRef<HTMLDivElement>(null);
@@ -221,7 +219,6 @@ export const ProjectsScreen: React.FC<{
     setNewContext("");
     revokeChatAttachmentPreviewUrls(modalFiles);
     setModalFiles([]);
-    setModalFileError("");
     setViewState("list");
     setActiveProjectId(null);
     setActiveSessionId(null);
@@ -328,7 +325,8 @@ export const ProjectsScreen: React.FC<{
           setIsSortMenuOpen(false);
         } else if (cardMenuOpenId) {
           setCardMenuOpenId(null);
-        }
+        } else return;
+        e.preventDefault();
       }
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -405,27 +403,9 @@ export const ProjectsScreen: React.FC<{
     setIsCreateModalOpen(true);
   };
 
-  const handleModalFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0 || currentUidRef.current !== currentUserId) return;
-    const requestUserId = currentUserId;
-    try {
-      const result = await readChatAttachments(Array.from(files), modalFiles);
-      if (currentUidRef.current !== requestUserId) {
-        revokeChatAttachmentPreviewUrls(result.files);
-        return;
-      }
-      setModalFileError(result.errors.join(" "));
-      setModalFiles((prev) => [...prev, ...result.files]);
-    } catch (error) {
-      if (currentUidRef.current === requestUserId) {
-        setModalFileError(
-          error instanceof Error ? error.message : "Could not read the selected project files."
-        );
-      }
-    } finally {
-      e.target.value = "";
-    }
+  const handleModalFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void addModalFiles(Array.from(e.target.files ?? []));
+    e.target.value = "";
   };
 
   const handleRemoveModalFile = (fileId: string) => {
@@ -473,7 +453,7 @@ export const ProjectsScreen: React.FC<{
 
   const handleStartSession = async (
     initialPrompt: string,
-    modelId = "openrouter-nemotron-3.5-lightning-free",
+    modelId: AiModelId,
     effort: EffortLevel = "Medium",
     attachments: ChatAttachmentFile[] = []
   ) => {
@@ -487,22 +467,13 @@ export const ProjectsScreen: React.FC<{
       role: "user",
       content: initialPrompt,
       timestamp: new Date().toISOString(),
-      ...(attachments.length > 0
-        ? {
-            attachments: attachments.map(({ id, name, size, type }) => ({
-              id,
-              name,
-              size,
-              type,
-            })),
-          }
-        : {}),
+      ...attachmentsForMessage(attachments),
     };
 
     const newSession: ProjectSession = {
       id: newSessionId,
       projectId: targetProject.id,
-      title: initialPrompt.slice(0, 24) || "New session",
+      title: initialPrompt.slice(0, 80) || "New session",
       modelId,
       createdAt: Date.now(),
       updatedAt: Date.now(),
@@ -526,15 +497,13 @@ export const ProjectsScreen: React.FC<{
     const controller = new AbortController();
     initialRequestControllerRef.current = controller;
     userStoppedInitialRequestRef.current = false;
-    const requestTimeoutId = window.setTimeout(() => controller.abort(), 90_000);
     const assistantId = `msg-a-${Date.now()}`;
     const startedAt = Date.now();
     let replyContent = "";
     const updateAssistant = (
       content: string,
       isStreaming: boolean,
-      generationStatus?: "stopped" | "error",
-      actionChips?: string[]
+      generationStatus?: "stopped" | "error"
     ) => {
       if (!isCurrentRequest()) return;
       const assistantMessage: ProjectSession["messages"][number] = {
@@ -545,10 +514,9 @@ export const ProjectsScreen: React.FC<{
         ...(isStreaming
           ? { isStreaming: true }
           : { thinkingTime: `${Math.max(1, Math.ceil((Date.now() - startedAt) / 1000))}s` }),
-        ...(generationStatus ? { generationStatus } : {}),
-        ...(actionChips?.length ? { actionChips } : {}),
-        ...((generationStatus || actionChips?.length) && attachments.length === 0
+        ...(generationStatus
           ? {
+              generationStatus,
               retryPayload: {
                 prompt: initialPrompt,
                 model: modelId,
@@ -582,84 +550,25 @@ export const ProjectsScreen: React.FC<{
     };
 
     try {
-      const providerConfig = getProviderChatRequestConfig(modelId, requestUserId);
-      const imageAttachments = chatImageAttachments([
-        ...attachments,
-        ...(targetProject.files || []),
-      ]);
-      const headers = new Headers(providerConfig.headers);
-      if (!confirmUnredactedImages(headers, imageAttachments)) {
-        throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
-      }
-      const requestInit = {
-        method: "POST",
-        headers,
-        signal: controller.signal,
-        body: JSON.stringify({
-          messages: [{ role: "user", content: initialPrompt }],
-          ...(imageAttachments.length > 0 ? { images: imageAttachments } : {}),
-          model: modelId,
-          ...providerConfig.customModelFields,
-          effort,
-          context: {
-            docTitle: targetProject.name,
-            projectInstructions: targetProject.customInstructions,
-            projectFiles: [
-              ...chatAttachmentsForContext(targetProject.files),
-              ...chatAttachmentsForContext(attachments),
-            ],
-          },
-        }),
-      };
-      const response = await (requestUserId
-        ? authenticatedChatFetch("/api/chat/stream", requestInit, requestUserId)
-        : fetch("/api/chat/stream", requestInit));
-
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        if (
-          response.status === 401 &&
-          typeof errData.error === "string" &&
-          errData.error.startsWith("MISSING_API_KEY:")
-        ) {
-          updateAssistant(
-            `**${providerConfig.providerName} key unavailable**\n\nCheck the provider connection in Customize → Providers or retry after confirming the saved key.`,
-            false,
-            undefined,
-            ["Check provider connection"]
-          );
-          return;
-        }
-        const validationDetails = Array.isArray(errData.details)
-          ? errData.details
-              .map((detail: { path?: unknown; message?: unknown }) =>
-                [detail.path, detail.message].filter(Boolean).join(": ")
-              )
-              .filter(Boolean)
-              .join("; ")
-          : "";
-        const errorMessage = [formatChatRequestError(errData, response.status), validationDetails]
-          .filter(Boolean)
-          .join("\n");
-        throw new Error(errorMessage);
-      }
-
-      replyContent = await consumeChatStream(
-        response,
-        (delta) => {
-          replyContent += delta;
-          updateAssistant(replyContent, true);
+      await askInProject({
+        project: targetProject,
+        messages: [userMessage],
+        attachments,
+        model: modelId,
+        effort,
+        userId: requestUserId,
+        controller,
+        onText: (text) => {
+          replyContent = text;
+          updateAssistant(text, true);
         },
-        (event) => {
-          if (event.type === "ai-sdk-ui" && event.data.type === "reset-step") {
-            replyContent = typeof event.data.content === "string" ? event.data.content : "";
-            updateAssistant(replyContent, true);
-          }
-        }
-      );
+      });
       updateAssistant(replyContent, false);
     } catch (error: unknown) {
-      if (userStoppedInitialRequestRef.current) {
+      if (error instanceof ProviderKeyMissingError) {
+        // The chat shows below the question what can be done.
+        if (requestUserId) void fetchAccountProviders(requestUserId);
+      } else if (userStoppedInitialRequestRef.current) {
         updateAssistant(replyContent, false, "stopped");
       } else {
         const errorMessage =
@@ -677,7 +586,6 @@ export const ProjectsScreen: React.FC<{
         );
       }
     } finally {
-      window.clearTimeout(requestTimeoutId);
       if (initialRequestControllerRef.current === controller) {
         userStoppedInitialRequestRef.current = false;
         initialRequestControllerRef.current = null;
@@ -912,11 +820,11 @@ export const ProjectsScreen: React.FC<{
   return (
     <div className="flex-1 w-full h-full bg-white flex flex-col font-sans select-none overflow-y-auto">
       {projectSyncNotice}
-      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-7 md:pt-8 pb-12 flex flex-col min-h-full">
+      <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 pt-2 md:pt-8 pb-12 flex flex-col min-h-full">
         {/* ── Top Header Bar ── */}
         <header className="w-full flex flex-col items-stretch justify-between gap-4 shrink-0 border-b border-neutral-200/60 pb-4 md:pb-5 sm:flex-row sm:items-center">
           {/* Left: Projects Title in Editorial Serif */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 max-md:pl-9">
             <div>
               <h1 className="text-[28px] md:text-[30px] font-serif text-neutral-900 tracking-tight font-normal">
                 Projects
@@ -1360,11 +1268,7 @@ export const ProjectsScreen: React.FC<{
                   className="hidden"
                   onChange={handleModalFileUpload}
                 />
-                {modalFileError && (
-                  <p role="alert" className="text-xs text-rose-700">
-                    {modalFileError}
-                  </p>
-                )}
+                <ProjectFilesNotice notice={modalFilesNotice} />
 
                 {modalFiles.length === 0 ? (
                   <button

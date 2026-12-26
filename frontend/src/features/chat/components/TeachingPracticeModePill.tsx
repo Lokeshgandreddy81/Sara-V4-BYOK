@@ -112,9 +112,9 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
     metadata.mode === "debug" && metadata.language ? metadata.language : undefined;
   const teachbackProgress =
     metadata.mode === "teachback"
-      ? metadata.verdict
-        ? metadata.verdict.level
-        : `${metadata.turnCount}/${metadata.maxTurns} turns`
+      ? (metadata.verdict?.level ??
+        // Only the server counts them, from the first answer on.
+        (metadata.maxTurns ? `${metadata.turnCount}/${metadata.maxTurns} turns` : undefined))
       : undefined;
   const sqlBadge =
     metadata.mode === "sql"
@@ -272,7 +272,7 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
               type="button"
               data-testid="next-problem-button"
               onClick={onNextProblem}
-              className="cursor-pointer rounded-full border-0 bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-white hover:opacity-90"
+              className="cursor-pointer rounded-full border-0 bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
             >
               Next problem
             </button>

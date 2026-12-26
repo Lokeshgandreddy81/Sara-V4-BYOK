@@ -1,4 +1,4 @@
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import {
   SAFE_RUN_ID_RE,
@@ -9,70 +9,59 @@ import {
   safeSecretEquals,
 } from "./activeRunSteering.js";
 
-test("activeRunSteering queues and drains mid-turn notes until final streaming begins", () => {
-  const runId = normalizeActiveRunId("run-12345678");
-  assert.equal(runId, "run-12345678");
+/** Registers a run and sends it messages, by default as its owner. */
+function startRun(context: TestContext, runId: string) {
+  const owner = { ownerId: "user-1", steerToken: "secret-abc" };
+  const { steering, unregister } = registerActiveChatRun({ runId, ...owner });
+  context.after(unregister);
+  return {
+    steering,
+    unregister,
+    send: (note: string, sender: { ownerId?: string; steerToken?: string } = {}) =>
+      injectActiveRunSteering({ runId, ...owner, ...sender, note }),
+  };
+}
+
+test("only the owner of a run can send it messages", (context) => {
+  const { steering, send, unregister } = startRun(context, "run-12345678");
+  assert.equal(send("wrong user", { ownerId: "user-2" }), "unauthorized");
+  assert.equal(send("wrong token", { steerToken: "wrong-token" }), "unauthorized");
+  assert.deepEqual(steering.consumeSteeringNotes(), []);
+
+  assert.equal(send("Focus on latency"), "injected");
+  assert.deepEqual(steering.consumeSteeringNotes(), ["Focus on latency"]);
+  assert.deepEqual(steering.consumeSteeringNotes(), []);
+
+  unregister();
+  assert.equal(send("Gone"), "not_found");
+});
+
+test("a run can tell that a message is waiting until it reads it", (context) => {
+  const { steering, send } = startRun(context, "run-signal-1");
+  const waiting = steering.steeringArrived();
+  assert.equal(waiting.aborted, false);
+  send("First");
+  send("Second");
+  assert.equal(waiting.aborted, true);
+  assert.equal(steering.steeringArrived().aborted, true);
+  assert.deepEqual(steering.consumeSteeringNotes(), ["First", "Second"]);
+  assert.equal(steering.steeringArrived().aborted, false);
+});
+
+test("a message is never cut short, nor dropped for a newer one", (context) => {
+  const { steering, send } = startRun(context, "run-limits-1");
+  const long = "word ".repeat(4_000).trim();
+  assert.equal(send(long), "injected");
+  let outcome = send("another");
+  while (outcome === "injected") outcome = send("another");
+  assert.equal(outcome, "too_many_waiting");
+  assert.equal(steering.consumeSteeringNotes()[0], long);
+  assert.equal(send("room again"), "injected");
+});
+
+test("run IDs and secrets are compared strictly", () => {
+  assert.equal(normalizeActiveRunId("run-12345678"), "run-12345678");
   assert.equal(normalizeActiveRunId("../bad"), null);
-
-  const handle = registerActiveChatRun({
-    runId: runId!,
-    ownerId: "user-1",
-    steerToken: "secret-abc",
-  });
-
-  assert.equal(
-    injectActiveRunSteering({
-      runId: runId!,
-      ownerId: "user-2",
-      steerToken: "secret-abc",
-      note: "wrong user",
-    }),
-    "unauthorized"
-  );
-  assert.equal(
-    injectActiveRunSteering({
-      runId: runId!,
-      ownerId: "user-1",
-      steerToken: "wrong-token",
-      note: "wrong token",
-    }),
-    "unauthorized"
-  );
-
-  assert.equal(
-    injectActiveRunSteering({
-      runId: runId!,
-      ownerId: "user-1",
-      steerToken: "secret-abc",
-      note: "Focus on latency instead of throughput",
-    }),
-    "injected"
-  );
-
-  assert.deepEqual(handle.consumeSteeringNotes(), ["Focus on latency instead of throughput"]);
-  assert.deepEqual(handle.consumeSteeringNotes(), []);
-
-  handle.markFinalStreaming();
-  assert.equal(
-    injectActiveRunSteering({
-      runId: runId!,
-      ownerId: "user-1",
-      steerToken: "secret-abc",
-      note: "Too late",
-    }),
-    "already_streaming_final"
-  );
-
-  handle.unregister();
-  assert.equal(
-    injectActiveRunSteering({
-      runId: runId!,
-      ownerId: "user-1",
-      steerToken: "secret-abc",
-      note: "Gone",
-    }),
-    "not_found"
-  );
   assert.equal(SAFE_RUN_ID_RE.test(".."), false);
   assert.equal(SAFE_RUN_ID_RE.test("run.123456"), false);
   assert.equal(normalizeActiveRunId("run_12345678-AZ"), "run_12345678-AZ");
@@ -80,7 +69,9 @@ test("activeRunSteering queues and drains mid-turn notes until final streaming b
   assert.equal(safeSecretEquals("tok-secret-123", "tok-secret-124"), false);
   assert.equal(safeSecretEquals("tok-secret-123", "short"), false);
   assert.equal(safeSecretEquals("tok-secret-123", undefined), false);
+});
 
+test("only the owner of a run can cancel it", () => {
   let cancelledFlag = false;
   const cancelHandle = registerActiveChatRun({
     runId: "cancel-token-1234",

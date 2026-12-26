@@ -1,11 +1,12 @@
 export { ChatWindow } from "./components/ChatWindow";
 export type { ChatWindowProps } from "./components/ChatWindow";
 export { AssistantResponse } from "./components/AssistantResponse";
-export { ThinkingProgressIndicator } from "./components/ThinkingProgressIndicator";
 export { ChatInput } from "./components/ChatInput";
 export { ChatMessages } from "./components/ChatMessages";
+export { UnansweredQuestion } from "./components/UnansweredQuestion";
 export { TosaraThinkingAnimation } from "./components/TosaraThinkingAnimation";
 export type { TosaraThinkingAnimationProps } from "./components/TosaraThinkingAnimation";
 export { VARIATION_A_STAGES } from "./components/tosaraAnimationData";
 export type { TosaraStage } from "./components/tosaraAnimationData";
 export type { AiModelId, ChatMessage, EffortLevel } from "./components/chatTypes";
+export { notifyFlashcardsUpdated } from "./state/useFlashcards";

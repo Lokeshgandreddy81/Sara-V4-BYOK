@@ -15,15 +15,18 @@ import {
   type ToolLoopImage,
 } from "./swarmToolTurnAdapter.js";
 import { createDoomLoopGuard } from "./doomLoopGuard.js";
+import { withThinkingRoom } from "./specialistBudget.js";
+import { checkToolCall, repairToolCall } from "./toolCallRepair.js";
 import { spillOversizedToolOutput } from "./toolOutputSpill.js";
 import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import {
   accumulateToolTurnUsage,
-  applyHistoryToolPruning,
+  clearOldToolResults,
   compactHistoryOnContextOverflow,
   createToolConcurrencyQueue,
   DEFAULT_MAX_CONCURRENT_TOOLS,
   runTurnWithResilience,
+  SPECIALIST_CONTEXT_BUDGET_TOKENS,
   toAbortError,
 } from "./agentLoopResilience.js";
 
@@ -130,13 +133,18 @@ function connectorResultSummary(status: SwarmToolExecutionResult["status"]): str
         : "Connector call failed";
 }
 
-function safeToolMessage(result: SwarmToolExecutionResult, evidenceId: string): string {
+function safeToolMessage(
+  result: SwarmToolExecutionResult,
+  evidenceId: string,
+  problem?: string
+): string {
   return JSON.stringify({
     evidenceId,
     status: result.status,
     sourceLabel: result.sourceLabel,
     excerpt: result.excerpt,
     ...(result.errorCode ? { errorCode: result.errorCode } : {}),
+    ...(problem ? { error: problem } : {}),
     ...(result.truncated ? { truncated: true } : {}),
   });
 }
@@ -222,7 +230,11 @@ export function createSwarmToolSession(params: {
       const extraToolByName = new Map<string, SwarmSessionExtraTool>(
         (request.extraTools ?? []).map((tool) => [tool.name, tool])
       );
-      const sessionTools = [...allowedTools, ...(request.extraTools ?? [])];
+      const callableTools = [...allowedTools, ...(request.extraTools ?? [])];
+      const sessionTools = [
+        ...allowedTools.filter((tool) => !tool.isUnlisted),
+        ...(request.extraTools ?? []),
+      ];
       const conversation: SwarmToolTurnMessage[] = attachImagesToLastUserMessage(
         request.messages.map((message) => ({ role: message.role, content: message.content })),
         request.images ?? []
@@ -274,10 +286,9 @@ export function createSwarmToolSession(params: {
                   systemPrompt: turn.systemPrompt,
                   tools: turn.tools,
                   signal: request.signal,
-                  maxOutputTokens: Math.min(
-                    outputLimit,
-                    allocation?.maxOutputTokens ?? outputLimit
-                  ),
+                  maxOutputTokens:
+                    allocation?.maxOutputTokens ??
+                    withThinkingRoom(request.params.modelId, outputLimit),
                 });
                 return response;
               } catch (error) {
@@ -313,9 +324,14 @@ export function createSwarmToolSession(params: {
           break;
         }
 
-        const pruned = applyHistoryToolPruning(conversation, { keepRecentTurns: 2 });
-        if (pruned.changed) {
-          conversation.splice(0, conversation.length, ...pruned.history);
+        const cleared = clearOldToolResults({
+          history: conversation,
+          systemPrompt: request.systemPrompt,
+          tools: sessionTools,
+          budgetTokens: SPECIALIST_CONTEXT_BUDGET_TOKENS,
+        });
+        if (cleared.changed) {
+          conversation.splice(0, conversation.length, ...cleared.history);
         }
 
         const turn = await invoke(
@@ -352,12 +368,12 @@ export function createSwarmToolSession(params: {
         const exhaustedCallLimit = turn.toolCalls.length > dispatched.length;
         callsMade += dispatched.length;
         const toolResults = await Promise.all(
-          dispatched.map((toolCall) =>
+          dispatched.map((requested) =>
             toolQueue.run(async () => {
               if (request.signal.aborted) throw toAbortError(request.signal, "Specialist aborted");
-              const extraTool = !toolCall.inputError
-                ? extraToolByName.get(toolCall.name)
-                : undefined;
+              const toolCall = repairToolCall(requested, callableTools);
+              const { refusal, advice } = checkToolCall(toolCall, callableTools);
+              const extraTool = refusal ? undefined : extraToolByName.get(toolCall.name);
               if (extraTool) {
                 const start = params.now?.() ?? Date.now();
                 request.onToolEvent?.({
@@ -474,16 +490,19 @@ export function createSwarmToolSession(params: {
                     content: JSON.stringify({
                       status: "failed",
                       errorCode: "tool_execution_failed",
-                      error: errorMessage,
+                      error: advice ? `${errorMessage} ${advice}` : errorMessage,
                     }),
                     is_error: true,
                   };
                 }
               }
               const tool = toolByName.get(toolCall.name);
-              if (toolCall.inputError || !tool || !allowed.has(tool.capabilityId)) {
-                const failureCode =
-                  toolCall.inputError ?? (tool ? "capability_denied" : "not_found");
+              if (refusal || !tool || !allowed.has(tool.capabilityId)) {
+                const failureCode = refusal
+                  ? "invalid_arguments"
+                  : tool
+                    ? "capability_denied"
+                    : "not_found";
                 request.onToolEvent?.({
                   toolCallId: toolCall.id,
                   toolName: toolCall.name,
@@ -518,7 +537,7 @@ export function createSwarmToolSession(params: {
                 return {
                   type: "tool_result",
                   tool_use_id: toolCall.id,
-                  content: safeToolMessage(result, record.id),
+                  content: safeToolMessage(result, record.id, refusal ?? advice),
                   is_error: true,
                 };
               }
@@ -593,6 +612,7 @@ export function createSwarmToolSession(params: {
                 }
               }
 
+              const maxOutputChars = tool.maxOutputChars ?? limits.maxOutputChars;
               const outcome = await coalescer.execute({
                 tool,
                 input: toolCall.input,
@@ -600,7 +620,7 @@ export function createSwarmToolSession(params: {
                 perToolTimeoutMs: limits.perToolTimeoutMs,
                 runId: request.runId,
                 slotIndex: request.slotIndex,
-                maxOutputChars: limits.maxOutputChars,
+                maxOutputChars,
               });
               const isError =
                 outcome.result.status === "failed" || outcome.result.status === "aborted";
@@ -612,7 +632,7 @@ export function createSwarmToolSession(params: {
                   toolName: tool.name,
                   output: outcome.result.excerpt,
                   workspaceDir: request.workspaceDir,
-                  maxChars: limits.maxOutputChars,
+                  maxChars: maxOutputChars,
                 });
                 if (spilled.spilled) {
                   resultForMessage = {
@@ -653,7 +673,7 @@ export function createSwarmToolSession(params: {
               return {
                 type: "tool_result",
                 tool_use_id: toolCall.id,
-                content: safeToolMessage(resultForMessage, record.id),
+                content: safeToolMessage(resultForMessage, record.id, isError ? advice : undefined),
                 ...(isError ? { is_error: true } : {}),
               };
             }, request.signal)
@@ -677,6 +697,7 @@ export function createSwarmToolSession(params: {
               input: toolCall.input,
               ...(toolCall.thoughtSignature ? { thoughtSignature: toolCall.thoughtSignature } : {}),
               ...(toolCall.reasoningContent ? { reasoningContent: toolCall.reasoningContent } : {}),
+              ...(toolCall.reasoningDetails ? { reasoningDetails: toolCall.reasoningDetails } : {}),
             })),
           ],
         });

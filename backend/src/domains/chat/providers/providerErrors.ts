@@ -11,6 +11,80 @@ export type ProviderFailureCategory =
   | "invalid_request"
   | "unknown";
 
+/**
+ * The provider accepted the request and then went quiet for longer than Sara waits. Asking again
+ * would only repeat the wait, so callers must not retry it.
+ */
+export class ProviderStalledError extends Error {
+  readonly code = "ETIMEDOUT";
+
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = "ProviderStalledError";
+  }
+}
+
+/** Longest `Retry-After` worth waiting for while the user watches; beyond it, fail at once. */
+export const MAX_RETRY_AFTER_MS = 20_000;
+
+/** An error response from a provider, with what the retry layer needs to decide what to do. */
+export class ProviderHttpError extends Error {
+  readonly status: number;
+  readonly retryAfterMs: number | undefined;
+
+  constructor(label: string, response: Response, body: string) {
+    super(
+      `${label} API error (${response.status}): ${redactSecretsString(body || response.statusText)}`
+    );
+    this.name = "ProviderHttpError";
+    this.status = response.status;
+    this.retryAfterMs = parseRetryAfterMs(response.headers.get("retry-after"));
+  }
+}
+
+function parseRetryAfterMs(header: string | null): number | undefined {
+  const value = header?.trim();
+  if (!value) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return seconds >= 0 ? seconds * 1_000 : undefined;
+  const at = Date.parse(value);
+  return Number.isNaN(at) ? undefined : Math.max(0, at - Date.now());
+}
+
+const TIMEOUT_CODES = new Set([
+  "ETIMEDOUT",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+]);
+const CONNECTION_CODES = new Set([
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "ENOTFOUND",
+  "EPIPE",
+  "UND_ERR_SOCKET",
+]);
+
+/** Undici hides the real reason ("fetch failed", "terminated") in `cause`, so read the chain. */
+function networkFailureKind(error: unknown): "timeout" | "network" | undefined {
+  let cause: unknown = error;
+  for (let depth = 0; depth < 4 && cause instanceof Error; depth += 1) {
+    const code = (cause as Error & { code?: unknown }).code;
+    if (typeof code === "string") {
+      if (TIMEOUT_CODES.has(code)) return "timeout";
+      if (CONNECTION_CODES.has(code)) return "network";
+    }
+    cause = cause.cause;
+  }
+  return undefined;
+}
+
+const DROPPED_CONNECTION_RE =
+  /^terminated$|other side closed|premature close|socket hang up|connection (?:reset|closed)/i;
+
 /** Classify a failure into a low-cardinality diagnostic value without retaining its text. */
 export function classifyProviderFailure(error: unknown, timedOut = false): ProviderFailureCategory {
   if (timedOut) return "timeout";
@@ -22,6 +96,8 @@ export function classifyProviderFailure(error: unknown, timedOut = false): Provi
   }
   if (/timed?\s*out|timeout|etimedout/.test(sanitized) || name === "TimeoutError") return "timeout";
   if (/aborterror|cancelled|canceled/.test(sanitized) || name === "AbortError") return "cancelled";
+  const networkKind = networkFailureKind(error);
+  if (networkKind) return networkKind;
 
   const details =
     error && typeof error === "object"
@@ -66,7 +142,10 @@ export function classifyProviderFailure(error: unknown, timedOut = false): Provi
   ) {
     return "invalid_request";
   }
-  if (/fetch failed|network|socket|dns|econnreset|econnrefused|enotfound/.test(sanitized)) {
+  if (
+    /fetch failed|network|socket|dns|econnreset|econnrefused|enotfound/.test(sanitized) ||
+    DROPPED_CONNECTION_RE.test(sanitized)
+  ) {
     return "network";
   }
   return "unknown";
@@ -107,7 +186,8 @@ export function actionableProviderError(message: string): string {
     if (
       compatibleFinishReason === "SAFETY" ||
       compatibleFinishReason === "CONTENT_FILTER" ||
-      compatibleFinishReason === "CONTENT_FILTERED"
+      compatibleFinishReason === "CONTENT_FILTERED" ||
+      compatibleFinishReason === "REFUSAL"
     ) {
       return "The provider blocked this response under its safety settings. Rephrase the request and try again.";
     }
@@ -170,7 +250,7 @@ export function actionableProviderError(message: string): string {
   if (
     status === "408" ||
     status === "504" ||
-    /timed?\s*out|timeout|etimedout|aborterror/i.test(sanitized)
+    /timed?\s*out|timeout|etimedout|aborterror|provider stream stalled/i.test(sanitized)
   ) {
     return "The provider took too long to respond. Retry, or choose a faster model if this keeps happening.";
   }
@@ -184,6 +264,9 @@ export function actionableProviderError(message: string): string {
     if (/model|not found/i.test(sanitized))
       return "Your provider could not use this model with the current API key. Model availability varies by account, region, and API tier; check your provider access or choose another model.";
     return "The provider rejected this model request. Check that the model ID is valid for the selected provider and endpoint.";
+  }
+  if (DROPPED_CONNECTION_RE.test(sanitized)) {
+    return "The connection to the provider dropped before it answered. Retry in a moment.";
   }
   if (/fetch failed|network|socket|dns|econnreset|econnrefused|enotfound/i.test(sanitized)) {
     return "Could not reach the provider. Check the endpoint and your network connection, then retry.";

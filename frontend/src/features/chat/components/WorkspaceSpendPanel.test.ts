@@ -58,8 +58,9 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and defaul
       hardDollarMode: false,
       maxRunCostUsd: 2.0,
       costSource: "default",
-      maxRunTokens: 250_000,
+      maxRunTokens: 3_000_000,
       tokensSource: "default",
+      maxUnpricedRunTokens: 250_000,
     },
     entries: [
       {
@@ -91,7 +92,7 @@ test("WorkspaceSpendPanel renders recorded totals, Unpriced fallback, and defaul
   assert.match(htmlUnconfigured, /Unpriced/);
   assert.match(htmlUnconfigured, /workspace-spend-bounds/);
   assert.match(htmlUnconfigured, /\$2\.00 \/ run/);
-  assert.match(htmlUnconfigured, /250k tok \/ run/);
+  assert.match(htmlUnconfigured, /3M tok \/ run · 250k tok \/ run unpriced/);
   assert.match(htmlUnconfigured, /Default/);
   assert.doesNotMatch(htmlUnconfigured, /workspace-spend-billed-usd/);
 

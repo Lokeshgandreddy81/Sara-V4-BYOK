@@ -33,6 +33,7 @@ export const BenchmarkCatalogView: React.FC<BenchmarkCatalogViewProps> = ({
     if (!openMenu) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setOpenMenu(null);
       }
     };

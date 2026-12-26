@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   chatRunStore,
   ChatRunStore,
+  hasOnlyWrittenText,
   MAX_CONCURRENT_CLIENT_STREAMS,
   MAX_SETTLED_RUNS,
 } from "./chatRunStore";
@@ -257,24 +258,70 @@ test("settled errors and stops retain queued items without automatic dispatch", 
   assert.equal(store.removeQueuedMessage("conversation-stop", "keep-stop")?.id, "keep-stop");
 });
 
-test("recordMidTurnSteer dequeues follow-up and updates live progress without aborting the stream", () => {
-  const store = new ChatRunStore();
-  const active = start(store, "conversation-steer");
-  store.enqueueMessage("conversation-steer", queued("steer-1", "Prioritize latency over cost"));
+const idsOf = (messages: readonly QueuedChatMessage[] | undefined) =>
+  messages?.map((message) => message.id);
 
-  const steered = store.recordMidTurnSteer("conversation-steer", "steer-1");
-  assert.equal(steered?.id, "steer-1");
+test("a message for a running answer waits beside it until Sara has read it", () => {
+  const store = new ChatRunStore();
+  const active = start(store, "conversation-note");
+  store.enqueueMessage("conversation-note", queued("note", "Only  EU\r\nsuppliers"));
+
+  assert.equal(store.passOnMessage("conversation-note", "note")?.id, "note");
+  assert.deepEqual(store.getRun("conversation-note")?.queuedMessages, []);
+  assert.deepEqual(idsOf(store.getWaitingNotes("conversation-note")), ["note"]);
   assert.equal(active.abortController.signal.aborted, false);
-  const updated = store.getRun("conversation-steer");
-  assert.equal(updated?.status, "streaming");
-  assert.deepEqual(updated?.queuedMessages, []);
-  assert.deepEqual(updated?.appliedSteeringNotes, ["Prioritize latency over cost"]);
-  assert.equal(
-    updated?.thinkingProgress?.activities?.some((item) =>
-      item.summary.includes("Prioritize latency over cost")
-    ),
-    true
-  );
+
+  assert.equal(store.markNoteRead("conversation-note", "Something else"), false);
+  assert.equal(store.markNoteRead("conversation-note", "Only EU\nsuppliers"), true);
+  store.completeRun("conversation-note", "conversation-note");
+  store.settleRun("conversation-note");
+  assert.equal(store.takeNextCompletedMessage("conversation-note"), null, "it was read once");
+});
+
+test("a message Sara did not get to read goes out first when the run ends", () => {
+  const store = new ChatRunStore();
+  start(store, "conversation-unread");
+  store.enqueueMessage("conversation-unread", queued("later"));
+  store.enqueueMessage("conversation-unread", queued("unread"));
+  store.passOnMessage("conversation-unread", "unread");
+
+  store.completeRun("conversation-unread", "conversation-unread");
+  store.settleRun("conversation-unread");
+  assert.deepEqual(store.getWaitingNotes("conversation-unread"), []);
+  assert.equal(store.takeNextCompletedMessage("conversation-unread")?.id, "unread");
+  assert.equal(store.takeNextCompletedMessage("conversation-unread")?.id, "later");
+});
+
+test("a message the run did not take is back in the queue", () => {
+  const store = new ChatRunStore();
+  start(store, "conversation-refused");
+  store.enqueueMessage("conversation-refused", queued("refused"));
+  store.enqueueMessage("conversation-refused", queued("other"));
+  store.passOnMessage("conversation-refused", "refused");
+
+  assert.equal(store.takeBackMessage("conversation-refused", "refused"), true);
+  assert.deepEqual(idsOf(store.getRun("conversation-refused")?.queuedMessages), [
+    "refused",
+    "other",
+  ]);
+  assert.equal(store.takeBackMessage("conversation-refused", "refused"), false, "only once");
+});
+
+test("only a run that did nothing but write may be started over", () => {
+  const store = new ChatRunStore();
+  const run = { ...start(store, "conversation-work"), streamingContent: "So far" };
+  const withStep = (kind: "thought" | "tool"): typeof run => ({
+    ...run,
+    thinkingProgress: {
+      mode: "status",
+      summary: "Working",
+      activities: [{ id: "step", kind, summary: "Step" }],
+    },
+  });
+  assert.equal(hasOnlyWrittenText(run), true);
+  assert.equal(hasOnlyWrittenText(withStep("thought")), true);
+  assert.equal(hasOnlyWrittenText(withStep("tool")), false);
+  assert.equal(hasOnlyWrittenText({ ...run, streamingContent: "" }), false, "still thinking");
 });
 
 test("enqueueMessage and createQueuedRunRequest preserve swarmMode", () => {
@@ -1312,4 +1359,26 @@ test("resumeActiveChatRun ignores runs explicitly stopped by the user and clears
   } finally {
     (globalThis as { window?: unknown }).window = prevWindow;
   }
+});
+
+test("a growing thought updates the answer without announcing a change to the whole run", () => {
+  const store = new ChatRunStore();
+  start(store, "conversation-thought");
+  const withThought = (text: string, status: "active" | "completed" = "active") => ({
+    mode: "status" as const,
+    summary: "Preparing your response",
+    activities: [{ id: "t", kind: "thought" as const, summary: "Thinking", status, text }],
+  });
+  let runUpdates = 0;
+  let contentUpdates = 0;
+  store.subscribe(() => (runUpdates += 1));
+  store.subscribeContent(() => (contentUpdates += 1));
+
+  store.updateProgress("conversation-thought", withThought("Compare"));
+  assert.deepEqual([runUpdates, contentUpdates], [1, 1]);
+  store.updateProgress("conversation-thought", withThought("Compare both."));
+  assert.deepEqual([runUpdates, contentUpdates], [1, 2]);
+  assert.equal(store.getStreamingActivities("conversation-thought")?.[0]?.text, "Compare both.");
+  store.updateProgress("conversation-thought", withThought("Compare both.", "completed"));
+  assert.deepEqual([runUpdates, contentUpdates], [2, 3]);
 });

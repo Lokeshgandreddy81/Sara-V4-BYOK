@@ -1,7 +1,10 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import type { ChatProgressEvent } from "@charan-interiors/contracts";
 
-const MAX_PENDING_STEERING_NOTES = 10;
-const MAX_STEERING_NOTE_CHARS = 2_000;
+/** More than this are refused, so that they stay in the user's queue. */
+const MAX_WAITING_NOTES = 10;
+/** As long as a chat message may be. */
+const MAX_STEERING_NOTE_CHARS = 40_000;
 const CANCEL_TOMBSTONE_TTL_MS = 120_000;
 const MAX_CANCEL_TOMBSTONES = 500;
 
@@ -9,8 +12,9 @@ interface ActiveRunEntry {
   runId: string;
   ownerId: string;
   steerToken?: string | undefined;
-  canSteerMidTurn: boolean;
   pendingNotes: string[];
+  /** Aborted while notes are waiting, and replaced once they are read. */
+  noteWaiting: AbortController;
   onCancel?: (() => void) | undefined;
 }
 
@@ -20,15 +24,23 @@ interface CancelTombstone {
   expiresAt: number;
 }
 
-export interface RegisteredActiveChatRun {
+/**
+ * The messages a user sends to a run while it works. A run reads them between its steps. The app
+ * keeps each one until it sees that Sara read it, and sends the rest once the run is over.
+ */
+export interface ChatRunSteering {
+  /** Takes every message that came in since the last call. */
   consumeSteeringNotes: () => string[];
-  markFinalStreaming: () => void;
-  setSteerable: (steerable: boolean) => void;
+  /** Aborted while a message is waiting, so a run can break off waiting for something else. */
+  steeringArrived: () => AbortSignal;
+}
+
+export interface RegisteredActiveChatRun {
+  steering: ChatRunSteering;
   unregister: () => void;
 }
 
-export type InjectSteeringResult =
-  "injected" | "already_streaming_final" | "not_found" | "unauthorized";
+export type InjectSteeringResult = "injected" | "too_many_waiting" | "not_found" | "unauthorized";
 
 const activeRuns = new Map<string, ActiveRunEntry>();
 const cancelledTombstones = new Map<string, CancelTombstone>();
@@ -72,7 +84,24 @@ export function sanitizeSteeringNote(raw: unknown): string | null {
   return cleaned.length > 0 ? cleaned : null;
 }
 
-/** Registers an in-flight streaming chat run so mid-turn steering notes can be injected at step boundaries. */
+/** Puts messages that came in during a run to the model. */
+export function formatSteeringNotes(notes: readonly string[]): string {
+  return `[Mid-turn steering from user]:\n${notes.join("\n\n")}`;
+}
+
+/** Shows a message in the answer, at the point where Sara read it. */
+export function steeringNoteActivity(note: string): ChatProgressEvent {
+  return {
+    type: "activity",
+    id: `note-${randomUUID()}`,
+    kind: "note",
+    summary: "Read your message",
+    status: "completed",
+    delta: note,
+  };
+}
+
+/** Registers a streaming chat run, so its user can send it messages or cancel it. */
 export function registerActiveChatRun(params: {
   runId: string;
   ownerId: string;
@@ -84,8 +113,8 @@ export function registerActiveChatRun(params: {
     ownerId: params.ownerId,
     ...(params.steerToken ? { steerToken: params.steerToken } : {}),
     ...(params.onCancel ? { onCancel: params.onCancel } : {}),
-    canSteerMidTurn: true,
     pendingNotes: [],
+    noteWaiting: new AbortController(),
   };
   activeRuns.set(params.runId, entry);
 
@@ -103,23 +132,13 @@ export function registerActiveChatRun(params: {
   }
 
   return {
-    consumeSteeringNotes() {
-      if (activeRuns.get(params.runId) !== entry || entry.pendingNotes.length === 0) {
-        return [];
-      }
-      const notes = [...entry.pendingNotes];
-      entry.pendingNotes.length = 0;
-      return notes;
-    },
-    markFinalStreaming() {
-      if (activeRuns.get(params.runId) === entry) {
-        entry.canSteerMidTurn = false;
-      }
-    },
-    setSteerable(steerable: boolean) {
-      if (activeRuns.get(params.runId) === entry) {
-        entry.canSteerMidTurn = steerable;
-      }
+    steering: {
+      consumeSteeringNotes() {
+        if (entry.pendingNotes.length === 0) return [];
+        entry.noteWaiting = new AbortController();
+        return entry.pendingNotes.splice(0);
+      },
+      steeringArrived: () => entry.noteWaiting.signal,
     },
     unregister() {
       if (activeRuns.get(params.runId) === entry) {
@@ -129,7 +148,7 @@ export function registerActiveChatRun(params: {
   };
 }
 
-/** Queues a user steering correction onto an active steerable run after verifying ownership. */
+/** Passes a message from the user on to a running chat, after checking that the run is theirs. */
 export function injectActiveRunSteering(params: {
   runId: string;
   ownerId: string;
@@ -144,11 +163,9 @@ export function injectActiveRunSteering(params: {
   }
   const cleanNote = sanitizeSteeringNote(params.note);
   if (!cleanNote) return "not_found";
-  if (!entry.canSteerMidTurn) return "already_streaming_final";
-  if (entry.pendingNotes.length >= MAX_PENDING_STEERING_NOTES) {
-    entry.pendingNotes.shift();
-  }
+  if (entry.pendingNotes.length >= MAX_WAITING_NOTES) return "too_many_waiting";
   entry.pendingNotes.push(cleanNote);
+  entry.noteWaiting.abort();
   return "injected";
 }
 

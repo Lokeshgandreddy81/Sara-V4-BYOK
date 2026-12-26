@@ -1,8 +1,21 @@
 import type { ProviderId } from "@charan-interiors/contracts";
-import { resolveCatalogModelPricing, type ModelPricingRates } from "./swarmModelTier.js";
+import {
+  findCatalogModel,
+  resolveCatalogModelPricing,
+  type ModelPricingRates,
+} from "./swarmModelTier.js";
 
-export const DEFAULT_MAX_RUN_TOKENS = 250_000;
+/** What one run may use when no limits are configured. Usually the cost decides. */
 export const DEFAULT_MAX_RUN_COST_USD = 2.0;
+export const DEFAULT_MAX_RUN_TOKENS = 3_000_000;
+/** The cost limit can't count tokens of unknown price, so a run gets fewer of those. */
+export const DEFAULT_MAX_UNPRICED_RUN_TOKENS = 250_000;
+
+/**
+ * Room for a model to think before it writes. Providers count thinking as output, so a limit that
+ * only fits the text can end a turn before its first word.
+ */
+const THINKING_ROOM_TOKENS = 12_288;
 
 export interface SpecialistUsage {
   inputTokens?: number | undefined;
@@ -28,6 +41,15 @@ export interface SpecialistBudgetOptions {
         providerId?: ProviderId;
       }) => Promise<ModelPricingRates | null> | ModelPricingRates | null)
     | undefined;
+  /** How many calls may run at the same time, and so have to share what is left. */
+  concurrentCalls?: number | undefined;
+}
+
+export interface RemainingBudget {
+  tokens: number;
+  usd: number;
+  /** For a model of unknown price. The same as `tokens` when left out. */
+  unpricedTokens?: number | undefined;
 }
 
 export type ReserveModelCall = (requested: number) => {
@@ -69,6 +91,14 @@ function normalizeTarget(target: SpecialistBudgetTarget): {
   };
 }
 
+/** The output limit for a turn whose text should fit into `textTokens`. */
+export function withThinkingRoom(target: SpecialistBudgetTarget, textTokens: number): number {
+  const { model } = findCatalogModel(normalizeTarget(target));
+  if (!model?.supportsReasoning) return textTokens;
+  const most = model.maxOutputTokens ?? Infinity;
+  return Math.max(textTokens, Math.min(textTokens + THINKING_ROOM_TOKENS, most));
+}
+
 function isValidBound(bound: unknown): bound is ModelPricingRates {
   if (!bound || typeof bound !== "object") return false;
   const candidate = bound as Record<string, unknown>;
@@ -85,11 +115,13 @@ function isValidBound(bound: unknown): bound is ModelPricingRates {
 // Output allocations are shared by all in-flight children. Input and reasoning tokens
 // are known only on receipt, so admission cannot guarantee an exact provider invoice.
 export function createSpecialistBudget(
-  remaining: () => { tokens: number; usd: number },
+  remaining: () => RemainingBudget,
   options?: SpecialistBudgetOptions
 ) {
+  const concurrentCalls = Math.max(1, options?.concurrentCalls ?? 1);
   let reservedTokens = 0;
   let reservedUsd = 0;
+  /** `requested` is the room for the text. A model that thinks gets more on top. */
   return async function run<T extends { usage?: SpecialistUsage | null | undefined }>(
     target: SpecialistBudgetTarget,
     requested: number,
@@ -129,12 +161,18 @@ export function createSpecialistBudget(
     }
 
     const rate = pricing ? pricing.outputUsdPerMillion / 1_000_000 : 0;
+    const affordable = (tokens: number, usd: number) =>
+      Math.min(tokens, rate > 0 ? usd / rate : Infinity);
     const reserve: ReserveModelCall = (limit) => {
       const available = remaining();
+      const tokensLeft = pricing
+        ? available.tokens
+        : Math.min(available.tokens, available.unpricedTokens ?? Infinity);
       const usd = available.usd - reservedUsd;
-      const tokens = Math.floor(
-        Math.min(limit, available.tokens - reservedTokens, rate > 0 ? usd / rate : Infinity)
-      );
+      // Thinking may use an equal share of what is left, so that it never costs others their turn.
+      const share = affordable(tokensLeft, available.usd) / concurrentCalls;
+      const wanted = Math.max(limit, Math.min(withThinkingRoom(normalizedTarget, limit), share));
+      const tokens = Math.floor(Math.min(wanted, affordable(tokensLeft - reservedTokens, usd)));
       if (usd <= 0 || !Number.isFinite(tokens) || tokens < 1)
         throw new Error("Run budget limit reached. No specialist capacity remains.");
       reservedTokens += tokens;

@@ -14,6 +14,7 @@ import {
   DIRECT_MODE_DELEGATION_ERROR,
   createSubagentToolCoordinator,
 } from "./subagentExecutor.js";
+import { alsoServingResponsesApi } from "../providers/openAiResponsesMock.js";
 
 type Provider = "google" | "openai" | "anthropic";
 const MODELS: Record<Provider, string> = {
@@ -127,13 +128,14 @@ async function runTurn(
     conversationId: string;
     userId: string;
     message?: string;
+    effort?: ChatRequest["effort"];
   }
 ): Promise<{ capture: TurnCapture; result: Awaited<ReturnType<typeof processChat>> }> {
   const capture: TurnCapture = { leadTools: null, requests: [] };
   const fetchMock = context.mock.method(
     globalThis,
     "fetch",
-    async (input: RequestInfo | URL, init?: RequestInit) => {
+    alsoServingResponsesApi(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = input instanceof Request ? input.url : String(input);
       const provider = providerOf(url);
       if (!provider) return new Response("not found", { status: 404 });
@@ -149,7 +151,7 @@ async function runTurn(
         }
       }
       return Response.json(textResponse(provider, "Done without delegation."));
-    }
+    })
   );
   try {
     const result = await processChat(
@@ -158,6 +160,7 @@ async function runTurn(
         conversationId: params.conversationId,
         swarmMode: params.swarmMode,
         messages: [{ role: "user", content: params.message ?? "Review this and summarize." }],
+        ...(params.effort ? { effort: params.effort } : {}),
       },
       { userId: params.userId, injectedApiKey: `fixture-${params.provider}-key` }
     );
@@ -234,6 +237,41 @@ test("Direct mode offers and runs no delegation on every provider, with and with
     db.close();
     // The sandbox mounts skills read-only.
     execFileSync("chmod", ["-R", "u+w", base]);
+    await fs.rm(base, { recursive: true, force: true });
+    if (previousBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = previousBaseDir;
+  }
+});
+
+test("a chat turn sends the chosen effort, with room to think and still answer", async (context) => {
+  const db = openChatDatabase(":memory:");
+  setSkillRepository(new SkillRepository(db));
+  const previousBaseDir = process.env["SANDBOX_BASE_DIR"];
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "chat-effort-"));
+  process.env["SANDBOX_BASE_DIR"] = base;
+  try {
+    const sent = async (effort: NonNullable<ChatRequest["effort"]>) => {
+      const { capture } = await runTurn(context, {
+        provider: "anthropic",
+        swarmMode: "auto",
+        conversationId: `conv-effort-${effort}`,
+        userId: "user-effort",
+        effort,
+      });
+      const body = JSON.parse(capture.requests[0]!) as {
+        max_tokens: number;
+        output_config?: { effort: string };
+      };
+      return { effort: body.output_config?.effort, budget: body.max_tokens };
+    };
+    const low = await sent("Low");
+    const max = await sent("Max");
+    assert.equal(low.effort, "low");
+    assert.equal(max.effort, "max");
+    assert.ok(max.budget > low.budget, `${max.budget} should exceed ${low.budget}`);
+  } finally {
+    setSkillRepository(null);
+    db.close();
     await fs.rm(base, { recursive: true, force: true });
     if (previousBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
     else process.env["SANDBOX_BASE_DIR"] = previousBaseDir;

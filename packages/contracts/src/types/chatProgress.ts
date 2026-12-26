@@ -8,6 +8,9 @@ import type {
 
 export type ChatTaskStatus = "pending" | "in_progress" | "completed";
 
+/** The longest plan Sara may write, and the app shows. */
+export const MAX_PLAN_TASKS = 12;
+
 export interface ChatProgressTask {
   id: string;
   title: string;
@@ -45,6 +48,19 @@ export const TYPED_HANDOFF_LIMITS = {
   openQuestions: 4,
   artifacts: 12,
   citations: 16,
+} as const;
+
+/** What a saved message keeps of the steps behind it. Saving an over-long step would be refused. */
+export const CHAT_ACTIVITY_LIMITS = {
+  activities: 60,
+  id: 96,
+  summary: 180,
+  phase: 48,
+  toolName: 80,
+  target: 160,
+  input: 400,
+  output: 800,
+  thoughtText: 6_000,
 } as const;
 
 export const CHAT_AGENT_ARCHETYPES = ["explorer", "analyst", "critic", "planner"] as const;
@@ -301,14 +317,24 @@ export type ChatProgressEvent =
   | {
       type: "activity";
       id?: string;
-      kind: "wait" | "agent" | "tool" | "thought";
+      /** `note`: a message from the user, at the point in the run where Sara read it. */
+      kind: "wait" | "agent" | "tool" | "thought" | "note";
       summary: string;
       phase?: string;
       status?: "active" | "completed" | "failed";
       toolName?: string;
+      /** What the step is about, such as the search words or a file name. */
       target?: string;
+      /** The command a tool ran. Other inputs are never sent: they are data, not reading matter. */
       input?: string;
+      /** The result in readable words, never the tool's raw data. */
       output?: string;
+      /** The next piece of a thought's text, or the whole text of a note. */
+      delta?: string;
+      /** How much of the answer had been sent when this happened, so the two can be shown in order. */
+      textOffset?: number;
+      /** Milliseconds since the run began. */
+      startedAtMs?: number;
       durationMs?: number;
     }
   | ({ type: "clarification" } & ChatClarificationRequest)

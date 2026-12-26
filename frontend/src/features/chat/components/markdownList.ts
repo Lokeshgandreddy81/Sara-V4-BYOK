@@ -11,7 +11,13 @@ export interface MixedMarkdownList {
   endIndex: number;
 }
 
-const listItemPattern = /^(\s*)(?:(\d+)[.)]|[-*+])\s+(.+)$/;
+/**
+ * List items, possibly still without text: "1. " is how one arrives. Everything that asks whether a
+ * line is an item and everything that reads one must agree, or a loop over items never ends.
+ */
+export const BULLET_ITEM = /^(\s*)[-*+]\s+(.*)$/;
+export const NUMBERED_ITEM = /^(\s*)(\d+)[.)]\s+(.*)$/;
+const LIST_ITEM = /^(\s*)(?:(\d+)[.)]|[-*+])\s+(.*)$/;
 
 export function parseMixedMarkdownList(
   lines: string[],
@@ -23,7 +29,7 @@ export function parseMixedMarkdownList(
   let index = startIndex;
 
   while (index < lines.length) {
-    const match = listItemPattern.exec(lines[index] ?? "");
+    const match = LIST_ITEM.exec(lines[index] ?? "");
     if (!match) break;
 
     const item: MarkdownListItem = {

@@ -8,11 +8,14 @@ import type {
   FlashcardRevealResponse,
   FlashcardUpdateRequest,
   FlashcardUpdateResponse,
+  FlashcardsMetadata,
+  LearnerFlashcard,
   ReviewRating,
   SqlLabRevealResponse,
   SqlLabSubmitResponse,
 } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
+import { parseFlashcardsMetadata } from "./flashcardsMessage";
 
 /**
  * /flashcards, /coding, /debug, and /sql card actions. Flashcard review never calls
@@ -55,17 +58,18 @@ export async function revealFlashcard(
   return body.back;
 }
 
+/** Counts once for each time the card is shown, however often the request is sent. */
 export function rateFlashcard(
   conversationId: string,
-  cardId: string,
+  card: Pick<LearnerFlashcard, "id" | "schedule">,
   rating: ReviewRating,
   userId?: string,
   fetcher: Fetch = defaultFetch(userId)
 ): Promise<FlashcardRateResponse> {
   return post<FlashcardRateResponse>(
     fetcher,
-    `/api/chat/flashcards/${id(cardId)}/rate`,
-    { conversationId, rating, requestId: `${cardId}-${Date.now()}` },
+    `/api/chat/flashcards/${id(card.id)}/rate`,
+    { conversationId, rating, requestId: `${card.id}-${card.schedule.reps}` },
     "Could not save your rating."
   );
 }
@@ -158,27 +162,14 @@ export function revealSqlLabQuery(
   );
 }
 
-/** The learner's message carrying a submission; the server adds the graded result for Sara. */
-export function formatCodingSubmissionMessage(
+/** The learner's message with an answer; the server adds the result for Sara. */
+export function formatSubmissionMessage(
+  kind: "solution" | "fix" | "query",
   title: string,
   language: string,
   code: string
 ): string {
-  return `My submission for **${title}**:\n\n\`\`\`${language.toLowerCase()}\n${code}\n\`\`\``;
-}
-
-/** The learner's message carrying a debug patch submission. */
-export function formatDebugSubmissionMessage(
-  title: string,
-  language: string,
-  code: string
-): string {
-  return `My fix for **${title}**:\n\n\`\`\`${language.toLowerCase()}\n${code}\n\`\`\``;
-}
-
-/** The learner's message carrying a SQL query submission. */
-export function formatSqlSubmissionMessage(title: string, sql: string): string {
-  return `My SQL query for **${title}**:\n\n\`\`\`sql\n${sql}\n\`\`\``;
+  return `My ${kind} for “${title}”:\n\n\`\`\`${language.toLowerCase()}\n${code}\n\`\`\``;
 }
 
 export type FsrsMasteryBand = "unseen" | "fragile" | "developing" | "proficient" | "mastered";
@@ -281,6 +272,20 @@ export async function fetchDueFlashcards(
     throw new Error(detail?.error || "Could not load due flashcards.");
   }
   return (await response.json()) as FlashcardDueQueueResponse;
+}
+
+/** The cards of a chat as they are now; an answer only has them as they were back then. */
+export async function fetchFlashcardDeck(
+  conversationId: string,
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<FlashcardsMetadata | null> {
+  const response = await fetcher(`/api/chat/flashcards/deck?conversationId=${id(conversationId)}`, {
+    method: "GET",
+  });
+  if (!response.ok) throw new Error("Could not load the flashcards of this chat.");
+  const { flashcards } = (await response.json()) as { flashcards: unknown };
+  return parseFlashcardsMetadata(flashcards) ?? null;
 }
 
 /** Edits or archives an owned flashcard while keeping its FSRS-6 schedule intact. */

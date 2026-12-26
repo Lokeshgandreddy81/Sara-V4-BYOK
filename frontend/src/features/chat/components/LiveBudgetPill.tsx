@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowUpRight, DollarSign, Shield, TrendingUp } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
+import { isDraftConversationId } from "../state/chatConversationStore";
 
 interface LiveBudgetPillProps {
   userId?: string | undefined;
@@ -54,75 +55,79 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
       return;
     }
     let cancelled = false;
-    void authenticatedChatFetch("/api/chat/usage/summary?days=30")
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            alert?: {
-              level?: "ok" | "warning" | "exceeded";
-              percentUsed?: number;
-              monthlySpendUsd?: number;
-              monthlyBudgetUsd?: number;
-            };
-            budget?: {
-              hardCapEnabled?: boolean;
-              autoDowngradeEnabled?: boolean;
-              fallbackModelId?: string | null;
-            };
-            forecast?: BurnForecastSnapshot;
-            byModel?: Array<{
-              modelId?: string;
-              model?: string;
-              runs?: number;
-              requests?: number;
-              estimatedCostUsd?: number;
-            }>;
-          } | null
-        ) => {
-          if (cancelled || !data?.alert) return;
-          const topModels: ModelUsageEntry[] = Array.isArray(data.byModel)
-            ? data.byModel
-                .filter((m) => typeof m.modelId === "string" || typeof m.model === "string")
-                .slice(0, 3)
-                .map((m) => ({
-                  model: m.modelId ?? m.model ?? "unknown",
-                  requests: m.runs ?? m.requests ?? 0,
-                  estimatedCostUsd: m.estimatedCostUsd ?? 0,
-                }))
-            : [];
-          setSnapshot({
-            alertLevel: data.alert.level ?? "ok",
-            percentUsed: data.alert.percentUsed ?? 0,
-            monthlySpendUsd: data.alert.monthlySpendUsd ?? 0,
-            monthlyBudgetUsd: data.alert.monthlyBudgetUsd ?? 25,
-            hardCapEnabled: Boolean(data.budget?.hardCapEnabled),
-            autoDowngradeEnabled: Boolean(data.budget?.autoDowngradeEnabled),
-            fallbackModelId: data.budget?.fallbackModelId ?? null,
-            forecast: data.forecast ?? null,
-            topModels,
-          });
-        }
-      )
-      .catch(() => undefined);
-
-    if (conversationId && !conversationId.startsWith("temp")) {
-      void authenticatedChatFetch(
-        `/api/chat/usage/conversations/${encodeURIComponent(conversationId)}`
-      )
+    // Chat and message count change several times while a chat opens: load once they settled.
+    const timer = window.setTimeout(() => {
+      void authenticatedChatFetch("/api/chat/usage/summary?days=30")
         .then((res) => (res.ok ? res.json() : null))
-        .then((data: { estimatedCostUsd?: number } | null) => {
-          if (!cancelled && typeof data?.estimatedCostUsd === "number") {
-            setConvCostUsd(data.estimatedCostUsd);
+        .then(
+          (
+            data: {
+              alert?: {
+                level?: "ok" | "warning" | "exceeded";
+                percentUsed?: number;
+                monthlySpendUsd?: number;
+                monthlyBudgetUsd?: number;
+              };
+              budget?: {
+                hardCapEnabled?: boolean;
+                autoDowngradeEnabled?: boolean;
+                fallbackModelId?: string | null;
+              };
+              forecast?: BurnForecastSnapshot;
+              byModel?: Array<{
+                modelId?: string;
+                model?: string;
+                runs?: number;
+                requests?: number;
+                estimatedCostUsd?: number;
+              }>;
+            } | null
+          ) => {
+            if (cancelled || !data?.alert) return;
+            const topModels: ModelUsageEntry[] = Array.isArray(data.byModel)
+              ? data.byModel
+                  .filter((m) => typeof m.modelId === "string" || typeof m.model === "string")
+                  .slice(0, 3)
+                  .map((m) => ({
+                    model: m.modelId ?? m.model ?? "unknown",
+                    requests: m.runs ?? m.requests ?? 0,
+                    estimatedCostUsd: m.estimatedCostUsd ?? 0,
+                  }))
+              : [];
+            setSnapshot({
+              alertLevel: data.alert.level ?? "ok",
+              percentUsed: data.alert.percentUsed ?? 0,
+              monthlySpendUsd: data.alert.monthlySpendUsd ?? 0,
+              monthlyBudgetUsd: data.alert.monthlyBudgetUsd ?? 25,
+              hardCapEnabled: Boolean(data.budget?.hardCapEnabled),
+              autoDowngradeEnabled: Boolean(data.budget?.autoDowngradeEnabled),
+              fallbackModelId: data.budget?.fallbackModelId ?? null,
+              forecast: data.forecast ?? null,
+              topModels,
+            });
           }
-        })
+        )
         .catch(() => undefined);
-    } else {
-      setConvCostUsd(null);
-    }
+
+      if (conversationId && !isDraftConversationId(conversationId)) {
+        void authenticatedChatFetch(
+          `/api/chat/usage/conversations/${encodeURIComponent(conversationId)}`
+        )
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data: { estimatedCostUsd?: number } | null) => {
+            if (!cancelled && typeof data?.estimatedCostUsd === "number") {
+              setConvCostUsd(data.estimatedCostUsd);
+            }
+          })
+          .catch(() => undefined);
+      } else {
+        setConvCostUsd(null);
+      }
+    }, 250);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [userId, conversationId, refreshTrigger]);
 
@@ -176,7 +181,7 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         onClick={() => setIsOpen((prev) => !prev)}
-        title={`Month-to-date BYOK spend: $${snapshot.monthlySpendUsd.toFixed(4)} of $${snapshot.monthlyBudgetUsd.toFixed(2)} (${snapshot.percentUsed}%)${
+        title={`Spent this month: $${snapshot.monthlySpendUsd.toFixed(4)} of $${snapshot.monthlyBudgetUsd.toFixed(2)} (${snapshot.percentUsed}%)${
           isDowngrading ? ` · Auto-downgrade active -> ${snapshot.fallbackModelId}` : ""
         }`}
         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono select-none transition-colors cursor-pointer ${toneClass}`}
@@ -296,7 +301,7 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
               }`}
             >
               <Shield size={10} />
-              Hard Cap: {snapshot.hardCapEnabled ? "On" : "Off"}
+              Limit: {snapshot.hardCapEnabled ? "On" : "Off"}
             </span>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${

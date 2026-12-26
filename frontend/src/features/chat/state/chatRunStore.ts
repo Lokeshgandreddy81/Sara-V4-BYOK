@@ -1,4 +1,4 @@
-import type { LiveChatProgress } from "../components/thinkingProgress";
+import type { LiveChatActivity, LiveChatProgress } from "../components/thinkingProgress";
 import type { TurnRetryState } from "./turnPhase";
 import type { ChatClarificationRequest, ChatPermissionRequest } from "@charan-interiors/contracts";
 import type { ChatRunExecutionContext, ChatRunExecutionRequest } from "./chatRunExecutor";
@@ -33,7 +33,10 @@ export interface ActiveConversationRun {
   pendingDispatch: QueuedChatMessage | null;
   backendRunId: string | null;
   steerToken: string | null;
-  appliedSteeringNotes: string[];
+  /** Messages passed on to this run that Sara has not read yet. */
+  waitingNotes: QueuedChatMessage[];
+  /** The question got no answer because the server has no key for this model. */
+  modelWithoutKey?: AiModelId;
 }
 
 export interface QueuedChatMessage {
@@ -61,6 +64,43 @@ export type StartChatRunResult =
 export const MAX_CONCURRENT_CLIENT_STREAMS = 3;
 export const MAX_SETTLED_RUNS = 20;
 
+/**
+ * Whether the run has written text and done nothing else. Starting it over then loses no work, and
+ * a new message is answered sooner than by waiting for the text to end.
+ */
+export function hasOnlyWrittenText(run: ActiveConversationRun): boolean {
+  const progress = run.thinkingProgress;
+  const didWork =
+    progress?.mode === "swarm" ||
+    progress?.activities?.some((activity) => activity.kind !== "thought");
+  return Boolean(run.streamingContent.trim()) && !didWork;
+}
+
+/** The server tidies up a message before Sara reads it, so only the words are compared. */
+function hasSameWords(first: string, second: string): boolean {
+  const words = (text: string) => text.replace(/[\s\p{Cc}]+/gu, " ").trim();
+  return words(first) === words(second);
+}
+
+/** Whether a thought got longer and nothing else changed. */
+function onlyThoughtsGrew(before: LiveChatProgress | null, after: LiveChatProgress): boolean {
+  if (before?.mode !== "status" || after.mode !== "status" || before.summary !== after.summary) {
+    return false;
+  }
+  const previous = before.activities ?? [];
+  const next = after.activities ?? [];
+  return (
+    previous.length === next.length &&
+    next.every((activity, index) => {
+      const old = previous[index]!;
+      return (
+        activity === old ||
+        (activity.kind === "thought" && activity.id === old.id && activity.status === old.status)
+      );
+    })
+  );
+}
+
 export class ChatRunStore {
   private readonly runs = new Map<string, ActiveConversationRun>();
   private readonly aliases = new Map<string, string>();
@@ -84,6 +124,12 @@ export class ChatRunStore {
 
   getStreamingContent = (runKey: string): string =>
     this.runs.get(this.resolveKey(runKey))?.streamingContent ?? "";
+
+  getStreamingActivities = (runKey: string): readonly LiveChatActivity[] | undefined =>
+    this.runs.get(this.resolveKey(runKey))?.thinkingProgress?.activities;
+
+  getWaitingNotes = (runKey: string): readonly QueuedChatMessage[] | undefined =>
+    this.runs.get(this.resolveKey(runKey))?.waitingNotes;
 
   getRun(runKey: string): ActiveConversationRun | undefined {
     return this.runs.get(this.resolveKey(runKey));
@@ -157,7 +203,7 @@ export class ChatRunStore {
       pendingDispatch: existingRun?.pendingDispatch ?? null,
       backendRunId: null,
       steerToken: null,
-      appliedSteeringNotes: [],
+      waitingNotes: [],
     };
     this.runs.set(resolvedRunKey, run);
     this.publish();
@@ -189,6 +235,17 @@ export class ChatRunStore {
       streamingContent: current.streamingContent + delta,
     });
     this.publishContent();
+    return true;
+  }
+
+  /** Like text, a growing thought only updates the answer, not everything around it. */
+  updateProgress(runKey: string, thinkingProgress: LiveChatProgress): boolean {
+    const resolvedRunKey = this.resolveKey(runKey);
+    const current = this.runs.get(resolvedRunKey);
+    if (!current || current.status !== "streaming") return false;
+    this.runs.set(resolvedRunKey, { ...current, thinkingProgress });
+    if (onlyThoughtsGrew(current.thinkingProgress, thinkingProgress)) this.publishContent();
+    else this.publish();
     return true;
   }
 
@@ -277,7 +334,13 @@ export class ChatRunStore {
     const resolvedRunKey = this.resolveKey(runKey);
     const run = this.runs.get(resolvedRunKey);
     if (!run || run.streamSettled) return false;
-    this.runs.set(resolvedRunKey, { ...run, streamSettled: true });
+    this.runs.set(resolvedRunKey, {
+      ...run,
+      streamSettled: true,
+      // What Sara did not get to read is still to be sent.
+      queuedMessages: [...run.waitingNotes, ...run.queuedMessages],
+      waitingNotes: [],
+    });
     this.pruneSettledRuns();
     this.publish();
     return true;
@@ -345,40 +408,48 @@ export class ChatRunStore {
     return { ok: true, dispatch: null, waitingForSettlement: true };
   }
 
-  /** Consumes a queued message as mid-turn steering without aborting the active stream. */
-  recordMidTurnSteer(runKey: string, messageId: string): QueuedChatMessage | null {
-    const resolvedRunKey = this.resolveKey(runKey);
-    const run = this.runs.get(resolvedRunKey);
+  /**
+   * Takes a message out of the queue to pass it on to the running answer. It waits beside the
+   * answer until Sara has read it, and goes back to the queue if that never happens.
+   */
+  passOnMessage(runKey: string, messageId: string): QueuedChatMessage | null {
+    const run = this.getRun(runKey);
     if (!run || run.status !== "streaming" || run.streamSettled) return null;
     const message = run.queuedMessages.find((item) => item.id === messageId);
     if (!message) return null;
-    const queuedMessages = run.queuedMessages.filter((item) => item.id !== messageId);
-    const trimmed = message.text.replace(/\s+/g, " ").trim();
-    const summary = `Steer requested: ${trimmed.slice(0, 90)}`;
-    const steerActivity = {
-      id: `steer-${message.id}`,
-      kind: "thought" as const,
-      summary,
-      status: "active" as const,
-    };
-    const nextProgress: LiveChatProgress = run.thinkingProgress
-      ? {
-          ...run.thinkingProgress,
-          activities: [...(run.thinkingProgress.activities ?? []), steerActivity].slice(-32),
-        }
-      : {
-          mode: "status",
-          summary: "Steered active turn",
-          activities: [steerActivity],
-        };
-    this.runs.set(resolvedRunKey, {
+    this.runs.set(run.runKey, {
       ...run,
-      queuedMessages,
-      appliedSteeringNotes: [...run.appliedSteeringNotes, trimmed],
-      thinkingProgress: nextProgress,
+      queuedMessages: run.queuedMessages.filter((item) => item !== message),
+      waitingNotes: [...run.waitingNotes, message],
     });
     this.publish();
     return message;
+  }
+
+  /** Puts a message back in the queue that the run did not take. */
+  takeBackMessage(runKey: string, messageId: string): boolean {
+    const run = this.getRun(runKey);
+    const message = run?.waitingNotes.find((item) => item.id === messageId);
+    if (!run || !message) return false;
+    this.runs.set(run.runKey, {
+      ...run,
+      queuedMessages: [message, ...run.queuedMessages],
+      waitingNotes: run.waitingNotes.filter((item) => item !== message),
+    });
+    this.publish();
+    return true;
+  }
+
+  markNoteRead(runKey: string, text: string): boolean {
+    const run = this.getRun(runKey);
+    const read = run?.waitingNotes.find((note) => hasSameWords(note.text, text));
+    if (!run || !read) return false;
+    this.runs.set(run.runKey, {
+      ...run,
+      waitingNotes: run.waitingNotes.filter((note) => note !== read),
+    });
+    this.publish();
+    return true;
   }
 
   takePendingDispatch(runKey: string): QueuedChatMessage | null {

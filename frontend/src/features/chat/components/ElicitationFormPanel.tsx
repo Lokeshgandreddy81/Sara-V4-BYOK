@@ -55,7 +55,7 @@ export const ElicitationFormPanel: React.FC<ElicitationFormPanelProps> = ({
         <button
           type="submit"
           disabled={disabled}
-          className={`rounded-md bg-[var(--text-strong,#171717)] font-medium text-white disabled:opacity-50 ${size}`}
+          className={`rounded-md bg-[var(--text-strong,#171717)] font-medium text-[var(--surface-base,#ffffff)] disabled:opacity-50 ${size}`}
         >
           Submit
         </button>

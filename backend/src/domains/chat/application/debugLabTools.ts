@@ -14,15 +14,14 @@ import {
   type SanitizedDebugLabChallenge,
 } from "@charan-interiors/contracts";
 import {
-  asDatabaseClient,
-  type DatabaseClient,
-} from "../../../platform/database/databaseClient.js";
-import {
   LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
   LOOKUP_ROADMAP_NODE_TOOL_NAME,
 } from "./knowledgeGroundingTools.js";
 import { isCodingProcessRunnerEnabled } from "./codingChallengesTools.js";
 import { runCodingTestCases, runCodingTests } from "./codingRunner.js";
+import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
+
+export type DebugLabStore = ExerciseStore<DebugLabChallenge, DebugLabGradeResult>;
 
 export interface DebugLabAnthropicToolDefinition {
   name: string;
@@ -66,34 +65,14 @@ export function getDebugLabSystemPrompt(topic?: string): string {
   return topic ? `${base}\n\nRequested topic / bug focus: ${topic}` : base;
 }
 
-export interface DebugLabRecord {
-  challenge: DebugLabChallenge;
-  ownerId?: string | undefined;
-  conversationId?: string | undefined;
-  attempts: number;
-  passed: boolean;
-  passedCount: number;
-  totalCount: number;
-  solutionRevealed: boolean;
-  lastGrade?: DebugLabGradeResult | undefined;
-}
-
-interface DebugLabSnapshot {
-  version: 1;
-  kind: "debug_lab";
-  ownerId: string;
-  conversationId: string;
-  records: DebugLabRecord[];
-  latestChallengeId?: string | undefined;
-  updatedAt: number;
-}
-
 /**
  * Projects a server-side debug-lab record into a strictly learner-safe view.
  * Strips all hidden regression tests and withholds `referenceFix`/`rootCause`
  * until `solutionRevealed` is true.
  */
-export function sanitizeDebugLabChallenge(record: DebugLabRecord): SanitizedDebugLabChallenge {
+export function sanitizeDebugLabChallenge(
+  record: ExerciseRecord<DebugLabChallenge, DebugLabGradeResult>
+): SanitizedDebugLabChallenge {
   const visibleCases: CodingTestCase[] = [];
   let hiddenTestCount = 0;
 
@@ -158,196 +137,24 @@ export function sanitizeDebugCaseResults(
   });
 }
 
-export class DebugLabStore {
-  private readonly records = new Map<string, DebugLabRecord>();
-  private readonly latestByConversation = new Map<string, string>();
-
-  saveChallenge(
-    challenge: DebugLabChallenge,
-    options?: { conversationId?: string | undefined; ownerId?: string | undefined }
-  ): DebugLabRecord {
-    const record: DebugLabRecord = {
-      challenge,
-      ...(options?.ownerId ? { ownerId: options.ownerId } : {}),
-      ...(options?.conversationId ? { conversationId: options.conversationId } : {}),
-      attempts: 0,
-      passed: false,
-      passedCount: 0,
-      totalCount: challenge.testCases.length,
-      solutionRevealed: false,
-    };
-    this.records.set(challenge.id, record);
-    if (options?.conversationId) {
-      this.latestByConversation.set(options.conversationId, challenge.id);
-    }
-    return record;
-  }
-
-  getRecord(challengeId: string): DebugLabRecord | undefined {
-    return this.records.get(challengeId);
-  }
-
-  getSanitizedChallenge(challengeId: string): SanitizedDebugLabChallenge | undefined {
-    const record = this.records.get(challengeId);
-    return record ? sanitizeDebugLabChallenge(record) : undefined;
-  }
-
-  recordGrade(challengeId: string, grade: DebugLabGradeResult): DebugLabRecord | undefined {
-    const record = this.records.get(challengeId);
-    if (!record) return undefined;
-    record.attempts = grade.attemptNumber;
-    record.passed = record.passed || grade.passed;
-    record.passedCount = grade.passedCount;
-    record.totalCount = grade.totalCount;
-    if (grade.solutionRevealed || grade.passed) {
-      record.solutionRevealed = true;
-    }
-    record.lastGrade = grade;
-    return record;
-  }
-
-  revealSolution(challengeId: string): SanitizedDebugLabChallenge | undefined {
-    const record = this.records.get(challengeId);
-    if (!record) return undefined;
-    record.solutionRevealed = true;
-    return sanitizeDebugLabChallenge(record);
-  }
-
-  getActiveMetadataForConversation(conversationId: string, topic?: string): DebugLabMetadata {
-    const latestId = this.latestByConversation.get(conversationId);
-    const record = latestId ? this.records.get(latestId) : undefined;
-    if (!record) {
-      return {
-        mode: "debug",
-        ...(topic ? { topic } : {}),
-      };
-    }
-    return {
-      mode: "debug",
-      activeChallengeId: record.challenge.id,
-      ...((topic ?? record.challenge.topic) ? { topic: topic ?? record.challenge.topic } : {}),
-      language: record.challenge.language,
-      passedCount: record.passedCount,
-      totalCount: record.totalCount,
-      solutionRevealed: record.solutionRevealed,
-      challenge: sanitizeDebugLabChallenge(record),
-      ...(record.lastGrade ? { lastGrade: record.lastGrade } : {}),
-    };
-  }
-
-  exportConversationSnapshot(ownerId: string, conversationId: string): DebugLabSnapshot | null {
-    const records: DebugLabRecord[] = [];
-    for (const record of this.records.values()) {
-      if (
-        record.conversationId === conversationId &&
-        (!record.ownerId || record.ownerId === ownerId)
-      ) {
-        records.push(record);
-      }
-    }
-    if (records.length === 0) return null;
-    return {
-      version: 1,
-      kind: "debug_lab",
-      ownerId,
-      conversationId,
-      records,
-      latestChallengeId: this.latestByConversation.get(conversationId),
-      updatedAt: Date.now(),
-    };
-  }
-
-  restoreConversationSnapshot(snapshot: DebugLabSnapshot): void {
-    for (const record of snapshot.records) {
-      this.records.set(record.challenge.id, record);
-    }
-    if (snapshot.latestChallengeId) {
-      this.latestByConversation.set(snapshot.conversationId, snapshot.latestChallengeId);
-    }
-  }
-
-  clear(): void {
-    this.records.clear();
-    this.latestByConversation.clear();
-  }
-}
-
-export const debugLabStore = new DebugLabStore();
-
-const DEBUG_SESSION_PREFIX = "debug:";
-
-interface DebugStateRow {
-  state_json: string;
-}
-
-function isDebugLabSnapshot(value: unknown): value is DebugLabSnapshot {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const rec = value as Record<string, unknown>;
-  return (
-    rec["version"] === 1 &&
-    rec["kind"] === "debug_lab" &&
-    typeof rec["ownerId"] === "string" &&
-    typeof rec["conversationId"] === "string" &&
-    Array.isArray(rec["records"])
-  );
-}
-
-/**
- * Reuses `coding_challenge_sessions` with a `debug:` conversation key prefix
- * so /debug challenges persist across restarts without a new DB migration.
- */
-export async function loadDebugLabState(
-  userId: string | undefined,
-  conversationId: string | undefined,
-  db?: DatabaseClient
-): Promise<void> {
-  if (!userId || !conversationId) return;
-  try {
-    const client = db ?? asDatabaseClient();
-    const row = await client.get<DebugStateRow>(
-      `SELECT state_json FROM coding_challenge_sessions WHERE user_id = ? AND conversation_id = ?`,
-      [userId, `${DEBUG_SESSION_PREFIX}${conversationId}`]
-    );
-    if (!row) return;
-    const parsed: unknown = JSON.parse(row.state_json);
-    if (
-      isDebugLabSnapshot(parsed) &&
-      parsed.ownerId === userId &&
-      parsed.conversationId === conversationId
-    ) {
-      debugLabStore.restoreConversationSnapshot(parsed);
-    }
-  } catch (error) {
-    console.warn("[debug-lab] could not load session state", error);
-  }
-}
-
-export async function saveDebugLabState(
-  userId: string | undefined,
-  conversationId: string | undefined,
-  db?: DatabaseClient
-): Promise<void> {
-  if (!userId || !conversationId) return;
-  const snapshot = debugLabStore.exportConversationSnapshot(userId, conversationId);
-  if (!snapshot) return;
-  try {
-    const client = db ?? asDatabaseClient();
-    await client.run(
-      `INSERT INTO coding_challenge_sessions(user_id, conversation_id, state_json, updated_at)
-       VALUES (?, ?, ?, ?)
-       ON CONFLICT(user_id, conversation_id) DO UPDATE SET
-         state_json = excluded.state_json,
-         updated_at = excluded.updated_at`,
-      [
-        userId,
-        `${DEBUG_SESSION_PREFIX}${conversationId}`,
-        JSON.stringify(snapshot),
-        snapshot.updatedAt,
-      ]
-    );
-  } catch (error) {
-    console.warn("[debug-lab] could not save session state", error);
-  }
+export function toDebugLabMetadata(store: DebugLabStore, askedTopic?: string): DebugLabMetadata {
+  const record = store.latest;
+  const topic = askedTopic ?? record?.challenge.topic;
+  return {
+    mode: "debug",
+    ...(topic ? { topic } : {}),
+    ...(record
+      ? {
+          activeChallengeId: record.challenge.id,
+          language: record.challenge.language,
+          passedCount: record.lastGrade?.passedCount ?? 0,
+          totalCount: record.lastGrade?.totalCount ?? record.challenge.testCases.length,
+          solutionRevealed: record.solutionRevealed,
+          challenge: sanitizeDebugLabChallenge(record),
+          ...(record.lastGrade ? { lastGrade: record.lastGrade } : {}),
+        }
+      : {}),
+  };
 }
 
 export function getDebugLabToolDefinitions(): DebugLabAnthropicToolDefinition[] {
@@ -448,12 +255,6 @@ export function getDebugLabToolDefinitions(): DebugLabAnthropicToolDefinition[] 
   ];
 }
 
-export interface DebugLabToolExecutionContext {
-  conversationId?: string | undefined;
-  ownerId?: string | undefined;
-  store?: DebugLabStore | undefined;
-}
-
 export interface DebugLabToolExecutionResult {
   content: string;
   isError?: boolean | undefined;
@@ -490,10 +291,8 @@ function summarizeVisibleVsHidden(caseResults: readonly CodingTestCaseResult[]) 
 export async function executeDebugLabTool(
   toolName: string,
   rawInput: unknown,
-  context: DebugLabToolExecutionContext = {}
+  store: DebugLabStore
 ): Promise<DebugLabToolExecutionResult> {
-  const store = context.store ?? debugLabStore;
-
   if (toolName === "pose_debug_challenge") {
     const parsed = PoseDebugLabChallengeInputSchema.safeParse(rawInput);
     if (!parsed.success) {
@@ -505,7 +304,7 @@ export async function executeDebugLabTool(
 
     const input = parsed.data;
     const challenge: DebugLabChallenge = {
-      id: input.id ?? `dbg-${crypto.randomUUID().slice(0, 8)}`,
+      id: `dbg-${crypto.randomUUID()}`,
       title: input.title,
       symptom: input.symptom,
       language: input.language,
@@ -520,11 +319,7 @@ export async function executeDebugLabTool(
       createdAt: Date.now(),
     };
 
-    const record = store.saveChallenge(challenge, {
-      conversationId: context.conversationId,
-      ownerId: context.ownerId,
-    });
-    const sanitized = sanitizeDebugLabChallenge(record);
+    const sanitized = sanitizeDebugLabChallenge(store.add(challenge));
 
     return {
       challenge: sanitized,
@@ -550,7 +345,7 @@ export async function executeDebugLabTool(
     }
 
     const input = parsed.data;
-    const record = store.getRecord(input.challengeId);
+    const record = store.find(input.challengeId);
     if (!record) {
       return {
         isError: true,
@@ -620,7 +415,7 @@ export async function executeDebugLabTool(
       attemptNumber: record.attempts + 1,
     });
 
-    store.recordGrade(record.challenge.id, grade);
+    store.recordGrade(grade.challengeId, grade);
     const sanitizedChallenge = sanitizeDebugLabChallenge(record);
 
     return {
@@ -646,20 +441,21 @@ export async function executeDebugLabTool(
       };
     }
 
-    const revealed = store.revealSolution(parsed.data.challengeId);
-    if (!revealed) {
+    const record = store.reveal(parsed.data.challengeId);
+    if (!record) {
       return {
         isError: true,
         content: `Debug challenge "${parsed.data.challengeId}" was not found.`,
       };
     }
 
+    const challenge = sanitizeDebugLabChallenge(record);
     return {
-      challenge: revealed,
+      challenge,
       content: JSON.stringify(
         {
           ok: true,
-          challenge: revealed,
+          challenge,
         },
         null,
         2

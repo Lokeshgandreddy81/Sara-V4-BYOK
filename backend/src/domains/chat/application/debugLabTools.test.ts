@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  DebugLabStore,
   executeDebugLabTool,
   getDebugLabToolDefinitions,
   isDebugLabToolName,
   sanitizeDebugLabChallenge,
+  type DebugLabStore,
 } from "./debugLabTools.js";
+import { ExerciseStore } from "./exerciseStore.js";
 
 describe("debugLabTools", () => {
   it("registers pose, grade, reveal, and lookup_roadmap_node tools", () => {
@@ -24,11 +25,10 @@ describe("debugLabTools", () => {
   });
 
   it("keeps hidden regression tests, referenceFix, and rootCause strictly isolated until pass or reveal", async () => {
-    const store = new DebugLabStore();
+    const store: DebugLabStore = new ExerciseStore();
     const poseResult = await executeDebugLabTool(
       "pose_debug_challenge",
       {
-        id: "dbg-binary-search",
         title: "Fix off-by-one in binarySearch",
         symptom: "binarySearch returns -1 when the target is at the last index.",
         language: "JavaScript",
@@ -67,7 +67,7 @@ describe("debugLabTools", () => {
         rootCause: "Using strict `<` exits before checking the final remaining element.",
         topic: "Binary Search",
       },
-      { conversationId: "conv-debug-1", ownerId: "user-1", store }
+      store
     );
 
     assert.equal(poseResult.isError, undefined);
@@ -84,10 +84,10 @@ describe("debugLabTools", () => {
     const failGrade = await executeDebugLabTool(
       "grade_debug_patch",
       {
-        challengeId: "dbg-binary-search",
+        challengeId: poseResult.challenge.id,
         code: poseResult.challenge.buggyCode,
       },
-      { conversationId: "conv-debug-1", ownerId: "user-1", store }
+      store
     );
     assert.equal(failGrade.isError, undefined);
     assert.ok(failGrade.grade);
@@ -110,10 +110,10 @@ describe("debugLabTools", () => {
     const passGrade = await executeDebugLabTool(
       "grade_debug_patch",
       {
-        challengeId: "dbg-binary-search",
+        challengeId: poseResult.challenge.id,
         code: fixedCode,
       },
-      { conversationId: "conv-debug-1", ownerId: "user-1", store }
+      store
     );
     assert.equal(passGrade.isError, undefined);
     assert.ok(passGrade.grade);
@@ -127,11 +127,10 @@ describe("debugLabTools", () => {
   });
 
   it("reveals referenceFix and rootCause on explicit reveal_debug_fix", async () => {
-    const store = new DebugLabStore();
-    await executeDebugLabTool(
+    const store: DebugLabStore = new ExerciseStore();
+    const { challenge } = await executeDebugLabTool(
       "pose_debug_challenge",
       {
-        id: "dbg-reveal-1",
         title: "Fix sum bug",
         symptom: "Returns NaN on empty array",
         language: "JavaScript",
@@ -143,17 +142,17 @@ describe("debugLabTools", () => {
         referenceFix: "function sum(a) { return a.reduce((x, y) => x + y, 0); }",
         rootCause: "Missing initial accumulator value 0.",
       },
-      { conversationId: "conv-2", store }
+      store
     );
 
-    const before = store.getRecord("dbg-reveal-1");
+    const before = store.find(challenge!.id);
     assert.ok(before);
     assert.equal(sanitizeDebugLabChallenge(before).referenceFix, undefined);
 
     const revealResult = await executeDebugLabTool(
       "reveal_debug_fix",
-      { challengeId: "dbg-reveal-1" },
-      { conversationId: "conv-2", store }
+      { challengeId: challenge!.id },
+      store
     );
     assert.equal(revealResult.isError, undefined);
     assert.equal(revealResult.challenge?.solutionRevealed, true);

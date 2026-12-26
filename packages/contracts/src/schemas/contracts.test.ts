@@ -119,6 +119,22 @@ test("ParsePdfChaptersRequestSchema: enforces XOR between base64Data and storage
   }
 });
 
+test("a long chat and a long answer can be sent and saved", () => {
+  const messages = Array.from({ length: 401 }, (_, index) => ({
+    role: index % 2 ? "assistant" : "user",
+    content: `Message ${index + 1}`,
+  }));
+  assert.ok(ChatRequestSchema.safeParse({ messages, model: "claude-sonnet-5.5" }).success);
+
+  const report = "A long report. ".repeat(20_000);
+  const chat = [...messages.slice(0, 3), { role: "user", content: "Shorter, please" }];
+  chat[1] = { role: "assistant", content: report };
+  assert.ok(ChatRequestSchema.safeParse({ messages: chat, model: "claude-sonnet-5.5" }).success);
+  assert.ok(
+    AppendConversationMessageRequestSchema.safeParse({ role: "assistant", content: report }).success
+  );
+});
+
 test("ChatMessageSchema & ChatRequestSchema: validates message constraints and unique skill IDs", () => {
   // ChatMessageSchema accepts valid roles
   const validMsg = ChatMessageSchema.safeParse({

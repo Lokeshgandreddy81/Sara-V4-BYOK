@@ -401,6 +401,7 @@ test.describe("Prompt Genie V3 upgrades (T15–T19)", () => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/chat/);
     const initialUrl = page.url();
+    await page.getByTestId("chat-composer").fill("A draft to refine");
     await page.getByTestId("chat-prompt-genie-menu-trigger").click();
     await page.getByTestId("prompt-genie-open-settings").click();
 
@@ -487,7 +488,11 @@ test.describe("Prompt Genie V3 upgrades (T15–T19)", () => {
     const streamsAfterFirstTurn = mocks.getStreamPayloads().length;
 
     // Click Refine prompt on the completed assistant reply -> select "Too verbose"
-    await page.getByTestId("chat-refine-from-miss-trigger").click();
+    const openMissMenu = async () => {
+      await page.getByRole("button", { name: "More response actions" }).click();
+      await page.getByTestId("chat-refine-from-miss-trigger").click();
+    };
+    await openMissMenu();
     const missMenu = page.getByTestId("chat-refine-from-miss-menu");
     await expect(missMenu).toBeVisible();
 
@@ -498,7 +503,7 @@ test.describe("Prompt Genie V3 upgrades (T15–T19)", () => {
     expect(page.url()).toBe(threadUrl);
 
     // Reopen and choose "Too verbose"
-    await page.getByTestId("chat-refine-from-miss-trigger").click();
+    await openMissMenu();
     await page.getByTestId("chat-refine-miss-reason-too_verbose").click();
 
     await expect(page.getByTestId("prompt-genie-review-banner")).toBeVisible();

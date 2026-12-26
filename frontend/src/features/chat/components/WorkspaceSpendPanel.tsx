@@ -15,6 +15,9 @@ export interface WorkspaceSpendPanelProps {
 }
 
 function formatCompactTokens(tokens: number): string {
+  if (tokens >= 1_000_000 && tokens % 1_000_000 === 0) {
+    return `${tokens / 1_000_000}M tok`;
+  }
   if (tokens >= 1000 && tokens % 1000 === 0) {
     return `${tokens / 1000}k tok`;
   }
@@ -165,6 +168,8 @@ export const WorkspaceSpendPanel: React.FC<WorkspaceSpendPanelProps> = ({
                 <span className="font-medium text-[var(--text-strong,#171717)] tabular-nums">
                   ${bounds.maxRunCostUsd.toFixed(2)} / run ·{" "}
                   {formatCompactTokens(bounds.maxRunTokens)} / run
+                  {bounds.maxUnpricedRunTokens &&
+                    ` · ${formatCompactTokens(bounds.maxUnpricedRunTokens)} / run unpriced`}
                 </span>
               </div>
               <div className="flex shrink-0 items-center gap-1">

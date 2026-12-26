@@ -35,7 +35,7 @@ export const RoadmapStickyHeader: React.FC<RoadmapStickyHeaderProps> = ({
   const percentText = formatRoadmapPercent(summary.completed, summary.percent);
 
   return (
-    <div className="sticky top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-3 border-b border-neutral-100 bg-white/95 px-6 backdrop-blur-xs">
+    <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-neutral-100 bg-white/95 pl-15 pr-6 backdrop-blur-xs md:h-12 md:pl-9">
       <div className="flex min-w-0 items-center gap-2.5">
         <button
           type="button"

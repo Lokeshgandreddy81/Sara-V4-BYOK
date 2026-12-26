@@ -14,6 +14,7 @@ import {
 } from "../../../platform/storage/supabaseStorage.js";
 import type { ProjectRepository } from "../repositories/projectRepository.js";
 import { createProjectRepository } from "../../../composition/projectRepository.js";
+import { deleteUnusedFiles } from "../../../composition/unusedFiles.js";
 
 const projects = createProjectRepository();
 const INLINE_PROJECT_RESPONSE_MAX_BYTES = 3 * 1024 * 1024;
@@ -72,7 +73,9 @@ export async function replaceProjects(req: Request, res: Response): Promise<void
     req.body as ReplaceProjectsRequest | ProjectSnapshotReference,
     ReplaceProjectsRequestSchema
   );
-  res.json(await projectResponse(userId, await projects.replace(userId, request)));
+  const saved = await projects.replace(userId, request);
+  await deleteUnusedFiles(userId, { documentIds: saved.unusedDocuments });
+  res.json(await projectResponse(userId, saved.projects));
 }
 
 export async function importProjects(req: Request, res: Response): Promise<void> {

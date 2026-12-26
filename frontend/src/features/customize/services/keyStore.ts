@@ -411,6 +411,11 @@ export async function fetchAccountProviders(
   return request;
 }
 
+/** Whether the account has answered which keys it holds. Until then, "no key" means nothing. */
+export function accountProvidersAreKnown(userId: string): boolean {
+  return cachedAccountProvidersByUser.has(userId) && !providerStatusUnavailableByUser.get(userId);
+}
+
 /** Drops every per-account provider cache, so nothing about an account outlives its session. */
 export function clearProviderSessionState(): void {
   cachedAccountProvidersByUser.clear();

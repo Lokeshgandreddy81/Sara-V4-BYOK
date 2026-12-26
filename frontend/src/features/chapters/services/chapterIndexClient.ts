@@ -2,7 +2,6 @@ import {
   ChapterDocumentIndexStatusSchema,
   type ChapterDocumentIndexStatus,
   type IndexChapterDocumentChapter,
-  type IndexChapterDocumentPage,
   type IndexChapterDocumentRequest,
 } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
@@ -10,7 +9,6 @@ import { authenticatedChatFetch } from "../../../app/api/chatApi";
 const SAFE_DOCUMENT_ID = /^[a-zA-Z0-9._:-]{1,200}$/;
 const MAX_INDEX_PAGES = 1_000;
 const MAX_PAGE_CHARS = 25_000;
-const EXTRACTED_PAGE_HEADER_RE = /^---\s*Page\s+(\d+)\s*---\s*$/gm;
 
 export function normalizeChapterDocumentId(rawId: string | undefined): string | null {
   if (!rawId) return null;
@@ -21,36 +19,6 @@ export function normalizeChapterDocumentId(rawId: string | undefined): string | 
     .slice(0, 200);
   if (!cleaned || !SAFE_DOCUMENT_ID.test(cleaned)) return null;
   return cleaned;
-}
-
-/**
- * Parses `--- Page N ---` blocks produced by Main Chat PDF extraction into
- * bounded, deduplicated, page-numbered records suitable for `index-chapters`.
- */
-export function parseExtractedPdfPages(content: string | undefined): IndexChapterDocumentPage[] {
-  if (!content || !content.trim()) return [];
-  EXTRACTED_PAGE_HEADER_RE.lastIndex = 0;
-  const matches = [...content.matchAll(EXTRACTED_PAGE_HEADER_RE)];
-  if (matches.length === 0) return [];
-
-  const byPage = new Map<number, string>();
-  for (let i = 0; i < matches.length; i += 1) {
-    const match = matches[i];
-    if (!match || match.index === undefined) continue;
-    const pageNumber = Number.parseInt(match[1] ?? "", 10);
-    if (!Number.isInteger(pageNumber) || pageNumber < 1 || pageNumber > MAX_INDEX_PAGES) continue;
-    const bodyStart = match.index + match[0].length;
-    const bodyEnd = matches[i + 1]?.index ?? content.length;
-    const text = content.slice(bodyStart, bodyEnd).trim().slice(0, MAX_PAGE_CHARS);
-    if (!text) continue;
-    const existing = byPage.get(pageNumber);
-    byPage.set(pageNumber, existing ? `${existing}\n\n${text}`.slice(0, MAX_PAGE_CHARS) : text);
-  }
-
-  return [...byPage.entries()]
-    .sort(([a], [b]) => a - b)
-    .slice(0, MAX_INDEX_PAGES)
-    .map(([pageNumber, text]) => ({ pageNumber, text }));
 }
 
 async function postChapterDocumentIndex(
@@ -99,27 +67,23 @@ export async function fetchChapterDocumentIndexStatus(
   }
 }
 
-export async function indexChapterDocumentFromExtractedText(params: {
-  documentId: string;
-  documentTitle: string;
-  content: string;
-  userId: string;
-  signal?: AbortSignal;
-}): Promise<ChapterDocumentIndexStatus | null> {
-  const safeId = normalizeChapterDocumentId(params.documentId);
-  if (!safeId || !params.userId || !params.content) return null;
-  const pages = parseExtractedPdfPages(params.content);
-  if (pages.length === 0 || params.signal?.aborted) return null;
-
-  return postChapterDocumentIndex(
-    safeId,
-    {
-      documentTitle: (params.documentTitle || "Document").trim().slice(0, 300),
-      pages,
-    },
-    params.userId,
-    params.signal
-  );
+/** Lets a stored document be found by what it means, if the user has a provider for that. */
+export async function embedStoredDocument(
+  documentId: string,
+  userId: string
+): Promise<ChapterDocumentIndexStatus | null> {
+  try {
+    const response = await authenticatedChatFetch(
+      `/api/documents/${encodeURIComponent(documentId)}/embeddings`,
+      { method: "POST" },
+      userId
+    );
+    if (!response.ok) return null;
+    const parsed = ChapterDocumentIndexStatusSchema.safeParse(await response.json());
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function indexChapterDocumentFromPdf(params: {

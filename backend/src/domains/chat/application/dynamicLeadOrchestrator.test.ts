@@ -1,4 +1,6 @@
-import test from "node:test";
+import { randomUUID } from "node:crypto";
+import test, { type TestContext } from "node:test";
+import { injectActiveRunSteering, registerActiveChatRun } from "./activeRunSteering.js";
 import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -11,6 +13,7 @@ import {
   type ChatSwarmDigest,
 } from "@charan-interiors/contracts";
 import { EvidenceLedger } from "./evidenceLedger.js";
+import { withThinkingRoom } from "./specialistBudget.js";
 import { SwarmBudgetClock } from "./swarmBudgetClock.js";
 import {
   buildConvergenceBrief,
@@ -92,6 +95,7 @@ function setup(options: {
   images?: Array<{ mimeType: string; base64Data: string }>;
   connectorTools?: SwarmToolDefinition[];
   permissionCoordinator?: Parameters<typeof runDynamicLeadOrchestrator>[0]["permissionCoordinator"];
+  steering?: Parameters<typeof runDynamicLeadOrchestrator>[0]["steering"];
 }) {
   const defaultWorkspaceTool: SwarmToolDefinition = {
     name: "read_file",
@@ -151,6 +155,7 @@ function setup(options: {
     ...(options.permissionCoordinator
       ? { permissionCoordinator: options.permissionCoordinator }
       : {}),
+    steering: options.steering,
     telemetry: options.telemetry ?? telemetry(),
   });
 }
@@ -703,9 +708,12 @@ test("dynamic spawn assigns bounded archetype disciplines and defaults to analys
   });
 
   assert.deepEqual(schemaEnum, { type: "string", enum: [...CHAT_AGENT_ARCHETYPES] });
+  // This model thinks, so each limit has room for that on top of the text.
   assert.deepEqual(
     prompts.map(({ maxOutputTokens }) => maxOutputTokens),
-    [900, 1_600, 1_200, 1_200]
+    [900, 1_600, 1_200, 1_200].map((textTokens) =>
+      withThinkingRoom({ modelId: "gemini-3.8-flash", providerId: "google" }, textTokens)
+    )
   );
   for (const label of [
     "Scan broadly and quickly",
@@ -1080,7 +1088,8 @@ test("dynamic lead enforces concurrency and spawn caps with structured rejection
   });
   assert.equal(result.swarmState.agents.length, 3);
   assert.equal(fourthRejection, "concurrency_limit");
-  assert.equal(index, 2);
+  // The third turn is for the three reports, which came in after the lead had replied.
+  assert.equal(index, 3);
 });
 
 test("spawn is rejected inside the synthesis budget reserve", async () => {
@@ -2346,7 +2355,7 @@ test("send_input is rejected below the 15-second pre-synthesis launch threshold"
   });
   assert.equal(budgetRejected, true);
   assert.equal(result.swarmState.agents[0]?.status, "idle");
-  assert.deepEqual(childCapabilities, []);
+  assert.deepEqual(childCapabilities, ["workspace_files"]);
   assert.ok(
     !childRequestKeys.some((key) =>
       ["spawn_agent", "send_input", "wait_agent", "close_agent", "share_note", "tools"].includes(
@@ -4283,4 +4292,145 @@ test("wait_agent delivers each settlement once in full, then as a headline stub"
   assert.equal(second!["alreadyDelivered"], true);
   assert.equal(second!["headline"], "Slot 0 reviewed.");
   assert.equal(second!["findings"], undefined);
+});
+
+interface PriceCheck {
+  /** Sends the run a message, as its user. */
+  send: (message: string) => void;
+  /** Lets the specialist report its price. */
+  finish: () => void;
+}
+
+/** A lead that asks one specialist for a price, then does what `reply` says from turn 2 on. */
+async function runPriceCheck(
+  context: TestContext,
+  reply: (leadTurn: number, history: string, check: PriceCheck) => Partial<SwarmToolTurnResult>,
+  options: Partial<Parameters<typeof setup>[0]> = {}
+) {
+  const run = { runId: `run-${randomUUID()}`, ownerId: "user-1" };
+  const { steering, unregister } = registerActiveChatRun(run);
+  context.after(unregister);
+  let finish = () => {};
+  const finished = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  const check: PriceCheck = {
+    send: (note) => assert.equal(injectActiveRunSteering({ ...run, note }), "injected"),
+    finish,
+  };
+  const spawn = {
+    id: "spawn",
+    name: "spawn_agent",
+    input: { title: "Price checker", objective: "Find the price." },
+  };
+  let leadTurn = 0;
+  let shown = "";
+  const events: ChatProgressEvent[] = [];
+  await setup({
+    adapter: {
+      providerId: "google",
+      modelUsed: "gemini-3.8-flash",
+      async runToolTurn({ messages }) {
+        leadTurn += 1;
+        return turn(
+          leadTurn === 1 ? { toolCalls: [spawn] } : reply(leadTurn, JSON.stringify(messages), check)
+        );
+      },
+    },
+    events,
+    steering,
+    generateChat: async () => {
+      await finished;
+      return {
+        text: '{"confidence":"high","hasBlockingGap":false,"headline":"49 euros","conclusion":"It costs 49 euros.","keyPoints":[],"assumptions":[],"gaps":[]}',
+        modelUsed: "gemini-3.8-flash",
+        providerUsed: "google",
+      };
+    },
+    onDelta: (delta) => {
+      shown += delta;
+    },
+    ...options,
+  });
+  const notes = events.flatMap((event) =>
+    event.type === "activity" && event.kind === "note" ? [event.delta] : []
+  );
+  return { shown, notes, leadTurns: leadTurn };
+}
+
+const WAIT_FOR_ALL = { id: "wait", name: "wait_agent", input: { mode: "all" } };
+
+test("a lead that replies before its agent reports is given the report first", async (context) => {
+  const { shown } = await runPriceCheck(context, (_leadTurn, history, check) => {
+    check.finish();
+    return history.includes("49 euros")
+      ? { text: "It costs 49 euros.", stopReason: "end_turn" }
+      : { text: "I have asked a specialist to find the price.", stopReason: "end_turn" };
+  });
+  assert.equal(shown, "It costs 49 euros.");
+});
+
+test("a message breaks off the wait for an agent, which keeps working", async (context) => {
+  const { shown, notes } = await runPriceCheck(context, (leadTurn, history, check) => {
+    if (leadTurn === 2) {
+      setTimeout(() => check.send("Is shipping included?"), 5);
+      return { toolCalls: [WAIT_FOR_ALL] };
+    }
+    if (leadTurn === 3) {
+      assert.match(history, /Is shipping included\?/);
+      assert.doesNotMatch(history, /49 euros/);
+      check.finish();
+      return { toolCalls: [WAIT_FOR_ALL] };
+    }
+    assert.match(history, /49 euros/);
+    return { text: "It costs 49 euros, shipping included.", stopReason: "end_turn" };
+  });
+  assert.equal(shown, "It costs 49 euros, shipping included.");
+  assert.deepEqual(notes, ["Is shipping included?"]);
+});
+
+test("a message sent while the lead writes its reply changes the reply", async (context) => {
+  const { shown, leadTurns } = await runPriceCheck(context, (leadTurn, history, check) => {
+    if (leadTurn === 2) {
+      check.finish();
+      return { toolCalls: [WAIT_FOR_ALL] };
+    }
+    if (leadTurn === 3) {
+      check.send("In dollars, please.");
+      return { text: "It costs 49 euros.", stopReason: "end_turn" };
+    }
+    assert.match(history, /It costs 49 euros\..*In dollars, please\./);
+    return { text: "It costs 53 dollars.", stopReason: "end_turn" };
+  });
+  assert.equal(shown, "It costs 53 dollars.");
+  assert.equal(leadTurns, 4);
+});
+
+test("a team that runs out of time still answers the messages it was sent", async (context) => {
+  let now = 0;
+  let request = "";
+  const { shown, notes } = await runPriceCheck(
+    context,
+    (_leadTurn, _history, check) => {
+      check.send("In dollars, please.");
+      check.finish();
+      now = 90_000;
+      return { toolCalls: [WAIT_FOR_ALL] };
+    },
+    {
+      budgetClock: new SwarmBudgetClock(() => now, 100_000, 25_000, 0),
+      generateChatStream: async (params, onDelta) => {
+        request = params.messages.at(-1)?.content ?? "";
+        onDelta("It costs 53 dollars.");
+        return {
+          text: "It costs 53 dollars.",
+          modelUsed: "gemini-3.8-flash",
+          providerUsed: "google",
+        };
+      },
+    }
+  );
+  assert.equal(shown, "It costs 53 dollars.");
+  assert.match(request, /^Assess the launch plan\.[^]*In dollars, please\./);
+  assert.deepEqual(notes, ["In dollars, please."]);
 });

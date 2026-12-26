@@ -1756,7 +1756,7 @@ export const ModelsOverviewView: React.FC<{
                 type="button"
                 onClick={() => setActiveModality(tab.id)}
                 aria-pressed={isActive}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-colors duration-150 cursor-pointer border-0 select-none ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-colors duration-150 cursor-pointer border-0 select-none ${
                   isActive
                     ? "bg-neutral-900 text-white shadow-xs"
                     : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"

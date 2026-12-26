@@ -84,3 +84,40 @@ test("chatProgress emits <sara_clarify> even when <sara_plan> and <sara_task> pr
     ],
   });
 });
+
+/** Feeds the text one character at a time, the hardest way it can arrive. */
+function read(raw: string) {
+  const events: ChatProgressEvent[] = [];
+  const handler = createChatProgressDeltaHandler(
+    () => undefined,
+    (event) => events.push(event)
+  );
+  for (const char of raw) handler.push(char);
+  handler.finish();
+  return { content: handler.content(), events };
+}
+
+test("a progress tag after text on the same line never reaches the reader", () => {
+  const { content, events } = read(
+    'Working on it. <sara_progress>Checking the docs</sara_progress>Here it is: 1 < 2 and "<s".'
+  );
+  assert.equal(content, 'Working on it. Here it is: 1 < 2 and "<s".');
+  assert.equal(events[0]?.type, "status");
+});
+
+test("a progress tag shown as an example stays", () => {
+  const inline = "Sara reads `<sara_progress>` tags.";
+  const block = "```xml\n<sara_progress>Hi</sara_progress>\n```\nThat is one.";
+  assert.equal(read(inline).content, inline);
+  assert.equal(read(block).content, block);
+});
+
+test("a thought written into a plain answer is shown as a thought", () => {
+  const { content, events } = read("<think>Two plus two.</think>\nIt is 4.");
+  assert.equal(content.trim(), "It is 4.");
+  const thought = events.flatMap((event) =>
+    event.type === "activity" && event.kind === "thought" ? [event] : []
+  );
+  assert.equal(thought.map((event) => event.delta ?? "").join(""), "Two plus two.");
+  assert.equal(thought.at(-1)?.status, "completed");
+});

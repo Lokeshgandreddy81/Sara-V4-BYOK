@@ -148,3 +148,62 @@ test("ProjectRepository persists dense BYOK embeddings on save so semantic-only 
   assert.equal(hits[0]!.sourceType, "project_file");
   assert.ok((hits[0]!.semanticScore ?? 0) > 0.95);
 });
+
+test("saving projects again embeds only the files that changed", async () => {
+  const embedded: string[] = [];
+  const projects = createProjectRepository(openChatDatabase(":memory:"), {
+    embedder: async (_userId, texts) => {
+      embedded.push(...texts);
+      return { model: "text-embedding-3-small", vectors: texts.map(() => [1, 0]) };
+    },
+  });
+  const file = (id: string, content: string) => ({
+    id,
+    name: `${id}.md`,
+    size: content.length,
+    uploadedAt: 1,
+    content,
+  });
+  const save = (...files: ReturnType<typeof file>[]) =>
+    projects.replace("owner", { projects: [createProject("notes", { files })] });
+
+  await save(file("a", "About rivers."), file("b", "About lakes."));
+  assert.equal(embedded.length, 2);
+  await save(file("a", "About rivers."), file("b", "About glaciers."));
+  assert.equal(embedded.length, 3);
+  assert.match(embedded[2]!, /glaciers/);
+});
+
+test("the knowledge search finds a project's files in the document store", async () => {
+  const db = openChatDatabase(":memory:");
+  const projects = createProjectRepository(db);
+  const store = new DocumentChunkRepository(db);
+  for (const [documentId, title, text] of [
+    ["hash-rivers", "rivers.pdf", "The Danube passes four capital cities."],
+    ["hash-other", "private.pdf", "The Danube is not part of this project."],
+  ] as const) {
+    await store.upsertDocumentChunks("owner", {
+      documentId,
+      documentTitle: title,
+      chunks: [{ chunkIndex: 0, content: text, pageNumber: 7 }],
+    });
+  }
+  await projects.replace("owner", {
+    projects: [
+      createProject("geography", {
+        files: [
+          { id: "f", name: "rivers.pdf", size: 10, uploadedAt: 1, documentHash: "hash-rivers" },
+        ],
+      }),
+    ],
+  });
+
+  const hits = await new UserMemoryRepository(db).searchProjectAndChatKnowledge(
+    "owner",
+    "Danube capital cities",
+    { projectId: "geography" }
+  );
+  const files = hits.filter(({ sourceType }) => sourceType === "project_file");
+  assert.equal(files.length, 1);
+  assert.match(files[0]!.snippet, /four capital cities/);
+});

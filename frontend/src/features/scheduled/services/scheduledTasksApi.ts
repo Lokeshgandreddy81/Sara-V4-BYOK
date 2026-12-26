@@ -162,7 +162,7 @@ function legacyModel(value: unknown): string {
   if (typeof value === "string" && MODEL_REGISTRY[value]?.isChatModel) return value;
   const name = typeof value === "string" ? value.toLowerCase() : "";
   if (name.includes("claude")) return "claude-opus-5.5";
-  if (name.includes("gemini")) return "gemini-4-argon";
+  if (name.includes("gemini")) return "google/gemini-4-carbon";
   if (name.includes("deepseek")) return "deepseek-v4-pro";
   if (name.includes("grok")) return "grok-4.7";
   return "gpt-6-astra";

@@ -8,7 +8,9 @@ import type {
 } from "./subagentPrimitives.js";
 
 const MAX_HANDOFF_UPSTREAMS = 8;
-const MAX_HANDOFF_CHARS = 8_000;
+/** How much a specialist gets to read of the reports it builds on. Each has an equal share. */
+const MAX_HANDOFF_CHARS = 24_000;
+const MIN_HANDOFF_EXCERPT_CHARS = 900;
 const MAX_BRIEF_CHARS = 5_600;
 
 function escapeAngleBrackets(value: string): string {
@@ -259,6 +261,8 @@ export function formatTypedHandoffContract(contract: TypedHandoffContract): stri
 export function buildStructuredHandoffBlock(params: {
   handoffIds: readonly string[];
   getRecord: (id: string) => SubagentRecord | undefined;
+  /** The whole report. Without it, the record's summary is passed on. */
+  getReport?: ((id: string) => string | undefined) | undefined;
   allowPartial?: boolean | undefined;
   evidenceLedger?: EvidenceLedger | undefined;
   nextOwner?: string | undefined;
@@ -275,6 +279,7 @@ export function buildStructuredHandoffBlock(params: {
   const {
     handoffIds,
     getRecord,
+    getReport,
     allowPartial = true,
     evidenceLedger,
     nextOwner,
@@ -320,10 +325,10 @@ export function buildStructuredHandoffBlock(params: {
       contracts[id] = validation.contract;
       resolvedIds.push(id);
       const formattedContract = formatTypedHandoffContract(validation.contract);
-      const rawExcerpt = escapeAngleBrackets(rec.summary.trim().slice(0, 900));
-      sections.push(
-        `### ${escapeAngleBrackets(rec.role)} (${rec.typeName}, id=${rec.conversationId})\n${formattedContract}\nSummary:\n${rawExcerpt}`
-      );
+      const heading = `### ${escapeAngleBrackets(rec.role)} (${rec.typeName}, id=${rec.conversationId})\n${formattedContract}\nReport:\n`;
+      const report = escapeAngleBrackets(getReport?.(id)?.trim() || rec.summary.trim());
+      const room = Math.floor(MAX_HANDOFF_CHARS / handoffIds.length) - heading.length;
+      sections.push(`${heading}${report.slice(0, Math.max(MIN_HANDOFF_EXCERPT_CHARS, room))}`);
     } else if (allowPartial) {
       missing.push(`${rec.role} (${rec.status}${rec.error ? `: ${rec.error.slice(0, 120)}` : ""})`);
     } else {

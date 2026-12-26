@@ -17,6 +17,15 @@ type Capabilities = {
   canDelegate: boolean;
 };
 
+const GENERAL_TYPES = new Set([
+  "self",
+  "research",
+  "planner",
+  "ai-architect",
+  "deployment-expert",
+  "performance-optimizer",
+]);
+
 async function fixture(t: { after: (fn: () => Promise<void>) => void }, files: boolean) {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "specialist-roles-"));
   const workspace = path.join(base, "workspace");
@@ -138,11 +147,14 @@ test("each type's real tools are visible before launch and match what it receive
       typeName === "implementer" ? "after-review" : "none",
       typeName
     );
-    assert.equal(capabilities.canSearchWeb, false, typeName);
+    // The others keep to their own job: files, attached documents or pages in a browser.
+    const isGeneral = GENERAL_TYPES.has(typeName);
+    assert.equal(capabilities.canSearchWeb, isGeneral, typeName);
     if (typeName === "implementer") {
       assert.equal(capabilities.workspace, "isolated-preview", typeName);
-    } else if (typeName !== "repo-reader") {
-      assert.equal(capabilities.workspace, "none", typeName);
+    } else {
+      const readsFiles = isGeneral || typeName === "repo-reader";
+      assert.equal(capabilities.workspace, readsFiles ? "read-only" : "none", typeName);
     }
   }
   assert.equal(byName.get("self")!.canDelegate, true);

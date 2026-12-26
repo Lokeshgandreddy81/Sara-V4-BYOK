@@ -18,6 +18,7 @@ import {
   type CodingTestResult,
   type SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export { isCodingAnswerReady, normalizeCodingLineEndings };
 
@@ -142,7 +143,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
 
       {/* Problem statement */}
       <div className="mt-3 whitespace-pre-wrap leading-relaxed text-[var(--text-strong,#161616)]">
-        {challenge.prompt}
+        <ExerciseText text={challenge.prompt} />
       </div>
 
       {/* Progressive Hints */}
@@ -172,7 +173,9 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           {revealedHintCount > 0 && (
             <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
               {hints.slice(0, revealedHintCount).map((hint, idx) => (
-                <li key={idx}>{hint}</li>
+                <li key={idx}>
+                  <ExerciseText text={hint} />
+                </li>
               ))}
             </ol>
           )}

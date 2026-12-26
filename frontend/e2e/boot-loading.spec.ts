@@ -140,9 +140,18 @@ test("Recents stays empty while the chat list loads, instead of saying there are
   await expect(page.getByTestId("chat-sidebar-recents-loading")).toHaveCount(0);
 });
 
-test("Recents says there are no chats when the list cannot be loaded", async ({ page }) => {
+test("chats that cannot be loaded are not called missing, and can be loaded again", async ({
+  page,
+}) => {
   await signedIn(page, { cachedDone: true });
-  await page.route("**/api/conversations", (route) => route.abort());
+  let isBroken = true;
+  await page.route("**/api/conversations", (route) =>
+    isBroken ? route.abort() : route.fulfill({ json: { conversations: [] } })
+  );
   await page.goto("/chat");
+  await expect(page.getByText("Your chats couldn't be loaded.")).toBeVisible();
+  await expect(page.getByText("No recent chats")).toHaveCount(0);
+  isBroken = false;
+  await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByText("No recent chats")).toBeVisible();
 });

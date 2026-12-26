@@ -2,7 +2,10 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import type { ChartVisualPayload } from "@charan-interiors/contracts";
 import { ChartVisualRenderer } from "./ChartVisualRenderer";
+import { initializeColorTheme } from "../../../../app/theme/colorTheme";
 import "../../../../index.css";
+
+initializeColorTheme();
 
 // Existing visual-pipeline chart fixture, isolated here so narrow-screen checks
 // exercise the chart rather than unrelated diagrams on the shared preview page.

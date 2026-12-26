@@ -355,8 +355,8 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
 
   return (
     <div ref={contentRef} className="min-h-full bg-white text-neutral-950">
-      <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12 lg:px-12">
-        <div className="mb-8 flex items-center justify-between gap-3">
+      <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-1.5 sm:px-8 sm:pb-20 md:pt-12 lg:px-12">
+        <div className="mb-8 flex items-center justify-between gap-3 max-md:pl-10 sm:max-md:pl-7">
           <button
             type="button"
             data-roadmap-inline-back="true"

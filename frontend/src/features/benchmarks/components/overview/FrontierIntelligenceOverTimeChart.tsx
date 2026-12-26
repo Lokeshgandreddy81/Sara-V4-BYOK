@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { ChevronsUpDown, SlidersHorizontal, Check, Search } from "lucide-react";
 import { getBenchmarkChartColor } from "../ui/creatorBranding";
+import { pageRect } from "../../../../app/theme/pageZoom";
 
 const SVG_WIDTH = 1100;
 const SVG_HEIGHT = 430;
@@ -1601,6 +1602,7 @@ export const FrontierIntelligenceOverTimeChart: React.FC = () => {
     };
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setIsCreatorDropdownOpen(false);
       }
     };
@@ -1933,7 +1935,7 @@ export const FrontierIntelligenceOverTimeChart: React.FC = () => {
                       key={pt.id}
                       className="cursor-pointer"
                       onMouseEnter={() => {
-                        const rect = containerRef.current?.getBoundingClientRect();
+                        const rect = containerRef.current && pageRect(containerRef.current);
                         if (rect) {
                           setTooltipPos({
                             x: (cx / SVG_WIDTH) * rect.width,

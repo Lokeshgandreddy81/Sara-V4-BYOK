@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { pageRect } from "../../../../../app/theme/pageZoom";
 
 export type BestPracticeGraphConnection = readonly [from: string, to: string];
 
@@ -29,11 +30,11 @@ export const BestPracticeGraphEdges: React.FC<BestPracticeGraphEdgesProps> = ({
     if (!root) return;
 
     const update = () => {
-      const rootBounds = root.getBoundingClientRect();
+      const rootBounds = pageRect(root);
       const points = new Map<string, Point>();
 
       nodeRefs.current.forEach((node, id) => {
-        const bounds = node.getBoundingClientRect();
+        const bounds = pageRect(node);
         points.set(id, {
           left: bounds.left - rootBounds.left,
           right: bounds.right - rootBounds.left,

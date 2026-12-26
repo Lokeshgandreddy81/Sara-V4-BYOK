@@ -2,7 +2,10 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import type { ComparisonTablePayload } from "@charan-interiors/contracts";
 import { IntelligentUiDispatcher } from "../components/intelligent-ui/IntelligentUiDispatcher.js";
+import { initializeColorTheme } from "../../../app/theme/colorTheme.js";
 import "../../../index.css";
+
+initializeColorTheme();
 
 const payload: ComparisonTablePayload = {
   type: "comparison_table",

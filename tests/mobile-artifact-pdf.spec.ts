@@ -414,41 +414,44 @@ test.describe("artifact and document mobile states", () => {
       const height = width === 667 ? 375 : 900;
       await page.setViewportSize({ width, height });
       await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
-      const metrics = await page.evaluate(() => ({
-        width: innerWidth,
-        // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
-        // to viewport px before comparing with the viewport width.
-        pageWidth: Math.round(
-          document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
-        ),
-        bodyWidth: Math.round(
-          document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
-        ),
-        smallTargets: Array.from(
-          document.querySelectorAll("button, a[href], input, select, textarea")
-        )
-          .filter((element) => {
-            const style = getComputedStyle(element);
-            const rect = element.getBoundingClientRect();
-            return (
-              style.display !== "none" &&
-              style.visibility !== "hidden" &&
-              rect.width > 0 &&
-              rect.height > 0 &&
-              (rect.width < 44 || rect.height < 44)
-            );
-          })
-          .map((element) => ({
-            label: (element.getAttribute("aria-label") || element.textContent || "")
-              .trim()
-              .slice(0, 50),
-            width: Math.round(element.getBoundingClientRect().width),
-            height: Math.round(element.getBoundingClientRect().height),
-          })),
-      }));
+      const measure = () =>
+        page.evaluate(() => ({
+          width: innerWidth,
+          // Sara zooms <html> (85% on desktop), so scroll widths are in zoomed CSS px; convert them
+          // to viewport px before comparing with the viewport width.
+          pageWidth: Math.round(
+            document.documentElement.scrollWidth * Number(document.documentElement.style.zoom || 1)
+          ),
+          bodyWidth: Math.round(
+            document.body.scrollWidth * Number(document.documentElement.style.zoom || 1)
+          ),
+          smallTargets: Array.from(
+            document.querySelectorAll("button, a[href], input, select, textarea")
+          )
+            .filter((element) => {
+              const style = getComputedStyle(element);
+              const rect = element.getBoundingClientRect();
+              return (
+                style.display !== "none" &&
+                style.visibility !== "hidden" &&
+                rect.width > 0 &&
+                rect.height > 0 &&
+                (rect.width < 44 || rect.height < 44)
+              );
+            })
+            .map((element) => ({
+              label: (element.getAttribute("aria-label") || element.textContent || "")
+                .trim()
+                .slice(0, 50),
+              width: Math.round(element.getBoundingClientRect().width),
+              height: Math.round(element.getBoundingClientRect().height),
+            })),
+        }));
+      // Crossing 1024 px changes the page zoom, and the controls ease into their new size.
+      if (width < 1024) await expect.poll(async () => (await measure()).smallTargets).toEqual([]);
+      const metrics = await measure();
       expect(metrics.pageWidth).toBeLessThanOrEqual(width);
       expect(metrics.bodyWidth).toBeLessThanOrEqual(width);
-      if (width < 1024) expect(metrics.smallTargets).toEqual([]);
       await page.screenshot({
         path: path.join(
           screenshots,

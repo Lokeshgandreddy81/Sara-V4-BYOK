@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import { getPrivacyLedger } from "./privacyLedgerRepository.js";
-import { getDatabaseClient, getDatabaseDriverName } from "../database/databaseClient.js";
-import { defaultSpendCircuitBreaker } from "../billing/spendCircuitBreaker.js";
+import { deleteAllUserFiles } from "../storage/supabaseStorage.js";
+import { eraseUserData, readUserData } from "./userData.js";
 import {
   DPDP_SUPPORTED_LANGUAGES,
   defaultGrievanceTracker,
@@ -158,7 +158,8 @@ privacyRouter.get("/audit", async (req, res, next) => {
 });
 
 /**
- * DPDP Act 2023 Data Portability Export (1-click structured JSON bundle).
+ * DPDP Act 2023 data portability: everything that Sara holds about the person, as one JSON file.
+ * It is sent table by table, because years of chats don't have to fit in memory at once.
  */
 privacyRouter.get("/export", async (req, res, next) => {
   try {
@@ -168,12 +169,11 @@ privacyRouter.get("/export", async (req, res, next) => {
       return;
     }
     const ledger = getPrivacyLedger();
-    const [consents, auditLogs] = await Promise.all([
+    const [consents, auditLogs, grievances] = await Promise.all([
       ledger.listConsents(userId),
       ledger.listAuditLogs(userId, 200),
+      persistentGrievanceStore.listTickets(userId),
     ]);
-    const spendLimits = defaultSpendCircuitBreaker.getOrCreateUserLimits(userId);
-
     await ledger.appendAuditLog({
       userId,
       action: "dpdp_data_export",
@@ -182,29 +182,34 @@ privacyRouter.get("/export", async (req, res, next) => {
       metadata: { consentCount: consents.length, auditCount: auditLogs.length },
     });
 
-    res.setHeader("Content-Disposition", 'attachment; filename="sara-dpdp-export.json"');
-    res.json({
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="sara-my-data.json"');
+    const about = {
       exportedAt: new Date().toISOString(),
-      schema: "sara.dpdp.export.v1",
+      schema: "sara.dpdp.export.v2",
       userId,
+      email: req.principal?.email ?? null,
       consents,
       auditLogs,
-      spendLimits: {
-        monthlyCapPaise: spendLimits.monthlyCapPaise,
-        dailyCapPaise: spendLimits.dailyCapPaise,
-        perRunCapPaise: spendLimits.perRunCapPaise,
-        betaSwarmEnabled: spendLimits.betaSwarmEnabled,
-      },
-    });
+      grievances,
+    };
+    res.write(`${JSON.stringify(about).slice(0, -1)},"data":{`);
+    let separator = "";
+    for await (const { name, rows } of readUserData({ userId, email: req.principal?.email })) {
+      res.write(`${separator}${JSON.stringify(name)}:${JSON.stringify(rows)}`);
+      separator = ",";
+    }
+    res.end("}}");
   } catch (error) {
-    next(error);
+    // Half a file must not look like a complete one.
+    if (res.headersSent) res.destroy();
+    else next(error);
   }
 });
 
 /**
- * DPDP Act 2023 Right to Erasure Cascade.
- * Deletes user-owned mutable records (conversations, credentials, document chunks) while
- * retaining the statutory 1-year consent & audit proof required by DPDP Rules 2025.
+ * DPDP Act 2023 right to erasure: the person's rows in every table, and their files. Only the
+ * proof of consents, requests and complaints stays, for the year that DPDP Rules 2025 ask for.
  */
 privacyRouter.post("/erasure", async (req, res, next) => {
   try {
@@ -222,46 +227,16 @@ privacyRouter.post("/erasure", async (req, res, next) => {
       return;
     }
 
-    const deletedCounts: Record<string, number> = {};
-    const db = getDatabaseClient();
-    const tablesToPurge = [
-      "provider_credentials",
-      "conversations",
-      "document_chunks",
-      "dpdp_nominees",
-      "user_spend_limits",
-      "user_profiles",
-      "user_chat_preferences",
-      "conversation_notes",
-      "flashcards_sessions",
-      "teaching_practice_sessions",
-      "coding_challenge_sessions",
-      "user_memories",
-      "user_memory_settings",
-      "user_memory_trash",
-      "usage_events",
-      "user_spend_budgets",
-      "user_custom_workflows",
-      "workflow_runs",
-    ];
-    for (const table of tablesToPurge) {
-      try {
-        const result = await db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).run(userId);
-        deletedCounts[table] = Number(result.changes ?? 0);
-      } catch {
-        // Table may not exist in minimal SQLite test fixtures; skip cleanly.
-        deletedCounts[table] = 0;
-      }
-    }
-
+    const deletedCounts = await eraseUserData({ userId, email: req.principal?.email });
+    const deletedFiles = await deleteAllUserFiles(userId);
     const auditEntry = await getPrivacyLedger().appendAuditLog({
       userId,
       action: "dpdp_erasure_completed",
       resourceType: "user_account_data",
       requestId: req.id ?? null,
       metadata: {
-        driver: getDatabaseDriverName(),
         deletedCounts,
+        deletedFiles,
         ...(parsed.data.reason ? { reason: parsed.data.reason } : {}),
         statutoryAuditRetainedUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
       },
@@ -270,8 +245,8 @@ privacyRouter.post("/erasure", async (req, res, next) => {
     res.status(200).json({
       erased: true,
       deletedCounts,
+      deletedFiles,
       auditEntryId: auditEntry.id,
-      note: "Mutable workspace records erased. Statutory DPDP consent and audit logs are retained for 1 year per DPDP Rules 2025.",
     });
   } catch (error) {
     next(error);

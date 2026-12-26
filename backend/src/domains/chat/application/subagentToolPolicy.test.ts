@@ -49,25 +49,44 @@ test("specialist release policy keeps workforce coordination and excludes genera
   );
 });
 
+const OFFERED = [
+  { name: "invoke_subagent" },
+  { name: "web_search" },
+  { name: "mcp_linear_create_issue" },
+  { name: "mcp__legacy_tool" },
+];
+
 test("the user's connectors reach a specialist only when the handoff grants them", () => {
-  const tools = [
-    { name: "invoke_subagent" },
-    { name: "web_search" },
-    { name: "mcp_linear_create_issue" },
-    { name: "mcp__legacy_tool" },
-  ];
-  // Default: context-only.
   assert.deepEqual(
-    filterSpecialistTools(tools, ["web_search"]).map((tool) => tool.name),
-    ["invoke_subagent"]
+    filterSpecialistTools(OFFERED, ["web_search"]).map((tool) => tool.name),
+    ["invoke_subagent", "web_search"]
   );
-  // Granted for this handoff: MCP tools, plus web search when the run has a search key.
   assert.deepEqual(
-    filterSpecialistTools(tools, ["web_search"], true).map((tool) => tool.name),
+    filterSpecialistTools(OFFERED, ["web_search"], true).map((tool) => tool.name),
     ["invoke_subagent", "web_search", "mcp_linear_create_issue", "mcp__legacy_tool"]
   );
-  assert.equal(isSpecialistToolAllowed("web_search", [], true), false);
   // A grant never widens non-connector tools.
+  assert.equal(isSpecialistToolAllowed("web_search", [], true), false);
   assert.equal(isSpecialistToolAllowed("Bash", [], true), false);
   assert.equal(isSpecialistToolAllowed("read_file", [], true), false);
+});
+
+test("a specialist uses the web only if its type has it", () => {
+  assert.equal(isSpecialistToolAllowed("web_search", ["web_search"]), true);
+  assert.equal(isSpecialistToolAllowed("web_fetch", ["web_fetch"]), true);
+  assert.equal(isSpecialistToolAllowed("web_search", []), false);
+  assert.equal(isSpecialistToolAllowed("web_fetch", []), false);
+});
+
+test("with reading switched off, only web search comes with the user's connectors", (context) => {
+  process.env["SPECIALIST_READING_ENABLED"] = "false";
+  context.after(() => {
+    delete process.env["SPECIALIST_READING_ENABLED"];
+  });
+  assert.deepEqual(
+    filterSpecialistTools(OFFERED, ["web_search"]).map((tool) => tool.name),
+    ["invoke_subagent"]
+  );
+  assert.equal(isSpecialistToolAllowed("web_search", ["web_search"], true), true);
+  assert.equal(isSpecialistToolAllowed("web_fetch", ["web_fetch"], true), false);
 });

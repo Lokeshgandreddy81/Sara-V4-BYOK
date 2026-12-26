@@ -511,7 +511,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
           topicTitle={topic.title}
           messages={topicChat.messages}
           isStreaming={topicChat.isStreaming}
-          elapsedSeconds={topicChat.elapsedSeconds}
+          startedAt={topicChat.startedAt}
           onReset={() => {
             topicChat.reset();
             setShowChatView(false);

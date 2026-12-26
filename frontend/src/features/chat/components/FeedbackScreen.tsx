@@ -359,8 +359,7 @@ export const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ onBack }) => {
 
   return (
     <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-white text-neutral-900 select-text">
-      {/* Top Navigation Bar: Green pill removed */}
-      <header className="flex h-12 shrink-0 items-center justify-between border-b border-neutral-100/70 bg-white px-4 sm:px-6">
+      <header className="flex h-14 shrink-0 items-center justify-between border-b border-neutral-100/70 bg-white pl-15 pr-4 sm:pr-6 md:h-12 md:pl-9">
         <button
           type="button"
           onClick={onBack}

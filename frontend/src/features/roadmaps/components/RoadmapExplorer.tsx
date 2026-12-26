@@ -249,13 +249,16 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
         return;
       }
       if (event.key !== "Escape") return;
-      if (query.trim().length > 0) {
+      if (planOpen) {
+        setPlanOpen(false);
+      } else if (query.trim().length > 0) {
         setQuery("");
       } else if (selectedRoadmap) {
         selectRoadmapAndSyncUrl(null);
       } else if (!isEmbedded) {
         onBack();
-      }
+      } else return;
+      event.preventDefault();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -408,10 +411,10 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
       )}
 
       <div
-        className={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-24 ${isEmbedded ? "pt-9 sm:pt-12" : "pt-16 sm:pt-20"}`}
+        className={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-24 ${isEmbedded ? "pt-1.5 md:pt-12" : "pt-16 sm:pt-20"}`}
       >
         <header className="flex flex-col gap-5 pb-2 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-          <div className="max-w-2xl">
+          <div className={`max-w-2xl ${isEmbedded ? "max-md:pl-10 sm:max-md:pl-7" : ""}`}>
             <h1 className="font-serif text-[46px] font-medium leading-[1.02] tracking-tight text-neutral-950 sm:text-[60px]">
               Roadmaps
             </h1>
@@ -465,7 +468,7 @@ export const RoadmapExplorer: React.FC<RoadmapExplorerProps> = ({
         <div
           role="tablist"
           aria-label="Filter roadmaps by category"
-          className="mt-6 inline-flex h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-0.5 select-none border-0"
+          className="mt-6 inline-flex min-h-8 w-fit flex-wrap items-center gap-0.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-0.5 select-none border-0"
         >
           {(
             [

@@ -11,6 +11,11 @@ export interface ChatConversationSnapshot {
   ownerUserId: string | null;
 }
 
+/** A chat that exists only in the browser, because its first message was not sent yet. */
+export function isDraftConversationId(id: string): boolean {
+  return id.startsWith("draft:") || id.startsWith("chat-");
+}
+
 /** Module-owned transcript cache so stream callbacks never depend on a mounted view. */
 export class ChatConversationStore {
   private readonly listeners = new Set<() => void>();

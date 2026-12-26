@@ -91,12 +91,11 @@ test("the + menu lists installed skills, plugins and connectors and switches the
   await expect(page.getByTestId("plus-menu-plugins-trigger")).toContainText("2/2");
   await expect(page.getByTestId("plus-menu-connectors-trigger")).toContainText("2/2");
 
-  // Skills are saved on the chat.
+  // The server doesn't know a new chat yet, so its skills wait for the first message.
   await page.getByTestId("plus-menu-skills-trigger").click();
   await page.getByRole("menuitemcheckbox", { name: "CSV Summary" }).click();
-  await expect.poll(() => saves.length).toBe(1);
-  expect(saves[0]).toEqual(["skill-csv"]);
   await expect(page.getByTestId("plus-menu-skills-trigger")).toContainText("1/2");
+  expect(saves).toEqual([]);
 
   // Plugins and connectors switch off for this chat only.
   await page.getByTestId("plus-menu-plugins-trigger").click();
@@ -126,6 +125,7 @@ test("the + menu lists installed skills, plugins and connectors and switches the
   expect(payload!["disabledPluginIds"]).toEqual(["incident-responder"]);
   expect(payload!["disabledConnectors"]).toEqual(["@web-search"]);
   expect(payload!["packageSkillIds"]).toEqual(["skill-csv"]);
+  await expect.poll(() => saves).toEqual([["skill-csv"]]);
 
   // The switches follow the chat when its draft id becomes the server's id.
   await page.getByRole("button", { name: "Add context" }).click();

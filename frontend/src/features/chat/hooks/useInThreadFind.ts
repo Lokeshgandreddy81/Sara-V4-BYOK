@@ -9,15 +9,11 @@ import type { ChatWorkspaceView } from "../pages/ChatPage/ChatWorkspaceScreens";
 
 export interface UseInThreadFindOptions {
   isOpen: boolean;
-  onClose: () => void;
   messages: readonly ChatMessage[];
   isTemporaryChat: boolean;
   activeConversationId: string;
   activeView: ChatWorkspaceView;
-  isSidebarOpen: boolean;
-  isHeaderExportMenuOpen: boolean;
   setIsHeaderExportMenuOpen: (open: boolean) => void;
-  onSidebarBack: () => void;
   mainRef: RefObject<HTMLDivElement | null>;
 }
 
@@ -46,20 +42,16 @@ export interface UseInThreadFindResult {
 /**
  * Owns in-thread find state and message-jump navigation for the active chat:
  * open/close, query, match navigation, result resolution, auto-jump, and the
- * Cmd/Ctrl+F + Escape keyboard handling layered over the chat dialog.
+ * Cmd/Ctrl+F and Escape for the find bar.
  */
 export function useInThreadFind(options: UseInThreadFindOptions): UseInThreadFindResult {
   const {
     isOpen,
-    onClose,
     messages,
     isTemporaryChat,
     activeConversationId,
     activeView,
-    isSidebarOpen,
-    isHeaderExportMenuOpen,
     setIsHeaderExportMenuOpen,
-    onSidebarBack,
     mainRef,
   } = options;
 
@@ -173,55 +165,14 @@ export function useInThreadFind(options: UseInThreadFindOptions): UseInThreadFin
         openInThreadFind();
         return;
       }
-      if (e.key === "Escape") {
-        if (isFindOpen) {
-          e.stopPropagation();
-          closeInThreadFind();
-          return;
-        }
-        if (isHeaderExportMenuOpen) {
-          e.stopPropagation();
-          setIsHeaderExportMenuOpen(false);
-          return;
-        }
-        if (isSidebarOpen && window.matchMedia("(max-width: 639px)").matches) {
-          e.stopPropagation();
-          onSidebarBack();
-          return;
-        }
-        if (document.querySelector('[data-benchmark-modal="open"]')) return;
-        if (document.querySelector('[data-roadmap-detail-open="true"]')) return;
-        if (e.defaultPrevented) return;
-        if (
-          document.querySelector(
-            '[role="dialog"][aria-modal="true"], [role="listbox"], [role="menu"], [data-testid="branched-chat-side-pane"], [data-testid="agent-inspector-drawer"]'
-          )
-        ) {
-          return;
-        }
-        if (activeView !== "chat") {
-          e.stopPropagation();
-          onSidebarBack();
-          return;
-        }
-        onClose();
+      if (e.key === "Escape" && isFindOpen) {
+        e.preventDefault();
+        closeInThreadFind();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [
-    isOpen,
-    onClose,
-    isSidebarOpen,
-    activeView,
-    onSidebarBack,
-    isHeaderExportMenuOpen,
-    setIsHeaderExportMenuOpen,
-    isFindOpen,
-    messages.length,
-    openInThreadFind,
-    closeInThreadFind,
-  ]);
+  }, [isOpen, activeView, isFindOpen, messages.length, openInThreadFind, closeInThreadFind]);
 
   useEffect(
     () => () => {

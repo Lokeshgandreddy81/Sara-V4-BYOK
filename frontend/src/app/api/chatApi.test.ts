@@ -7,6 +7,7 @@ import {
   createTeamPreset,
   deleteTeamPreset,
   requestConversationPatchRevision,
+  StreamEndedEarlyError,
   StreamStallError,
   consumeChatStream,
   fetchConversationPatchDetail,
@@ -76,6 +77,16 @@ test("accepts non-empty authoritative completion content when no token delta was
   assert.equal(content, finalContent);
 });
 
+test("an answer can be a question card without any text", async () => {
+  const done = (data: object) =>
+    consumeChatStream(
+      sseResponse([`event: done\ndata: ${JSON.stringify({ content: "", ...data })}`]),
+      () => undefined
+    );
+  assert.equal(await done({ teachingPractice: { mode: "teaching" } }), "");
+  await assert.rejects(done({}), /empty response/);
+});
+
 test("finishes the Sara stream on its terminal event even if the response body stays open", async () => {
   let streamController!: ReadableStreamDefaultController<Uint8Array>;
   const response = new Response(
@@ -105,7 +116,16 @@ test("consumeChatStream rejects truncated Sara SSE streams without event: done",
       sseResponse(['event: token\ndata: {"delta":"Partial answer"}']),
       () => undefined
     ),
-    /stream ended before completion/i
+    /closed before the answer finished/i
+  );
+});
+
+test("a reconnect that closes before sending anything does not pass the text so far off as the answer", async () => {
+  await assert.rejects(
+    consumeChatStream(sseResponse([": open"]), () => undefined, undefined, {
+      initialContent: "Half an ans",
+    }),
+    StreamEndedEarlyError
   );
 });
 

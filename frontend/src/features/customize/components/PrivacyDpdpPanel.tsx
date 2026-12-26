@@ -10,6 +10,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
+import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { clearBrowserData } from "../services/browserData";
 import {
   DPDP_POLICY_VERSION,
   loadPrivacyPreferences,
@@ -84,7 +86,7 @@ const PURPOSE_KEYS: Array<{
   {
     key: "memoryStorage",
     serverPurpose: "memory_storage",
-    label: "Workspace Memory & Hybrid RAG Indexing",
+    label: "Workspace Memory & File Search",
   },
   {
     key: "analyticsTelemetry",
@@ -115,6 +117,8 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   const [ageStatus, setAgeStatus] = useState<"unknown" | "verified" | "blocked">("unknown");
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [erasureConfirmOpen, setErasureConfirmOpen] = useState(false);
+  const [dataAction, setDataAction] = useState<"downloading" | "erasing" | null>(null);
+  const { signOut } = useChatAuth();
 
   useEffect(() => {
     if (!userId) {
@@ -274,34 +278,34 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
 
   const handleExportData = async () => {
     if (!userId) {
-      setActionMessage("Sign in to export your server-side DPDP ledger.");
+      setActionMessage("Sign in to download your data.");
       return;
     }
+    setDataAction("downloading");
     setActionMessage(null);
     try {
       const res = await authenticatedChatFetch("/api/privacy/export", {}, userId);
-      if (!res.ok) {
-        setActionMessage("Data export failed. Please try again.");
-        return;
-      }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
       a.href = url;
-      a.download = "sara-dpdp-export.json";
+      a.download = "sara-my-data.json";
       a.click();
       URL.revokeObjectURL(url);
-      setActionMessage("DPDP JSON export downloaded.");
+      setActionMessage("Your data is downloaded.");
     } catch {
-      setActionMessage("Could not complete data export.");
+      setActionMessage("The download didn't work. Please try again.");
+    } finally {
+      setDataAction(null);
     }
   };
 
   const handleErasure = async () => {
     if (!userId) {
-      setActionMessage("Sign in to request server-side data erasure.");
+      setActionMessage("Sign in to erase your data.");
       return;
     }
+    setDataAction("erasing");
     setActionMessage(null);
     try {
       const res = await authenticatedChatFetch(
@@ -313,17 +317,16 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
         },
         userId
       );
-      if (res.ok) {
-        setErasureConfirmOpen(false);
-        setActionMessage(
-          "Workspace records erased. Statutory 1-year consent/audit log preserved per DPDP Rules 2025."
-        );
-      } else {
-        setActionMessage("Erasure request failed. Please try again.");
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
     } catch {
-      setActionMessage("Could not reach erasure endpoint.");
+      setDataAction(null);
+      setActionMessage("Sara couldn't erase everything. Please try again.");
+      return;
     }
+    // Signed out and on a fresh page, nothing that is still open here can be saved again.
+    await clearBrowserData();
+    await signOut();
+    window.location.replace("/sign-in?erased=1");
   };
 
   const formattedUpdatedAt = prefs.dpdpConsentUpdatedAt
@@ -529,17 +532,34 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
             <p className="m-0 mt-1 text-[12.5px] text-[var(--text-weak)]">
               Download everything Sara holds about you, or erase it.
             </p>
+            {erasureConfirmOpen && (
+              <p
+                id="erasure-warning"
+                className="m-0 mt-2 max-w-3xl text-[12.5px] leading-relaxed text-[var(--text-strong)]"
+              >
+                This erases your chats, files, notes, flashcards, memories, API keys and settings,
+                on Sara&apos;s server and in this browser, and signs you out. You can&apos;t undo
+                it. Sara keeps only the record of your consents and requests for a year, because the
+                law asks for it.
+              </p>
+            )}
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-            <button type="button" onClick={() => void handleExportData()} className={PILL_SOFT}>
+            <button
+              type="button"
+              onClick={() => void handleExportData()}
+              disabled={dataAction !== null}
+              className={PILL_SOFT}
+            >
               <Download className="h-3.5 w-3.5" />
-              <span>Export JSON</span>
+              <span>{dataAction === "downloading" ? "Downloading…" : "Download"}</span>
             </button>
             {erasureConfirmOpen ? (
               <>
                 <button
                   type="button"
                   onClick={() => setErasureConfirmOpen(false)}
+                  disabled={dataAction !== null}
                   className={PILL_SOFT}
                 >
                   Cancel
@@ -547,10 +567,12 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
                 <button
                   type="button"
                   onClick={() => void handleErasure()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-red-600 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-red-700 cursor-pointer"
+                  disabled={dataAction !== null}
+                  aria-describedby="erasure-warning"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-red-600 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-red-700 cursor-pointer disabled:cursor-wait disabled:opacity-60"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  <span>Confirm Erasure</span>
+                  <span>{dataAction === "erasing" ? "Erasing…" : "Erase everything"}</span>
                 </button>
               </>
             ) : (
@@ -560,7 +582,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
                 className={`${PILL_SOFT} text-red-500 hover:text-red-600`}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                <span>Erase My Data</span>
+                <span>Erase my data</span>
               </button>
             )}
           </div>

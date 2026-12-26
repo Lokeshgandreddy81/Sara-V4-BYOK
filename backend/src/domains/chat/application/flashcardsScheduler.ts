@@ -406,6 +406,17 @@ export function isDue(schedule: FsrsState, now = Date.now(), startHour = 4): boo
   return schedule.due <= now;
 }
 
+const LEARN_AHEAD_MS = 20 * 60_000;
+
+/**
+ * A card that is still being learned comes back in the same sitting: once nothing else is due,
+ * the learner gets it a little early, as in Anki, instead of being told that they are done.
+ */
+export function isLearnedAhead(schedule: FsrsState, now = Date.now()): boolean {
+  const isLearning = schedule.state === "learning" || schedule.state === "relearning";
+  return isLearning && schedule.due > now && schedule.due <= now + LEARN_AHEAD_MS;
+}
+
 /**
  * Port of learnharness/plugins/flashcards/src/statistics.cjs plus retention and due-now counts.
  */

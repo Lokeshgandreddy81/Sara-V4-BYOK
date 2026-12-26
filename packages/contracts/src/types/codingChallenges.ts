@@ -145,27 +145,6 @@ export interface CodingChallengeMetadata {
   lastGrade?: CodingGradeResult | undefined;
 }
 
-export interface CodingChallengeSnapshotRecord {
-  challenge: CodingChallenge;
-  ownerId?: string | undefined;
-  conversationId?: string | undefined;
-  attempts: number;
-  passed: boolean;
-  passedCount: number;
-  totalCount: number;
-  solutionRevealed: boolean;
-  lastGrade?: CodingGradeResult | undefined;
-}
-
-export interface CodingChallengeConversationSnapshot {
-  version: 1;
-  ownerId: string;
-  conversationId: string;
-  records: CodingChallengeSnapshotRecord[];
-  latestChallengeId?: string | undefined;
-  updatedAt: number;
-}
-
 export interface CodingChallengeRevealRequest {
   conversationId: string;
 }

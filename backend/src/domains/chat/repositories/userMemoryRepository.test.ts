@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
+import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import {
   UserMemoryRepository,
   cosineSimilarity,
@@ -184,6 +185,37 @@ test("UserMemoryRepository.searchProjectAndChatKnowledge retrieves across memori
     assert.ok(
       hits.every((h) => !h.snippet.includes("confidential user-2")),
       "other user's project files must never leak"
+    );
+  } finally {
+    db.close();
+  }
+});
+
+test("a book in a project leaves room for memories and past chats", async () => {
+  const db = openChatDatabase(":memory:");
+  try {
+    const repo = new UserMemoryRepository(db);
+    await repo.save("user-1", {
+      category: "preference",
+      content: "The exam about price elasticity is on 14 May.",
+      tags: ["exam"],
+    });
+    await new DocumentChunkRepository(db).upsertDocumentChunks("user-1", {
+      documentId: "book",
+      documentTitle: "Economics.pdf",
+      projectId: "economics",
+      chunks: Array.from({ length: 30 }, (_, i) => ({
+        chunkIndex: i,
+        pageNumber: i + 1,
+        content: `Price elasticity, part ${i + 1}: what the exam expects about elasticity of demand.`,
+      })),
+    });
+    const hits = await repo.searchProjectAndChatKnowledge("user-1", "exam about price elasticity", {
+      limit: 5,
+    });
+    assert.deepEqual(
+      new Set(hits.map(({ sourceType }) => sourceType)),
+      new Set(["memory", "project_file"])
     );
   } finally {
     db.close();

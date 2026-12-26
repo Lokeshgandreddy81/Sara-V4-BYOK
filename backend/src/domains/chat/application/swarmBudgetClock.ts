@@ -1,3 +1,16 @@
+import type { ChatRequest } from "@charan-interiors/contracts";
+
+/**
+ * How much of a run's time is kept for writing the answer. At the two deepest effort levels a
+ * model can think for minutes before its first word, so those keep more.
+ */
+export function answerReserveMs(budgetMs: number, effort?: ChatRequest["effort"]): number {
+  const isDeep = effort === "Extra" || effort === "Max";
+  const reserve = isDeep ? Math.min(180_000, budgetMs * 0.3) : Math.min(90_000, budgetMs * 0.15);
+  // Whole milliseconds: `AbortSignal.timeout` throws on anything else.
+  return Math.ceil(Math.min(budgetMs / 2, Math.max(20_000, reserve)));
+}
+
 export interface PhaseLease {
   signal: AbortSignal;
   budgetMs: number;
@@ -8,7 +21,8 @@ export interface PhaseLease {
 
 export class SwarmBudgetClock {
   private readonly requestDeadlineMs: number;
-  private readonly preSynthesisDeadlineMs: number;
+  /** When work stops and writing the answer begins, as a `Date.now()` time. */
+  readonly preSynthesisDeadlineMs: number;
 
   constructor(
     private readonly now: () => number = Date.now,

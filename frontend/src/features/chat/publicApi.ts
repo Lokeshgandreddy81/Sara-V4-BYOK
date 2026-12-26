@@ -1,6 +1,5 @@
 export { AssistantResponse } from "./components/AssistantResponse";
 export { SubagentProgressIndicator } from "./components/SubagentProgressIndicator";
-export { ThinkingProgressIndicator } from "./components/ThinkingProgressIndicator";
 export { DiagramPreviewTools } from "./components/intelligent-ui/DiagramPreviewTools";
 export {
   DiagramPreviewContext,
@@ -17,6 +16,7 @@ export {
   parseMarkdownFence,
 } from "./markdownFenceUtils";
 export { chatConversationStore } from "./state/chatConversationStore";
+export { buildRequestMessages } from "./state/requestMessages";
 export { chatRunStore } from "./state/chatRunStore";
 export { chatRunUiStore } from "./state/chatRunUiStore";
 export { PromptGenieSettingsModal } from "./components/PromptGenieSettingsModal";

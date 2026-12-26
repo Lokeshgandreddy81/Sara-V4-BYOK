@@ -52,7 +52,7 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
 
   return (
     <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-white text-neutral-900">
-      <header className="flex h-14 shrink-0 items-center border-b border-neutral-100 px-5 sm:px-8">
+      <header className="flex h-14 shrink-0 items-center border-b border-neutral-100 pl-15 pr-5 sm:pr-8 md:pl-9">
         <button
           type="button"
           onClick={onBack}

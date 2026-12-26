@@ -9,6 +9,7 @@ import { ModelsFilterControl } from "../ui/ChartCardControls";
 import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
 import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { getBenchmarkChartColor } from "../ui/creatorBranding";
+import { pageRect } from "../../../../app/theme/pageZoom";
 const MAX_TOTAL_TOKENS_M = 30;
 const TOKEN_USAGE_PAGE_SIZE = 8;
 const TOKEN_USAGE_MIN_SLOT_WIDTH = 112;
@@ -235,8 +236,8 @@ export const TokenUsageChartCard: React.FC = () => {
                           fill="transparent"
                           className="cursor-pointer"
                           onMouseEnter={(e) => {
-                            const rect = containerRef.current?.getBoundingClientRect();
-                            const clientRect = e.currentTarget.getBoundingClientRect();
+                            const rect = containerRef.current && pageRect(containerRef.current);
+                            const clientRect = pageRect(e.currentTarget);
                             if (rect) {
                               setTooltipPos({
                                 x: clientRect.left - rect.left + clientRect.width / 2,

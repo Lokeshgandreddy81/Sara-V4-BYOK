@@ -1,3 +1,6 @@
+import { CONNECTOR_SEARCH_TOOL_NAMES } from "./connectorToolSearch.js";
+import { WEB_FETCH_TOOL_NAME, WEB_SEARCH_TOOL_NAME } from "./webTools.js";
+
 const SPECIALIST_COORDINATION_TOOLS = new Set([
   "define_subagent",
   "invoke_subagent",
@@ -38,7 +41,25 @@ export const READ_ONLY_WORKSPACE_TOOL_NAMES: ReadonlySet<string> = new Set([
 /** Read-only tools over the documents attached to the chat turn. */
 export const READ_ONLY_DOCUMENT_TOOL_NAMES: ReadonlySet<string> = new Set([
   "list_documents",
+  "search_documents",
   "read_document_pages",
+]);
+
+/**
+ * Whether general specialists may look things up themselves: read the workspace and the attached
+ * documents, and use the web. `SPECIALIST_READING_ENABLED=false` turns this off; they then work
+ * from what the lead passes on.
+ */
+export function isSpecialistReadingEnabled(
+  setting = process.env["SPECIALIST_READING_ENABLED"]
+): boolean {
+  return setting?.trim().toLowerCase() !== "false";
+}
+
+/** Search on the user's own key, and reading public pages. Neither changes anything. */
+export const WEB_TOOL_NAMES: ReadonlySet<string> = new Set([
+  WEB_SEARCH_TOOL_NAME,
+  WEB_FETCH_TOOL_NAME,
 ]);
 
 /**
@@ -72,36 +93,38 @@ export function isBudgetedReadTool(toolName: string): boolean {
 }
 
 /**
- * The user's own connectors: web search on their search key and tools from the MCP servers
- * they connected. A specialist holds them only when the lead grants them for that handoff, and
- * every MCP call still goes through the user's approval (see `executeGuardedChildTool`).
+ * Tools from the MCP servers the user connected, and the two that reach the ones too many to
+ * list. A specialist holds them only when the lead grants them for that handoff, and every call to
+ * a server still goes through the user's approval (see `executeGuardedChildTool`).
  */
-export function isConnectorToolName(toolName: string): boolean {
-  return toolName === "web_search" || toolName.startsWith("mcp_") || toolName.startsWith("mcp__");
+export function isMcpToolName(toolName: string): boolean {
+  return (
+    toolName.startsWith("mcp_") ||
+    toolName.startsWith("mcp__") ||
+    CONNECTOR_SEARCH_TOOL_NAMES.has(toolName)
+  );
 }
 
 /**
- * Specialists get coordination tools, plus read-only workspace or document
- * tools, origin-gated browser tools, or isolated implementer tools only when
- * their type grants them (`repo-reader`, `doc-analyst`, `browser`, `implementer`).
- * The user's connectors are allowed only when `connectorsGranted` is set for the handoff.
+ * Specialists get coordination tools, plus the reading, browser and implementer tools that their
+ * type grants. `connectorsGranted` is set for one handoff: it opens the user's connectors, and
+ * web search for a type that has it, also while reading is turned off.
  */
 export function isSpecialistToolAllowed(
   toolName: string,
   grantedToolNames: readonly string[] = [],
   connectorsGranted = false
 ): boolean {
-  if (isConnectorToolName(toolName)) {
-    return (
-      connectorsGranted && (toolName !== "web_search" || grantedToolNames.includes("web_search"))
-    );
+  if (isMcpToolName(toolName)) return connectorsGranted;
+  if (isSpecialistCoordinationTool(toolName)) return true;
+  if (!grantedToolNames.includes(toolName)) return false;
+  if (WEB_TOOL_NAMES.has(toolName)) {
+    return isSpecialistReadingEnabled() || (connectorsGranted && toolName === WEB_SEARCH_TOOL_NAME);
   }
   return (
-    isSpecialistCoordinationTool(toolName) ||
-    ((isBudgetedReadTool(toolName) ||
-      GATED_BROWSER_TOOL_NAMES.has(toolName) ||
-      ISOLATED_IMPLEMENTER_TOOL_NAMES.has(toolName)) &&
-      grantedToolNames.includes(toolName))
+    isBudgetedReadTool(toolName) ||
+    GATED_BROWSER_TOOL_NAMES.has(toolName) ||
+    ISOLATED_IMPLEMENTER_TOOL_NAMES.has(toolName)
   );
 }
 

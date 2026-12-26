@@ -24,11 +24,7 @@ import {
   type TeachingPracticeToolName,
   type TeachingPracticeToolResult,
 } from "@charan-interiors/contracts";
-import {
-  TeachingPracticeSessionStore,
-  getActivePromptAgent,
-  teachingPracticeSessionStore,
-} from "./teachingPracticeState.js";
+import { TeachingPracticeSessionStore, getActivePromptAgent } from "./teachingPracticeState.js";
 
 export interface TeachingPracticeAnthropicToolDefinition {
   name: TeachingPracticeToolName;
@@ -653,13 +649,13 @@ export interface ExecuteTeachingPracticeToolParams {
   conversationId: string;
   toolName: TeachingPracticeToolName;
   input: unknown;
-  store?: TeachingPracticeSessionStore;
+  store: TeachingPracticeSessionStore;
 }
 
 export function executeTeachingPracticeTool(
   params: ExecuteTeachingPracticeToolParams
 ): TeachingPracticeToolResult {
-  const store = params.store ?? teachingPracticeSessionStore;
+  const { store } = params;
   const state = store.getOrCreate(params.conversationId);
   const activeAgent = getActivePromptAgent(state);
 

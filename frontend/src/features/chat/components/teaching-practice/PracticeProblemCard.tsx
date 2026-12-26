@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Target } from "lucide-react";
 import type { ProblemCardPayload, PracticeDemandMode } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export interface PracticeProblemCardProps {
   card: ProblemCardPayload;
@@ -73,7 +74,7 @@ export const PracticeProblemCard: React.FC<PracticeProblemCardProps> = ({
       </header>
 
       <div className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-[var(--text-strong,#161616)]">
-        {card.statement}
+        <ExerciseText text={card.statement} />
       </div>
 
       {card.target && card.target.length > 0 && (

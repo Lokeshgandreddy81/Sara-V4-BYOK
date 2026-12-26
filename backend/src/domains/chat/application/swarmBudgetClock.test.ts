@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SwarmBudgetClock, runWithPhaseLease } from "./swarmBudgetClock.js";
+import { SwarmBudgetClock, answerReserveMs, runWithPhaseLease } from "./swarmBudgetClock.js";
+
+test("the time kept for the answer grows with the run, in whole milliseconds", () => {
+  assert.equal(answerReserveMs(600_000), 90_000);
+  assert.equal(answerReserveMs(600_000, "Max"), 180_000);
+  assert.equal(answerReserveMs(60_000), 20_000);
+  assert.equal(answerReserveMs(30_000), 15_000);
+  // Timers refuse fractions, and a specialist's limit is what its lead has left.
+  assert.ok([152_937, 30_001].every((budgetMs) => Number.isInteger(answerReserveMs(budgetMs))));
+});
 
 test("budget clock reserves synthesis time and derives remaining windows from the deadline", () => {
   let now = 1_000;

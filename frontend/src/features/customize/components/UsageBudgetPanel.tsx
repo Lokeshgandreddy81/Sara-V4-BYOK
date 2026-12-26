@@ -660,7 +660,7 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
                 htmlFor="monthly-budget-usd"
                 className="text-[11.5px] font-medium text-[var(--text-weak)]"
               >
-                Monthly BYOK budget (USD)
+                Monthly budget (USD)
               </label>
               <div className="relative flex items-center">
                 <DollarSign size={13} className="absolute left-2.5 text-[var(--text-muted)]" />
@@ -715,7 +715,7 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({
                   }`}
                 />
               </span>
-              <span>Hard cap paid BYOK calls at 100%</span>
+              <span>Stop paid models at 100% of the budget</span>
             </button>
             <button
               type="button"

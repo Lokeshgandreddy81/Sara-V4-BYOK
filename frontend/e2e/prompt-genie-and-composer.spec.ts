@@ -287,6 +287,7 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
 
     // Reload and verify settings persisted cleanly.
     await page.reload();
+    await composer.fill("Another draft");
     await page.getByTestId("chat-prompt-genie-menu-trigger").click();
     await expect(page.getByTestId("prompt-genie-custom-preset-pr-review")).toBeVisible();
     await page.getByTestId("prompt-genie-open-settings").click();
@@ -366,47 +367,56 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
 
     await page.goto("/chat");
 
-    // Desktop: change Auto -> Plan and Ask edits -> Auto edits.
+    // The composer names the mode and the edit approval only once they differ from the default.
+    const composer = page.getByTestId("chat-composer");
     const swarmTrigger = page.getByTestId("chat-swarm-mode-trigger");
-    await swarmTrigger.click();
-    await page.getByRole("menuitem", { name: "Plan" }).click();
+    const sandboxPill = page.getByTestId("chat-sandbox-policy-pill");
+    await expect(composer).toBeVisible();
+    await expect(swarmTrigger).toHaveCount(0);
+    await expect(sandboxPill).toHaveCount(0);
+
+    await composer.fill("/plan");
+    await page
+      .getByTestId("composer-autocomplete-menu")
+      .getByRole("option")
+      .filter({ hasText: "/plan" })
+      .first()
+      .click();
     await expect(swarmTrigger).toContainText("Plan");
 
-    const sandboxPill = page.getByTestId("chat-sandbox-policy-pill");
-    await expect(sandboxPill).toContainText("Ask edits");
-    await sandboxPill.click();
-    await page.getByTestId("sandbox-policy-option-auto").click();
-
-    // Option 3 Dock Bar asks for approval; canceling keeps Ask edits unchanged.
+    // The + menu switches to Auto edits; the Dock Bar asks first, and canceling keeps Ask edits.
+    const editsToggle = page.getByTestId("plus-menu-sandbox-policy-toggle");
+    await page.getByRole("button", { name: "Add context" }).click();
+    await expect(editsToggle).toContainText("Ask edits");
+    await editsToggle.click();
     const confirmDock = page.getByTestId("sandbox-policy-confirm-dock");
     await expect(confirmDock).toBeVisible();
     await expect(confirmDock).toContainText("Switch to Auto edits?");
-    await expect(sandboxPill).toContainText("Ask edits");
     await page.getByTestId("sandbox-policy-confirm-cancel").click();
     await expect(confirmDock).toHaveCount(0);
-    await expect(sandboxPill).toContainText("Ask edits");
+    await expect(sandboxPill).toHaveCount(0);
 
-    // Re-select Auto edits and approve via Dock Bar.
-    await sandboxPill.click();
-    await page.getByTestId("sandbox-policy-option-auto").click();
+    // Choose Auto edits again and approve it in the Dock Bar.
+    await page.getByRole("button", { name: "Add context" }).click();
+    await expect(editsToggle).toContainText("Ask edits");
+    await editsToggle.click();
     await page.getByTestId("sandbox-policy-confirm-approve").click();
     await expect(confirmDock).toHaveCount(0);
     await expect(sandboxPill).toContainText("Auto edits");
 
     // Reload on desktop and verify persistence.
     await page.reload();
-    await expect(page.getByTestId("chat-swarm-mode-trigger")).toContainText("Plan");
-    await expect(page.getByTestId("chat-sandbox-policy-pill")).toContainText("Auto edits");
+    await expect(swarmTrigger).toContainText("Plan");
+    await expect(sandboxPill).toContainText("Auto edits");
 
     // Mobile (390x844): Ask/Auto edits toggle in + menu also uses the Dock Bar confirmation.
     await page.getByRole("button", { name: "Collapse sidebar" }).click();
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.getByTestId("chat-sandbox-policy-pill")).toBeHidden();
+    await expect(sandboxPill).toBeHidden();
     await page.getByRole("button", { name: "Add context" }).click();
-    const mobileToggle = page.getByTestId("plus-menu-sandbox-policy-toggle");
-    await expect(mobileToggle).toBeVisible();
-    await expect(mobileToggle).toContainText("Auto edits");
-    await mobileToggle.click();
+    await expect(editsToggle).toBeVisible();
+    await expect(editsToggle).toContainText("Auto edits");
+    await editsToggle.click();
     await expect(confirmDock).toBeVisible();
     await expect(confirmDock).toContainText("Switch to Ask edits?");
     await page.getByTestId("sandbox-policy-confirm-approve").click();
@@ -415,6 +425,6 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
     // Reload on mobile and verify Ask edits persisted.
     await page.reload();
     await page.getByRole("button", { name: "Add context" }).click();
-    await expect(page.getByTestId("plus-menu-sandbox-policy-toggle")).toContainText("Ask edits");
+    await expect(editsToggle).toContainText("Ask edits");
   });
 });

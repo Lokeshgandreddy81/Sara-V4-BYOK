@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { SwarmToolDefinition, SwarmToolExecutionResult } from "./swarmWorkspaceTools.js";
 import { EvidenceLedger } from "./evidenceLedger.js";
 import { SwarmToolCoalescer } from "./swarmWorkspaceTools.js";
+import { withThinkingRoom } from "./specialistBudget.js";
 import { parseSpecialistEnvelope } from "./specialistEnvelope.js";
 import {
   createSwarmToolSession,
@@ -125,9 +126,10 @@ test("multi-step findings wrap in a stateless envelope turn and aggregate usage"
   assert.equal(executeCount, 2);
   assert.equal(maxConcurrent, 2, "parallel tool calls should execute concurrently");
   assert.equal(calls.length, 3);
+  const limit = withThinkingRoom("claude-sonnet-5", 400);
   assert.deepEqual(
     calls.map((call) => call.maxOutputTokens),
-    [400, 400, 400]
+    [limit, limit, limit]
   );
   assert.match(JSON.stringify(calls[1]?.messages), /evidenceId.*ev_s0_1/);
   assert.deepEqual(calls[2]?.tools, [], "final envelope turn must have no tool schemas");
@@ -239,6 +241,7 @@ test("malformed provider arguments become a safe tool error without executing th
     sourceLabel: "read_file",
     excerpt: "",
     errorCode: "invalid_arguments",
+    error: "Not run: the arguments are not a valid JSON object. read_file takes { path?: string }.",
   });
   assert.equal((returnedToolResult as { is_error?: unknown })?.is_error, true);
   assert.deepEqual(

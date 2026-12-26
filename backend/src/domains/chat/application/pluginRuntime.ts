@@ -11,7 +11,7 @@ import {
   type WorkflowRunStatus,
   type WorkflowRunTrigger,
 } from "../repositories/workflowRunRepository.js";
-import type { WebSearchFn } from "./subagentBuiltinTypes.js";
+import type { WebSearchFn } from "./webTools.js";
 import type { McpToolBinding } from "./subagentExternalAdapters.js";
 
 export const RUN_PLUGIN_WORKFLOW_TOOL_NAME = "run_plugin_workflow";

@@ -1,4 +1,6 @@
 import type { ProviderId } from "@charan-interiors/contracts";
+import { logEvent } from "../../../platform/observability/logger.js";
+import { classifyProviderFailure, ProviderStalledError } from "../providers/providerErrors.js";
 
 export interface SwarmToolTurnDefinition {
   name: string;
@@ -31,8 +33,11 @@ export interface SwarmToolTurnUsage {
 export interface SwarmToolTurnResult {
   text: string;
   toolCalls: SwarmToolCall[];
-  stopReason: "end_turn" | "tool_use" | "max_tokens" | "aborted";
+  /** `interrupted`: the stream broke off after some of the answer had already arrived. */
+  stopReason: "end_turn" | "tool_use" | "max_tokens" | "aborted" | "interrupted";
   usage: SwarmToolTurnUsage | null;
+  /** Why the provider gave no answer at all, such as `FINISH_REASON:CONTENT_FILTER`. */
+  emptyReason?: string;
 }
 
 export type SwarmToolStreamEvent =
@@ -47,6 +52,8 @@ export interface SwarmToolTurnParams {
   messages: SwarmToolTurnMessage[];
   systemPrompt: string;
   tools: SwarmToolTurnDefinition[];
+  /** `none`: answer in text. The tools are still sent, so the provider's cached prompt is reused. */
+  toolChoice?: "none" | undefined;
   signal: AbortSignal;
   maxOutputTokens?: number;
 }
@@ -54,6 +61,8 @@ export interface SwarmToolTurnParams {
 export interface SwarmToolTurnAdapter {
   readonly providerId: ProviderId;
   readonly modelUsed: string;
+  /** Unknown for a model the user typed in. */
+  readonly contextWindowTokens?: number | undefined;
   runToolTurn(params: SwarmToolTurnParams): Promise<SwarmToolTurnResult>;
   streamToolTurn?(
     params: SwarmToolTurnParams,
@@ -140,26 +149,6 @@ export function withoutImageData<T extends { role: string; content: unknown }>(
   });
 }
 
-/** Parse tool call JSON arguments safely, flagging malformed JSON or non-object values. */
-export function parseSwarmToolArguments(rawArguments: string): {
-  input: Record<string, unknown>;
-  inputError?: "invalid_arguments";
-} {
-  const trimmed = rawArguments.trim();
-  if (!trimmed) {
-    return { input: {} };
-  }
-  try {
-    const parsed: unknown = JSON.parse(trimmed);
-    if (isPlainRecord(parsed)) {
-      return { input: parsed };
-    }
-    return { input: {}, inputError: "invalid_arguments" };
-  } catch {
-    return { input: {}, inputError: "invalid_arguments" };
-  }
-}
-
 export function normalizeSwarmUsage(
   input: unknown,
   output: unknown,
@@ -235,8 +224,9 @@ export async function finalizeOrRecoverEmptySseTurn(options: {
   if (
     parsedResult.text.trim().length > 0 ||
     parsedResult.toolCalls.length > 0 ||
-    parsedResult.stopReason === "max_tokens" ||
-    parsedResult.stopReason === "aborted"
+    parsedResult.stopReason !== "end_turn" ||
+    // The provider refused to answer; the same request would be refused again.
+    parsedResult.emptyReason !== undefined
   ) {
     onEvent({ type: "finish", result: parsedResult });
     return parsedResult;
@@ -362,47 +352,86 @@ export function parseSseJsonPayload(
   };
 }
 
-/** Stream-decode an SSE HTTP response into framed `{ event, data }` events with abort support. */
-const DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS = 90_000;
-const DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS = 45_000;
-const DEFAULT_INITIAL_SSE_EVENT_TIMEOUT_MS = 120_000;
-const DEFAULT_MID_STREAM_SSE_EVENT_TIMEOUT_MS = 60_000;
+/**
+ * What a frame told its reader about the turn:
+ * - `output`: the model is producing something (text, reasoning, a tool call)
+ * - `finish`: the turn is over, though a late frame such as token usage may still follow
+ * - `end`: the provider will send nothing more
+ */
+export type SseFrameSignal = "output" | "finish" | "end";
+type SsePhase = "waiting" | "output" | "finished" | "ended";
 
+/** Longest silence allowed between frames, by phase. Keepalive comments do not count as frames. */
+export interface SseSilenceLimits {
+  /** Before any output: queueing, prompt processing and unstreamed reasoning all happen here. */
+  firstOutputMs: number;
+  /** Once output has started. */
+  betweenFramesMs: number;
+  /** After `finish`. Running out here is not a failure; the answer is already complete. */
+  afterFinishMs: number;
+}
+
+/** How long a model may think before its first output. Also the wait for response headers. */
+export const PROVIDER_FIRST_OUTPUT_TIMEOUT_MS = 180_000;
+
+/** The same wait at the two deepest effort levels, which can think for several minutes. */
+const DEEP_REASONING_FIRST_OUTPUT_TIMEOUT_MS = 420_000;
+
+/** Not every provider streams its reasoning, so deeper effort has to be allowed a longer silence. */
+export function silenceLimitsForEffort(effort: string | undefined): Partial<SseSilenceLimits> {
+  return effort === "xhigh" || effort === "max"
+    ? { firstOutputMs: DEEP_REASONING_FIRST_OUTPUT_TIMEOUT_MS }
+    : {};
+}
+
+const DEFAULT_SSE_SILENCE_LIMITS: SseSilenceLimits = {
+  firstOutputMs: PROVIDER_FIRST_OUTPUT_TIMEOUT_MS,
+  betweenFramesMs: 60_000,
+  afterFinishMs: 5_000,
+};
+
+/**
+ * Reads an SSE response frame by frame until the provider finishes, closes the stream, goes
+ * silent for too long, or `signal` aborts. `completed` is false when the stream closed without
+ * the provider ever saying the turn was over, so the answer may be cut short.
+ */
 export async function consumeSseFrames(
   response: Response,
   signal: AbortSignal,
-  onFrame: (frame: SseFrame) => void,
-  chunkTimeoutMs?: number,
-  eventTimeoutMs?: number
-): Promise<{ aborted: boolean }> {
+  onFrame: (frame: SseFrame) => SseFrameSignal | void,
+  limits: Partial<SseSilenceLimits> = {}
+): Promise<{ aborted: boolean; completed: boolean }> {
   if (signal.aborted) {
     await response.body?.cancel().catch(() => undefined);
-    return { aborted: true };
+    return { aborted: true, completed: false };
   }
   if (!response.body) {
     throw new Error("Provider returned no streaming body.");
   }
 
+  const silence = { ...DEFAULT_SSE_SILENCE_LIMITS, ...limits };
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let pending = "";
   let currentEvent = "";
   let dataLines: string[] = [];
-  let finishedNormally = false;
-  let receivedAnyFrame = false;
+  let phase = "waiting" as SsePhase;
+  let reachedEnd = false;
   let lastFrameAt = Date.now();
 
+  const stopped = () => signal.aborted || phase === "ended";
+
   const dispatchFrame = () => {
-    if (dataLines.length === 0) {
-      currentEvent = "";
-      return;
-    }
     const frame: SseFrame = { event: currentEvent, data: dataLines.join("\n") };
+    const hasData = dataLines.length > 0;
     currentEvent = "";
     dataLines = [];
-    receivedAnyFrame = true;
+    if (!hasData) return;
     lastFrameAt = Date.now();
-    onFrame(frame);
+    const signalled = onFrame(frame);
+    if (signalled === "end") phase = "ended";
+    else if (signalled === "finish") phase = "finished";
+    else if (signalled === "output" && phase === "waiting") phase = "output";
   };
 
   const processLine = (line: string) => {
@@ -437,121 +466,86 @@ export async function consumeSseFrames(
         break;
       }
       processLine(pending.slice(cursor, nextBreak));
-      if (signal.aborted) {
+      if (stopped()) {
         pending = "";
         return;
       }
-      if (pending[nextBreak] === "\r" && pending[nextBreak + 1] === "\n") {
-        cursor = nextBreak + 2;
-      } else {
-        cursor = nextBreak + 1;
-      }
+      cursor =
+        pending[nextBreak] === "\r" && pending[nextBreak + 1] === "\n"
+          ? nextBreak + 2
+          : nextBreak + 1;
     }
     pending = pending.slice(cursor);
-    if (flushRemainder && !signal.aborted) {
+    if (flushRemainder) {
       if (pending.length > 0) {
         processLine(pending);
         pending = "";
       }
-      if (!signal.aborted) {
-        dispatchFrame();
-      }
+      if (!stopped()) dispatchFrame();
     }
   };
 
-  let onAbortCleanup: (() => void) | undefined;
-  const abortPromise = new Promise<{ done: true; value?: undefined; abortedBySignal: true }>(
-    (resolve) => {
-      const onAbort = () => {
-        void reader.cancel().catch(() => undefined);
-        resolve({ done: true, abortedBySignal: true });
-      };
-      signal.addEventListener("abort", onAbort, { once: true });
-      onAbortCleanup = () => signal.removeEventListener("abort", onAbort);
-    }
-  );
+  let onAbort: (() => void) | undefined;
+  const abortPromise = new Promise<"aborted">((resolve) => {
+    onAbort = () => {
+      void reader.cancel().catch(() => undefined);
+      resolve("aborted");
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
 
-  let receivedAnyChunk = false;
+  /** The next chunk, or why there is none. */
+  const readChunk = async (): Promise<
+    ReadableStreamReadResult<Uint8Array> | "aborted" | "silent"
+  > => {
+    const limitMs =
+      phase === "finished"
+        ? silence.afterFinishMs
+        : phase === "output"
+          ? silence.betweenFramesMs
+          : silence.firstOutputMs;
+    const remainingMs = limitMs - (Date.now() - lastFrameAt);
+    if (remainingMs <= 0) return "silent";
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const silent = new Promise<"silent">((resolve) => {
+      timer = setTimeout(() => resolve("silent"), remainingMs);
+    });
+    try {
+      return await Promise.race([reader.read(), abortPromise, silent]);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
   try {
     while (true) {
-      if (signal.aborted) return { aborted: true };
-      const effectiveChunkTimeoutMs =
-        chunkTimeoutMs !== undefined
-          ? chunkTimeoutMs
-          : receivedAnyChunk
-            ? DEFAULT_MID_STREAM_SSE_CHUNK_TIMEOUT_MS
-            : DEFAULT_INITIAL_SSE_CHUNK_TIMEOUT_MS;
-      const effectiveEventBudgetMs =
-        eventTimeoutMs !== undefined
-          ? eventTimeoutMs
-          : receivedAnyFrame
-            ? DEFAULT_MID_STREAM_SSE_EVENT_TIMEOUT_MS
-            : DEFAULT_INITIAL_SSE_EVENT_TIMEOUT_MS;
-      const remainingEventMs =
-        effectiveEventBudgetMs > 0
-          ? Math.max(0, effectiveEventBudgetMs - (Date.now() - lastFrameAt))
-          : 0;
-      if (effectiveEventBudgetMs > 0 && remainingEventMs === 0) {
-        const err = new Error(
-          "Provider stream stalled (no SSE events received; keepalives only)."
-        ) as Error & { code?: string };
-        err.code = "ETIMEDOUT";
-        throw err;
+      if (signal.aborted) return { aborted: true, completed: false };
+      const chunk = await readChunk();
+      if (chunk === "aborted" || signal.aborted) return { aborted: true, completed: false };
+      if (chunk === "silent") {
+        if (phase === "finished") return { aborted: false, completed: true };
+        throw new ProviderStalledError(
+          phase === "output"
+            ? "Provider stream stalled part-way through the answer."
+            : "Provider stream stalled before the first output."
+        );
       }
-      const effectiveTimeoutMs =
-        effectiveChunkTimeoutMs > 0 && effectiveEventBudgetMs > 0
-          ? Math.min(effectiveChunkTimeoutMs, remainingEventMs)
-          : effectiveChunkTimeoutMs > 0
-            ? effectiveChunkTimeoutMs
-            : remainingEventMs;
-      let chunkTimer: ReturnType<typeof setTimeout> | undefined;
-      const readPromise = reader.read().then(
-        (chunk) => ({ ...chunk, abortedBySignal: false as const }),
-        (error: unknown) => {
-          if (signal.aborted) {
-            return { value: undefined, done: true as const, abortedBySignal: true as const };
-          }
-          throw error;
-        }
-      );
-      const timeoutPromise =
-        effectiveTimeoutMs > 0
-          ? new Promise<never>((_resolve, reject) => {
-              chunkTimer = setTimeout(() => {
-                const err = new Error("Provider stream stalled (no data received).") as Error & {
-                  code?: string;
-                };
-                err.code = "ETIMEDOUT";
-                reject(err);
-              }, effectiveTimeoutMs);
-            })
-          : null;
-      const readOutcome = await Promise.race(
-        timeoutPromise ? [readPromise, abortPromise, timeoutPromise] : [readPromise, abortPromise]
-      ).finally(() => {
-        if (chunkTimer) clearTimeout(chunkTimer);
-      });
-      if (readOutcome.abortedBySignal || signal.aborted) {
-        return { aborted: true };
-      }
-      receivedAnyChunk = true;
-      const { value, done } = readOutcome;
-      pending += decoder.decode(value, { stream: !done });
-      drainLines(done);
-      if (signal.aborted) return { aborted: true };
-      if (done) {
-        finishedNormally = true;
-        return { aborted: false };
+      pending += decoder.decode(chunk.value, { stream: !chunk.done });
+      drainLines(chunk.done);
+      if (signal.aborted) return { aborted: true, completed: false };
+      if (chunk.done) reachedEnd = true;
+      if (chunk.done || phase === "ended") {
+        return { aborted: false, completed: phase === "finished" || phase === "ended" };
       }
     }
   } catch (error) {
-    if (signal.aborted) {
-      return { aborted: true };
-    }
+    if (signal.aborted) return { aborted: true, completed: false };
+    // The provider had already finished; losing the connection now costs nothing.
+    if (phase === "finished") return { aborted: false, completed: true };
     throw error;
   } finally {
-    onAbortCleanup?.();
-    if (!finishedNormally) {
+    if (onAbort) signal.removeEventListener("abort", onAbort);
+    if (!reachedEnd) {
       await Promise.race([
         reader.cancel().catch(() => undefined),
         new Promise<void>((resolve) => setTimeout(resolve, 300)),
@@ -563,4 +557,58 @@ export async function consumeSseFrames(
       // Ignore already released lock.
     }
   }
+}
+
+/**
+ * Reads one tool turn's stream. If it breaks off once there is something worth keeping, the turn
+ * comes back `interrupted` instead of throwing away an answer the user has already read.
+ */
+export async function consumeSseTurn(options: {
+  response: Response;
+  signal: AbortSignal;
+  onFrame: (frame: SseFrame) => SseFrameSignal | void;
+  /** True once the turn holds visible text or a complete tool call. */
+  hasPartialResult: () => boolean;
+  limits?: Partial<SseSilenceLimits>;
+}): Promise<{ aborted: boolean; interrupted: boolean }> {
+  try {
+    const { aborted, completed } = await consumeSseFrames(
+      options.response,
+      options.signal,
+      options.onFrame,
+      options.limits
+    );
+    return { aborted, interrupted: !aborted && !completed };
+  } catch (error) {
+    if (!options.hasPartialResult()) throw error;
+    logEvent("Provider stream interrupted", {
+      failureCategory: classifyProviderFailure(error),
+    });
+    return { aborted: false, interrupted: true };
+  }
+}
+
+/** The turn's outcome once its stream is over, from what arrived and how the provider ended it. */
+export function resolveSseTurnOutcome(turn: {
+  text: string;
+  toolCalls: readonly SwarmToolCall[];
+  interrupted: boolean;
+  reachedOutputLimit: boolean;
+}): Pick<SwarmToolTurnResult, "text" | "toolCalls" | "stopReason"> {
+  // A call cut off by the output limit or a dropped stream has broken arguments. Reporting that
+  // back as the model's mistake would only make it write the same oversized call again.
+  const toolCalls =
+    turn.interrupted || turn.reachedOutputLimit
+      ? turn.toolCalls.filter((call) => call.inputError === undefined)
+      : [...turn.toolCalls];
+  const stopReason =
+    toolCalls.length > 0
+      ? "tool_use"
+      : turn.reachedOutputLimit
+        ? "max_tokens"
+        : // With nothing to show, `end_turn` lets the empty-turn recovery ask once more.
+          turn.interrupted && turn.text.trim().length > 0
+          ? "interrupted"
+          : "end_turn";
+  return { text: turn.text, toolCalls, stopReason };
 }

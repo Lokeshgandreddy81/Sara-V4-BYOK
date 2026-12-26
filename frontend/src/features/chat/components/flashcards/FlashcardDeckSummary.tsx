@@ -1,24 +1,19 @@
 import React, { useState } from "react";
-import { BarChart3, Layers, Play, Repeat, Sparkles } from "lucide-react";
+import { BarChart3, Layers, Sparkles } from "lucide-react";
 import type { DeckStats, FlashcardDeck } from "@charan-interiors/contracts";
 import { FsrsMasteryPanel } from "./FsrsMasteryPanel";
 
 export interface FlashcardDeckSummaryProps {
   deck: FlashcardDeck;
   stats: DeckStats;
-  onStartReview?: (() => void) | undefined;
-  onStartPractice?: (() => void) | undefined;
+  userId?: string | undefined;
 }
 
-/**
- * Compact deck overview & FSRS statistics card with rounded-full state pills
- * and Review / Practice triggers.
- */
+/** The deck of a chat: how many cards are due, in which state, and how well they are known. */
 export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
   deck,
   stats,
-  onStartReview,
-  onStartPractice,
+  userId,
 }) => {
   const [showMastery, setShowMastery] = useState(false);
   const retentionPercent =
@@ -92,46 +87,23 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
         </span>
       </div>
 
-      {(onStartReview || onStartPractice) && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          {onStartReview && (
-            <button
-              type="button"
-              data-testid="deck-start-review-btn"
-              disabled={stats.dueNow === 0}
-              onClick={onStartReview}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-50 cursor-pointer"
-            >
-              <Play size={12} strokeWidth={2} aria-hidden="true" />
-              <span>Review Due ({stats.dueNow})</span>
-            </button>
-          )}
-          {onStartPractice && (
-            <button
-              type="button"
-              data-testid="deck-start-practice-btn"
-              disabled={stats.totalCards === 0}
-              onClick={onStartPractice}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-transparent px-3 py-1.5 text-xs font-medium text-[var(--text-muted,#737373)] transition-colors hover:text-[var(--text-strong,#161616)] disabled:opacity-50 cursor-pointer"
-            >
-              <Repeat size={12} strokeWidth={2} aria-hidden="true" />
-              <span>Practice All</span>
-            </button>
-          )}
-          <button
-            type="button"
-            data-testid="deck-toggle-mastery-btn"
-            onClick={() => setShowMastery((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 cursor-pointer"
-          >
-            <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
-            <span>{showMastery ? "Hide Mastery" : "FSRS-6 Mastery"}</span>
-          </button>
-        </div>
-      )}
+      <button
+        type="button"
+        data-testid="deck-toggle-mastery-btn"
+        aria-expanded={showMastery}
+        onClick={() => setShowMastery((prev) => !prev)}
+        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 cursor-pointer"
+      >
+        <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
+        <span>{showMastery ? "Hide progress" : "Progress"}</span>
+      </button>
       {showMastery && (
         <div className="mt-3">
-          <FsrsMasteryPanel conversationId={deck.conversationId} deckId={deck.id} />
+          <FsrsMasteryPanel
+            {...(deck.conversationId ? { conversationId: deck.conversationId } : {})}
+            {...(userId ? { userId } : {})}
+            deckId={deck.id}
+          />
         </div>
       )}
     </div>

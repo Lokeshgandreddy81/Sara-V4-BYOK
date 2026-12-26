@@ -1,204 +1,129 @@
 import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "../../../app/hooks/usePrefersReducedMotion";
 
-export const TEXT_RENDER_PACE_MS = 24;
-export const TEXT_RENDER_IMMEDIATE = 512;
-export const TEXT_RENDER_SNAP = /[\s.,!?;:)\]]/;
+/** How far the visible text trails what has arrived. Long enough to even out bursty providers. */
+const TRAIL_MS = 300;
+/** How quickly the reveal speed follows a change in arrival speed. */
+const SPEED_EASE_MS = 120;
+/** Slowest reveal, in characters per millisecond, so the last few characters never linger. */
+const MIN_SPEED = 0.06;
+/** Once the answer is complete, the rest appears at a steady speed within this time. */
+const FINISH_MS = 250;
+/** Longest partial word held back, so a long URL still appears bit by bit. */
+const MAX_HELD_WORD_CHARS = 24;
+/** From here up, Unicode is mostly scripts written without spaces, and emoji. */
+const FIRST_UNSPACED_CODE = 0x2e80;
 
-export type PacedTextPhase = "synced" | "pacing" | "disposed";
-
-export interface PacedTextState {
-  phase: PacedTextPhase;
-  target: string;
-  rendered: string;
-  active: boolean;
+export interface RevealState {
+  /** Characters revealed so far. Fractional, so slow speeds still advance evenly. */
+  shown: number;
+  /** Characters per millisecond. */
+  speed: number;
 }
 
-export type PacedTextAction =
-  { type: "sync"; text: string; active: boolean } | { type: "tick" } | { type: "dispose" };
-
-/**
- * Computes the next slice end index from `start` within `text`,
- * scaling step size with remaining length and snapping to nearby
- * whitespace or punctuation boundaries.
- */
-export function nextSliceEnd(text: string, start: number): number {
-  const remaining = text.length - start;
-  const maxStep = remaining > 1024 ? Math.min(2048, Math.ceil(remaining / 3)) : 256;
-  const step = Math.min(maxStep, Math.ceil(remaining / 4));
-  const end = Math.min(text.length, start + Math.max(1, step));
-
-  if (end < text.length) {
-    const limit = Math.min(text.length, end + 16);
-    for (let i = end; i < limit; i += 1) {
-      if (TEXT_RENDER_SNAP.test(text[i]!)) {
-        return i + 1;
-      }
-    }
-    // Never split a UTF-16 surrogate pair (e.g. emoji or CJK extension) across paced frames.
-    const lastCode = text.charCodeAt(end - 1);
-    if (lastCode >= 0xd800 && lastCode <= 0xdbff) {
-      return end + 1;
-    }
-  }
-
-  return end;
+/** Moves the reveal forward by `elapsedMs`. A `finishSpeed` replaces the eased speed. */
+export function advanceReveal(
+  { shown, speed }: RevealState,
+  targetLength: number,
+  elapsedMs: number,
+  finishSpeed?: number
+): RevealState {
+  const waiting = targetLength - shown;
+  if (waiting <= 0) return { shown: targetLength, speed: 0 };
+  const eased = speed + (waiting / TRAIL_MS - speed) * Math.min(1, elapsedMs / SPEED_EASE_MS);
+  const nextSpeed = finishSpeed ?? eased;
+  const nextShown = shown + Math.max(nextSpeed, MIN_SPEED) * elapsedMs;
+  return nextShown >= targetLength
+    ? { shown: targetLength, speed: 0 }
+    : { shown: nextShown, speed: nextSpeed };
 }
 
-/**
- * Creates the initial state for the paced text state machine.
- */
-export function createPacedTextState(text = "", active = false): PacedTextState {
-  return transitionPacedText(
-    { phase: "synced", target: "", rendered: "", active: false },
-    { type: "sync", text, active }
-  );
+/** Where to cut `text` so that no half word or half emoji is shown. */
+export function revealEnd(text: string, shown: number): number {
+  if (shown >= text.length) return text.length;
+  const end = Math.floor(shown);
+  for (let i = end; i > 0 && i > end - MAX_HELD_WORD_CHARS; i -= 1) {
+    const code = text.charCodeAt(i - 1);
+    const splitsEmoji = code >= 0xd800 && code <= 0xdbff;
+    if (!splitsEmoji && (code >= FIRST_UNSPACED_CODE || /\s/.test(text[i - 1]!))) return i;
+  }
+  return Math.max(0, end - MAX_HELD_WORD_CHARS);
 }
 
-/**
- * Pure state transition for paced streaming text reveal.
- */
-export function transitionPacedText(
-  state: PacedTextState,
-  action: PacedTextAction
-): PacedTextState {
-  if (state.phase === "disposed") {
-    return state;
-  }
-
-  if (action.type === "dispose") {
-    return { ...state, phase: "disposed", active: false };
-  }
-
-  if (action.type === "sync") {
-    const { text, active } = action;
-    if (
-      !active ||
-      text.length <= TEXT_RENDER_IMMEDIATE ||
-      !text.startsWith(state.rendered) ||
-      text.length <= state.rendered.length
-    ) {
-      return { phase: "synced", target: text, rendered: text, active };
-    }
-
-    return { phase: "pacing", target: text, rendered: state.rendered, active };
-  }
-
-  // action.type === "tick"
-  if (state.phase !== "pacing") {
-    return state;
-  }
-
-  if (
-    !state.active ||
-    state.target.length <= TEXT_RENDER_IMMEDIATE ||
-    !state.target.startsWith(state.rendered) ||
-    state.rendered.length >= state.target.length
-  ) {
-    return { ...state, phase: "synced", rendered: state.target };
-  }
-
-  const nextEnd = nextSliceEnd(state.target, state.rendered.length);
-  const nextRendered = state.target.slice(0, nextEnd);
-  const nextPhase: PacedTextPhase = nextEnd >= state.target.length ? "synced" : "pacing";
-
-  return {
-    ...state,
-    phase: nextPhase,
-    rendered: nextRendered,
-  };
-}
-
-function isSameState(a: PacedTextState, b: PacedTextState): boolean {
+function pacingIsOff(): boolean {
   return (
-    a.phase === b.phase &&
-    a.target === b.target &&
-    a.rendered === b.rendered &&
-    a.active === b.active
+    typeof window === "undefined" ||
+    typeof window.requestAnimationFrame !== "function" ||
+    // Hidden tabs get no animation frames, so nothing would advance the reveal.
+    document.visibilityState === "hidden" ||
+    document.documentElement.getAttribute("data-streaming-feel") === "instant"
   );
 }
 
-const PACED_TEXT_BACKGROUND_FALLBACK_MS = 120;
-
 /**
- * React hook that paces the reveal of streaming text over 512 chars at 24ms intervals,
- * snapping immediately when inactive, under the immediate threshold, or reset.
+ * Reveals streaming text at an even speed, however unevenly it arrives. `isRevealing` stays true
+ * after `active` ends until the last of the text is on screen.
  */
-export function usePacedText(text: string, active: boolean): string {
-  const [state, setState] = useState<PacedTextState>(() => createPacedTextState(text, active));
-  const stateRef = useRef(state);
-  stateRef.current = state;
+export function usePacedText(
+  text: string,
+  active: boolean
+): { text: string; isRevealing: boolean } {
+  const reducedMotion = usePrefersReducedMotion();
+  // Whatever is there on mount was already read, for example when returning to a chat.
+  const [end, setEnd] = useState(text.length);
+  const reveal = useRef<RevealState>({ shown: text.length, speed: 0 });
+  const finishSpeed = useRef<number | undefined>(undefined);
+  const latestText = useRef(text);
+  const frame = useRef<number | null>(null);
+
+  // A replaced or shortened text is a correction, not more text to reveal.
+  const continues = text.startsWith(latestText.current.slice(0, end));
 
   useEffect(() => {
-    setState((prev) => {
-      const next = transitionPacedText(prev, { type: "sync", text, active });
-      return isSameState(prev, next) ? prev : next;
-    });
-  }, [text, active]);
-
-  useEffect(() => {
-    if (state.phase !== "pacing" || !state.active) {
+    const stop = () => {
+      if (frame.current !== null) window.cancelAnimationFrame(frame.current);
+      frame.current = null;
+    };
+    latestText.current = text;
+    if (!continues || reducedMotion || pacingIsOff()) {
+      stop();
+      reveal.current = { shown: text.length, speed: 0 };
+      setEnd(text.length);
       return;
     }
-    const runTick = () => {
-      setState((prev) => {
-        const next = transitionPacedText(prev, { type: "tick" });
-        return isSameState(prev, next) ? prev : next;
-      });
-    };
-    if (typeof window.requestAnimationFrame !== "function") {
-      const timer = window.setInterval(runTick, TEXT_RENDER_PACE_MS);
-      return () => {
-        window.clearInterval(timer);
-      };
-    }
-    let rafId = 0;
-    let fallbackTimerId: number | null = null;
-    let lastTickAt = 0;
-    let cancelled = false;
-    const scheduleFallback = () => {
-      if (fallbackTimerId !== null) {
-        window.clearTimeout(fallbackTimerId);
-      }
-      // Background tabs throttle or pause rAF; keep paced text catching up cleanly.
-      fallbackTimerId = window.setTimeout(() => {
-        fallbackTimerId = null;
-        if (cancelled) return;
-        lastTickAt = performance.now();
-        runTick();
-        scheduleFallback();
-      }, PACED_TEXT_BACKGROUND_FALLBACK_MS);
-    };
+    const waiting = text.length - reveal.current.shown;
+    finishSpeed.current = active
+      ? undefined
+      : Math.max(finishSpeed.current ?? 0, waiting / FINISH_MS);
+    if (waiting <= 0 || frame.current !== null) return;
+
+    let last = performance.now();
     const step = (now: number) => {
-      if (cancelled) return;
-      if (lastTickAt === 0) {
-        lastTickAt = now;
-      } else if (now - lastTickAt >= Math.max(0, TEXT_RENDER_PACE_MS - 2)) {
-        lastTickAt = now;
-        runTick();
-      }
-      scheduleFallback();
-      rafId = window.requestAnimationFrame(step);
+      frame.current = null;
+      const target = latestText.current;
+      reveal.current = advanceReveal(
+        reveal.current,
+        target.length,
+        Math.max(0, now - last),
+        finishSpeed.current
+      );
+      last = now;
+      const nextEnd = revealEnd(target, reveal.current.shown);
+      // A word that was shown when the text paused must not disappear when it goes on.
+      setEnd((shownEnd) => Math.max(shownEnd, nextEnd));
+      if (reveal.current.shown < target.length) frame.current = window.requestAnimationFrame(step);
     };
-    scheduleFallback();
-    rafId = window.requestAnimationFrame(step);
-    return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(rafId);
-      if (fallbackTimerId !== null) {
-        window.clearTimeout(fallbackTimerId);
-      }
-    };
-  }, [state.phase, state.active]);
+    frame.current = window.requestAnimationFrame(step);
+  }, [text, active, continues, reducedMotion]);
 
-  useEffect(() => {
-    return () => {
-      stateRef.current = transitionPacedText(stateRef.current, { type: "dispose" });
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      if (frame.current !== null) window.cancelAnimationFrame(frame.current);
+      frame.current = null;
+    },
+    []
+  );
 
-  if (!active || text.length <= TEXT_RENDER_IMMEDIATE || !text.startsWith(state.rendered)) {
-    return text;
-  }
-
-  return state.rendered;
+  if (!continues) return { text, isRevealing: active };
+  return { text: text.slice(0, end), isRevealing: active || end < text.length };
 }

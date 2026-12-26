@@ -54,11 +54,14 @@ export interface ResponseVersion {
   model?: AiModelId;
   thinkingTime?: string;
   usage?: TokenUsage;
+  activities?: LiveChatActivity[];
   createdAt: number;
 }
 
 export interface ChatMessage {
   id: string;
+  /** React key when it must outlive `id`, which changes once the message is saved. */
+  renderKey?: string;
   role: "user" | "assistant";
   content: string;
   sequence?: number;
@@ -134,7 +137,7 @@ export type AiModelId =
   | "claude-fable-5.2"
   | "claude-fable-5.1"
   | "gpt-6-astra"
-  | "gemini-4-argon"
+  | "google/gemini-4-carbon"
   | "gpt-6.1-sol"
   | "grok-4.7"
   | "deepseek-v4.1-flash"

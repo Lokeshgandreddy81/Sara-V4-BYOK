@@ -9,6 +9,7 @@ import {
   type ScrubberDashTier,
   type TurnLayoutRect,
 } from "./conversationScrubberModel";
+import { pageRect } from "../../../app/theme/pageZoom";
 
 export interface ConversationScrubberProps {
   messages: readonly ChatMessage[];
@@ -134,8 +135,8 @@ export const ConversationScrubber: React.FC<ConversationScrubberProps> = ({
     const rail = railRef.current;
     const button = buttonRefs.current[index];
     if (!rail || !button) return;
-    const railRect = rail.getBoundingClientRect();
-    const btnRect = button.getBoundingClientRect();
+    const railRect = pageRect(rail);
+    const btnRect = pageRect(button);
     const centerInRail = btnRect.top + btnRect.height / 2 - railRect.top;
     const clampedTop = Math.max(24, Math.min(railRect.height - 24, centerInRail));
     setPopoverTop(clampedTop);

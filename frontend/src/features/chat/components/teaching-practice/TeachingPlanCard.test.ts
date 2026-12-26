@@ -25,7 +25,15 @@ describe("TeachingPlanCard", () => {
     );
   });
 
-  it("marks covered, current and upcoming steps", () => {
+  it("calls only one step the next one", () => {
+    const html = renderToStaticMarkup(React.createElement(TeachingPlanCard, { plan }));
+    assert.deepEqual(
+      [...html.matchAll(/data-status="(\w+)"/g)].map((match) => match[1]),
+      ["next", "later", "later"]
+    );
+  });
+
+  it("marks covered, current and next steps", () => {
     const html = renderToStaticMarkup(
       React.createElement(TeachingPlanCard, {
         plan,
@@ -35,7 +43,7 @@ describe("TeachingPlanCard", () => {
     );
     assert.match(html, /data-node-id="derivative" data-status="done"/);
     assert.match(html, /data-node-id="chain-rule" data-status="current"/);
-    assert.match(html, /data-node-id="backprop" data-status="upcoming"/);
+    assert.match(html, /data-node-id="backprop" data-status="next"/);
     assert.match(html, /Builds on Chain rule/);
     assert.match(html, /2\/3/);
   });

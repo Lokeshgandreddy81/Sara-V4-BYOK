@@ -120,6 +120,33 @@ test("replays completed runs cleanly and signals finished=true", () => {
   assert.equal(sub.replayed[0]?.event, "done");
 });
 
+test("a finished run always replays its ending, even to a client that already has it", () => {
+  for (const ending of ["done", "error"]) {
+    const runId = `replay-ending-${ending}-${Date.now()}`;
+    const handle = createChatStreamReplay({ runId, ownerId: "user-2" });
+    handle.record("progress", { type: "status", summary: "Thinking" });
+    handle.record("token", { delta: "Answer" });
+    const endingId = handle.record(ending, { content: "Answer" });
+    handle.finish();
+
+    for (const lastEventId of [endingId - 1, endingId]) {
+      const sub = subscribeChatStreamReplay({
+        runId,
+        ownerId: "user-2",
+        lastEventId,
+        rehydrateProgress: true,
+        onEvent: () => undefined,
+      });
+      assert.equal(sub.status, "ok");
+      if (sub.status !== "ok") return;
+      assert.deepEqual(
+        sub.replayed.map((event) => event.event),
+        ["progress", ending]
+      );
+    }
+  }
+});
+
 test("enforces 0700/0600 permissions, prunes expired jsonl files, and shares runId validation", () => {
   const persistDir = fs.mkdtempSync(path.join(os.tmpdir(), "replay-perms-test-"));
   const subDir = path.join(persistDir, "nested");
@@ -353,6 +380,49 @@ test("resuming inside coalesced token events replays exactly the unseen text, ne
     assert.equal(replayedText, textAfter(cursor), `cursor ${cursor}`);
     sub.unsubscribe();
   }
+  handle.finish();
+});
+
+test("a long thought is kept whole, apart from the answer and from other thoughts", () => {
+  const runId = `replay-thought-${Date.now()}`;
+  const handle = createChatStreamReplay({ runId, ownerId: "user-1" });
+  const thought = (id: string, delta: string) => ({
+    type: "activity",
+    kind: "thought",
+    id,
+    status: "active",
+    summary: "Thinking",
+    delta,
+  });
+  const words = Array.from({ length: 900 }, (_, i) => `w${i} `);
+  for (const word of words) handle.record("progress", thought("one", word));
+  handle.record("token", { delta: "Let me look." });
+  for (const word of words) handle.record("progress", thought("two", word));
+
+  const replay = (lastEventId: number, rehydrateProgress: boolean) => {
+    const sub = subscribeChatStreamReplay({
+      runId,
+      ownerId: "user-1",
+      lastEventId,
+      rehydrateProgress,
+      onEvent: () => undefined,
+    });
+    assert.equal(sub.status, "ok");
+    if (sub.status !== "ok") return () => "";
+    sub.unsubscribe();
+    return (id?: string) =>
+      sub.replayed
+        .map((event) => event.data as { id?: string; delta: string })
+        .filter((data) => data.id === id)
+        .map((data) => data.delta)
+        .join("");
+  };
+  // Word i of the first thought has event id i + 1; the cursor falls inside a coalesced event.
+  assert.equal(replay(30, false)("one"), words.slice(30).join(""));
+  const rebuilt = replay(30, true);
+  assert.equal(rebuilt("one"), words.join(""));
+  assert.equal(rebuilt(), "Let me look.");
+  assert.equal(rebuilt("two"), words.join(""));
   handle.finish();
 });
 

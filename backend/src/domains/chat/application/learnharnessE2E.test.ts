@@ -3,17 +3,17 @@ import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { CodingChallengeStore, executeCodingChallengeTool } from "./codingChallengesTools.js";
+import {
+  executeCodingChallengeTool,
+  toCodingMetadata,
+  type CodingChallengeStore,
+} from "./codingChallengesTools.js";
+import { ExerciseStore } from "./exerciseStore.js";
 import { FlashcardsStore } from "./flashcardsStore.js";
 import { executeFlashcardsTool } from "./flashcardsTools.js";
 import { SessionNotesStore } from "./sessionNotesStore.js";
 import { formatSideExchangesForTeacher } from "./sideChat.js";
-import {
-  resolveCodingTurn,
-  resolveFlashcardsTurn,
-  resolveSideTurn,
-  resolveTeachingPracticeTurn,
-} from "./slashCommands.js";
+import { resolveSideTurn, resolveTeachingPracticeTurn } from "./slashCommands.js";
 import { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
 import { executeTeachingPracticeTool } from "./teachingPracticeTools.js";
 
@@ -29,10 +29,6 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
     });
     assert.equal(t1.active, true);
     assert.equal(t1.activeAgent, "prober");
-    assert.deepEqual(
-      t1.tools.map((tool) => tool.name),
-      ["probe", "recall", "probe_done"]
-    );
 
     const probed = executeTeachingPracticeTool({
       conversationId: convId,
@@ -87,10 +83,6 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
       store,
     });
     assert.equal(t3.activeAgent, "teacher");
-    assert.deepEqual(
-      t3.tools.map((tool) => tool.name),
-      ["plan_init", "quiz", "explain"]
-    );
 
     const planned = executeTeachingPracticeTool({
       conversationId: convId,
@@ -227,14 +219,6 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
   it("runs /flashcards, /coding, and /notes store pipelines end-to-end", async () => {
     // 1. /flashcards
     const fcStore = new FlashcardsStore();
-    const fcTurn = resolveFlashcardsTurn({
-      conversationId: "e2e-fc-1",
-      ownerId: "user-e2e",
-      latestUserMessage: "/flashcards HTTP Caching",
-      store: fcStore,
-    });
-    assert.equal(fcTurn.active, true);
-
     const generated = executeFlashcardsTool(
       "generate_flashcards",
       {
@@ -265,14 +249,7 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
     assert.equal(reviewed.error, undefined);
 
     // 2. /coding
-    const codingStore = new CodingChallengeStore();
-    const codingTurn = resolveCodingTurn({
-      conversationId: "e2e-coding-1",
-      latestUserMessage: "/coding Two Sum",
-      store: codingStore,
-    });
-    assert.equal(codingTurn.active, true);
-
+    const codingStore: CodingChallengeStore = new ExerciseStore();
     const posedCode = await executeCodingChallengeTool(
       "pose_coding_challenge",
       {
@@ -283,10 +260,10 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
         testCases: [{ id: "t1", name: "positive", assertionCode: "assertEqual(add(2, 3), 5);" }],
         referenceSolution: "function add(a, b) { return a + b; }",
       },
-      { conversationId: "e2e-coding-1", ownerId: "user-e2e", store: codingStore }
+      { store: codingStore }
     );
     assert.equal(posedCode.isError, undefined);
-    const meta = codingStore.getActiveMetadataForConversation("e2e-coding-1");
+    const meta = toCodingMetadata(codingStore, undefined);
     assert.ok(meta?.activeChallengeId);
 
     const gradedCode = await executeCodingChallengeTool(
@@ -295,7 +272,7 @@ describe("LearnHarness backend E2E integration across all learning modes", () =>
         challengeId: meta.activeChallengeId,
         code: "function add(a, b) { return a + b; }",
       },
-      { conversationId: "e2e-coding-1", ownerId: "user-e2e", store: codingStore }
+      { store: codingStore }
     );
     assert.equal(gradedCode.isError, undefined);
     assert.ok(gradedCode.content.includes('"passed":true'));

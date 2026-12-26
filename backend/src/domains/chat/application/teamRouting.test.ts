@@ -11,6 +11,7 @@ import {
   matchTeamMemberRoute,
   type ResolvedTeamMemberRoute,
 } from "./teamRouting.js";
+import { alsoServingResponsesApi } from "../providers/openAiResponsesMock.js";
 
 const isolatedDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-team-routing-"));
 process.env["CHAT_DB_PATH"] = path.join(isolatedDir, "chat.sqlite");
@@ -363,6 +364,7 @@ test("handleChat routes mixed-provider team members via fetchProvider, keeps cus
         { status: 200, headers: { "content-type": "application/json" } }
       );
     }) as typeof fetch;
+    globalThis.fetch = alsoServingResponsesApi(globalThis.fetch);
 
     const req = createMockReq({
       uid: userId,
@@ -676,6 +678,7 @@ test("a child spawned by a team-routed member reuses that member's validated pro
       }
       return openaiMessage({ role: "assistant", content: "Nested run finished." }, "stop");
     }) as typeof fetch;
+    globalThis.fetch = alsoServingResponsesApi(globalThis.fetch);
 
     const res = createMockRes();
     await handleChat(

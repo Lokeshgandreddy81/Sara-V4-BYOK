@@ -25,32 +25,24 @@ function makeHit(
   };
 }
 
-test("rerankHybridHits uses lexical-fallback cleanly and boosts exact phrase & heading matches", async () => {
-  const hits: DocumentChunkHit[] = [
-    makeHit({
-      id: "chk_generic",
-      chunkIndex: 0,
-      pageNumber: 2,
-      headingPath: "Overview",
-      content: "General introduction to data governance and privacy principles.",
-      score: 0.03,
-    }),
-    makeHit({
-      id: "chk_exact",
-      chunkIndex: 4,
-      pageNumber: 14,
-      headingPath: "Section 9 > Verifiable Parental Consent",
-      content:
-        "Under Section 9 of the DPDP Act, verifiable parental consent is mandatory for users under 18.",
-      score: 0.02,
-    }),
-  ];
-
-  const ranked = await rerankHybridHits("verifiable parental consent under 18", hits, { topN: 2 });
-  assert.equal(ranked.length, 2);
-  assert.equal(ranked[0]?.id, "chk_exact");
-  assert.equal(ranked[0]?.rerankProvider, "lexical-fallback");
-  assert.equal(ranked[0]?.citation.index, 1);
+test("without a reranking model, the best hits of all searches stay in their order", async () => {
+  const byWords = makeHit({ id: "words", content: "What does the author say?", score: 0.016 });
+  const byMeaning = makeHit({
+    id: "meaning",
+    pageNumber: 14,
+    content: "Veblen goods are bought because they are dear.",
+    score: 0.032,
+  });
+  const other = makeHit({ id: "other", content: "Something else.", score: 0.015 });
+  const question = "What does the author say about expensive things?";
+  const ranked = await rerankHybridHits(question, [byWords, other, byMeaning], { topN: 2 });
+  assert.deepEqual(
+    ranked.map(({ id, rerankScore, rerankProvider }) => [id, rerankScore, rerankProvider]),
+    [
+      ["meaning", 0.032, "search-order"],
+      ["words", 0.016, "search-order"],
+    ]
+  );
   assert.equal(ranked[0]?.citation.citationLabel, "[DPDP_Compliance_Guide.pdf · p.14]");
 });
 
@@ -106,8 +98,13 @@ test("rerankHybridHits invokes BYOK reranker when configured and falls back on u
       fetchImpl: failingFetch,
     },
   });
-  assert.equal(fallback[0]?.id, "chk_b");
-  assert.equal(fallback[0]?.rerankProvider, "lexical-fallback");
+  assert.deepEqual(
+    fallback.map(({ id, rerankProvider }) => [id, rerankProvider]),
+    [
+      ["chk_a", "search-order"],
+      ["chk_b", "search-order"],
+    ]
+  );
 });
 
 test("contextualizeDocumentChunks prepends compact <50-token chapter context idempotently", () => {

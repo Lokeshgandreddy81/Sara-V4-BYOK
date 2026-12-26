@@ -733,12 +733,13 @@ export async function sendSubagentFollowUp(
   }
 }
 
+/** Passes a message on to a running answer. False when the run did not take it. */
 export async function steerActiveRun(params: {
   runId: string;
   message: string;
   steerToken?: string | null;
   expectedUserId?: string;
-}): Promise<"injected" | "already_streaming_final" | "unavailable"> {
+}): Promise<boolean> {
   try {
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     if (params.steerToken) {
@@ -753,11 +754,9 @@ export async function steerActiveRun(params: {
     const response = params.expectedUserId
       ? await authenticatedChatFetch(url, init, params.expectedUserId)
       : await fetch(url, init);
-    if (response.ok) return "injected";
-    if (response.status === 409) return "already_streaming_final";
-    return "unavailable";
+    return response.ok;
   } catch {
-    return "unavailable";
+    return false;
   }
 }
 
@@ -863,6 +862,17 @@ export class StreamStallError extends Error {
   }
 }
 
+/** The connection closed before the server said the answer was finished. */
+export class StreamEndedEarlyError extends Error {
+  constructor() {
+    super("The connection closed before the answer finished. Check your network, then retry.");
+    this.name = "StreamEndedEarlyError";
+  }
+}
+
+/** An answer in these modes can be a card only, such as a question to the learner. */
+const STUDY_CARDS = ["teachingPractice", "flashcards", "coding", "debug", "teachback", "sql"];
+
 export async function consumeChatStream(
   response: Response,
   onDelta: (delta: string) => void,
@@ -908,6 +918,7 @@ export async function consumeChatStream(
   let streamError: string | null = null;
   let finalContent: string | null = null;
   let clarificationRequested = false;
+  let hasStudyCard = false;
   let streamFormat: "sara" | "ag-ui" | null = null;
   let agUiRunId: string | null = null;
   let agUiThreadId: string | null = null;
@@ -1097,7 +1108,10 @@ export async function consumeChatStream(
     if (eventName === "done" && typeof data.content === "string") {
       finalContent = data.content;
     }
-    if (eventName === "done") terminalEventReceived = true;
+    if (eventName === "done") {
+      terminalEventReceived = true;
+      hasStudyCard = STUDY_CARDS.some((mode) => data[mode]);
+    }
     if (eventName === "progress" && data.type === "clarification") {
       clarificationRequested = true;
     }
@@ -1166,11 +1180,10 @@ export async function consumeChatStream(
   if (streamFormat === "ag-ui" && !agUiRunClosed) {
     throw protocolError("stream ended before RUN_FINISHED.");
   }
-  if (streamFormat === "sara" && !terminalEventReceived) {
-    throw protocolError("stream ended before completion.");
-  }
+  // Also covers a reconnect that closed before sending anything: the text so far is not the answer.
+  if (!terminalEventReceived) throw new StreamEndedEarlyError();
   const resolvedContent = finalContent ?? content;
-  if (!resolvedContent && !clarificationRequested) {
+  if (!resolvedContent && !clarificationRequested && !hasStudyCard) {
     throw new Error("The model returned an empty response.");
   }
   return resolvedContent;

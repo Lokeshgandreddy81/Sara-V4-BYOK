@@ -1,134 +1,134 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
-import type { Request, Response } from "express";
-import {
-  handleGetFlashcardsDue,
-  handleGetFlashcardsMastery,
-  handleSaveFlashcardBatch,
-  handleUpdateFlashcard,
-} from "./chat.controller.js";
+import type { FlashcardDueQueueResponse, FlashcardRateResponse } from "@charan-interiors/contracts";
+import type { NextFunction, Request, Response } from "express";
 
-function makeReq(overrides: {
-  uid: string;
-  body?: unknown;
-  params?: Record<string, string>;
-  query?: Record<string, string>;
-}): Request {
-  return {
-    id: "req-fc-1",
-    principal: { uid: overrides.uid },
-    params: overrides.params ?? {},
-    query: overrides.query ?? {},
-    body: overrides.body ?? {},
-  } as unknown as Request;
+const testDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "chat-flashcards-"));
+process.env["CHAT_DB_PATH"] = path.join(testDirectory, "chat.sqlite");
+process.env["SANDBOX_BASE_DIR"] = path.join(testDirectory, "sandboxes");
+process.env["KEY_STORAGE_DIR"] = path.join(testDirectory, "keys");
+test.after(() => fs.rmSync(testDirectory, { recursive: true, force: true }));
+
+const { RecordedResponse } = await import("../../../testSupport/recordedResponse.js");
+const { scriptedClaudeResponse } = await import("../../../testSupport/scriptedChat.js");
+const { ConversationRepository } =
+  await import("../../conversations/repositories/conversationRepository.js");
+const { handleChatStream } = await import("./chat.controller.js");
+const { handleGetFlashcardsDue, handleRateFlashcard } = await import("./study.controller.js");
+
+const USER = "user-flashcards";
+const MODEL = "claude-sonnet-5.5";
+
+type Handler = (req: Request, res: Response, next: NextFunction) => Promise<void>;
+
+async function call(handler: Handler, request: { body?: object; params?: object } = {}) {
+  const res = new RecordedResponse();
+  const req = {
+    id: "req-flashcards",
+    headers: { "x-provider-key": "test-provider-key" },
+    get: () => undefined,
+    on: () => undefined,
+    principal: { uid: USER },
+    query: {},
+    params: {},
+    ...request,
+  };
+  await handler(req as unknown as Request, res as unknown as Response, () => undefined);
+  return res;
 }
 
-function makeRes() {
-  const result: { statusCode: number; body?: Record<string, unknown> } = { statusCode: 200 };
-  const res = {
-    status(code: number) {
-      result.statusCode = code;
-      return res;
+const dueCards = async () =>
+  JSON.parse((await call(handleGetFlashcardsDue)).written) as FlashcardDueQueueResponse;
+
+/** Sends "/flashcards" and lets the scripted model save cards with these questions. */
+async function makeCards(
+  t: test.TestContext,
+  conversationId: string,
+  questions: string[],
+  beforeAnswer: () => Promise<unknown> = async () => undefined
+) {
+  let turn = 0;
+  const fetched = t.mock.method(globalThis, "fetch", async () => {
+    turn += 1;
+    if (turn > 1) {
+      await beforeAnswer();
+      return scriptedClaudeResponse(turn, { text: "Your cards are ready." }, { stream: true });
+    }
+    const cards = questions.map((front) => ({ front, back: `Answer to ${front}` }));
+    return scriptedClaudeResponse(
+      turn,
+      { calls: [{ name: "generate_flashcards", input: { deckTitle: "Biology", cards } }] },
+      { stream: true }
+    );
+  });
+  const res = await call(handleChatStream, {
+    body: {
+      model: MODEL,
+      conversationId,
+      swarmMode: "off",
+      chatMode: "flashcards",
+      messages: [{ role: "user", content: "/flashcards biology" }],
     },
-    json(body: unknown) {
-      result.body = body as Record<string, unknown>;
-      return res;
-    },
-  } as unknown as Response;
-  return { res, result };
+  });
+  fetched.mock.restore();
+  assert.match(res.written, /event: done/);
 }
 
-test("flashcards batch save -> due queue -> edit -> archive preserves provenance, schedule, and owner isolation", async () => {
-  const ownerId = `fc-owner-${Date.now()}`;
-  const otherId = `fc-other-${Date.now()}`;
-  const docHash = "d".repeat(64);
+test("rating a card while Sara adds others keeps the rating and the new cards", async (t) => {
+  const { id: conversationId } = await new ConversationRepository().create(USER, "Biology", MODEL);
+  await makeCards(t, conversationId, ["What is a cell?"]);
+  const [first] = (await dueCards()).dueCards;
 
-  const savedRes = makeRes();
-  await handleSaveFlashcardBatch(
-    makeReq({
-      uid: ownerId,
-      body: {
-        documentHash: docHash,
-        deckTitle: "Hybrid RAG Book",
-        topic: "RRF",
-        cards: [
-          {
-            front: "What does RRF merge?",
-            back: "Vector and lexical rank lists.",
-            hint: "Fusion rule",
-            sourceDocumentHash: docHash,
-            sourcePageNumber: 14,
-            sourceExcerpt: "RRF merges rank positions.",
-          },
-        ],
-      },
-    }),
-    savedRes.res
+  await makeCards(t, conversationId, ["What is DNA?"], async () => {
+    const rated = await call(handleRateFlashcard, {
+      params: { cardId: first!.card.id },
+      body: { conversationId, rating: 4 },
+    });
+    assert.equal(rated.statusCode, 200);
+  });
+
+  const { totalCards, dueCards: due } = await dueCards();
+  assert.equal(totalCards, 2);
+  assert.deepEqual(
+    due.map((item) => item.card.front),
+    ["What is DNA?"]
   );
-  assert.equal(savedRes.result.statusCode, 201);
-  const conversationId = savedRes.result.body?.["conversationId"] as string;
-  assert.equal(conversationId, `doc:${docHash}`);
-  const savedCards = savedRes.result.body?.["savedCards"] as Array<Record<string, unknown>>;
-  assert.equal(savedCards.length, 1);
-  const cardId = savedCards[0]!["id"] as string;
-  assert.equal("back" in savedCards[0]!, false);
-  assert.equal(savedCards[0]!["sourcePageNumber"], 14);
+});
 
-  const ownerDue = makeRes();
-  await handleGetFlashcardsDue(makeReq({ uid: ownerId }), ownerDue.res);
-  assert.equal(ownerDue.result.statusCode, 200);
-  assert.equal(ownerDue.result.body?.["totalDue"], 1);
-  const dueItems = ownerDue.result.body?.["dueCards"] as Array<{ card: Record<string, unknown> }>;
-  assert.equal("back" in dueItems[0]!.card, false);
-  assert.equal(dueItems[0]!.card["sourcePageNumber"], 14);
-
-  const otherDue = makeRes();
-  await handleGetFlashcardsDue(makeReq({ uid: otherId }), otherDue.res);
-  assert.equal(otherDue.result.body?.["totalDue"], 0);
-
-  const otherEdit = makeRes();
-  await handleUpdateFlashcard(
-    makeReq({
-      uid: otherId,
+test("a card that wasn't known comes back in the same sitting, after the others", async (t) => {
+  const { id: conversationId } = await new ConversationRepository().create(
+    USER,
+    "Chemistry",
+    MODEL
+  );
+  await makeCards(t, conversationId, ["What is an atom?", "What is a molecule?"]);
+  const rate = async (cardId: string, rating: number, requestId?: string) => {
+    const res = await call(handleRateFlashcard, {
       params: { cardId },
-      body: { conversationId, front: "Hijack?" },
-    }),
-    otherEdit.res
+      body: { conversationId, rating, ...(requestId ? { requestId } : {}) },
+    });
+    return JSON.parse(res.written) as FlashcardRateResponse;
+  };
+  const inChat = async () =>
+    (await dueCards()).dueCards.filter((item) => item.conversationId === conversationId);
+
+  const [atom, molecule] = (await inChat()).map((item) => item.card);
+  const afterAgain = await rate(atom!.id, 1, "same-click");
+  assert.equal(afterAgain.nextDueCard?.id, molecule!.id);
+  assert.deepEqual(
+    (await inChat()).map((item) => item.card.id),
+    [molecule!.id, atom!.id]
   );
-  assert.equal(otherEdit.result.statusCode, 404);
+  const repeated = await rate(atom!.id, 1, "same-click");
+  assert.equal(repeated.deduplicated, true);
+  assert.equal(repeated.card.schedule.reps, 1);
 
-  const ownerMastery = makeRes();
-  await handleGetFlashcardsMastery(makeReq({ uid: ownerId }), ownerMastery.res);
-  assert.equal(ownerMastery.result.statusCode, 200);
-  assert.equal(ownerMastery.result.body?.["totalCards"], 1);
-
-  const ownerEdit = makeRes();
-  await handleUpdateFlashcard(
-    makeReq({
-      uid: ownerId,
-      params: { cardId },
-      body: { conversationId, front: "Which ranks does RRF combine?", hint: null },
-    }),
-    ownerEdit.res
-  );
-  assert.equal(ownerEdit.result.statusCode, 200);
-  const editedCard = ownerEdit.result.body?.["card"] as Record<string, unknown>;
-  assert.equal(editedCard["front"], "Which ranks does RRF combine?");
-  assert.equal("hint" in editedCard, false);
-  assert.equal("back" in editedCard, false);
-
-  const archivedRes = makeRes();
-  await handleUpdateFlashcard(
-    makeReq({
-      uid: ownerId,
-      params: { cardId },
-      body: { conversationId, archived: true },
-    }),
-    archivedRes.res
-  );
-  assert.equal(archivedRes.result.statusCode, 200);
-
-  const dueAfterArchive = makeRes();
-  await handleGetFlashcardsDue(makeReq({ uid: ownerId }), dueAfterArchive.res);
-  assert.equal(dueAfterArchive.result.body?.["totalDue"], 0);
+  const afterEasy = await rate(molecule!.id, 4);
+  assert.equal(afterEasy.nextDueCard?.id, atom!.id);
+  assert.equal(afterEasy.stats.dueNow, 0);
+  assert.equal((await rate(atom!.id, 4)).nextDueCard, undefined);
+  assert.deepEqual(await inChat(), []);
 });

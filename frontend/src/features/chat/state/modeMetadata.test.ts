@@ -5,6 +5,8 @@ import {
   latestStickyChatMode,
   parseChatModeMetadata,
   resolveOutgoingChatMode,
+  textBesideCard,
+  textToSave,
 } from "./modeMetadata";
 
 const assistant = (id: string, extra: Partial<ChatMessage>): ChatMessage => ({
@@ -22,6 +24,24 @@ describe("modeMetadata", () => {
       content: "ignored",
     });
     assert.deepEqual(parsed, { flashcards: { mode: "flashcards", topic: "biology", dueCount: 3 } });
+  });
+
+  it("saves an answer that is only a card, and doesn't show its text twice", () => {
+    const question = "Which structure is LIFO?";
+    const card = {
+      teachingPractice: {
+        mode: "teaching" as const,
+        openQuestion: { kind: "recall" as const, id: "q1", question },
+      },
+    };
+    const onlyCard = assistant("a1", { ...card, content: "" });
+    assert.equal(textToSave(onlyCard), question);
+    assert.equal(textBesideCard({ ...onlyCard, content: textToSave(onlyCard) }), "");
+
+    const withText = assistant("a2", { ...card, content: "Let's start." });
+    assert.equal(textToSave(withText), "Let's start.");
+    assert.equal(textBesideCard(withText), "Let's start.");
+    assert.equal(textToSave(assistant("a3", { content: "" })), "");
   });
 
   it("finds the current sticky mode from the latest reply that reported one", () => {

@@ -30,6 +30,10 @@ import { processChat } from "./chat.service.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
 import { SkillRepository } from "../../skills/repositories/skillRepository.js";
+import { alsoServingResponsesApi } from "../providers/openAiResponsesMock.js";
+
+// Teamwork records what it spends, and earlier test runs must not count towards the daily limit.
+process.env["CHAT_DB_PATH"] = ":memory:";
 
 test("anthropic Subagent supports isolated scratch writes, cross-subagent handoffFrom reads, and handoffContext", async () => {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "anthropic-subagent-"));
@@ -556,7 +560,7 @@ test("killing a parent subagent with EnableSubagentTools recursively kills desce
   }
 });
 
-test("context-only built-in specialists expose no general-purpose tools", async () => {
+test("general built-in specialists look things up, and nothing more", async () => {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-builtins-"));
   const parentWorkspaceDir = path.join(base, "workspace");
   await fs.mkdir(parentWorkspaceDir, { recursive: true });
@@ -621,9 +625,21 @@ test("context-only built-in specialists expose no general-purpose tools", async 
 
       if (tag === "research") {
         const readRes = await executeCustomTool?.("read_file", { path: "architecture.md" });
-        assert.equal(readRes?.isError, true);
+        assert.match(readRes?.content ?? "", /Express \+ Vite/);
         const webRes = await executeCustomTool?.("web_search", { query: "Vercel Fluid Compute" });
-        assert.equal(webRes?.isError, true);
+        assert.match(webRes?.content ?? "", /Result for Vercel Fluid Compute/);
+        for (const denied of [
+          "Skill",
+          "Write",
+          "Bash",
+          "SendUserFile",
+          "browser_navigate",
+          "generate_image",
+          "mcp_vercel_inspect",
+        ]) {
+          const refused = await executeCustomTool?.(denied, { path: "x", content: "y" });
+          assert.equal(refused?.isError, true, denied);
+        }
       }
 
       if (tag === "browser") {
@@ -712,26 +728,28 @@ test("context-only built-in specialists expose no general-purpose tools", async 
       assert.match(wakeup[0]!, /status=completed/);
     }
 
-    // All specialists receive context only. Coordination is supplied by their caller.
-    for (const specialist of ["ai-architect", "deployment-expert", "performance-optimizer"]) {
+    for (const specialist of [
+      "research",
+      "ai-architect",
+      "deployment-expert",
+      "performance-optimizer",
+    ]) {
       assert.deepEqual(observedByType[specialist]?.toolNames, [
+        "list_files",
+        "read_file",
+        "search_files",
+        "web_search",
         "read_scratch",
         "list_scratch",
         "publish_artifact",
         "read_artifact",
       ]);
     }
-    assert.deepEqual(observedByType["research"]?.toolNames, [
-      "read_scratch",
-      "list_scratch",
-      "publish_artifact",
-      "read_artifact",
-    ]);
-    assert.match(observedByType["ai-architect"]!.systemInstruction, /AI Architect/);
-    assert.match(observedByType["deployment-expert"]!.systemInstruction, /Deployment Expert/);
+    assert.match(observedByType["ai-architect"]!.systemInstruction, /AI architecture specialist/);
+    assert.match(observedByType["deployment-expert"]!.systemInstruction, /deployment specialist/);
     assert.match(
       observedByType["performance-optimizer"]!.systemInstruction,
-      /Performance Optimizer/
+      /performance specialist/
     );
     await coordinator.dispose();
     assert.equal(browserClosed, false);
@@ -1461,8 +1479,8 @@ test("the lead can hand a specialist the user's connectors, and each MCP call as
     await coordinator.waitForPendingWakeup();
 
     assert.equal(toolsSeen.length, 2);
-    // Without the grant the specialist stays context-only.
-    assert.equal(toolsSeen[0]!.includes("web_search"), false);
+    // Without the grant the specialist can search the web, but not use the user's apps.
+    assert.ok(toolsSeen[0]!.includes("web_search"));
     assert.equal(toolsSeen[0]!.includes("mcp_tracker_create_issue"), false);
     assert.ok(toolsSeen[1]!.includes("web_search"));
     assert.ok(toolsSeen[1]!.includes("mcp_tracker_create_issue"));
@@ -1753,7 +1771,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
     context.mock.method(
       globalThis,
       "fetch",
-      async (_input: RequestInfo | URL, init?: RequestInit) => {
+      alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
         const body = JSON.parse(String(init?.body ?? "{}")) as {
           messages?: Array<{ role?: string; content?: unknown }>;
         };
@@ -1818,7 +1836,7 @@ test("processChat runs skill-less multi-agent orchestration on Gemini and OpenAI
           }),
           { status: 200 }
         );
-      }
+      })
     );
 
     const openAiResult = await processChat(
@@ -1860,7 +1878,7 @@ test("an image-bearing turn keeps the tool loop: tools and the image reach the p
   context.mock.method(
     globalThis,
     "fetch",
-    async (_input: RequestInfo | URL, init?: RequestInit) => {
+    alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
       requests.push(JSON.parse(String(init?.body ?? "{}")) as (typeof requests)[number]);
       return new Response(
         JSON.stringify({
@@ -1870,7 +1888,7 @@ test("an image-bearing turn keeps the tool loop: tools and the image reach the p
         }),
         { status: 200 }
       );
-    }
+    })
   );
   try {
     const result = await processChat(
@@ -1930,7 +1948,7 @@ test("Teamwork with an image keeps tools: a connector specialist gets the image 
   context.mock.method(
     globalThis,
     "fetch",
-    async (_input: RequestInfo | URL, init?: RequestInit) => {
+    alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? "{}")) as ProviderBody;
       const system = JSON.stringify(body.messages?.find((m) => m.role === "system")?.content ?? "");
       if (body.tools?.length) {
@@ -1963,7 +1981,7 @@ test("Teamwork with an image keeps tools: a connector specialist gets the image 
         );
       }
       return reply(system.includes("specialist") ? envelope : "It shows a failed login form.");
-    }
+    })
   );
   try {
     const result = await processChat(
@@ -2021,7 +2039,7 @@ test("the Teamwork lead calls the user's connectors itself and gets the result b
   context.mock.method(
     globalThis,
     "fetch",
-    async (_input: RequestInfo | URL, init?: RequestInit) => {
+    alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? "{}")) as ProviderBody;
       const system = JSON.stringify(body.messages?.find((m) => m.role === "system")?.content ?? "");
       if (body.tools?.some((tool) => tool.function?.name === "spawn_agent")) {
@@ -2072,7 +2090,7 @@ test("the Teamwork lead calls the user's connectors itself and gets the result b
       return json({
         choices: [{ message: { content: "Everything is operational." }, finish_reason: "stop" }],
       });
-    }
+    })
   );
   try {
     await processChat(
@@ -2128,7 +2146,7 @@ test("SWARM_DYNAMIC_LEAD_ENABLED=false restores the fixed Teamwork planner", asy
   context.mock.method(
     globalThis,
     "fetch",
-    async (_input: RequestInfo | URL, init?: RequestInit) => {
+    alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? "{}")) as {
         tools?: Array<{ function?: { name?: string } }>;
       };
@@ -2139,7 +2157,7 @@ test("SWARM_DYNAMIC_LEAD_ENABLED=false restores the fixed Teamwork planner", asy
         }),
         { status: 200 }
       );
-    }
+    })
   );
   try {
     await processChat(

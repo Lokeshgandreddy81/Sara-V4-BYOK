@@ -14,7 +14,10 @@ import {
   LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
   LOOKUP_ROADMAP_NODE_TOOL_NAME,
 } from "./knowledgeGroundingTools.js";
-import { compareSqlResultSets, executeSandboxedSql, introspectSeededSchema } from "./sqlRunner.js";
+import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
+import { compareSqlResultSets, executeSandboxedSql } from "./sqlRunner.js";
+
+export type SqlLabStore = ExerciseStore<SqlChallenge, SqlGradeResult>;
 
 export interface SqlLabAnthropicToolDefinition {
   name: string;
@@ -53,21 +56,13 @@ export function getSqlLabSystemPrompt(topic?: string): string {
   return topic ? `${base}\n\nRequested SQL topic / focus: ${topic}` : base;
 }
 
-export interface SqlLabRecord {
-  challenge: SqlChallenge;
-  ownerId?: string | undefined;
-  conversationId?: string | undefined;
-  attempts: number;
-  passed: boolean;
-  solutionRevealed: boolean;
-  lastGrade?: SqlGradeResult | undefined;
-}
-
 /**
  * Strictly projects a server-side SQL challenge into a learner-safe view.
  * NEVER exposes `schemaSql`, `expectedResult`, or `referenceSql` before reveal.
  */
-export function sanitizeSqlChallenge(record: SqlLabRecord): SanitizedSqlChallenge {
+export function sanitizeSqlChallenge(
+  record: ExerciseRecord<SqlChallenge, SqlGradeResult>
+): SanitizedSqlChallenge {
   return SanitizedSqlChallengeSchema.parse({
     id: record.challenge.id,
     title: record.challenge.title,
@@ -86,84 +81,23 @@ export function sanitizeSqlChallenge(record: SqlLabRecord): SanitizedSqlChalleng
   });
 }
 
-export class SqlLabStore {
-  private readonly records = new Map<string, SqlLabRecord>();
-  private readonly latestByConversation = new Map<string, string>();
-
-  saveChallenge(
-    challenge: SqlChallenge,
-    options?: { conversationId?: string | undefined; ownerId?: string | undefined }
-  ): SqlLabRecord {
-    const record: SqlLabRecord = {
-      challenge,
-      ...(options?.ownerId ? { ownerId: options.ownerId } : {}),
-      ...(options?.conversationId ? { conversationId: options.conversationId } : {}),
-      attempts: 0,
-      passed: false,
-      solutionRevealed: false,
-    };
-    this.records.set(challenge.id, record);
-    if (options?.conversationId) {
-      this.latestByConversation.set(options.conversationId, challenge.id);
-    }
-    return record;
-  }
-
-  getRecord(challengeId: string): SqlLabRecord | undefined {
-    return this.records.get(challengeId);
-  }
-
-  getSanitizedChallenge(challengeId: string): SanitizedSqlChallenge | undefined {
-    const record = this.records.get(challengeId);
-    return record ? sanitizeSqlChallenge(record) : undefined;
-  }
-
-  recordGrade(challengeId: string, grade: SqlGradeResult): SqlLabRecord | undefined {
-    const record = this.records.get(challengeId);
-    if (!record) return undefined;
-    record.attempts = grade.attemptNumber;
-    record.passed = record.passed || grade.passed;
-    if (grade.solutionRevealed || grade.passed) {
-      record.solutionRevealed = true;
-    }
-    record.lastGrade = grade;
-    return record;
-  }
-
-  revealSolution(challengeId: string): SanitizedSqlChallenge | undefined {
-    const record = this.records.get(challengeId);
-    if (!record) return undefined;
-    record.solutionRevealed = true;
-    return sanitizeSqlChallenge(record);
-  }
-
-  getActiveMetadataForConversation(conversationId: string, topic?: string): SqlLabMetadata {
-    const latestId = this.latestByConversation.get(conversationId);
-    const record = latestId ? this.records.get(latestId) : undefined;
-    if (!record) {
-      return {
-        mode: "sql",
-        ...(topic ? { topic } : {}),
-      };
-    }
-    return {
-      mode: "sql",
-      activeChallengeId: record.challenge.id,
-      ...((topic ?? record.challenge.topic) ? { topic: topic ?? record.challenge.topic } : {}),
-      passed: record.passed,
-      solutionRevealed: record.solutionRevealed,
-      challenge: sanitizeSqlChallenge(record),
-      ...(record.lastGrade ? { lastGrade: record.lastGrade } : {}),
-    };
-  }
-
-  clear(): void {
-    this.records.clear();
-    this.latestByConversation.clear();
-  }
+export function toSqlLabMetadata(store: SqlLabStore, askedTopic?: string): SqlLabMetadata {
+  const record = store.latest;
+  const topic = askedTopic ?? record?.challenge.topic;
+  return {
+    mode: "sql",
+    ...(topic ? { topic } : {}),
+    ...(record
+      ? {
+          activeChallengeId: record.challenge.id,
+          passed: record.passed,
+          solutionRevealed: record.solutionRevealed,
+          challenge: sanitizeSqlChallenge(record),
+          ...(record.lastGrade ? { lastGrade: record.lastGrade } : {}),
+        }
+      : {}),
+  };
 }
-
-export const sqlLabStore = new SqlLabStore();
 
 export function getSqlLabToolDefinitions(): SqlLabAnthropicToolDefinition[] {
   return [
@@ -229,12 +163,6 @@ export function getSqlLabToolDefinitions(): SqlLabAnthropicToolDefinition[] {
   ];
 }
 
-export interface SqlLabToolExecutionContext {
-  conversationId?: string | undefined;
-  ownerId?: string | undefined;
-  store?: SqlLabStore | undefined;
-}
-
 export interface SqlLabToolExecutionResult {
   content: string;
   isError?: boolean | undefined;
@@ -242,13 +170,11 @@ export interface SqlLabToolExecutionResult {
   grade?: SqlGradeResult | undefined;
 }
 
-export function executeSqlLabTool(
+export async function executeSqlLabTool(
   toolName: string,
   rawInput: unknown,
-  context: SqlLabToolExecutionContext = {}
-): SqlLabToolExecutionResult {
-  const store = context.store ?? sqlLabStore;
-
+  store: SqlLabStore
+): Promise<SqlLabToolExecutionResult> {
   if (toolName === "pose_sql_challenge") {
     const parsed = PoseSqlChallengeInputSchema.safeParse(rawInput);
     if (!parsed.success) {
@@ -259,41 +185,34 @@ export function executeSqlLabTool(
     }
 
     const input = parsed.data;
-    let tables;
-    try {
-      tables = introspectSeededSchema(input.schemaSql);
-    } catch (error) {
-      return {
-        isError: true,
-        content: `Failed to seed SQLite schema: ${error instanceof Error ? error.message : String(error)}`,
-      };
-    }
-    if (tables.length === 0) {
-      return {
-        isError: true,
-        content: "schemaSql must create at least one table.",
-      };
-    }
-
-    const expectedOutcome = executeSandboxedSql({
+    const expectedOutcome = await executeSandboxedSql({
       schemaSql: input.schemaSql,
       querySql: input.referenceSql,
     });
     if (!expectedOutcome.ok) {
       return {
         isError: true,
-        content: `referenceSql failed validation/execution: ${expectedOutcome.error}`,
+        content:
+          expectedOutcome.stage === "schema"
+            ? `Failed to seed SQLite schema: ${expectedOutcome.error}`
+            : `referenceSql failed validation/execution: ${expectedOutcome.error}`,
+      };
+    }
+    if (expectedOutcome.tables.length === 0) {
+      return {
+        isError: true,
+        content: "schemaSql must create at least one table.",
       };
     }
 
     const challenge: SqlChallenge = {
-      id: input.id ?? `sql-${crypto.randomUUID().slice(0, 8)}`,
+      id: `sql-${crypto.randomUUID()}`,
       title: input.title,
       prompt: input.prompt,
       ...(input.topic ? { topic: input.topic } : {}),
       ...(input.roadmapNodeId ? { roadmapNodeId: input.roadmapNodeId } : {}),
       schemaSql: input.schemaSql,
-      tables,
+      tables: expectedOutcome.tables,
       ...(input.starterSql !== undefined ? { starterSql: input.starterSql } : {}),
       referenceSql: input.referenceSql,
       expectedResult: expectedOutcome.result,
@@ -302,11 +221,7 @@ export function executeSqlLabTool(
       createdAt: Date.now(),
     };
 
-    const record = store.saveChallenge(challenge, {
-      conversationId: context.conversationId,
-      ownerId: context.ownerId,
-    });
-    const sanitized = sanitizeSqlChallenge(record);
+    const sanitized = sanitizeSqlChallenge(store.add(challenge));
 
     return {
       challenge: sanitized,
@@ -332,7 +247,7 @@ export function executeSqlLabTool(
     }
 
     const input = parsed.data;
-    const record = store.getRecord(input.challengeId);
+    const record = store.find(input.challengeId);
     if (!record) {
       return {
         isError: true,
@@ -341,7 +256,7 @@ export function executeSqlLabTool(
     }
 
     const expected = record.challenge.expectedResult;
-    const runOutcome = executeSandboxedSql({
+    const runOutcome = await executeSandboxedSql({
       schemaSql: record.challenge.schemaSql,
       querySql: input.sql,
       maxRows: input.maxRows,
@@ -385,7 +300,7 @@ export function executeSqlLabTool(
       attemptNumber: record.attempts + 1,
     });
 
-    store.recordGrade(record.challenge.id, grade);
+    store.recordGrade(grade.challengeId, grade);
     const sanitizedChallenge = sanitizeSqlChallenge(record);
 
     return {
@@ -411,20 +326,21 @@ export function executeSqlLabTool(
       };
     }
 
-    const revealed = store.revealSolution(parsed.data.challengeId);
-    if (!revealed) {
+    const record = store.reveal(parsed.data.challengeId);
+    if (!record) {
       return {
         isError: true,
         content: `SQL challenge "${parsed.data.challengeId}" was not found.`,
       };
     }
 
+    const challenge = sanitizeSqlChallenge(record);
     return {
-      challenge: revealed,
+      challenge,
       content: JSON.stringify(
         {
           ok: true,
-          challenge: revealed,
+          challenge,
         },
         null,
         2

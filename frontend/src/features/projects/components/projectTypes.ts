@@ -15,7 +15,13 @@ export interface ProjectSessionMessage {
   isStreaming?: boolean;
   generationStatus?: "stopped" | "error";
   actionChips?: string[];
-  attachments?: Array<{ id?: string; name: string; size: number; type?: string }>;
+  attachments?: Array<{
+    id?: string;
+    name: string;
+    size: number;
+    type?: string;
+    documentHash?: string;
+  }>;
   retryPayload?: {
     prompt: string;
     model: string;
@@ -51,21 +57,3 @@ export interface ProjectItem {
 }
 
 export type ProjectSortOption = "recent" | "title" | "created" | "updated" | "name";
-
-export const MAX_PROJECT_TOKENS = 200_000;
-
-export function estimateProjectTokens(
-  instructions?: string,
-  files?: Array<{ size?: number }>
-): number {
-  const instructionsChars = (instructions || "").length;
-  const filesBytes = (files || []).reduce((acc, f) => acc + (f.size || 0), 0);
-  const estimated = Math.ceil((instructionsChars + filesBytes) / 4);
-  return Math.min(MAX_PROJECT_TOKENS, Math.max(0, estimated));
-}
-
-export function formatTokens(num: number): string {
-  if (num < 1000) return `${num}`;
-  if (num < 1_000_000) return `${(num / 1000).toFixed(1)}k`;
-  return `${(num / 1_000_000).toFixed(1)}M`;
-}

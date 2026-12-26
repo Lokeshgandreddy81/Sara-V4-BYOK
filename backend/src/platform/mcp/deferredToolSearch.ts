@@ -73,8 +73,15 @@ export function tokenizeForBm25(text: string): string[] {
   return text
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .toLowerCase()
-    .split(/[^a-z0-9]+/g)
-    .filter((tok) => tok.length > 1);
+    .split(/[^\p{L}\p{N}]+/gu)
+    .filter((tok) => tok.length > 1)
+    .map(singular);
+}
+
+/** "issues" finds "issue", "repositories" finds "repository" and "branches" finds "branch". */
+function singular(word: string): string {
+  if (word.length < 4) return word;
+  return word.replace(/ies$/, "y").replace(/(?<=ch|sh|ss|x)es$|(?<!s)s$/, "");
 }
 
 export function searchDeferredMcpTools(

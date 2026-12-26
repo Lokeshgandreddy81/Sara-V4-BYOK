@@ -410,7 +410,9 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
       if (!filtersPanelRef.current?.contains(event.target as Node)) setFiltersOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFiltersOpen(false);
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setFiltersOpen(false);
     };
     document.addEventListener("mousedown", closeOnOutsideClick);
     document.addEventListener("keydown", closeOnEscape);

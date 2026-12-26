@@ -3,6 +3,7 @@ import { PROVIDER_IDS } from "../types/models.js";
 import { WEB_SEARCH_SERVICE_IDS } from "../types/connectors.js";
 import { MAX_INSTALLED_PLUGINS, PLUGIN_CATALOG } from "../types/pluginCatalog.js";
 import {
+  CHAT_ACTIVITY_LIMITS,
   CHAT_AGENT_ARCHETYPES,
   CHAT_SWARM_LIMITS,
   TYPED_HANDOFF_LIMITS,
@@ -114,11 +115,24 @@ export const ParsePdfChaptersRequestSchema = z
     message: "Provide either base64Data or storagePath.",
   });
 
+/** The longest message that can be sent and saved. No model can write a longer answer. */
+export const MAX_CHAT_MESSAGE_CHARS = 500_000;
+/** Older messages are left out of a request; long chats are summarised well before that. */
+export const MAX_CHAT_REQUEST_MESSAGES = 1_000;
+/** The longest document that can be stored: about 1,500 pages, and what fits in one request. */
+export const MAX_DOCUMENT_TEXT_CHARS = 3_000_000;
+
 export const ChatMessageSchema = z.object({
   role: z.enum(["user", "assistant"]),
-  content: z.string().max(40_000),
+  content: z.string().max(MAX_CHAT_MESSAGE_CHARS),
   sequence: z.number().int().nonnegative().optional(),
   createdAt: z.number().int().nonnegative().optional(),
+});
+
+/** A file that was sent with a message. The text of a document is stored under its ID. */
+const MessageAttachmentSchema = z.object({
+  documentId: z.string().trim().min(1).max(200).optional(),
+  name: z.string().trim().min(1).max(500),
 });
 
 export const ChatRequestSchema = z.object({
@@ -130,17 +144,27 @@ export const ChatRequestSchema = z.object({
     .regex(/^[a-zA-Z0-9._-]+$/, "Invalid conversationId format.")
     .refine((val) => val !== "." && val !== ".." && !val.includes(".."), "Invalid conversationId.")
     .optional(),
-  messages: z.array(ChatMessageSchema).min(1, "At least one message is required").max(100),
+  messages: z
+    .array(
+      ChatMessageSchema.extend({ attachments: z.array(MessageAttachmentSchema).max(20).optional() })
+    )
+    .min(1, "At least one message is required")
+    .max(MAX_CHAT_REQUEST_MESSAGES),
   context: z
     .object({
       docTitle: z.string().max(500).optional(),
       documentId: z.string().trim().min(1).max(200).optional(),
       projectInstructions: z.string().max(20_000).optional(),
+      /** Files that no message names, and texts that are not stored. An empty text is stored. */
       projectFiles: z
         .array(
           z.union([
             z.string().max(500),
-            z.object({ name: z.string().min(1).max(500), content: z.string().max(120_000) }),
+            z.object({
+              documentId: z.string().trim().min(1).max(200).optional(),
+              name: z.string().min(1).max(500),
+              content: z.string().max(MAX_DOCUMENT_TEXT_CHARS),
+            }),
           ])
         )
         .max(100)
@@ -149,8 +173,8 @@ export const ChatRequestSchema = z.object({
             files.reduce(
               (total, file) => total + (typeof file === "string" ? 0 : file.content.length),
               0
-            ) <= 120_000,
-          "Project file text exceeds the 120 KB context limit."
+            ) <= MAX_DOCUMENT_TEXT_CHARS,
+          "The attached files have too much text."
         )
         .optional(),
       chapters: z
@@ -185,21 +209,6 @@ export const ChatRequestSchema = z.object({
     ])
     .optional(),
   sideQuestion: z.boolean().optional(),
-  /** /coding: the learner just submitted code for this challenge; the model sees the graded result. */
-  codingSubmission: z
-    .object({ challengeId: z.string().trim().min(1).max(200) })
-    .strict()
-    .optional(),
-  /** /debug: the learner just submitted a patch for this debug-lab challenge. */
-  debugSubmission: z
-    .object({ challengeId: z.string().trim().min(1).max(200) })
-    .strict()
-    .optional(),
-  /** /sql: the learner just submitted a SQL query for this sql-lab challenge. */
-  sqlSubmission: z
-    .object({ challengeId: z.string().trim().min(1).max(200) })
-    .strict()
-    .optional(),
   /** /side: the lesson conversation a side question is about. Read only. */
   sideParentConversationId: z.string().trim().min(1).max(200).optional(),
   /** Side questions asked since the teacher's last turn; the teacher sees them next. */
@@ -278,6 +287,8 @@ export const ChatRequestSchema = z.object({
             .regex(/^image\/[a-zA-Z0-9.+-]+$/i, "Invalid image MIME type"),
           base64Data: z.string().max(20_000_000).default(""),
           storagePath: z.string().trim().min(1).max(500).optional(),
+          /** Sent with an earlier question, and shown to the model again. */
+          isEarlier: z.boolean().optional(),
         })
         .refine((image) => Boolean(image.base64Data || image.storagePath), {
           message: "Either base64Data or storagePath is required.",
@@ -928,6 +939,8 @@ export const WorkspaceSpendBoundsSchema = z.object({
   costSource: WorkspaceSpendBoundSourceSchema,
   maxRunTokens: z.number().int().positive(),
   tokensSource: WorkspaceSpendBoundSourceSchema,
+  /** A lower limit for tokens of unknown price, which the cost limit can't count. */
+  maxUnpricedRunTokens: z.number().int().positive().optional(),
 });
 
 export const WorkspaceSpendEntrySchema = z.object({
@@ -1383,6 +1396,28 @@ export const ChatExecutionTraceSchema = z.object({
   modelCallsCount: z.number().int().nonnegative().optional(),
 });
 
+/**
+ * One step behind an answer: a stretch of thinking, a tool call, an agent's progress, or a message
+ * the user sent while Sara was working.
+ */
+export const ChatActivitySchema = z.object({
+  id: z.string().min(1).max(CHAT_ACTIVITY_LIMITS.id),
+  kind: z.enum(["wait", "agent", "tool", "thought", "note"]),
+  summary: z.string().min(1).max(CHAT_ACTIVITY_LIMITS.summary),
+  phase: z.string().max(CHAT_ACTIVITY_LIMITS.phase).optional(),
+  status: z.enum(["active", "completed", "failed"]).optional(),
+  toolName: z.string().max(CHAT_ACTIVITY_LIMITS.toolName).optional(),
+  target: z.string().max(CHAT_ACTIVITY_LIMITS.target).optional(),
+  input: z.string().max(CHAT_ACTIVITY_LIMITS.input).optional(),
+  output: z.string().max(CHAT_ACTIVITY_LIMITS.output).optional(),
+  text: z.string().max(CHAT_ACTIVITY_LIMITS.thoughtText).optional(),
+  textOffset: z.number().int().nonnegative().optional(),
+  startedAtMs: z.number().int().nonnegative().optional(),
+  durationMs: z.number().nonnegative().finite().optional(),
+});
+
+export type ChatActivity = z.infer<typeof ChatActivitySchema>;
+
 export const ConversationMessageMetadataSchema = z.object({
   thinkingTime: z.string().max(100).optional(),
   thoughtDetails: z.array(z.string().max(2_000)).max(30).optional(),
@@ -1409,6 +1444,7 @@ export const ConversationMessageMetadataSchema = z.object({
         type: z.string().max(200).optional(),
         mimeType: z.string().max(100).optional(),
         storagePath: z.string().min(1).max(500).optional(),
+        documentHash: z.string().min(1).max(200).optional(),
       })
     )
     .max(20)
@@ -1417,6 +1453,7 @@ export const ConversationMessageMetadataSchema = z.object({
   providerUsed: z.string().max(100).optional(),
   usage: TokenUsageSchema.optional(),
   executionTrace: ChatExecutionTraceSchema.optional(),
+  activities: z.array(ChatActivitySchema).max(CHAT_ACTIVITY_LIMITS.activities).optional(),
   swarmState: ChatSwarmStateSchema.optional(),
   teachingPractice: TeachingPracticeMetadataSchema.optional(),
   flashcards: FlashcardsMetadataSchema.optional(),
@@ -1443,7 +1480,7 @@ export const ConversationMessageMetadataSchema = z.object({
 export const AppendConversationMessageRequestSchema = z.object({
   id: z.string().trim().min(1).max(100).optional(),
   role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(40_000),
+  content: z.string().min(1).max(MAX_CHAT_MESSAGE_CHARS),
   status: z.enum(["complete", "interrupted"]).default("complete"),
   metadata: ConversationMessageMetadataSchema.optional(),
 });
@@ -1495,6 +1532,8 @@ const PROJECT_IMAGE_MAX_BYTES = 10_000_000;
 const PROJECT_IMAGE_MAX_BASE64_CHARS = Math.ceil(PROJECT_IMAGE_MAX_BYTES / 3) * 4;
 export const PROJECTS_PAYLOAD_MAX_BYTES = 20_000_000;
 export const PROJECTS_COLLECTION_MAX_ITEMS = 1_000;
+/** All text that a project holds itself. Files with an ID are in the document store instead. */
+export const MAX_PROJECT_FILE_TEXT_CHARS = 120_000;
 
 const ProjectFileSchema = z.object({
   id: z.string().min(1).max(200),
@@ -1503,7 +1542,9 @@ const ProjectFileSchema = z.object({
   type: z.string().max(200).optional(),
   mimeType: z.string().max(200).optional(),
   uploadedAt: z.number().int().nonnegative(),
-  content: z.string().max(120_000).optional(),
+  content: z.string().max(MAX_PROJECT_FILE_TEXT_CHARS).optional(),
+  documentHash: z.string().min(1).max(200).optional(),
+  pageCount: z.number().int().positive().optional(),
   base64Data: z
     .string()
     .min(1)
@@ -1515,7 +1556,7 @@ const ProjectFileSchema = z.object({
 const ProjectSessionMessageSchema = z.object({
   id: z.string().min(1).max(200),
   role: z.enum(["user", "assistant"]),
-  content: z.string().max(40_000),
+  content: z.string().max(MAX_CHAT_MESSAGE_CHARS),
   timestamp: z.string().max(100),
   thinkingTime: z.string().max(30).optional(),
   generationStatus: z.enum(["stopped", "error"]).optional(),
@@ -1527,13 +1568,14 @@ const ProjectSessionMessageSchema = z.object({
         name: z.string().min(1).max(500),
         size: z.number().int().nonnegative(),
         type: z.string().max(200).optional(),
+        documentHash: z.string().min(1).max(200).optional(),
       })
     )
     .max(50)
     .optional(),
   retryPayload: z
     .object({
-      prompt: z.string().max(40_000),
+      prompt: z.string().max(MAX_CHAT_MESSAGE_CHARS),
       model: z.string().min(1).max(120),
       effort: z.enum(["Low", "Medium", "High", "Extra", "Max"]),
       attachments: z.array(z.never()).max(0),
@@ -1600,7 +1642,7 @@ export const ProjectSnapshotSchema = z
       (total, message) => total + message.content.length,
       0
     );
-    if (fileTextLength > 120_000) {
+    if (fileTextLength > MAX_PROJECT_FILE_TEXT_CHARS) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Project file text exceeds the 120 KB limit.",
@@ -1936,6 +1978,14 @@ export const IndexChapterDocumentChapterSchema = z
     path: ["endPage"],
   });
 
+export const StoreDocumentTextRequestSchema = z
+  .object({
+    title: z.string().trim().min(1).max(500),
+    /** Pages start with a `--- Page N ---` line. */
+    content: z.string().trim().min(1).max(MAX_DOCUMENT_TEXT_CHARS),
+  })
+  .strict();
+
 export const IndexChapterDocumentRequestSchema = z
   .object({
     documentTitle: z.string().trim().min(1).max(300),
@@ -1955,6 +2005,7 @@ export const ChapterDocumentIndexStatusSchema = z
   })
   .strict();
 
+export type StoreDocumentTextRequest = z.infer<typeof StoreDocumentTextRequestSchema>;
 export type IndexChapterDocumentPage = z.infer<typeof IndexChapterDocumentPageSchema>;
 export type IndexChapterDocumentChapter = z.infer<typeof IndexChapterDocumentChapterSchema>;
 export type IndexChapterDocumentRequest = z.infer<typeof IndexChapterDocumentRequestSchema>;

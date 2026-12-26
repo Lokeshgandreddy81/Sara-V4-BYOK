@@ -300,7 +300,7 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
                       linkedDocument.chapterCount
                         ? `${linkedDocument.chapterCount} ${linkedDocument.chapterCount === 1 ? "chapter" : "chapters"}`
                         : null,
-                      linkedDocument.hybridRagIndexed ? "Hybrid RAG ready" : "Linked thread PDF",
+                      linkedDocument.hybridRagIndexed ? "Searchable" : "PDF from this chat",
                     ]
                       .filter(Boolean)
                       .join(" · ")}
@@ -308,13 +308,9 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
                 </div>
               </div>
               <p className="m-0 text-[13.5px] text-[var(--text-weak)] leading-relaxed">
-                {autoLoadUnavailable
-                  ? linkedDocument.hybridRagIndexed
-                    ? "This older chat message doesn't have saved PDF bytes yet. Drop it here once to open the 3-pane reader, or switch back to Chat to continue querying its cloud index."
-                    : "This older chat message doesn't have saved PDF bytes yet. Drop it here once to open the 3-pane reader, or switch back to Chat to continue discussing it."
-                  : linkedDocument.hybridRagIndexed
-                    ? "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue querying its cloud index."
-                    : "Drop the PDF here or re-attach it to open the 3-pane reader, or switch back to Chat to continue discussing it."}
+                {autoLoadUnavailable && "This older message has no saved copy of the PDF. "}
+                Drop the file here to read it beside its chapters, or go back to the chat and keep
+                asking about it.
               </p>
               <input
                 ref={reattachInputRef}

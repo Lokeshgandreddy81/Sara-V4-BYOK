@@ -1735,11 +1735,6 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({
                             </button>
                           );
                         })}
-                        {typeof mem.semanticScore === "number" && effectiveQuery && (
-                          <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted,#8a8a8a)]">
-                            RRF {mem.score?.toFixed(4)} · sem {mem.semanticScore.toFixed(2)}
-                          </span>
-                        )}
                       </div>
                       <p className="m-0 text-[13px] leading-relaxed text-[var(--text-strong,#171717)]">
                         {mem.content}

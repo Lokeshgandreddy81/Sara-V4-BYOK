@@ -19,6 +19,31 @@ export type ProjectChunkEmbedder = (
   texts: readonly string[]
 ) => Promise<{ model: string; vectors: number[][] } | null>;
 
+type ProjectFile = NonNullable<ProjectSnapshot["files"]>[number];
+
+/** What the search index needs of a file whose text is in the project itself. */
+function indexEntry(project: ProjectSnapshot, file: ProjectFile) {
+  return {
+    documentId: `project:${project.id}:file:${file.id}`,
+    documentTitle: `${project.name} / ${file.name}`,
+    content: file.content?.trim() ?? "",
+  };
+}
+
+/** The files of projects and of the messages in them whose text is in the document store. */
+export function storedDocumentsOf(projects: readonly ProjectSnapshot[]): Set<string> {
+  return new Set(
+    projects
+      .flatMap(({ files = [], sessions = [] }) => [
+        ...files,
+        ...sessions.flatMap(({ messages }) =>
+          messages.flatMap(({ attachments = [] }) => attachments)
+        ),
+      ])
+      .flatMap(({ documentHash }) => (documentHash ? [documentHash] : []))
+  );
+}
+
 export class ProjectRepository {
   private readonly db: DatabaseClient;
   private readonly chunks: DocumentChunkRepository;
@@ -35,26 +60,34 @@ export class ProjectRepository {
   private async syncProjectChunks(
     userId: string,
     projects: readonly ProjectSnapshot[],
-    pruneRemoved: boolean
+    replaced?: readonly ProjectSnapshot[]
   ): Promise<void> {
     try {
+      const indexed = new Map(
+        (replaced ?? []).flatMap((project) =>
+          (project.files ?? []).map((file) => {
+            const entry = indexEntry(project, file);
+            return [entry.documentId, entry] as const;
+          })
+        )
+      );
       const retainedDocIds: string[] = [];
       for (const project of projects) {
         const files = project.files ?? [];
         for (const file of files) {
-          const content = file.content?.trim();
+          const { documentId, documentTitle, content } = indexEntry(project, file);
           if (!content) continue;
-          const documentId = `project:${project.id}:file:${file.id}`;
           retainedDocIds.push(documentId);
+          // Projects are saved with every message, and embeddings cost the user money.
+          const known = indexed.get(documentId);
+          if (known?.content === content && known.documentTitle === documentTitle) continue;
           const rawChunks = chunkDocumentContent(content);
           let embedded: { model: string; vectors: number[][] } | null = null;
           if (this.embedder && rawChunks.length > 0) {
             try {
               embedded = await this.embedder(
                 userId,
-                rawChunks.map(
-                  (c) => `${project.name} / ${file.name}\n${c.headingPath ?? ""}\n${c.content}`
-                )
+                rawChunks.map((c) => `${documentTitle}\n${c.headingPath ?? ""}\n${c.content}`)
               );
             } catch {
               embedded = null;
@@ -69,13 +102,13 @@ export class ProjectRepository {
           });
           await this.chunks.upsertDocumentChunks(userId, {
             documentId,
-            documentTitle: `${project.name} / ${file.name}`,
+            documentTitle,
             projectId: project.id,
             chunks: enrichedChunks,
           });
         }
       }
-      if (pruneRemoved) {
+      if (replaced) {
         await this.chunks.pruneProjectDocuments(userId, retainedDocIds);
       }
     } catch (error) {
@@ -93,7 +126,20 @@ export class ProjectRepository {
     return rows.map(({ payload_json }) => JSON.parse(payload_json) as ProjectSnapshot);
   }
 
-  async replace(userId: string, request: ReplaceProjectsRequest): Promise<ProjectSnapshot[]> {
+  /** Whether one of the user's projects has a file, in its knowledge or in a message. */
+  async usesDocument(userId: string, documentId: string): Promise<boolean> {
+    const row = await this.db.get(
+      "SELECT 1 AS found FROM project_snapshots WHERE user_id = ? AND payload_json LIKE ? LIMIT 1",
+      [userId, `%${JSON.stringify(documentId)}%`]
+    );
+    return Boolean(row);
+  }
+
+  /** Also returns the stored documents that no project uses any more. */
+  async replace(
+    userId: string,
+    request: ReplaceProjectsRequest
+  ): Promise<{ projects: ProjectSnapshot[]; unusedDocuments: Set<string> }> {
     const skillAssignments = this.skillAssignments;
     if (!skillAssignments) {
       throw new Error(
@@ -101,6 +147,7 @@ export class ProjectRepository {
       );
     }
 
+    const replaced = await this.list(userId);
     await this.db.transaction(async (tx) => {
       const retainedProjectIds = request.projects.map((project) => project.id);
       await skillAssignments.removeAssignmentsOutsideProjects(tx, userId, retainedProjectIds);
@@ -114,8 +161,13 @@ export class ProjectRepository {
       }
     })();
 
-    await this.syncProjectChunks(userId, request.projects, true);
-    return this.list(userId);
+    await this.syncProjectChunks(userId, request.projects, replaced);
+    const projects = await this.list(userId);
+    const used = storedDocumentsOf(projects);
+    return {
+      projects,
+      unusedDocuments: new Set([...storedDocumentsOf(replaced)].filter((id) => !used.has(id))),
+    };
   }
 
   async import(
@@ -137,7 +189,7 @@ export class ProjectRepository {
     })();
 
     if (newlyImported.length > 0) {
-      await this.syncProjectChunks(userId, newlyImported, false);
+      await this.syncProjectChunks(userId, newlyImported);
     }
     return {
       imported: newlyImported.length,

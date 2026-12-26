@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@xyflow/react/dist/style.css";
 import { AssistantResponse } from "./components/AssistantResponse";
 import { ArtifactContentView } from "../artifacts/publicApi";
+import { initializeColorTheme } from "../../app/theme/colorTheme";
 import "../../index.css";
 
 const COMPACT_FLOWCHART_RESPONSE = `Here is the request validation flow (compact single-line Mermaid fence with decision branches and long labels):
@@ -135,12 +136,12 @@ const JSON_DIAGRAM_ALIAS_RESPONSE = `\`\`\`json
 \`\`\``;
 
 const VisualPipelinePreview: React.FC = () => (
-  <main className="mx-auto max-w-4xl space-y-8 bg-white px-4 py-6 text-neutral-900 sm:px-8">
-    <header className="border-b border-neutral-200 pb-4">
-      <h1 className="font-serif text-2xl font-normal text-neutral-950">
+  <main className="mx-auto max-w-4xl space-y-8 bg-[var(--surface-base)] px-4 py-6 text-[var(--text-strong)] sm:px-8">
+    <header className="border-b border-[var(--border-weak)] pb-4">
+      <h1 className="font-serif text-2xl font-normal">
         Sara Visual Pipeline End-to-End Verification
       </h1>
-      <p className="mt-1 text-sm text-neutral-600">
+      <p className="mt-1 text-sm text-[var(--text-weak)]">
         Exercises compact Mermaid flowcharts, sequence/state diagrams, composite presentations with
         diagrams &amp; charts, truncated error states, persisted visual artifacts, and sanitized
         HTML previews.
@@ -149,9 +150,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-compact-flowchart"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         1. Compact Mermaid Flowchart (Decision Branches &amp; Long Labels)
       </h2>
       <AssistantResponse content={COMPACT_FLOWCHART_RESPONSE} isStreaming={false} />
@@ -159,23 +160,29 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-sequence-diagram"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         2a. Sequence Diagram
       </h2>
       <AssistantResponse content={SEQUENCE_RESPONSE} isStreaming={false} />
     </section>
 
-    <section data-testid="case-state-diagram" className="rounded-2xl border border-neutral-200 p-4">
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+    <section
+      data-testid="case-state-diagram"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
+    >
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         2b. State Diagram (stateDiagram-v2)
       </h2>
       <AssistantResponse content={STATE_DIAGRAM_RESPONSE} isStreaming={false} />
     </section>
 
-    <section data-testid="case-class-diagram" className="rounded-2xl border border-neutral-200 p-4">
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+    <section
+      data-testid="case-class-diagram"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
+    >
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         2c. Class Diagram (classDiagram)
       </h2>
       <AssistantResponse content={CLASS_DIAGRAM_RESPONSE} isStreaming={false} />
@@ -183,9 +190,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-composite-chart"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         3. Composite Presentation (Text + Structured Diagram + Chart)
       </h2>
       <AssistantResponse content={COMPOSITE_AND_CHART_RESPONSE} isStreaming={false} />
@@ -193,9 +200,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-truncated-error"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         4. Truncated Stream Error State
       </h2>
       <AssistantResponse content={TRUNCATED_AND_INVALID_RESPONSE} isStreaming={false} />
@@ -203,9 +210,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-persisted-artifact"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         5. Reopened Persisted Visual Artifact
       </h2>
       <ArtifactContentView
@@ -217,9 +224,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-sanitized-html"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         6. Sanitized Static HTML Artifact Preview
       </h2>
       <ArtifactContentView category="Code" content={UNSAFE_HTML_ARTIFACT} language="html" />
@@ -227,16 +234,19 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-flowchart-alias"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         7. Flowchart Fence Alias with init(htmlLabels) &amp; Apostrophes
       </h2>
       <AssistantResponse content={FLOWCHART_ALIAS_WITH_INIT_AND_APOSTROPHES} isStreaming={false} />
     </section>
 
-    <section data-testid="case-tilde-mermaid" className="rounded-2xl border border-neutral-200 p-4">
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+    <section
+      data-testid="case-tilde-mermaid"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
+    >
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         8. Tilde-Fenced Mermaid Flowchart
       </h2>
       <AssistantResponse content={TILDE_MERMAID_RESPONSE} isStreaming={false} />
@@ -244,9 +254,9 @@ const VisualPipelinePreview: React.FC = () => (
 
     <section
       data-testid="case-json-diagram-alias"
-      className="rounded-2xl border border-neutral-200 p-4"
+      className="rounded-2xl border border-[var(--border-weak)] p-4"
     >
-      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
         9. JSON Diagram with label/source/target Aliases
       </h2>
       <AssistantResponse content={JSON_DIAGRAM_ALIAS_RESPONSE} isStreaming={false} />
@@ -254,5 +264,7 @@ const VisualPipelinePreview: React.FC = () => (
   </main>
 );
 
+// The theme comes from the browser's storage, as in the app.
+initializeColorTheme();
 const root = createRoot(document.getElementById("root")!);
 root.render(<VisualPipelinePreview />);

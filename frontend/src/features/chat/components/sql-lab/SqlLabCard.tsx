@@ -16,6 +16,7 @@ import type {
   SqlCellValue,
   SqlGradeResult,
 } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export function canSubmitSqlQuery(sql: string, isSubmitting = false): boolean {
   return !isSubmitting && sql.trim().length > 0;
@@ -162,7 +163,7 @@ export const SqlLabCard: React.FC<SqlLabCardProps> = ({
         data-testid="sql-prompt"
         className="mt-3 whitespace-pre-wrap text-[12.5px] leading-relaxed text-[var(--text-strong,#161616)]"
       >
-        {vm.prompt}
+        <ExerciseText text={vm.prompt} />
       </div>
 
       {/* Schema Explorer */}
@@ -250,7 +251,9 @@ export const SqlLabCard: React.FC<SqlLabCardProps> = ({
           {revealedHintCount > 0 && (
             <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
               {hints.slice(0, revealedHintCount).map((hint, idx) => (
-                <li key={idx}>{hint}</li>
+                <li key={idx}>
+                  <ExerciseText text={hint} />
+                </li>
               ))}
             </ol>
           )}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Archive,
   ArrowRight,
@@ -16,6 +16,7 @@ import type {
   ReviewRating,
 } from "@charan-interiors/contracts";
 import { REVIEW_RATING_LABELS, REVIEW_RATINGS } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export type ReviewableFlashcard = Flashcard | (LearnerFlashcard & { back?: string | undefined });
 
@@ -81,6 +82,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   onOpenSourcePage,
   onComplete,
 }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(initialFlipped);
   const [showHint, setShowHint] = useState(initialShowHint);
@@ -219,7 +221,11 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) {
         return;
       }
+      // A card behind a dialog must not be turned or rated along with the one in it.
+      const dialog = document.querySelector('[aria-modal="true"]');
+      if (dialog && !dialog.contains(cardRef.current)) return;
       if (event.code === "Space" || event.key === " ") {
+        if (target?.closest("button")) return;
         if (!flipped && !completed) {
           event.preventDefault();
           void handleReveal();
@@ -260,6 +266,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
 
   return (
     <div
+      ref={cardRef}
       data-testid="flashcard-review-card"
       data-card-id={currentCard.id}
       data-flipped={flipped ? "true" : "false"}
@@ -269,7 +276,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
         <div className="inline-flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
             <Layers size={11.5} strokeWidth={1.9} aria-hidden="true" />
-            <span>{practiceMode ? "Practice" : "FSRS Review"}</span>
+            <span>{practiceMode ? "Practice" : "Review"}</span>
           </span>
           {currentCard.propositionName && (
             <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]">
@@ -399,7 +406,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
               data-testid="flashcard-front"
               className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
             >
-              {currentCard.front}
+              <ExerciseText text={currentCard.front} />
             </div>
 
             {currentCard.hint && (
@@ -414,12 +421,12 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
                   <span>{showHint ? "Hide hint" : "Show hint"}</span>
                 </button>
                 {showHint && (
-                  <p
+                  <div
                     data-testid="flashcard-hint"
                     className="mt-2 rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs text-[var(--text-muted,#737373)]"
                   >
-                    {currentCard.hint}
-                  </p>
+                    <ExerciseText text={currentCard.hint} />
+                  </div>
                 )}
               </div>
             )}
@@ -433,7 +440,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
                   Answer
                 </div>
                 <div className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
-                  {displayedBack ?? "Answer unavailable."}
+                  <ExerciseText text={displayedBack ?? "Answer unavailable."} />
                 </div>
               </div>
             )}

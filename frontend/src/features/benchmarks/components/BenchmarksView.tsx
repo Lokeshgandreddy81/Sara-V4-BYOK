@@ -131,7 +131,8 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
           setIsModalOpen(false);
         } else if (!isEmbedded && onClose) {
           onClose();
-        }
+        } else return;
+        e.preventDefault();
       } else if (e.key === "/" && !isModalOpen && !isIntroOpen) {
         const target = e.target as HTMLElement;
         if (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA") {

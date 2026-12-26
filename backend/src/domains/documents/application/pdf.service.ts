@@ -19,6 +19,12 @@ import { validateAndRepairChapters } from "../../receipts/application/chapterRep
 import { AppError } from "../../../platform/errors/errors.js";
 import { logEvent } from "../../../platform/observability/logger.js";
 import { getDatabaseClient } from "../../../platform/database/databaseClient.js";
+import {
+  pdfSubprocessSemaphore,
+  pythonEnvironment,
+  resolvePythonBinary,
+  resolvePythonScript,
+} from "../../../platform/pdf/pythonTools.js";
 import { recordAutoAcceptedRun } from "./chapterCorrections.service.js";
 
 const execFileAsync = promisify(execFile);
@@ -34,14 +40,6 @@ function resolveChapterEngineTimeoutMs(): number {
     }
   }
   return DEFAULT_CHAPTER_ENGINE_TIMEOUT_MS;
-}
-
-function resolvePythonBinary(): string {
-  const candidates = [
-    path.join(process.cwd(), ".venv", "bin", "python"),
-    path.join(process.cwd(), "..", ".venv", "bin", "python"),
-  ];
-  return candidates.find((candidate) => fs.existsSync(candidate)) || "python3";
 }
 
 const PDF_PARSE_SYSTEM_INSTRUCTION = `You are an expert document structuring engine. Your task is to analyze an entire PDF document and extract clean, sequential chapter and section boundaries.
@@ -86,62 +84,13 @@ interface RenderedPdfPage {
   base64Data: string;
 }
 
-class AsyncSemaphore {
-  private running = 0;
-  private readonly queue: Array<() => void> = [];
-
-  constructor(private readonly maxConcurrent: number) {}
-
-  async acquire(): Promise<() => void> {
-    if (this.running < this.maxConcurrent) {
-      this.running += 1;
-      let released = false;
-      return () => {
-        if (released) return;
-        released = true;
-        this.running -= 1;
-        const next = this.queue.shift();
-        if (next) {
-          this.running += 1;
-          next();
-        }
-      };
-    }
-
-    return new Promise<() => void>((resolve) => {
-      this.queue.push(() => {
-        let released = false;
-        resolve(() => {
-          if (released) return;
-          released = true;
-          this.running -= 1;
-          const next = this.queue.shift();
-          if (next) {
-            this.running += 1;
-            next();
-          }
-        });
-      });
-    });
-  }
-}
-
-const pdfSubprocessSemaphore = new AsyncSemaphore(
-  parseInt(process.env["PDF_MAX_CONCURRENT_SUBPROCESSES"] || "4", 10)
-);
-
 export async function renderPdfPagesForOcr(pdfBuffer: Buffer): Promise<RenderedPdfPage[]> {
   const tempDirectory = await fs.promises.mkdtemp(path.join(os.tmpdir(), "shoebox_pdf_ocr_"));
   const sourcePath = path.join(tempDirectory, "source.pdf");
   const outputDirectory = path.join(tempDirectory, "pages");
   try {
     await fs.promises.writeFile(sourcePath, pdfBuffer);
-    const scriptCandidates = [
-      path.join(process.cwd(), "python", "src", "pdf_page_renderer.py"),
-      path.join(process.cwd(), "..", "python", "src", "pdf_page_renderer.py"),
-      fileURLToPath(new URL("../../../../../python/src/pdf_page_renderer.py", import.meta.url)),
-    ];
-    const rendererPath = scriptCandidates.find((candidate) => fs.existsSync(candidate));
+    const rendererPath = resolvePythonScript("pdf_page_renderer.py");
     if (!rendererPath) throw new AppError("The local scanned-PDF renderer is unavailable.", 503);
 
     let stdout: string;
@@ -150,7 +99,7 @@ export async function renderPdfPagesForOcr(pdfBuffer: Buffer): Promise<RenderedP
       ({ stdout } = await execFileAsync(
         resolvePythonBinary(),
         [rendererPath, sourcePath, outputDirectory],
-        { maxBuffer: 1_000_000, timeout: 20_000 }
+        { maxBuffer: 1_000_000, timeout: 20_000, env: pythonEnvironment() }
       ));
     } catch (error) {
       const details =
@@ -261,7 +210,7 @@ async function runShadowComparison(params: {
     const { stdout } = await execFileAsync(params.pythonBinary, v2Args, {
       maxBuffer: 64 * 1024 * 1024,
       timeout: resolveChapterEngineTimeoutMs(),
-      env: isOcrEnabled ? { ...process.env, CHAPTER_ENGINE_OCR_ENABLED: "true" } : process.env,
+      env: pythonEnvironment(),
     });
     const v2Ms = Date.now() - v2Start;
     if (!stdout || !stdout.trim()) return;
@@ -458,7 +407,7 @@ export async function parsePdfChapters(
         const { stdout } = await execFileAsync(pythonBinary, v2Args, {
           maxBuffer: 64 * 1024 * 1024,
           timeout: resolveChapterEngineTimeoutMs(),
-          env: isOcrEnabled ? { ...process.env, CHAPTER_ENGINE_OCR_ENABLED: "true" } : process.env,
+          env: pythonEnvironment(),
         });
         if (stdout && stdout.trim()) {
           v2Output = JSON.parse(stdout.trim());
@@ -672,7 +621,7 @@ export async function parsePdfChapters(
     const { stdout } = await execFileAsync(
       pythonBinary,
       [scriptPath, tempFilePath, accurateTitle || fileName || "Document"],
-      { maxBuffer: 64 * 1024 * 1024, timeout: 60_000 }
+      { maxBuffer: 64 * 1024 * 1024, timeout: 60_000, env: pythonEnvironment() }
     );
 
     if (stdout && stdout.trim()) {

@@ -1,5 +1,5 @@
 export const MERMAID_THEME_CSS = `
-    .background { fill: transparent !important; }
+    .background:not(.edgeLabel .background) { fill: transparent !important; }
     .node rect, .node circle, .node ellipse, .node polygon {
       rx: 8px !important;
       ry: 8px !important;

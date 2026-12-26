@@ -139,6 +139,11 @@ test("handleChatStream ends the SSE response when server-side cancellation abort
 
     await streamPromise;
     assert.equal(res.writableEnded, true);
+    assert.match(
+      res.chunks.join(""),
+      /event: error\ndata: \{[^\n]*"code":"RUN_CANCELLED"/,
+      "another tab on this run must be told it ended, or it keeps reconnecting"
+    );
   } finally {
     cancelActiveChatRun({ runId, ownerId });
     await streamPromise.catch(() => undefined);

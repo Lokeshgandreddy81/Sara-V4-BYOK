@@ -241,6 +241,42 @@ export async function storeProjectSnapshotResponse(userId: string, bytes: Buffer
   return data.signedUrl;
 }
 
+interface StoredFile {
+  path: string;
+  createdAt: string | null | undefined;
+}
+
+/** The files in a folder of a bucket, then those in its subfolders. */
+async function* filesUnder(bucketName: string, folder: string): AsyncGenerator<StoredFile> {
+  const bucket = getSupabaseStorageAdmin().storage.from(bucketName);
+  const folders = [folder];
+  for (let visited = 0; visited < folders.length && visited < 10_000; visited += 1) {
+    const prefix = folders[visited]!;
+    for (let offset = 0; ; offset += 100) {
+      const { data, error } = await bucket.list(prefix, {
+        limit: 100,
+        offset,
+        sortBy: { column: "name", order: "asc" },
+      });
+      if (error) throw new AppError(`Could not list the files in ${bucketName}.`, 503);
+      for (const entry of data) {
+        const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (entry.id === null) folders.push(path);
+        else yield { path, createdAt: entry.created_at };
+      }
+      if (data.length < 100) break;
+    }
+  }
+}
+
+async function removeFiles(bucketName: string, paths: string[]): Promise<void> {
+  const bucket = getSupabaseStorageAdmin().storage.from(bucketName);
+  for (let index = 0; index < paths.length; index += 100) {
+    const { error } = await bucket.remove(paths.slice(index, index + 100));
+    if (error) throw new AppError(`Could not remove files from ${bucketName}.`, 503);
+  }
+}
+
 /** Deletes old, unprocessed objects in the signed-upload staging buckets. */
 export async function cleanupAbandonedUploads(options?: {
   olderThanMs?: number;
@@ -249,51 +285,37 @@ export async function cleanupAbandonedUploads(options?: {
 }): Promise<number> {
   const cutoff = Date.now() - (options?.olderThanMs ?? 24 * 60 * 60 * 1000);
   const maxDeletes = options?.maxDeletes ?? 1000;
-  const client = getSupabaseStorageAdmin();
   let deleted = 0;
 
-  for (const [purpose, bucketName] of Object.entries(UPLOAD_BUCKETS) as Array<
-    [UploadPurpose, string]
-  >) {
-    const remainingBudget = maxDeletes - deleted;
-    if (remainingBudget <= 0) break;
+  for (const bucketName of Object.values(UPLOAD_BUCKETS)) {
+    if (deleted >= maxDeletes) break;
     const stalePaths: string[] = [];
-    let visitedDirectories = 0;
-    const visit = async (prefix: string): Promise<void> => {
-      if (++visitedDirectories > 10000 || stalePaths.length >= remainingBudget) return;
-      const directories: string[] = [];
-      for (let offset = 0; ; offset += 100) {
-        const { data, error } = await client.storage.from(bucketName).list(prefix, {
-          limit: 100,
-          offset,
-          sortBy: { column: "name", order: "asc" },
-        });
-        if (error) throw new AppError(`Could not list abandoned ${purpose} uploads.`, 503);
-        const entries = data ?? [];
-        for (const entry of entries) {
-          const objectPath = prefix ? `${prefix}/${entry.name}` : entry.name;
-          if (entry.id === null) directories.push(objectPath);
-          else if (
-            entry.created_at &&
-            Date.parse(entry.created_at) < cutoff &&
-            !options?.preservedPaths?.has(objectPath)
-          )
-            stalePaths.push(objectPath);
-        }
-        if (entries.length < 100 || stalePaths.length >= remainingBudget) break;
-      }
-      for (const directory of directories) await visit(directory);
-    };
-    await visit("");
-    for (let index = 0; index < stalePaths.length; index += 100) {
-      const { error } = await client.storage
-        .from(bucketName)
-        .remove(stalePaths.slice(index, index + 100));
-      if (error) throw new AppError(`Could not remove abandoned ${purpose} uploads.`, 503);
-      deleted += Math.min(100, stalePaths.length - index);
+    for await (const { path, createdAt } of filesUnder(bucketName, "")) {
+      if (!createdAt || Date.parse(createdAt) >= cutoff) continue;
+      if (options?.preservedPaths?.has(path)) continue;
+      stalePaths.push(path);
+      if (deleted + stalePaths.length >= maxDeletes) break;
     }
+    await removeFiles(bucketName, stalePaths);
+    deleted += stalePaths.length;
   }
   return deleted;
+}
+
+/** Deletes every file that a user uploaded or that Sara made for them. */
+export async function deleteAllUserFiles(userId: string): Promise<number> {
+  if (!userId || userId.includes("/")) throw new AppError("Invalid owner of the files.", 400);
+  const isConfigured = Boolean(process.env["SUPABASE_URL"]?.trim());
+  if (!isConfigured) return 0;
+  const counts = await Promise.all(
+    [...Object.values(UPLOAD_BUCKETS), GENERATED_FILES_BUCKET].map(async (bucketName) => {
+      const paths: string[] = [];
+      for await (const { path } of filesUnder(bucketName, userId)) paths.push(path);
+      await removeFiles(bucketName, paths);
+      return paths.length;
+    })
+  );
+  return counts.reduce((sum, count) => sum + count, 0);
 }
 
 export function isOwnedUploadPath(

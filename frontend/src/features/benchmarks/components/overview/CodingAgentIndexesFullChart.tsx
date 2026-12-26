@@ -14,6 +14,7 @@ import { SaraLogoMark } from "../ui/SaraLogoMark";
 import { getBenchmarkChartColor } from "../ui/creatorBranding";
 import { CreatorLogo } from "../ui/CreatorLogo";
 import type { CreatorId } from "../types";
+import { pageRect } from "../../../../app/theme/pageZoom";
 
 export interface CodingAgentIndexesFullChartProps {
   variant?: "overview" | "performance";
@@ -513,8 +514,8 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                       fill="transparent"
                       className="cursor-pointer"
                       onMouseEnter={(e) => {
-                        const rect = containerRef.current?.getBoundingClientRect();
-                        const clientRect = e.currentTarget.getBoundingClientRect();
+                        const rect = containerRef.current && pageRect(containerRef.current);
+                        const clientRect = pageRect(e.currentTarget);
                         if (rect) {
                           setTooltipPos({
                             x: clientRect.left - rect.left + clientRect.width / 2,

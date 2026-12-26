@@ -270,7 +270,8 @@ test("end-to-end chat turn -> isolated implementer -> independent verification -
 
     if (url.startsWith(MOCK_UPSTREAM_BASE)) {
       const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
-      const systemText = String(body["system"] ?? "");
+      // A string, or a list of blocks when it is long enough to be cached.
+      const systemText = JSON.stringify(body["system"] ?? "");
       const messages = Array.isArray(body["messages"])
         ? (body["messages"] as Array<{ role: string; content: unknown }>)
         : [];

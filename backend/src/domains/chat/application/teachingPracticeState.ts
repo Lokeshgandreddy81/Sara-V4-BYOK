@@ -24,6 +24,7 @@ import {
   type DiagnosticSessionState,
   type ReadinessVerdict,
 } from "@charan-interiors/contracts";
+import { topicLabel } from "./topicLabel.js";
 
 export interface StateTransitionResult<T = TeachingPracticeSessionState> {
   ok: boolean;
@@ -173,9 +174,8 @@ export function toTeachingPracticeMetadata(
       metadata.lastConcludedProblem = state.lastConcludedProblem;
     }
   }
-  if (state.topic) {
-    metadata.topic = state.topic;
-  }
+  const topic = topicLabel(state.topic);
+  if (topic) metadata.topic = topic;
   return metadata;
 }
 
@@ -582,8 +582,6 @@ export class TeachingPracticeSessionStore {
   /**
    * Record that `lookup_roadmap_node` ran in a /diagnose session. The first matched node
    * becomes the anchor; later lookups (prerequisites) never move it.
-   */
-  /**
    * `confirmed` marks an anchor that is the exact node the learner chose (not a title search's top
    * hit). Only the first anchor sticks, and with it whether it was confirmed.
    */
@@ -735,5 +733,3 @@ export class TeachingPracticeSessionStore {
     return state.teachingPhase;
   }
 }
-
-export const teachingPracticeSessionStore = new TeachingPracticeSessionStore();

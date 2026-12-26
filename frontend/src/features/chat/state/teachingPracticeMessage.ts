@@ -15,18 +15,6 @@ export function parseTeachingPracticeMetadata(raw: unknown): TeachingPracticeMet
   return parsed.success ? (parsed.data as TeachingPracticeMetadata) : undefined;
 }
 
-/**
- * A turn that only poses a question can end with no prose. Persisted messages need
- * content, so fall back to the question text.
- */
-export function resolveTeachingPracticeContent(
-  content: string,
-  teachingPractice: TeachingPracticeMetadata | undefined
-): string {
-  if (content.trim()) return content;
-  return teachingPractice?.openQuestion?.question ?? content;
-}
-
 export interface LearnerQuestionAnswer {
   card: LearnerQuestionCard;
   selectedValues?: string[] | undefined;

@@ -22,10 +22,7 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
   const trace = deriveExecutionTraceView(message);
   if (!trace) return null;
 
-  const hasSubstantiveActivity =
-    trace.deltas.length > 0 || trace.toolSummaries.length > 0 || Boolean(trace.durationLabel);
-
-  if (!hasSubstantiveActivity) return null;
+  if (!trace.tokens && trace.deltas.length === 0 && trace.toolSummaries.length === 0) return null;
 
   return (
     <div className={isLatest ? "chat-thinking-status" : ""}>
@@ -106,7 +103,7 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
                   className="inline-flex items-center gap-1 rounded-md border border-[var(--border-weak)] bg-[var(--surface-base)] px-1.5 py-0.5 text-[10.5px] text-[var(--text-weak)]"
                   title={tool.summary}
                 >
-                  <span className="font-mono text-[var(--text-strong)]">{tool.name}</span>
+                  <span className="text-[var(--text-strong)]">{tool.name}</span>
                   {tool.durationLabel && (
                     <span className="text-[var(--text-muted)]">{tool.durationLabel}</span>
                   )}

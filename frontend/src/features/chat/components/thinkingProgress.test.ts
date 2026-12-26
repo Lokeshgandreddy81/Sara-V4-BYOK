@@ -1,14 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { AppendConversationMessageRequestSchema } from "@charan-interiors/contracts";
 import {
+  AppendConversationMessageRequestSchema,
+  CHAT_ACTIVITY_LIMITS,
+  ConversationMessageMetadataSchema,
+  MAX_PLAN_TASKS,
+} from "@charan-interiors/contracts";
+import {
+  activitiesToSave,
   applyChatProgressEvent,
+  getInitialChatProgress,
   isComparisonWorkspaceStage,
   normalizeChatSwarmState,
   parseChatClarificationRequest,
+  planTasks,
   resolveClarificationAssistantContent,
   retainProgressOnPermissionPause,
   retainTaskProgressOnPause,
+  type LiveChatProgress,
 } from "./thinkingProgress.js";
 
 test("comparison workspace progress stages keep the loading skeleton visible until fallback or ready", () => {
@@ -736,6 +745,54 @@ test("retainTaskProgressOnPause preserves todowrite plans while resetting transi
   assert.equal(retainTaskProgressOnPause(null), null);
 });
 
+const plan = (...titles: string[]) => ({
+  type: "plan",
+  tasks: titles.map((title, index) => ({ id: `task-${index + 1}`, title, status: "pending" })),
+});
+
+test("the plan stays with the run while agents work on it, and can still change", () => {
+  const agent = { id: "reader", name: "Reader", role: "Research", objective: "Read the prices" };
+  const swarmId = "swarm-plan";
+  const apply = (from: LiveChatProgress | null, ...events: Array<Record<string, unknown>>) =>
+    events.reduce(applyChatProgressEvent, from);
+  const statuses = (progress: LiveChatProgress | null) =>
+    planTasks(progress)?.map((task) => task.status);
+
+  const working = apply(
+    null,
+    plan("Collect the prices", "Compare them"),
+    { type: "task", taskId: "task-1", status: "in_progress" },
+    {
+      type: "swarm_started",
+      swarmId,
+      goal: "Compare prices",
+      agents: [{ ...agent, status: "running" }],
+    },
+    { type: "task", taskId: "task-1", status: "completed" },
+    { type: "swarm_agent_update", swarmId, agent: { ...agent, status: "completed" } }
+  );
+  assert.equal(working?.mode === "swarm" && working.swarm.agents[0]?.status, "completed");
+  assert.deepEqual(statuses(working), ["completed", "pending"]);
+
+  const replanned = apply(working, plan("Collect the prices", "Compare them", "Write it up"));
+  assert.equal(replanned?.mode === "swarm" && replanned.swarm.agents.length, 1);
+  assert.equal(statuses(replanned)?.length, 3);
+  assert.equal(statuses(apply(replanned, { type: "done" }))?.length, 3);
+
+  const paused = retainTaskProgressOnPause(replanned);
+  assert.equal(paused?.mode, "tasks", "a question to the reader leaves the plan on screen");
+  assert.equal(statuses(paused)?.length, 3);
+});
+
+test("a plan as long as Sara may write is shown, and a longer one is not", () => {
+  const titles = (count: number) => Array.from({ length: count }, (_, index) => `Step ${index}`);
+  const shown = (count: number) =>
+    planTasks(applyChatProgressEvent(null, plan(...titles(count))))?.length;
+  assert.equal(shown(1), 1);
+  assert.equal(shown(MAX_PLAN_TASKS), MAX_PLAN_TASKS);
+  assert.equal(shown(MAX_PLAN_TASKS + 1), undefined);
+});
+
 test("resolveClarificationAssistantContent keeps streamed prose and formats tool-only clarifications", () => {
   const clarification = {
     title: "Depth preference",
@@ -1142,4 +1199,83 @@ test("a permission pause keeps a live swarm on screen; other progress follows th
   assert.equal(retainProgressOnPermissionPause(tasks), tasks);
   assert.equal(retainProgressOnPermissionPause({ mode: "status", summary: "Working" }), null);
   assert.equal(retainProgressOnPermissionPause(null), null);
+});
+
+test("a thought grows piece by piece and keeps the place where it began", () => {
+  const send = (progress: LiveChatProgress, event: Record<string, unknown>) =>
+    applyChatProgressEvent(progress, {
+      type: "activity",
+      id: "thought-1",
+      kind: "thought",
+      ...event,
+    })!;
+  let progress = getInitialChatProgress();
+  progress = send(progress, {
+    summary: "Thinking",
+    status: "active",
+    delta: "Compare ",
+    textOffset: 12,
+    startedAtMs: 300,
+  });
+  progress = send(progress, {
+    summary: "Thinking",
+    status: "active",
+    delta: "both.",
+    textOffset: 40,
+    startedAtMs: 900,
+  });
+  progress = send(progress, { summary: "Thought", status: "completed", durationMs: 1_200 });
+  assert.deepEqual(progress.activities, [
+    {
+      ...progress.activities![0],
+      summary: "Thought",
+      status: "completed",
+      text: "Compare both.",
+      textOffset: 12,
+      startedAtMs: 300,
+      durationMs: 1_200,
+    },
+  ]);
+});
+
+test("a message Sara read is a step of the answer, kept however many steps follow", () => {
+  const text = "Only suppliers from the EU.\n\nAnd in stock.";
+  const read = {
+    type: "activity",
+    id: "note-1",
+    kind: "note",
+    summary: "Read your message",
+    status: "completed",
+    delta: text,
+    textOffset: 12,
+  };
+  let progress = applyChatProgressEvent(getInitialChatProgress(), read);
+  progress = applyChatProgressEvent(progress, read);
+  assert.equal(progress?.activities?.length, 1, "a repeated event is the same message");
+  assert.equal(progress?.activities?.[0]?.text, text);
+
+  for (let step = 0; step < 200; step += 1) {
+    progress = applyChatProgressEvent(progress, {
+      type: "activity",
+      id: `tool-${step}`,
+      kind: "tool",
+      summary: "Running Read",
+    });
+  }
+  const saved = activitiesToSave(progress!.activities!);
+  assert.equal(saved.length, CHAT_ACTIVITY_LIMITS.activities);
+  assert.equal(saved[0]?.text, text);
+  assert.equal(saved.at(-1)?.id, "tool-199");
+});
+
+test("steps are saved finished and within the size the server accepts", () => {
+  const long = "word ".repeat(2_000);
+  const saved = activitiesToSave([
+    { id: "thought", kind: "thought", summary: "Thinking", status: "active", text: long },
+    { id: "tool", kind: "tool", summary: "Running Read", toolName: "Read", status: "active" },
+  ]);
+  const message = ConversationMessageMetadataSchema.safeParse({ activities: saved });
+  assert.ok(message.success, JSON.stringify(message.error?.issues));
+  assert.equal(saved[0]!.status, "completed");
+  assert.equal(saved[1]!.status, undefined, "a tool that was cut off did not finish");
 });

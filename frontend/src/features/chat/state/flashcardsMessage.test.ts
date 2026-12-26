@@ -5,7 +5,9 @@ import type { ChatMessage } from "../components/chatTypes";
 import {
   introducesDueFlashcard,
   introducesFlashcardsDeck,
+  latestFlashcards,
   parseFlashcardsMetadata,
+  showsFlashcardReview,
 } from "./flashcardsMessage";
 
 const now = 1_760_000_000_000;
@@ -115,5 +117,22 @@ describe("flashcardsMessage helpers", () => {
     assert.equal(introducesDueFlashcard(messages, 0), true);
     assert.equal(introducesDueFlashcard(messages, 1), false);
     assert.equal(introducesDueFlashcard(messages, 2), true);
+    // One review at a time: it moved on to the last answer that set a card.
+    assert.deepEqual(
+      messages.map((_, index) => showsFlashcardReview(messages, index)),
+      [false, false, true]
+    );
+  });
+
+  it("latestFlashcards finds what the last answer with a deck says", () => {
+    const newest = makeFlashcardsMeta({ dueCount: 1 });
+    const messages = [
+      makeAssistantMessage("a1", makeFlashcardsMeta()),
+      makeAssistantMessage("a2", newest),
+      makeAssistantMessage("a3", { mode: "flashcards", topic: "No cards yet" }),
+      makeAssistantMessage("a4"),
+    ];
+    assert.equal(latestFlashcards(messages), newest);
+    assert.equal(latestFlashcards(messages.slice(3)), undefined);
   });
 });

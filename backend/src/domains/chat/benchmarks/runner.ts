@@ -120,7 +120,7 @@ async function runSingleWorkload(params: {
     if (disableSteeringDelivery) {
       return [];
     }
-    const notes = registeredRun.consumeSteeringNotes();
+    const notes = registeredRun.steering.consumeSteeringNotes();
     if (notes.length > 0 && steeringInjectedAtMs !== null && steeringDeliveredAtMs === null) {
       steeringDeliveredAtMs = clock.now();
     }
@@ -369,7 +369,7 @@ async function runSingleWorkload(params: {
         steerToken,
         permissionMode: "auto",
         onProgress,
-        consumeSteeringNotes,
+        steering: { ...registeredRun.steering, consumeSteeringNotes },
       },
       () => undefined
     );

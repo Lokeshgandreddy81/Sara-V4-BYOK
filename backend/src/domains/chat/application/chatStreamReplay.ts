@@ -59,17 +59,25 @@ const MAX_BUFFERED_EVENTS = 1_500;
 const MAX_COALESCES_PER_COMPACTION = 64;
 
 /**
- * Where each original token event ends inside a coalesced token event: `end` is the delta length
+ * Where each original text event ends inside a coalesced one: `end` is the delta length
  * once event `id` is included. Lets a resume cursor that falls inside a coalesced event receive
  * only the text it has not seen, instead of the whole chunk again.
  */
 type TokenPieceEnds = ReadonlyArray<{ id: number; end: number }>;
 const coalescedTokenPieces = new WeakMap<BufferedSseEvent, TokenPieceEnds>();
 
-function tokenDelta(event: BufferedSseEvent | undefined): string | null {
-  if (!event || event.event !== "token") return null;
-  const delta = (event.data as { delta?: unknown } | null)?.delta;
-  return typeof delta === "string" ? delta : null;
+/**
+ * The text an event adds, and what it adds it to: the answer, or one thought. Null for every
+ * other event, including the ones that start or finish a thought.
+ */
+function textPiece(event: BufferedSseEvent | undefined): { to: string; delta: string } | null {
+  if (!event) return null;
+  const data = event.data as { delta?: unknown; kind?: unknown; id?: unknown; status?: unknown };
+  if (typeof data?.delta !== "string") return null;
+  if (event.event === "token") return { to: "answer", delta: data.delta };
+  return data.kind === "thought" && data.status === "active"
+    ? { to: `thought:${String(data.id)}`, delta: data.delta }
+    : null;
 }
 
 function tokenPieceEnds(event: BufferedSseEvent, delta: string): TokenPieceEnds {
@@ -77,7 +85,7 @@ function tokenPieceEnds(event: BufferedSseEvent, delta: string): TokenPieceEnds 
 }
 
 /**
- * Appends to a bounded buffer. When full, adjacent token events are coalesced from the oldest
+ * Appends to a bounded buffer. When full, adjacent pieces of the same text are coalesced from the oldest
  * end so no text is dropped; only when nothing can be coalesced is the oldest event dropped.
  */
 function appendBufferedEvent(
@@ -92,19 +100,19 @@ function appendBufferedEvent(
   const compacted: BufferedSseEvent[] = [];
   for (const current of events) {
     const prev = compacted[compacted.length - 1];
-    const prevDelta = tokenDelta(prev);
-    const currentDelta = tokenDelta(current);
-    if (budget > 0 && prev && prevDelta !== null && currentDelta !== null) {
+    const prevPiece = textPiece(prev);
+    const piece = textPiece(current);
+    if (budget > 0 && prev && prevPiece && piece && prevPiece.to === piece.to) {
       const merged: BufferedSseEvent = {
         id: current.id,
-        event: "token",
-        data: { delta: prevDelta + currentDelta },
+        event: current.event,
+        data: { ...(prev.data as object), delta: prevPiece.delta + piece.delta },
       };
       coalescedTokenPieces.set(merged, [
-        ...tokenPieceEnds(prev, prevDelta),
-        ...tokenPieceEnds(current, currentDelta).map((piece) => ({
-          id: piece.id,
-          end: prevDelta.length + piece.end,
+        ...tokenPieceEnds(prev, prevPiece.delta),
+        ...tokenPieceEnds(current, piece.delta).map(({ id, end }) => ({
+          id,
+          end: prevPiece.delta.length + end,
         })),
       ]);
       compacted[compacted.length - 1] = merged;
@@ -127,7 +135,7 @@ function unseenPart(event: BufferedSseEvent, lastEventId: number): BufferedSseEv
     if (piece.id > lastEventId) break;
     seenChars = piece.end;
   }
-  const delta = tokenDelta(event) ?? "";
+  const delta = textPiece(event)?.delta ?? "";
   if (seenChars >= delta.length) return null;
   return { ...event, data: { ...(event.data as object), delta: delta.slice(seenChars) } };
 }
@@ -458,7 +466,7 @@ export function createChatStreamReplay(params: {
       queueJsonlLine(
         entry,
         { kind: "event", ...item },
-        event !== "token",
+        textPiece(item) === null,
         event === "done" || event === "error"
       );
       for (const subscriber of [...entry.subscribers]) {
@@ -547,14 +555,20 @@ export function subscribeChatStreamReplay(params: {
 
   const replayed: BufferedSseEvent[] = [];
   for (const item of entry.events) {
-    if (item.id > params.lastEventId) {
+    if (params.rehydrateProgress === true && item.event === "progress") {
+      // The client is rebuilding every step from nothing, so it needs all of each one.
+      replayed.push(item);
+    } else if (item.id > params.lastEventId) {
       const unseen = unseenPart(item, params.lastEventId);
       if (unseen) replayed.push(unseen);
-    } else if (params.rehydrateProgress === true && item.event === "progress") {
-      replayed.push(item);
     }
   }
   if (entry.finished) {
+    // A cursor can already sit on the final event, for example after a reload before the answer
+    // was saved. Send it again: an empty replay looks the same as a dropped connection.
+    const last = entry.events.at(-1);
+    const ending = last?.event === "done" || last?.event === "error" ? last : undefined;
+    if (ending && !replayed.includes(ending)) replayed.push(ending);
     return {
       status: "ok",
       replayed,

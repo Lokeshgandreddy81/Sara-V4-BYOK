@@ -313,6 +313,15 @@ function toGeminiSchema(input: unknown, depth: number): JsonObject {
       if (required.length) out["required"] = [...new Set(required)];
     }
   }
+  // Gemini has rejected whole requests over an object that names no properties, so the model
+  // writes one as JSON text. `repairToolCall` reads that back into the object the tool expects.
+  if (resolvedType === "object" && !out["properties"] && depth > 0) {
+    return {
+      ...out,
+      type: "string",
+      ...geminiDescription(node, "A JSON object, written as text."),
+    };
+  }
   return out;
 }
 

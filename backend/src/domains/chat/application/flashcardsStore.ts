@@ -17,6 +17,7 @@ import {
   computeDeckStats,
   createSchedule,
   isDue,
+  isLearnedAhead,
   previewIntervals,
   rate,
 } from "./flashcardsScheduler.js";
@@ -453,6 +454,16 @@ export class FlashcardsStore {
     };
   }
 
+  /** The card to review next in a deck: a due one, or else one that is still being learned. */
+  nextCard(deckId: string, now = Date.now()): Flashcard | undefined {
+    const [due] = this.getDueQueue({ deckIds: [deckId] }, now).dueCards;
+    if (due) return due;
+    const [ahead] = this.listCardsByDeck(deckId)
+      .filter(({ archived, schedule }) => !archived && isLearnedAhead(schedule, now))
+      .sort((a, b) => a.schedule.due - b.schedule.due);
+    return ahead;
+  }
+
   /**
    * Read-only practice snapshot ordered by saved deck/card order, ported from
    * learnharness/plugins/flashcards/src/practice-queue.js.
@@ -572,8 +583,7 @@ export class FlashcardsStore {
     const deck = this.findDeckByConversation(conversationId, ownerId);
     if (!deck) return undefined;
     const stats = this.getDeckStats(deck.id, now);
-    const dueQueue = this.getDueQueue({ deckIds: [deck.id] }, now);
-    const nextDueCard = dueQueue.dueCards[0];
+    const nextCard = this.nextCard(deck.id, now);
     const topic = deck.topic ?? fallbackTopic;
     return {
       mode: "flashcards",
@@ -584,10 +594,10 @@ export class FlashcardsStore {
       totalCards: stats.totalCards,
       deck,
       stats,
-      ...(nextDueCard
+      ...(nextCard
         ? {
-            dueCard: toLearnerFlashcard(nextDueCard),
-            intervalPreviews: previewIntervals(nextDueCard.schedule, now, this.state.settings),
+            dueCard: toLearnerFlashcard(nextCard),
+            intervalPreviews: previewIntervals(nextCard.schedule, now, this.state.settings),
           }
         : {}),
     };
@@ -668,5 +678,3 @@ export class FlashcardsStore {
     this.state.revision += 1;
   }
 }
-
-export const flashcardsStore = new FlashcardsStore();

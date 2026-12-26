@@ -13,10 +13,13 @@ import { ConversationScrubber } from "./ConversationScrubber";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
 import { AgentFocusHeader } from "./AgentFocusHeader";
 import { LiveBudgetPill } from "./LiveBudgetPill";
+import { LoadFailed } from "./LoadFailed";
 import { SaveToMemoryModal } from "./SaveToMemoryModal";
 import { DueFlashcardsModal } from "./flashcards/DueFlashcardsModal";
-import { fetchDueFlashcards } from "../state/learningCardsApi";
-import { streamLocalChatCompletion, type LocalChatMessage } from "../services/localModelClient";
+import { latestFlashcards } from "../state/flashcardsMessage";
+import { useDueFlashcards, useFlashcardDeck } from "../state/useFlashcards";
+import { streamLocalChatCompletion } from "../services/localModelClient";
+import { buildLocalMessages } from "../state/requestMessages";
 import {
   LOCAL_MODEL_CONFIG_CHANGED_EVENT,
   LOCAL_MODEL_STORAGE_KEY,
@@ -41,8 +44,6 @@ import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roa
 import {
   fetchChapterDocumentIndexStatus,
   getLinkedDocument,
-  indexChapterDocumentFromExtractedText,
-  indexChapterDocumentFromPdf,
   linkDocumentToThread,
   normalizeChapterDocumentId,
   THREAD_DOCUMENT_LINKS_EVENT,
@@ -50,36 +51,22 @@ import {
   type LinkThreadDocumentInput,
 } from "../../chapters/publicApi";
 
-const MAIN_CHAT_AUTO_INDEX_MIN_CHARS = 6_000;
-const attemptedMainChatAutoIndexKeys = new Set<string>();
 import { ChatToastStack, type ChatToastItem } from "./ChatToastStack";
-
-function isPdfAttachmentFile(file: { name?: string; type?: string; mimeType?: string }): boolean {
-  return (
-    file.mimeType === "application/pdf" ||
-    file.type === "application/pdf" ||
-    (typeof file.name === "string" && /\.pdf$/i.test(file.name))
-  );
-}
-
-function estimatePdfPageCountFromContent(content?: string): number | undefined {
-  if (!content) return undefined;
-  const matches = content.match(/^---\s*Page\s+\d+\s*---$/gm);
-  return matches && matches.length > 0 ? matches.length : undefined;
-}
 
 function buildThreadDocInputFromPdf(pdfAtt: {
   id?: string;
   name: string;
   storagePath?: string;
   documentHash?: string;
+  pageCount?: number;
   content?: string;
 }): LinkThreadDocumentInput | null {
   const normalizedDocId = normalizeChapterDocumentId(
     pdfAtt.documentHash || pdfAtt.storagePath || pdfAtt.id || pdfAtt.name
   );
   if (!normalizedDocId) return null;
-  const pageCount = estimatePdfPageCountFromContent(pdfAtt.content);
+  // Older chats kept the whole text of a PDF, but not how many pages it has.
+  const pageCount = pdfAtt.pageCount ?? pdfAtt.content?.match(/^--- Page \d+ ---$/gm)?.length;
   return {
     documentId: normalizedDocId,
     documentTitle: pdfAtt.name,
@@ -154,10 +141,14 @@ import {
   type ChatWorkspaceView,
 } from "../pages/ChatPage/ChatWorkspaceScreens";
 import {
+  canUseModel,
+  ConnectFirstModel,
   getKeyForModel,
   getProviderChatRequestConfig,
+  rememberChosenModel,
   useModelCatalog,
   useProviderKeys,
+  useStartingModel,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { SeasonalGreeting } from "../../../app/seasonal/SeasonalGreeting";
@@ -192,6 +183,7 @@ import {
   rollbackConversationPatch,
   runSelectiveTeamRerun,
   sendSubagentFollowUp,
+  steerActiveRun,
   updateTeamPreset,
   verifyConversationPatch,
   type PersistedSubagentRun,
@@ -224,13 +216,15 @@ import { AgentsWorkspaceRail } from "./AgentsWorkspaceRail";
 import { buildPatchRevisionPrompt } from "../state/patchRevision";
 import {
   clearResumableChatRun,
+  getResumableChatRun,
   markRunStoppedByUser,
   resumeActiveChatRun,
   stripSupersededTrailingUserMessages,
 } from "../state/chatRunExecutor";
-import { hydrateEditedMessageAttachments } from "../state/chatAttachmentsHydration";
+import { filesForMessage, filesToResend, rememberText } from "../../../app/files/attachedFiles";
 import {
   type ChatAttachmentFile,
+  isPdfFile,
   revokeChatAttachmentPreviewUrls,
 } from "../../../app/files/chatAttachments";
 import type {
@@ -243,6 +237,7 @@ import type {
   SwarmMode,
 } from "./chatTypes";
 import { extractPriorVersions, selectMessageVersion } from "../state/responseVersions";
+import { UnansweredQuestion } from "./UnansweredQuestion";
 import { buildRoadmapNodeActionMessage } from "../state/roadmapNodeAction";
 import { addUniqueQuote } from "../state/chatQuotes";
 import {
@@ -265,16 +260,13 @@ import { getStoredArtifacts, type ArtifactItem } from "../../artifacts/publicApi
 import { getLocalProjects, type ProjectItem } from "../../projects/publicApi";
 import { SubagentLifecycleDock } from "./SubagentLifecycleDock";
 import { ActiveTeamPresetPill } from "./TeamPresetPanel";
-import { chatRunStore, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
-import { chatConversationStore } from "../state/chatConversationStore";
+import { chatRunStore, hasOnlyWrittenText, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
+import { chatConversationStore, isDraftConversationId } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
 import { appendConversationNote, isOpenNotesCommand } from "../state/conversationNotesApi";
 import { ConversationNotesPanel } from "./session-notes";
 import {
-  formatCodingSubmissionMessage,
-  formatDebugSubmissionMessage,
-  formatSqlSubmissionMessage,
-  rateFlashcard,
+  formatSubmissionMessage,
   revealCodingSolution,
   revealDebugLabFix,
   revealFlashcard,
@@ -343,10 +335,12 @@ import {
 } from "../services/promptGenieApi";
 import { createQueuedRunRequest, pendingUserMessageSaves } from "../state/chatRunStore";
 import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
+import { pagePoint, pageRect, pageSize, pageZoom } from "../../../app/theme/pageZoom";
 import {
   estimateConversationContextTokens,
   shouldAutoCompactContext,
 } from "../state/contextCompaction";
+import { useEscapeGoesBack } from "../hooks/useEscapeGoesBack";
 import { useInThreadFind } from "../hooks/useInThreadFind";
 import { useConversationExport } from "../hooks/useConversationExport";
 import { useConversationHydration, usePendingSearchJump } from "../hooks/useConversationHydration";
@@ -375,10 +369,6 @@ function calculateAgentPreviewWidthBounds(containerWidth: number) {
       Math.min(900, Math.floor(containerWidth - 420), Math.floor(containerWidth * 0.52))
     ),
   };
-}
-
-function isDraftConversationId(id: string): boolean {
-  return id.startsWith("draft:") || id.startsWith("chat-");
 }
 
 function applySubagentFollowUpOutcome(
@@ -654,9 +644,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const { isOpen: isWelcomeIntroOpen, closeIntro: handleCloseWelcomeIntro } =
     useFeatureIntroModal("welcome_screen");
   const [isScheduledTasksInternalOpen, setIsScheduledTasksInternalOpen] = useState(false);
-  const [selectedModel, setSelectedModel] = useState<AiModelId>(
-    "openrouter-nemotron-3.5-lightning-free"
-  );
+  const startingModel = useStartingModel() as AiModelId;
+  const [chosenModel, setSelectedModel] = useState<AiModelId | null>(null);
+  const selectedModel = chosenModel ?? startingModel;
   useModelCatalog(selectedModel.includes("/"));
   const [selectedEffort, setSelectedEffort] = useState<EffortLevel>("Medium");
   const [approvedKindsByThread, setApprovedKindsByThread] = useState<
@@ -1230,8 +1220,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const previewSplitRef = useRef<HTMLDivElement | null>(null);
   const previewResizeRef = useRef<{ pointerX: number; width: number } | null>(null);
   const getDefaultPreviewWidth = useCallback(() => {
-    const availableWidth =
-      previewSplitRef.current?.getBoundingClientRect().width ?? window.innerWidth;
+    const availableWidth = (
+      previewSplitRef.current ? pageRect(previewSplitRef.current) : pageSize()
+    ).width;
     const minMainWidth = Math.min(380, availableWidth * 0.55);
     const maxPanelWidth = Math.max(0, availableWidth - minMainWidth);
     return Math.min(
@@ -1241,8 +1232,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     );
   }, []);
   const getPreviewWidthBounds = useCallback(() => {
-    const availableWidth =
-      previewSplitRef.current?.getBoundingClientRect().width ?? window.innerWidth;
+    const availableWidth = (
+      previewSplitRef.current ? pageRect(previewSplitRef.current) : pageSize()
+    ).width;
     const defaultWidth = getDefaultPreviewWidth();
     const minMainWidth = Math.min(380, availableWidth * 0.55);
     const max = Math.max(
@@ -1272,7 +1264,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (!start) return;
       const { min, max } = getPreviewWidthBounds();
       setDiagramPreviewWidth(
-        Math.max(min, Math.min(max, start.width + start.pointerX - event.clientX))
+        Math.max(min, Math.min(max, start.width + (start.pointerX - event.clientX) / pageZoom()))
       );
     },
     [getPreviewWidthBounds]
@@ -1390,6 +1382,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const {
     conversationsReady,
     conversationListLoading,
+    conversationListFailed,
+    activeConversationFailed,
+    retryLoadingConversations,
     remoteSearchResults,
     isSearchingRemote,
     pendingSearchJump,
@@ -1757,10 +1752,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleNewChat = useCallback(() => {
     setActiveView("chat");
     const newId = `draft:${crypto.randomUUID()}`;
+    // The last chat may have used a model whose key is gone.
+    const model = canUseModel(selectedModel, currentUserId) ? selectedModel : startingModel;
+    setSelectedModel(model);
     const newChat: ChatConversation = {
       id: newId,
       title: "New chat",
-      model: selectedModel,
+      model,
       messages: [],
     };
     // Show the empty chat immediately. The conversation is persisted when its first message is sent.
@@ -1772,7 +1770,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       ),
     ]);
     setActiveConversationId(newId);
-  }, [selectedModel]);
+  }, [currentUserId, selectedModel, startingModel]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -2012,17 +2010,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       quotes?: ChatQuote[],
       questionAnswer?: QuestionAnswerSubmission,
       practiceAttempt?: PracticeAttemptSubmission,
-      codingSubmission?: { challengeId: string },
       roadmapAnchor?: ChatRequest["roadmapAnchor"]
     ) => {
       if (isOpenNotesCommand(text)) {
-        if (isTemporaryChat || !activeConversation || !user?.uid) {
-          setNotesStatus(
-            "Notes are saved with a conversation. Sign in and start a saved chat first."
-          );
-        } else {
-          setNotesOpen(true);
-        }
+        if (!user?.uid) setNotesStatus("Sign in to keep notes.");
+        else if (isTemporaryChat) setNotesStatus("A temporary chat keeps no notes.");
+        else if (!activeConversation || isDraftConversationId(activeConversation.id)) {
+          setNotesStatus("Notes belong to a chat. Send a first message, then open them.");
+        } else setNotesOpen(true);
         return Promise.resolve();
       }
       if (isOpenDrawCommand(text)) {
@@ -2062,6 +2057,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           content: text,
           timestamp: nowLabel,
           ...(quotes && quotes.length > 0 ? { quotes } : {}),
+          ...(attachments.length > 0 ? { attachments: filesForMessage(attachments) } : {}),
         };
         const assistantMsgId = `msg-a-${Date.now() + 1}`;
         const assistantMsg: ChatMessage = {
@@ -2075,25 +2071,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         const baseMessages =
           priorMessagesOverride ??
           (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []));
-        const attachedTextBlocks = attachments
-          .filter((file) => typeof file.content === "string" && file.content.trim().length > 0)
-          .map((file) => `[Attached file: ${file.name}]\n${file.content!.slice(0, 12_000)}`);
-        const outgoingUserContent =
-          attachedTextBlocks.length > 0 ? `${attachedTextBlocks.join("\n\n")}\n\n${text}` : text;
-        const historyForLocal: LocalChatMessage[] = [
-          ...baseMessages
-            .filter(
-              (item): item is ChatMessage =>
-                (item.role === "user" || item.role === "assistant") &&
-                typeof item.content === "string" &&
-                item.content.trim().length > 0
-            )
-            .map((item) => ({
-              role: (item.role === "user" ? "user" : "assistant") as "user" | "assistant",
-              content: item.content,
-            })),
-          { role: "user", content: outgoingUserContent },
-        ];
+        rememberText(attachments);
+        const historyForLocal = buildLocalMessages([...baseMessages, userMsg]);
 
         let targetConversationId = activeConversation?.id ?? null;
         const targetTitle = activeConversation?.title || text.trim().slice(0, 48) || "Local chat";
@@ -2121,7 +2100,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setActiveConversationId(newId);
         }
         if (!isTemporaryChat && targetConversationId) {
-          const pdfAtt = [...attachments].reverse().find((file) => isPdfAttachmentFile(file));
+          const pdfAtt = [...attachments].reverse().find((file) => isPdfFile(file));
           const linkInput = pdfAtt ? buildThreadDocInputFromPdf(pdfAtt) : null;
           if (linkInput) {
             linkDocumentToThread(currentUserId || "guest", targetConversationId, linkInput);
@@ -2241,7 +2220,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       }
       const run = (finalAttachments: ChatAttachmentFile[]) => {
         if (!isTemporaryChat && activeConversationId) {
-          const pdfAtt = [...finalAttachments].reverse().find((file) => isPdfAttachmentFile(file));
+          const pdfAtt = [...finalAttachments].reverse().find((file) => isPdfFile(file));
           const linkInput = pdfAtt ? buildThreadDocInputFromPdf(pdfAtt) : null;
           if (linkInput) {
             linkDocumentToThread(currentUserId || "guest", activeConversationId, linkInput);
@@ -2260,7 +2239,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ...(activeTeamPresetId ? { teamPresetId: activeTeamPresetId } : {}),
           ...(questionAnswer ? { questionAnswer } : {}),
           ...(practiceAttempt ? { practiceAttempt } : {}),
-          ...(codingSubmission ? { codingSubmission } : {}),
           ...(roadmapAnchor ? { roadmapAnchor } : {}),
           ...(sideExchanges.length > 0 ? { sideExchanges } : {}),
           sandboxPolicy,
@@ -2339,7 +2317,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         text,
         selectedModel,
         selectedEffort,
-        undefined,
         [],
         undefined,
         undefined,
@@ -2399,15 +2376,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [learningConversationId, user?.uid]
   );
-  const handleRateFlashcard = useCallback(
-    (cardId: string, rating: ReviewRating) => {
-      if (!learningConversationId) {
-        return Promise.reject(new Error("Flashcards need a saved conversation."));
-      }
-      return rateFlashcard(learningConversationId, cardId, rating, user?.uid);
-    },
-    [learningConversationId, user?.uid]
-  );
   const handleSubmitCodingCode = useCallback(
     (challengeId: string, code: string) => {
       if (!learningConversationId) {
@@ -2429,17 +2397,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleCodingGraded = useCallback(
     (challenge: SanitizedCodingChallenge, code: string) => {
       void handleSendMessage(
-        formatCodingSubmissionMessage(challenge.title, challenge.language, code),
+        formatSubmissionMessage("solution", challenge.title, challenge.language, code),
         selectedModel,
-        selectedEffort,
-        undefined,
-        [],
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        { challengeId: challenge.id }
+        selectedEffort
       );
     },
     [handleSendMessage, selectedEffort, selectedModel]
@@ -2465,7 +2425,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleDebugGraded = useCallback(
     (challenge: SanitizedDebugLabChallenge, code: string) => {
       void handleSendMessage(
-        formatDebugSubmissionMessage(challenge.title, challenge.language, code),
+        formatSubmissionMessage("fix", challenge.title, challenge.language, code),
         selectedModel,
         selectedEffort
       );
@@ -2493,7 +2453,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleSqlGraded = useCallback(
     (challenge: SanitizedSqlChallenge, sql: string) => {
       void handleSendMessage(
-        formatSqlSubmissionMessage(challenge.title, sql),
+        formatSubmissionMessage("query", challenge.title, "sql", sql),
         selectedModel,
         selectedEffort
       );
@@ -2662,51 +2622,38 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleSendQueuedNow = useCallback(
     (messageId: string) => {
       if (!currentRunKey) return;
-      const runSnapshot = chatRunStore.getRun(currentRunKey);
-      const queuedMsg = runSnapshot?.queuedMessages.find((item) => item.id === messageId);
-      const fallbackRestart = () => {
-        const result = chatRunStore.requestSendNow(currentRunKey, messageId);
-        if (result.ok && result.waitingForSettlement && runSnapshot?.backendRunId) {
-          void cancelActiveRun({
-            runId: runSnapshot.backendRunId,
-            steerToken: runSnapshot.steerToken,
-            expectedUserId: user?.uid,
-          });
-        }
-        if (!result.ok || !result.dispatch) return;
-        const request = createQueuedRunRequest(executionContext(), currentRunKey, result.dispatch);
-        if (request) void chatRunStore.executeRun(request);
-      };
-      if (
-        runSnapshot &&
-        queuedMsg &&
-        runSnapshot.status === "streaming" &&
-        !runSnapshot.streamSettled &&
-        runSnapshot.backendRunId
-      ) {
-        void import("../../../app/api/chatApi")
-          .then(({ steerActiveRun }) =>
-            steerActiveRun({
-              runId: runSnapshot.backendRunId!,
-              message: queuedMsg.text,
-              steerToken: runSnapshot.steerToken,
-              expectedUserId: user?.uid,
-            }).then((outcome) => {
-              if (
-                outcome === "injected" &&
-                chatRunStore.recordMidTurnSteer(currentRunKey, messageId)
-              ) {
-                return;
-              }
-              fallbackRestart();
-            })
-          )
-          .catch(() => {
-            fallbackRestart();
-          });
+      const run = chatRunStore.getRun(currentRunKey);
+      const isWorking =
+        run?.status === "streaming" && !run.streamSettled && !hasOnlyWrittenText(run);
+      if (isWorking && run.backendRunId) {
+        const message = chatRunStore.passOnMessage(currentRunKey, messageId);
+        if (!message) return;
+        void steerActiveRun({
+          runId: run.backendRunId,
+          message: message.text,
+          steerToken: run.steerToken,
+          expectedUserId: user?.uid,
+        }).then((wasTaken) => {
+          if (wasTaken || !chatRunStore.takeBackMessage(currentRunKey, messageId)) return;
+          chatRunStore.updateRun(currentRunKey, (current) => ({
+            ...current,
+            saveMessageWarning:
+              "Sara could not take your message right now. It is back in the queue and goes out when this answer is done.",
+          }));
+        });
         return;
       }
-      fallbackRestart();
+      const result = chatRunStore.requestSendNow(currentRunKey, messageId);
+      if (result.ok && result.waitingForSettlement && run?.backendRunId) {
+        void cancelActiveRun({
+          runId: run.backendRunId,
+          steerToken: run.steerToken,
+          expectedUserId: user?.uid,
+        });
+      }
+      if (!result.ok || !result.dispatch) return;
+      const request = createQueuedRunRequest(executionContext(), currentRunKey, result.dispatch);
+      if (request) void chatRunStore.executeRun(request);
     },
     [currentRunKey, executionContext, user?.uid]
   );
@@ -2799,7 +2746,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       previewSplitRef.current?.getBoundingClientRect().width ??
       chatPreviewMainRef.current?.closest("main")?.getBoundingClientRect().width ??
       window.innerWidth;
-    return calculateAgentPreviewWidthBounds(width);
+    return calculateAgentPreviewWidthBounds(width / pageZoom());
   }, []);
   const handleAgentPreviewResizeStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -2808,11 +2755,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     handle.setPointerCapture(pointerId);
     const bounds = (previewSplitRef.current ?? handle.closest("main"))?.getBoundingClientRect();
     if (!bounds) return;
+    const zoom = pageZoom();
+    const { min, max } = calculateAgentPreviewWidthBounds(bounds.width / zoom);
     const resize = (moveEvent: PointerEvent) => {
-      const { min, max } = calculateAgentPreviewWidthBounds(bounds.width);
-      setAgentPreviewWidth(
-        Math.max(min, Math.min(max, Math.round(bounds.right - moveEvent.clientX)))
-      );
+      const width = Math.round((bounds.right - moveEvent.clientX) / zoom);
+      setAgentPreviewWidth(Math.max(min, Math.min(max, width)));
     };
     const finish = () => {
       window.removeEventListener("pointermove", resize);
@@ -2851,36 +2798,36 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
   );
+  // An answer that is still on its way may be picked up from the server first.
+  const isUnanswered =
+    currentMessages.at(-1)?.role === "user" &&
+    !isThinking &&
+    !currentRun?.pendingDispatch &&
+    !(activeConversationId && getResumableChatRun(activeConversationId));
 
   const [linkedDocVersion, setLinkedDocVersion] = useState(0);
-  const [dueFlashcardsCount, setDueFlashcardsCount] = useState(0);
+  const dueFlashcards = useDueFlashcards(user?.uid);
+  const projectGroups = useMemo(
+    () =>
+      mentionProjects.map(({ id, name, colorTag, sessions = [] }) => ({
+        id,
+        name,
+        colorTag,
+        sessions: sessions.map((session) => ({ id: session.id, title: session.title })),
+      })),
+    [mentionProjects]
+  );
   const [isDueFlashcardsOpen, setIsDueFlashcardsOpen] = useState(false);
-
   useEffect(() => {
-    if (!currentUserId) {
-      setDueFlashcardsCount(0);
-      return;
-    }
-    let cancelled = false;
-    const refreshDue = () => {
-      void fetchDueFlashcards(currentUserId)
-        .then((res) => {
-          if (!cancelled) setDueFlashcardsCount(res.totalDue);
-        })
-        .catch(() => {
-          // Quietly ignore transient network failures; pill stays hidden until loaded.
-        });
-    };
-    refreshDue();
     const openDue = () => setIsDueFlashcardsOpen(true);
-    window.addEventListener("sara:flashcards-updated", refreshDue);
     window.addEventListener("sara:open-due-flashcards", openDue);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("sara:flashcards-updated", refreshDue);
-      window.removeEventListener("sara:open-due-flashcards", openDue);
-    };
-  }, [currentUserId]);
+    return () => window.removeEventListener("sara:open-due-flashcards", openDue);
+  }, []);
+  const { deck: flashcardDeck, rate: handleRateFlashcard } = useFlashcardDeck(
+    user?.uid,
+    learningConversationId,
+    useMemo(() => latestFlashcards(currentMessages), [currentMessages])
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -2900,7 +2847,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (!msg || !Array.isArray(list) || list.length === 0) continue;
       for (let j = list.length - 1; j >= 0; j -= 1) {
         const att = list[j];
-        if (att && isPdfAttachmentFile(att)) {
+        if (att && isPdfFile(att)) {
           return { messageId: msg.id, attachmentIndex: j, attachment: att };
         }
       }
@@ -2933,129 +2880,29 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     linkDocumentToThread(scopeUserId, activeConversationId, linkInput);
   }, [activeConversationId, currentUserId, isTemporaryChat, latestPdfAttachment]);
 
-  const checkedIndexStatusKeyRef = useRef<string | null>(null);
   const activeLinkedDocumentId = activeLinkedDocument?.documentId ?? null;
-  const activeLinkedPdfRef = useRef(latestPdfAttachment);
-  activeLinkedPdfRef.current = latestPdfAttachment;
-  const hasLatestPdfPreviewUrl = Boolean(latestPdfAttachment?.previewUrl);
-  const hasLatestPdfExtractedText = Boolean(latestPdfAttachment?.content);
-
   useEffect(() => {
     if (isTemporaryChat || !activeConversationId || !currentUserId || !activeLinkedDocumentId) {
       return;
     }
-    const statusKey = `${currentUserId}:${activeConversationId}:${activeLinkedDocumentId}`;
-    if (checkedIndexStatusKeyRef.current === statusKey) return;
-    checkedIndexStatusKeyRef.current = statusKey;
-
     const controller = new AbortController();
-    const targetDocId = activeLinkedDocumentId;
-    const targetConvId = activeConversationId;
-    const targetUserId = currentUserId;
-
-    const persistHybridStatus = (isHybridIndexed: boolean, pageCount?: number) => {
-      const currentStored = getLinkedDocument(targetUserId, targetConvId);
-      if (!currentStored || currentStored.documentId !== targetDocId) return;
-      const nextPageCount = currentStored.pageCount ?? pageCount;
+    void fetchChapterDocumentIndexStatus(
+      activeLinkedDocumentId,
+      currentUserId,
+      controller.signal
+    ).then((status) => {
+      const linked = getLinkedDocument(currentUserId, activeConversationId);
+      if (controller.signal.aborted || !status || !linked) return;
+      const hybridRagIndexed = status.indexed && status.mode === "hybrid";
       if (
-        currentStored.hybridRagIndexed === isHybridIndexed &&
-        currentStored.pageCount === nextPageCount
+        linked.documentId === activeLinkedDocumentId &&
+        Boolean(linked.hybridRagIndexed) !== hybridRagIndexed
       ) {
-        return;
+        linkDocumentToThread(currentUserId, activeConversationId, { ...linked, hybridRagIndexed });
       }
-      linkDocumentToThread(targetUserId, targetConvId, {
-        documentId: currentStored.documentId,
-        documentTitle: currentStored.documentTitle,
-        ...(nextPageCount ? { pageCount: nextPageCount } : {}),
-        ...(currentStored.chapterCount ? { chapterCount: currentStored.chapterCount } : {}),
-        hybridRagIndexed: isHybridIndexed,
-      });
-    };
-
-    void fetchChapterDocumentIndexStatus(targetDocId, targetUserId, controller.signal).then(
-      async (status) => {
-        if (controller.signal.aborted || !status) return;
-        if (status.indexed) {
-          persistHybridStatus(status.mode === "hybrid");
-          return;
-        }
-        persistHybridStatus(false);
-
-        const pdfAtt = activeLinkedPdfRef.current;
-        if (!pdfAtt) return;
-        const pdfDocMatchesTarget = [
-          pdfAtt.documentHash,
-          pdfAtt.storagePath,
-          pdfAtt.id,
-          pdfAtt.name,
-        ].some((raw) => normalizeChapterDocumentId(raw) === targetDocId);
-        if (!pdfDocMatchesTarget) return;
-
-        const estimatedPages = estimatePdfPageCountFromContent(pdfAtt.content);
-        const contentLen = pdfAtt.content?.length ?? 0;
-        const canIndexFromLivePdf = Boolean(
-          pdfAtt.previewUrl && pdfAtt.previewUrl.startsWith("blob:")
-        );
-        if (
-          !canIndexFromLivePdf &&
-          contentLen < MAIN_CHAT_AUTO_INDEX_MIN_CHARS &&
-          (estimatedPages ?? 0) < 2
-        ) {
-          return;
-        }
-
-        const autoIndexKey = `${targetUserId}:${targetDocId}`;
-        if (attemptedMainChatAutoIndexKeys.has(autoIndexKey)) return;
-        attemptedMainChatAutoIndexKeys.add(autoIndexKey);
-
-        const docTitle = pdfAtt.name || activeLinkedDocument?.documentTitle || "Document";
-        let indexedStatus =
-          canIndexFromLivePdf && pdfAtt.previewUrl
-            ? await indexChapterDocumentFromPdf({
-                pdfUrl: pdfAtt.previewUrl,
-                documentId: targetDocId,
-                documentTitle: docTitle,
-                userId: targetUserId,
-                forceReindex: true,
-                signal: controller.signal,
-              }).catch(() => null)
-            : null;
-
-        if (!indexedStatus?.indexed && !controller.signal.aborted && pdfAtt.content) {
-          indexedStatus = await indexChapterDocumentFromExtractedText({
-            documentId: targetDocId,
-            documentTitle: docTitle,
-            content: pdfAtt.content,
-            userId: targetUserId,
-            signal: controller.signal,
-          }).catch(() => null);
-        }
-
-        if (controller.signal.aborted) {
-          attemptedMainChatAutoIndexKeys.delete(autoIndexKey);
-          return;
-        }
-        if (indexedStatus?.indexed) {
-          persistHybridStatus(indexedStatus.mode === "hybrid", estimatedPages);
-        }
-      }
-    );
-
-    return () => {
-      controller.abort();
-      if (checkedIndexStatusKeyRef.current === statusKey) {
-        checkedIndexStatusKeyRef.current = null;
-      }
-    };
-  }, [
-    activeConversationId,
-    activeLinkedDocument?.documentTitle,
-    activeLinkedDocumentId,
-    currentUserId,
-    hasLatestPdfExtractedText,
-    hasLatestPdfPreviewUrl,
-    isTemporaryChat,
-  ]);
+    });
+    return () => controller.abort();
+  }, [activeConversationId, activeLinkedDocumentId, currentUserId, isTemporaryChat]);
 
   const handleRelinkActiveThreadDocument = useCallback(
     (nextDocument: LinkThreadDocumentInput) => {
@@ -3356,17 +3203,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     jumpToMessage,
   } = useInThreadFind({
     isOpen,
-    onClose,
     messages: currentMessages,
     isTemporaryChat,
     activeConversationId,
     activeView,
-    isSidebarOpen,
-    isHeaderExportMenuOpen,
     setIsHeaderExportMenuOpen,
-    onSidebarBack: handleSidebarBack,
     mainRef: chatPreviewMainRef,
   });
+  // Never out of a chat: Escape is pressed too easily for that.
+  useEscapeGoesBack(isOpen && activeView !== "chat", handleSidebarBack);
   usePendingSearchJump({
     pendingSearchJump,
     setPendingSearchJump,
@@ -3707,7 +3552,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     }
   }, [agentWorkspaceLayout, inspectedSubagents.length, pendingChildOpen]);
 
+  const workspaceInboxRequestRef = useRef(0);
   const refreshWorkspaceInbox = useCallback(async (userId: string) => {
+    const request = ++workspaceInboxRequestRef.current;
     const [sessions, approvalsResult, spendDashboard, presets] = await Promise.all([
       fetchWorkspaceSessions({ limit: 100 }, userId),
       fetchWorkspaceApprovals({ limit: 100 }, userId),
@@ -3715,6 +3562,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       fetchTeamPresets({}, userId),
     ]);
     if (!isMountedRef.current || currentUserIdRef.current !== userId) return;
+    if (request !== workspaceInboxRequestRef.current) return;
     setWorkspaceSessions(sessions);
     setWorkspaceApprovals(approvalsResult.approvals);
     setWorkspaceSpend(spendDashboard);
@@ -3734,30 +3582,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       setActiveTeamPresetId(null);
       return;
     }
-    let cancelled = false;
-    void Promise.all([
-      fetchWorkspaceSessions({ limit: 100 }, userId),
-      fetchWorkspaceApprovals({ limit: 100 }, userId),
-      fetchWorkspaceSpend({ limit: 100 }, userId),
-      fetchTeamPresets({}, userId),
-    ]).then(([sessions, approvalsResult, spendDashboard, presets]) => {
-      if (cancelled || !isMountedRef.current || currentUserIdRef.current !== userId) return;
-      setWorkspaceSessions(sessions);
-      setWorkspaceApprovals(approvalsResult.approvals);
-      setWorkspaceSpend(spendDashboard);
-      setTeamPresets(presets);
-      setActiveTeamPresetId((prev) =>
-        prev && presets.some((preset) => preset.id === prev) ? prev : null
-      );
-    });
-    return () => {
-      cancelled = true;
-    };
+    // The active chat changes several times while the app starts: load once it has settled.
+    const timer = window.setTimeout(() => void refreshWorkspaceInbox(userId), 250);
+    return () => window.clearTimeout(timer);
   }, [
     currentUserId,
     activeConversationId,
     currentRun?.streamSettled,
     currentRun?.permissionRequest,
+    refreshWorkspaceInbox,
   ]);
 
   const activeTeamPreset = useMemo(
@@ -4061,18 +3894,24 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [currentUserId, refreshWorkspaceInbox]
   );
 
+  // Only when a chat is opened. Resuming again each time a run settles would retry a run that
+  // cannot be resumed forever.
+  useEffect(() => {
+    if (isTemporaryChat || !activeConversationId || !user?.uid) return;
+    void resumeActiveChatRun({
+      conversationId: activeConversationId,
+      user: { uid: user.uid },
+      model: selectedModel,
+      getExecutionContext: () => executionContextRef.current(),
+    });
+  }, [activeConversationId, isTemporaryChat, user?.uid]);
+
   useEffect(() => {
     const conversationId = activeConversationId;
     const userId = user?.uid;
     if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
       return;
     }
-    void resumeActiveChatRun({
-      conversationId,
-      user: { uid: userId },
-      model: selectedModel,
-      getExecutionContext: () => executionContextRef.current(),
-    });
     let cancelled = false;
     void fetchConversationSubagents(conversationId, userId).then((runs) => {
       if (
@@ -4695,6 +4534,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ? `min(max(${effectiveAgentPreviewWidth}px, 56%), 66%)`
           : undefined;
   const isEmptyChat = currentMessages.length === 0 && !isThinking;
+  const isChatMissing = isEmptyChat && !isTemporaryChat && activeConversationFailed;
   // One-time personalized home after onboarding; the standard Sara home returns after the first message.
   const [firstChatGreeting, setFirstChatGreeting] = useState<FirstChatGreeting | null>(() =>
     readFirstChatGreeting(currentUserId)
@@ -4712,6 +4552,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const handleModelChange = useCallback(
     (model: AiModelId) => {
       setSelectedModel(model);
+      rememberChosenModel(model, currentUserId);
       if (!isTemporaryChat && activeConversationId) {
         setConversations((prev) =>
           prev.map((conversation) =>
@@ -4748,17 +4589,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       const messageIndex = currentMessages.findIndex((message) => message.id === messageId);
       if (messageIndex < 0) return;
       const messageToEdit = currentMessages[messageIndex];
-      const attachmentsToPass = await hydrateEditedMessageAttachments({
-        attachments: messageToEdit?.attachments,
-        conversationId: activeConversation?.id,
-        messageId,
-        userId: user?.uid,
-        isTemporaryChat,
-        isDraftConversation: activeConversation
-          ? isDraftConversationId(activeConversation.id)
-          : true,
-        fetcher: authenticatedChatFetch,
-      });
       const sessionKey = isTemporaryChat
         ? "__temporary__"
         : activeConversation?.id || "__temporary__";
@@ -4781,7 +4611,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         );
         if (user && !isDraftConversationId(activeConversation.id)) {
           await authenticatedChatFetch(
-            `/api/conversations/${encodeURIComponent(activeConversation.id)}/messages/${encodeURIComponent(messageId)}`,
+            `/api/conversations/${encodeURIComponent(activeConversation.id)}/messages/${encodeURIComponent(messageId)}?resend=1`,
             { method: "DELETE" },
             user.uid
           ).catch(() => undefined);
@@ -4792,8 +4622,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         selectedModel,
         selectedEffort,
         priorMessages,
-        attachmentsToPass,
-        swarmMode
+        filesToResend(messageToEdit),
+        swarmMode,
+        undefined,
+        messageToEdit?.quotes
       );
     },
     [
@@ -5089,8 +4921,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   const handleOpenBtwSideQuestion = useCallback(
     (initialQuestion?: string, prefillText?: string) => {
-      const parentId = (isTemporaryChat ? temporaryRunKey : activeConversationId) || "";
-      if (!parentId) return;
+      // The start screen has no chat yet that a side question could belong to.
+      if (!isTemporaryChat && !activeConversationId) handleNewChat();
+      const current = chatConversationStore.getSnapshot();
+      const parentId = isTemporaryChat ? temporaryRunKey : current.activeConversationId;
 
       const parentMessages = isTemporaryChat
         ? temporaryMessages
@@ -5121,7 +4955,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
       const nextConversations = [
         sideConv,
-        ...conversations.filter((item) => item.id !== sideConv.id),
+        ...current.conversations.filter((item) => item.id !== sideConv.id),
       ];
 
       setInspectedSubagents([]);
@@ -5182,9 +5016,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       activeConversation,
       activeConversationId,
       chapters,
-      conversations,
       docTitle,
       enabledSkills,
+      handleNewChat,
       isTemporaryChat,
       sandboxPolicy,
       selectedEffort,
@@ -5445,7 +5279,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     compactAbortControllerRef.current?.abort();
   }, []);
 
-  const canUseNotes = Boolean(!isTemporaryChat && activeConversation && user?.uid);
+  const canUseNotes = Boolean(
+    !isTemporaryChat &&
+    activeConversation &&
+    !isDraftConversationId(activeConversation.id) &&
+    user?.uid
+  );
   const handleAddToNotes = useCallback(
     (text: string) => {
       if (!activeConversation || !user?.uid) return;
@@ -5606,80 +5445,92 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     state.pushToast("Turn reverted — click Unrevert to restore", "info");
   }, []);
 
-  const handleRetryMessage = useCallback(
-    async (messageId: string, retryPayload: NonNullable<ChatMessage["retryPayload"]>) => {
+  /** Takes a question and all that follows out of the chat, then asks it again with its files. */
+  const askAgain = useCallback(
+    async (
+      questionIndex: number,
+      change: {
+        prompt?: string;
+        model?: AiModelId;
+        effort?: EffortLevel;
+        swarmMode?: SwarmMode;
+        priorVersions?: ResponseVersion[];
+      } = {}
+    ) => {
       const state = chatMessagesActionRef.current;
+      const question = state.currentMessages[questionIndex];
+      if (!question || question.role !== "user") return;
       setRetryActionError("");
-      const failedIndex = state.currentMessages.findIndex((message) => message.id === messageId);
-      if (failedIndex < 0) return;
-      let previousUserIndex = -1;
-      for (let index = 0; index < failedIndex; index += 1) {
-        if (state.currentMessages[index]?.role === "user") previousUserIndex = index;
+      const conversation = state.isTemporaryChat ? undefined : state.activeConversation;
+      let savedId: string | undefined = question.id;
+      if (question.id.startsWith("msg-u-")) {
+        const pendingSave = pendingUserMessageSaves.get(question.id);
+        savedId =
+          pendingSave && pendingSave.conversationId === conversation?.id
+            ? ((await pendingSave.persistedId) ?? undefined)
+            : undefined;
       }
-      const priorMessages = state.currentMessages.slice(0, Math.max(0, previousUserIndex));
-      const previousUserMessage =
-        previousUserIndex >= 0 ? state.currentMessages[previousUserIndex] : undefined;
-      let persistedUserMessageId = previousUserMessage?.id;
-      if (persistedUserMessageId?.startsWith("msg-u-")) {
-        const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
-        if (pendingSave && pendingSave.conversationId === state.activeConversation?.id) {
-          persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
-        } else {
-          persistedUserMessageId = undefined;
-        }
-      }
-      try {
-        if (
-          state.user &&
-          !state.isTemporaryChat &&
-          state.activeConversation &&
-          !isDraftConversationId(state.activeConversation.id) &&
-          persistedUserMessageId
-        ) {
-          const response = await authenticatedChatFetch(
-            `/api/conversations/${encodeURIComponent(state.activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
-            { method: "DELETE" },
-            state.user.uid
+      if (state.user && conversation && !isDraftConversationId(conversation.id) && savedId) {
+        const response = await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(conversation.id)}/messages/${encodeURIComponent(savedId)}?resend=1`,
+          { method: "DELETE" },
+          state.user.uid
+        ).catch(() => null);
+        if (!response || (!response.ok && response.status !== 404)) {
+          setRetryActionError(
+            "Could not ask again because the saved chat could not be updated. Please try again."
           );
-          if (!response.ok && response.status !== 404) {
-            setRetryActionError(
-              "Could not prepare this retry because the saved conversation could not be updated. Please try again."
-            );
-            return;
-          }
+          return;
         }
-      } catch {
-        setRetryActionError(
-          "Could not prepare this retry because the saved conversation could not be updated. Please try again."
-        );
-        return;
       }
+      const priorMessages = state.currentMessages.slice(0, questionIndex);
       if (state.isTemporaryChat) setTemporaryMessages(priorMessages);
-      else if (state.activeConversation) {
-        const targetConvId = state.activeConversation.id;
+      else if (conversation) {
         setConversations((prev) =>
-          prev.map((conversation) =>
-            conversation.id === targetConvId
-              ? { ...conversation, messages: priorMessages }
-              : conversation
+          prev.map((item) =>
+            item.id === conversation.id ? { ...item, messages: priorMessages } : item
           )
         );
       }
-      if (previousUserMessage?.id.startsWith("msg-u-")) {
-        pendingUserMessageSaves.delete(previousUserMessage.id);
-      }
-      setSelectedModel(retryPayload.model);
-      setSelectedEffort(retryPayload.effort);
+      pendingUserMessageSaves.delete(question.id);
       void state.handleSendMessage(
-        retryPayload.prompt,
-        retryPayload.model,
-        retryPayload.effort,
+        change.prompt ?? question.content,
+        change.model ?? state.selectedModel,
+        change.effort ?? state.selectedEffort,
         priorMessages,
-        retryPayload.attachments,
-        retryPayload.swarmMode
+        filesToResend(question),
+        change.swarmMode,
+        change.priorVersions,
+        question.quotes
       );
     },
     []
+  );
+
+  const handleRetryMessage = useCallback(
+    (messageId: string, retry: NonNullable<ChatMessage["retryPayload"]>) => {
+      const { currentMessages: messages } = chatMessagesActionRef.current;
+      const failedIndex = messages.findIndex((message) => message.id === messageId);
+      setSelectedModel(retry.model);
+      setSelectedEffort(retry.effort);
+      const { prompt, model, effort, swarmMode: mode } = retry;
+      void askAgain(
+        messages
+          .slice(0, Math.max(0, failedIndex))
+          .map(({ role }) => role)
+          .lastIndexOf("user"),
+        { prompt, model, effort, ...(mode ? { swarmMode: mode } : {}) }
+      );
+    },
+    [askAgain]
+  );
+
+  const handleAnswerLastQuestion = useCallback(
+    (model: AiModelId) => {
+      setSelectedModel(model);
+      void askAgain(chatMessagesActionRef.current.currentMessages.length - 1, { model });
+    },
+    [askAgain]
   );
 
   const handleForkFromMessageCallback = useCallback((messageId: string) => {
@@ -5772,89 +5623,70 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     );
   }, []);
 
-  const handleRegenerateMessage = useCallback(async (messageId: string) => {
-    const state = chatMessagesActionRef.current;
-    if (state.isThinking) return;
-    setRetryActionError("");
-    const targetIndex = state.currentMessages.findIndex((m) => m.id === messageId);
-    if (targetIndex < 0) return;
-    const targetMessage = state.currentMessages[targetIndex];
-    if (!targetMessage || targetMessage.role !== "assistant") return;
-
-    let previousUserIndex = -1;
-    for (let index = targetIndex - 1; index >= 0; index -= 1) {
-      if (state.currentMessages[index]?.role === "user") {
-        previousUserIndex = index;
-        break;
-      }
-    }
-    if (previousUserIndex < 0) return;
-    const previousUserMessage = state.currentMessages[previousUserIndex];
-    if (!previousUserMessage) return;
-
-    const priorMessages = state.currentMessages.slice(0, previousUserIndex);
-    const priorVersions = extractPriorVersions(targetMessage, state.selectedModel);
-
-    let persistedUserMessageId: string | undefined = previousUserMessage.id;
-    if (persistedUserMessageId.startsWith("msg-u-")) {
-      const pendingSave = pendingUserMessageSaves.get(persistedUserMessageId);
-      if (pendingSave && pendingSave.conversationId === state.activeConversation?.id) {
-        persistedUserMessageId = (await pendingSave.persistedId) ?? undefined;
-      } else {
-        persistedUserMessageId = undefined;
-      }
-    }
-    try {
-      if (
-        state.user &&
-        !state.isTemporaryChat &&
-        state.activeConversation &&
-        !isDraftConversationId(state.activeConversation.id) &&
-        persistedUserMessageId
-      ) {
-        const response = await authenticatedChatFetch(
-          `/api/conversations/${encodeURIComponent(state.activeConversation.id)}/messages/${encodeURIComponent(persistedUserMessageId)}`,
-          { method: "DELETE" },
-          state.user.uid
-        );
-        if (!response.ok && response.status !== 404) {
-          setRetryActionError(
-            "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
-          );
-          return;
-        }
-      }
-    } catch {
-      setRetryActionError(
-        "Could not prepare regeneration because the saved conversation could not be updated. Please try again."
+  const handleRegenerateMessage = useCallback(
+    (messageId: string) => {
+      const state = chatMessagesActionRef.current;
+      const answerIndex = state.currentMessages.findIndex(({ id }) => id === messageId);
+      const answer = state.currentMessages[answerIndex];
+      if (state.isThinking || answer?.role !== "assistant") return;
+      void askAgain(
+        state.currentMessages
+          .slice(0, answerIndex)
+          .map(({ role }) => role)
+          .lastIndexOf("user"),
+        { priorVersions: extractPriorVersions(answer, state.selectedModel) }
       );
-      return;
-    }
+    },
+    [askAgain]
+  );
 
-    if (state.isTemporaryChat) setTemporaryMessages(priorMessages);
-    else if (state.activeConversation) {
-      const targetConvId = state.activeConversation.id;
-      setConversations((prev) =>
-        prev.map((conversation) =>
-          conversation.id === targetConvId
-            ? { ...conversation, messages: priorMessages }
-            : conversation
-        )
-      );
-    }
-    if (previousUserMessage.id.startsWith("msg-u-")) {
-      pendingUserMessageSaves.delete(previousUserMessage.id);
-    }
-    void state.handleSendMessage(
-      previousUserMessage.content,
-      state.selectedModel,
-      state.selectedEffort,
-      priorMessages,
-      [],
-      undefined,
-      priorVersions
-    );
-  }, []);
+  const drawingPad = drawOpen && (
+    <DrawingPadPanel
+      state={currentDrawSheet}
+      onStateChange={(next) =>
+        setDrawSheets((prev) => ({ ...prev, [teachingPracticeSessionKey]: next }))
+      }
+      reference={currentDrawReference}
+      onClose={() => setDrawOpen(false)}
+      className={
+        isEmptyChat
+          ? "relative mb-4"
+          : "absolute bottom-28 left-1/2 z-[60] w-[min(46rem,calc(100%-2rem))] -translate-x-1/2"
+      }
+    />
+  );
+  const composerNotices = (
+    <>
+      {!drawOpen && isDrawingPending(currentDrawSheet) && (
+        <button
+          type="button"
+          data-testid="drawing-unsent"
+          onClick={() => setDrawOpen(true)}
+          className="fixed bottom-28 right-6 z-[59] rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm cursor-pointer"
+        >
+          Draw (unsent)
+        </button>
+      )}
+      {drawStatus && (
+        <div
+          role="status"
+          data-testid="drawing-status"
+          className="absolute bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
+        >
+          {drawStatus}
+        </div>
+      )}
+      {notesStatus && (
+        <div
+          role="status"
+          data-testid="notes-status"
+          className="absolute bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
+        >
+          {notesStatus}
+        </div>
+      )}
+    </>
+  );
 
   if (!isOpen) return null;
   return (
@@ -5880,6 +5712,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         <ChatSidebar
           conversations={conversationsWithRunStatus}
           conversationsLoading={conversationListLoading}
+          conversationsFailed={conversationListFailed}
+          onRetryConversations={retryLoadingConversations}
           activeConversationId={isTemporaryChat ? "" : activeConversationId}
           onSelectConversation={(id) => {
             setIsTemporaryChat(false);
@@ -5959,12 +5793,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           initialWorkspaceProjectId={initialWorkspaceProjectId}
           onOpenWorkspaceSession={handleOpenWorkspaceSession}
           forkLineageById={forkLineageById}
-          projectGroups={mentionProjects.map((project) => ({
-            id: project.id,
-            name: project.name,
-            colorTag: project.colorTag,
-            sessions: (project.sessions ?? []).map((s) => ({ id: s.id, title: s.title })),
-          }))}
+          projectGroups={projectGroups}
           activeRuns={activeRunItems}
           activeRunKey={currentRunKey}
           onSelectRun={handleSelectRun}
@@ -5972,7 +5801,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           activeView={activeView}
           onSelectView={handleSelectView}
           onOpenCustomizeCategory={handleOpenCustomizeTab}
-          dueFlashcardsCount={dueFlashcardsCount}
+          dueFlashcardsCount={dueFlashcards.queue?.totalDue ?? 0}
           onOpenDueFlashcards={() => setIsDueFlashcardsOpen(true)}
           remoteSearchResults={remoteSearchResults}
           isSearchingRemote={isSearchingRemote}
@@ -6042,7 +5871,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onClick={() => setIsSidebarOpen(true)}
           title="Open sidebar"
           aria-label="Open sidebar"
-          className="fixed top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="fixed top-1.5 md:top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         >
           <PanelLeft size={16} strokeWidth={1.75} />
         </button>
@@ -6619,7 +6448,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               )}
               <div className="relative z-10 flex w-full max-w-[72.5rem] min-w-0 -translate-y-10 flex-col items-center px-2 sm:px-6">
                 {/* Hero Heading */}
-                {isTemporaryChat ? (
+                {drawingPad ? null : isTemporaryChat ? (
                   <div className="mb-6 text-center animate-landing-hero">
                     <div className="w-12 h-12 rounded-full bg-[var(--surface-inset)] text-[var(--text-weak)] flex items-center justify-center mx-auto mb-4 shadow-xs">
                       <GhostIcon size={22} className="text-[var(--text-weak)]" />
@@ -6631,6 +6460,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       Chats in this mode won&apos;t be saved in your history, won&apos;t use
                       memories, and disappear when you leave.
                     </p>
+                  </div>
+                ) : isChatMissing ? (
+                  <div className="mb-6 text-center">
+                    <LoadFailed
+                      message="This chat couldn't be loaded."
+                      onRetry={retryLoadingConversations}
+                    />
                   </div>
                 ) : showFirstChatGreeting && firstChatGreeting ? (
                   <div className="mb-6 text-center animate-landing-hero">
@@ -6673,6 +6509,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
                 {/* Centered Input Box */}
                 <div className="relative w-full animate-landing-composer">
+                  {drawingPad && <div className="chat-composer-column">{drawingPad}</div>}
                   {seasonal.enabled && (
                     <React.Suspense fallback={null}>
                       <LazySnowDrift />
@@ -6762,7 +6599,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         isDispatchPending={Boolean(currentRun?.pendingDispatch)}
                         activePlaceholder="Add follow-up…"
                         isThinking={isThinking}
-                        isSendDisabled={isSendDisabled}
+                        isSendDisabled={isSendDisabled || isChatMissing}
                         onStopThinking={stopGeneration}
                         placeholder={
                           isTemporaryChat
@@ -6808,10 +6645,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         projects={mentionProjects}
                         artifacts={mentionArtifacts}
                       />
+                      {!localModelConfig.enabled && (
+                        <div className="chat-composer-column mt-4 empty:hidden">
+                          <ConnectFirstModel onOpenProviders={handleOpenProvidersTab} />
+                        </div>
+                      )}
                     </>
                   )}
                 </div>
               </div>
+              {composerNotices}
             </div>
           ) : (
             <>
@@ -6852,44 +6695,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onClose={() => setNotesOpen(false)}
                     />
                   )}
-                  {drawOpen && (
-                    <DrawingPadPanel
-                      state={currentDrawSheet}
-                      onStateChange={(next) =>
-                        setDrawSheets((prev) => ({ ...prev, [teachingPracticeSessionKey]: next }))
-                      }
-                      reference={currentDrawReference}
-                      onClose={() => setDrawOpen(false)}
-                    />
-                  )}
-                  {!drawOpen && isDrawingPending(currentDrawSheet) && (
-                    <button
-                      type="button"
-                      data-testid="drawing-unsent"
-                      onClick={() => setDrawOpen(true)}
-                      className="fixed bottom-28 right-6 z-[59] rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm cursor-pointer"
-                    >
-                      Draw (unsent)
-                    </button>
-                  )}
-                  {drawStatus && (
-                    <div
-                      role="status"
-                      data-testid="drawing-status"
-                      className="fixed bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
-                    >
-                      {drawStatus}
-                    </div>
-                  )}
-                  {notesStatus && (
-                    <div
-                      role="status"
-                      data-testid="notes-status"
-                      className="fixed bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
-                    >
-                      {notesStatus}
-                    </div>
-                  )}
+                  {drawingPad}
+                  {composerNotices}
                   <DiagramPreviewContext.Provider value={diagramPreviewController}>
                     <ChatMessages
                       messages={currentMessages}
@@ -6947,6 +6754,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSubmitPracticeAttempt={handleSubmitPracticeAttempt}
                       onRevealFlashcard={handleRevealFlashcard}
                       onRateFlashcard={handleRateFlashcard}
+                      flashcardDeck={flashcardDeck}
                       onSubmitCodingCode={handleSubmitCodingCode}
                       onRevealCodingSolution={handleRevealCodingSolution}
                       onCodingGraded={handleCodingGraded}
@@ -6963,6 +6771,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSelectUserBranch={handleSelectUserBranch}
                       onRevertMessage={handleRevertMessage}
                       onRetryMessage={handleRetryMessage}
+                      afterMessages={
+                        isUnanswered && (
+                          <UnansweredQuestion
+                            model={selectedModel}
+                            isKeyMissing={currentRun?.modelWithoutKey === selectedModel}
+                            onAnswer={handleAnswerLastQuestion}
+                            onOpenProviders={handleOpenProvidersTab}
+                          />
+                        )
+                      }
                       onForkFromMessage={handleForkFromMessageCallback}
                       onRefinePromptFromMiss={handleRefinePromptFromMiss}
                       retryState={currentRun?.retry ?? null}
@@ -7288,7 +7106,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             );
                           }}
                           teachingPracticeMetadata={composerModeMetadata.teachingPractice}
-                          flashcardsMetadata={composerModeMetadata.flashcards}
+                          flashcardsMetadata={
+                            composerModeMetadata.flashcards &&
+                            (flashcardDeck ?? composerModeMetadata.flashcards)
+                          }
                           codingMetadata={composerModeMetadata.coding}
                           debugMetadata={composerModeMetadata.debug}
                           teachbackMetadata={composerModeMetadata.teachback}
@@ -7500,7 +7321,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             undefined,
                             undefined,
                             undefined,
-                            undefined,
                             { roadmapId, nodeId }
                           );
                         }}
@@ -7659,8 +7479,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onCanvasPointerDown={(event) => {
                             if (diagramPreviewZoom <= 1 || event.button !== 0) return;
                             previewPanRef.current = {
-                              x: event.clientX,
-                              y: event.clientY,
+                              ...pagePoint(event),
                               left: event.currentTarget.scrollLeft,
                               top: event.currentTarget.scrollTop,
                             };
@@ -7669,8 +7488,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onCanvasPointerMove={(event) => {
                             const start = previewPanRef.current;
                             if (!start) return;
-                            event.currentTarget.scrollLeft = start.left - (event.clientX - start.x);
-                            event.currentTarget.scrollTop = start.top - (event.clientY - start.y);
+                            const { x, y } = pagePoint(event);
+                            event.currentTarget.scrollLeft = start.left - (x - start.x);
+                            event.currentTarget.scrollTop = start.top - (y - start.y);
                           }}
                           onCanvasPointerEnd={() => {
                             previewPanRef.current = null;
@@ -7799,7 +7619,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   )
                 );
                 for (const id of sideIdsToPrune) {
-                  chatRunStore.stopRun(id);
+                  if (chatRunStore.getRun(id)?.status === "streaming") void handleStopRun(id);
                 }
                 if (sideIdsToPrune.size > 0) {
                   setConversations((prev) => prev.filter((item) => !sideIdsToPrune.has(item.id)));
@@ -7904,7 +7724,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         });
                       }}
                       isThinking={sideRun?.status === "streaming"}
-                      onStopThinking={() => chatRunStore.stopRun(currentSide.id)}
+                      onStopThinking={() => void handleStopRun(currentSide.id)}
                       placeholder={
                         currentSide.isSideQuestion
                           ? "Ask a quick follow-up (read-only)..."
@@ -8174,6 +7994,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       <DueFlashcardsModal
         isOpen={isDueFlashcardsOpen}
         userId={currentUserId}
+        due={dueFlashcards}
         onClose={() => setIsDueFlashcardsOpen(false)}
         onOpenSourcePage={
           activeLinkedDocument && !isTemporaryChat

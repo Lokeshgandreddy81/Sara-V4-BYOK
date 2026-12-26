@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronUp, Copy, MessageSquarePlus, WrapText } from "lucide-react";
 import {
   CONNECTOR_CARD_LANGUAGE,
@@ -16,7 +16,13 @@ import { IntelligentUiDispatcher, DiagramRenderingState } from "./intelligent-ui
 const LazyMermaidRenderer = React.lazy(() =>
   import("./intelligent-ui/MermaidRenderer").then((m) => ({ default: m.MermaidRenderer }))
 );
-import { parseMixedMarkdownList, type MarkdownListItem } from "./markdownList";
+import { withoutBareMarker } from "./streamingMarkdown";
+import {
+  BULLET_ITEM,
+  NUMBERED_ITEM,
+  parseMixedMarkdownList,
+  type MarkdownListItem,
+} from "./markdownList";
 import { InlineMarkdown } from "./inlineMarkdown";
 import { renderKatex } from "./katexRender";
 import { tableNeedsBreakout } from "./tableWidth";
@@ -25,6 +31,10 @@ import type { InteractiveUiMessageScope } from "./intelligent-ui/interactiveUiSt
 import { SpeechPlaybackControl } from "./SpeechPlaybackControl";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
 import { usePacedText } from "./pacedText";
+import { arrangeAnswer } from "./answerTimeline";
+import { UserNote } from "./UserNote";
+import { WorkBlock } from "./WorkBlock";
+import type { LiveChatActivity } from "./thinkingProgress";
 import { RichCodeFence, renderableRichLanguage } from "./rich-code-blocks";
 import {
   collectMarkdownSectionHeadings,
@@ -58,24 +68,57 @@ interface AssistantResponseProps {
   }) => void;
   interactiveUiStateScope?: InteractiveUiMessageScope;
   showSpeechPlayback?: boolean;
+  /** False for an answer that failed or was stopped, which is announced elsewhere. */
+  isComplete?: boolean;
+  /** Thinking and tool use, shown where they happened in the text. */
+  activities?: readonly LiveChatActivity[] | undefined;
+  /** Messages sent to the running answer that Sara has not read yet. */
+  waitingNotes?: readonly { id: string; text: string }[] | undefined;
+  /** Said while no step is under way, such as "Planning the lesson". */
+  workLabel?: string | undefined;
+  runStartedAt?: number | undefined;
+}
+
+const NO_ACTIVITIES: readonly LiveChatActivity[] = [];
+const NO_NOTES: readonly { id: string; text: string }[] = [];
+
+function countLines(text: string): number {
+  return text.split("\n").length - 1;
 }
 
 export const AssistantResponse = React.memo(function AssistantResponse({
   content,
   isStreaming,
   isLatestResponse = false,
+  isComplete = true,
   repairStatus = null,
   onSelectSuggestion,
   onSaveRecommendationAsTask,
   onAnnotateCodeLines,
   interactiveUiStateScope,
   showSpeechPlayback = true,
+  activities = NO_ACTIVITIES,
+  waitingNotes = NO_NOTES,
+  workLabel,
+  runStartedAt,
 }: AssistantResponseProps) {
   const [isSettling, setIsSettling] = useState(false);
   const [streamAnnouncement, setStreamAnnouncement] = useState("");
   const previousStreamState = useRef({ isLatestResponse: false, isStreaming: false });
   const hasContent = Boolean(content.trim());
-  const pacedContent = usePacedText(content, isStreaming);
+  const { text: pacedContent, isRevealing } = usePacedText(content, isStreaming);
+  const parts = useMemo(
+    () => arrangeAnswer(content, activities, pacedContent.length),
+    [content, activities, pacedContent.length]
+  );
+  const lastPart = parts.at(-1);
+  // A note that was read waits here too, until the words before it are on screen.
+  const notesBelow = [
+    ...activities
+      .filter((activity) => activity.kind === "note")
+      .slice(parts.filter((part) => part.type === "note").length),
+    ...waitingNotes,
+  ];
 
   useEffect(() => {
     if (!isLatestResponse || isStreaming || !hasContent) {
@@ -93,21 +136,17 @@ export const AssistantResponse = React.memo(function AssistantResponse({
     const becameLatestAndStreaming =
       isLatestResponse && isStreaming && (!previous.isLatestResponse || !previous.isStreaming);
     const finishedStreaming =
-      isLatestResponse &&
-      hasContent &&
-      previous.isLatestResponse &&
-      previous.isStreaming &&
-      !isStreaming;
+      isLatestResponse && previous.isLatestResponse && previous.isStreaming && !isStreaming;
 
     if (becameLatestAndStreaming) {
       setStreamAnnouncement("Sara is responding.");
     } else if (finishedStreaming) {
-      setStreamAnnouncement("Sara's response is complete.");
+      setStreamAnnouncement(isComplete ? "Sara's response is complete." : "");
     } else if (!isLatestResponse) {
       setStreamAnnouncement("");
     }
     previousStreamState.current = { isLatestResponse, isStreaming };
-  }, [hasContent, isLatestResponse, isStreaming]);
+  }, [isComplete, isLatestResponse, isStreaming]);
 
   const responseState = isLatestResponse
     ? isStreaming
@@ -126,22 +165,62 @@ export const AssistantResponse = React.memo(function AssistantResponse({
         {streamAnnouncement}
       </span>
       <div className="assistant-response-content" aria-busy={isStreaming}>
-        <MarkdownBlocks
-          content={pacedContent}
-          isStreaming={isStreaming}
-          repairStatus={repairStatus}
-          onSelectSuggestion={onSelectSuggestion}
-          onSaveRecommendationAsTask={onSaveRecommendationAsTask}
-          onAnnotateCodeLines={onAnnotateCodeLines}
-          interactiveUiStateScope={interactiveUiStateScope}
-        />
+        {parts.map((part) =>
+          part.type === "work" ? (
+            <WorkBlock
+              key={part.key}
+              activities={part.activities}
+              isActive={isStreaming && part === lastPart}
+              isFirst={part.at === 0}
+              statusLabel={workLabel}
+              runStartedAt={runStartedAt}
+            />
+          ) : part.type === "note" ? (
+            <UserNote key={part.key} text={part.text} />
+          ) : (
+            <div key={part.key} className="assistant-answer-passage">
+              <MarkdownBlocks
+                content={pacedContent.slice(part.start, part.end)}
+                firstLine={part.start === 0 ? 0 : countLines(content.slice(0, part.start))}
+                isStreaming={isRevealing && part === lastPart}
+                repairStatus={repairStatus}
+                onSelectSuggestion={onSelectSuggestion}
+                onSaveRecommendationAsTask={onSaveRecommendationAsTask}
+                onAnnotateCodeLines={onAnnotateCodeLines}
+                interactiveUiStateScope={interactiveUiStateScope}
+              />
+            </div>
+          )
+        )}
+        {/* The same place and key as the next stretch of work, which takes over from it. */}
+        {(!lastPart || lastPart.type === "note") && isStreaming && workLabel !== undefined && (
+          <WorkBlock
+            key={`work-${parts.filter((part) => part.type !== "text").length}`}
+            activities={NO_ACTIVITIES}
+            isActive
+            isFirst={!lastPart}
+            statusLabel={workLabel}
+            runStartedAt={runStartedAt}
+          />
+        )}
+        {notesBelow.map((note) => (
+          <UserNote key={note.id} text={note.text ?? ""} isWaiting />
+        ))}
       </div>
-      {showSpeechPlayback && !isStreaming && (
+      {showSpeechPlayback && !isRevealing && (
         <SpeechPlaybackControl content={content} isStreaming={false} />
       )}
     </div>
   );
 });
+
+/** Whether a table is arriving of which only the header, or part of the line below it, is there. */
+function isTableHeaderArriving(lines: readonly string[], index: number): boolean {
+  return (
+    /^\s*\|/.test(lines[index] ?? "") &&
+    lines.slice(index + 1).every((line) => /^[|:\-\s]*$/.test(line))
+  );
+}
 
 interface RenderMarkdownLinesParams {
   lines: string[];
@@ -161,7 +240,7 @@ interface RenderMarkdownLinesParams {
 }
 
 function renderMarkdownLines({
-  lines,
+  lines: allLines,
   lineOffset,
   initialPrecedingParagraph,
   isStreaming,
@@ -173,6 +252,7 @@ function renderMarkdownLines({
   onAnnotateCodeLines,
   interactiveUiStateScope,
 }: RenderMarkdownLinesParams): React.ReactNode[] {
+  const lines = isStreaming && isMessageTail ? withoutBareMarker(allLines) : allLines;
   const allBlocks: React.ReactNode[] = [];
   let precedingParagraph = initialPrecedingParagraph;
   let index = 0;
@@ -274,11 +354,12 @@ function renderMarkdownLines({
       continue;
     }
 
-    if (!isOpenStreamingLine && isTableStart(lines, index)) {
+    const isTable = !isOpenStreamingLine && isTableStart(lines, index);
+    if (isTable || (isStreaming && isMessageTail && isTableHeaderArriving(lines, index))) {
       const startIndex = lineOffset + index;
       const tableRows = [parseTableRow(line)];
-      const alignments = parseTableAlignments(lines[index + 1] ?? "");
-      index += 2;
+      const alignments = isTable ? parseTableAlignments(lines[index + 1] ?? "") : [];
+      index = Math.min(index + 2, lines.length);
       while (index < lines.length && lines[index]?.includes("|")) {
         tableRows.push(parseTableRow(lines[index] ?? ""));
         index += 1;
@@ -349,7 +430,7 @@ function renderMarkdownLines({
                           streamingCaret={
                             hasOpenStreamingTableRow &&
                             rowIndex === body.length - 1 &&
-                            cellIndex === (header?.length ?? 0) - 1
+                            cellIndex === row.length - 1
                           }
                         />
                       </td>
@@ -366,9 +447,7 @@ function renderMarkdownLines({
                   <InlineMarkdown
                     text={row[0] || `Row ${rowIndex + 1}`}
                     streamingCaret={
-                      hasOpenStreamingTableRow &&
-                      rowIndex === body.length - 1 &&
-                      header?.length === 1
+                      hasOpenStreamingTableRow && rowIndex === body.length - 1 && row.length === 1
                     }
                   />
                 </h3>
@@ -382,7 +461,7 @@ function renderMarkdownLines({
                           streamingCaret={
                             hasOpenStreamingTableRow &&
                             rowIndex === body.length - 1 &&
-                            cellIndex === (header?.length ?? 0) - 2
+                            cellIndex === row.length - 2
                           }
                         />
                       </dd>
@@ -478,14 +557,14 @@ function renderMarkdownLines({
       continue;
     }
 
-    if (/^\s*[-*+]\s+/.test(line)) {
+    if (BULLET_ITEM.test(line)) {
       const startIndex = lineOffset + index;
       precedingParagraph = "";
       type UnorderedListItem = { text: string; indent: number; children: UnorderedListItem[] };
       const items: UnorderedListItem[] = [];
       const stack: UnorderedListItem[] = [];
       while (index < lines.length) {
-        const match = /^(\s*)[-*+]\s+(.+)$/.exec(lines[index] ?? "");
+        const match = BULLET_ITEM.exec(lines[index] ?? "");
         if (!match) break;
         const item: UnorderedListItem = {
           text: match[2] ?? "",
@@ -508,7 +587,7 @@ function renderMarkdownLines({
           const isLastItem = isTrailingBranch && itemIndex === listItems.length - 1;
           return (
             <li key={`${item.indent}-${itemIndex}`}>
-              <InlineMarkdown
+              <ListItemText
                 text={item.text}
                 streamingCaret={
                   hasOpenStreamingListItem && isLastItem && item.children.length === 0
@@ -523,14 +602,14 @@ function renderMarkdownLines({
       continue;
     }
 
-    if (/^\s*\d+[.)]\s+/.test(line)) {
+    if (NUMBERED_ITEM.test(line)) {
       const startIndex = lineOffset + index;
       precedingParagraph = "";
       const firstOrderedIndent = line.match(/^\s*/)?.[0].length ?? 0;
       const orderedLines: string[] = [];
       for (
         let cursor = index;
-        cursor < lines.length && /^\s*\d+[.)]\s+/.test(lines[cursor] ?? "");
+        cursor < lines.length && NUMBERED_ITEM.test(lines[cursor] ?? "");
         cursor += 1
       ) {
         orderedLines.push(lines[cursor] ?? "");
@@ -548,7 +627,7 @@ function renderMarkdownLines({
         const roots: OrderedListItem[] = [];
         const stack: OrderedListItem[] = [];
         while (index < lines.length) {
-          const match = /^(\s*)(\d+)[.)]\s+(.+)$/.exec(lines[index] ?? "");
+          const match = NUMBERED_ITEM.exec(lines[index] ?? "");
           if (!match) break;
           const item: OrderedListItem = {
             text: match[3] ?? "",
@@ -572,7 +651,7 @@ function renderMarkdownLines({
             const isLastItem = isTrailingBranch && itemIndex === listItems.length - 1;
             return (
               <li key={`${item.indent}-${itemIndex}`} value={item.ordinal}>
-                <InlineMarkdown
+                <ListItemText
                   text={item.text}
                   streamingCaret={
                     hasOpenStreamingListItem && isLastItem && item.children.length === 0
@@ -595,11 +674,11 @@ function renderMarkdownLines({
       }
       const items: { text: string; detail?: string; ordinal: number }[] = [];
       while (index < lines.length) {
-        const itemMatch = /^\s*(\d+)[.)]\s+(.+)$/.exec(lines[index] ?? "");
+        const itemMatch = NUMBERED_ITEM.exec(lines[index] ?? "");
         if (!itemMatch) break;
         const item: { text: string; detail?: string; ordinal: number } = {
-          text: itemMatch[2] ?? "",
-          ordinal: Number(itemMatch[1]) || 1,
+          text: itemMatch[3] ?? "",
+          ordinal: Number(itemMatch[2]) || 1,
         };
         items.push(item);
         index += 1;
@@ -624,7 +703,7 @@ function renderMarkdownLines({
         <ol key={`ordered-${startIndex}`} start={firstOrdinal}>
           {items.map((item, itemIndex) => (
             <li key={itemIndex} value={ordinalsRepeat ? firstOrdinal + itemIndex : item.ordinal}>
-              <InlineMarkdown
+              <ListItemText
                 text={item.text}
                 streamingCaret={
                   hasOpenStreamingListItem && !item.detail && itemIndex === items.length - 1
@@ -736,6 +815,7 @@ const CompletedMarkdownBlockChunk = React.memo(function CompletedMarkdownBlockCh
 
 const MarkdownBlocks = React.memo(function MarkdownBlocks({
   content,
+  firstLine,
   isStreaming,
   repairStatus = null,
   onSelectSuggestion,
@@ -744,6 +824,8 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
   interactiveUiStateScope,
 }: {
   content: string;
+  /** Line of the whole answer that `content` starts at. Saved interactive state is found by it. */
+  firstLine: number;
   isStreaming: boolean;
   repairStatus?: string | null;
   onSelectSuggestion?: (prompt: string) => void;
@@ -779,13 +861,19 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
   const sectionIds = new Map(
     sectionHeadings.map((heading) => [
       heading.line,
-      `assistant-section-${navigationId}-${heading.line}`,
+      `assistant-section-${navigationId}-${firstLine + heading.line}`,
     ])
   );
-  const tailText =
-    partition.tailStartIndex < lines.length
-      ? lines.slice(partition.tailStartIndex).join("\n")
-      : null;
+  const blocks = partition.completedBlocks.map((block) => ({ ...block, isMessageTail: false }));
+  if (partition.tailStartIndex < lines.length) {
+    blocks.push({
+      startIndex: partition.tailStartIndex,
+      endIndex: lines.length,
+      chunkText: lines.slice(partition.tailStartIndex).join("\n"),
+      precedingParagraph: partition.tailPrecedingParagraph,
+      isMessageTail: true,
+    });
+  }
 
   return (
     <>
@@ -826,14 +914,15 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
           </nav>
         </details>
       )}
-      {partition.completedBlocks.map((block) => (
+      {/* One list: a block that completes keeps its key, so React keeps its DOM and state. */}
+      {blocks.map((block) => (
         <CompletedMarkdownBlockChunk
           key={`chunk-${block.startIndex}`}
           chunkText={block.chunkText}
-          startIndex={block.startIndex}
+          startIndex={firstLine + block.startIndex}
           precedingParagraph={block.precedingParagraph}
-          isStreaming={false}
-          isMessageTail={false}
+          isStreaming={isStreaming && block.isMessageTail}
+          isMessageTail={block.isMessageTail}
           navigationId={navigationId}
           repairStatus={repairStatus}
           onSelectSuggestion={onSelectSuggestion}
@@ -842,22 +931,6 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
           interactiveUiStateScope={interactiveUiStateScope}
         />
       ))}
-      {tailText !== null ? (
-        <CompletedMarkdownBlockChunk
-          key={`chunk-${partition.tailStartIndex}`}
-          chunkText={tailText}
-          startIndex={partition.tailStartIndex}
-          precedingParagraph={partition.tailPrecedingParagraph}
-          isStreaming={isStreaming}
-          isMessageTail={true}
-          navigationId={navigationId}
-          repairStatus={repairStatus}
-          onSelectSuggestion={onSelectSuggestion}
-          onSaveRecommendationAsTask={onSaveRecommendationAsTask}
-          onAnnotateCodeLines={onAnnotateCodeLines}
-          interactiveUiStateScope={interactiveUiStateScope}
-        />
-      ) : null}
     </>
   );
 });
@@ -1361,6 +1434,73 @@ const codeLanguageAliases: Record<string, string> = {
   golang: "go",
 };
 
+/**
+ * One line of code. Memoized, so a growing block renders its last line and not all of them. A line
+ * given as text colors itself; constructs spanning lines get their color once the block is whole.
+ */
+const CodeLine = React.memo(function CodeLine({
+  lineNumber,
+  line,
+  grammar,
+  hasCaret,
+  isSelected,
+  referenceKind,
+  onSelect,
+}: {
+  lineNumber: number;
+  line: string | React.ReactNode[];
+  grammar?: Prism.Grammar | undefined;
+  hasCaret: boolean;
+  isSelected: boolean;
+  referenceKind?: CodeLineReference["kind"] | undefined;
+  onSelect?: ((lineNumber: number, shiftKey: boolean) => void) | undefined;
+}) {
+  const content = useMemo(
+    () =>
+      typeof line === "string" && grammar
+        ? renderCodeLines(Prism.tokenize(line, grammar))[0]
+        : line,
+    [grammar, line]
+  );
+  return (
+    <span
+      className={`assistant-code-line ${
+        isSelected
+          ? "assistant-code-line-selected"
+          : referenceKind
+            ? `assistant-code-line-${referenceKind}`
+            : ""
+      }`}
+    >
+      {onSelect ? (
+        <button
+          type="button"
+          onClick={(event) => onSelect(lineNumber, event.shiftKey)}
+          className="assistant-code-line-number assistant-code-line-number-btn"
+          title="Click to comment on line (Shift+Click for range)"
+          aria-label={`Select line ${lineNumber} to comment`}
+          aria-pressed={isSelected}
+        >
+          {lineNumber}
+        </button>
+      ) : (
+        <span className="assistant-code-line-number" aria-hidden="true">
+          {lineNumber}
+        </span>
+      )}
+      <span className="assistant-code-line-content">
+        {content?.length ? content : "\u00a0"}
+        {hasCaret && <span className="assistant-streaming-caret" aria-hidden="true" />}
+        {referenceKind && (
+          <span className="sr-only">
+            {referenceKind === "issue" ? "Referenced issue line" : "Referenced line"}
+          </span>
+        )}
+      </span>
+    </span>
+  );
+});
+
 const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
   language,
   code,
@@ -1400,16 +1540,16 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
   const canCollapse = !isStreaming && lineCount > 18;
   const isCollapsed = canCollapse && !isExpanded;
   const visibleCode = isCollapsed ? codeLines.slice(0, 18).join("\n") : code;
-  const renderedCodeLines = useMemo(() => {
-    const grammar = isCodeComplete
-      ? (Prism.languages[prismLanguage] as Prism.Grammar | undefined)
-      : undefined;
-    const tokens = grammar ? Prism.tokenize(visibleCode, grammar) : [visibleCode];
-    return renderCodeLines(tokens);
-  }, [isCodeComplete, prismLanguage, visibleCode]);
+  const grammar = Prism.languages[prismLanguage] as Prism.Grammar | undefined;
+  const renderedCodeLines = useMemo<Array<string | React.ReactNode[]>>(
+    () =>
+      isCodeComplete
+        ? renderCodeLines(grammar ? Prism.tokenize(visibleCode, grammar) : [visibleCode])
+        : visibleCode.split("\n"),
+    [grammar, isCodeComplete, visibleCode]
+  );
 
-  const handleSelectLine = (lineNumber: number, shiftKey: boolean) => {
-    if (isStreaming || !onAnnotateCodeLines) return;
+  const handleSelectLine = useCallback((lineNumber: number, shiftKey: boolean) => {
     setSelectedLines((prev) => {
       if (shiftKey && prev) {
         return {
@@ -1423,7 +1563,7 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
       }
       return { anchor: lineNumber, start: lineNumber, end: lineNumber };
     });
-  };
+  }, []);
 
   const commitLineAnnotation = () => {
     if (!selectedLines || !onAnnotateCodeLines) return;
@@ -1528,46 +1668,16 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
               selectedLines && lineNumber >= selectedLines.start && lineNumber <= selectedLines.end
             );
             return (
-              <span
+              <CodeLine
                 key={lineNumber}
-                className={`assistant-code-line ${
-                  isSelected
-                    ? "assistant-code-line-selected"
-                    : isReferenced
-                      ? `assistant-code-line-${lineReference?.kind}`
-                      : ""
-                }`}
-              >
-                {onAnnotateCodeLines && !isStreaming ? (
-                  <button
-                    type="button"
-                    onClick={(event) => handleSelectLine(lineNumber, event.shiftKey)}
-                    className="assistant-code-line-number assistant-code-line-number-btn"
-                    title="Click to comment on line (Shift+Click for range)"
-                    aria-label={`Select line ${lineNumber} to comment`}
-                    aria-pressed={isSelected}
-                  >
-                    {lineNumber}
-                  </button>
-                ) : (
-                  <span className="assistant-code-line-number" aria-hidden="true">
-                    {lineNumber}
-                  </span>
-                )}
-                <span className="assistant-code-line-content">
-                  {line.length ? line : "\u00a0"}
-                  {isStreaming && index === renderedCodeLines.length - 1 && (
-                    <span className="assistant-streaming-caret" aria-hidden="true" />
-                  )}
-                  {isReferenced && (
-                    <span className="sr-only">
-                      {lineReference?.kind === "issue"
-                        ? "Referenced issue line"
-                        : "Referenced line"}
-                    </span>
-                  )}
-                </span>
-              </span>
+                lineNumber={lineNumber}
+                line={line}
+                grammar={grammar}
+                hasCaret={isStreaming && index === renderedCodeLines.length - 1}
+                isSelected={isSelected}
+                referenceKind={isReferenced ? lineReference?.kind : undefined}
+                onSelect={onAnnotateCodeLines && !isStreaming ? handleSelectLine : undefined}
+              />
             );
           })}
         </code>
@@ -1665,6 +1775,25 @@ async function writeTextToClipboard(text: string) {
   if (!copied) throw new Error("Clipboard copy was unavailable");
 }
 
+/** A list item's text, with `[ ]` or `[x]` in front drawn as the checkbox it stands for. */
+function ListItemText({ text, streamingCaret }: { text: string; streamingCaret: boolean }) {
+  const task = /^\[([ xX])\]\s+(.*)$/s.exec(text);
+  if (!task) return <InlineMarkdown text={text} streamingCaret={streamingCaret} />;
+  return (
+    <>
+      <input
+        type="checkbox"
+        checked={task[1] !== " "}
+        readOnly
+        disabled
+        aria-label={task[1] === " " ? "To do" : "Done"}
+        className="mr-2 align-[-2px]"
+      />
+      <InlineMarkdown text={task[2] ?? ""} streamingCaret={streamingCaret} />
+    </>
+  );
+}
+
 function renderMixedMarkdownLists(
   items: MarkdownListItem[],
   hasOpenStreamingListItem: boolean
@@ -1692,7 +1821,7 @@ function renderMixedMarkdownLists(
             ordered ? (repeatsInitialOrdinal ? firstOrdinal + itemIndex : item.ordinal) : undefined
           }
         >
-          <InlineMarkdown
+          <ListItemText
             text={item.text}
             streamingCaret={hasOpenStreamingListItem && item === lastLeaf}
           />

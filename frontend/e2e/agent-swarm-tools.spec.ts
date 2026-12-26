@@ -327,9 +327,11 @@ test("real ChatWindow keeps the split composer in Sara's column and resizes the 
   const split = page.locator(".chat-preview-split");
   const resizer = page.getByRole("separator", { name: "Resize subagent preview" });
   await expect(pane).toBeVisible();
+  // Sara is zoomed to 85% on desktop: the pointer moves in screen pixels, widths are set before zoom.
   const geometry = await split.evaluate((element) => {
     const rect = element.getBoundingClientRect();
-    return { left: rect.left, right: rect.right, width: rect.width };
+    const zoom = Number(document.documentElement.style.zoom);
+    return { right: rect.right, width: rect.width / zoom, zoom };
   });
   const expectedMax = Math.min(
     900,
@@ -381,7 +383,8 @@ test("real ChatWindow keeps the split composer in Sara's column and resizes the 
     await page.keyboard.press("ArrowLeft");
   }
   await expect(resizer).toHaveAttribute("aria-valuenow", String(expectedMax));
-  await expect(pane).toHaveCSS("width", `${expectedMax}px`);
+  const paneLeft = () => pane.evaluate((element) => element.getBoundingClientRect().left);
+  await expect.poll(paneLeft).toBeCloseTo(geometry.right - expectedMax * geometry.zoom, 0);
 
   const resizerBox = await resizer.boundingBox();
   if (!resizerBox) throw new Error("Resize handle has no layout box");
@@ -390,8 +393,10 @@ test("real ChatWindow keeps the split composer in Sara's column and resizes the 
   await page.mouse.down();
   await page.mouse.move(dragTargetX, resizerBox.y + resizerBox.height / 2, { steps: 4 });
   await page.mouse.up();
-  const draggedWidth = Math.round(geometry.right - dragTargetX);
+  const draggedWidth = Math.round((geometry.right - dragTargetX) / geometry.zoom);
   await expect(resizer).toHaveAttribute("aria-valuenow", String(draggedWidth));
+  const distanceToPointer = async () => Math.abs((await paneLeft()) - dragTargetX);
+  await expect.poll(distanceToPointer, { message: "the edge follows the pointer" }).toBeLessThan(1);
 
   const timer = pane.getByTestId("agent-thinking-timer");
   await expect(timer).toHaveText(/\d+s|\d+m \d{2}s|\d+h \d{2}m/);

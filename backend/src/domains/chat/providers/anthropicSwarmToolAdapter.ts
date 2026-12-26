@@ -7,19 +7,24 @@ import {
   fetchProvider,
   normalizeAnthropicMediaType,
   resolveProviderCredentials,
+  resolveToolTurnEffort,
   type LlmGenerateParams,
 } from "./llm.service.js";
+import { ProviderHttpError } from "./providerErrors.js";
+import { claudeThinksByDefault, fetchWithVisibleThinking } from "./visibleThinking.js";
 import {
   abortedToolTurnResult,
-  consumeSseFrames,
+  consumeSseTurn,
   executeStreamingToolRequest,
   finalizeOrRecoverEmptySseTurn,
   isPlainRecord,
   normalizeSwarmUsage,
   parseSseJsonPayload,
-  parseSwarmToolArguments,
   readImageBlock,
+  resolveSseTurnOutcome,
   swarmUsageEquals,
+  type SseFrame,
+  type SseFrameSignal,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
   type SwarmToolTurnMessage,
@@ -27,6 +32,7 @@ import {
   type SwarmToolTurnResult,
   type SwarmToolTurnUsage,
 } from "../application/swarmToolTurnAdapter.js";
+import { parseSwarmToolArguments } from "../application/toolCallRepair.js";
 
 type AnthropicJsonResponse = {
   content?: Array<{
@@ -137,19 +143,18 @@ function parseAnthropicJsonResponse(data: AnthropicJsonResponse): SwarmToolTurnR
     undefined,
     data.usage?.cache_read_input_tokens
   );
-  const stopReason =
-    data.stop_reason === "tool_use" || data.stop_reason === "max_tokens"
-      ? data.stop_reason
-      : "end_turn";
-
   return {
-    text: blocks
-      .filter((block) => block.type === "text" && typeof block.text === "string")
-      .map((block) => block.text!)
-      .join("\n"),
-    toolCalls,
-    stopReason,
+    ...resolveSseTurnOutcome({
+      text: blocks
+        .filter((block) => block.type === "text" && typeof block.text === "string")
+        .map((block) => block.text!)
+        .join("\n"),
+      toolCalls,
+      interrupted: false,
+      reachedOutputLimit: data.stop_reason === "max_tokens",
+    }),
     usage,
+    ...(data.stop_reason === "refusal" ? { emptyReason: "FINISH_REASON:REFUSAL" } : {}),
   };
 }
 
@@ -162,6 +167,7 @@ export function createAnthropicSwarmToolTurnAdapter(
     | "injectedApiKey"
     | "injectedBaseUrl"
     | "allowLocalHttpForTests"
+    | "effort"
   >
 ): SwarmToolTurnAdapter | null {
   const modelMeta = getModelMeta(resolveLiveModelId(llmParams.modelId));
@@ -186,10 +192,11 @@ export function createAnthropicSwarmToolTurnAdapter(
     llmParams.allowLocalHttpForTests
   );
   if (credentials.provider !== "anthropic") return null;
+  const effort = resolveToolTurnEffort(llmParams, "anthropic", credentials.upstreamModelId);
   const modelMaxTokens =
     getModelMeta(resolveLiveModelId(llmParams.modelId)).maxOutputTokens ?? 8192;
 
-  const buildRequest = (params: SwarmToolTurnParams, stream: boolean) => {
+  const buildRequest = (params: SwarmToolTurnParams, stream: boolean, showThinking = false) => {
     const planned = planAnthropicCacheBreakpoints({
       system: params.systemPrompt,
       messages: toAnthropicMessages(params.messages),
@@ -215,6 +222,11 @@ export function createAnthropicSwarmToolTurnAdapter(
           system: planned.system,
           messages: planned.messages,
           tools: planned.tools ?? [],
+          ...(params.toolChoice && params.tools.length
+            ? { tool_choice: { type: params.toolChoice } }
+            : {}),
+          ...(effort ? { output_config: { effort } } : {}),
+          ...(showThinking ? { thinking: { type: "adaptive", display: "summarized" } } : {}),
           ...(stream ? { stream: true } : {}),
         }),
       } satisfies RequestInit,
@@ -223,10 +235,7 @@ export function createAnthropicSwarmToolTurnAdapter(
 
   const assertOkResponse = async (response: Response) => {
     if (!response.ok) {
-      const body = await response.text().catch(() => "");
-      throw new Error(
-        `Anthropic API error (${response.status}): ${redactSecretsString(body || response.statusText)}`
-      );
+      throw new ProviderHttpError("Anthropic", response, await response.text().catch(() => ""));
     }
   };
 
@@ -245,11 +254,19 @@ export function createAnthropicSwarmToolTurnAdapter(
     },
 
     async streamToolTurn(params, onEvent) {
-      const { url, init } = buildRequest(params, true);
       return executeStreamingToolRequest<AnthropicJsonResponse>({
         signal: params.signal,
         onEvent,
-        fetchResponse: () => fetchProvider(url, init, llmParams.allowLocalHttpForTests === true),
+        fetchResponse: () =>
+          fetchWithVisibleThinking({
+            apiKey: credentials.apiKey,
+            modelId: credentials.upstreamModelId,
+            available: claudeThinksByDefault(credentials.upstreamModelId),
+            send: (showThinking) => {
+              const { url, init } = buildRequest(params, true, showThinking);
+              return fetchProvider(url, init, llmParams.allowLocalHttpForTests === true);
+            },
+          }),
         assertOk: assertOkResponse,
         parseJsonFallback: parseAnthropicJsonResponse,
         consumeSse: async (response) => {
@@ -261,6 +278,23 @@ export function createAnthropicSwarmToolTurnAdapter(
           let outputTokens: number | undefined;
           let cachedTokens: number | undefined;
           let lastUsage: SwarmToolTurnUsage | null = null;
+          let hasThought = false;
+          let breakBeforeText = false;
+          let breakBeforeThought = false;
+
+          // Claude can go back to thinking between two passages; each then stands on its own.
+          const appendText = (delta: string) => {
+            const separator = breakBeforeText ? "\n\n" : "";
+            breakBeforeText = false;
+            text += separator + delta;
+            onEvent({ type: "text_delta", delta: separator + delta });
+          };
+          const appendThought = (delta: string) => {
+            const separator = breakBeforeThought ? "\n\n" : "";
+            breakBeforeThought = false;
+            hasThought = true;
+            onEvent({ type: "reasoning_delta", delta: separator + delta });
+          };
 
           const updateUsage = (sourceUsage: unknown) => {
             if (!isPlainRecord(sourceUsage)) return;
@@ -309,8 +343,9 @@ export function createAnthropicSwarmToolTurnAdapter(
             onEvent({ type: "tool_call_ready", toolCall });
           };
 
-          const { aborted } = await consumeSseFrames(response, params.signal, (frame) => {
-            if (!frame.data || frame.data === "[DONE]") return;
+          const onFrame = (frame: SseFrame): SseFrameSignal | void => {
+            if (!frame.data) return;
+            if (frame.data === "[DONE]") return "end";
             const { payload, error } = parseSseJsonPayload(frame.data, frame.event);
             if (error) {
               const prefix = error.status !== undefined ? ` (${error.status})` : "";
@@ -337,13 +372,14 @@ export function createAnthropicSwarmToolTurnAdapter(
               if (block["type"] === "text") {
                 activeBlocks.set(index, { type: "text" });
                 if (typeof block["text"] === "string" && block["text"].length > 0) {
-                  text += block["text"];
-                  onEvent({ type: "text_delta", delta: block["text"] });
+                  appendText(block["text"]);
                 }
               } else if (block["type"] === "thinking") {
                 activeBlocks.set(index, { type: "thinking" });
+                breakBeforeText = text.length > 0;
+                breakBeforeThought = hasThought;
                 if (typeof block["thinking"] === "string" && block["thinking"].length > 0) {
-                  onEvent({ type: "reasoning_delta", delta: block["thinking"] });
+                  appendThought(block["thinking"]);
                 }
               } else if (
                 block["type"] === "tool_use" &&
@@ -360,7 +396,7 @@ export function createAnthropicSwarmToolTurnAdapter(
                 });
                 onEvent({ type: "tool_call_start", id: block["id"], name: block["name"] });
               }
-              return;
+              return "output";
             }
 
             if (eventType === "content_block_delta") {
@@ -372,14 +408,13 @@ export function createAnthropicSwarmToolTurnAdapter(
                 typeof delta["text"] === "string" &&
                 delta["text"].length > 0
               ) {
-                text += delta["text"];
-                onEvent({ type: "text_delta", delta: delta["text"] });
+                appendText(delta["text"]);
               } else if (
                 delta["type"] === "thinking_delta" &&
                 typeof delta["thinking"] === "string" &&
                 delta["thinking"].length > 0
               ) {
-                onEvent({ type: "reasoning_delta", delta: delta["thinking"] });
+                appendThought(delta["thinking"]);
               } else if (
                 delta["type"] === "input_json_delta" &&
                 typeof delta["partial_json"] === "string"
@@ -389,7 +424,7 @@ export function createAnthropicSwarmToolTurnAdapter(
                   active.partialJson += delta["partial_json"];
                 }
               }
-              return;
+              return "output";
             }
 
             if (eventType === "content_block_stop") {
@@ -401,11 +436,19 @@ export function createAnthropicSwarmToolTurnAdapter(
 
             if (eventType === "message_delta") {
               const delta = isPlainRecord(payload["delta"]) ? payload["delta"] : undefined;
-              if (delta && delta["stop_reason"] !== undefined) {
-                rawStopReason = delta["stop_reason"];
-              }
+              if (delta?.["stop_reason"]) rawStopReason = delta["stop_reason"];
               updateUsage(payload["usage"]);
+              return rawStopReason ? "finish" : undefined;
             }
+
+            if (eventType === "message_stop") return "end";
+          };
+
+          const { aborted, interrupted } = await consumeSseTurn({
+            response,
+            signal: params.signal,
+            onFrame,
+            hasPartialResult: () => text.trim().length > 0 || toolCalls.length > 0,
           });
 
           if (aborted || params.signal.aborted) {
@@ -414,22 +457,22 @@ export function createAnthropicSwarmToolTurnAdapter(
             return abortedResult;
           }
 
-          for (const [, block] of [...activeBlocks.entries()].sort((a, b) => a[0] - b[0])) {
-            finalizeToolBlock(block);
+          // A block the stream never closed is only complete if the turn itself finished.
+          if (!interrupted) {
+            for (const [, block] of [...activeBlocks.entries()].sort((a, b) => a[0] - b[0])) {
+              finalizeToolBlock(block);
+            }
           }
 
-          const stopReason =
-            rawStopReason === "tool_use" || rawStopReason === "max_tokens"
-              ? rawStopReason
-              : toolCalls.length > 0
-                ? "tool_use"
-                : "end_turn";
-
           const result: SwarmToolTurnResult = {
-            text,
-            toolCalls,
-            stopReason,
+            ...resolveSseTurnOutcome({
+              text,
+              toolCalls,
+              interrupted,
+              reachedOutputLimit: rawStopReason === "max_tokens",
+            }),
             usage: lastUsage,
+            ...(rawStopReason === "refusal" ? { emptyReason: "FINISH_REASON:REFUSAL" } : {}),
           };
           return finalizeOrRecoverEmptySseTurn({
             parsedResult: result,

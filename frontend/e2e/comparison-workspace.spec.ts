@@ -1,24 +1,13 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { themeTokenValue } from "./themeToken";
 
-/**
- * Resolves a theme token to the computed value `property` takes inside `scope`, so
- * style assertions follow the active color theme instead of pinning literal colors.
- */
-function themeTokenValue(scope: Locator, token: `--${string}`, property: string) {
-  return scope.evaluate(
-    (element, [name, cssProperty]) => {
-      const probe = document.createElement("span");
-      probe.style.setProperty(cssProperty, `var(${name})`);
-      element.append(probe);
-      const value = getComputedStyle(probe).getPropertyValue(cssProperty);
-      probe.remove();
-      return value;
-    },
-    [token, property] as const
-  );
+/** Sara's dark theme, as for somebody whose Sara follows the system. */
+async function useDarkTheme(page: Page) {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => localStorage.setItem("sara_color_theme_system_sync_v1", "true"));
 }
 
 function runFullTraceFixture(scenario: "valid" | "near-miss" | "always-invalid" | "sourced") {
@@ -121,7 +110,8 @@ test.describe("comparison workspace integration", () => {
       clientWidth: element.clientWidth,
     }));
     expect(frameStyle.radius).toBe("12px");
-    expect(frameStyle.border).toBe("1px");
+    // A hairline: the workspace zoom makes it a fraction wider.
+    expect(Math.round(Number.parseFloat(frameStyle.border))).toBe(1);
     expect(frameStyle.scrollWidth - frameStyle.clientWidth).toBeLessThanOrEqual(1);
     await page.setViewportSize({ width: 375, height: 812 });
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -197,7 +187,7 @@ test.describe("comparison workspace integration", () => {
 
   test("workspace blends into Sara's surface with readable text at 375px", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.emulateMedia({ colorScheme: "dark" });
+    await useDarkTheme(page);
     await page.addInitScript(() => localStorage.setItem("intelligent_ui_v1", "true"));
     await page.goto("/comparison-workspace-preview.html");
 
@@ -229,19 +219,35 @@ test.describe("comparison workspace integration", () => {
       backgroundColor: getComputedStyle(element).backgroundColor,
       color: getComputedStyle(element).color,
       headerBackground: getComputedStyle(element.querySelector("thead th")!).backgroundColor,
-      winnerBackground: getComputedStyle(element.querySelector("tbody tr")!).backgroundColor,
+      optionBackground: getComputedStyle(element.querySelector("tbody th")!).backgroundColor,
+      scoreBackground: getComputedStyle(element.querySelector(".comparison-workspace-score")!)
+        .backgroundColor,
     }));
-    // The sticky header and pinned columns need an opaque fill to cover scrolled cells,
-    // so the table paints the theme's base surface rather than staying transparent.
+    // The table itself lets the page show through. The sticky header and pinned columns need
+    // an opaque fill to cover scrolled cells.
     const surfaceBase = await themeTokenValue(
       comparisonTable,
       "--surface-base",
       "background-color"
     );
-    expect(tableStyle.backgroundColor).toBe(surfaceBase);
+    expect(tableStyle.backgroundColor).toBe("rgba(0, 0, 0, 0)");
     expect(tableStyle.color).toBe(await themeTokenValue(comparisonTable, "--text-strong", "color"));
     expect(tableStyle.headerBackground).toBe(surfaceBase);
-    expect(tableStyle.winnerBackground).toBe(surfaceBase);
+    expect(tableStyle.optionBackground).toBe(surfaceBase);
+    expect(tableStyle.scoreBackground).toBe(surfaceBase);
+
+    // Every column can be reached with a swipe.
+    const tableFrame = page.getByRole("region", { name: "Options by criteria" });
+    await tableFrame.hover();
+    await page.mouse.wheel(1000, 0);
+    await expect
+      .poll(() =>
+        tableFrame.evaluate(
+          (element) => element.scrollWidth - element.clientWidth - element.scrollLeft
+        )
+      )
+      .toBeLessThanOrEqual(1);
+    await page.mouse.wheel(-1000, 0);
 
     const quietLabelColors = await Promise.all(
       (["--text-strong", "--text-weak", "--color-neutral-800"] as const).map((token) =>
@@ -427,7 +433,7 @@ test.describe("comparison workspace integration", () => {
 
   test("invalid visual shows an error and keeps surrounding answer text", async ({ page }) => {
     await page.goto("/intelligent-ui-chat-preview.html?case=invalid");
-    await expect(page.getByRole("alert", { name: "Visualization error" })).toBeVisible();
+    await expect(page.getByRole("alert", { name: "Visualization fallback" })).toBeVisible();
     await expect(page.getByText("The answer text remains visible.")).toBeVisible();
     await expect(page.getByText("This conclusion needs more data.")).toBeVisible();
   });
@@ -468,7 +474,7 @@ test.describe("comparison workspace integration", () => {
 
     const workspace = page.getByTestId("comparison-workspace");
     await expect(workspace).toBeVisible();
-    await expect(page.getByRole("alert", { name: "Visualization error" })).toHaveCount(0);
+    await expect(page.getByRole("alert", { name: "Visualization fallback" })).toHaveCount(0);
     await expect(page.getByText("Specialist research is ready.")).toBeVisible();
     await expect(
       page.getByText("Recommendation: choose the Ather Rizta for its safety features.")
@@ -511,7 +517,7 @@ test.describe("comparison workspace integration", () => {
 
     const presentation = page.getByRole("article", { name: "Scooter recommendation" });
     await expect(presentation).toBeVisible();
-    await expect(page.getByRole("alert", { name: "Visualization error" })).toHaveCount(0);
+    await expect(page.getByRole("alert", { name: "Visualization fallback" })).toHaveCount(0);
     await expect(presentation.getByText("Ather Rizta is the top choice")).toBeVisible();
     await expect(presentation.getByText("TVS iQube offers a longer warranty")).toBeVisible();
     await page.screenshot({ path: "test-results/intelligent-ui-composite-recovery.png" });
@@ -621,7 +627,6 @@ test.describe("comparison workspace integration", () => {
         borderWidth: articleStyle.borderTopWidth,
         borderColor: articleStyle.borderTopColor,
         opacity: articleStyle.opacity,
-        parentOpacity: parentStyle.opacity,
         titleFont: headingStyle.fontFamily,
         titleColor: headingStyle.color,
         calloutColor: calloutStyle.color,
@@ -632,20 +637,15 @@ test.describe("comparison workspace integration", () => {
       };
     });
     expect(visualMetrics.width).toBeLessThanOrEqual(375);
-    // Composite cards are framed by a hairline in the theme's weak border token.
-    expect(visualMetrics.borderWidth).toBe("1px");
-    expect(visualMetrics.borderColor).toBe(
-      await themeTokenValue(presentation, "--border-weak", "border-top-color")
-    );
+    // Composite cards have no frame of their own.
+    expect(visualMetrics.borderWidth).toBe("0px");
     expect(visualMetrics.titleFont.toLowerCase()).toContain("serif");
     expect(visualMetrics.titleColor).not.toBe("rgb(0, 0, 0)");
     expect(visualMetrics.calloutColor).not.toBe("rgb(0, 0, 0)");
-    // Callouts carry a faint tone tint that lets Sara's surface show through, not an opaque fill.
-    const calloutTintAlpha = Number(
-      /,\s*([\d.]+)\)$/.exec(visualMetrics.calloutBackground)?.[1] ?? Number.NaN
+    // Callouts carry the theme's tint for their tone.
+    expect(visualMetrics.calloutBackground).toBe(
+      await themeTokenValue(presentation, "--sara-blue-bg", "background-color")
     );
-    expect(calloutTintAlpha).toBeGreaterThan(0);
-    expect(calloutTintAlpha).toBeLessThanOrEqual(0.12);
     expect(visualMetrics.stepCardBackground).not.toBe("rgb(255, 255, 255)");
     expect(Math.abs(visualMetrics.stepCardLeft - visualMetrics.stepHeadingLeft)).toBeLessThan(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -698,16 +698,12 @@ test.describe("comparison workspace integration", () => {
     const metrics = await presentation.evaluate((element) => ({
       width: element.getBoundingClientRect().width,
       border: getComputedStyle(element).borderTopWidth,
-      borderColor: getComputedStyle(element).borderTopColor,
       titleFont: getComputedStyle(element.querySelector("h2")!).fontFamily,
       background: getComputedStyle(element).backgroundColor,
     }));
     expect(metrics.width).toBeLessThanOrEqual(375);
-    // Same card frame as composite presentations: a hairline in the theme's weak border token.
-    expect(metrics.border).toBe("1px");
-    expect(metrics.borderColor).toBe(
-      await themeTokenValue(presentation, "--border-weak", "border-top-color")
-    );
+    // No frame, like composite presentations.
+    expect(metrics.border).toBe("0px");
     expect(metrics.titleFont.toLowerCase()).toContain("serif");
     expect(metrics.background).toBe("rgba(0, 0, 0, 0)");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -941,7 +937,7 @@ test.describe("comparison workspace integration", () => {
     await page.mouse.wheel(0, -2000);
     await expect(jumpToLatest).toBeVisible();
     await expect.poll(() => messageLog.evaluate((element) => element.scrollTop)).toBe(0);
-    // Worst case for the bottom-centered phone jump control: Continue resting on the
+    // Worst case for the jump control in the corner of a phone: Continue resting on the
     // log's bottom edge while the reader is still scrolled away from the latest message.
     await continueButton.evaluate((button) => {
       const log = button.closest('[role="log"]')!;
@@ -949,10 +945,10 @@ test.describe("comparison workspace integration", () => {
       log.dispatchEvent(new Event("scroll"));
     });
     await expect(jumpToLatest).toBeVisible();
-    // Continue sits right of the bottom-centered control, so no part of it is covered.
+    // Continue ends left of the control, so no part of it is covered.
     const continueRect = (await continueButton.boundingBox())!;
     const jumpRect = (await jumpToLatest.boundingBox())!;
-    expect(continueRect.x).toBeGreaterThanOrEqual(jumpRect.x + jumpRect.width);
+    expect(continueRect.x + continueRect.width).toBeLessThanOrEqual(jumpRect.x);
     const tapReachesContinue = await continueButton.evaluate((button) => {
       const bounds = button.getBoundingClientRect();
       const hit = document.elementFromPoint(
@@ -973,7 +969,7 @@ test.describe("comparison workspace integration", () => {
     page,
   }) => {
     await page.goto("/intelligent-ui-chat-preview.html?case=a2ui-invalid");
-    await expect(page.getByRole("alert", { name: "Visualization error" })).toBeVisible();
+    await expect(page.getByRole("alert", { name: "Visualization fallback" })).toBeVisible();
     await expect(page.getByText("Intro remains.")).toBeVisible();
     await expect(page.getByText("Closing note remains.")).toBeVisible();
   });
@@ -1053,7 +1049,7 @@ test.describe("comparison workspace integration", () => {
     await page.goto("/intelligent-ui-chat-preview.html?case=invalid");
     await page.getByRole("button", { name: "Retry response" }).click();
     await expect(page.getByText("Retry completed with a readable answer.")).toBeVisible();
-    await expect(page.getByRole("alert", { name: "Visualization error" })).toHaveCount(0);
+    await expect(page.getByRole("alert", { name: "Visualization fallback" })).toHaveCount(0);
   });
 
   test("workspace switches back to the readable table", async ({ page }) => {
@@ -1171,41 +1167,41 @@ test.describe("comparison workspace integration", () => {
     });
 
     await page.goto("/intelligent-ui-chat-preview.html?case=composite");
-    const control = page.getByTestId("speech-playback-control");
-    await expect(control).toBeVisible();
-    const button = control.getByRole("button", { name: "Read aloud" });
-    await expect(button).toHaveAttribute("aria-pressed", "false");
-    expect(
-      await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length)
-    ).toBe(0);
-
-    await button.focus();
+    const spokenCount = () =>
+      page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length);
+    const more = page.getByRole("button", { name: "More response actions" }).last();
+    await more.focus();
     await page.keyboard.press("Enter");
-    const stopButton = control.getByRole("button", { name: "Stop reading" });
-    await expect(stopButton).toHaveAttribute("aria-pressed", "true");
-    expect(
-      await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length)
-    ).toBe(1);
+    const readAloud = page.getByRole("menuitem", { name: "Read aloud" });
+    await expect(readAloud).toBeVisible();
+    expect(await spokenCount()).toBe(0);
+
+    await readAloud.focus();
+    await page.keyboard.press("Enter");
+    const stopButton = page.getByRole("button", { name: "Stop reading" });
+    await expect(stopButton).toBeVisible();
+    expect(await spokenCount()).toBe(1);
 
     await stopButton.click();
-    await expect(control.getByRole("button", { name: "Read aloud" })).toHaveAttribute(
-      "aria-pressed",
-      "false"
-    );
+    await expect(stopButton).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       375
     );
   });
 
-  test("composite, ripple calculator, and Read aloud remain readable at 375px in dark mode", async ({
+  test("composite and ripple calculator remain readable at 375px in dark mode", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.emulateMedia({ colorScheme: "dark" });
+    await useDarkTheme(page);
 
     for (const previewCase of ["composite", "ripple"] as const) {
       await page.goto(`/intelligent-ui-chat-preview.html?case=${previewCase}`);
-      await expect(page.getByTestId("speech-playback-control")).toBeVisible();
+      const title = page.getByRole("log").getByRole("heading").first();
+      await expect(title).toBeVisible();
+      expect(await title.evaluate((element) => getComputedStyle(element).color)).toBe(
+        await themeTokenValue(title, "--text-strong", "color")
+      );
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         375
       );

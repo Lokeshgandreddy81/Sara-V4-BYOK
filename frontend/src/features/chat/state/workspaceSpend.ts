@@ -37,6 +37,9 @@ export function formatSpendBounds(bounds: WorkspaceSpendBounds | undefined): str
   parts.push(`$${bounds.maxRunCostUsd.toFixed(2)}/run (${costLabel})`);
   const tokensLabel = bounds.tokensSource === "configured" ? "Configured limit" : "Default limit";
   parts.push(`${bounds.maxRunTokens.toLocaleString()} tok/run (${tokensLabel})`);
+  if (bounds.maxUnpricedRunTokens) {
+    parts.push(`${bounds.maxUnpricedRunTokens.toLocaleString()} tok/run if the price is unknown`);
+  }
   return parts.join(" · ");
 }
 

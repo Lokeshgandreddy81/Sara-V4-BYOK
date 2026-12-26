@@ -4,6 +4,17 @@ import net from "node:net";
 import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
 import { createWorkspaceFileTools } from "./swarmWorkspaceTools.js";
 import { createDocumentTools, type ChatDocument } from "./documentTools.js";
+import { READ_ONLY_DOCUMENT_TOOL_NAMES } from "./subagentToolPolicy.js";
+import {
+  executeWebFetch,
+  executeWebSearch,
+  WEB_FETCH_TOOL_DEFINITION,
+  WEB_FETCH_TOOL_NAME,
+  WEB_SEARCH_TOOL_DEFINITION,
+  WEB_SEARCH_TOOL_NAME,
+  type WebFetchFn,
+  type WebSearchFn,
+} from "./webTools.js";
 import { fetchProvider } from "../providers/llm.service.js";
 import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
@@ -36,123 +47,108 @@ export interface BuiltinSubagentSpec {
   enableMcpTools: boolean;
   enableSubagentTools: boolean;
   defaultModelTier: "inherit" | "flash_lite" | "flash" | "pro";
-  builtinToolNames: readonly string[];
+  /** The tools of a type with one narrow job. The general types have none of their own. */
+  builtinToolNames?: readonly string[];
 }
 
+/**
+ * How a general specialist looks things up: the workspace, the attached documents and the web. A
+ * run leaves out the ones that have nothing to work on.
+ */
+export const READING_TOOL_NAMES: readonly string[] = [
+  "list_files",
+  "read_file",
+  "search_files",
+  ...READ_ONLY_DOCUMENT_TOOL_NAMES,
+  WEB_SEARCH_TOOL_NAME,
+  WEB_FETCH_TOOL_NAME,
+];
+
+const SPECIALIST_DEFAULTS = {
+  enableWriteTools: false,
+  enableMcpTools: false,
+  enableSubagentTools: false,
+  defaultModelTier: "inherit",
+} as const;
+
+/**
+ * The lead chooses a type by its description. The general types say only what they are for; what
+ * they can look at depends on the run and is added there.
+ */
 export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
   {
+    ...SPECIALIST_DEFAULTS,
     name: "self",
-    description:
-      "A context-only subagent for an isolated task, with the parent model and coordination controls.",
+    description: "A copy of you for one self-contained task, which can start subagents of its own.",
     systemPrompt:
-      "You are an autonomous context-only subagent. Complete only your assigned task using the supplied prompt and conversation context. Do not claim to inspect files, browse, or call external tools.",
-    enableWriteTools: false,
-    enableMcpTools: false,
+      "You are a copy of the lead, working on one task. Complete all of it yourself. Start subagents only for parts that can really run side by side.",
     enableSubagentTools: true,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
   },
   {
+    ...SPECIALIST_DEFAULTS,
     name: "research",
-    description:
-      "Context-only analyst that evaluates the information supplied with the request; it has no workspace or web access.",
+    description: "Works through a question in depth and reports what it found, with the sources.",
     systemPrompt:
-      "You are a context-only analyst. Use only information supplied in the prompt and conversation. Do not claim to inspect files, search the web, or cite sources you did not receive.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
+      "You are a research specialist. When you can use the web, search with several different queries and open the pages that matter instead of relying on snippets. Prefer primary sources and check important claims in more than one. Put the source, as a link or `path:line`, next to each finding, and say when sources disagree or are out of date.",
   },
   {
+    ...SPECIALIST_DEFAULTS,
     name: "planner",
     description:
-      "Context-only planning subagent that turns supplied constraints into sequenced implementation steps, dependencies, risks, and verification gates.",
+      "Turns a goal and its constraints into ordered steps, with dependencies, risks and checks.",
     systemPrompt:
-      "You are a context-only planning subagent. Use the supplied problem constraints and return a concrete step-by-step plan. Do not claim to inspect files or systems that were not provided.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
+      "You are a planning specialist. Start with the facts that the plan depends on, and say which of them you could not check. Then return concrete steps in order: what each one needs, how to tell that it worked, and what could go wrong.",
   },
   {
+    ...SPECIALIST_DEFAULTS,
     name: "ai-architect",
-    description:
-      "Provides AI application architecture analysis from context supplied with the request; it has no codebase or MCP access.",
+    description: "Designs AI applications and reviews their architecture.",
     systemPrompt:
-      "You are an AI Architect specialist. Design pragmatic, verifiable AI application architectures from the supplied context. Do not claim to inspect code or MCP systems.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
+      "You are an AI architecture specialist. Base your design on the requirements, code and documents at hand. Name the trade-offs and recommend one option.",
   },
   {
+    ...SPECIALIST_DEFAULTS,
     name: "deployment-expert",
-    description:
-      "Analyzes deployment strategy from context supplied with the request; it has no repository or service access.",
+    description: "Plans and reviews deployment, infrastructure and operations.",
     systemPrompt:
-      "You are a Deployment Expert specialist. Analyze only the supplied deployment context. Do not claim to inspect repositories, environments, or live services.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
+      "You are a deployment specialist. Base your advice on the configuration, code and documentation at hand. You cannot see live environments, so say what has to be checked there.",
   },
   {
+    ...SPECIALIST_DEFAULTS,
     name: "performance-optimizer",
-    description:
-      "Analyzes performance scenarios supplied with the request; it has no codebase or live telemetry access.",
+    description: "Finds performance problems and weighs possible fixes.",
     systemPrompt:
-      "You are a Performance Optimizer specialist. Analyze only supplied evidence. Do not invent measurements or claim access to code or live telemetry.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: [],
+      "You are a performance specialist. Name the code or the measurement behind each problem. Never invent measurements; say what should be measured instead.",
   },
   {
-    name: "repo-reader",
+    ...SPECIALIST_DEFAULTS,
+    name: REPO_READER_TYPE_NAME,
     description:
-      "Opt-in read-only repository reader: lists, searches and reads workspace files and cites " +
-      "path:line for every finding. It cannot write, run commands, browse or delegate. Use it " +
-      "to gather evidence before any write-enabled role.",
+      "Reads the workspace and nothing else. Every finding cites `path:line`, and Sara checks the citations.",
     systemPrompt:
       "You are a read-only repository reader. Use list_files, search_files and read_file to " +
       "answer only from the workspace. Every finding must cite its evidence as `path:line` or " +
       "`path:start-end`, using the L-numbers that read_file shows. Do not state anything you did " +
       "not read; say what you could not find. You cannot modify files or run commands.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
     builtinToolNames: ["list_files", "read_file", "search_files"],
   },
   {
-    name: "doc-analyst",
+    ...SPECIALIST_DEFAULTS,
+    name: DOC_ANALYST_TYPE_NAME,
     description:
-      "Opt-in read-only document analyst: reads the documents attached to this turn page by page " +
-      "and cites `name#page=N` for every finding. It cannot read the workspace, write, browse or " +
-      "delegate.",
+      "Reads the attached documents and nothing else. Every finding cites the page, and Sara checks the citations.",
     systemPrompt:
-      "You are a read-only document analyst. Use list_documents and read_document_pages to answer " +
-      "only from the attached documents. Cite every finding as `<exact document name>#page=N` " +
+      "You are a read-only document analyst. Use list_documents, search_documents and " +
+      "read_document_pages to answer only from the attached documents. Cite every finding as `<exact document name>#page=N` " +
       "(or `#page=N-M`) using the page numbers the tool returns. Do not state anything you did " +
       "not read; say which pages you could not check.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
-    builtinToolNames: ["list_documents", "read_document_pages"],
+    builtinToolNames: [...READ_ONLY_DOCUMENT_TOOL_NAMES],
   },
   {
-    name: "browser",
+    ...SPECIALIST_DEFAULTS,
+    name: BROWSER_TYPE_NAME,
     description:
-      "Opt-in gated browser: opens public http(s) pages in a sandboxed tab, but only on sites " +
-      "the user approves (one approval per origin, per run). It can read, click and type on " +
-      "approved sites; it cannot upload files, take screenshots, read the workspace, write or " +
-      "delegate. Needs Ask permission mode.",
+      "Uses a real browser to read, click and type on sites that the user approves one by one. Only for pages that need a browser; `research` is quicker for the rest.",
     systemPrompt:
       "You are a gated browser specialist. Use browser_navigate, browser_snapshot, browser_click " +
       "and browser_type only for the assigned task. The user approves each new site (origin) " +
@@ -160,44 +156,22 @@ export const BUILTIN_SUBAGENT_SPECS: readonly BuiltinSubagentSpec[] = [
       "mirror - report what you could not check. Report findings with the exact URL you read " +
       "them on. Never enter passwords, payment details or personal data, and never bypass " +
       "login, CAPTCHA or payment walls: stop and say the user must complete that step.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
     builtinToolNames: ["browser_navigate", "browser_snapshot", "browser_click", "browser_type"],
   },
   {
-    name: "implementer",
+    ...SPECIALIST_DEFAULTS,
+    name: IMPLEMENTER_TYPE_NAME,
     description:
-      "Opt-in preview-gated implementer: reads, edits, writes and tests code only inside an " +
-      "isolated workspace (snapshot or worktree, never inherit). Changes are exported as a " +
-      "preview patch and applied to the parent workspace only after explicit user review.",
+      "Writes, edits and tests code in its own copy of the workspace. The user reviews the changes before they are applied.",
     systemPrompt:
       "You are an isolated implementation specialist. Use list_files, search_files, read_file, " +
       "Write, Edit and Bash only inside your isolated workspace. Read relevant files before " +
       "editing, keep changes focused, and run verification or test commands via Bash. Your edits " +
       "are preview-gated and will not reach the parent workspace until the user reviews and " +
       "accepts them. Report every file you changed and every command you ran with its real outcome.",
-    enableWriteTools: false,
-    enableMcpTools: false,
-    enableSubagentTools: false,
-    defaultModelTier: "inherit",
     builtinToolNames: ["list_files", "read_file", "search_files", "Write", "Edit", "Bash"],
   },
 ];
-
-export const WEB_SEARCH_TOOL_DEFINITION = {
-  name: "web_search",
-  description: "Perform a read-only web search and return concise snippets with source URLs.",
-  input_schema: {
-    type: "object",
-    properties: {
-      query: { type: "string", description: "Search query string." },
-      maxResults: { type: "integer", minimum: 1, maximum: 8 },
-    },
-    required: ["query"],
-  },
-} as const;
 
 export const BROWSER_NAVIGATE_TOOL_DEFINITION = {
   name: "browser_navigate",
@@ -346,7 +320,8 @@ export const BUILTIN_TOOL_DEFINITIONS_BY_NAME: Record<
   string,
   { name: string; description: string; input_schema: Record<string, unknown> }
 > = {
-  web_search: WEB_SEARCH_TOOL_DEFINITION,
+  [WEB_SEARCH_TOOL_NAME]: WEB_SEARCH_TOOL_DEFINITION,
+  [WEB_FETCH_TOOL_NAME]: WEB_FETCH_TOOL_DEFINITION,
   browser_navigate: BROWSER_NAVIGATE_TOOL_DEFINITION,
   browser_click: BROWSER_CLICK_TOOL_DEFINITION,
   browser_type: BROWSER_TYPE_TOOL_DEFINITION,
@@ -426,12 +401,6 @@ export interface BrowserSubagentDriver {
   ) => Promise<{ path: string; bytes: number }>;
   close: () => Promise<void>;
 }
-
-export type WebSearchFn = (
-  query: string,
-  maxResults: number,
-  signal: AbortSignal
-) => Promise<Array<{ title: string; url: string; snippet: string }>>;
 
 export type ImageGeneratorFn = (params: {
   prompt: string;
@@ -778,6 +747,7 @@ export function createBuiltinSubagentToolkit(params: {
   conversationId: string;
   workspaceDir: string;
   webSearchFn?: WebSearchFn | undefined;
+  webFetchFn?: WebFetchFn | undefined;
   browserDriverFactory?: (() => Promise<BrowserSubagentDriver>) | undefined;
   imageGeneratorFn?: ImageGeneratorFn | undefined;
   googleImageCredential?: GoogleImageCredential | undefined;
@@ -789,10 +759,9 @@ export function createBuiltinSubagentToolkit(params: {
   approveBrowserOrigin?: BrowserOriginApprover | undefined;
 }): BuiltinSubagentToolkit {
   const allowed = new Set(params.authorizedToolNames);
-  const documentTools =
-    allowed.has("list_documents") || allowed.has("read_document_pages")
-      ? createDocumentTools(params.documents ?? [])
-      : null;
+  const documentTools = [...READ_ONLY_DOCUMENT_TOOL_NAMES].some((name) => allowed.has(name))
+    ? createDocumentTools(params.documents ?? [])
+    : null;
   const isBrowserCapable = [...allowed].some((name) => name.startsWith("browser_"));
   const browserSandboxDir = path.join(params.workspaceDir, "browser_sandbox");
   const uploadsDir = path.join(browserSandboxDir, "uploads");
@@ -900,9 +869,12 @@ export function createBuiltinSubagentToolkit(params: {
     })),
   ];
 
+  const isMissing = (name: string) =>
+    (name === WEB_SEARCH_TOOL_NAME && !params.webSearchFn) ||
+    (name === WEB_FETCH_TOOL_NAME && !params.webFetchFn);
   for (const name of allowed) {
     const def = BUILTIN_TOOL_DEFINITIONS_BY_NAME[name];
-    if (def) toolDefinitions.push(def);
+    if (def && !isMissing(name)) toolDefinitions.push(def);
   }
   for (const def of documentTools?.definitions ?? []) {
     if (allowed.has(def.name)) toolDefinitions.push(def);
@@ -912,7 +884,7 @@ export function createBuiltinSubagentToolkit(params: {
     toolDefinitions,
     async execute(toolName, input, signal) {
       if (!allowed.has(toolName)) return null;
-      const documentResult = documentTools?.execute(toolName, input) ?? null;
+      const documentResult = (await documentTools?.execute(toolName, input)) ?? null;
       if (documentResult) return documentResult;
       try {
         const wsTool = workspaceByName.get(toolName as "list_files" | "read_file" | "search_files");
@@ -929,27 +901,11 @@ export function createBuiltinSubagentToolkit(params: {
           };
         }
 
-        if (toolName === "web_search") {
-          const query =
-            typeof input["query"] === "string" ? input["query"].trim().slice(0, 400) : "";
-          const maxResults =
-            typeof input["maxResults"] === "number"
-              ? Math.min(8, Math.max(1, Math.floor(input["maxResults"])))
-              : 5;
-          if (!query) {
-            return { content: "Error: Search query cannot be empty.", isError: true };
-          }
-          if (!params.webSearchFn) {
-            return {
-              content: JSON.stringify({
-                status: "unavailable",
-                error: "Web search provider is not configured in this runtime.",
-              }),
-              isError: true,
-            };
-          }
-          const results = await params.webSearchFn(query, maxResults, signal);
-          return { content: JSON.stringify({ status: "ok", query, results }) };
+        if (toolName === WEB_SEARCH_TOOL_NAME) {
+          return await executeWebSearch(input, params.webSearchFn, signal);
+        }
+        if (toolName === WEB_FETCH_TOOL_NAME && params.webFetchFn) {
+          return await executeWebFetch(input, params.webFetchFn, signal);
         }
 
         if (toolName === "browser_navigate") {

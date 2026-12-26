@@ -68,7 +68,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
         );
         setData(res);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load FSRS mastery.");
+        setError(err instanceof Error ? err.message : "Your progress could not be loaded.");
       } finally {
         setIsLoading(false);
       }
@@ -106,7 +106,7 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
-          <h3 className="font-semibold text-[var(--text-strong)]">FSRS-6 Memory Mastery</h3>
+          <h3 className="font-semibold text-[var(--text-strong)]">What you remember</h3>
           {data && (
             <span className="rounded-full bg-[var(--surface-inset)] px-2 py-0.5 text-[10px] text-[var(--text-weak)] tabular-nums">
               {data.totalCards} cards
@@ -136,10 +136,10 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
             <div className="rounded-lg bg-[var(--surface-inset)] px-2.5 py-2">
               <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
                 <TrendingUp className="h-3 w-3" />
-                <span>Recall Today -&gt; Day 14</span>
+                <span>Remembered today → in 14 days</span>
               </div>
               <p className="mt-0.5 text-sm font-semibold text-[var(--text-strong)] tabular-nums">
-                {todayRetentionPct}% -&gt; {day14RetentionPct}%
+                {todayRetentionPct}% → {day14RetentionPct}%
               </p>
             </div>
             <div className="rounded-lg bg-[var(--surface-inset)] px-2.5 py-2">
@@ -221,8 +221,8 @@ export const FsrsMasteryPanel: React.FC<FsrsMasteryPanelProps> = ({
 
       {data && data.totalCards === 0 && (
         <p className="mt-2 text-[11px] text-[var(--text-muted)]">
-          Review flashcards in this session to track real-time FSRS-6 memory stability and exam
-          readiness.
+          Review some cards first. Then you see here how well you remember them, and how ready you
+          are for an exam.
         </p>
       )}
     </section>

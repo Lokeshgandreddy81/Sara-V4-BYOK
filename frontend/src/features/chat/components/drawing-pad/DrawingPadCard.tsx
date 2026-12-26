@@ -154,12 +154,8 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
   const [caption, setCaption] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
-  const panStartRef = useRef<{
-    clientX: number;
-    clientY: number;
-    panX: number;
-    panY: number;
-  } | null>(null);
+  /** Where on the canvas the hand took hold, and how far it was moved then. */
+  const panStartRef = useRef<{ from: Point; pan: { x: number; y: number } } | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const visible = useMemo(() => {
@@ -170,16 +166,22 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
     return committed;
   }, [state.strokes, activeStroke]);
 
+  /** The spot on the canvas under the pointer, however the canvas and the page are scaled. */
+  const toCanvasPoint = useCallback((event: React.PointerEvent<SVGSVGElement>): Point => {
+    const matrix = svgRef.current?.getScreenCTM();
+    const { x, y } = matrix
+      ? new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
+      : { x: 0, y: 0 };
+    const pressure =
+      Number.isFinite(event.pressure) && event.pressure > 0 ? Math.min(1, event.pressure) : 0.5;
+    return { x, y, pressure };
+  }, []);
   const toWorldPoint = useCallback(
     (event: React.PointerEvent<SVGSVGElement>): Point => {
-      const rect = svgRef.current?.getBoundingClientRect();
-      const x = rect ? event.clientX - rect.left - state.pan.x : 0;
-      const y = rect ? event.clientY - rect.top - state.pan.y : 0;
-      const pressure =
-        Number.isFinite(event.pressure) && event.pressure > 0 ? Math.min(1, event.pressure) : 0.5;
-      return { x, y, pressure };
+      const point = toCanvasPoint(event);
+      return { ...point, x: point.x - state.pan.x, y: point.y - state.pan.y };
     },
-    [state.pan.x, state.pan.y]
+    [state.pan.x, state.pan.y, toCanvasPoint]
   );
 
   const handlePointerDown = useCallback(
@@ -187,12 +189,7 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
       event.currentTarget.setPointerCapture?.(event.pointerId);
       setSubmittedMessage(null);
       if (state.tool === "hand") {
-        panStartRef.current = {
-          clientX: event.clientX,
-          clientY: event.clientY,
-          panX: state.pan.x,
-          panY: state.pan.y,
-        };
+        panStartRef.current = { from: toCanvasPoint(event), pan: state.pan };
         return;
       }
       const point = toWorldPoint(event);
@@ -202,26 +199,22 @@ export const DrawingPadCard: React.FC<DrawingPadCardProps> = ({
         ...(state.tool === "pen" ? { color: state.color } : {}),
       });
     },
-    [state.tool, state.color, state.pan.x, state.pan.y, toWorldPoint]
+    [state.tool, state.color, state.pan, toCanvasPoint, toWorldPoint]
   );
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<SVGSVGElement>) => {
       if (state.tool === "hand" && panStartRef.current) {
-        const start = panStartRef.current;
-        setState((prev) =>
-          setPan(prev, {
-            x: start.panX + (event.clientX - start.clientX),
-            y: start.panY + (event.clientY - start.clientY),
-          })
-        );
+        const { from, pan } = panStartRef.current;
+        const to = toCanvasPoint(event);
+        setState((prev) => setPan(prev, { x: pan.x + to.x - from.x, y: pan.y + to.y - from.y }));
         return;
       }
       if (!activeStroke) return;
       const point = toWorldPoint(event);
       setActiveStroke((prev) => (prev ? { ...prev, points: [...prev.points, point] } : null));
     },
-    [activeStroke, state.tool, toWorldPoint]
+    [activeStroke, setState, state.tool, toCanvasPoint, toWorldPoint]
   );
 
   const finishStroke = useCallback(() => {

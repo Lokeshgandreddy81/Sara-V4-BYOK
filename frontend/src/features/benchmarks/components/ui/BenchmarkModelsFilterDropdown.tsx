@@ -130,6 +130,7 @@ export const BenchmarkModelsFilterDropdown: React.FC<BenchmarkModelsFilterDropdo
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setIsOpen(false);
         setIsOptionsOpen(false);
         setIsProviderOpen(false);

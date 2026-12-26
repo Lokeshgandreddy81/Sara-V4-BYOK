@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, it } from "node:test";
-import {
-  compareSqlResultSets,
-  executeSandboxedSql,
-  introspectSeededSchema,
-  validateLearnerSql,
-} from "./sqlRunner.js";
+import Database from "better-sqlite3";
+import { compareSqlResultSets, executeSandboxedSql, validateLearnerSql } from "./sqlRunner.js";
 
 const SAMPLE_SCHEMA = `
 CREATE TABLE customers (
@@ -26,13 +25,22 @@ INSERT INTO orders (id, customer_id, amount) VALUES
 `;
 
 describe("sqlRunner sandbox isolation & grading", () => {
-  it("introspects seeded schema tables, columns, and row counts", () => {
-    const tables = introspectSeededSchema(SAMPLE_SCHEMA);
-    assert.equal(tables.length, 2);
-    assert.equal(tables[0]?.name, "customers");
-    assert.equal(tables[0]?.sampleRowCount, 3);
-    assert.equal(tables[1]?.name, "orders");
-    assert.equal(tables[1]?.sampleRowCount, 4);
+  it("introspects seeded schema tables, columns, and row counts", async () => {
+    const outcome = await executeSandboxedSql({ schemaSql: SAMPLE_SCHEMA, querySql: "SELECT 1" });
+    assert.ok(outcome.ok);
+    assert.deepEqual(
+      outcome.tables.map(({ name, sampleRowCount }) => [name, sampleRowCount]),
+      [
+        ["customers", 3],
+        ["orders", 4],
+      ]
+    );
+    assert.deepEqual(outcome.tables[0]!.columns[0], {
+      name: "id",
+      type: "INTEGER",
+      nullable: true,
+      primaryKey: true,
+    });
   });
 
   it("rejects multi-statement queries while allowing semicolons inside string literals", () => {
@@ -43,7 +51,7 @@ describe("sqlRunner sandbox isolation & grading", () => {
     assert.equal(trailingSemi.ok, true);
   });
 
-  it("blocks DDL, DML, PRAGMA, and ATTACH statements", () => {
+  it("blocks DDL, DML, PRAGMA, and ATTACH statements", async () => {
     for (const bad of [
       "DROP TABLE orders",
       "DELETE FROM orders",
@@ -52,13 +60,13 @@ describe("sqlRunner sandbox isolation & grading", () => {
       "PRAGMA table_info(orders)",
       "ATTACH DATABASE ':memory:' AS other",
     ]) {
-      const outcome = executeSandboxedSql({ schemaSql: SAMPLE_SCHEMA, querySql: bad });
+      const outcome = await executeSandboxedSql({ schemaSql: SAMPLE_SCHEMA, querySql: bad });
       assert.equal(outcome.ok, false, `Expected "${bad}" to be rejected`);
     }
   });
 
-  it("enforces row cap and marks truncated = true on large result sets", () => {
-    const outcome = executeSandboxedSql({
+  it("enforces row cap and marks truncated = true on large result sets", async () => {
+    const outcome = await executeSandboxedSql({
       schemaSql: SAMPLE_SCHEMA,
       querySql: `
         WITH RECURSIVE cnt(x) AS (
@@ -77,31 +85,101 @@ describe("sqlRunner sandbox isolation & grading", () => {
     }
   });
 
-  it("enforces execution timeout guard on long-running queries", () => {
-    const outcome = executeSandboxedSql({
+  it("ends a query that never finishes, while the server goes on working", async () => {
+    let ticks = 0;
+    const clock = setInterval(() => (ticks += 1), 20);
+    const outcome = await executeSandboxedSql({
       schemaSql: SAMPLE_SCHEMA,
-      querySql: `
-        WITH RECURSIVE cnt(x) AS (
-          SELECT 1
-          UNION ALL
-          SELECT x + 1 FROM cnt WHERE x < 5000000
-        )
-        SELECT x FROM cnt
-      `,
-      maxRows: 200,
-      timeoutMs: 10,
+      querySql:
+        "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c",
+      timeoutMs: 300,
     });
-    // Either completes fast within 10ms (truncated at 200) or times out cleanly — never hangs.
-    assert.equal(typeof outcome.ok, "boolean");
+    clearInterval(clock);
+    assert.ok(!outcome.ok);
+    assert.equal(outcome.timedOut, true);
+    assert.match(outcome.error, /longer than 0.3 seconds/);
+    assert.ok(ticks > 10, `only ${ticks} ticks`);
   });
 
-  it("compares result sets both order-insensitively and order-sensitively", () => {
-    const expected = executeSandboxedSql({
+  it("ends an exercise that takes too much memory", async () => {
+    const outcome = await executeSandboxedSql({
+      schemaSql: `CREATE TABLE t AS
+        WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c WHERE x < 40)
+        SELECT randomblob(10000000) AS filler FROM c;`,
+      querySql: "SELECT count(*) FROM t",
+      timeoutMs: 10_000,
+    });
+    assert.ok(!outcome.ok);
+    assert.match(outcome.error, /too much memory/);
+  });
+
+  it("opens no file of the server, however the statement is dressed up", async (t) => {
+    const folder = mkdtempSync(path.join(tmpdir(), "sara-sql-"));
+    t.after(() => rmSync(folder, { recursive: true }));
+    const secrets = path.join(folder, "secrets.db");
+    const other = new Database(secrets);
+    other.exec("CREATE TABLE users (name TEXT); INSERT INTO users VALUES ('Asha')");
+    other.close();
+    const attach = `ATTACH DATABASE '${secrets}' AS o; CREATE TABLE t AS SELECT name FROM o.users;`;
+    for (const schemaSql of [
+      attach,
+      `CREATE TABLE [it's] (a); ${attach} SELECT 'x';`,
+      `CREATE TABLE \`it's\` (a); ${attach} SELECT 'x';`,
+      `CREATE TABLE a (b); INSERT INTO a VALUES ($c(')); ${attach} SELECT 'x';`,
+      `/* ' */ ${attach}`,
+      `-- '\n${attach}`,
+      `PRAGMA foreign_keys = ON; ${attach}`,
+      `CREATE TABLE a (b); VACUUM INTO '${path.join(folder, "copy.db")}'; CREATE TABLE t (name);`,
+    ]) {
+      const outcome = await executeSandboxedSql({ schemaSql, querySql: "SELECT name FROM t" });
+      assert.ok(!outcome.ok, schemaSql);
+      assert.equal(outcome.stage, "schema", schemaSql);
+    }
+    assert.deepEqual(readdirSync(folder), ["secrets.db"]);
+  });
+
+  it("accepts the setup scripts that models write", async () => {
+    const outcome = await executeSandboxedSql({
+      schemaSql: `
+        PRAGMA foreign_keys = ON;
+        BEGIN TRANSACTION; -- one; two
+        CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT /* a ; here */);
+        CREATE TABLE log (note_id INTEGER);
+        CREATE TRIGGER t AFTER INSERT ON notes BEGIN
+          INSERT INTO log VALUES (new.id);
+          UPDATE notes SET body = body || ';' WHERE id = new.id;
+        END;
+        INSERT INTO notes (body) VALUES ('a;b'), ('it''s; fine');
+        COMMIT
+      `,
+      querySql: "SELECT body, (SELECT count(*) FROM log) AS logged FROM notes ORDER BY id;",
+    });
+    assert.ok(outcome.ok, JSON.stringify(outcome));
+    assert.deepEqual(outcome.result.rows, [
+      ["a;b;", 2],
+      ["it's; fine;", 2],
+    ]);
+  });
+
+  it("says what is wrong with a setup script", async () => {
+    const outcome = await executeSandboxedSql({
+      schemaSql: "CREATE TABLE a (b TEXT); INSERT INTO a VALUES ('x;y'); CREATE TABEL c (d);",
+      querySql: "SELECT 1",
+    });
+    assert.deepEqual(outcome, {
+      ok: false,
+      stage: "schema",
+      error: 'near "TABEL": syntax error',
+    });
+  });
+
+  it("compares result sets both order-insensitively and order-sensitively", async () => {
+    const expected = await executeSandboxedSql({
       schemaSql: SAMPLE_SCHEMA,
       querySql:
         "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.name ORDER BY total DESC",
     });
-    const reversed = executeSandboxedSql({
+    const reversed = await executeSandboxedSql({
       schemaSql: SAMPLE_SCHEMA,
       querySql:
         "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.name ORDER BY total ASC",

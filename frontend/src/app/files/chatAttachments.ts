@@ -10,13 +10,14 @@ export interface ChatAttachmentFile {
   previewUrl?: string;
   storagePath?: string;
   documentHash?: string;
+  pageCount?: number;
 }
 
 /**
- * Computes the canonical lowercase SHA-256 hex digest of raw PDF bytes,
+ * Computes the canonical lowercase SHA-256 hex digest of a file's bytes,
  * matching backend `pdf.service.ts` (`createHash("sha256")`).
  */
-export async function computePdfSha256Hex(bytes: Uint8Array): Promise<string | undefined> {
+export async function computeSha256Hex(bytes: Uint8Array): Promise<string | undefined> {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle || bytes.byteLength === 0) return undefined;
   try {
@@ -40,10 +41,10 @@ export function revokeChatAttachmentPreviewUrls(
   }
 }
 
-const MAX_TEXT_FILE_BYTES = 100_000;
-const MAX_PDF_FILE_BYTES = 5_000_000;
+const MAX_PDF_FILE_BYTES = 100_000_000;
 const MAX_IMAGE_FILE_BYTES = 10_000_000;
-const MAX_CONTEXT_CHARS = 120_000;
+/** The text of one message's files: about 1,500 pages, and what fits in one request. */
+export const MAX_ATTACHED_TEXT_BYTES = 3_000_000;
 const TEXT_TYPES = new Set([
   "text/plain",
   "text/markdown",
@@ -53,6 +54,41 @@ const TEXT_TYPES = new Set([
 ]);
 const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp", "image/gif"]);
 
+export function isPhoto({
+  name,
+  type,
+  mimeType,
+}: Pick<ChatAttachmentFile, "name" | "type" | "mimeType">): boolean {
+  return (mimeType || type || "").startsWith("image/") || /\.(png|jpe?g|webp|gif)$/i.test(name);
+}
+
+export function isPdfFile({
+  name,
+  type,
+  mimeType,
+}: {
+  name?: string;
+  type?: string;
+  mimeType?: string;
+}): boolean {
+  return (mimeType || type) === "application/pdf" || /\.pdf$/i.test(name ?? "");
+}
+
+/** What a text takes in a request, where a quote or a line break needs two bytes. */
+export const requestBytes = (text: string) => new TextEncoder().encode(JSON.stringify(text)).length;
+
+/** As many whole pages as fit, or as much of the text as fits if it has no pages. */
+export function cutText(text: string, maxBytes: number): string {
+  const needed = requestBytes(text);
+  if (needed <= maxBytes) return text;
+  const bytes = new TextEncoder().encode(text);
+  const cut = new TextDecoder()
+    .decode(bytes.subarray(0, Math.floor((bytes.length * maxBytes) / needed)))
+    .replace(/\uFFFD+$/, "");
+  const lastPage = cut.lastIndexOf("\n\n--- Page ");
+  return lastPage > 0 ? cut.slice(0, lastPage) : cut;
+}
+
 function normalizeMimeType(mime: string): string {
   const lower = (mime || "").toLowerCase().split(";")[0].trim();
   if (lower === "image/jpg" || lower === "image/pjpeg" || lower === "image/jfif")
@@ -60,7 +96,7 @@ function normalizeMimeType(mime: string): string {
   return lower || "image/jpeg";
 }
 
-async function readFileText(file: File) {
+async function readFileText(file: Blob) {
   if (typeof file.text === "function") return file.text();
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
@@ -92,6 +128,10 @@ async function readFileDataUrl(file: File): Promise<string> {
   });
 }
 
+/** "1.5 MB", or "120 KB" where that says more. */
+const formatLimit = (bytes: number) =>
+  bytes >= 1_000_000 ? `${bytes / 1_000_000} MB` : `${bytes / 1_000} KB`;
+
 export async function readChatAttachments(
   files: File[],
   existing: ChatAttachmentFile[] = [],
@@ -100,12 +140,11 @@ export async function readChatAttachments(
     total: number;
     fileName: string;
     phase?: "reading" | "extracting";
-  }) => void
+  }) => void,
+  maxTextBytes: number = MAX_ATTACHED_TEXT_BYTES
 ) {
-  let remaining = Math.max(
-    0,
-    MAX_CONTEXT_CHARS - existing.reduce((total, file) => total + (file.content?.length || 0), 0)
-  );
+  let remaining =
+    maxTextBytes - existing.reduce((total, file) => total + requestBytes(file.content ?? ""), 0);
   const attachments: ChatAttachmentFile[] = [];
   const errors: string[] = [];
 
@@ -177,21 +216,22 @@ export async function readChatAttachments(
       continue;
     }
 
-    const maxFileBytes = isPdf ? MAX_PDF_FILE_BYTES : MAX_TEXT_FILE_BYTES;
-    if (file.size > maxFileBytes) {
-      errors.push(
-        `${file.name}: ${isPdf ? "PDFs must be 5 MB or smaller." : "Text files must be 100 KB or smaller."}`
-      );
+    if (isPdf && file.size > MAX_PDF_FILE_BYTES) {
+      errors.push(`${file.name}: PDFs must be ${formatLimit(MAX_PDF_FILE_BYTES)} or smaller.`);
       continue;
     }
-    if (remaining <= 0) {
-      errors.push(`${file.name}: attached text context is full (120 KB maximum).`);
+    // A few words of a file are worse than none.
+    if (file.size > remaining && remaining < maxTextBytes / 50) {
+      errors.push(
+        `${file.name}: the files already have ${formatLimit(maxTextBytes)} of text, which is all that fits.`
+      );
       continue;
     }
 
     try {
-      let text = isPdf ? "" : await readFileText(file);
+      let text = "";
       let documentHash: string | undefined;
+      let pageCount: number | undefined;
       if (isPdf) {
         const [{ getDocument, GlobalWorkerOptions }, worker] = await Promise.all([
           import("pdfjs-dist"),
@@ -200,11 +240,17 @@ export async function readChatAttachments(
         GlobalWorkerOptions.workerSrc = worker.default;
         const pdfBytes = new Uint8Array(await readFileBytes(file));
         // Hash before handing the buffer to pdf.js, which may transfer/detach it to its worker.
-        documentHash = await computePdfSha256Hex(pdfBytes);
+        documentHash = await computeSha256Hex(pdfBytes);
         const document = await getDocument({ data: pdfBytes }).promise;
         const pageText: string[] = [];
+        let readBytes = 0;
         try {
-          for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber++) {
+          pageCount = document.numPages;
+          for (
+            let pageNumber = 1;
+            pageNumber <= pageCount && readBytes <= remaining;
+            pageNumber++
+          ) {
             onProgress?.({
               current: pageNumber,
               total: document.numPages,
@@ -214,9 +260,10 @@ export async function readChatAttachments(
             const page = await document.getPage(pageNumber);
             const content = await page.getTextContent();
             const words = content.items
-              .map((item) => ("str" in item ? item.str : ""))
-              .filter(Boolean);
-            pageText.push(`--- Page ${pageNumber} ---\n${words.join(" ")}`);
+              .map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : " ") : ""))
+              .join("");
+            pageText.push(`--- Page ${pageNumber} ---\n${words.trim()}`);
+            readBytes += requestBytes(words);
           }
           text = pageText.join("\n\n");
           if (!pageText.some((page) => page.replace(/--- Page \d+ ---/, "").trim())) {
@@ -228,10 +275,14 @@ export async function readChatAttachments(
         } finally {
           await document.destroy();
         }
+      } else {
+        text = await readFileText(file.slice(0, remaining + 1));
       }
 
-      const content = text.slice(0, remaining);
-      remaining -= content.length;
+      const content = cutText(text, remaining);
+      remaining -= requestBytes(content);
+      // The text itself stands for a text file. A PDF has the same ID in Chapters.
+      documentHash ??= await computeSha256Hex(new TextEncoder().encode(content));
       const previewUrl =
         isPdf && typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
           ? URL.createObjectURL(file)
@@ -245,9 +296,15 @@ export async function readChatAttachments(
         content,
         previewUrl,
         ...(documentHash ? { documentHash } : {}),
+        ...(pageCount ? { pageCount } : {}),
       });
       if (content.length < text.length) {
-        errors.push(`${file.name}: text was truncated to fit the 120 KB context limit.`);
+        const lastPage = /.*--- Page (\d+) ---/s.exec(content)?.[1];
+        const part =
+          lastPage && pageCount ? `pages 1 to ${lastPage} of ${pageCount}` : "the beginning";
+        errors.push(
+          `${file.name}: only ${part} can be used, because files can have ${formatLimit(maxTextBytes)} of text.`
+        );
       }
     } catch (error) {
       const reason = error instanceof Error ? error.message : "Could not read file.";

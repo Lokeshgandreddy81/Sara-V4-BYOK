@@ -11,7 +11,6 @@ import {
   toPracticeAttemptSubmission,
   toQuestionAnswerSubmission,
   parseTeachingPracticeMetadata,
-  resolveTeachingPracticeContent,
 } from "./teachingPracticeMessage";
 
 const openQuestion = {
@@ -35,13 +34,6 @@ describe("teachingPracticeMessage", () => {
     });
     assert.equal(leaked, undefined);
     assert.equal(parseTeachingPracticeMetadata(undefined), undefined);
-  });
-
-  it("falls back to the question text when a turn only posed a question", () => {
-    const metadata = { mode: "teaching" as const, openQuestion };
-    assert.equal(resolveTeachingPracticeContent("", metadata), openQuestion.question);
-    assert.equal(resolveTeachingPracticeContent("Let's start.", metadata), "Let's start.");
-    assert.equal(resolveTeachingPracticeContent("", undefined), "");
   });
 
   it("formats the learner's answer with option labels and confidence", () => {

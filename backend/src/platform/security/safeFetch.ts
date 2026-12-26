@@ -185,6 +185,8 @@ export const ssrfSafeDispatcher = new Agent({
 export interface SafeFetchOptions extends Omit<UndiciInit, "dispatcher" | "redirect"> {
   expectedOrigin?: string;
   maxResponseBytes?: number;
+  /** `manual`: a redirect is returned, and its target has to be fetched safely in turn. */
+  redirect?: "error" | "manual";
 }
 
 export function validateExternalUrl(rawUrl: string, expectedOrigin?: string): URL {
@@ -203,8 +205,8 @@ export function validateExternalUrl(rawUrl: string, expectedOrigin?: string): UR
 }
 
 /**
- * Socket-pinned external HTTPS fetch for MCP OAuth discovery, PRM fetches,
- * and custom provider endpoints. Disables HTTP redirects and blocks all
+ * Socket-pinned external HTTPS fetch for MCP OAuth discovery, PRM fetches, custom provider
+ * endpoints and web pages. Never follows HTTP redirects and blocks all
  * non-unicast IPv4/IPv6 targets (including IPv4-mapped IPv6 & DNS rebinding).
  */
 export async function safeFetchExternal(rawUrl: string, opts: SafeFetchOptions = {}) {
@@ -213,7 +215,7 @@ export async function safeFetchExternal(rawUrl: string, opts: SafeFetchOptions =
   const res = await undiciFetch(target.href, {
     ...rest,
     dispatcher: ssrfSafeDispatcher,
-    redirect: "error",
+    redirect: rest.redirect ?? "error",
   });
   const contentLen = Number(res.headers.get("content-length") ?? "0");
   if (Number.isFinite(contentLen) && contentLen > maxResponseBytes) {

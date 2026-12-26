@@ -2,11 +2,11 @@ import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-export const DEFAULT_SPILL_MAX_LINES = 150;
-export const DEFAULT_SPILL_MAX_CHARS = 6000;
+/** A longer result is saved to a file, and the model gets its beginning and end, up to this size. */
+export const DEFAULT_SPILL_MAX_LINES = 2_000;
+export const DEFAULT_SPILL_MAX_CHARS = 50_000;
 export const SPILL_DIR_NAME = ".sara-tool-outputs";
 
-const DEFAULT_PREVIEW_CHARS = 4000;
 const HEAD_PREVIEW_RATIO = 0.7;
 const MIN_NEWLINE_SPLIT_RATIO = 0.3;
 const DEFAULT_KEEP_RECENT_TURNS = 2;
@@ -38,6 +38,8 @@ export interface PruneToolResultMessage {
 export interface PruneStaleToolResultsOptions {
   keepRecentTurns?: number | undefined;
   minPruneChars?: number | undefined;
+  /** Stop once this much is freed, oldest results first. Without it, every old result goes. */
+  charsToFree?: number | undefined;
 }
 
 export interface PruneStaleToolResultsResult {
@@ -286,10 +288,7 @@ export async function spillOversizedToolOutput(
   const totalLines = countLines(params.output);
   const maxLines = normalizeNonNegativeInt(params.maxLines, DEFAULT_SPILL_MAX_LINES);
   const maxChars = normalizeNonNegativeInt(params.maxChars, DEFAULT_SPILL_MAX_CHARS);
-  const previewChars = Math.max(
-    1,
-    normalizeNonNegativeInt(params.previewChars, DEFAULT_PREVIEW_CHARS)
-  );
+  const previewChars = Math.max(1, normalizeNonNegativeInt(params.previewChars, maxChars));
 
   if (totalLines <= maxLines && totalChars <= maxChars) {
     return {
@@ -313,7 +312,7 @@ export async function spillOversizedToolOutput(
     params.output
   );
   if (relativePath) {
-    const footer = `[Full output (${totalLines} lines, ${totalChars} chars; ${omittedLines} lines / ${omittedBytes} bytes omitted) saved to "${relativePath}". Use Read/read_file on "${relativePath}" or search_files to inspect omitted sections.]`;
+    const footer = `[Full output (${totalLines} lines, ${totalChars} chars; ${omittedLines} lines / ${omittedBytes} bytes omitted) saved to "${relativePath}". Use Read/read_file on "${relativePath}" from line ${countLines(head) + 1}, or search_files, to inspect the omitted section.]`;
     return {
       content: formatBoundedPreview(head, tail, omittedLines, omittedBytes, footer),
       spilled: true,
@@ -346,12 +345,12 @@ function formatPrunedReceipt(rawContent: string): string {
     .trim();
   const spillPathMatch = rawContent.match(/\.sara-tool-outputs\/[a-zA-Z0-9._-]+/);
   const spillNote = spillPathMatch ? `; saved: ${spillPathMatch[0]}` : "";
-  return `${PRUNED_MARKER}: ${origChars} chars, ${origLines} lines${spillNote}; preview: ${JSON.stringify(preview)}]`;
+  return `${PRUNED_MARKER}: ${origChars} chars, ${origLines} lines${spillNote}; preview: ${JSON.stringify(preview)}. Removed to make room; call the tool again if you need it.]`;
 }
 
 /**
- * Replaces oversized `tool_result` string contents in older turns with a compact
- * single-line receipt while keeping the latest `keepRecentTurns` assistant turns
+ * Replaces oversized `tool_result` string contents in older turns, oldest first, with a
+ * compact single-line receipt while keeping the latest `keepRecentTurns` assistant turns
  * and all `tool_use`/`tool_result` pairings intact without mutating inputs.
  */
 export function pruneStaleToolResults(
@@ -379,6 +378,7 @@ export function pruneStaleToolResults(
     }
   }
 
+  const charsToFree = options?.charsToFree ?? Infinity;
   let prunedCount = 0;
   let charsSaved = 0;
 
@@ -396,6 +396,7 @@ export function pruneStaleToolResults(
       if (rawContent.length < minPruneChars || rawContent.startsWith(PRUNED_MARKER)) {
         return block;
       }
+      if (charsSaved >= charsToFree) return block;
 
       const receipt = formatPrunedReceipt(rawContent);
       messageChanged = true;

@@ -51,7 +51,7 @@ describe("teachbackTools", () => {
     assert.equal(serialized.includes("SECRET_INVARIANT_BALANCED_HEIGHT"), false);
     assert.equal(serialized.includes("SECRET_MISCONCEPTION_HASH_SUPPORTS_RANGE_SCANS"), false);
 
-    const internal = store.getByConversation("conv-tb-1");
+    const internal = store.current;
     assert.ok(internal);
     const learnerState = toLearnerTeachbackState(internal);
     assert.equal("rubric" in learnerState, false);
@@ -152,6 +152,6 @@ describe("teachbackTools", () => {
     assert.equal(goodVerdict.isError, undefined);
     assert.equal(goodVerdict.verdict?.level, "mastered");
     assert.equal(goodVerdict.verdict?.turnsUsed, 3);
-    assert.equal(toTeachbackMetadata(store.getByConversation("conv-tb-2")).concluded, true);
+    assert.equal(toTeachbackMetadata(store.current).concluded, true);
   });
 });

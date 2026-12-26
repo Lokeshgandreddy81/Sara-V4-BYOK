@@ -13,16 +13,19 @@ import type {
   SpecialistEnvelope,
 } from "@charan-interiors/contracts";
 import {
+  CHAT_ACTIVITY_LIMITS,
   CHAT_AGENT_ARCHETYPES,
   CHAT_SWARM_LIMITS,
   ChatSubagentAccountingSchema,
+  MAX_PLAN_TASKS,
   TypedHandoffContractSchema,
 } from "@charan-interiors/contracts";
 import { isLiveSubagentStatus } from "../state/workspaceNavigation";
 
 export interface LiveChatActivity {
   id: string;
-  kind: "wait" | "agent" | "tool" | "thought";
+  /** `note`: a message the user sent while Sara was working, at the point where Sara read it. */
+  kind: "wait" | "agent" | "tool" | "thought" | "note";
   summary: string;
   phase?: string;
   status?: "active" | "completed" | "failed";
@@ -30,17 +33,41 @@ export interface LiveChatActivity {
   target?: string;
   input?: string;
   output?: string;
+  /** What the model was thinking, as far as it has been sent, or what the user wrote. */
+  text?: string;
+  /** How much of the answer was written when this began. */
+  textOffset?: number;
+  /** Milliseconds from the start of the run to the start of this. */
+  startedAtMs?: number;
   durationMs?: number;
 }
 
 export type LiveChatProgress =
   | { mode: "status"; summary: string; activities?: LiveChatActivity[] }
   | { mode: "tasks"; tasks: ChatProgressTask[]; activities?: LiveChatActivity[] }
-  | { mode: "swarm"; swarm: ChatSwarmState; activities?: LiveChatActivity[] };
+  /** `tasks`: the plan that the agents work on, if Sara made one. */
+  | {
+      mode: "swarm";
+      swarm: ChatSwarmState;
+      tasks?: ChatProgressTask[];
+      activities?: LiveChatActivity[];
+    };
+
+/** The plan of a run, also while agents work on it. */
+export function planTasks(progress: LiveChatProgress | null): ChatProgressTask[] | undefined {
+  return progress && progress.mode !== "status" ? progress.tasks : undefined;
+}
+
+const isOver = (phase: ChatSwarmPhase) =>
+  phase === "completed" || phase === "cancelled" || phase === "failed";
+
+/** The team of a run that was stopped or broke off. Nobody works any more. */
+export function endSwarm(swarm: ChatSwarmState, outcome: "cancelled" | "failed"): ChatSwarmState {
+  return reconcileTerminalSwarm(swarm, isOver(swarm.phase) ? swarm.phase : outcome);
+}
 
 function reconcileTerminalSwarm(swarm: ChatSwarmState, phase: ChatSwarmPhase): ChatSwarmState {
-  const terminal = phase === "completed" || phase === "cancelled" || phase === "failed";
-  if (!terminal) return { ...swarm, phase };
+  if (!isOver(phase)) return { ...swarm, phase };
   const agentStatus =
     phase === "completed" ? "completed" : phase === "cancelled" ? "cancelled" : "failed";
   const eventStatus =
@@ -73,6 +100,51 @@ function safeActivityDetail(value: unknown, maxLen = 600): string | undefined {
   return cleaned || undefined;
 }
 
+const MAX_THOUGHT_CHARS = 12_000;
+
+function joinThought(before: string | undefined, next: string | undefined): string | undefined {
+  return next ? `${before ?? ""}${next}`.slice(0, MAX_THOUGHT_CHARS) : before;
+}
+
+function safeCount(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0
+    ? Math.floor(value)
+    : undefined;
+}
+
+/** Ends steps that a stopped or broken run left open, without claiming they finished. */
+export function settleActivities(activities: readonly LiveChatActivity[]): LiveChatActivity[] {
+  return activities.map((activity) => {
+    if (activity.status !== "active") return activity;
+    const { status: _status, ...rest } = activity;
+    return activity.kind === "thought" ? { ...rest, status: "completed" } : rest;
+  });
+}
+
+/** Drops the oldest steps over the limit. What the user said goes last. */
+function newestActivities(
+  activities: readonly LiveChatActivity[],
+  limit: number
+): LiveChatActivity[] {
+  let surplus = activities.length - limit;
+  return activities.filter((activity) => activity.kind === "note" || surplus-- <= 0).slice(-limit);
+}
+
+/**
+ * The steps as they are saved with the message. The server refuses a message whose steps are over
+ * the limits, so long ones are cut here rather than losing the answer.
+ */
+export function activitiesToSave(activities: readonly LiveChatActivity[]): LiveChatActivity[] {
+  return newestActivities(settleActivities(activities), CHAT_ACTIVITY_LIMITS.activities).map(
+    (activity) => ({
+      ...activity,
+      ...(activity.text && activity.text.length > CHAT_ACTIVITY_LIMITS.thoughtText
+        ? { text: `${activity.text.slice(0, CHAT_ACTIVITY_LIMITS.thoughtText - 1)}…` }
+        : {}),
+    })
+  );
+}
+
 function addActivity(
   current: LiveChatProgress | null,
   item: LiveChatActivity
@@ -87,6 +159,10 @@ function addActivity(
             ? {
                 ...activity,
                 ...item,
+                // Where and when a step began is settled by its first event.
+                textOffset: activity.textOffset ?? item.textOffset,
+                startedAtMs: activity.startedAtMs ?? item.startedAtMs,
+                text: item.kind === "note" ? item.text : joinThought(activity.text, item.text),
                 input: item.input ?? activity.input,
                 output: item.output ?? activity.output,
                 target: item.target ?? activity.target,
@@ -95,15 +171,18 @@ function addActivity(
               }
             : activity
         )
-      : [...activities, item].slice(-120);
+      : newestActivities([...activities, item], 120);
   return { ...current, activities: nextActivities };
 }
 
-function preserveActivities<T extends LiveChatProgress>(
-  current: LiveChatProgress | null,
-  next: T
-): T {
-  return current?.activities?.length ? { ...next, activities: current.activities } : next;
+/** The next state of the same run. The steps so far stay, and so does the plan under the agents. */
+function continueRun<T extends LiveChatProgress>(current: LiveChatProgress | null, next: T): T {
+  const tasks = next.mode === "swarm" ? planTasks(current) : undefined;
+  return {
+    ...next,
+    ...(tasks ? { tasks } : {}),
+    ...(current?.activities?.length ? { activities: current.activities } : {}),
+  };
 }
 
 const SWARM_PHASES = new Set<ChatSwarmPhase>([
@@ -581,7 +660,7 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
 }
 
 function validTasks(value: unknown): ChatProgressTask[] | null {
-  if (!Array.isArray(value) || value.length < 2 || value.length > 8) return null;
+  if (!Array.isArray(value) || value.length < 1 || value.length > MAX_PLAN_TASKS) return null;
   const ids = new Set<string>();
   const tasks: ChatProgressTask[] = [];
   for (const item of value) {
@@ -614,7 +693,13 @@ export function applyChatProgressEvent(
   if (raw.type === "activity") {
     const kind = raw.kind;
     const status = raw.status;
-    if (kind !== "wait" && kind !== "agent" && kind !== "tool" && kind !== "thought") {
+    if (
+      kind !== "wait" &&
+      kind !== "agent" &&
+      kind !== "tool" &&
+      kind !== "thought" &&
+      kind !== "note"
+    ) {
       return current;
     }
     if (
@@ -640,10 +725,11 @@ export function applyChatProgressEvent(
     const output = safeActivityDetail(raw.output, 800);
     const target = safeActivityDetail(raw.target, 160);
     const toolName = safeActivityDetail(raw.toolName, 80);
-    const durationMs =
-      typeof raw.durationMs === "number" && Number.isFinite(raw.durationMs) && raw.durationMs >= 0
-        ? raw.durationMs
-        : undefined;
+    const durationMs = safeCount(raw.durationMs);
+    const textOffset = safeCount(raw.textOffset);
+    const startedAtMs = safeCount(raw.startedAtMs);
+    const hasText = kind === "thought" || kind === "note";
+    const text = hasText && typeof raw.delta === "string" ? raw.delta : undefined;
     return addActivity(current, {
       id,
       kind,
@@ -654,6 +740,9 @@ export function applyChatProgressEvent(
       ...(target ? { target } : {}),
       ...(input ? { input } : {}),
       ...(output ? { output } : {}),
+      ...(text ? { text } : {}),
+      ...(textOffset !== undefined ? { textOffset } : {}),
+      ...(startedAtMs !== undefined ? { startedAtMs } : {}),
       ...(durationMs !== undefined ? { durationMs } : {}),
     });
   }
@@ -675,7 +764,7 @@ export function applyChatProgressEvent(
       toolEvents: [],
     });
     if (!swarm) return current;
-    return preserveActivities(current, {
+    return continueRun(current, {
       mode: "swarm",
       swarm,
     });
@@ -685,13 +774,13 @@ export function applyChatProgressEvent(
     if (swarm) {
       const terminalPhase =
         swarm.phase === "failed" || swarm.phase === "cancelled" ? swarm.phase : "completed";
-      return preserveActivities(current, {
+      return continueRun(current, {
         mode: "swarm",
         swarm: reconcileTerminalSwarm(swarm, terminalPhase),
       });
     }
     if (current && current.mode === "swarm") {
-      return preserveActivities(current, {
+      return continueRun(current, {
         mode: "swarm",
         swarm: reconcileTerminalSwarm(current.swarm, "completed"),
       });
@@ -704,7 +793,7 @@ export function applyChatProgressEvent(
     }
     const phase = raw.phase as ChatSwarmPhase;
     if (!SWARM_PHASES.has(phase)) return current;
-    return preserveActivities(current, {
+    return continueRun(current, {
       mode: "swarm",
       swarm: reconcileTerminalSwarm(current.swarm, phase),
     });
@@ -743,7 +832,7 @@ export function applyChatProgressEvent(
           return merged;
         })
       : [...current.swarm.agents, updated];
-    return preserveActivities(current, {
+    return continueRun(current, {
       mode: "swarm",
       swarm: { ...current.swarm, agents },
     });
@@ -806,7 +895,7 @@ export function applyChatProgressEvent(
       }
       nextMessages.push(msg);
     }
-    return preserveActivities(current, {
+    return continueRun(current, {
       mode: "swarm",
       swarm: {
         ...current.swarm,
@@ -857,7 +946,7 @@ export function applyChatProgressEvent(
         : {}),
     };
     const exists = current.swarm.toolEvents.some((toolEvent) => toolEvent.id === boundedEvent.id);
-    return preserveActivities(current, {
+    return continueRun(current, {
       mode: "swarm",
       swarm: {
         ...current.swarm,
@@ -871,28 +960,25 @@ export function applyChatProgressEvent(
   }
   if (raw.type === "plan") {
     const tasks = validTasks(raw.tasks);
-    return tasks ? preserveActivities(current, { mode: "tasks", tasks }) : current;
+    if (!tasks) return current;
+    return current?.mode === "swarm"
+      ? { ...current, tasks }
+      : continueRun(current, { mode: "tasks", tasks });
   }
 
   if (raw.type === "task") {
-    if (!current || current.mode !== "tasks") return current;
+    if (!current || current.mode === "status" || !current.tasks) return current;
     const taskId = typeof raw.taskId === "string" ? raw.taskId : "";
     const status = raw.status;
     if (status !== "in_progress" && status !== "completed") return current;
     const taskIndex = current.tasks.findIndex((task) => task.id === taskId);
     if (taskIndex < 0) return current;
     const task = current.tasks[taskIndex]!;
-    if (status === "in_progress") {
-      if (task.status === "completed") return current;
-      return preserveActivities(current, {
-        mode: "tasks",
-        tasks: current.tasks.map((t) => (t.id === taskId ? { ...t, status: "in_progress" } : t)),
-      });
-    }
-    return preserveActivities(current, {
-      mode: "tasks",
-      tasks: current.tasks.map((t) => (t.id === taskId ? { ...t, status: "completed" } : t)),
-    });
+    if (status === "in_progress" && task.status === "completed") return current;
+    return {
+      ...current,
+      tasks: current.tasks.map((t) => (t.id === taskId ? { ...t, status } : t)),
+    };
   }
 
   const summary = typeof raw.summary === "string" ? raw.summary.replace(/\s+/g, " ").trim() : "";
@@ -902,7 +988,7 @@ export function applyChatProgressEvent(
   ) {
     return current;
   }
-  return preserveActivities(current, { mode: "status", summary: summary.slice(0, 180) });
+  return continueRun(current, { mode: "status", summary: summary.slice(0, 180) });
 }
 
 export function parseChatClarificationRequest(
@@ -965,7 +1051,9 @@ export function getInitialChatProgress(): LiveChatProgress {
 export function retainTaskProgressOnPause(
   progress: LiveChatProgress | null
 ): LiveChatProgress | null {
-  return progress?.mode === "tasks" ? progress : null;
+  if (progress?.mode === "tasks") return progress;
+  const tasks = planTasks(progress);
+  return tasks ? continueRun(progress, { mode: "tasks", tasks }) : null;
 }
 
 /**

@@ -133,6 +133,71 @@ test("a big hosted server keeps all its tools (Gmail lists 25)", async () => {
   }
 });
 
+test("servers whose tools do not fit are kept for the search, whole, in the user's order", async () => {
+  const tools = (count: number, extra: Record<string, unknown> = {}) =>
+    Array.from({ length: count }, (_, i) => ({
+      name: `tool_${i}`,
+      description: "d".repeat(3_000),
+      inputSchema: { type: "object", properties: {}, ...extra },
+    }));
+  const servers: Record<string, ReturnType<typeof pagedServer>> = {
+    "first.example.com": pagedServer([tools(10)]),
+    "large.example.com": pagedServer([tools(60), tools(60)]),
+    "wordy.example.com": pagedServer([tools(2, { description: "d".repeat(80_000) })]),
+    "last.example.com": pagedServer([tools(70)]),
+    "over.example.com": pagedServer([tools(1)]),
+  };
+  const bindings = await discoverMcpToolBindings(
+    Object.keys(servers).map((host) => ({ name: host.split(".")[0]!, url: `https://${host}/mcp` })),
+    new AbortController().signal,
+    (url, init) => servers[new URL(url).host]!.fetchImpl(url, init)
+  );
+  try {
+    const listed: Record<string, [listed: number, all: number]> = {};
+    for (const { origin, isUnlisted } of bindings) {
+      const counts = (listed[origin!.server] ??= [0, 0]);
+      counts[1] += 1;
+      if (!isUnlisted) counts[0] += 1;
+    }
+    assert.deepEqual(listed, {
+      first: [10, 10],
+      large: [0, 120],
+      wordy: [0, 2],
+      last: [70, 70],
+      over: [0, 1],
+    });
+    // The search shows a few tools at a time, so their descriptions are not cut.
+    const large = bindings.find((binding) => binding.origin?.server === "large")!;
+    assert.equal(large.definition.description.length, 3_000);
+    assert.ok(bindings[0]!.definition.description.length < 1_000);
+  } finally {
+    await closeMcpBindings(bindings);
+  }
+});
+
+test("a later page that fails does not cost the tools that already arrived", async () => {
+  const server = pagedServer([
+    [{ name: "first", inputSchema: { type: "object", properties: {} } }],
+    [{ name: "second", inputSchema: { type: "object", properties: {} } }],
+  ]);
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "Docs", url: "https://docs.example.com/mcp" }],
+    new AbortController().signal,
+    async (url, init) =>
+      String(init.body).includes('"cursor"')
+        ? new Response("overloaded", { status: 503 })
+        : server.fetchImpl(url, init)
+  );
+  try {
+    assert.deepEqual(
+      bindings.map((binding) => binding.definition.name),
+      ["mcp_docs_first"]
+    );
+  } finally {
+    await closeMcpBindings(bindings);
+  }
+});
+
 test("tool descriptions are kept whole up to 4,000 characters, within a turn-wide budget", async () => {
   const describe = (n: number) => "d".repeat(n);
   const alone = pagedServer([

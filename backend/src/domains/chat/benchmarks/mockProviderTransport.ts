@@ -1,5 +1,6 @@
 import type { FakeBenchmarkClock } from "./fakeClock.js";
 import type { BenchmarkLatencyProfile } from "./workloadFixtures.js";
+import { responsesJsonFromChatJson } from "../providers/openAiResponsesMock.js";
 
 /**
  * Public IP literal mock endpoints (bypassing DNS in fetchProviderAttempt while
@@ -381,6 +382,13 @@ export function installOfflineBenchmarkTransport(params: {
       });
 
       const model = typeof parsedBody.model === "string" ? parsedBody.model : "bench-model";
+      if (url.endsWith("/responses")) {
+        const chat = (await buildOpenAiJsonResponse(reply, model).json()) as Record<
+          string,
+          unknown
+        >;
+        return Response.json(responsesJsonFromChatJson(chat));
+      }
       const wantsStream =
         parsedBody.stream === true && !(reply.toolCalls && reply.toolCalls.length > 0);
       if (wantsStream) {

@@ -8,6 +8,7 @@ import type { SwarmToolTurnAdapter, SwarmToolTurnResult } from "./swarmToolTurnA
 import { SwarmToolCoalescer } from "./swarmWorkspaceTools.js";
 import { createRunPermissionCoordinator } from "./toolPermissionGate.js";
 import type { McpToolBinding } from "./subagentExternalAdapters.js";
+import { WebPageError } from "./webPageReader.js";
 
 const ctx = { signal: new AbortController().signal, runId: "r", slotIndex: 0, maxOutputChars: 40 };
 
@@ -64,6 +65,27 @@ test("connector tools map MCP and web search results into cited, bounded finding
   assert.equal(failed.status, "failed");
   assert.equal(failed.errorCode, "remote_error");
   assert.equal(failed.excerpt, "Unauthorized");
+});
+
+test("a page is read as a whole article, and one that cannot be read says why", async () => {
+  const [open] = createSwarmConnectorTools({
+    mcpBindings: [],
+    webFetchFn: async (url) => {
+      if (url.endsWith("/none")) throw new WebPageError("rafts.example could not be reached.");
+      return { url, title: "Rafts", text: "word ".repeat(2_000), links: [], isCut: false };
+    },
+  });
+  const input = { url: "https://rafts.example/guide" };
+  const pageCtx = { ...ctx, maxOutputChars: open!.maxOutputChars! };
+  assert.equal(open!.activityLabel?.(input), "Opening rafts.example");
+  const page = await open!.execute(input, pageCtx);
+  assert.equal(page.status, "ok");
+  assert.equal(page.sourceLabel, "web page: rafts.example");
+  assert.equal(page.truncated, undefined);
+  assert.ok(page.excerpt.length > 10_000);
+  const failed = await open!.execute({ url: "https://rafts.example/none" }, pageCtx);
+  assert.equal(failed.status, "failed");
+  assert.match(failed.excerpt, /could not be reached/);
 });
 
 test("a Teamwork specialist's connector calls each ask the user, by name, and are cited", async () => {

@@ -5,6 +5,8 @@ import type {
   ChatProgressEvent,
   ChatProgressTask,
 } from "@charan-interiors/contracts";
+import { createLeakedMarkupFilter } from "./leakedMarkup.js";
+import { createThoughtActivity } from "./thoughtActivity.js";
 
 const TAGS = {
   plan: { open: "<sara_plan>", close: "</sara_plan>" },
@@ -22,20 +24,30 @@ const MAX_TASKS = 8;
 const MAX_PROGRESS_EVENTS = 24;
 const MAX_LEGACY_UPDATES = 3;
 
-function isAtLineStart(text: string, index: number): boolean {
-  let cursor = index - 1;
-  while (cursor >= 0 && (text[cursor] === " " || text[cursor] === "\t")) {
-    cursor -= 1;
+/** Whether the end of `text` is inside a code block or inline code, where a tag is an example. */
+function endsInsideCode(text: string): boolean {
+  let fence: string | null = null;
+  const lines = text.split("\n");
+  const lastLine = lines.pop() ?? "";
+  for (const line of lines) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (!marker) continue;
+    if (!fence) fence = marker;
+    else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
   }
-  return cursor < 0 || text[cursor] === "\n";
+  return fence !== null || (lastLine.split("`").length - 1) % 2 === 1;
 }
 
-function findOpenTag(text: string): { index: number; tag: MetadataTag } | null {
+function findOpenTag(
+  text: string,
+  answerSoFar: string
+): { index: number; tag: MetadataTag } | null {
   let earliest: { index: number; tag: MetadataTag } | null = null;
   for (const tag of Object.keys(TAGS) as MetadataTag[]) {
     let index = text.indexOf(TAGS[tag].open);
     while (index >= 0) {
-      if (isAtLineStart(text, index) && (!earliest || index < earliest.index)) {
+      if (earliest && index >= earliest.index) break;
+      if (!endsInsideCode(answerSoFar + text.slice(0, index))) {
         earliest = { index, tag };
         break;
       }
@@ -46,15 +58,10 @@ function findOpenTag(text: string): { index: number; tag: MetadataTag } | null {
 }
 
 function findPartialOpenTagSuffix(text: string): number | null {
-  const lineStart = text.lastIndexOf("\n") + 1;
-  const suffix = text.slice(lineStart);
-  for (const tag of Object.keys(TAGS) as MetadataTag[]) {
-    const open = TAGS[tag].open;
-    if (suffix.length > 0 && suffix.length < open.length && open.startsWith(suffix)) {
-      return lineStart;
-    }
-  }
-  return null;
+  const start = text.lastIndexOf("<");
+  if (start < 0) return null;
+  const suffix = text.slice(start);
+  return Object.values(TAGS).some(({ open }) => open.startsWith(suffix)) ? start : null;
 }
 
 function normalizePlan(raw: string): ChatProgressTask[] | null {
@@ -223,10 +230,49 @@ function normalizePermission(raw: string): ChatPermissionRequest | null {
   }
 }
 
-/** Removes model-authored progress metadata from answer text and emits only validated events. */
+/** Splits text into its leading JSON object and what follows it, once that object is complete. */
+function splitLeadingJsonObject(text: string): { json: string; rest: string } | null {
+  const start = text.search(/\S/);
+  if (start < 0 || text[start] !== "{") return null;
+  let depth = 0;
+  let inString = false;
+  for (let index = start; index < text.length; index += 1) {
+    const char = text[index];
+    if (inString) {
+      if (char === "\\") index += 1;
+      else if (char === '"') inString = false;
+    } else if (char === '"') inString = true;
+    else if (char === "{") depth += 1;
+    else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return { json: text.slice(start, index + 1), rest: text.slice(index + 1) };
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Finds where the answer resumes after a tag the model forgot to close. Null while the text so
+ * far could still be metadata, or the start of its closing tag.
+ */
+function recoverUnclosedTag(text: string): { json: string; answer: string } | null {
+  const split = splitLeadingJsonObject(text);
+  if (!split) return null;
+  const rest = split.rest.trimStart();
+  if (!rest || /^<\/?[a-z_]*$/i.test(rest)) return null;
+  return { json: split.json, answer: rest.replace(/^<\/sara_[a-z]+>/i, "") };
+}
+
+/**
+ * Removes model-authored progress metadata and leaked markup from answer text, and emits only
+ * validated events. `hideThoughtText` is for study modes, where a thought gives the answer away.
+ */
 export function createChatProgressDeltaHandler(
   onDelta: (delta: string) => void,
-  onProgress?: (event: ChatProgressEvent) => void
+  onProgress?: (event: ChatProgressEvent) => void,
+  options: { hideThoughtText?: boolean } = {}
 ): { push: (delta: string) => void; finish: () => void; content: () => string } {
   let buffer = "";
   let answer = "";
@@ -246,6 +292,8 @@ export function createChatProgressDeltaHandler(
     answer += text;
     onDelta(text);
   };
+
+  const thought = createThoughtActivity({ onProgress, hideText: options.hideThoughtText });
 
   const processMetadata = (tag: MetadataTag, raw: string) => {
     if (progressEvents >= MAX_PROGRESS_EVENTS) return;
@@ -305,7 +353,8 @@ export function createChatProgressDeltaHandler(
     }
   };
 
-  const push = (delta: string) => {
+  const readText = (delta: string) => {
+    thought.end();
     buffer += delta;
     while (buffer) {
       if (mode === "discard") {
@@ -313,7 +362,7 @@ export function createChatProgressDeltaHandler(
         return;
       }
       if (mode === "text") {
-        const match = findOpenTag(buffer);
+        const match = findOpenTag(buffer, answer);
         if (match) {
           pushAnswer(buffer.slice(0, match.index));
           buffer = buffer.slice(match.index + TAGS[match.tag].open.length);
@@ -361,7 +410,14 @@ export function createChatProgressDeltaHandler(
         }
         frame += buffer.slice(0, buffer.length - retained);
         buffer = retained ? buffer.slice(-retained) : "";
-        return;
+        const recovered = recoverUnclosedTag(frame + buffer);
+        if (!recovered) return;
+        processMetadata(metadataTag!, recovered.json);
+        frame = "";
+        metadataTag = null;
+        mode = clarificationRequested || permissionRequested ? "discard" : "text";
+        buffer = recovered.answer;
+        continue;
       }
 
       buffer = buffer.slice(-Math.max(0, close.length - 1));
@@ -369,11 +425,18 @@ export function createChatProgressDeltaHandler(
     }
   };
 
+  const filter = createLeakedMarkupFilter({ onText: readText, onThinking: thought.push });
+
   return {
-    push,
+    push: filter.push,
     finish: () => {
+      filter.finish();
+      thought.end();
       if (mode === "text" && buffer.length > 0) {
         pushAnswer(buffer);
+      } else if (mode === "metadata" && !/^\s*(?:\{|$)/.test(frame + buffer)) {
+        // Prose inside a tag that never closed: the first line is the status, the rest is answer.
+        pushAnswer((frame + buffer).trimStart().replace(/^[^\n]*\n?/, ""));
       }
       buffer = "";
       frame = "";

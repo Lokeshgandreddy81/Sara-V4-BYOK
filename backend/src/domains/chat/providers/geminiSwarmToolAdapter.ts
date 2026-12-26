@@ -5,19 +5,24 @@ import { redactSecretsString } from "../../../platform/observability/logger.js";
 import {
   fetchProvider,
   resolveProviderCredentials,
+  resolveToolTurnEffort,
   type LlmGenerateParams,
 } from "./llm.service.js";
+import { ProviderHttpError } from "./providerErrors.js";
+import { fetchWithVisibleThinking, geminiShowsThoughts } from "./visibleThinking.js";
 import {
   abortedToolTurnResult,
-  consumeSseFrames,
+  consumeSseTurn,
   executeStreamingToolRequest,
   finalizeOrRecoverEmptySseTurn,
   isPlainRecord,
   normalizeSwarmUsage,
   parseSseJsonPayload,
-  parseSwarmToolArguments,
   readImageBlock,
+  resolveSseTurnOutcome,
   swarmUsageEquals,
+  type SseFrame,
+  type SseFrameSignal,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
   type SwarmToolTurnMessage,
@@ -25,6 +30,7 @@ import {
   type SwarmToolTurnResult,
   type SwarmToolTurnUsage,
 } from "../application/swarmToolTurnAdapter.js";
+import { parseSwarmToolArguments } from "../application/toolCallRepair.js";
 
 type GeminiJsonResponse = {
   candidates?: Array<{
@@ -38,6 +44,7 @@ type GeminiJsonResponse = {
     };
     finishReason?: unknown;
   }>;
+  promptFeedback?: { blockReason?: unknown };
   usageMetadata?: {
     promptTokenCount?: unknown;
     candidatesTokenCount?: unknown;
@@ -45,6 +52,31 @@ type GeminiJsonResponse = {
     cachedContentTokenCount?: unknown;
   };
 };
+
+/**
+ * Gemini sends a tool call's arguments as one block, not piece by piece, so a long call looks
+ * like silence after the text before it. It also closes the stream itself when done.
+ */
+const GEMINI_SILENCE_LIMITS = { betweenFramesMs: 120_000, afterFinishMs: 15_000 };
+
+const GEMINI_BLOCKED_FINISH_REASONS = new Set([
+  "SAFETY",
+  "RECITATION",
+  "BLOCKLIST",
+  "PROHIBITED_CONTENT",
+  "SPII",
+]);
+
+/** Google refused the prompt or the answer, so asking again gets the same nothing. */
+function geminiEmptyReason(finishReason: unknown, promptFeedback: unknown): string | undefined {
+  const blockReason = isPlainRecord(promptFeedback) ? promptFeedback["blockReason"] : undefined;
+  if (typeof blockReason === "string" && /^[A-Z][A-Z0-9_]{0,39}$/.test(blockReason)) {
+    return `PROMPT_BLOCKED:${blockReason}`;
+  }
+  return typeof finishReason === "string" && GEMINI_BLOCKED_FINISH_REASONS.has(finishReason)
+    ? `FINISH_REASON:${finishReason}`
+    : undefined;
+}
 
 function parseGeminiArgs(args: unknown): {
   input: Record<string, unknown>;
@@ -96,15 +128,20 @@ function parseGeminiJsonResponse(
     data.usageMetadata?.cachedContentTokenCount
   );
   const finish = data.candidates?.[0]?.finishReason;
+  const emptyReason = geminiEmptyReason(finish, data.promptFeedback);
   return {
-    text: parts
-      .flatMap((part) =>
-        typeof part.text === "string" && part.thought !== true ? [part.text] : []
-      )
-      .join("\n"),
-    toolCalls,
-    stopReason: toolCalls.length ? "tool_use" : finish === "MAX_TOKENS" ? "max_tokens" : "end_turn",
+    ...resolveSseTurnOutcome({
+      text: parts
+        .flatMap((part) =>
+          typeof part.text === "string" && part.thought !== true ? [part.text] : []
+        )
+        .join("\n"),
+      toolCalls,
+      interrupted: false,
+      reachedOutputLimit: finish === "MAX_TOKENS",
+    }),
     usage,
+    ...(emptyReason ? { emptyReason } : {}),
   };
 }
 
@@ -117,6 +154,7 @@ export function createGeminiSwarmToolTurnAdapter(
     | "injectedApiKey"
     | "injectedBaseUrl"
     | "allowLocalHttpForTests"
+    | "effort"
   >
 ): SwarmToolTurnAdapter | null {
   const model = getModelMeta(resolveLiveModelId(llmParams.modelId));
@@ -137,13 +175,19 @@ export function createGeminiSwarmToolTurnAdapter(
     llmParams.allowLocalHttpForTests
   );
   if (credentials.provider !== "google") return null;
+  const thinkingLevel = resolveToolTurnEffort(llmParams, "google", credentials.upstreamModelId);
 
-  const buildRequest = (params: SwarmToolTurnParams, stream: boolean) => {
+  const buildRequest = (params: SwarmToolTurnParams, stream: boolean, showThinking = false) => {
+    const thinkingConfig = {
+      ...(thinkingLevel ? { thinkingLevel } : {}),
+      ...(showThinking ? { includeThoughts: true } : {}),
+    };
     const body: Record<string, unknown> = {
       systemInstruction: { parts: [{ text: params.systemPrompt }] },
       contents: toGeminiContents(params.messages),
       generationConfig: {
         maxOutputTokens: Math.min(model.maxOutputTokens ?? 8192, params.maxOutputTokens ?? 8192),
+        ...(Object.keys(thinkingConfig).length > 0 ? { thinkingConfig } : {}),
       },
       ...(params.tools.length
         ? {
@@ -159,7 +203,9 @@ export function createGeminiSwarmToolTurnAdapter(
                 }),
               },
             ],
-            toolConfig: { functionCallingConfig: { mode: "AUTO" } },
+            toolConfig: {
+              functionCallingConfig: { mode: params.toolChoice === "none" ? "NONE" : "AUTO" },
+            },
           }
         : {}),
     };
@@ -180,10 +226,7 @@ export function createGeminiSwarmToolTurnAdapter(
 
   const assertOkResponse = async (response: Response) => {
     if (!response.ok) {
-      const errorBody = await response.text().catch(() => "");
-      throw new Error(
-        `Provider API error (${response.status}): ${redactSecretsString(errorBody || response.statusText)}`
-      );
+      throw new ProviderHttpError("Provider", response, await response.text().catch(() => ""));
     }
   };
 
@@ -202,11 +245,19 @@ export function createGeminiSwarmToolTurnAdapter(
     },
 
     async streamToolTurn(params, onEvent): Promise<SwarmToolTurnResult> {
-      const { url, init } = buildRequest(params, true);
       return executeStreamingToolRequest<GeminiJsonResponse>({
         signal: params.signal,
         onEvent,
-        fetchResponse: () => fetchProvider(url, init, llmParams.allowLocalHttpForTests === true),
+        fetchResponse: () =>
+          fetchWithVisibleThinking({
+            apiKey: credentials.apiKey,
+            modelId: credentials.upstreamModelId,
+            available: geminiShowsThoughts(credentials.upstreamModelId),
+            send: (showThinking) => {
+              const { url, init } = buildRequest(params, true, showThinking);
+              return fetchProvider(url, init, llmParams.allowLocalHttpForTests === true);
+            },
+          }),
         assertOk: assertOkResponse,
         parseJsonFallback: (data) => parseGeminiJsonResponse(data, params.messages.length),
         consumeSse: async (response) => {
@@ -214,14 +265,16 @@ export function createGeminiSwarmToolTurnAdapter(
           const toolCalls: SwarmToolCall[] = [];
           let partCounter = 0;
           let finishReason: unknown;
+          let promptFeedback: unknown;
           let inputTokens: number | undefined;
           let outputTokens: number | undefined;
           let totalTokens: number | undefined;
           let cachedTokens: number | undefined;
           let lastUsage: SwarmToolTurnUsage | null = null;
 
-          const { aborted } = await consumeSseFrames(response, params.signal, (frame) => {
-            if (!frame.data || frame.data === "[DONE]") return;
+          const onFrame = (frame: SseFrame): SseFrameSignal | void => {
+            if (!frame.data) return;
+            if (frame.data === "[DONE]") return "end";
             const { payload, error } = parseSseJsonPayload(frame.data, frame.event);
             if (error) {
               const prefix = error.status !== undefined ? ` (${error.status})` : "";
@@ -231,15 +284,14 @@ export function createGeminiSwarmToolTurnAdapter(
             }
             if (!isPlainRecord(payload)) return;
 
+            let signalled: SseFrameSignal | undefined;
+            promptFeedback ??= payload["promptFeedback"];
             const candidates = Array.isArray(payload["candidates"])
               ? payload["candidates"]
               : undefined;
             const candidate =
               candidates && isPlainRecord(candidates[0]) ? candidates[0] : undefined;
             if (candidate) {
-              if (candidate["finishReason"] !== undefined) {
-                finishReason = candidate["finishReason"];
-              }
               const content = isPlainRecord(candidate["content"])
                 ? candidate["content"]
                 : undefined;
@@ -248,13 +300,14 @@ export function createGeminiSwarmToolTurnAdapter(
                 const currentPartIndex = partCounter;
                 partCounter += 1;
                 if (!isPlainRecord(part)) continue;
-                if (
-                  typeof part["text"] === "string" &&
-                  part["thought"] !== true &&
-                  part["text"].length > 0
-                ) {
-                  text += part["text"];
-                  onEvent({ type: "text_delta", delta: part["text"] });
+                signalled = "output";
+                if (typeof part["text"] === "string" && part["text"].length > 0) {
+                  if (part["thought"] === true) {
+                    onEvent({ type: "reasoning_delta", delta: part["text"] });
+                  } else {
+                    text += part["text"];
+                    onEvent({ type: "text_delta", delta: part["text"] });
+                  }
                 }
                 const call = isPlainRecord(part["functionCall"]) ? part["functionCall"] : undefined;
                 if (call && typeof call["name"] === "string") {
@@ -279,6 +332,10 @@ export function createGeminiSwarmToolTurnAdapter(
                   toolCalls.push(toolCall);
                   onEvent({ type: "tool_call_ready", toolCall });
                 }
+              }
+              if (candidate["finishReason"]) {
+                finishReason = candidate["finishReason"];
+                signalled = "finish";
               }
             }
 
@@ -313,6 +370,15 @@ export function createGeminiSwarmToolTurnAdapter(
                 onEvent({ type: "usage", usage: nextUsage });
               }
             }
+            return signalled;
+          };
+
+          const { aborted, interrupted } = await consumeSseTurn({
+            response,
+            signal: params.signal,
+            onFrame,
+            hasPartialResult: () => text.trim().length > 0 || toolCalls.length > 0,
+            limits: GEMINI_SILENCE_LIMITS,
           });
 
           if (aborted || params.signal.aborted) {
@@ -321,15 +387,16 @@ export function createGeminiSwarmToolTurnAdapter(
             return abortedResult;
           }
 
+          const emptyReason = geminiEmptyReason(finishReason, promptFeedback);
           const result: SwarmToolTurnResult = {
-            text,
-            toolCalls,
-            stopReason: toolCalls.length
-              ? "tool_use"
-              : finishReason === "MAX_TOKENS"
-                ? "max_tokens"
-                : "end_turn",
+            ...resolveSseTurnOutcome({
+              text,
+              toolCalls,
+              interrupted,
+              reachedOutputLimit: finishReason === "MAX_TOKENS",
+            }),
             usage: lastUsage,
+            ...(emptyReason ? { emptyReason } : {}),
           };
           return finalizeOrRecoverEmptySseTurn({
             parsedResult: result,

@@ -4,9 +4,11 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { MODEL_REGISTRY, type ProviderId } from "@charan-interiors/contracts";
-import { BUILTIN_SUBAGENT_SPECS } from "./subagentBuiltinTypes.js";
+import { BUILTIN_SUBAGENT_SPECS, READING_TOOL_NAMES } from "./subagentBuiltinTypes.js";
+import { isSpecialistReadingEnabled } from "./subagentToolPolicy.js";
 import type { SubagentPatchPreview } from "./subagentPatchPreview.js";
 import { resolveCatalogModelPricing } from "./swarmModelTier.js";
+import { editDistance } from "./toolCallRepair.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -153,7 +155,7 @@ export interface SubagentRecord {
 export const DEFINE_SUBAGENT_TOOL_DEFINITION = {
   name: "define_subagent",
   description:
-    "Define a custom subagent type for this conversation that can then be invoked with invoke_subagent.",
+    "Define a subagent type of your own for this conversation, to start with invoke_subagent. It can look at the same things as the built-in type `self`.",
   input_schema: {
     type: "object",
     properties: {
@@ -182,14 +184,14 @@ export const DEFINE_SUBAGENT_TOOL_DEFINITION = {
 export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
   name: "invoke_subagent",
   description:
-    "Launch a background subagent with its own conversationId. Runs asynchronously and notifies the parent when complete (no polling needed). You may invoke multiple subagents in parallel in a single turn.",
+    "Start a subagent that works on its own in the background. You get its report when it is done, so there is no need to poll. Start several in one turn to have them work side by side.",
   input_schema: {
     type: "object",
     properties: {
       TypeName: {
         type: "string",
         description:
-          "Type name of the subagent to invoke. Built-in types: self, research, planner, ai-architect, deployment-expert, performance-optimizer (aliases like explore -> research and general -> self are also supported, or any custom name from define_subagent).",
+          "The type of subagent to start: one of the available types, or a name from define_subagent.",
       },
       Role: {
         type: "string",
@@ -197,7 +199,8 @@ export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
       },
       Prompt: {
         type: "string",
-        description: "Clear, actionable task description and expected output.",
+        description:
+          "The task, with everything the subagent has to know, since it does not see this conversation. Say what its report should contain.",
       },
       Model: {
         type: "string",
@@ -367,20 +370,6 @@ export function normalizeSubagentTypeName(raw: unknown): string | null {
 
 export function isSubagentModelTier(raw: unknown): raw is SubagentModelTier {
   return typeof raw === "string" && (SUBAGENT_MODEL_TIERS as readonly string[]).includes(raw);
-}
-
-function editDistance(a: string, b: string): number {
-  const row = Array.from({ length: b.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= a.length; i += 1) {
-    let previous = row[0]!;
-    row[0] = i;
-    for (let j = 1; j <= b.length; j += 1) {
-      const current = row[j]!;
-      row[j] = Math.min(row[j]! + 1, row[j - 1]! + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
-      previous = current;
-    }
-  }
-  return row[b.length]!;
 }
 
 /** The closest known type or alias to a mistyped TypeName, if one is near enough. */
@@ -652,16 +641,22 @@ export function resolveSubagentModel(params: {
   return resolveSubagentModelTarget(params).upstreamModelId;
 }
 
+/** The tools of a type without a narrow job of its own. */
+const generalToolNames = () => (isSpecialistReadingEnabled() ? READING_TOOL_NAMES : []);
+
 export function createDefaultSubagentDefinitions(): SubagentDefinition[] {
+  const generalAccess = isSpecialistReadingEnabled()
+    ? "Reads the workspace, attached documents and the web."
+    : "Sees only what you pass on to it.";
   return BUILTIN_SUBAGENT_SPECS.map((spec) => ({
     name: spec.name,
-    description: spec.description,
+    description: spec.builtinToolNames ? spec.description : `${spec.description} ${generalAccess}`,
     systemPrompt: spec.systemPrompt,
     enableWriteTools: spec.enableWriteTools,
     enableMcpTools: spec.enableMcpTools,
     enableSubagentTools: spec.enableSubagentTools,
     defaultModelTier: spec.defaultModelTier,
-    builtinToolNames: spec.builtinToolNames,
+    builtinToolNames: spec.builtinToolNames ?? generalToolNames(),
     isBuiltin: true,
   }));
 }
@@ -707,6 +702,7 @@ export class SubagentTypeRegistry {
       enableWriteTools: false,
       enableMcpTools: false,
       enableSubagentTools: input.EnableSubagentTools === true,
+      builtinToolNames: generalToolNames(),
       isBuiltin: false,
     };
     this.definitions.set(name, definition);
@@ -761,11 +757,17 @@ export class SubagentTypeRegistry {
     return registered;
   }
 
-  formatAvailableTypesSummary(options?: { includeBuiltins?: boolean }): string {
-    const includeBuiltins = options?.includeBuiltins === true;
+  /** One line for each type that `isUsable` lets through: built-in ones first, then by name. */
+  formatAvailableTypesSummary(
+    isUsable: (definition: SubagentDefinition) => boolean = () => true
+  ): string {
     return [...this.definitions.values()]
-      .filter((def) => includeBuiltins || !def.isBuiltin)
-      .sort((a, b) => a.name.localeCompare(b.name))
+      .filter(isUsable)
+      .sort(
+        (a, b) =>
+          Number(b.isBuiltin ?? false) - Number(a.isBuiltin ?? false) ||
+          a.name.localeCompare(b.name)
+      )
       .map((def) => {
         const summary = def.description.replace(/\s+/g, " ").trim().slice(0, 240);
         return `- ${def.name}: ${summary}`;

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import type { LearnerFlashcard } from "@charan-interiors/contracts";
 import { describe, it } from "node:test";
 import {
   fetchFlashcardsMastery,
-  formatCodingSubmissionMessage,
+  formatSubmissionMessage,
   rateFlashcard,
   revealCodingSolution,
   revealFlashcard,
@@ -36,15 +37,18 @@ describe("learningCardsApi", () => {
     assert.equal(calls[0]?.url, "/api/chat/flashcards/card-1/reveal");
     assert.deepEqual(calls[0]?.body, { conversationId: "conv 1" });
 
-    const rated = await rateFlashcard(
-      "c",
-      "card-1",
-      3,
-      "u",
-      fakeFetch(200, { deduplicated: false }, calls)
+    const card = { id: "card-1", schedule: { reps: 2 } } as LearnerFlashcard;
+    const rate = (shown: LearnerFlashcard) =>
+      rateFlashcard("c", shown, 3, "u", fakeFetch(200, { deduplicated: false }, calls));
+    assert.equal((await rate(card)).deduplicated, false);
+    await rate(card);
+    await rate({ ...card, schedule: { ...card.schedule, reps: 3 } });
+    const [, first, retry, nextReview] = calls.map(
+      ({ body }) => body as { rating: number; requestId: string }
     );
-    assert.equal(rated.deduplicated, false);
-    assert.equal((calls[1]?.body as { rating: number }).rating, 3);
+    assert.equal(first?.rating, 3);
+    assert.equal(retry?.requestId, first?.requestId, "a retry counts once");
+    assert.notEqual(nextReview?.requestId, first?.requestId);
   });
 
   it("submits code and reveals the solution", async () => {
@@ -71,8 +75,8 @@ describe("learningCardsApi", () => {
 
   it("formats the learner's submission as a fenced block", () => {
     assert.equal(
-      formatCodingSubmissionMessage("Add one", "JavaScript", "return x + 1;"),
-      "My submission for **Add one**:\n\n```javascript\nreturn x + 1;\n```"
+      formatSubmissionMessage("solution", "Add one", "JavaScript", "return x + 1;"),
+      "My solution for “Add one”:\n\n```javascript\nreturn x + 1;\n```"
     );
   });
 

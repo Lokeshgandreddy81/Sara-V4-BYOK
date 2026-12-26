@@ -52,6 +52,10 @@ export interface UseConversationHydrationResult {
   conversationsReady: boolean;
   /** True until the saved chat list request has finished (loaded, refused or failed). */
   conversationListLoading: boolean;
+  conversationListFailed: boolean;
+  /** The open chat has messages that couldn't be loaded. */
+  activeConversationFailed: boolean;
+  retryLoadingConversations: () => void;
   remoteSearchResults: ConversationSearchHit[];
   isSearchingRemote: boolean;
   pendingSearchJump: { conversationId: string; messageId: string } | null;
@@ -80,6 +84,10 @@ export function useConversationHydration(
   const [settledConversationListUserId, setSettledConversationListUserId] = useState<string | null>(
     null
   );
+  const [failedListUserId, setFailedListUserId] = useState<string | null>(null);
+  const [failedConversationId, setFailedConversationId] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const retryLoadingConversations = useCallback(() => setLoadAttempt((attempt) => attempt + 1), []);
   const [remoteSearchResults, setRemoteSearchResults] = useState<ConversationSearchHit[]>([]);
   const [isSearchingRemote, setIsSearchingRemote] = useState(false);
   const [pendingSearchJump, setPendingSearchJump] = useState<{
@@ -102,7 +110,7 @@ export function useConversationHydration(
     void (async () => {
       try {
         const response = await authenticatedChatFetch("/api/conversations", {}, userId);
-        if (!response.ok) return;
+        if (!response.ok) throw new Error(`Chats could not be loaded: HTTP ${response.status}`);
         const data = (await response.json()) as {
           conversations: Array<{
             id: string;
@@ -194,9 +202,11 @@ export function useConversationHydration(
           if (selectedConversation?.model) {
             setSelectedModel(getSelectableChatModel(selectedConversation.model));
           }
+          setFailedListUserId(null);
         }
       } catch {
-        /* offline state remains usable as temporary local chat */
+        // New chats still work.
+        if (!cancelled) setFailedListUserId(userId);
       } finally {
         if (!cancelled) setSettledConversationListUserId(userId);
       }
@@ -208,6 +218,7 @@ export function useConversationHydration(
     currentUserId,
     getSelectableChatModel,
     isDraftConversationId,
+    loadAttempt,
     mapStoredConversationToChatConversation,
     setActiveConversationId,
     setConversations,
@@ -232,13 +243,15 @@ export function useConversationHydration(
           {},
           userId
         );
-        if (!detailResponse.ok || cancelled) return;
+        if (cancelled) return;
+        if (!detailResponse.ok) throw new Error(`HTTP ${detailResponse.status}`);
         const detail = (await detailResponse.json()) as {
           conversation: Partial<StoredConversationInput> &
             Pick<StoredConversationInput, "checkpoint" | "messages">;
         };
         hydratedConversationIdsRef.current.add(convId);
         if (cancelled) return;
+        setFailedConversationId(null);
         setConversations((prev) =>
           prev.map((item) => {
             if (item.id !== convId) return item;
@@ -265,7 +278,7 @@ export function useConversationHydration(
           })
         );
       } catch {
-        /* ignore lazy-hydration network failure; existing messages remain intact */
+        if (!cancelled) setFailedConversationId(convId);
       }
     })();
     return () => {
@@ -276,6 +289,7 @@ export function useConversationHydration(
     currentUserId,
     getSelectableChatModel,
     isDraftConversationId,
+    loadAttempt,
     mapStoredConversationToChatConversation,
     setConversations,
   ]);
@@ -338,6 +352,10 @@ export function useConversationHydration(
     conversationsReady: loadedConversationsUserId === currentUserId,
     conversationListLoading:
       Boolean(currentUserId) && settledConversationListUserId !== currentUserId,
+    conversationListFailed: Boolean(currentUserId) && failedListUserId === currentUserId,
+    activeConversationFailed:
+      Boolean(activeConversationId) && failedConversationId === activeConversationId,
+    retryLoadingConversations,
     remoteSearchResults,
     isSearchingRemote,
     pendingSearchJump,

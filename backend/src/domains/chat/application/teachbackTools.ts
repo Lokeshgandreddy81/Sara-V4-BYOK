@@ -109,17 +109,24 @@ export function getTeachbackSystemPrompt(state?: TeachbackSessionState, topic?: 
   return `${base}\n\n${rubricContext}`;
 }
 
+/** The teach-back session of one conversation, with its rubric. */
 export class TeachbackSessionStore {
-  private readonly byConversation = new Map<string, TeachbackSessionState>();
-  private readonly bySessionId = new Map<string, TeachbackSessionState>();
+  private session: TeachbackSessionState | undefined;
+
+  get current(): TeachbackSessionState | undefined {
+    return this.session;
+  }
+
+  restore(session: TeachbackSessionState): void {
+    this.session = session;
+  }
 
   startSession(
     conversationId: string,
     rubric: TeachbackSessionState["rubric"]
   ): TeachbackSessionState {
-    const sessionId = `tb-${crypto.randomUUID().slice(0, 8)}`;
-    const state: TeachbackSessionState = {
-      sessionId,
+    this.session = {
+      sessionId: `tb-${crypto.randomUUID().slice(0, 8)}`,
       conversationId,
       topic: rubric.topic,
       ...(rubric.roadmapNodeId ? { roadmapNodeId: rubric.roadmapNodeId } : {}),
@@ -129,23 +136,13 @@ export class TeachbackSessionStore {
       concluded: false,
       updatedAt: Date.now(),
     };
-    this.byConversation.set(conversationId, state);
-    this.bySessionId.set(sessionId, state);
-    return state;
-  }
-
-  getByConversation(conversationId: string): TeachbackSessionState | undefined {
-    return this.byConversation.get(conversationId);
-  }
-
-  getBySessionId(sessionId: string): TeachbackSessionState | undefined {
-    return this.bySessionId.get(sessionId);
+    return this.session;
   }
 
   recordProbe(
     sessionId: string
   ): { ok: true; state: TeachbackSessionState } | { ok: false; error: string } {
-    const state = this.bySessionId.get(sessionId);
+    const state = this.find(sessionId);
     if (!state) {
       return { ok: false, error: `Teach-back session "${sessionId}" was not found.` };
     }
@@ -170,7 +167,7 @@ export class TeachbackSessionStore {
     sessionId: string,
     verdict: TeachbackVerdict
   ): { ok: true; state: TeachbackSessionState } | { ok: false; error: string } {
-    const state = this.bySessionId.get(sessionId);
+    const state = this.find(sessionId);
     if (!state) {
       return { ok: false, error: `Teach-back session "${sessionId}" was not found.` };
     }
@@ -181,17 +178,10 @@ export class TeachbackSessionStore {
     return { ok: true, state };
   }
 
-  getActiveMetadataForConversation(conversationId: string, topic?: string): TeachbackMetadata {
-    return toTeachbackMetadata(this.byConversation.get(conversationId), topic);
-  }
-
-  clear(): void {
-    this.byConversation.clear();
-    this.bySessionId.clear();
+  find(sessionId: string): TeachbackSessionState | undefined {
+    return this.session?.sessionId === sessionId ? this.session : undefined;
   }
 }
-
-export const teachbackSessionStore = new TeachbackSessionStore();
 
 export function getTeachbackToolDefinitions(): TeachbackAnthropicToolDefinition[] {
   return [
@@ -298,7 +288,7 @@ export function getTeachbackToolDefinitions(): TeachbackAnthropicToolDefinition[
 
 export interface TeachbackToolExecutionContext {
   conversationId: string;
-  store?: TeachbackSessionStore | undefined;
+  store: TeachbackSessionStore;
 }
 
 export interface TeachbackToolExecutionResult {
@@ -313,7 +303,7 @@ export function executeTeachbackTool(
   rawInput: unknown,
   context: TeachbackToolExecutionContext
 ): TeachbackToolExecutionResult {
-  const store = context.store ?? teachbackSessionStore;
+  const { store } = context;
 
   if (toolName === "start_teachback_session") {
     const parsed = StartTeachbackSessionInputSchema.safeParse(rawInput);
@@ -396,7 +386,7 @@ export function executeTeachbackTool(
     }
 
     const input = parsed.data;
-    const state = store.getBySessionId(input.sessionId);
+    const state = store.find(input.sessionId);
     if (!state) {
       return {
         isError: true,

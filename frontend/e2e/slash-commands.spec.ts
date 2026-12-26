@@ -250,8 +250,9 @@ test.describe("Slash Commands Popover & Execution", () => {
     await expect(menu).toBeVisible();
     await menu.getByRole("option").filter({ hasText: "/btw" }).first().click();
     await expect(menu).toHaveCount(0);
-    await expect(composer).toHaveValue("");
+    // The side question brings a composer of its own.
     await expect(page.getByTestId("branched-chat-side-pane")).toBeVisible();
+    await expect(composer.first()).toHaveValue("");
   });
 
   test("selecting /plan switches to Plan mode, /teamwork switches to Swarm mode, and /clear clears draft", async ({

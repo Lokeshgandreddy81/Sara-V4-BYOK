@@ -4,6 +4,7 @@ import Database from "better-sqlite3";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
 import {
   buildChapterDocumentChunks,
+  embedStoredDocument,
   indexChapterDocument,
   searchChapterDocumentHybrid,
 } from "./chapterIndexing.service.js";
@@ -170,4 +171,53 @@ test("indexChapterDocument batches embeddings cleanly at <= 64 chunks per reques
   assert.equal(status.hasEmbeddings, true);
   assert.equal(status.mode, "hybrid");
   assert.deepEqual(batchSizes, [64, 6]);
+});
+
+test("a stored document can be found by what it means, once its embeddings are made", async () => {
+  const repository = createTestRepository();
+  const ids = { userId: "student", documentId: "book" };
+  const pages = ["Demand falls when the price rises.", "The exam is on 14 May."];
+  await repository.upsertDocumentChunks(ids.userId, {
+    documentId: ids.documentId,
+    documentTitle: "Book",
+    chunks: pages.map((content, i) => ({ chunkIndex: i, pageNumber: i + 1, content })),
+  });
+  const stored = await repository.readStoredPages(ids.userId, ids.documentId);
+  const embed = (embedBatch: Parameters<typeof embedStoredDocument>[0]["embedBatch"]) =>
+    embedStoredDocument({ repository, ...ids, embedBatch });
+
+  // No provider for embeddings, or one that fails: the document stays as it is.
+  assert.equal((await embed(async () => null)).mode, "lexical");
+  assert.equal((await embed(() => Promise.reject(new Error("429")))).mode, "lexical");
+
+  const { mode } = await embed(async (texts) => ({
+    model: "test",
+    vectors: texts.map((text) => (text.includes("exam") ? [0, 1] : [1, 0])),
+  }));
+  assert.equal(mode, "hybrid");
+  assert.deepEqual(await repository.readStoredPages(ids.userId, ids.documentId), stored);
+  const [found] = await repository.searchHybrid(ids.userId, "परीक्षा कब है", {
+    documentId: ids.documentId,
+    queryEmbedding: [0, 1],
+  });
+  assert.equal(found?.pageNumber, 2);
+});
+
+test("a document that is deleted while its embeddings are made stays deleted", async () => {
+  const repository = createTestRepository();
+  const ids = { userId: "student", documentId: "book" };
+  await repository.upsertDocumentChunks(ids.userId, {
+    documentId: ids.documentId,
+    documentTitle: "Book",
+    chunks: [{ chunkIndex: 0, content: "Demand falls." }],
+  });
+  const { indexed } = await embedStoredDocument({
+    repository,
+    ...ids,
+    embedBatch: async (texts) => {
+      await repository.deleteDocumentChunks(ids.userId, ids.documentId);
+      return { model: "test", vectors: texts.map(() => [1, 0]) };
+    },
+  });
+  assert.equal(indexed, false);
 });

@@ -11,7 +11,11 @@ import { setSkillRepository } from "../../skills/application/skillRepositoryProv
 import { SkillRepository } from "../../skills/repositories/skillRepository.js";
 import { createSubagentToolCoordinator } from "./subagentExecutor.js";
 import { createSwarmBoardManager } from "./subagentSwarmTool.js";
-import { SEND_MESSAGE_TOOL_DEFINITION, SubagentTypeRegistry } from "./subagentPrimitives.js";
+import {
+  SEND_MESSAGE_TOOL_DEFINITION,
+  SubagentTypeRegistry,
+  type SubagentDefinition,
+} from "./subagentPrimitives.js";
 import {
   AUTO_PERMISSION_RULES,
   DEFAULT_PERMISSION_RULES,
@@ -119,7 +123,8 @@ test("loadChatSkillsContext populates skillAgents from SkillRepository while kee
 
 test("SubagentTypeRegistry normalizes skill agents, protects built-ins, enforces read-only by default, and formats summaries", () => {
   const registry = new SubagentTypeRegistry();
-  assert.equal(registry.formatAvailableTypesSummary(), "");
+  const ownTypes = (type: SubagentDefinition) => !type.isBuiltin;
+  assert.equal(registry.formatAvailableTypesSummary(ownTypes), "");
 
   const registered = registry.registerSkillAgents([
     {
@@ -171,18 +176,18 @@ test("SubagentTypeRegistry normalizes skill agents, protects built-ins, enforces
   assert.ok(alpha);
   assert.deepEqual(alpha.builtinToolNames, []);
 
-  // Sorted non-builtin summary
+  // Sorted by name, and only the types that the filter lets through
   assert.equal(
-    registry.formatAvailableTypesSummary(),
+    registry.formatAvailableTypesSummary(ownTypes),
     [
       "- alpha-searcher: Read-only web searcher",
       "- research-specialist: Deep citation verifier",
     ].join("\n")
   );
-  // Including built-ins includes all types sorted
-  const allSummary = registry.formatAvailableTypesSummary({ includeBuiltins: true });
-  assert.match(allSummary, /^- ai-architect:/m);
-  assert.match(allSummary, /^- research-specialist: Deep citation verifier$/m);
+  // Without a filter: every type, the built-in ones first
+  const allTypes = registry.formatAvailableTypesSummary().split("\n");
+  assert.match(allTypes[0] ?? "", /^- ai-architect:/);
+  assert.equal(allTypes.at(-1), "- research-specialist: Deep citation verifier");
 
   // Skill tools are metadata only in this release.
   const writeRegistry = new SubagentTypeRegistry();
@@ -678,6 +683,50 @@ test("subagentExecutor fails over on 404 invalid model and projects timed_out st
         ev.agent.status === "timed_out"
     );
     assert.ok(timedOutEvent, "Expected timed_out status to be projected to swarm_agent_update UI");
+  } finally {
+    await coordinator.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  }
+});
+
+test("a follow-up that comes too late fails once, and is not started again and again", async (context) => {
+  context.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "sara-subagent-too-late-"));
+  const started: string[] = [];
+  let turns = 0;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-opus-5.5",
+    providerId: "anthropic",
+    conversationId: "conv-too-late",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: base,
+    baseSubagentTools: [],
+    stopWorkAt: Date.now() + 60_000,
+    onProgress: (event) => {
+      if (event.type === "activity" && event.status === "active") started.push(event.summary);
+    },
+    executeSandboxTool: async () => ({ content: "ok" }),
+    runToolLoop: async () => ({ finalText: `Report ${(turns += 1)}.` }),
+  });
+  try {
+    const invoked = await coordinator.executeTool("invoke_subagent", {
+      TypeName: "self",
+      Role: "Researcher",
+      Prompt: "Look into it.",
+    });
+    const { conversationId } = JSON.parse(invoked.content) as { conversationId: string };
+    assert.match((await coordinator.waitForPendingWakeup())!.join(), /Report 1\./);
+
+    context.mock.timers.tick(55_000);
+    await coordinator.executeTool("send_message", {
+      Recipient: conversationId,
+      Message: "One more thing.",
+    });
+    assert.match((await coordinator.waitForPendingWakeup())!.join(), /status=failed.*time/s);
+    assert.equal(coordinator.hasActiveSubagents(), false);
+    assert.equal(turns, 1);
+    assert.deepEqual(started, ["Running Researcher", "Running Researcher"]);
   } finally {
     await coordinator.dispose();
     await fs.rm(base, { recursive: true, force: true });

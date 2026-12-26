@@ -1,17 +1,36 @@
 import {
   confirmUnredactedImages,
+  fetchAccountProviders,
   getProviderChatRequestConfig,
   loadPrivacyPreferences,
+  mayBeSent,
 } from "../../customize/publicApi";
-import { getLinkedDocument, normalizeChapterDocumentId } from "../../chapters/publicApi";
+import {
+  embedStoredDocument,
+  getLinkedDocument,
+  linkDocumentToThread,
+  normalizeChapterDocumentId,
+} from "../../chapters/publicApi";
 import {
   authenticatedChatFetch,
+  cancelActiveRun,
   consumeChatStream,
   formatChatRequestError,
+  StreamEndedEarlyError,
 } from "../../../app/api/chatApi";
 import {
-  chatAttachmentsForContext,
+  earlierPhotos,
+  photosOf,
+  filesForMessage,
+  rememberText,
+  storeText,
+  textToSend,
+  type AttachedFile,
+} from "../../../app/files/attachedFiles";
+import {
   chatImageAttachments,
+  isPdfFile,
+  requestBytes,
   type ChatAttachmentFile,
 } from "../../../app/files/chatAttachments";
 import { base64ToBlob, uploadBlobForProcessing } from "../../../app/files/storageUploads";
@@ -26,7 +45,7 @@ import type {
   ResponseVersion,
 } from "../components/chatTypes";
 import { attachRegeneratedVersions } from "./responseVersions";
-import { buildPromptWithQuotes } from "./chatQuotes";
+import { buildRequestMessages } from "./requestMessages";
 import type {
   ChatClarificationRequest,
   ChatExecutionTrace,
@@ -36,7 +55,7 @@ import type {
   ChatRequest,
   TokenUsage,
 } from "@charan-interiors/contracts";
-import type { SkillItem } from "../../skills";
+import { keepSkillsForSavedConversation, type SkillItem } from "../../skills/publicApi";
 import { chatToolSelectionRequestFields, moveChatToolSelection } from "./chatToolSelection";
 import {
   chatRunStore,
@@ -45,24 +64,32 @@ import {
 } from "../state/chatRunStore";
 export { createQueuedRunRequest, pendingUserMessageSaves };
 import type { QueuedChatMessage } from "../state/chatRunStore";
-import { chatConversationStore } from "../state/chatConversationStore";
+import { chatConversationStore, isDraftConversationId } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
-import { isLiveSubagentStatus } from "./workspaceNavigation";
 import type { SandboxPolicyMode } from "./permissionGate";
+import { alignToFinalText } from "../components/answerTimeline";
 import {
+  activitiesToSave,
   applyChatProgressEvent,
+  endSwarm,
   extractVisualRepairStatus,
   getInitialChatProgress,
   parseChatClarificationRequest,
   parseChatPermissionRequest,
+  planTasks,
   resolveClarificationAssistantContent,
   retainProgressOnPermissionPause,
   retainTaskProgressOnPause,
+  settleActivities,
   type LiveChatProgress,
 } from "../components/thinkingProgress";
 import { parseTokenUsage } from "./contextCompaction";
-import { parseChatModeMetadata, pickChatModeMetadata, type ChatModeMetadata } from "./modeMetadata";
-import { resolveTeachingPracticeContent } from "./teachingPracticeMessage";
+import {
+  parseChatModeMetadata,
+  pickChatModeMetadata,
+  textToSave,
+  type ChatModeMetadata,
+} from "./modeMetadata";
 
 function parseExecutionTrace(raw: unknown): ChatExecutionTrace | undefined {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
@@ -106,8 +133,6 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   questionAnswer?: QuestionAnswerSubmission;
   /** Structured attempt on the active /practice problem, formatted server-side. */
   practiceAttempt?: PracticeAttemptSubmission;
-  /** /coding: the learner just submitted code for this challenge (graded server-side). */
-  codingSubmission?: { challengeId: string };
   /** The roadmap node a node action was clicked on (catalog ids; validated server-side). */
   roadmapAnchor?: ChatRequest["roadmapAnchor"];
   /** Sticky slash-command mode for this message; "default" leaves the mode (the pill's exit). */
@@ -129,6 +154,8 @@ export interface ResumableChatRunPointer {
   lastEventId: string;
   conversationId: string;
   startedAt: number;
+  /** The bubble showing this run as failed, which the recovered answer replaces. */
+  failedMessageId?: string;
 }
 
 function saveResumableChatRun(pointer: ResumableChatRunPointer): void {
@@ -200,142 +227,58 @@ function createThrottledResumableChatRunSaver(delayMs = 0) {
   };
 }
 
+const TEXT_BATCH_HIDDEN_TAB_MS = 120;
+
 /**
- * Batches rapid SSE token deltas onto vsync frames (~25ms cadence) so both live
- * streams and reload replays stay smooth without freezing the browser tab.
+ * Groups the text of rapid SSE events into one store update per frame, so a fast model does not
+ * trigger a render per token. Pacing what the reader sees is the job of `usePacedText`.
  */
-function snapUtf16SafeBoundary(text: string, targetLen: number): number {
-  if (targetLen >= text.length) return text.length;
-  if (targetLen <= 0) return 0;
-  // Never split a UTF-16 surrogate pair (e.g. emoji or CJK extension) across frame boundaries.
-  const code = text.charCodeAt(targetLen - 1);
-  if (code >= 0xd800 && code <= 0xdbff && targetLen < text.length) {
-    return targetLen + 1;
-  }
-  return targetLen;
-}
-
-const STREAM_PACER_BURST_SMOOTH_THRESHOLD = 160;
-const STREAM_PACER_BACKGROUND_FALLBACK_MS = 120;
-
-export function createStreamTextPacer(
+export function createStreamTextBatcher(
   onFlush: (chunk: string) => void,
-  cadenceMs = 16,
-  options?: {
-    backgroundFallbackMs?: number;
-    burstSmoothThreshold?: number;
-  }
+  hiddenTabMs = TEXT_BATCH_HIDDEN_TAB_MS
 ) {
-  let queuedText = "";
-  let rafId: number | null = null;
-  let fallbackTimerId: ReturnType<typeof setTimeout> | null = null;
-  let lastTickAt = 0;
+  let pending = "";
+  let frame: number | null = null;
+  let timer: ReturnType<typeof setTimeout> | null = null;
 
-  const backgroundFallbackMs = options?.backgroundFallbackMs ?? STREAM_PACER_BACKGROUND_FALLBACK_MS;
-  const burstSmoothThreshold = options?.burstSmoothThreshold ?? STREAM_PACER_BURST_SMOOTH_THRESHOLD;
-
-  const canUseRaf =
-    typeof window !== "undefined" &&
-    typeof window.requestAnimationFrame === "function" &&
-    typeof window.cancelAnimationFrame === "function";
-
-  const clearScheduled = () => {
-    if (rafId !== null && canUseRaf) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    if (fallbackTimerId !== null) {
-      clearTimeout(fallbackTimerId);
-      fallbackTimerId = null;
-    }
-  };
-
-  const emitChunk = (drainAll: boolean) => {
-    if (!queuedText) return;
-    if (drainAll || queuedText.length <= burstSmoothThreshold) {
-      const chunk = queuedText;
-      queuedText = "";
-      onFlush(chunk);
-      return;
-    }
-    // Smooth large bursts across frames so fast providers/replays glide instead of jumping.
-    const rawSliceLen = Math.max(48, Math.ceil(queuedText.length / 4));
-    const safeLen = snapUtf16SafeBoundary(queuedText, rawSliceLen);
-    const chunk = queuedText.slice(0, safeLen);
-    queuedText = queuedText.slice(safeLen);
-    onFlush(chunk);
-  };
-
-  const scheduleNext = () => {
-    if (!queuedText) return;
-    if (!canUseRaf) {
-      emitChunk(true);
-      return;
-    }
-    if (rafId === null) {
-      rafId = window.requestAnimationFrame(step);
-    }
-    // Background tabs pause rAF; flush cleanly on a bounded timer so text never piles up.
-    if (fallbackTimerId === null && backgroundFallbackMs > 0) {
-      fallbackTimerId = setTimeout(() => {
-        fallbackTimerId = null;
-        if (rafId !== null && canUseRaf) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-        emitChunk(true);
-      }, backgroundFallbackMs);
-    }
-  };
-
-  const step = (now: number) => {
-    rafId = null;
-    if (fallbackTimerId !== null) {
-      clearTimeout(fallbackTimerId);
-      fallbackTimerId = null;
-    }
-    if (!queuedText) return;
-    // Allow 2ms VSync jitter tolerance so 60Hz frames (~16.67ms) never drop to 30fps.
-    if (lastTickAt > 0 && now - lastTickAt < Math.max(0, cadenceMs - 2)) {
-      scheduleNext();
-      return;
-    }
-    lastTickAt = now;
-    emitChunk(false);
-    if (queuedText) {
-      scheduleNext();
-    }
+  const unschedule = () => {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    if (timer !== null) clearTimeout(timer);
+    frame = null;
+    timer = null;
   };
 
   const flush = () => {
-    clearScheduled();
-    if (!queuedText) return;
-    emitChunk(true);
-  };
-
-  const cancel = () => {
-    clearScheduled();
-    queuedText = "";
-  };
-
-  const queue = (delta: string, flushNow = false) => {
-    if (!delta) return;
-    queuedText += delta;
-    const instantMode =
-      typeof document !== "undefined" &&
-      document.documentElement?.getAttribute("data-streaming-feel") === "instant";
-    if (flushNow || instantMode || !canUseRaf) {
-      flush();
-    } else {
-      scheduleNext();
-    }
+    unschedule();
+    if (!pending) return;
+    const chunk = pending;
+    pending = "";
+    onFlush(chunk);
   };
 
   return {
-    queue,
+    queue: (delta: string, flushNow = false) => {
+      if (!delta) return;
+      pending += delta;
+      if (
+        flushNow ||
+        typeof window === "undefined" ||
+        typeof window.requestAnimationFrame !== "function"
+      ) {
+        flush();
+        return;
+      }
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(flush);
+      // Hidden tabs get no frames, and the store must still receive the text.
+      timer = setTimeout(flush, hiddenTabMs);
+    },
     flush,
-    cancel,
-    getPending: () => queuedText,
+    cancel: () => {
+      unschedule();
+      pending = "";
+    },
+    getPending: () => pending,
   };
 }
 
@@ -382,6 +325,37 @@ function createStreamProgressBatcher(
   return { schedule, flush, cancel };
 }
 
+/**
+ * The steps of a run that is over. With `streamed` and `final`, their places in the text are
+ * fitted to the final answer.
+ */
+function finishedActivities(
+  progress: LiveChatProgress,
+  streamed = "",
+  final = streamed
+): Pick<ChatMessage, "activities"> {
+  if (!progress.activities?.length) return {};
+  return { activities: alignToFinalText(settleActivities(progress.activities), streamed, final) };
+}
+
+/** The plan of a run that is over, as it is kept with the answer. */
+function planOf(progress: LiveChatProgress): Pick<ChatMessage, "taskPlan"> {
+  const tasks = planTasks(progress);
+  return tasks ? { taskPlan: tasks } : {};
+}
+
+/** What the answer keeps of a run that was stopped or broke off. */
+function unfinishedWork(
+  progress: LiveChatProgress,
+  outcome: "cancelled" | "failed"
+): Pick<ChatMessage, "activities" | "taskPlan" | "swarmState"> {
+  return {
+    ...finishedActivities(progress),
+    ...planOf(progress),
+    ...(progress.mode === "swarm" ? { swarmState: endSwarm(progress.swarm, outcome) } : {}),
+  };
+}
+
 /** Stable stored ID for a run's reply, so retried or resumed saves never duplicate it. */
 export function assistantMessageIdForRun(runId: string): string {
   return `assistant-${runId}`.slice(0, 100);
@@ -407,8 +381,24 @@ function parseStreamSources(raw: unknown): ChatSource[] {
  * copy. Returns false when the reply is not in chat history.
  */
 const PERSISTENCE_TIMEOUT_MS = 15_000;
+/** A textbook has megabytes of text. Without an answer by then, it goes along with the question. */
+const TEXT_STORE_TIMEOUT_MS = 45_000;
+const PDF_UPLOAD_TIMEOUT_MS = 10 * 60_000;
+/** The server takes 4 MiB, and a request holds a little more than messages and files. */
+const MAX_REQUEST_BYTES = 4_000_000;
+/** Three missed server heartbeats (one every 15s) mean the connection is dead. */
 const STREAM_EVENT_IDLE_TIMEOUT_MS = 45_000;
+/**
+ * Last-resort stop. Longer than the server's own ten-minute run budget, so a run that uses it up
+ * ends with the server's explanation rather than a bare client-side abort.
+ */
+const MAX_RUN_WALL_CLOCK_MS = 660_000;
+/** Longest wait with no sign of life at all, including while attachments upload. */
+const RUN_SILENCE_TIMEOUT_MS = 195_000;
 const RECONNECT_CONNECT_TIMEOUT_MS = 15_000;
+/** Reconnects in a row before giving up: about 30 seconds offline, given the delays below. */
+const MAX_RECONNECT_ATTEMPTS = 6;
+const MAX_RECONNECT_DELAY_MS = 8_000;
 /** Longest wait for the chat stream's response headers (they precede any model work). */
 const STREAM_FIRST_RESPONSE_TIMEOUT_MS = 45_000;
 const RECONNECT_TIMEOUT_MESSAGE = "Reconnect timed out while waiting for server response.";
@@ -511,7 +501,7 @@ export async function attemptReconnectStream(params: {
       params.onRetryState(null);
       throw new DOMException("Aborted", "AbortError");
     }
-    const delayMs = baseDelayMs * 2 ** attempt;
+    const delayMs = Math.min(MAX_RECONNECT_DELAY_MS, baseDelayMs * 2 ** attempt);
     params.onRetryState({
       attempt: attempt + 1,
       message: "Connection interrupted — reconnecting to active run…",
@@ -599,7 +589,7 @@ async function persistAssistantCompletion(params: {
   timeoutMs?: number;
 }): Promise<boolean> {
   const { message } = params;
-  const content = resolveTeachingPracticeContent(message.content, message.teachingPractice);
+  const content = textToSave(message);
   if (!content) return false;
   const { signal, cleanup } = createBoundedIdentitySignal(
     params.ownerUserId,
@@ -625,6 +615,9 @@ async function persistAssistantCompletion(params: {
             ...(message.executionTrace ? { executionTrace: message.executionTrace } : {}),
             ...(message.swarmState ? { swarmState: message.swarmState } : {}),
             ...(message.taskPlan ? { taskPlan: message.taskPlan } : {}),
+            ...(message.activities?.length
+              ? { activities: activitiesToSave(message.activities) }
+              : {}),
             ...pickChatModeMetadata(message),
           },
         }),
@@ -651,6 +644,7 @@ async function persistAssistantCompletion(params: {
                     ? {
                         ...m,
                         id: savedId,
+                        renderKey: m.renderKey ?? m.id,
                         ...(typeof savedSequence === "number" ? { sequence: savedSequence } : {}),
                       }
                     : m
@@ -712,6 +706,9 @@ export function getResumableChatRun(conversationId: string): ResumableChatRunPoi
         lastEventId: parsed.lastEventId,
         conversationId,
         startedAt: parsed.startedAt,
+        ...(typeof parsed.failedMessageId === "string"
+          ? { failedMessageId: parsed.failedMessageId }
+          : {}),
       };
     }
     window.sessionStorage.removeItem(`${ACTIVE_STREAM_RESUME_PREFIX}${conversationId}`);
@@ -719,10 +716,6 @@ export function getResumableChatRun(conversationId: string): ResumableChatRunPoi
   } catch {
     return null;
   }
-}
-
-function isDraftConversationId(id: string): boolean {
-  return id.startsWith("draft:") || id.startsWith("chat-");
 }
 
 function printDevTimingReport() {
@@ -795,6 +788,12 @@ export function findReusableUnansweredUserMessage(params: {
   return last.content.trim() === params.text.trim() ? last : null;
 }
 
+/** What is saved about a file, next to the message it was sent with. */
+function toSavedAttachment(file: AttachedFile) {
+  const { id, name, size, type, mimeType, storagePath, documentHash } = file;
+  return { id, name, size, type, mimeType, storagePath, documentHash };
+}
+
 export async function executeChatRun(request: ChatRunExecutionRequest): Promise<void> {
   const {
     text,
@@ -841,7 +840,8 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
   }
   // Ask before anything is uploaded: with PII redaction on, images still go out as they are.
   const privacyHeaders = new Headers();
-  if (!confirmUnredactedImages(privacyHeaders, chatImageAttachments(attachments))) {
+  const newPhotos = photosOf(attachments);
+  if (!confirmUnredactedImages(privacyHeaders, newPhotos)) {
     chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
     return;
   }
@@ -873,18 +873,30 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
   let requestProgress: LiveChatProgress = getInitialChatProgress();
   const generationStartMs = startedAt;
   chatRunStore.updateElapsed(runKey, startedAt + 1000);
-  const MAX_RUN_WALL_CLOCK_MS = 600_000;
-  const wallClockTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
-    () => controller.abort(),
+  let gaveUpReason: string | null = null;
+  let lostRunPointer: ResumableChatRunPointer | null = null;
+  const giveUp = (reason: string) => {
+    gaveUpReason = reason;
+    controller.abort();
+    // Nobody is waiting for this answer any more, so stop it spending the user's key.
+    const run = chatRunStore.getRun(runKey);
+    if (!run?.backendRunId) return;
+    void cancelActiveRun({
+      runId: run.backendRunId,
+      steerToken: run.steerToken,
+      ...(ownerUserId ? { expectedUserId: ownerUserId } : {}),
+    });
+  };
+  const giveUpOnSilence = () =>
+    giveUp("Sara didn't respond for over three minutes. Check your connection, then retry.");
+  const wallClockTimeoutId = setTimeout(
+    () => giveUp("This answer took too long. Retry, or choose a faster model."),
     MAX_RUN_WALL_CLOCK_MS
   );
-  let requestTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
-    () => controller.abort(),
-    195000
-  );
+  let requestTimeoutId = setTimeout(giveUpOnSilence, RUN_SILENCE_TIMEOUT_MS);
   const resetRequestTimeout = () => {
     clearTimeout(requestTimeoutId);
-    requestTimeoutId = setTimeout(() => controller.abort(), 195000);
+    requestTimeoutId = setTimeout(giveUpOnSilence, RUN_SILENCE_TIMEOUT_MS);
   };
   const stoppedForIdentityChange = () => {
     if (chatRunStore.isCurrentIdentity(ownerUserId)) return false;
@@ -929,26 +941,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       content: text,
       timestamp: new Date().toISOString(),
       ...(quotes.length > 0 ? { quotes } : {}),
-      ...(attachments.length > 0
-        ? {
-            attachments: attachments.map(
-              ({ id, name, size, type, previewUrl, base64Data, mimeType, documentHash }) => ({
-                id: id || `file-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-                name,
-                size,
-                type,
-                previewUrl:
-                  previewUrl ||
-                  (base64Data
-                    ? `data:${mimeType || type || "image/jpeg"};base64,${base64Data}`
-                    : undefined),
-                base64Data,
-                mimeType,
-                ...(documentHash ? { documentHash } : {}),
-              })
-            ),
-          }
-        : {}),
+      ...(attachments.length > 0 ? { attachments: filesForMessage(attachments) } : {}),
     };
     const optimisticAssistantMessage: ChatMessage = {
       id: `msg-a-${Date.now()}`,
@@ -966,7 +959,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     };
     pendingStreamMessageId = optimisticAssistantMessage.id;
     streamedAssistantMessage = optimisticAssistantMessage;
-    const imageCount = chatImageAttachments(attachments).length;
+    const imageCount = newPhotos.filter((photo) => !photo.storagePath).length;
     if (imageCount > 0) {
       chatRunStore.updateRun(runKey, (run) => ({
         ...run,
@@ -1049,6 +1042,20 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           const realId = createdRealId;
           moveChatToolSelection(tempId, realId);
           if (activeConversationId !== tempId) moveChatToolSelection(activeConversationId, realId);
+          // Before the chat opens under its new ID, because opening it loads its skills.
+          await keepSkillsForSavedConversation(
+            activeConversationId || "guest-chat",
+            realId,
+            enabledSkills,
+            user.uid
+          ).catch(() => {
+            chatRunStore.updateRun(runKey, (run) => ({
+              ...run,
+              saveMessageWarning:
+                "The skills you chose are used for this message, but could not be saved for this chat.",
+            }));
+          });
+          if (stoppedForIdentityChange()) return;
           targetId = realId;
           chatRunStore.promoteDraft(runKey, realId);
           runKey = realId;
@@ -1096,16 +1103,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         ...(userMessage.attachments?.length
           ? {
               metadata: {
-                attachments: userMessage.attachments.map(
-                  ({ id, name, size, type, mimeType, documentHash }) => ({
-                    id,
-                    name,
-                    size,
-                    type,
-                    mimeType,
-                    ...(documentHash ? { documentHash } : {}),
-                  })
-                ),
+                attachments: userMessage.attachments.map(toSavedAttachment),
               },
             }
           : {}),
@@ -1219,7 +1217,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                     ? {
                         ...conv,
                         messages: conv.messages.map((m) =>
-                          m.id === currentClientId ? { ...m, id: savedId } : m
+                          m.id === currentClientId
+                            ? { ...m, id: savedId, renderKey: m.renderKey ?? m.id }
+                            : m
                         ),
                       }
                     : conv
@@ -1250,173 +1250,151 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     const providerConfig = getProviderChatRequestConfig(model, user?.uid ?? null);
     const { providerName, modelName } = providerConfig;
 
-    let uploadedImageCount = 0;
-    const imageAttachments = await Promise.all(
-      chatImageAttachments(attachments).map(async (image) => {
-        const blob = base64ToBlob(image.base64Data, image.mimeType);
-        const storagePath = await uploadBlobForProcessing(
-          blob,
-          image.name || "chat-image",
-          "image",
-          user?.uid,
-          controller.signal
-        );
-        uploadedImageCount += 1;
-        chatRunStore.updateRun(runKey, (run) => ({
-          ...run,
-          imageUploadProgress: run.imageUploadProgress
-            ? { ...run.imageUploadProgress, completed: uploadedImageCount }
-            : null,
-        }));
-        return {
-          id: image.id,
-          name: image.name,
-          size: image.size,
-          mimeType: image.mimeType,
-          storagePath,
-        };
-      })
+    const isSavedChat = Boolean(
+      user && !isTemporaryChat && targetId && !isDraftConversationId(targetId)
     );
+    const sentMessages = reusingLastUserMessage
+      ? priorMessages
+      : [...stripSupersededTrailingUserMessages(priorMessages), userMessage];
+    const files = sentMessages.flatMap((message) => message.attachments ?? []);
+    rememberText(attachments);
+
+    const uploads = new Map<string, { mimeType: string; storagePath: string }>();
+    let lastSave = Promise.resolve();
+    /** Saves with the message where its files are. One save at a time, each with all that is known. */
+    const saveUploads = (warning: string) => {
+      lastSave = lastSave.then(async () => {
+        if (!isSavedChat || !user || !userMessageSavePromise) return;
+        await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
+        if (!userMessageWasSaved) return;
+        const withUploads = (userMessage.attachments ?? []).map((file) => {
+          const upload = uploads.get(file.id ?? "");
+          // The photo can be loaded from there now, so its data needn't stay in memory.
+          return upload ? { ...file, ...upload, base64Data: undefined } : file;
+        });
+        const saveSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
+        const isSaved = await authenticatedChatFetch(
+          `/api/conversations/${encodeURIComponent(targetId)}/messages/${encodeURIComponent(userMessage.id)}/attachments`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ attachments: withUploads.map(toSavedAttachment) }),
+            signal: saveSignal.signal,
+          },
+          user.uid
+        ).then(
+          (saveResponse) => saveResponse.ok,
+          () => false
+        );
+        saveSignal.cleanup();
+        if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
+        if (!isSaved) {
+          chatRunStore.updateRun(runKey, (run) => ({ ...run, saveMessageWarning: warning }));
+          return;
+        }
+        chatConversationStore.setConversations((previous) =>
+          previous.map((conversation) =>
+            conversation.id === targetId
+              ? {
+                  ...conversation,
+                  messages: conversation.messages.map((message) =>
+                    message.id === userMessage.id
+                      ? { ...message, attachments: withUploads }
+                      : message
+                  ),
+                }
+              : conversation
+          )
+        );
+      });
+      return lastSave;
+    };
+
+    const uploadPhoto = async (photo: AttachedFile) => {
+      const mimeType = photo.mimeType || photo.type || "image/jpeg";
+      if (photo.storagePath) return { name: photo.name, mimeType, storagePath: photo.storagePath };
+      const [image] = chatImageAttachments([{ ...photo, id: photo.id ?? "" }]);
+      const storagePath = await uploadBlobForProcessing(
+        base64ToBlob(image!.base64Data, image!.mimeType),
+        photo.name || "chat-image",
+        "image",
+        user?.uid,
+        controller.signal
+      );
+      return { name: photo.name, mimeType: image!.mimeType, storagePath };
+    };
+    const oldPhotos = earlierPhotos(
+      priorMessages.flatMap((message) => message.attachments ?? []),
+      model,
+      newPhotos.length
+    ).filter(mayBeSent);
+    confirmUnredactedImages(privacyHeaders, oldPhotos);
+
+    const storeSignal = createBoundedConnectSignal(controller.signal, TEXT_STORE_TIMEOUT_MS);
+    const [newImages, oldImages, storedDocuments] = await Promise.all([
+      Promise.all(
+        newPhotos.map(async (photo) => {
+          const image = await uploadPhoto(photo);
+          if (!photo.storagePath) {
+            uploads.set(photo.id ?? "", image);
+            chatRunStore.updateRun(runKey, (run) => ({
+              ...run,
+              imageUploadProgress: run.imageUploadProgress
+                ? { ...run.imageUploadProgress, completed: uploads.size }
+                : null,
+            }));
+          }
+          return image;
+        })
+      ),
+      Promise.all(
+        oldPhotos.map(async (photo) => ({ ...(await uploadPhoto(photo)), isEarlier: true }))
+      ),
+      isSavedChat && user ? storeText(files, user.uid, storeSignal.signal) : [],
+    ]);
+    storeSignal.onError();
     if (controller.signal.aborted) throw new DOMException("Upload cancelled", "AbortError");
     if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
 
-    const uploadedPdfAttachments: Array<{
-      id: string;
-      mimeType: "application/pdf";
-      storagePath: string;
-    }> = [];
-    if (user && !isTemporaryChat && targetId && !isDraftConversationId(targetId)) {
-      const pdfCandidates = attachments.filter(
-        (attachment) =>
-          !attachment.storagePath &&
-          Boolean(attachment.previewUrl) &&
-          ((attachment.mimeType || attachment.type) === "application/pdf" ||
-            /\.pdf$/i.test(attachment.name))
-      );
-      if (pdfCandidates.length > 0) {
-        const uploaded = await Promise.all(
-          pdfCandidates.map(async (pdf) => {
+    // The server deletes photos after the answer that no saved message has.
+    if (uploads.size > 0) {
+      await saveUploads("Your images were sent, but couldn’t be saved to this message’s history.");
+    }
+    if (isSavedChat && user) {
+      const uploadPdfs = async () => {
+        const pdfs = attachments.filter(
+          (file) => file.previewUrl && !file.storagePath && isPdfFile(file)
+        );
+        const uploadSignal = createBoundedIdentitySignal(ownerUserId, PDF_UPLOAD_TIMEOUT_MS);
+        await Promise.all(
+          pdfs.map(async (pdf) => {
             try {
-              const localRes = await fetch(pdf.previewUrl!, { signal: controller.signal });
-              if (!localRes.ok) return null;
-              const blob = await localRes.blob();
-              if (blob.size === 0) return null;
+              const blob = await (await fetch(pdf.previewUrl!)).blob();
               const storagePath = await uploadBlobForProcessing(
                 blob,
                 pdf.name || "document.pdf",
                 "pdf",
                 user.uid,
-                controller.signal
+                uploadSignal.signal
               );
-              return {
-                id: pdf.id,
-                mimeType: "application/pdf" as const,
-                storagePath,
-              };
+              uploads.set(pdf.id, { mimeType: "application/pdf", storagePath });
             } catch {
-              // Best-effort PDF persistence: never block sending the chat message.
-              return null;
+              // The answer needs only the text. The file itself is for opening it again later.
             }
           })
         );
-        for (const item of uploaded) {
-          if (item) uploadedPdfAttachments.push(item);
+        uploadSignal.cleanup();
+        if (pdfs.some((pdf) => uploads.has(pdf.id))) {
+          await saveUploads("Your PDF was sent, but couldn’t be saved to this message’s history.");
         }
-      }
-    }
-    if (controller.signal.aborted) throw new DOMException("Upload cancelled", "AbortError");
-    if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
-
-    if (
-      (imageAttachments.length > 0 || uploadedPdfAttachments.length > 0) &&
-      user &&
-      !isTemporaryChat &&
-      targetId &&
-      !isDraftConversationId(targetId) &&
-      userMessageSavePromise
-    ) {
-      await awaitBounded(userMessageSavePromise, PERSISTENCE_TIMEOUT_MS);
-      if (userMessageWasSaved) {
-        const durableAttachments = attachments.map((attachment) => {
-          const uploadedImage = imageAttachments.find((image) => image.id === attachment.id);
-          const uploadedPdf = uploadedPdfAttachments.find((pdf) => pdf.id === attachment.id);
-          return {
-            id: attachment.id,
-            name: attachment.name,
-            size: attachment.size,
-            ...(attachment.type ? { type: attachment.type } : {}),
-            ...(attachment.documentHash ? { documentHash: attachment.documentHash } : {}),
-            ...(uploadedImage
-              ? {
-                  mimeType: uploadedImage.mimeType,
-                  storagePath: uploadedImage.storagePath,
-                }
-              : uploadedPdf
-                ? {
-                    mimeType: uploadedPdf.mimeType,
-                    storagePath: uploadedPdf.storagePath,
-                  }
-                : attachment.mimeType
-                  ? { mimeType: attachment.mimeType }
-                  : {}),
-          };
+      };
+      void uploadPdfs();
+      for (const documentId of storedDocuments) {
+        void embedStoredDocument(documentId, user.uid).then((status) => {
+          const linked = getLinkedDocument(user.uid, targetId);
+          if (status?.mode !== "hybrid" || linked?.documentId !== documentId) return;
+          linkDocumentToThread(user.uid, targetId, { ...linked, hybridRagIndexed: true });
         });
-        let attachmentSaveOk = false;
-        const attachmentSignal = createBoundedIdentitySignal(ownerUserId, PERSISTENCE_TIMEOUT_MS);
-        try {
-          const attachmentResponse = await authenticatedChatFetch(
-            `/api/conversations/${encodeURIComponent(targetId)}/messages/${encodeURIComponent(userMessage.id)}/attachments`,
-            {
-              method: "PATCH",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ attachments: durableAttachments }),
-              signal: attachmentSignal.signal,
-            },
-            user.uid
-          );
-          attachmentSaveOk = attachmentResponse.ok;
-        } catch {
-          attachmentSaveOk = false;
-        } finally {
-          attachmentSignal.cleanup();
-        }
-        if (!attachmentSaveOk) {
-          const warning =
-            uploadedPdfAttachments.length > 0 && imageAttachments.length > 0
-              ? "Your attachments were sent, but couldn’t be saved to this message’s history."
-              : uploadedPdfAttachments.length > 0
-                ? uploadedPdfAttachments.length === 1
-                  ? "Your PDF was sent, but couldn’t be saved to this message’s history."
-                  : "Your PDFs were sent, but couldn’t be saved to this message’s history."
-                : "Your images were sent, but couldn’t be saved to this message’s history.";
-          chatRunStore.updateRun(runKey, (run) => ({
-            ...run,
-            saveMessageWarning: warning,
-          }));
-        } else {
-          chatConversationStore.setConversations((previous) =>
-            previous.map((conversation) =>
-              conversation.id === targetId
-                ? {
-                    ...conversation,
-                    messages: conversation.messages.map((message) =>
-                      message.id === userMessage.id
-                        ? {
-                            ...message,
-                            attachments: durableAttachments.map((attachment) => ({
-                              ...attachment,
-                              previewUrl: userMessage.attachments?.find(
-                                (existing) => existing.id === attachment.id
-                              )?.previewUrl,
-                            })),
-                          }
-                        : message
-                    ),
-                  }
-                : conversation
-            )
-          );
-        }
       }
     }
     const isGoalDirective = text.startsWith(
@@ -1458,18 +1436,13 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       (effort === "Low" || effort === "Medium" || !effort)
         ? "High"
         : effort;
+    const requestMessages = buildRequestMessages(sentMessages);
     const body = JSON.stringify({
-      ...(targetId ? { conversationId: targetId } : {}),
-      messages: (reusingLastUserMessage
-        ? priorMessages
-        : [...stripSupersededTrailingUserMessages(priorMessages), userMessage]
-      ).map((message) => ({
-        role: message.role,
-        content: message.quotes?.length
-          ? buildPromptWithQuotes(message.content, message.quotes)
-          : message.content,
-        ...(message.sequence !== undefined ? { sequence: message.sequence } : {}),
-      })),
+      // The server only knows the chats it has saved.
+      ...(targetId && !isTemporaryChat && !isDraftConversationId(targetId)
+        ? { conversationId: targetId }
+        : {}),
+      messages: requestMessages,
       context: {
         docTitle,
         ...(() => {
@@ -1477,32 +1450,26 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             !isTemporaryChat && targetId
               ? getLinkedDocument(ownerUserId || "guest", targetId)
               : null;
-          const activePdf = [...attachments]
-            .reverse()
-            .find(
-              (file) =>
-                (file.mimeType || file.type) === "application/pdf" || /\.pdf$/i.test(file.name)
-            );
-          const uploadedPdf = uploadedPdfAttachments[uploadedPdfAttachments.length - 1];
+          const activePdf = [...attachments].reverse().find(isPdfFile);
           const resolvedDocumentId =
             linkedDoc?.documentId ||
             normalizeChapterDocumentId(
-              activePdf?.documentHash ||
-                uploadedPdf?.storagePath ||
-                activePdf?.storagePath ||
-                activePdf?.id ||
-                activePdf?.name
+              activePdf?.documentHash || activePdf?.storagePath || activePdf?.id || activePdf?.name
             );
           return resolvedDocumentId ? { documentId: resolvedDocumentId } : {};
         })(),
-        projectFiles: chatAttachmentsForContext(attachments),
+        projectFiles: textToSend(
+          files,
+          isSavedChat ? ownerUserId : null,
+          MAX_REQUEST_BYTES - requestBytes(JSON.stringify(requestMessages))
+        ),
         chapters: chapters.slice(0, 20).map((chapter) => ({
           title: chapter.merchant || `Chapter ${chapter.row}`,
           summary: chapter.category || "",
           pageRange: `Page ${chapter.printed_total || 1}`,
         })),
       },
-      ...(imageAttachments.length > 0 ? { images: imageAttachments } : {}),
+      ...(newImages.length + oldImages.length > 0 ? { images: [...newImages, ...oldImages] } : {}),
       model,
       ...providerConfig.customModelFields,
       effort: effectiveEffort,
@@ -1514,7 +1481,6 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(request.sideExchanges?.length ? { sideExchanges: request.sideExchanges } : {}),
       ...(request.questionAnswer ? { questionAnswer: request.questionAnswer } : {}),
       ...(request.practiceAttempt ? { practiceAttempt: request.practiceAttempt } : {}),
-      ...(request.codingSubmission ? { codingSubmission: request.codingSubmission } : {}),
       ...(request.roadmapAnchor ? { roadmapAnchor: request.roadmapAnchor } : {}),
       ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
@@ -1658,18 +1624,18 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       };
       const progressBatcher = createStreamProgressBatcher((nextProgress) => {
         if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
-        chatRunStore.updateRun(runKey, (run) => ({ ...run, thinkingProgress: nextProgress }));
+        chatRunStore.updateProgress(runKey, nextProgress);
       });
-      const textPacer = createStreamTextPacer((chunk) => {
+      const textBatcher = createStreamTextBatcher((chunk) => {
         if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
         chatRunStore.appendContent(runKey, chunk);
       });
-      flushPendingStreamText = textPacer.flush;
+      flushPendingStreamText = textBatcher.flush;
       cancelPendingStreamText = () => {
-        textPacer.cancel();
+        textBatcher.cancel();
         progressBatcher.cancel();
       };
-      const queueStreamText = textPacer.queue;
+      const queueStreamText = textBatcher.queue;
       let firstTokenAt: number | null = null;
       let clarificationReceived = false;
       let clarificationRequestCaptured: ChatClarificationRequest | null = null;
@@ -1680,7 +1646,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       let streamSources: ChatSource[] = [];
       const streamReasoning = "";
       let lastEventId = "0";
-      let receivedServerErrorEvent = false;
+      let runEnded = false;
       const handleDelta = (delta: string) => {
         if (!delta || !chatRunStore.isCurrentIdentity(ownerUserId)) return;
         if (firstTokenAt === null) {
@@ -1707,17 +1673,18 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         resetRequestTimeout();
         if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
         if (event.type === "error") {
-          receivedServerErrorEvent = true;
+          runEnded = true;
           return;
         }
         if (event.type === "ai-sdk-ui" && event.data.type === "reset-step") {
-          textPacer.cancel();
+          textBatcher.cancel();
           const nextContent = typeof event.data.content === "string" ? event.data.content : "";
           chatRunStore.updateRun(runKey, (run) => ({ ...run, streamingContent: nextContent }));
           updateAssistant({ content: nextContent });
           return;
         }
         if (event.type === "done") {
+          runEnded = true;
           progressBatcher.cancel();
           streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
           streamExecutionTrace =
@@ -1756,7 +1723,8 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           clarificationReceived = true;
           clarificationRequestCaptured = clarification;
           const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
-          requestProgress = preservedTaskProgress ?? getInitialChatProgress();
+          // The question replaces the live status, but the steps before it stay in the answer.
+          updateAssistant(finishedActivities(requestProgress));
           chatRunStore.updateRun(runKey, (run) => ({
             ...run,
             clarificationRequest: clarification,
@@ -1786,13 +1754,18 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         }
         requestProgress = applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
         progressBatcher.schedule(requestProgress);
+        if (event.data.kind === "note") {
+          // Shown in its place in the answer before it stops waiting below it.
+          progressBatcher.flush();
+          chatRunStore.markNoteRead(runKey, String(event.data.delta ?? ""));
+        }
       };
 
-      const MAX_RESUME_ATTEMPTS = 3;
       const resumePointerSaver = createThrottledResumableChatRunSaver();
       let activeResponse = response;
       let finalResponseContent = "";
-      for (let resumeAttempt = 0; resumeAttempt <= MAX_RESUME_ATTEMPTS; resumeAttempt += 1) {
+      let connectionWasLive = false;
+      for (let resumeAttempt = 0; resumeAttempt <= MAX_RECONNECT_ATTEMPTS; resumeAttempt += 1) {
         try {
           finalResponseContent = await consumeChatStream(
             activeResponse,
@@ -1811,12 +1784,15 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                   });
                 }
               },
-              onEventActivity: resetRequestTimeout,
-              idleTimeoutMs: resumeAttempt === 0 ? 45_000 : 20_000,
-              eventIdleTimeoutMs: resumeAttempt === 0 ? STREAM_EVENT_IDLE_TIMEOUT_MS : 20_000,
+              onEventActivity: () => {
+                connectionWasLive = true;
+                resetRequestTimeout();
+              },
+              idleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
+              eventIdleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
               initialContent:
                 (chatRunStore.getRun(runKey)?.streamingContent || assistantMessage.content) +
-                textPacer.getPending(),
+                textBatcher.getPending(),
               signal: controller.signal,
             }
           );
@@ -1824,24 +1800,38 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           break;
         } catch (streamErr: unknown) {
           resumePointerSaver.flush();
+          // Limits reconnects in a row, not over a whole run: a long answer on a flaky network,
+          // or behind a proxy that caps connection time, may need many.
+          if (connectionWasLive) resumeAttempt = 0;
+          connectionWasLive = false;
           const isAbort = streamErr instanceof Error && streamErr.name === "AbortError";
-          const canResume =
+          const connectionLost =
             !isAbort &&
-            !receivedServerErrorEvent &&
+            !runEnded &&
             !controller.signal.aborted &&
-            resumeAttempt < MAX_RESUME_ATTEMPTS &&
             chatRunStore.isCurrentIdentity(ownerUserId);
-          if (!canResume) {
-            throw streamErr;
+          if (!connectionLost) throw streamErr;
+          // The server is still writing this answer. Unless a reconnect gets through, leave a
+          // pointer behind so reopening the chat can collect it.
+          if (user && !isTemporaryChat && !isDraftConversationId(targetId)) {
+            lostRunPointer = {
+              runId: backendRunId,
+              steerToken,
+              lastEventId,
+              conversationId: targetId,
+              startedAt,
+              failedMessageId: msgId,
+            };
           }
+          if (resumeAttempt >= MAX_RECONNECT_ATTEMPTS) throw new StreamEndedEarlyError();
           const resumeUrl = `/api/chat/runs/${encodeURIComponent(backendRunId)}/events`;
           const { response: resumedResponse, nextAttempt } = await attemptReconnectStream({
             startAttempt: resumeAttempt,
-            maxAttempts: MAX_RESUME_ATTEMPTS,
+            maxAttempts: MAX_RECONNECT_ATTEMPTS,
             signal: controller.signal,
             isCurrentIdentity: () => chatRunStore.isCurrentIdentity(ownerUserId),
             onRetryState: (retry) => chatRunStore.setRetry(runKey, retry),
-            originalError: streamErr,
+            originalError: new StreamEndedEarlyError(),
             fetchAttempt: (attemptSignal) => {
               const resumeInit: RequestInit = {
                 method: "GET",
@@ -1856,9 +1846,10 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                 : fetch(resumeUrl, resumeInit);
             },
           });
+          lostRunPointer = null;
           resumeAttempt = nextAttempt;
           if (lastEventId === "0") {
-            textPacer.cancel();
+            textBatcher.cancel();
             chatRunStore.updateRun(runKey, (run) => ({ ...run, streamingContent: "" }));
             updateAssistant({ content: "" });
           }
@@ -1867,6 +1858,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       }
       flushPendingStreamText();
       progressBatcher.cancel();
+      const streamedText = chatRunStore.getRun(runKey)?.streamingContent ?? "";
       const resolvedResponseContent = clarificationReceived
         ? resolveClarificationAssistantContent(finalResponseContent, clarificationRequestCaptured)
         : finalResponseContent;
@@ -1958,9 +1950,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         ...(streamUsage ? { usage: streamUsage } : {}),
         ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
         ...streamModeMetadata,
-        ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
+        ...planOf(requestProgress),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
-        ...(requestProgress.activities?.length ? { activities: requestProgress.activities } : {}),
+        ...finishedActivities(requestProgress, streamedText, resolvedResponseContent),
       };
       const withVersions = attachRegeneratedVersions(
         { ...assistantMessage, ...completedMeta },
@@ -1988,7 +1980,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         user &&
         !isTemporaryChat &&
         !isDraftConversationId(targetId) &&
-        assistantMessage.content
+        textToSave(assistantMessage)
       ) {
         const saved = await persistAssistantCompletion({
           conversationId: targetId,
@@ -2011,45 +2003,23 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         typeof errData.error === "string" &&
         errData.error.startsWith("MISSING_API_KEY:")
       ) {
-        const assistantMessage: ChatMessage = {
-          ...optimisticAssistantMessage,
-          role: "assistant",
-          content: `**${providerName} key unavailable**\n\nThe saved key could not be loaded for this request. Retry once; if it continues, check the provider connection in Customize → Providers.`,
-          timestamp: new Date().toISOString(),
-          isStreaming: false,
-          actionChips: ["Check provider connection"],
-          retryPayload: {
-            prompt: text,
-            model,
-            effort,
-            attachments,
-            ...(swarmMode ? { swarmMode } : {}),
-          },
-        };
-
-        if (isTemporaryChat) {
-          chatConversationStore.setTemporaryMessages((prev) =>
-            prev.map((message) =>
-              message.id === optimisticAssistantMessage.id ? assistantMessage : message
-            )
-          );
-        } else {
+        // No made-up answer: the chat offers what can be done below the question.
+        const withoutAnswer = (messages: readonly ChatMessage[]) =>
+          messages.filter(({ id }) => id !== optimisticAssistantMessage.id);
+        if (isTemporaryChat) chatConversationStore.setTemporaryMessages(withoutAnswer);
+        else {
           chatConversationStore.setConversations((prev) =>
             prev.map((conv) =>
-              conv.id === targetId
-                ? {
-                    ...conv,
-                    messages: conv.messages.map((message) =>
-                      message.id === optimisticAssistantMessage.id ? assistantMessage : message
-                    ),
-                  }
-                : conv
+              conv.id === targetId ? { ...conv, messages: withoutAnswer(conv.messages) } : conv
             )
           );
         }
+        chatRunStore.updateRun(runKey, (run) => ({ ...run, modelWithoutKey: model }));
+        if (user) void fetchAccountProviders(user.uid);
         pendingStreamMessageId = null;
-        const viewedRunKey = chatConversationStore.getSnapshot().activeConversationId;
-        chatRunStore.completeRun(runKey, viewedRunKey);
+        const { temporaryRunKey: temporaryKey, activeConversationId: activeId } =
+          chatConversationStore.getSnapshot();
+        chatRunStore.completeRun(runKey, isTemporaryChat ? temporaryKey : activeId);
         return;
       }
       const validationDetails = Array.isArray(errData.details)
@@ -2108,23 +2078,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
           timestamp: new Date().toISOString(),
           generationStatus: "stopped",
           thinkingTime: streamedAssistantMessage.thinkingTime ?? `${elapsedSeconds}s`,
-          ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
-          ...(requestProgress.mode === "swarm"
-            ? {
-                swarmState: {
-                  ...requestProgress.swarm,
-                  phase: "cancelled" as const,
-                  agents: requestProgress.swarm.agents.map((agent) =>
-                    isLiveSubagentStatus(agent.status)
-                      ? { ...agent, status: "cancelled" as const }
-                      : agent
-                  ),
-                  toolEvents: requestProgress.swarm.toolEvents.map((event) =>
-                    event.status === "running" ? { ...event, status: "failed" as const } : event
-                  ),
-                },
-              }
-            : {}),
+          ...unfinishedWork(requestProgress, "cancelled"),
           retryPayload: {
             prompt: text,
             model,
@@ -2171,6 +2125,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
                       metadata: {
                         thinkingTime: stoppedMessage.thinkingTime,
                         ...(stoppedMessage.taskPlan ? { taskPlan: stoppedMessage.taskPlan } : {}),
+                        ...(stoppedMessage.activities?.length
+                          ? { activities: activitiesToSave(stoppedMessage.activities) }
+                          : {}),
                         ...(stoppedMessage.swarmState
                           ? { swarmState: stoppedMessage.swarmState }
                           : {}),
@@ -2191,11 +2148,14 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       return;
     }
     const errorMessage =
-      error instanceof Error
-        ? error.name === "AbortError"
-          ? "The chat request was cancelled or timed out. Please try again."
-          : error.message
-        : "Chat service unavailable. Please try again.";
+      gaveUpReason ??
+      (lostRunPointer
+        ? "The connection to Sara was lost. Reload the page to pick up the answer, or retry."
+        : error instanceof Error
+          ? error.name === "AbortError"
+            ? "The chat request was cancelled. Please try again."
+            : error.message
+          : "Chat service unavailable. Please try again.");
 
     const errorAssistantMessage: ChatMessage = {
       ...(streamedAssistantMessage ?? {}),
@@ -2207,22 +2167,10 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       timestamp: new Date().toISOString(),
       isStreaming: false,
       generationStatus: "error",
-      ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
-      ...(requestProgress.mode === "swarm"
-        ? {
-            swarmState: {
-              ...requestProgress.swarm,
-              phase:
-                requestProgress.swarm.phase === "completed" ||
-                requestProgress.swarm.phase === "failed" ||
-                requestProgress.swarm.phase === "cancelled"
-                  ? requestProgress.swarm.phase
-                  : error instanceof Error && error.name === "AbortError"
-                    ? "cancelled"
-                    : "failed",
-            },
-          }
-        : {}),
+      ...unfinishedWork(
+        requestProgress,
+        error instanceof Error && error.name === "AbortError" ? "cancelled" : "failed"
+      ),
       retryPayload: {
         prompt: text,
         model,
@@ -2277,6 +2225,12 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               metadata: {
                 generationStatus: "error",
                 swarmState: errorAssistantMessage.swarmState,
+                ...(errorAssistantMessage.taskPlan
+                  ? { taskPlan: errorAssistantMessage.taskPlan }
+                  : {}),
+                ...(errorAssistantMessage.activities?.length
+                  ? { activities: activitiesToSave(errorAssistantMessage.activities) }
+                  : {}),
                 thinkingTime: `${elapsedSeconds}s`,
               },
             }),
@@ -2291,7 +2245,9 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     chatRunStore.failRun(runKey, errorMessage);
   } finally {
     if (!isTemporaryChat && targetId) {
-      clearResumableChatRun(targetId);
+      // An aborted run was stopped, timed out or belongs to someone who signed out.
+      if (lostRunPointer && !controller.signal.aborted) saveResumableChatRun(lostRunPointer);
+      else clearResumableChatRun(targetId);
     }
     cancelPendingStreamText();
     if (requestTimeoutId) clearTimeout(requestTimeoutId);
@@ -2346,12 +2302,12 @@ export async function resumeActiveChatRun(params: {
   const controller = new AbortController();
   const resumeWallClockTimeoutId: ReturnType<typeof setTimeout> = setTimeout(
     () => controller.abort(),
-    600_000
+    MAX_RUN_WALL_CLOCK_MS
   );
-  let resumeTimeoutId: ReturnType<typeof setTimeout> = setTimeout(() => controller.abort(), 195000);
+  let resumeTimeoutId = setTimeout(() => controller.abort(), RUN_SILENCE_TIMEOUT_MS);
   const resetResumeTimeout = () => {
     clearTimeout(resumeTimeoutId);
-    resumeTimeoutId = setTimeout(() => controller.abort(), 195000);
+    resumeTimeoutId = setTimeout(() => controller.abort(), RUN_SILENCE_TIMEOUT_MS);
   };
   const resumeUrl = `/api/chat/runs/${encodeURIComponent(pointer.runId)}/events`;
   const resumeHeaders = new Headers({
@@ -2469,19 +2425,23 @@ export async function resumeActiveChatRun(params: {
       (lastMessage.isStreaming ||
         !lastMessage.generationStatus ||
         lastMessage.generationStatus === "stopped");
-    const msgId = seedExisting && lastMessage ? lastMessage.id : `msg-a-resumed-${Date.now()}`;
+    const failedCopy =
+      lastMessage && lastMessage.id === pointer.failedMessageId ? lastMessage : undefined;
+    const replacesLast = seedExisting || failedCopy !== undefined;
+    const msgId = replacesLast && lastMessage ? lastMessage.id : `msg-a-resumed-${Date.now()}`;
     let assistantMessage: ChatMessage =
       seedExisting && lastMessage
         ? { ...lastMessage, isStreaming: true, model: lastMessage.model ?? model }
         : {
             id: msgId,
             role: "assistant",
-            content: "",
+            // The failed bubble ends with an error note, so continue from the text itself.
+            content: failedCopy ? (existingRun?.streamingContent ?? "") : "",
             timestamp: new Date().toISOString(),
             isStreaming: true,
             model,
           };
-    if (!seedExisting) {
+    if (!replacesLast) {
       chatConversationStore.setConversations((prev) =>
         prev.map((conv) =>
           conv.id === conversationId
@@ -2525,15 +2485,15 @@ export async function resumeActiveChatRun(params: {
     }
     const resumeProgressBatcher = createStreamProgressBatcher((nextProgress) => {
       if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
-      chatRunStore.updateRun(conversationId, (run) => ({ ...run, thinkingProgress: nextProgress }));
+      chatRunStore.updateProgress(conversationId, nextProgress);
     });
-    const resumeTextPacer = createStreamTextPacer((chunk) => {
+    const resumeTextBatcher = createStreamTextBatcher((chunk) => {
       if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
       chatRunStore.appendContent(conversationId, chunk);
     });
     const resumePointerSaver = createThrottledResumableChatRunSaver();
     let hasResponded = false;
-    let receivedServerErrorEvent = false;
+    let runEnded = false;
     let requestProgress: LiveChatProgress = getInitialChatProgress();
     let streamUsage: TokenUsage | undefined;
     let streamExecutionTrace: ChatExecutionTrace | undefined;
@@ -2548,20 +2508,21 @@ export async function resumeActiveChatRun(params: {
       if (!hasResponded) {
         hasResponded = true;
         chatRunStore.updateRun(conversationId, (run) => ({ ...run, isResponding: true }));
-        resumeTextPacer.queue(delta, true);
+        resumeTextBatcher.queue(delta, true);
         return;
       }
-      resumeTextPacer.queue(delta);
+      resumeTextBatcher.queue(delta);
     };
 
     const handleResumeEvent = (event: { type: string; data: Record<string, unknown> }) => {
       resetResumeTimeout();
       if (!chatRunStore.isCurrentIdentity(ownerUserId)) return;
       if (event.type === "error") {
-        receivedServerErrorEvent = true;
+        runEnded = true;
         return;
       }
       if (event.type === "done") {
+        runEnded = true;
         resumeProgressBatcher.cancel();
         if (Number.isFinite(currentEventId)) doneEventId = currentEventId;
         streamUsage = parseTokenUsage(event.data.usage) ?? streamUsage;
@@ -2610,7 +2571,7 @@ export async function resumeActiveChatRun(params: {
         clarificationReceived = true;
         clarificationRequestCaptured = clarification;
         const preservedTaskProgress = retainTaskProgressOnPause(requestProgress);
-        requestProgress = preservedTaskProgress ?? requestProgress;
+        updateAssistant(finishedActivities(requestProgress));
         chatRunStore.updateRun(conversationId, (run) => ({
           ...run,
           clarificationRequest: clarification,
@@ -2639,12 +2600,16 @@ export async function resumeActiveChatRun(params: {
       }
       requestProgress = applyChatProgressEvent(requestProgress, event.data) ?? requestProgress;
       resumeProgressBatcher.schedule(requestProgress);
+      if (event.data.kind === "note") {
+        resumeProgressBatcher.flush();
+        chatRunStore.markNoteRead(conversationId, String(event.data.delta ?? ""));
+      }
     };
 
     try {
-      const MAX_RECONNECT_ATTEMPTS = 2;
       let activeResumeResponse = response;
       let finalContent = "";
+      let connectionWasLive = false;
       for (
         let reconnectAttempt = 0;
         reconnectAttempt <= MAX_RECONNECT_ATTEMPTS;
@@ -2664,12 +2629,15 @@ export async function resumeActiveChatRun(params: {
                 if (Number.isFinite(numericId)) savedCursor = numericId;
                 resumePointerSaver.schedule({ ...pointer, lastEventId: id });
               },
-              onEventActivity: resetResumeTimeout,
-              idleTimeoutMs: 45_000,
+              onEventActivity: () => {
+                connectionWasLive = true;
+                resetResumeTimeout();
+              },
+              idleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
               eventIdleTimeoutMs: STREAM_EVENT_IDLE_TIMEOUT_MS,
               initialContent:
                 (chatRunStore.getRun(conversationId)?.streamingContent ||
-                  assistantMessage.content) + resumeTextPacer.getPending(),
+                  assistantMessage.content) + resumeTextBatcher.getPending(),
               signal: controller.signal,
             }
           );
@@ -2677,10 +2645,13 @@ export async function resumeActiveChatRun(params: {
           break;
         } catch (streamErr: unknown) {
           resumePointerSaver.flush();
+          // As in executeChatRun: the limit is for reconnects in a row.
+          if (connectionWasLive) reconnectAttempt = 0;
+          connectionWasLive = false;
           const isAbort = streamErr instanceof Error && streamErr.name === "AbortError";
           const canReconnect =
             !isAbort &&
-            !receivedServerErrorEvent &&
+            !runEnded &&
             !controller.signal.aborted &&
             reconnectAttempt < MAX_RECONNECT_ATTEMPTS &&
             chatRunStore.isCurrentIdentity(ownerUserId);
@@ -2693,7 +2664,7 @@ export async function resumeActiveChatRun(params: {
             signal: controller.signal,
             isCurrentIdentity: () => chatRunStore.isCurrentIdentity(ownerUserId),
             onRetryState: (retry) => chatRunStore.setRetry(conversationId, retry),
-            originalError: streamErr,
+            originalError: new StreamEndedEarlyError(),
             fetchAttempt: (attemptSignal) => {
               const reconnectInit: RequestInit = {
                 method: "GET",
@@ -2718,8 +2689,9 @@ export async function resumeActiveChatRun(params: {
           activeResumeResponse = reconnected;
         }
       }
-      resumeTextPacer.flush();
+      resumeTextBatcher.flush();
       resumeProgressBatcher.cancel();
+      const streamedText = chatRunStore.getRun(conversationId)?.streamingContent ?? "";
       // Stream settled: persist the final cursor before the recovery pointer
       // is cleared, otherwise a fast resume leaves a stale lastEventId behind.
       resumePointerSaver.flush();
@@ -2741,9 +2713,9 @@ export async function resumeActiveChatRun(params: {
         ...(streamUsage ? { usage: streamUsage } : {}),
         ...(streamExecutionTrace ? { executionTrace: streamExecutionTrace } : {}),
         ...streamModeMetadata,
-        ...(requestProgress.mode === "tasks" ? { taskPlan: requestProgress.tasks } : {}),
+        ...planOf(requestProgress),
         ...(requestProgress.mode === "swarm" ? { swarmState: requestProgress.swarm } : {}),
-        ...(requestProgress.activities?.length ? { activities: requestProgress.activities } : {}),
+        ...finishedActivities(requestProgress, streamedText, resolvedContent),
       });
 
       chatRunStore.updateRun(conversationId, (run) => ({
@@ -2760,7 +2732,7 @@ export async function resumeActiveChatRun(params: {
       // Save before dropping the recovery pointer: once it is gone, a reload
       // can no longer recover this reply.
       const saved =
-        !user || !assistantMessage.content
+        !user || !textToSave(assistantMessage)
           ? true
           : await persistAssistantCompletion({
               conversationId,
@@ -2786,7 +2758,7 @@ export async function resumeActiveChatRun(params: {
       settleAndDispatch();
       return true;
     } catch (err) {
-      resumeTextPacer.flush();
+      resumeTextBatcher.flush();
       resumeProgressBatcher.cancel();
       resumePointerSaver.flush();
       const streamedSoFar =
@@ -2797,6 +2769,7 @@ export async function resumeActiveChatRun(params: {
           content: streamedSoFar,
           isStreaming: false,
           generationStatus: "stopped",
+          ...unfinishedWork(requestProgress, "cancelled"),
         });
         settleAndDispatch();
         return false;
@@ -2805,7 +2778,12 @@ export async function resumeActiveChatRun(params: {
       updateAssistant({
         isStreaming: false,
         generationStatus: "error",
-        content: streamedSoFar || "The previous response was interrupted. Reload to resume.",
+        ...unfinishedWork(requestProgress, "failed"),
+        content:
+          streamedSoFar ||
+          (runEnded
+            ? `I couldn’t get a response from the model. ${message}`
+            : "The previous response was interrupted. Reload to resume."),
       });
       chatRunStore.updateRun(conversationId, (run) => ({
         ...run,
@@ -2815,11 +2793,18 @@ export async function resumeActiveChatRun(params: {
         visualRepairStatus: null,
       }));
       chatRunStore.failRun(conversationId, message);
+      // After a transient failure, keep the pointer so reopening the chat can try again.
+      if (runEnded) clearResumableChatRun(conversationId);
+      else
+        saveResumableChatRun({
+          ...pointer,
+          lastEventId: String(savedCursor),
+          failedMessageId: msgId,
+        });
       settleAndDispatch();
-      // Keep the resumable pointer so a transient failure can be retried on next load.
       return false;
     } finally {
-      resumeTextPacer.cancel();
+      resumeTextBatcher.cancel();
       resumeProgressBatcher.cancel();
     }
   } finally {

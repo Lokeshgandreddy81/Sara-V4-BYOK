@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   getConversationSkills,
   getSkills,
+  keepSkillsForSavedConversation,
   setConversationSkills,
   setProjectSkills,
   uploadSkill,
@@ -155,6 +156,63 @@ test("a failed skill update for a server conversation does not overwrite local s
     );
     assert.equal(entries.has("openedup_skills_account-a_persisted-123"), false);
     assert.deepEqual(await getConversationSkills("persisted-123", "account-a"), []);
+  } finally {
+    globalThis.fetch = originalFetch;
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: originalStorage,
+    });
+  }
+});
+
+test("skills chosen before the first message stay on when the chat is saved", async () => {
+  const originalStorage = globalThis.localStorage;
+  const originalFetch = globalThis.fetch;
+  const entries = new Map<string, string>();
+  const requests: string[] = [];
+  let savedIds: string[] = [];
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: {
+      getItem: (key: string) => entries.get(key) ?? null,
+      setItem: (key: string, value: string) => entries.set(key, value),
+      removeItem: (key: string) => entries.delete(key),
+    },
+  });
+  // The server only knows saved chats, and refuses every other ID.
+  globalThis.fetch = async (url, init = {}) => {
+    requests.push(`${init.method ?? "GET"} ${String(url)}`);
+    if (!String(url).includes("/saved-1/")) return new Response("{}", { status: 404 });
+    if (init.method === "PUT") savedIds = JSON.parse(String(init.body)).skill_ids;
+    return new Response(JSON.stringify({ skills: savedIds.map((id) => ({ id })) }));
+  };
+  const skill: SkillItem = {
+    id: "csv-summary",
+    name: "csv-summary",
+    description: "Summarises tables.",
+    scope: "user",
+    version: 1,
+  };
+
+  try {
+    for (const newChat of ["draft:abc", "guest-chat"]) {
+      const chosen = await setConversationSkills(newChat, [skill.id], {
+        userId: "account-a",
+        localSkills: [skill],
+      });
+      assert.deepEqual(chosen, [skill]);
+      assert.deepEqual(await getConversationSkills(newChat, "account-a"), [skill]);
+      assert.deepEqual(requests, [], "a chat that is not saved is not asked for on the server");
+
+      savedIds = ["from-the-project"];
+      await keepSkillsForSavedConversation(newChat, "saved-1", [skill], "account-a");
+      assert.deepEqual(savedIds, ["from-the-project", "csv-summary"]);
+      assert.deepEqual(await getConversationSkills(newChat, "account-a"), []);
+      requests.length = 0;
+    }
+
+    await keepSkillsForSavedConversation("draft:abc", "saved-1", [], "account-a");
+    assert.deepEqual(requests, [], "nothing chosen, nothing to save");
   } finally {
     globalThis.fetch = originalFetch;
     Object.defineProperty(globalThis, "localStorage", {

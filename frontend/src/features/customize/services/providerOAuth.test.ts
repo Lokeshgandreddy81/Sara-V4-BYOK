@@ -4,8 +4,10 @@ import {
   completeProviderOAuth,
   providerOAuthRedirectUri,
   readProviderOAuthReturn,
+  returnHereAfterSignIn,
   startProviderOAuth,
   stripProviderOAuthReturn,
+  takeReturnAfterSignIn,
 } from "./providerOAuth";
 
 type Call = { input: string; init: RequestInit; userId: string | undefined };
@@ -85,4 +87,33 @@ test("only a Providers-page return with a code or error counts as a sign-in retu
     ),
     "/chat?view=customize&category=Providers#top"
   );
+});
+
+test("signing in goes back to the chat it was started from, once and never to another site", (t) => {
+  const stored = new Map<string, string>();
+  const setGlobal = (name: string, value: unknown) => {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { configurable: true, value });
+    t.after(() =>
+      previous
+        ? Object.defineProperty(globalThis, name, previous)
+        : Reflect.deleteProperty(globalThis, name)
+    );
+  };
+  setGlobal("sessionStorage", {
+    getItem: (key: string) => stored.get(key) ?? null,
+    setItem: (key: string, value: string) => stored.set(key, value),
+    removeItem: (key: string) => stored.delete(key),
+  });
+  setGlobal("window", { location: { pathname: "/chat", search: "?conversation=c1" } });
+
+  returnHereAfterSignIn();
+  assert.equal(takeReturnAfterSignIn(), "/chat?conversation=c1");
+  assert.equal(takeReturnAfterSignIn(), null);
+
+  for (const elsewhere of ["//evil.example", "/\\evil.example", "https://evil.example"]) {
+    setGlobal("window", { location: { pathname: elsewhere, search: "" } });
+    returnHereAfterSignIn();
+    assert.equal(takeReturnAfterSignIn(), null, elsewhere);
+  }
 });

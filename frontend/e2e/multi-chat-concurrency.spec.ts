@@ -210,6 +210,7 @@ test("message rail previews and targets every user message and assistant reply",
   expect(messageContent).not.toBeNull();
   expect(railBounds!.x + railBounds!.width).toBeLessThanOrEqual(messageContent!.x + 4);
 
+  const zoom = await page.evaluate(() => Number(document.documentElement.style.zoom) || 1);
   for (const [index, prompt] of prompts.entries()) {
     const messageRoot = userMessageRoots.nth(index);
     const marker = railItems.nth(index);
@@ -235,9 +236,10 @@ test("message rail previews and targets every user message and assistant reply",
       railBounds!.x + railBounds!.width + 80,
       railBounds!.y + railBounds!.height / 2
     );
+    // The current message's mark, in pixels before the workspace zoom.
     await expect
-      .poll(async () => (await dash.boundingBox())?.width ?? 0)
-      .toBeGreaterThanOrEqual(16);
+      .poll(async () => Math.round(((await dash.boundingBox())?.width ?? 0) / zoom))
+      .toBe(18);
   }
 
   await page.setViewportSize({ width: 375, height: 812 });
@@ -376,7 +378,7 @@ test("an unmounted ChatWindow keeps its stream and auto-dispatches its queued fo
   expect(savedMessages.filter((message) => message.role === "user")).toHaveLength(2);
 });
 
-test("Send now steers only its conversation while another chat keeps streaming", async ({
+test("Steer passes a message on to its own chat, and it is sent later if Sara never reads it", async ({
   page,
 }) => {
   let conversationNumber = 0;
@@ -395,6 +397,7 @@ test("Send now steers only its conversation while another chat keeps streaming",
     }
   >();
   const startedPrompts: string[] = [];
+  const steered: string[] = [];
   const gates = new Map<string, ReturnType<typeof deferred<void>>>();
 
   await page.route("**/api/conversations**", async (route) => {
@@ -450,6 +453,10 @@ test("Send now steers only its conversation while another chat keeps streaming",
     await fulfillJson(route, {});
   });
 
+  await page.route("**/api/chat/runs/*/steer", async (route) => {
+    steered.push((route.request().postDataJSON() as { message: string }).message);
+    await fulfillJson(route, { ok: true });
+  });
   await page.route("**/api/chat/stream", async (route) => {
     const payload = route.request().postDataJSON() as {
       messages?: Array<{ content?: string }>;
@@ -506,13 +513,20 @@ test("Send now steers only its conversation while another chat keeps streaming",
   const chatB = page.getByRole("group", { name: /Conversation: independent chat B/ });
   await chatA.getByRole("button").first().click();
   await page.getByRole("button", { name: "Steer with queued message 1" }).click();
-  await expect.poll(() => startedPrompts).toContain("steer now");
+  await expect.poll(() => steered).toEqual(["steer now"]);
+  const note = page.getByTestId("chat-user-note");
+  await expect(note).toContainText("steer now");
+  await expect(page.getByTestId("chat-follow-up-queue")).toHaveCount(0);
 
   await chatB.getByRole("button").first().click();
   await expect(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect(note).toHaveCount(0);
   gates.get("original chat A")?.resolve();
   gates.get("independent chat B")?.resolve();
   await expect(page.getByText("Answer for independent chat B")).toBeVisible();
   await chatA.getByRole("button").first().click();
+  await expect(page.getByText("Answer for original chat A")).toBeVisible();
   await expect(page.getByText("Answer for steer now")).toBeVisible();
+  await expect(note).toHaveCount(0);
+  expect(startedPrompts).toEqual(["original chat A", "independent chat B", "steer now"]);
 });

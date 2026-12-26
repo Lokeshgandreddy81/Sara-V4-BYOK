@@ -8,6 +8,7 @@ import {
   DocumentChunkRepository,
   type DocumentChunkInput,
 } from "../../../platform/rag/documentChunkRepository.js";
+import { chunkPageText } from "../../../platform/rag/documentText.js";
 import { embedTexts, type EmbedTextsOptions } from "../../../platform/rag/embeddingClient.js";
 import {
   contextualizeDocumentChunks,
@@ -16,9 +17,8 @@ import {
   type RerankerConfig,
 } from "../../../platform/rag/hybridReranker.js";
 
-export const CHAPTER_CHUNK_TARGET_CHARS = 1_600;
-export const CHAPTER_CHUNK_OVERLAP_CHARS = 240;
-export const CHAPTER_INDEX_MAX_CHUNKS = 500;
+/** Longer documents are found by their words only: each embedding costs money and 10 KB of disk. */
+const MAX_EMBEDDED_CHUNKS = 500;
 const CHAPTER_EMBEDDING_BATCH_SIZE = 64;
 const CHAPTER_STAGE1_LIMIT = 40;
 const CHAPTER_STAGE2_TOP_N = 8;
@@ -49,7 +49,7 @@ export interface SearchChapterDocumentOptions {
   queryEmbedding?: readonly number[] | undefined;
   embeddingOptions?: EmbedTextsOptions | undefined;
   embedFn?: typeof embedTexts | undefined;
-  rerankerConfig?: Partial<RerankerConfig> | undefined;
+  rerankerConfig?: RerankerConfig | undefined;
 }
 
 function findHeadingForPage(
@@ -64,47 +64,6 @@ function findHeadingForPage(
 }
 
 /**
- * Splits a single page into overlapping character-bounded chunks while keeping every chunk
- * pinned to its exact 1-based source `pageNumber` so inline citations never drift.
- */
-function chunkPageText(
-  text: string,
-  targetChars = CHAPTER_CHUNK_TARGET_CHARS,
-  overlapChars = CHAPTER_CHUNK_OVERLAP_CHARS
-): string[] {
-  const normalized = text
-    .replace(/\r\n/g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-  if (!normalized) return [];
-  if (normalized.length <= targetChars) return [normalized];
-
-  const chunks: string[] = [];
-  let cursor = 0;
-  while (cursor < normalized.length) {
-    const tentativeEnd = Math.min(normalized.length, cursor + targetChars);
-    let end = tentativeEnd;
-    if (tentativeEnd < normalized.length) {
-      const paragraphBreak = normalized.lastIndexOf("\n\n", tentativeEnd);
-      const sentenceBreak = normalized.lastIndexOf(". ", tentativeEnd);
-      const spaceBreak = normalized.lastIndexOf(" ", tentativeEnd);
-      if (paragraphBreak > cursor + targetChars * 0.5) {
-        end = paragraphBreak;
-      } else if (sentenceBreak > cursor + targetChars * 0.5) {
-        end = sentenceBreak + 1;
-      } else if (spaceBreak > cursor + targetChars * 0.5) {
-        end = spaceBreak;
-      }
-    }
-    const slice = normalized.slice(cursor, end).trim();
-    if (slice) chunks.push(slice);
-    if (end >= normalized.length) break;
-    cursor = Math.max(end - overlapChars, cursor + 1);
-  }
-  return chunks;
-}
-
-/**
  * Builds deterministic, page-grounded, contextually prefixed chunks for a chaptered PDF.
  * Reuses `contextualizeDocumentChunks` from `platform/rag/hybridReranker.ts`.
  */
@@ -116,11 +75,9 @@ export function buildChapterDocumentChunks(
   let chunkIndex = 0;
 
   for (const page of request.pages) {
-    if (chunkIndex >= CHAPTER_INDEX_MAX_CHUNKS) break;
     const headingPath = findHeadingForPage(page, chapters);
     const segments = chunkPageText(page.text);
     for (const segment of segments) {
-      if (chunkIndex >= CHAPTER_INDEX_MAX_CHUNKS) break;
       rawChunks.push({
         chunkIndex,
         pageNumber: page.pageNumber,
@@ -134,10 +91,33 @@ export function buildChapterDocumentChunks(
   return contextualizeDocumentChunks(request.documentTitle, rawChunks);
 }
 
-/**
- * Indexes all extracted PDF pages into `document_chunks` scoped strictly to `(userId, documentId)`.
- * Gracefully persists lexical-only chunks when no BYOK embedding key is available or embedding fails.
- */
+/** Without embeddings, which not every user can make, a document is found by its words only. */
+async function withEmbeddings(
+  chunks: DocumentChunkInput[],
+  embedBatch: ChapterEmbedBatchFn
+): Promise<DocumentChunkInput[]> {
+  if (chunks.length > MAX_EMBEDDED_CHUNKS) return chunks;
+  try {
+    const embedded: DocumentChunkInput[] = [];
+    for (let i = 0; i < chunks.length; i += CHAPTER_EMBEDDING_BATCH_SIZE) {
+      const batch = chunks.slice(i, i + CHAPTER_EMBEDDING_BATCH_SIZE);
+      const result = await embedBatch(batch.map((chunk) => chunk.content));
+      if (result?.vectors.length !== batch.length) return chunks;
+      embedded.push(
+        ...batch.map((chunk, index) => ({
+          ...chunk,
+          embedding: result.vectors[index]!,
+          embeddingModel: result.model,
+        }))
+      );
+    }
+    return embedded;
+  } catch {
+    return chunks;
+  }
+}
+
+/** Indexes all extracted PDF pages into `document_chunks` scoped strictly to `(userId, documentId)`. */
 export async function indexChapterDocument(
   options: IndexChapterDocumentOptions
 ): Promise<ChapterDocumentIndexStatus> {
@@ -147,8 +127,7 @@ export async function indexChapterDocument(
     return options.repository.getDocumentIndexStatus(options.userId, options.documentId);
   }
 
-  let finalChunks = chunks;
-  const runBatchEmbed: ChapterEmbedBatchFn | null = options.embedBatch
+  const embedBatch: ChapterEmbedBatchFn | null = options.embedBatch
     ? options.embedBatch
     : options.embeddingOptions?.apiKey?.trim()
       ? async (texts) => {
@@ -158,43 +137,28 @@ export async function indexChapterDocument(
         }
       : null;
 
-  if (runBatchEmbed) {
-    try {
-      const embeddedVectors: number[][] = [];
-      let embeddingModel = "";
-      let complete = true;
-      for (let i = 0; i < chunks.length; i += CHAPTER_EMBEDDING_BATCH_SIZE) {
-        const batchTexts = chunks
-          .slice(i, i + CHAPTER_EMBEDDING_BATCH_SIZE)
-          .map((chunk) => chunk.content);
-        const batch = await runBatchEmbed(batchTexts);
-        if (!batch || batch.vectors.length !== batchTexts.length) {
-          complete = false;
-          break;
-        }
-        embeddingModel = batch.model || embeddingModel;
-        embeddedVectors.push(...batch.vectors);
-      }
-      if (complete && embeddedVectors.length === chunks.length) {
-        finalChunks = chunks.map((chunk, idx) => ({
-          ...chunk,
-          embedding: embeddedVectors[idx]!,
-          embeddingModel,
-        }));
-      }
-    } catch {
-      // BYOK graceful degradation: persist lexical-only chunks instead of failing indexing.
-      finalChunks = chunks;
-    }
-  }
-
   await options.repository.upsertDocumentChunks(options.userId, {
     documentId: options.documentId,
     documentTitle: options.request.documentTitle,
-    chunks: finalChunks,
+    chunks: embedBatch ? await withEmbeddings(chunks, embedBatch) : chunks,
   });
 
   return options.repository.getDocumentIndexStatus(options.userId, options.documentId);
+}
+
+/** Lets a stored document be found by what it means, also from a question in another language. */
+export async function embedStoredDocument(options: {
+  repository: DocumentChunkRepository;
+  userId: string;
+  documentId: string;
+  embedBatch: ChapterEmbedBatchFn;
+}): Promise<ChapterDocumentIndexStatus> {
+  const { repository, userId, documentId, embedBatch } = options;
+  const status = await repository.getDocumentIndexStatus(userId, documentId);
+  if (status.mode !== "lexical" || status.chunkCount > MAX_EMBEDDED_CHUNKS) return status;
+  const chunks = await repository.readStoredChunks(userId, documentId);
+  await repository.addEmbeddings(userId, documentId, await withEmbeddings(chunks, embedBatch));
+  return repository.getDocumentIndexStatus(userId, documentId);
 }
 
 /**
@@ -232,6 +196,6 @@ export async function searchChapterDocumentHybrid(
 
   return rerankHybridHits(options.query, stage1Hits, {
     topN: Math.max(1, Math.min(CHAPTER_STAGE2_TOP_N, options.topN ?? CHAPTER_STAGE2_TOP_N)),
-    ...(options.rerankerConfig ? { config: options.rerankerConfig } : {}),
+    ...(options.rerankerConfig ? { reranker: options.rerankerConfig } : {}),
   });
 }

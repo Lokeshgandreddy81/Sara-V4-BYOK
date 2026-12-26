@@ -531,6 +531,20 @@ function toRecord(row: RawMemoryRow): UserMemoryRecord {
 
 const MAX_TRASH_MEMORIES_PER_USER = 20;
 
+/** The files of a saved project whose text is in the document store. */
+function storedFileIdsOf(payloadJson: string): string[] {
+  try {
+    const { files } = JSON.parse(payloadJson) as {
+      files?: Array<{ documentHash?: unknown } | null>;
+    };
+    return (files ?? []).flatMap((file) =>
+      typeof file?.documentHash === "string" ? [file.documentHash] : []
+    );
+  } catch {
+    return [];
+  }
+}
+
 export class UserMemoryRepository {
   private readonly db: DatabaseClient;
   private tableReady: Promise<void> | null = null;
@@ -1046,20 +1060,49 @@ export class UserMemoryRepository {
     const limit = Math.max(1, Math.min(20, options.limit ?? 8));
     const candidates: Bm25Candidate<Omit<KnowledgeSearchHit, "score">>[] = [];
 
+    const projectRows = options.projectId
+      ? await this.db.all<{
+          project_id: string;
+          payload_json: string;
+          updated_at: number | string;
+        }>(
+          "SELECT project_id, payload_json, updated_at FROM project_snapshots WHERE user_id = ? AND project_id = ?",
+          [userId, options.projectId]
+        )
+      : await this.db.all<{
+          project_id: string;
+          payload_json: string;
+          updated_at: number | string;
+        }>(
+          "SELECT project_id, payload_json, updated_at FROM project_snapshots WHERE user_id = ? ORDER BY updated_at DESC LIMIT 50",
+          [userId]
+        );
+    const storedFileIds = projectRows.flatMap((row) => storedFileIdsOf(row.payload_json));
+
     // 0. Pre-indexed pgvector / hybrid document chunks (avoids scanning raw project JSON blobs)
     let indexedProjectIds = new Set<string>();
     let indexedChunkHits: KnowledgeSearchHit[] = [];
     try {
       const chunkRepo = new DocumentChunkRepository(this.db);
       indexedProjectIds = await chunkRepo.listIndexedProjectIds(userId);
-      if (indexedProjectIds.size > 0) {
+      if (indexedProjectIds.size + storedFileIds.length > 0) {
         const stage1Limit = Math.min(40, Math.max(limit * 3, 20));
-        const stage1Hits = await chunkRepo.searchHybrid(userId, query, {
-          ...(options.projectId ? { projectId: options.projectId } : {}),
-          ...(options.queryEmbedding ? { queryEmbedding: options.queryEmbedding } : {}),
-          limit: stage1Limit,
-        });
-        const rerankedHits = await rerankHybridHits(query, stage1Hits, { topN: limit });
+        const scopes = options.projectId
+          ? [
+              { projectId: options.projectId },
+              ...(storedFileIds.length ? [{ documentId: storedFileIds }] : []),
+            ]
+          : [{}];
+        const stage1Hits = await Promise.all(
+          scopes.map((scope) =>
+            chunkRepo.searchHybrid(userId, query, {
+              ...scope,
+              ...(options.queryEmbedding ? { queryEmbedding: options.queryEmbedding } : {}),
+              limit: stage1Limit,
+            })
+          )
+        );
+        const rerankedHits = await rerankHybridHits(query, stage1Hits.flat(), { topN: limit });
         indexedChunkHits = rerankedHits.map((hit) => ({
           sourceType: "project_file" as const,
           sourceId: `${hit.documentId}#${hit.chunkIndex + 1}`,
@@ -1097,24 +1140,6 @@ export class UserMemoryRepository {
     }
 
     // 2. Project snapshots & project files
-    const projectRows = options.projectId
-      ? await this.db.all<{
-          project_id: string;
-          payload_json: string;
-          updated_at: number | string;
-        }>(
-          "SELECT project_id, payload_json, updated_at FROM project_snapshots WHERE user_id = ? AND project_id = ?",
-          [userId, options.projectId]
-        )
-      : await this.db.all<{
-          project_id: string;
-          payload_json: string;
-          updated_at: number | string;
-        }>(
-          "SELECT project_id, payload_json, updated_at FROM project_snapshots WHERE user_id = ? ORDER BY updated_at DESC LIMIT 50",
-          [userId]
-        );
-
     for (const row of projectRows) {
       const updatedAt = Number(row.updated_at);
       try {

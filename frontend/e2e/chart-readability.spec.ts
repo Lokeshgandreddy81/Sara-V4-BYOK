@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { themeTokenValue } from "./themeToken";
 
 const BAR_TITLE = "Measured Median Latency (ms)";
 const PIE_TITLE = "Dry Air";
@@ -100,7 +101,7 @@ test.describe("chart readability browser checks", () => {
     await expect(barMark).toBeFocused();
     await expect
       .poll(() => barMark.evaluate((element) => getComputedStyle(element).stroke))
-      .toBe("rgb(15, 23, 42)");
+      .toBe(await themeTokenValue(barSection, "--text-strong", "color"));
 
     const pieSection = page.getByTestId("chart-pie-atmosphere");
     const pieMark = pieSection.getByRole("button", { name: "N2: 78 (78%)" });
@@ -109,7 +110,7 @@ test.describe("chart readability browser checks", () => {
     await expect(pieMark).toBeFocused();
     await expect
       .poll(() => pieMark.evaluate((element) => getComputedStyle(element).stroke))
-      .toBe("rgb(15, 23, 42)");
+      .toBe(await themeTokenValue(pieSection, "--text-strong", "color"));
   });
 
   test("375px keeps chart labels legible without page-level horizontal overflow", async ({

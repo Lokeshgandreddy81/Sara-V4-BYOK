@@ -3,11 +3,9 @@ export type { AppContextType, AppProviderProps } from "./state/AppContext";
 export { useAppContext } from "./state/useAppContext";
 export type { ChatChaptersScreenProps } from "./pages/ChatChaptersScreen";
 export {
+  embedStoredDocument,
   fetchChapterDocumentIndexStatus,
-  indexChapterDocumentFromExtractedText,
-  indexChapterDocumentFromPdf,
   normalizeChapterDocumentId,
-  parseExtractedPdfPages,
 } from "./services/chapterIndexClient";
 export {
   THREAD_DOCUMENT_LINKS_EVENT,

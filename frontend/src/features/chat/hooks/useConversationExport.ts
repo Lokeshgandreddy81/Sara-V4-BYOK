@@ -248,8 +248,15 @@ export function useConversationExport(
         setIsHeaderExportMenuOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsHeaderExportMenuOpen(false);
+    };
     document.addEventListener("mousedown", handleOutsideMouseDown);
-    return () => document.removeEventListener("mousedown", handleOutsideMouseDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideMouseDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isHeaderExportMenuOpen]);
 
   return {

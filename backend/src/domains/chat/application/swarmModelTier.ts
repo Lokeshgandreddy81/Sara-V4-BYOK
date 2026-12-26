@@ -2,6 +2,7 @@ import {
   MODEL_REGISTRY,
   type ChatAgentArchetype,
   type ChatSubagentAccounting,
+  type ModelMetadata,
   type ProviderId,
 } from "@charan-interiors/contracts";
 
@@ -160,15 +161,18 @@ function isValidPricingRates(pricing: unknown): pricing is ModelPricingRates {
   );
 }
 
-/**
- * Resolves catalog pricing scoped to provider and catalog ID so identically named
- * upstream models never borrow rates from another provider.
- */
-export function resolveCatalogModelPricing(params: {
+interface CatalogModelQuery {
   modelId: string;
   catalogModelId?: string | undefined;
   providerId?: ProviderId | undefined;
-}): CatalogModelPricingResolution {
+}
+
+/** Finds a model in Sara's catalog, never one that another provider offers under the same name. */
+export function findCatalogModel(params: CatalogModelQuery): {
+  model?: ModelMetadata;
+  /** Several providers offer this name, and nothing says which one is meant. */
+  ambiguous: boolean;
+} {
   const modelId = params.modelId.trim();
   const catalogModelId = params.catalogModelId?.trim();
   let entry = catalogModelId ? MODEL_REGISTRY[catalogModelId] : undefined;
@@ -204,7 +208,15 @@ export function resolveCatalogModelPricing(params: {
       ambiguous = true;
     }
   }
+  return { ...(entry ? { model: entry } : {}), ambiguous };
+}
 
+export function resolveCatalogModelPricing(
+  params: CatalogModelQuery
+): CatalogModelPricingResolution {
+  const modelId = params.modelId.trim();
+  const catalogModelId = params.catalogModelId?.trim();
+  const { model: entry, ambiguous } = findCatalogModel(params);
   if (entry) {
     const priced = isValidPricingRates(entry.pricing);
     return {

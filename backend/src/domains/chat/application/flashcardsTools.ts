@@ -9,7 +9,7 @@ import {
   type FsrsIntervalPreviewMap,
 } from "@charan-interiors/contracts";
 import { previewIntervals } from "./flashcardsScheduler.js";
-import { FlashcardsStore, flashcardsStore } from "./flashcardsStore.js";
+import type { FlashcardsStore } from "./flashcardsStore.js";
 
 // ─── Verbatim Generation Prompts from learnharness/plugins/flashcards/src/generation-prompts.cjs ──
 
@@ -275,7 +275,8 @@ export function getFlashcardsToolDefinitions(): FlashcardsAnthropicToolDefinitio
 export interface FlashcardsToolContext {
   ownerId: string;
   conversationId: string;
-  store?: FlashcardsStore | undefined;
+  /** Holds only the cards of this conversation. */
+  store: FlashcardsStore;
   now?: number | undefined;
   /** The clicked roadmap node, already validated against the catalog; labels new cards (F9). */
   roadmapNode?: { roadmapId: string; nodeId: string } | undefined;
@@ -298,7 +299,7 @@ export function executeFlashcardsTool(
   rawInput: unknown,
   context: FlashcardsToolContext
 ): FlashcardsToolExecutionResult {
-  const store = context.store ?? flashcardsStore;
+  const { store } = context;
   const now = context.now ?? Date.now();
 
   if (toolName === "generate_flashcards") {

@@ -802,7 +802,7 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
       data-testid="teams-workspace-view"
       className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-white text-neutral-900"
     >
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-neutral-100 pl-14 pr-5 sm:pl-16 sm:pr-8">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-neutral-100 pl-15 pr-5 sm:pl-16 sm:pr-8">
         <button
           type="button"
           data-testid="teams-back-to-chat"

@@ -28,6 +28,7 @@ import {
   type DockedDrawSessionBinding,
   type DockedSqlSessionBinding,
 } from "./workspace-panels";
+import { pagePoint, pageSize } from "../../../app/theme/pageZoom";
 
 export interface RightWorkspacePanelProps {
   payload: WorkspacePanelPayload;
@@ -58,7 +59,7 @@ export interface RightWorkspacePanelProps {
 }
 
 function currentViewportWidth(): number | undefined {
-  return typeof window !== "undefined" ? window.innerWidth : undefined;
+  return typeof window !== "undefined" ? pageSize().width : undefined;
 }
 
 /**
@@ -107,7 +108,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
   useEffect(() => {
     if (typeof window === "undefined") return;
     const handleWindowResize = () => {
-      const nextViewport = window.innerWidth;
+      const nextViewport = pageSize().width;
       setViewportWidth(nextViewport);
       setWidth((prev) =>
         clampWorkspacePanelWidth(prev, {
@@ -123,7 +124,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
 
   const handleResizePointerDown = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
-    dragStartRef.current = { startX: event.clientX, startWidth: latestWidthRef.current };
+    dragStartRef.current = { startX: pagePoint(event).x, startWidth: latestWidthRef.current };
     setIsResizing(true);
   }, []);
 
@@ -133,7 +134,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
     const handlePointerMove = (event: PointerEvent) => {
       const origin = dragStartRef.current;
       if (!origin) return;
-      const deltaX = origin.startX - event.clientX;
+      const deltaX = origin.startX - pagePoint(event).x;
       const nextWidth = clampWorkspacePanelWidth(origin.startWidth + deltaX, {
         minWidth,
         maxWidth,
@@ -371,7 +372,8 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
         data-panel-kind={payload.kind}
         aria-label="Workspace side panel"
         style={{
-          width: viewportWidth !== undefined && viewportWidth < 768 ? "100%" : `${width}px`,
+          // Like the `md:` styles, which count the pixels of the screen.
+          width: typeof window !== "undefined" && window.innerWidth < 768 ? "100%" : `${width}px`,
         }}
         className="fixed inset-y-0 right-0 z-50 flex h-full w-full max-w-full shrink-0 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] shadow-xl transition-transform duration-200 md:relative md:inset-auto md:z-auto md:max-w-[65vw] md:shadow-none"
       >

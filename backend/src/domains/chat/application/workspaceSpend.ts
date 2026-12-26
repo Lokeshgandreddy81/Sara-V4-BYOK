@@ -4,7 +4,11 @@ import type {
   WorkspaceSpendEntry,
 } from "@charan-interiors/contracts";
 import type { WorkspaceSubagentRunEntry } from "../repositories/subagentRunRepository.js";
-import { DEFAULT_MAX_RUN_COST_USD, DEFAULT_MAX_RUN_TOKENS } from "./specialistBudget.js";
+import {
+  DEFAULT_MAX_RUN_COST_USD,
+  DEFAULT_MAX_RUN_TOKENS,
+  DEFAULT_MAX_UNPRICED_RUN_TOKENS,
+} from "./specialistBudget.js";
 import { buildWorkspaceDeepLink, isFollowUpRun } from "./workspaceSessions.js";
 
 const ACTIVE_STATUSES = new Set(["queued", "running", "idle"]);
@@ -37,6 +41,7 @@ export function readConfiguredSpendBounds(
     costSource,
     maxRunTokens,
     tokensSource,
+    ...(hasConfiguredTokens ? {} : { maxUnpricedRunTokens: DEFAULT_MAX_UNPRICED_RUN_TOKENS }),
   };
 }
 

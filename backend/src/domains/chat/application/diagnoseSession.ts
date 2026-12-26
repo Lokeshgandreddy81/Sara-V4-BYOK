@@ -13,10 +13,7 @@ import {
   resolveCatalogNodeId,
   type KnowledgeGroundingToolResult,
 } from "./knowledgeGroundingTools.js";
-import {
-  TeachingPracticeSessionStore,
-  teachingPracticeSessionStore,
-} from "./teachingPracticeState.js";
+import type { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
 import {
   getTeachingPracticeToolDefinitions,
   type TeachingPracticeAnthropicToolDefinition,
@@ -88,7 +85,7 @@ export function extractRoadmapAnchor(content: string): DiagnosticRoadmapAnchor |
 export function executeDiagnoseRoadmapLookup(
   conversationId: string,
   input: Record<string, unknown>,
-  store: TeachingPracticeSessionStore = teachingPracticeSessionStore
+  store: TeachingPracticeSessionStore
 ): KnowledgeGroundingToolResult {
   const result = executeLookupRoadmapNode(input);
   const anchor = extractRoadmapAnchor(result.content);
@@ -128,7 +125,7 @@ export function resolveCatalogRoadmapAnchor(ids: {
 export function seedDiagnoseAnchorFromRequest(
   conversationId: string,
   ids: { roadmapId: string; nodeId: string },
-  store: TeachingPracticeSessionStore = teachingPracticeSessionStore
+  store: TeachingPracticeSessionStore
 ): DiagnosticRoadmapAnchor | undefined {
   const anchor = resolveCatalogRoadmapAnchor(ids);
   if (!anchor) return undefined;
@@ -150,7 +147,7 @@ let defaultProgressRepo: RoadmapNodeProgressRepository | undefined;
 export async function recordDiagnoseVerdictOnNode(
   userId: string | null | undefined,
   conversationId: string,
-  store: TeachingPracticeSessionStore = teachingPracticeSessionStore,
+  store: TeachingPracticeSessionStore,
   repo: RoadmapNodeProgressRepository = (defaultProgressRepo ??=
     new RoadmapNodeProgressRepository())
 ): Promise<boolean> {

@@ -37,13 +37,18 @@ function makeEntry(
   };
 }
 
+const DEFAULT_TOKEN_BOUNDS = {
+  maxRunTokens: 3_000_000,
+  tokensSource: "default",
+  maxUnpricedRunTokens: 250_000,
+} as const;
+
 test("readConfiguredSpendBounds returns effective defaults when unset and configured values when set", () => {
   assert.deepEqual(readConfiguredSpendBounds({}), {
     hardDollarMode: false,
     maxRunCostUsd: 2.0,
     costSource: "default",
-    maxRunTokens: 250_000,
-    tokensSource: "default",
+    ...DEFAULT_TOKEN_BOUNDS,
   });
   assert.deepEqual(
     readConfiguredSpendBounds({
@@ -55,8 +60,7 @@ test("readConfiguredSpendBounds returns effective defaults when unset and config
       hardDollarMode: false,
       maxRunCostUsd: 2.0,
       costSource: "default",
-      maxRunTokens: 250_000,
-      tokensSource: "default",
+      ...DEFAULT_TOKEN_BOUNDS,
     }
   );
   assert.deepEqual(
@@ -81,8 +85,7 @@ test("readConfiguredSpendBounds returns effective defaults when unset and config
       hardDollarMode: false,
       maxRunCostUsd: 5,
       costSource: "configured",
-      maxRunTokens: 250_000,
-      tokensSource: "default",
+      ...DEFAULT_TOKEN_BOUNDS,
     }
   );
 });
@@ -130,8 +133,7 @@ test("buildWorkspaceSpendDashboard aggregates recorded usage, estimated, billed,
     hardDollarMode: false,
     maxRunCostUsd: 2.0,
     costSource: "default",
-    maxRunTokens: 250_000,
-    tokensSource: "default",
+    ...DEFAULT_TOKEN_BOUNDS,
   });
   assert.deepEqual(dashboard.totals, {
     inputTokens: 1_400,
@@ -172,7 +174,6 @@ test("buildWorkspaceSpendDashboard omits estimatedCostUsd and billedCostUsd when
     hardDollarMode: false,
     maxRunCostUsd: 2,
     costSource: "configured",
-    maxRunTokens: 250_000,
-    tokensSource: "default",
+    ...DEFAULT_TOKEN_BOUNDS,
   });
 });

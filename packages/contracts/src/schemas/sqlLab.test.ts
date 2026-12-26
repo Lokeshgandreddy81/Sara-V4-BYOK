@@ -89,7 +89,6 @@ describe("sqlLab contract schemas", () => {
         messages: [{ role: "user", content: "/sql window functions" }],
         model: "gemini-2.5-flash",
         chatMode: "sql",
-        sqlSubmission: { challengeId: "sql-1" },
       }).success,
       true
     );

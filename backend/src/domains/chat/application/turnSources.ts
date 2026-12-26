@@ -1,4 +1,5 @@
-import type { ChatRequest, ChatSwarmState } from "@charan-interiors/contracts";
+import type { ChatSwarmState } from "@charan-interiors/contracts";
+import type { TurnFiles } from "./turnFiles.js";
 
 export interface TurnSourceItem {
   title: string;
@@ -21,14 +22,45 @@ function normalizeHttpUrl(raw: string): string | null {
   }
 }
 
+/** `p. 12`, `pp. 12-14`, `page 12` or `Notes.pdf#page=12`. */
+const CITED_PAGE_RE = /(?:\bpp?\.\s*|\bpages?\s+|#page=)(\d+)/gi;
+/** How far before a page number the name of its file is looked for. */
+const FILE_NAME_DISTANCE = 160;
+const MAX_CITED_PAGES = 8;
+
+const snippetOf = (text: string) => text.replace(/\s+/g, " ").trim().slice(0, 140);
+
+/** The pages an answer cites, where a file of the conversation has such a page. */
+function citedPages(answer: string, { documents, shown, passages }: TurnFiles): TurnSourceItem[] {
+  const cited = new Map<string, TurnSourceItem>();
+  for (const match of answer.matchAll(CITED_PAGE_RE)) {
+    const page = Number(match[1]);
+    const before = answer.slice(Math.max(0, match.index - FILE_NAME_DISTANCE), match.index);
+    const candidates = documents.filter(({ content: { pages } }) => pages.includes(page));
+    const passage = passages.find(({ pageNumber }) => pageNumber === page);
+    const name =
+      candidates.find((document) => before.includes(document.name))?.name ??
+      passage?.document ??
+      (candidates.length === 1 ? candidates[0]!.name : undefined);
+    if (!name) continue;
+    const title = `${name} · p. ${page}`;
+    if (cited.has(title)) continue;
+    const text =
+      passages.find((found) => found.document === name && found.pageNumber === page)?.text ??
+      shown.find((file) => file.name === name)?.pages.find(({ pageNumber }) => pageNumber === page)
+        ?.text;
+    cited.set(title, { title, kind: "chapter", ...(text ? { snippet: snippetOf(text) } : {}) });
+  }
+  return [...cited.values()].slice(0, MAX_CITED_PAGES);
+}
+
 export function extractTurnSources(params: {
   content: string;
-  payload?: Pick<ChatRequest, "context"> | undefined;
+  files?: TurnFiles | undefined;
   swarmState?: ChatSwarmState | undefined;
 }): TurnSourceItem[] {
   const results: TurnSourceItem[] = [];
   const seenUrls = new Set<string>();
-  const seenTitles = new Set<string>();
 
   const pushWeb = (title: string, rawUrl: string) => {
     const normalized = normalizeHttpUrl(rawUrl);
@@ -63,33 +95,13 @@ export function extractTurnSources(params: {
     }
   }
 
-  for (const file of params.payload?.context?.projectFiles ?? []) {
-    const name = (typeof file === "string" ? file : file.name)?.trim();
-    if (!name || seenTitles.has(`file:${name}`)) continue;
-    seenTitles.add(`file:${name}`);
-    const content = typeof file === "string" ? "" : file.content;
-    const pageMatches = content
-      ? [...content.matchAll(/^\[Page\s+(\d+)\](?:[^\n]*)\n([\s\S]{1,180})/gm)].slice(0, 6)
-      : [];
-    if (pageMatches.length > 0) {
-      const seenPages = new Set<string>();
-      for (const match of pageMatches) {
-        const pageNum = match[1];
-        if (!pageNum || seenPages.has(pageNum)) continue;
-        seenPages.add(pageNum);
-        results.push({
-          title: `${name} · p. ${pageNum}`,
-          kind: "chapter",
-          snippet: (match[2] ?? "").replace(/\s+/g, " ").trim().slice(0, 140),
-        });
-      }
-      continue;
+  if (params.files) {
+    const pages = citedPages(params.content, params.files);
+    results.push(...pages);
+    for (const { name, isNew, pages: text } of params.files.shown) {
+      if (!isNew || pages.some(({ title }) => title.startsWith(`${name} · `))) continue;
+      results.push({ title: name, kind: "file", snippet: snippetOf(text[0]?.text ?? "") });
     }
-    results.push({
-      title: name,
-      kind: "file",
-      ...(content ? { snippet: content.slice(0, 140).trim() } : {}),
-    });
   }
 
   for (const agent of params.swarmState?.agents ?? []) {

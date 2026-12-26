@@ -181,7 +181,7 @@ export function computeSpendAlert(
       monthlySpendUsd: roundedSpend,
       monthlyBudgetUsd: safeBudget,
       remainingUsd: 0,
-      message: `Monthly BYOK spend ($${roundedSpend.toFixed(4)}) exceeded your $${safeBudget.toFixed(2)} budget (${pct}%).`,
+      message: `You've spent $${roundedSpend.toFixed(2)} this month, more than your $${safeBudget.toFixed(2)} budget (${pct}%).`,
     };
   }
   if (pct >= budget.alertThresholdPct) {
@@ -191,7 +191,7 @@ export function computeSpendAlert(
       monthlySpendUsd: roundedSpend,
       monthlyBudgetUsd: safeBudget,
       remainingUsd,
-      message: `Monthly BYOK spend reached ${pct}% of your $${safeBudget.toFixed(2)} budget ($${remainingUsd.toFixed(4)} remaining).`,
+      message: `You've used ${pct}% of your $${safeBudget.toFixed(2)} budget for this month ($${remainingUsd.toFixed(2)} left).`,
     };
   }
   return {
@@ -478,7 +478,7 @@ export class UsageBudgetRepository {
     const mtdSpend = await this.getMonthToDateSpend(userId, now);
     if (mtdSpend >= budget.monthlyBudgetUsd) {
       throw new AppError(
-        `Monthly BYOK hard budget cap ($${budget.monthlyBudgetUsd.toFixed(2)}) reached ($${mtdSpend.toFixed(4)} spent this month). Increase your budget or disable hard cap in Customize -> Usage, or switch to a free/local model.`,
+        `You've reached the monthly budget that you set ($${mtdSpend.toFixed(2)} of $${budget.monthlyBudgetUsd.toFixed(2)} spent). Raise it or turn off its limit under Usage in the account menu, or choose a free or local model.`,
         402
       );
     }

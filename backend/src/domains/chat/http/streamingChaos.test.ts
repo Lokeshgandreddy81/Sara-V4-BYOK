@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import test from "node:test";
-import type { Response as ExpressResponse } from "express";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
+import type { Request as ExpressRequest, Response as ExpressResponse } from "express";
 import {
   endSseResponse,
-  MAX_SSE_PENDING_CHUNKS,
+  handleResumeChatStream,
+  MAX_SSE_PENDING_CHARS,
   safeWriteSse,
   SSE_HEARTBEAT_FRAME,
 } from "./chat.controller.js";
@@ -67,14 +70,18 @@ test("pressure: safeWriteSse drops redundant pings while backpressured and destr
   assert.equal(mockRes.destroyed, false);
   assert.equal(mockRes.written.includes(SSE_HEARTBEAT_FRAME), false);
 
-  // Filling up to MAX_SSE_PENDING_CHUNKS queues cleanly without destroying.
-  for (let i = 0; i < MAX_SSE_PENDING_CHUNKS; i += 1) {
+  // A client that pauses for a few seconds falls thousands of small token events behind; that
+  // is still very little data, so it must stay connected.
+  for (let i = 0; i < 5_000; i += 1) {
     safeWriteSse(res, `event: token\ndata: {"delta":"${i}"}\n\n`);
   }
   assert.equal(mockRes.destroyed, false);
 
-  // One more chunk overflows the cap and destroys the stalled socket cleanly.
-  safeWriteSse(res, 'event: token\ndata: {"delta":"overflow"}\n\n');
+  // A client that never drains is dropped once the backlog is genuinely large.
+  const block = `event: token\ndata: {"delta":"${"x".repeat(100_000)}"}\n\n`;
+  for (let sent = 0; sent <= MAX_SSE_PENDING_CHARS; sent += block.length) {
+    safeWriteSse(res, block);
+  }
   assert.equal(mockRes.destroyed, true);
 });
 
@@ -113,8 +120,7 @@ test("pressure: endSseResponse flushes queued chunks and ends cleanly when drain
 
   assert.equal(mockRes.destroyed, false);
   assert.equal(mockRes.writableEnded, true);
-  assert.equal(mockRes.written.length, 3);
-  assert.match(mockRes.written[2]!, /event: done/);
+  assert.match(mockRes.written.join(""), /"1"[\s\S]*"2"[\s\S]*event: done/);
 });
 
 test("pressure: consumeSseFrames aborts zombie upstream sending only : keepalive comments", async () => {
@@ -143,7 +149,10 @@ test("pressure: consumeSseFrames aborts zombie upstream sending only : keepalive
   const abortController = new AbortController();
   try {
     await assert.rejects(
-      consumeSseFrames(response, abortController.signal, (frame) => frames.push(frame), 250, 75),
+      consumeSseFrames(response, abortController.signal, (frame) => void frames.push(frame), {
+        firstOutputMs: 75,
+        betweenFramesMs: 75,
+      }),
       (err: unknown) =>
         err instanceof Error &&
         (err as Error & { code?: string }).code === "ETIMEDOUT" &&
@@ -182,7 +191,10 @@ test("pressure: consumeSseFrames detects mid-stream stall after initial frame fo
   const abortController = new AbortController();
   try {
     await assert.rejects(
-      consumeSseFrames(response, abortController.signal, (frame) => frames.push(frame), 250, 75),
+      consumeSseFrames(response, abortController.signal, (frame) => void frames.push(frame), {
+        firstOutputMs: 75,
+        betweenFramesMs: 75,
+      }),
       (err: unknown) =>
         err instanceof Error && (err as Error & { code?: string }).code === "ETIMEDOUT"
     );
@@ -219,9 +231,7 @@ test("pressure: consumeSseFrames handles 5,000 rapid CRLF-split frames with zero
   const result = await consumeSseFrames(
     response,
     new AbortController().signal,
-    (frame) => frames.push(frame),
-    5_000,
-    5_000
+    (frame) => void frames.push(frame)
   );
   assert.equal(result.aborted, false);
   assert.equal(frames.length, totalFrames);
@@ -304,7 +314,7 @@ test("pressure: llm.service consumeSseResponse aborts zombie : OPENROUTER PROCES
         () => null,
         () => undefined,
         undefined,
-        { chunkTimeoutMs: 250, eventTimeoutMs: 75 }
+        { limits: { firstOutputMs: 75, betweenFramesMs: 75 } }
       ),
       (err: unknown) =>
         err instanceof Error && (err as Error & { code?: string }).code === "ETIMEDOUT"
@@ -350,7 +360,7 @@ test("pressure: llm.service consumeSseResponse detects mid-stream stall after in
           received += delta;
         },
         undefined,
-        { chunkTimeoutMs: 250, eventTimeoutMs: 75 }
+        { limits: { firstOutputMs: 75, betweenFramesMs: 75 } }
       ),
       (err: unknown) =>
         err instanceof Error && (err as Error & { code?: string }).code === "ETIMEDOUT"
@@ -413,4 +423,50 @@ test("pressure: chatStreamReplay isolates throwing onSubscriberAttached callback
   sub.unsubscribe();
   sub2.unsubscribe();
   clearInMemoryReplaysForTest();
+});
+
+test("pressure: resuming a run with a long replay delivers every event over a real socket", async () => {
+  clearInMemoryReplaysForTest();
+  const replay = createChatStreamReplay({
+    runId: "run-long-resume",
+    ownerId: "owner-1",
+    steerToken: "tok-long",
+  });
+  const eventCount = 1_400;
+  for (let i = 0; i < eventCount; i += 1) {
+    replay.record("token", { delta: `${i} ${"word ".repeat(40)}` });
+  }
+  replay.record("done", { content: "complete" });
+  replay.finish();
+
+  const server = http.createServer((req, res) => {
+    const request = Object.assign(req, {
+      params: { runId: "run-long-resume" },
+      query: {},
+      principal: { uid: "owner-1" },
+      get: (name: string) => req.headers[name.toLowerCase()],
+      header: (name: string) => req.headers[name.toLowerCase()],
+    });
+    void handleResumeChatStream(
+      request as unknown as ExpressRequest,
+      Object.assign(res, {
+        status: (code: number) => Object.assign(res, { statusCode: code }),
+        json: (body: unknown) => res.end(JSON.stringify(body)),
+      }) as unknown as ExpressResponse
+    );
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const response = await fetch(
+      `http://127.0.0.1:${(server.address() as AddressInfo).port}/events`,
+      { headers: { "X-Chat-Run-Token": "tok-long" } }
+    );
+    const body = await response.text();
+    assert.equal(response.status, 200, body);
+    assert.equal(body.match(/^event: token$/gm)?.length, eventCount);
+    assert.match(body, /event: done\ndata: \{"content":"complete"\}\n\n$/);
+  } finally {
+    server.close();
+    clearInMemoryReplaysForTest();
+  }
 });

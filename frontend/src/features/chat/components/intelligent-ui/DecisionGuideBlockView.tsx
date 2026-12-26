@@ -379,7 +379,7 @@ export const DecisionGuideBlockView: React.FC<DecisionGuideBlockViewProps> = ({
           </div>
           <nav
             aria-label="Decision guide steps"
-            className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-3"
+            className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-3 max-md:pr-12"
           >
             <button
               type="button"
@@ -388,9 +388,9 @@ export const DecisionGuideBlockView: React.FC<DecisionGuideBlockViewProps> = ({
             >
               Back
             </button>
-            {/* Phones show "Continue" so the button stays right of the bottom-centered
-                jump-to-latest control; the accessible name keeps the full phrase. The spans
-                inherit the button's weight, which the base `*` reset would otherwise drop. */}
+            {/* Phones show "Continue", and room for the jump-to-latest control in the corner;
+                the accessible name keeps the full phrase. The spans inherit the button's
+                weight, which the base `*` reset would otherwise drop. */}
             <button
               type="button"
               disabled={!onSelectSuggestion}

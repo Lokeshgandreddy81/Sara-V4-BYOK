@@ -11,18 +11,23 @@ import { redactSecretsString } from "../../../platform/observability/logger.js";
 import {
   fetchProvider,
   resolveProviderCredentials,
+  resolveToolTurnEffort,
   type LlmGenerateParams,
 } from "./llm.service.js";
+import { ProviderHttpError } from "./providerErrors.js";
 import {
   abortedToolTurnResult,
-  consumeSseFrames,
+  consumeSseTurn,
   executeStreamingToolRequest,
   finalizeOrRecoverEmptySseTurn,
   isPlainRecord,
   normalizeSwarmUsage,
   parseSseJsonPayload,
-  parseSwarmToolArguments,
   readImageBlock,
+  resolveSseTurnOutcome,
+  silenceLimitsForEffort,
+  type SseFrame,
+  type SseFrameSignal,
   type SwarmToolCall,
   type SwarmToolTurnAdapter,
   type SwarmToolTurnMessage,
@@ -30,6 +35,7 @@ import {
   type SwarmToolTurnResult,
   type SwarmToolTurnUsage,
 } from "../application/swarmToolTurnAdapter.js";
+import { parseSwarmToolArguments } from "../application/toolCallRepair.js";
 
 /**
  * Providers this adapter serves: catalog opt-in (`supportsSwarmTools`) on a provider whose chat
@@ -74,7 +80,10 @@ type OpenAiJsonResponse = {
 };
 
 interface TrackedOpenAiToolCall {
-  index: number;
+  /** The provider's own index, if it sends one. */
+  index: number | undefined;
+  /** Order of arrival in the turn; names calls the provider gave no id. */
+  position: number;
   id?: string;
   name?: string;
   arguments: string;
@@ -115,6 +124,30 @@ function extractReasoningFromRecord(record: Record<string, unknown> | undefined)
   };
 }
 
+/** The provider ended the turn on policy grounds, so asking again gets the same nothing. */
+function openAiEmptyReason(finishReason: unknown): string | undefined {
+  return finishReason === "content_filter" || finishReason === "refusal"
+    ? `FINISH_REASON:${finishReason.toUpperCase()}`
+    : undefined;
+}
+
+/** The tracked call a streamed fragment belongs to, or undefined when it opens a new one. */
+function findTrackedToolCall(
+  calls: readonly TrackedOpenAiToolCall[],
+  fragment: { index: number | undefined; id: string | undefined; opensCall: boolean }
+): TrackedOpenAiToolCall | undefined {
+  const { index, id, opensCall } = fragment;
+  const current = (index === undefined ? calls : calls.filter((call) => call.index === index)).at(
+    -1
+  );
+  // Some gateways give every parallel call the same index, or none; there a new id with a name
+  // is what marks the next call.
+  if (current && opensCall && id && current.id && current.id !== id) {
+    return calls.find((call) => call.id === id);
+  }
+  return current;
+}
+
 function parseOpenAiJsonResponse(
   data: OpenAiJsonResponse,
   messageCount: number
@@ -145,11 +178,16 @@ function parseOpenAiJsonResponse(
   });
   const usage = extractOpenAiUsage(data.usage);
   const finish = choice?.finish_reason;
+  const emptyReason = openAiEmptyReason(finish);
   return {
-    text: typeof message?.content === "string" ? message.content : "",
-    toolCalls,
-    stopReason: toolCalls.length > 0 ? "tool_use" : finish === "length" ? "max_tokens" : "end_turn",
+    ...resolveSseTurnOutcome({
+      text: typeof message?.content === "string" ? message.content : "",
+      toolCalls,
+      interrupted: false,
+      reachedOutputLimit: finish === "length",
+    }),
     usage,
+    ...(emptyReason ? { emptyReason } : {}),
   };
 }
 
@@ -172,6 +210,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
     | "injectedApiKey"
     | "injectedBaseUrl"
     | "allowLocalHttpForTests"
+    | "effort"
   >
 ): SwarmToolTurnAdapter | null {
   const model = getModelMeta(resolveLiveModelId(llmParams.modelId));
@@ -190,6 +229,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
     llmParams.allowLocalHttpForTests
   );
   if (credentials.provider !== provider) return null;
+  const effort = resolveToolTurnEffort(llmParams, provider, credentials.upstreamModelId);
 
   const buildRequest = (params: SwarmToolTurnParams, stream: boolean) => ({
     url: `${credentials.baseUrl.replace(/\/+$/, "")}/chat/completions`,
@@ -206,7 +246,11 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
           model.maxOutputTokens ?? 8192,
           params.maxOutputTokens ?? 8192
         ),
-        messages: toOpenAiMessages(params.messages, params.systemPrompt),
+        messages: toOpenAiMessages(params.messages, params.systemPrompt, {
+          // DeepSeek refuses a request with tools if any earlier answer lacks this field.
+          alwaysSendReasoning: provider === "deepseek",
+        }),
+        ...(effort ? { reasoning_effort: effort } : {}),
         ...(params.tools.length
           ? {
               tools: params.tools.map((tool) => ({
@@ -217,7 +261,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                   parameters: toPortableToolSchema(tool.inputSchema),
                 },
               })),
-              tool_choice: "auto",
+              tool_choice: params.toolChoice ?? "auto",
             }
           : {}),
         ...(stream
@@ -232,10 +276,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
 
   const assertOkResponse = async (response: Response) => {
     if (!response.ok) {
-      const body = await response.text().catch(() => "");
-      throw new Error(
-        `Provider API error (${response.status}): ${redactSecretsString(body || response.statusText)}`
-      );
+      throw new ProviderHttpError("Provider", response, await response.text().catch(() => ""));
     }
   };
 
@@ -266,14 +307,14 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
           let reasoningContent = "";
           const reasoningDetails: unknown[] = [];
           const toolCalls: SwarmToolCall[] = [];
-          const trackedCalls = new Map<number, TrackedOpenAiToolCall>();
+          const trackedCalls: TrackedOpenAiToolCall[] = [];
           let finishReason: unknown;
           let lastUsage: SwarmToolTurnUsage | null = null;
 
           const resolveCallId = (entry: TrackedOpenAiToolCall): string =>
             entry.id && entry.id.length > 0
               ? entry.id
-              : `openai_call_${params.messages.length}_${entry.index}`;
+              : `openai_call_${params.messages.length}_${entry.position}`;
 
           const finalizeEntry = (entry: TrackedOpenAiToolCall) => {
             if (entry.finalized) return;
@@ -301,23 +342,29 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
             onEvent({ type: "tool_call_ready", toolCall });
           };
 
-          const finalizeEntriesBefore = (currentIndex: number) => {
-            for (const [idx, entry] of [...trackedCalls.entries()].sort((a, b) => a[0] - b[0])) {
-              if (idx < currentIndex) finalizeEntry(entry);
-            }
-          };
-
           const finalizeAllPending = () => {
-            for (const [, entry] of [...trackedCalls.entries()].sort((a, b) => a[0] - b[0])) {
-              finalizeEntry(entry);
+            for (const entry of trackedCalls) finalizeEntry(entry);
+          };
+
+          /** For a turn that was cut off, where only a call with whole arguments can be trusted. */
+          const finalizeCompletePending = () => {
+            for (const entry of trackedCalls) {
+              if (entry.arguments.trim() && !parseSwarmToolArguments(entry.arguments).inputError) {
+                finalizeEntry(entry);
+              }
             }
           };
 
-          const { aborted } = await consumeSseFrames(response, params.signal, (frame) => {
+          const finalizeFinishedTurn = () => {
+            if (finishReason === "length") finalizeCompletePending();
+            else finalizeAllPending();
+          };
+
+          const onFrame = (frame: SseFrame): SseFrameSignal | void => {
             if (!frame.data) return;
             if (frame.data === "[DONE]") {
-              finalizeAllPending();
-              return;
+              finalizeFinishedTurn();
+              return "end";
             }
 
             const { payload, error } = parseSseJsonPayload(frame.data, frame.event);
@@ -329,6 +376,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
             }
             if (!isPlainRecord(payload)) return;
 
+            let signalled: SseFrameSignal | undefined;
             const choices = Array.isArray(payload["choices"]) ? payload["choices"] : undefined;
             const choice = choices && isPlainRecord(choices[0]) ? choices[0] : undefined;
             if (choice) {
@@ -341,6 +389,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                       ? delta["reasoning"]
                       : "";
                 if (reasoningChunk.length > 0) {
+                  signalled = "output";
                   reasoningContent += reasoningChunk;
                   onEvent({ type: "reasoning_delta", delta: reasoningChunk });
                 }
@@ -349,6 +398,7 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                 }
                 const textDelta = extractOpenAiDeltaText(delta["content"]);
                 if (textDelta.length > 0) {
+                  signalled = "output";
                   text += textDelta;
                   onEvent({ type: "text_delta", delta: textDelta });
                 }
@@ -357,32 +407,46 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                   ? delta["tool_calls"]
                   : undefined;
                 if (deltaToolCalls) {
-                  for (const [arrayIdx, rawFragment] of deltaToolCalls.entries()) {
+                  for (const rawFragment of deltaToolCalls) {
                     if (!isPlainRecord(rawFragment)) continue;
+                    signalled = "output";
                     const index =
-                      typeof rawFragment["index"] === "number" ? rawFragment["index"] : arrayIdx;
-                    finalizeEntriesBefore(index);
+                      typeof rawFragment["index"] === "number" ? rawFragment["index"] : undefined;
+                    const id =
+                      typeof rawFragment["id"] === "string" && rawFragment["id"].length > 0
+                        ? rawFragment["id"]
+                        : undefined;
+                    const fn = isPlainRecord(rawFragment["function"])
+                      ? rawFragment["function"]
+                      : undefined;
+                    const name =
+                      typeof fn?.["name"] === "string" && fn["name"].length > 0
+                        ? fn["name"]
+                        : undefined;
 
-                    let entry = trackedCalls.get(index);
+                    let entry = findTrackedToolCall(trackedCalls, {
+                      index,
+                      id,
+                      opensCall: name !== undefined,
+                    });
                     if (!entry) {
+                      // Calls stream one after another, so a new one means the rest are whole.
+                      finalizeAllPending();
                       entry = {
                         index,
+                        position: trackedCalls.length,
                         arguments: "",
                         started: false,
                         finalized: false,
                       };
-                      trackedCalls.set(index, entry);
+                      trackedCalls.push(entry);
                     }
 
-                    if (typeof rawFragment["id"] === "string" && rawFragment["id"].length > 0) {
-                      entry.id = rawFragment["id"];
-                    }
-                    const fn = isPlainRecord(rawFragment["function"])
-                      ? rawFragment["function"]
-                      : undefined;
+                    if (id) entry.id = id;
                     if (fn) {
-                      if (typeof fn["name"] === "string" && fn["name"].length > 0) {
-                        entry.name = entry.name ? `${entry.name}${fn["name"]}` : fn["name"];
+                      // Some providers repeat the whole name on every fragment.
+                      if (name && name !== entry.name) {
+                        entry.name = `${entry.name ?? ""}${name}`;
                       }
                       if (typeof fn["arguments"] === "string") {
                         entry.arguments += fn["arguments"];
@@ -405,7 +469,8 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
                 choice["finish_reason"].length > 0
               ) {
                 finishReason = choice["finish_reason"];
-                finalizeAllPending();
+                signalled = "finish";
+                finalizeFinishedTurn();
               }
             }
 
@@ -414,6 +479,15 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
               lastUsage = nextUsage;
               onEvent({ type: "usage", usage: nextUsage });
             }
+            return signalled;
+          };
+
+          const { aborted, interrupted } = await consumeSseTurn({
+            response,
+            signal: params.signal,
+            onFrame,
+            hasPartialResult: () => text.trim().length > 0 || toolCalls.length > 0,
+            limits: silenceLimitsForEffort(effort),
           });
 
           if (aborted || params.signal.aborted) {
@@ -422,18 +496,18 @@ export function createOpenAiCompatibleSwarmToolTurnAdapter(
             return abortedResult;
           }
 
-          finalizeAllPending();
+          if (interrupted) finalizeCompletePending();
 
+          const emptyReason = openAiEmptyReason(finishReason);
           const result: SwarmToolTurnResult = {
-            text,
-            toolCalls,
-            stopReason:
-              toolCalls.length > 0
-                ? "tool_use"
-                : finishReason === "length"
-                  ? "max_tokens"
-                  : "end_turn",
+            ...resolveSseTurnOutcome({
+              text,
+              toolCalls,
+              interrupted,
+              reachedOutputLimit: finishReason === "length",
+            }),
             usage: lastUsage,
+            ...(emptyReason ? { emptyReason } : {}),
           };
           return finalizeOrRecoverEmptySseTurn({
             parsedResult: result,
@@ -453,11 +527,19 @@ export function isOpenAiCompatibleSwarmProvider(provider: ProviderId): boolean {
   return OPENAI_COMPATIBLE_PROVIDERS.has(provider);
 }
 
-function toOpenAiMessages(messages: SwarmToolTurnMessage[], systemPrompt: string) {
+function toOpenAiMessages(
+  messages: SwarmToolTurnMessage[],
+  systemPrompt: string,
+  { alwaysSendReasoning }: { alwaysSendReasoning: boolean }
+) {
   const result: Array<Record<string, unknown>> = [{ role: "system", content: systemPrompt }];
   for (const message of messages) {
     if (typeof message.content === "string") {
-      result.push({ role: message.role, content: message.content });
+      result.push({
+        role: message.role,
+        content: message.content,
+        ...(alwaysSendReasoning && message.role === "assistant" ? { reasoning_content: "" } : {}),
+      });
       continue;
     }
     const blocks = message.content;
@@ -494,7 +576,9 @@ function toOpenAiMessages(messages: SwarmToolTurnMessage[], systemPrompt: string
       result.push({
         role: "assistant",
         ...(text.length ? { content: text.join("\n") } : { content: null }),
-        ...(reasoningParts.length > 0 ? { reasoning_content: reasoningParts.join("\n") } : {}),
+        ...(reasoningParts.length > 0 || alwaysSendReasoning
+          ? { reasoning_content: reasoningParts.join("\n") }
+          : {}),
         ...(reasoningDetails.length > 0 ? { reasoning_details: reasoningDetails } : {}),
         ...(toolCalls.length ? { tool_calls: toolCalls } : {}),
       });

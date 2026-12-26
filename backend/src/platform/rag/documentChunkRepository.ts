@@ -5,87 +5,9 @@ import {
   getDatabaseDriverName,
   type DatabaseClient,
 } from "../database/databaseClient.js";
+import { joinChunks, type DocumentPage } from "./documentText.js";
 import { denseCosineSimilarity, formatPgVectorLiteral } from "./embeddingClient.js";
-
-const STOPWORDS = new Set([
-  "a",
-  "an",
-  "and",
-  "are",
-  "as",
-  "at",
-  "be",
-  "by",
-  "for",
-  "from",
-  "has",
-  "have",
-  "in",
-  "is",
-  "it",
-  "of",
-  "on",
-  "or",
-  "that",
-  "the",
-  "to",
-  "was",
-  "were",
-  "will",
-  "with",
-]);
-
-function tokenizeForLexical(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9_+#.-]+/g, " ")
-    .split(/\s+/)
-    .map((token) => token.replace(/^[.-]+|[.-]+$/g, ""))
-    .filter((token) => token.length >= 2 && !STOPWORDS.has(token));
-}
-
-function rankCandidatesByBm25<T>(
-  query: string,
-  candidates: ReadonlyArray<{ item: T; tokens: string[]; recency: number }>,
-  limit: number
-): Array<{ item: T; score: number }> {
-  const queryTerms = [...new Set(tokenizeForLexical(query))];
-  if (queryTerms.length === 0 || candidates.length === 0) return [];
-  const N = candidates.length;
-  const avgDocLen = candidates.reduce((sum, c) => sum + c.tokens.length, 0) / Math.max(1, N);
-  const k1 = 1.5;
-  const b = 0.75;
-
-  const docFreq = new Map<string, number>();
-  for (const term of queryTerms) {
-    let df = 0;
-    for (const c of candidates) {
-      if (c.tokens.includes(term)) df += 1;
-    }
-    docFreq.set(term, df);
-  }
-
-  const scored: Array<{ item: T; score: number; recency: number }> = [];
-  for (const c of candidates) {
-    if (c.tokens.length === 0) continue;
-    const tfMap = new Map<string, number>();
-    for (const tok of c.tokens) tfMap.set(tok, (tfMap.get(tok) ?? 0) + 1);
-    let score = 0;
-    const dl = c.tokens.length;
-    for (const term of queryTerms) {
-      const tf = tfMap.get(term) ?? 0;
-      if (tf === 0) continue;
-      const df = docFreq.get(term) ?? 0;
-      const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
-      score += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * dl) / Math.max(1, avgDocLen))));
-    }
-    if (score > 0) {
-      scored.push({ item: c.item, score: Math.round(score * 10_000) / 10_000, recency: c.recency });
-    }
-  }
-  scored.sort((a, bItem) => bItem.score - a.score || bItem.recency - a.recency);
-  return scored.slice(0, Math.max(1, limit)).map(({ item, score }) => ({ item, score }));
-}
+import { rankByWords, searchWords, wordsOf } from "./wordSearch.js";
 
 export interface DocumentChunkInput {
   chunkIndex: number;
@@ -121,7 +43,7 @@ export interface DocumentChunkHit {
 
 export interface HybridChunkSearchOptions {
   projectId?: string;
-  documentId?: string;
+  documentId?: string | readonly string[];
   startPage?: number;
   endPage?: number;
   queryEmbedding?: readonly number[];
@@ -161,8 +83,19 @@ interface PostgresHybridRow {
   rrf_score: number | string;
 }
 
+export interface StoredDocument {
+  documentId: string;
+  title: string;
+  /** Slightly more than the text has, because its pieces overlap. */
+  bytes: number;
+  pages: number[];
+  hasEmbeddings: boolean;
+}
+
 const MAX_CHUNK_CHARS = 4_000;
-const MAX_CHUNKS_PER_DOCUMENT = 500;
+/** About 3 million characters, or 1,500 pages. */
+const MAX_CHUNKS_PER_DOCUMENT = 2_500;
+const ROWS_PER_INSERT = 100;
 
 export function hashChunkContent(content: string): string {
   return crypto.createHash("sha256").update(content).digest("hex");
@@ -336,10 +269,14 @@ export class DocumentChunkRepository {
     return this.tableReady;
   }
 
-  /** Atomically replaces all indexed chunks for `(userId, documentId)`. */
+  /**
+   * Atomically replaces all indexed chunks for `(userId, documentId)`. With `keepExisting`, a
+   * document that is stored already stays as it is, unless the new one has more pages.
+   */
   async upsertDocumentChunks(
     userId: string,
-    input: UpsertDocumentChunksInput
+    input: UpsertDocumentChunksInput,
+    options: { keepExisting?: boolean } = {}
   ): Promise<{ indexedCount: number }> {
     await this.ensureSqliteTable();
     const bounded = input.chunks
@@ -351,75 +288,166 @@ export class DocumentChunkRepository {
       .slice(0, MAX_CHUNKS_PER_DOCUMENT);
 
     const now = Date.now();
-    await this.db.transaction(async (tx) => {
-      await tx.run("DELETE FROM document_chunks WHERE user_id = ? AND document_id = ?", [
-        userId,
-        input.documentId,
-      ]);
-
-      for (const chunk of bounded) {
-        const id = `chk_${crypto.randomUUID().slice(0, 12)}`;
-        const contentHash = hashChunkContent(chunk.content);
-
-        if (this.driver === "postgres") {
-          const vectorLiteral =
-            chunk.embedding && chunk.embedding.length > 0
-              ? formatPgVectorLiteral(chunk.embedding)
-              : null;
-          await tx.run(
-            `INSERT INTO document_chunks (
-               id, user_id, project_id, document_id, document_title, chunk_index,
-               page_number, heading_path, content, content_hash, embedding_model,
-               embedding, created_at, updated_at
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::vector, ?, ?)`,
-            [
-              id,
-              userId,
-              input.projectId ?? null,
-              input.documentId,
-              input.documentTitle,
-              chunk.chunkIndex,
-              chunk.pageNumber ?? null,
-              chunk.headingPath ?? null,
-              chunk.content,
-              contentHash,
-              chunk.embeddingModel ?? null,
-              vectorLiteral,
-              now,
-              now,
-            ]
-          );
-        } else {
-          const embeddingJson =
-            chunk.embedding && chunk.embedding.length > 0 ? JSON.stringify(chunk.embedding) : null;
-          await tx.run(
-            `INSERT INTO document_chunks (
-               id, user_id, project_id, document_id, document_title, chunk_index,
-               page_number, heading_path, content, content_hash, embedding_model,
-               embedding_json, created_at, updated_at
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [
-              id,
-              userId,
-              input.projectId ?? null,
-              input.documentId,
-              input.documentTitle,
-              chunk.chunkIndex,
-              chunk.pageNumber ?? null,
-              chunk.headingPath ?? null,
-              chunk.content,
-              contentHash,
-              chunk.embeddingModel ?? null,
-              embeddingJson,
-              now,
-              now,
-            ]
-          );
-        }
+    const postgres = this.driver === "postgres";
+    const rowPlaceholders = `(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${postgres ? "?::vector" : "?"}, ?, ?)`;
+    const scope = [userId, input.documentId];
+    const isKept = await this.db.transaction(async (tx) => {
+      if (postgres) {
+        // The app and the chat can store the same document at the same time.
+        await tx.run("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", [scope.join(":")]);
       }
+      if (options.keepExisting) {
+        const existing = await tx.get<{ last_page: number | string | null }>(
+          `SELECT MAX(COALESCE(page_number, 1)) AS last_page
+           FROM document_chunks WHERE user_id = ? AND document_id = ?`,
+          scope
+        );
+        if (Number(existing?.last_page ?? 0) >= (bounded.at(-1)?.pageNumber ?? 1)) return true;
+      }
+      await tx.run("DELETE FROM document_chunks WHERE user_id = ? AND document_id = ?", scope);
+
+      for (let start = 0; start < bounded.length; start += ROWS_PER_INSERT) {
+        const rows = bounded
+          .slice(start, start + ROWS_PER_INSERT)
+          .map((chunk) => [
+            `chk_${crypto.randomUUID()}`,
+            userId,
+            input.projectId ?? null,
+            input.documentId,
+            input.documentTitle,
+            chunk.chunkIndex,
+            chunk.pageNumber ?? null,
+            chunk.headingPath ?? null,
+            chunk.content,
+            hashChunkContent(chunk.content),
+            chunk.embeddingModel ?? null,
+            chunk.embedding?.length
+              ? postgres
+                ? formatPgVectorLiteral(chunk.embedding)
+                : JSON.stringify(chunk.embedding)
+              : null,
+            now,
+            now,
+          ]);
+        await tx.run(
+          `INSERT INTO document_chunks (
+             id, user_id, project_id, document_id, document_title, chunk_index,
+             page_number, heading_path, content, content_hash, embedding_model,
+             ${postgres ? "embedding" : "embedding_json"}, created_at, updated_at
+           ) VALUES ${rows.map(() => rowPlaceholders).join(", ")}`,
+          rows.flat()
+        );
+      }
+      return false;
     })();
 
-    return { indexedCount: bounded.length };
+    return { indexedCount: isKept ? 0 : bounded.length };
+  }
+
+  /** Those of the documents that are stored, in the order asked for. */
+  async listStoredDocuments(
+    userId: string,
+    documentIds: readonly string[]
+  ): Promise<StoredDocument[]> {
+    if (documentIds.length === 0) return [];
+    await this.ensureSqliteTable();
+    const rows = await this.db.all<{
+      document_id: string;
+      title: string;
+      page: number | string;
+      bytes: number | string;
+      embedded: number | string;
+    }>(
+      `SELECT document_id, MAX(document_title) AS title, COALESCE(page_number, 1) AS page,
+         SUM(OCTET_LENGTH(content)) AS bytes,
+         COUNT(${this.driver === "postgres" ? "embedding" : "embedding_json"}) AS embedded
+       FROM document_chunks
+       WHERE user_id = ? AND document_id IN (${documentIds.map(() => "?").join(", ")})
+       GROUP BY document_id, COALESCE(page_number, 1)
+       ORDER BY COALESCE(page_number, 1)`,
+      [userId, ...documentIds]
+    );
+    const byId = new Map<string, StoredDocument>();
+    for (const row of rows) {
+      const document = byId.get(row.document_id) ?? {
+        documentId: row.document_id,
+        title: row.title,
+        bytes: 0,
+        pages: [],
+        hasEmbeddings: false,
+      };
+      document.bytes += Number(row.bytes);
+      document.pages.push(Number(row.page));
+      document.hasEmbeddings ||= Number(row.embedded) > 0;
+      byId.set(row.document_id, document);
+    }
+    return documentIds.flatMap((id) => byId.get(id) ?? []);
+  }
+
+  /** The text of a stored document, page by page. `maxChunks` reads only its beginning. */
+  async readStoredPages(
+    userId: string,
+    documentId: string,
+    { pages, maxChunks }: { pages?: { first: number; last: number }; maxChunks?: number } = {}
+  ): Promise<DocumentPage[]> {
+    await this.ensureSqliteTable();
+    const rows = await this.db.all<{ page: number | string; content: string }>(
+      `SELECT COALESCE(page_number, 1) AS page, content
+       FROM document_chunks
+       WHERE user_id = ? AND document_id = ?
+         ${pages ? "AND COALESCE(page_number, 1) BETWEEN ? AND ?" : ""}
+       ORDER BY chunk_index
+       ${maxChunks ? "LIMIT ?" : ""}`,
+      [
+        userId,
+        documentId,
+        ...(pages ? [pages.first, pages.last] : []),
+        ...(maxChunks ? [maxChunks] : []),
+      ]
+    );
+    const byPage = new Map<number, string[]>();
+    for (const row of rows) {
+      const page = Number(row.page);
+      byPage.set(page, [...(byPage.get(page) ?? []), row.content]);
+    }
+    return [...byPage].map(([pageNumber, chunks]) => ({ pageNumber, text: joinChunks(chunks) }));
+  }
+
+  async readStoredChunks(userId: string, documentId: string): Promise<DocumentChunkInput[]> {
+    await this.ensureSqliteTable();
+    const rows = await this.db.all<{ chunk_index: number | string; content: string }>(
+      `SELECT chunk_index, content FROM document_chunks
+       WHERE user_id = ? AND document_id = ? ORDER BY chunk_index`,
+      [userId, documentId]
+    );
+    return rows.map(({ chunk_index, content }) => ({ chunkIndex: Number(chunk_index), content }));
+  }
+
+  /** Changes rows in place, so a document that was deleted in the meantime stays deleted. */
+  async addEmbeddings(
+    userId: string,
+    documentId: string,
+    chunks: readonly DocumentChunkInput[]
+  ): Promise<void> {
+    await this.ensureSqliteTable();
+    const postgres = this.driver === "postgres";
+    await this.db.transaction(async (tx) => {
+      for (const { chunkIndex, embedding, embeddingModel } of chunks) {
+        if (!embedding?.length) continue;
+        await tx.run(
+          `UPDATE document_chunks
+           SET ${postgres ? "embedding = ?::vector" : "embedding_json = ?"}, embedding_model = ?
+           WHERE user_id = ? AND document_id = ? AND chunk_index = ?`,
+          [
+            postgres ? formatPgVectorLiteral(embedding) : JSON.stringify(embedding),
+            embeddingModel ?? null,
+            userId,
+            documentId,
+            chunkIndex,
+          ]
+        );
+      }
+    })();
   }
 
   async deleteDocumentChunks(userId: string, documentId: string): Promise<number> {
@@ -522,13 +550,14 @@ export class DocumentChunkRepository {
     const trimmedQuery = queryText.trim();
     const hasEmbedding = Boolean(options.queryEmbedding && options.queryEmbedding.length > 0);
     if (!trimmedQuery && !hasEmbedding) return [];
+    const documentIds = options.documentId === undefined ? [] : [options.documentId].flat();
 
     if (this.driver === "postgres") {
       const vectorLiteral = hasEmbedding ? formatPgVectorLiteral(options.queryEmbedding!) : null;
       let rows: PostgresHybridRow[];
-      if (options.documentId) {
-        const filters = ["dc.user_id = ?", "dc.document_id = ?"];
-        const scopeParams: Array<string | number> = [userId, options.documentId];
+      if (documentIds.length > 0) {
+        const filters = ["dc.user_id = ?", "dc.document_id = ANY(?::text[])"];
+        const scopeParams: Array<string | number | string[]> = [userId, documentIds];
         if (typeof options.startPage === "number") {
           filters.push("dc.page_number >= ?");
           scopeParams.push(options.startPage);
@@ -538,25 +567,34 @@ export class DocumentChunkRepository {
           scopeParams.push(options.endPage);
         }
         const candidateLimit = Math.max(limit * 4, 40);
+        // A page needs only some of the words of a question, and a rare word says more than a
+        // common one. Postgres itself wants every word and has no weights.
         rows = await this.db.all<PostgresHybridRow>(
           `WITH scoped AS (
-             SELECT
-               dc.id, dc.project_id, dc.document_id, dc.document_title,
-               dc.chunk_index, dc.page_number, dc.heading_path, dc.content,
-               dc.updated_at, dc.embedding, dc.fts
+             SELECT dc.id, dc.updated_at, dc.embedding, dc.fts
              FROM document_chunks dc
              WHERE ${filters.join(" AND ")}
            ),
+           matches AS (
+             SELECT s.id, words.word, ts_rank(s.fts, words.query) AS frequency
+             FROM (
+               SELECT word, plainto_tsquery('english', word) AS query
+               FROM unnest(?::text[]) AS word
+             ) words
+             JOIN scoped s ON s.fts @@ words.query
+           ),
+           rarity AS (
+             SELECT word, LN(1 + (SELECT COUNT(*) FROM scoped)::DOUBLE PRECISION / COUNT(*)) AS weight
+             FROM matches
+             GROUP BY word
+           ),
            lexical AS (
-             SELECT
-               s.id,
-               ts_rank_cd(s.fts, websearch_to_tsquery('english', ?))::DOUBLE PRECISION AS lex_score,
-               ROW_NUMBER() OVER (
-                 ORDER BY ts_rank_cd(s.fts, websearch_to_tsquery('english', ?)) DESC, s.updated_at DESC
-               ) AS lex_rank
-             FROM scoped s
-             WHERE length(trim(coalesce(?, ''))) > 0
-               AND s.fts @@ websearch_to_tsquery('english', ?)
+             SELECT m.id, SUM(r.weight * m.frequency) AS lex_score,
+               ROW_NUMBER() OVER (ORDER BY SUM(r.weight * m.frequency) DESC, m.id) AS lex_rank
+             FROM matches m
+             JOIN rarity r ON r.word = m.word
+             GROUP BY m.id
+             ORDER BY lex_rank
              LIMIT ?
            ),
            semantic AS (
@@ -569,6 +607,7 @@ export class DocumentChunkRepository {
              FROM scoped s
              WHERE ?::vector IS NOT NULL
                AND s.embedding IS NOT NULL
+             ORDER BY sem_rank
              LIMIT ?
            ),
            fused AS (
@@ -584,19 +623,16 @@ export class DocumentChunkRepository {
              FULL OUTER JOIN semantic sem ON l.id = sem.id
            )
            SELECT
-             s.id, s.project_id, s.document_id, s.document_title,
-             s.chunk_index, s.page_number, s.heading_path, s.content, s.updated_at,
+             dc.id, dc.project_id, dc.document_id, dc.document_title,
+             dc.chunk_index, dc.page_number, dc.heading_path, dc.content, dc.updated_at,
              f.lexical_score, f.semantic_score, f.rrf_score
            FROM fused f
-           JOIN scoped s ON s.id = f.id
-           ORDER BY f.rrf_score DESC, f.semantic_score DESC, f.lexical_score DESC, s.updated_at DESC
+           JOIN document_chunks dc ON dc.id = f.id
+           ORDER BY f.rrf_score DESC, f.semantic_score DESC, f.lexical_score DESC, dc.updated_at DESC
            LIMIT ?`,
           [
             ...scopeParams,
-            trimmedQuery,
-            trimmedQuery,
-            trimmedQuery,
-            trimmedQuery,
+            searchWords(trimmedQuery),
             candidateLimit,
             vectorLiteral,
             vectorLiteral,
@@ -610,7 +646,14 @@ export class DocumentChunkRepository {
       } else {
         rows = await this.db.all<PostgresHybridRow>(
           `SELECT * FROM match_document_chunks_hybrid(?, ?, ?::vector, ?, ?, ?)`,
-          [userId, trimmedQuery, vectorLiteral, options.projectId ?? null, limit, rrfK]
+          [
+            userId,
+            searchWords(trimmedQuery).join(" or "),
+            vectorLiteral,
+            options.projectId ?? null,
+            limit,
+            rrfK,
+          ]
         );
       }
       return rows.map((row) => ({
@@ -633,9 +676,9 @@ export class DocumentChunkRepository {
     }
 
     let rows: RawChunkRow[];
-    if (options.documentId) {
-      const params: Array<string | number> = [userId, options.documentId];
-      const filters = ["user_id = ?", "document_id = ?"];
+    if (documentIds.length > 0) {
+      const params: Array<string | number> = [userId, ...documentIds];
+      const filters = ["user_id = ?", `document_id IN (${documentIds.map(() => "?").join(", ")})`];
       if (typeof options.startPage === "number") {
         filters.push("page_number >= ?");
         params.push(options.startPage);
@@ -647,8 +690,7 @@ export class DocumentChunkRepository {
       rows = await this.db.all<RawChunkRow>(
         `SELECT * FROM document_chunks
          WHERE ${filters.join(" AND ")}
-         ORDER BY chunk_index ASC
-         LIMIT 2000`,
+         ORDER BY chunk_index ASC`,
         params
       );
     } else {
@@ -673,13 +715,11 @@ export class DocumentChunkRepository {
 
     const bm25Map = new Map<string, { rank: number; score: number }>();
     if (trimmedQuery) {
-      const bm25Ranked = rankCandidatesByBm25(
+      const bm25Ranked = rankByWords(
         trimmedQuery,
         rows.map((row) => ({
           item: row.id,
-          tokens: tokenizeForLexical(
-            `${row.document_title} ${row.heading_path ?? ""} ${row.content}`
-          ),
+          tokens: wordsOf(`${row.document_title} ${row.heading_path ?? ""} ${row.content}`),
           recency: Number(row.updated_at),
         })),
         rows.length

@@ -13,6 +13,9 @@ import {
   type UpdateConversationRequest,
 } from "@charan-interiors/contracts";
 import { createConversationRepository } from "../../../composition/conversationRepository.js";
+import { deleteStudySessions } from "../../../composition/studySessions.js";
+import { deleteUnusedFiles } from "../../../composition/unusedFiles.js";
+import { attachedFilesOf } from "../repositories/conversationRepository.js";
 import { getRequestIdentity } from "../../../platform/auth/identity.js";
 import {
   deleteUserUploads,
@@ -21,28 +24,7 @@ import {
   isOwnedUploadPath,
 } from "../../../platform/storage/supabaseStorage.js";
 
-function attachmentStoragePaths(messages: Array<{ metadata: Record<string, unknown> }>): string[] {
-  return messages.flatMap((message) => {
-    const attachments = message.metadata["attachments"];
-    if (!Array.isArray(attachments)) return [];
-    return attachments.flatMap((attachment) =>
-      attachment &&
-      typeof attachment === "object" &&
-      "storagePath" in attachment &&
-      typeof attachment.storagePath === "string"
-        ? [attachment.storagePath]
-        : []
-    );
-  });
-}
-
 const conversations = createConversationRepository();
-
-async function deleteUnreferencedUserUploads(userId: string, objectPaths: string[]): Promise<void> {
-  const referencedPaths = await conversations.getReferencedUploadPaths();
-  const unreferencedPaths = [...new Set(objectPaths)].filter((path) => !referencedPaths.has(path));
-  await deleteUserUploads(userId, unreferencedPaths);
-}
 
 function hasInvalidAttachmentReference(
   userId: string,
@@ -144,9 +126,8 @@ export async function deleteConversation(req: Request, res: Response): Promise<v
   const userId = req.principal!.uid;
   const conversation = await conversations.get(userId, req.params["id"]!);
   await conversations.delete(userId, req.params["id"]!);
-  if (conversation) {
-    await deleteUnreferencedUserUploads(userId, attachmentStoragePaths(conversation.messages));
-  }
+  await deleteStudySessions({ userId, conversationId: req.params["id"]! });
+  if (conversation) await deleteUnusedFiles(userId, attachedFilesOf(conversation.messages));
   res.status(204).end();
 }
 
@@ -162,10 +143,15 @@ export async function deleteMessagesFrom(req: Request, res: Response): Promise<v
     return;
   }
   if (conversation && messageIndex !== undefined && messageIndex >= 0) {
-    await deleteUnreferencedUserUploads(
-      userId,
-      attachmentStoragePaths(conversation.messages.slice(messageIndex))
-    );
+    const goneMessages = conversation.messages.slice(messageIndex);
+    const gone = attachedFilesOf(goneMessages);
+    // A message that is about to be sent again still needs its files.
+    if (req.query["resend"] === "1") {
+      const kept = attachedFilesOf(goneMessages.slice(0, 1));
+      kept.storagePaths.forEach((path) => gone.storagePaths.delete(path));
+      kept.documentIds.forEach((id) => gone.documentIds.delete(id));
+    }
+    await deleteUnusedFiles(userId, gone);
   }
   res.status(204).end();
 }

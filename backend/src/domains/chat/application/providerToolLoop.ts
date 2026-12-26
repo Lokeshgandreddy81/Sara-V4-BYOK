@@ -1,23 +1,29 @@
 import type { ChatAgentToolEvent, ProviderId } from "@charan-interiors/contracts";
+import { formatSteeringNotes } from "./activeRunSteering.js";
 import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
 import { spillOversizedToolOutput } from "./toolOutputSpill.js";
+import { checkToolCall, repairToolCall } from "./toolCallRepair.js";
+import { previewToolInput, previewToolOutput } from "./toolPresentation.js";
 import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
+import { classifyProviderFailure } from "../providers/providerErrors.js";
 import {
   accumulateToolTurnUsage,
-  applyHistoryToolPruning,
+  clearOldToolResults,
   compactHistoryOnContextOverflow,
+  contextBudgetForWindow,
   createToolConcurrencyQueue,
   runTurnWithResilience,
   toAbortError,
 } from "./agentLoopResilience.js";
-import type {
-  SwarmToolCall,
-  SwarmToolStreamEvent,
-  SwarmToolTurnAdapter,
-  SwarmToolTurnDefinition,
-  SwarmToolTurnMessage,
-  SwarmToolTurnResult,
-  SwarmToolTurnUsage,
+import {
+  abortedToolTurnResult,
+  type SwarmToolCall,
+  type SwarmToolStreamEvent,
+  type SwarmToolTurnAdapter,
+  type SwarmToolTurnDefinition,
+  type SwarmToolTurnMessage,
+  type SwarmToolTurnResult,
+  type SwarmToolTurnUsage,
 } from "./swarmToolTurnAdapter.js";
 
 export interface ProviderToolTrace {
@@ -36,14 +42,27 @@ export interface ProviderToolLoopOptions {
   systemInstruction: string;
   conversationId: string;
   tools: readonly unknown[];
+  /** Tools that the model may call but is not shown, because it finds them by searching. */
+  unlistedTools?: readonly unknown[] | undefined;
   maxTokens?: number;
   reserveModelCall?: import("./specialistBudget.js").ReserveModelCall;
+  /**
+   * Model turns that may use tools (default 20). A run that needs more still gets to answer, and
+   * a message from the user allows as many again.
+   */
   maxIterations?: number;
+  /**
+   * When to stop working and write the answer, as a `Date.now()` time. It must leave the model
+   * enough time to write before `signal` ends the run.
+   */
+  stopWorkAt?: number | undefined;
   signal?: AbortSignal;
   preloadSkills?: Array<{ name: string; body: string }>;
   onActivity?: (summary: string) => void;
   onDelta?: ((delta: string) => void) | undefined;
   onReasoningDelta?: ((delta: string) => void) | undefined;
+  /** The model stopped thinking: it wrote text, called a tool, or ended its turn. */
+  onReasoningEnd?: (() => void) | undefined;
   onToolEvent?: ((event: ChatAgentToolEvent) => void) | undefined;
   stream?: boolean | undefined;
   agentId?: string | undefined;
@@ -55,13 +74,20 @@ export interface ProviderToolLoopOptions {
   onContextOverflowCompact?:
     ((history: SwarmToolTurnMessage[]) => Promise<SwarmToolTurnMessage[] | null>) | undefined;
   disableAutoContinue?: boolean | undefined;
-  disableToolPruning?: boolean | undefined;
-  pruneKeepRecentTurns?: number | undefined;
+  /** Old tool results are cleared above this size. Default: from the model's context window. */
+  contextBudgetTokens?: number | undefined;
   maxOutputContinuations?: number | undefined;
   sleep?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined;
   consumeSteeringNotes?: () => string[];
+  /** Aborted while a message from the user is waiting. Without it, one sent too late is not read. */
+  steeringArrived?: (() => AbortSignal) | undefined;
+  onSteeringRead?: ((notes: string[]) => void) | undefined;
   consumePendingNotifications?: () => string[];
   waitForPendingWakeup?: (signal?: AbortSignal) => Promise<string[] | null>;
+  /** Whether subagents this run started are still working. */
+  hasPendingWork?: (() => boolean) | undefined;
+  /** Whether little of the token or cost budget is left, so the run should answer now. */
+  isBudgetLow?: (() => boolean) | undefined;
   registerHistoryAccessor?: (
     accessor: () => Array<{ role: "user" | "assistant"; content: unknown }>
   ) => void;
@@ -96,6 +122,8 @@ export interface ProviderToolLoopResult {
   usage?: SwarmToolTurnUsage;
   streamedDelta?: boolean;
   awaitingClarification?: boolean;
+  /** Set when the run produced nothing to show: why, in `EMPTY_PROVIDER_RESPONSE` terms. */
+  emptyReason?: string;
 }
 
 interface SettledToolOutcome {
@@ -105,7 +133,7 @@ interface SettledToolOutcome {
 
 const DEFAULT_MAX_OUTPUT_CONTINUATIONS = 2;
 const MAX_EMPTY_POST_TOOL_RECOVERIES = 2;
-const DEFAULT_PRUNE_KEEP_RECENT_TURNS = 2;
+const SENTENCE_END = /[.!?:…。！？]["'”’)\]*_]*\s*$/;
 const AUTO_CONTINUE_PROMPT =
   "Your previous response reached the output token limit. Continue directly from where you stopped without repeating earlier sections.";
 const EMPTY_MAX_TOKENS_CONTINUE_PROMPT =
@@ -113,16 +141,81 @@ const EMPTY_MAX_TOKENS_CONTINUE_PROMPT =
 const EMPTY_POST_TOOL_CONTINUE_PROMPT =
   "You executed tools above without calling the next required tool or returning a response to the user. Continue now: run any remaining needed tools (including `ask_question` if clarification/approval is required before proceeding), update `todowrite` statuses as tasks finish, and deliver your response.";
 
+/** Why a run has to stop using tools and answer. */
+type WrapUpReason = "steps" | "time" | "budget";
+
+const WRITE_THE_ANSWER =
+  "Write your final answer now, from what you already have. Start with what you found or finished. Then say plainly what is not done or not checked. Do not announce further steps.";
+const WRAP_UP_PROMPTS: Record<WrapUpReason, string> = {
+  steps: `You have used every step this run allows, so no more tools can run. ${WRITE_THE_ANSWER}`,
+  time: `This run is out of time, so no more tools can run, and anything that was still working has been stopped. ${WRITE_THE_ANSWER}`,
+  budget: `This run has almost used up its token budget, so no more tools can run. ${WRITE_THE_ANSWER}`,
+};
+const WRAP_UP_RETRY_PROMPT =
+  "That reply held no answer. No tool can run any more. Write your final answer now, as text only.";
+const WRAP_UP_ACTIVITY: Record<WrapUpReason, string> = {
+  steps: "Out of steps, writing the answer",
+  time: "Out of time, writing the answer",
+  budget: "Out of token budget, writing the answer",
+};
+const WRAP_UP_LIMITS: Record<WrapUpReason, string> = {
+  steps: "reaching the step limit",
+  time: "running out of time",
+  budget: "reaching its token budget",
+};
+/** Text that comes with a tool call and is no longer than this leads up to the call. */
+const LONGEST_REMARK_CHARS = 300;
+/** How long a tool that was told to stop has to say how far it got. */
+const TOOL_STOP_GRACE_MS = 500;
+
+/**
+ * A wrap-up turn from a provider that ignores `toolChoice: "none"`. The calls never run, and a
+ * remark that leads up to one is not an answer.
+ */
+function textOnlyTurn(turn: SwarmToolTurnResult): SwarmToolTurnResult {
+  if (turn.toolCalls.length === 0) return turn;
+  const text = turn.text.trim().length > LONGEST_REMARK_CHARS ? turn.text : "";
+  return { ...turn, text, toolCalls: [], stopReason: "end_turn" };
+}
+
+/** Waits for a tool, but not past the deadline: a tool can ignore the signal it was given. */
+async function untilDeadline<T>(work: Promise<T>, deadline: AbortSignal): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let onDeadline = () => {};
+  const tooLate = new Promise<never>((_resolve, reject) => {
+    onDeadline = () => {
+      timer = setTimeout(() => reject(toAbortError(deadline)), TOOL_STOP_GRACE_MS);
+    };
+    if (deadline.aborted) onDeadline();
+    else deadline.addEventListener("abort", onDeadline, { once: true });
+  });
+  try {
+    return await Promise.race([work, tooLate]);
+  } finally {
+    clearTimeout(timer);
+    deadline.removeEventListener("abort", onDeadline);
+  }
+}
+
 function hasSettledToolCall(traces: readonly ProviderToolTrace[], toolName: string): boolean {
   return traces.some((trace) => !trace.isError && trace.toolName === toolName);
 }
 
+interface LoopCompletion {
+  finalText: string;
+  awaitingClarification: boolean;
+  /** Sara's own words about a run that ended without an answer. */
+  isNotice?: boolean;
+}
+
 function resolveLoopCompletion(params: {
   finalText: string;
+  /** What the model said along with its last tool calls. */
+  lastRemark: string;
   toolTraces: readonly ProviderToolTrace[];
   lastStopReason: string;
-  reachedMaxIterations: boolean;
-}): { finalText: string; awaitingClarification: boolean } {
+  wrapUp: WrapUpReason | undefined;
+}): LoopCompletion {
   if (params.finalText.trim().length > 0) {
     return { finalText: params.finalText, awaitingClarification: false };
   }
@@ -130,32 +223,36 @@ function resolveLoopCompletion(params: {
     hasSettledToolCall(params.toolTraces, "ask_question") ||
     params.toolTraces.some((trace) => !trace.isError && trace.terminatesTurn === true)
   ) {
-    return { finalText: "", awaitingClarification: true };
+    return { finalText: params.lastRemark, awaitingClarification: !params.lastRemark.trim() };
   }
   if (params.toolTraces.length === 0) {
     return { finalText: "", awaitingClarification: false };
   }
-  if (params.reachedMaxIterations && params.lastStopReason === "tool_use") {
-    return {
-      finalText: hasOpenTodoItems(params.toolTraces)
-        ? "Stopped after reaching the step limit before finishing all planned steps or delivering a final response. Please retry or narrow the request."
-        : "Stopped after reaching the step limit before a final response was produced. Please retry or narrow the request.",
-      awaitingClarification: false,
-    };
+  return {
+    finalText: describeMissingAnswer(params),
+    awaitingClarification: false,
+    isNotice: true,
+  };
+}
+
+function describeMissingAnswer(params: {
+  toolTraces: readonly ProviderToolTrace[];
+  lastStopReason: string;
+  wrapUp: WrapUpReason | undefined;
+}): string {
+  const planIsOpen = hasOpenTodoItems(params.toolTraces);
+  if (params.wrapUp) {
+    const limit = WRAP_UP_LIMITS[params.wrapUp];
+    return planIsOpen
+      ? `Stopped after ${limit} before finishing all planned steps or delivering a final response. Please retry or narrow the request.`
+      : `Stopped after ${limit} before a final response was produced. Please retry or narrow the request.`;
   }
   if (params.lastStopReason === "max_tokens") {
-    return {
-      finalText:
-        "The model reached its output token limit before producing a visible response. Please retry or switch to another model.",
-      awaitingClarification: false,
-    };
+    return "The model reached its output token limit before producing a visible response. Please retry or switch to another model.";
   }
-  return {
-    finalText: hasOpenTodoItems(params.toolTraces)
-      ? "The model recorded plan steps but stopped before completing the remaining steps or asking the next question. Please retry or switch to another model."
-      : "The model ran tools but stopped without producing a final response. Please retry or switch to another model.",
-    awaitingClarification: false,
-  };
+  return planIsOpen
+    ? "The model recorded plan steps but stopped before completing the remaining steps or asking the next question. Please retry or switch to another model."
+    : "The model ran tools but stopped without producing a final response. Please retry or switch to another model.";
 }
 
 function hasOpenTodoItems(traces: readonly ProviderToolTrace[]): boolean {
@@ -260,8 +357,29 @@ function normalizeTurnMessages(
  * Supports streaming with early tool dispatch, permission/doom-loop guards, output spilling,
  * context-overflow pruning/compaction, transient retries, auto-continuation, steering notes,
  * live history accessor, and reactive wakeup.
+ *
+ * A run that used tools and is out of steps or time gets one more turn, without tools, to answer.
  */
 export async function runProviderToolLoop(
+  options: ProviderToolLoopOptions
+): Promise<ProviderToolLoopResult> {
+  const deadline = new AbortController();
+  const timer =
+    options.stopWorkAt === undefined
+      ? undefined
+      : setTimeout(
+          () => deadline.abort(new Error("Stopped: this run is out of time.")),
+          Math.max(0, options.stopWorkAt - Date.now())
+        );
+  try {
+    return await runLoopUntil(deadline.signal, options);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function runLoopUntil(
+  deadline: AbortSignal,
   options: ProviderToolLoopOptions
 ): Promise<ProviderToolLoopResult> {
   const maxIterations = options.maxIterations ?? 20;
@@ -270,12 +388,15 @@ export async function runProviderToolLoop(
     0,
     Math.floor(options.maxOutputContinuations ?? DEFAULT_MAX_OUTPUT_CONTINUATIONS)
   );
+  const contextBudgetTokens =
+    options.contextBudgetTokens ?? contextBudgetForWindow(options.adapter.contextWindowTokens);
   const agentId = options.agentId ?? "lead";
   const toolQueue = createToolConcurrencyQueue(options.maxConcurrentTools);
   const doomLoopGuard = options.disableDoomLoopGuard
     ? null
     : (options.doomLoopGuard ?? createDoomLoopGuard());
   const turnTools = toTurnDefinitions(options.tools);
+  const callableTools = [...turnTools, ...toTurnDefinitions(options.unlistedTools ?? [])];
   const conversationHistory = normalizeTurnMessages(options.messages);
   const toolTraces: ProviderToolTrace[] = [];
   const turnUsages: Array<SwarmToolTurnUsage | null> = [];
@@ -307,20 +428,16 @@ export async function runProviderToolLoop(
   );
 
   const executeSingleToolCall = async (
-    call: SwarmToolCall,
+    requested: SwarmToolCall,
     startedToolIds: Set<string>,
     toolSignal?: AbortSignal
   ): Promise<SettledToolOutcome> => {
-    const effectiveSignal = toolSignal ?? options.signal;
-    const inputPreview = (() => {
-      try {
-        const raw = JSON.stringify(call.input ?? {}, null, 2);
-        return raw && raw !== "{}" ? raw.slice(0, 400) : undefined;
-      } catch {
-        return undefined;
-      }
-    })();
-    if (!startedToolIds.has(call.id)) {
+    // The history keeps the call as the model wrote it, which Gemini requires.
+    const call = repairToolCall(requested, callableTools);
+    const runSignal = toolSignal ?? options.signal;
+    const effectiveSignal = runSignal ? AbortSignal.any([runSignal, deadline]) : deadline;
+    const inputPreview = previewToolInput(call.name, call.input);
+    if (!startedToolIds.has(call.id) || call.name !== requested.name) {
       startedToolIds.add(call.id);
       options.onToolEvent?.({
         id: call.id,
@@ -328,13 +445,14 @@ export async function runProviderToolLoop(
         toolName: call.name,
         status: "running",
         summary: `Running ${call.name}`,
-        ...(inputPreview ? { input: inputPreview } : {}),
+        ...inputPreview,
       });
     }
     const startedAt = Date.now();
     const emitTerminal = (status: "completed" | "failed", summary: string, output?: string) => {
-      const outputPreview =
-        typeof output === "string" && output.trim() ? output.trim().slice(0, 800) : undefined;
+      const outputPreview = output
+        ? previewToolOutput(call.name, output, status === "failed")
+        : undefined;
       options.onToolEvent?.({
         id: call.id,
         agentId,
@@ -342,19 +460,25 @@ export async function runProviderToolLoop(
         status,
         summary,
         durationMs: Math.max(0, Date.now() - startedAt),
-        ...(inputPreview ? { input: inputPreview } : {}),
+        ...inputPreview,
         ...(outputPreview ? { output: outputPreview } : {}),
       });
     };
 
-    if (effectiveSignal?.aborted) {
+    const neverRan = () => {
       emitTerminal("failed", `${call.name} cancelled`);
-      return buildToolOutcome(call, "Error: Tool execution was cancelled.", true);
-    }
+      const reason = deadline.aborted
+        ? "Not run: this run is out of time."
+        : "Tool execution was cancelled.";
+      return buildToolOutcome(call, `Error: ${reason}`, true);
+    };
 
-    if (call.inputError === "invalid_arguments") {
-      emitTerminal("failed", `Invalid arguments for ${call.name}`);
-      return buildToolOutcome(call, "Error: Invalid JSON arguments for tool call.", true);
+    if (effectiveSignal.aborted) return neverRan();
+
+    const { refusal, advice } = checkToolCall(call, callableTools);
+    if (refusal) {
+      emitTerminal("failed", `${call.name} could not run`);
+      return buildToolOutcome(call, `Error: ${refusal}`, true);
     }
 
     if (doomLoopGuard) {
@@ -367,21 +491,21 @@ export async function runProviderToolLoop(
     }
 
     if (options.permissionCoordinator) {
-      const decision = await options.permissionCoordinator.evaluateToolCall(
-        call.name,
-        call.input,
-        effectiveSignal ? { signal: effectiveSignal } : undefined
-      );
+      const decision = await options.permissionCoordinator.evaluateToolCall(call.name, call.input, {
+        signal: effectiveSignal,
+      });
       if (decision.decision === "deny") {
         emitTerminal("failed", `Permission denied for ${call.name}`);
-        return buildToolOutcome(call, `Error: ${decision.reason}`, true);
+        const reason = deadline.aborted
+          ? "Not run: this run ran out of time before the user approved it."
+          : decision.reason;
+        return buildToolOutcome(call, `Error: ${reason}`, true);
       }
     }
 
     // Take a slot before narrating execution, so a queued call never shows as executing.
     const mustQueue = toolQueue.isQueued();
     if (mustQueue) {
-      options.onActivity?.(`Queued ${call.name}`);
       options.onToolEvent?.({
         id: call.id,
         agentId,
@@ -395,8 +519,7 @@ export async function runProviderToolLoop(
       await toolQueue.acquire(effectiveSignal);
       slot.held = true;
     } catch {
-      emitTerminal("failed", `${call.name} cancelled`);
-      return buildToolOutcome(call, "Error: Tool execution was cancelled.", true);
+      return neverRan();
     }
     if (mustQueue) {
       options.onToolEvent?.({
@@ -407,7 +530,6 @@ export async function runProviderToolLoop(
         summary: `Running ${call.name}`,
       });
     }
-    options.onActivity?.(`Executing ${call.name}`);
     const executionContext: ProviderToolExecutionContext = {
       toolCallId: call.id,
       withoutToolSlot: async (task) => {
@@ -424,17 +546,19 @@ export async function runProviderToolLoop(
     };
     let result: { content: string; isError?: boolean; terminatesTurn?: boolean };
     try {
-      result = await options.executeCustomTool(
-        call.name,
-        call.input,
-        effectiveSignal,
-        executionContext
+      result = await untilDeadline(
+        Promise.resolve(
+          options.executeCustomTool(call.name, call.input, effectiveSignal, executionContext)
+        ),
+        deadline
       );
     } catch (err) {
-      result = {
-        content: `Error: ${err instanceof Error ? err.message : "Tool execution failed."}`,
-        isError: true,
-      };
+      const reason = deadline.aborted
+        ? "Stopped: this run is out of time. The tool may not have finished."
+        : err instanceof Error
+          ? err.message
+          : "Tool execution failed.";
+      result = { content: `Error: ${reason}`, isError: true };
     } finally {
       if (slot.held) {
         slot.held = false;
@@ -454,6 +578,7 @@ export async function runProviderToolLoop(
       });
       finalContent = spilled.content;
     }
+    if (isError && advice) finalContent = `${finalContent}\n${advice}`;
 
     emitTerminal(
       isError ? "failed" : "completed",
@@ -464,26 +589,81 @@ export async function runProviderToolLoop(
   };
 
   let iteration = 0;
+  let stepLimit = maxIterations;
   let finalText = "";
+  let lastRemark = "";
+  let calledTools = false;
+  let wrapUp: WrapUpReason | undefined;
+  let refusesTextOnly = false;
   let lastStopReason = "end_turn";
+  let lastEmptyReason: string | undefined;
   let didStreamDelta = false;
   let continuationsUsed = 0;
   let emptyPostToolRecoveries = 0;
   let pendingPostToolTurn = false;
   const continuationParts: string[] = [];
+  let hasAnswerText = false;
+  let startsNewPassage = false;
+  let endedSentence = false;
+  /** The answer was cut off by the output limit, and the next turn only finishes writing it. */
+  let continuesAnswer = false;
 
-  while (iteration < maxIterations) {
+  /** Text from separate turns is separate paragraphs, however the model spaced it. */
+  const emitText = (delta: string): boolean => {
+    let text = delta;
+    if (startsNewPassage || !hasAnswerText) {
+      text = startsNewPassage ? text.trimStart() : text.replace(/^(?:[ \t]*\r?\n)+/, "");
+      if (!text.trim()) return false;
+      if (startsNewPassage && hasAnswerText) text = `\n\n${text}`;
+    }
+    startsNewPassage = false;
+    hasAnswerText = true;
+    endedSentence = SENTENCE_END.test(text);
+    options.onReasoningEnd?.();
+    options.onDelta?.(text);
+    return true;
+  };
+
+  const reachedLimit = (): WrapUpReason | undefined => {
+    if (iteration >= stepLimit) return "steps";
+    if (deadline.aborted) return "time";
+    return options.isBudgetLow?.() ? "budget" : undefined;
+  };
+  const mustWrapUp = () => !wrapUp && calledTools && reachedLimit() !== undefined;
+
+  /** Asks for more, unless the next turn asks for the answer anyway. */
+  const askToContinue = (prompt: string) => {
+    if (!mustWrapUp()) conversationHistory.push({ role: "user", content: prompt });
+  };
+
+  /** Messages taken for this run that the model has not been given yet. */
+  let steeringNotes: string[] = [];
+  const takeSteeringNotes = () => {
+    steeringNotes.push(...(options.consumeSteeringNotes?.() ?? []));
+  };
+
+  const startWrapUp = (reason: WrapUpReason) => {
+    wrapUp = reason;
+    conversationHistory.push({ role: "user", content: WRAP_UP_PROMPTS[reason] });
+    options.onActivity?.(WRAP_UP_ACTIVITY[reason]);
+    finalText = "";
+    continuationParts.length = 0;
+    continuationsUsed = 0;
+    emptyPostToolRecoveries = 0;
+    startsNewPassage = true;
+  };
+
+  while (true) {
     if (options.signal?.aborted) break;
 
-    const steeringNotes = options.consumeSteeringNotes?.() ?? [];
+    // An answer that was cut off is finished before a message is read.
+    if (!continuesAnswer) takeSteeringNotes();
     if (steeringNotes.length > 0) {
-      conversationHistory.push({
-        role: "user",
-        content: `[Mid-turn steering from user]:\n${steeringNotes.join("\n\n")}`,
-      });
-      options.onActivity?.(
-        `Steered turn: ${steeringNotes[steeringNotes.length - 1]!.slice(0, 90)}`
-      );
+      conversationHistory.push({ role: "user", content: formatSteeringNotes(steeringNotes) });
+      options.onSteeringRead?.(steeringNotes);
+      steeringNotes = [];
+      stepLimit = iteration + maxIterations;
+      if (wrapUp === "steps") wrapUp = undefined;
     }
 
     const pendingNotifications = options.consumePendingNotifications?.() ?? [];
@@ -494,122 +674,173 @@ export async function runProviderToolLoop(
       });
     }
 
-    if (!options.disableToolPruning) {
-      const pruned = applyHistoryToolPruning(conversationHistory, {
-        keepRecentTurns: options.pruneKeepRecentTurns ?? DEFAULT_PRUNE_KEEP_RECENT_TURNS,
-      });
-      if (pruned.changed) {
-        conversationHistory.splice(0, conversationHistory.length, ...pruned.history);
-      }
+    // Finishing an answer that was cut off takes no tools, so no limit stands in its way.
+    const limit = wrapUp || continuesAnswer ? undefined : reachedLimit();
+    if (limit && calledTools) startWrapUp(limit);
+    else if (limit === "steps") break;
+    continuesAnswer = false;
+
+    const cleared = clearOldToolResults({
+      history: conversationHistory,
+      systemPrompt: options.systemInstruction,
+      tools: turnTools,
+      budgetTokens: contextBudgetTokens,
+    });
+    if (cleared.changed) {
+      conversationHistory.splice(0, conversationHistory.length, ...cleared.history);
     }
 
     iteration += 1;
 
     let attemptEmittedOutput = false;
     let attemptStreamedText = false;
+    let stoppedToAnswer = false;
     let dispatchedInAttempt: Array<{ callId: string; promise: Promise<SettledToolOutcome> }> = [];
     let startedToolIdsInAttempt = new Set<string>();
 
-    const turn = await runTurnWithResilience({
-      signal: options.signal,
-      sleep: options.sleep,
-      hasEmittedOutput: () => attemptEmittedOutput || dispatchedInAttempt.length > 0,
-      onContextOverflow: async () => {
-        const recovered = await compactHistoryOnContextOverflow({
-          history: conversationHistory,
-          onCompact: options.onContextOverflowCompact,
-        });
-        if (recovered.recovered) {
-          conversationHistory.splice(0, conversationHistory.length, ...recovered.history);
-          return true;
+    const invokeTurn = async (): Promise<SwarmToolTurnResult> => {
+      attemptEmittedOutput = false;
+      attemptStreamedText = false;
+      stoppedToAnswer = false;
+      dispatchedInAttempt = [];
+      startedToolIdsInAttempt = new Set<string>();
+
+      const reservation = options.reserveModelCall?.(maxOutputTokens);
+      const attemptAbort = new AbortController();
+      const announcedToolCalls = new Map<string, string>();
+      const onParentAbort = () => attemptAbort.abort(options.signal?.reason);
+      const onDeadline = () => {
+        // The model has shown nothing yet, so the time that is left goes to the answer.
+        if (!mustWrapUp() || attemptStreamedText || announcedToolCalls.size > 0) return;
+        stoppedToAnswer = true;
+        attemptAbort.abort(deadline.reason);
+      };
+      if (options.signal?.aborted) onParentAbort();
+      else options.signal?.addEventListener("abort", onParentAbort, { once: true });
+      if (deadline.aborted) onDeadline();
+      else deadline.addEventListener("abort", onDeadline, { once: true });
+
+      let result: SwarmToolTurnResult | undefined;
+      try {
+        const turnParams = {
+          messages: [...conversationHistory],
+          systemPrompt: options.systemInstruction,
+          tools: turnTools,
+          ...(wrapUp && !refusesTextOnly ? { toolChoice: "none" as const } : {}),
+          signal: attemptAbort.signal,
+          maxOutputTokens: reservation?.maxOutputTokens ?? maxOutputTokens,
+        };
+
+        const shouldStream = Boolean(
+          options.adapter.streamToolTurn &&
+          options.stream !== false &&
+          (options.stream === true || options.onDelta || options.onToolEvent)
+        );
+        if (!shouldStream || !options.adapter.streamToolTurn) {
+          return (result = await options.adapter.runToolTurn(turnParams));
         }
-        return false;
-      },
-      invoke: async (): Promise<SwarmToolTurnResult> => {
-        attemptEmittedOutput = false;
-        attemptStreamedText = false;
-        dispatchedInAttempt = [];
-        startedToolIdsInAttempt = new Set<string>();
-
-        const reservation = options.reserveModelCall?.(maxOutputTokens);
-        let result: SwarmToolTurnResult | undefined;
-        try {
-          const turnParams = {
-            messages: [...conversationHistory],
-            systemPrompt: options.systemInstruction,
-            tools: turnTools,
-            signal: options.signal ?? new AbortController().signal,
-            maxOutputTokens: reservation?.maxOutputTokens ?? maxOutputTokens,
-          };
-
-          const shouldStream = Boolean(
-            options.adapter.streamToolTurn &&
-            options.stream !== false &&
-            (options.stream === true || options.onDelta || options.onToolEvent)
-          );
-          if (shouldStream && options.adapter.streamToolTurn) {
-            const attemptAbort = new AbortController();
-            const onParentAbort = () => attemptAbort.abort(options.signal?.reason);
-            if (options.signal?.aborted) {
-              attemptAbort.abort(options.signal.reason);
-            } else {
-              options.signal?.addEventListener("abort", onParentAbort, { once: true });
-            }
-            try {
-              return (result = await options.adapter.streamToolTurn(
-                turnParams,
-                (event: SwarmToolStreamEvent) => {
-                  if (event.type === "text_delta") {
-                    if (event.delta.length > 0) {
-                      attemptEmittedOutput = true;
-                      attemptStreamedText = true;
-                      didStreamDelta = true;
-                      options.onDelta?.(event.delta);
-                    }
-                  } else if (event.type === "reasoning_delta") {
-                    if (event.delta.length > 0) {
-                      options.onReasoningDelta?.(event.delta);
-                    }
-                  } else if (event.type === "tool_call_start") {
-                    startedToolIdsInAttempt.add(event.id);
-                    options.onToolEvent?.({
-                      id: event.id,
-                      agentId,
-                      toolName: event.name,
-                      status: "running",
-                      summary: `Preparing ${event.name}`,
-                    });
-                  } else if (event.type === "tool_call_ready") {
-                    const promise = executeSingleToolCall(
-                      event.toolCall,
-                      startedToolIdsInAttempt,
-                      attemptAbort.signal
-                    );
-                    dispatchedInAttempt.push({ callId: event.toolCall.id, promise });
-                  }
-                }
-              ));
-            } catch (err) {
-              attemptAbort.abort(err instanceof Error ? err : new Error("Stream failed"));
-              await settleDispatchedTools(dispatchedInAttempt, attemptAbort.signal);
-              throw err;
-            } finally {
-              options.signal?.removeEventListener("abort", onParentAbort);
+        return (result = await options.adapter.streamToolTurn(
+          turnParams,
+          (event: SwarmToolStreamEvent) => {
+            if (event.type === "text_delta") {
+              if (event.delta.length > 0 && emitText(event.delta)) {
+                attemptEmittedOutput = true;
+                attemptStreamedText = true;
+                didStreamDelta = true;
+              }
+            } else if (event.type === "reasoning_delta") {
+              if (event.delta.length > 0) {
+                // A thought is shown between paragraphs, never in the middle of one.
+                if (endedSentence) startsNewPassage = true;
+                options.onReasoningDelta?.(event.delta);
+              }
+            } else if (wrapUp) {
+              // Some providers call a tool even when told not to. It is neither shown nor run.
+            } else if (event.type === "tool_call_start") {
+              startedToolIdsInAttempt.add(event.id);
+              announcedToolCalls.set(event.id, event.name);
+              options.onReasoningEnd?.();
+              options.onToolEvent?.({
+                id: event.id,
+                agentId,
+                toolName: event.name,
+                status: "running",
+                summary: `Preparing ${event.name}`,
+              });
+            } else if (event.type === "tool_call_ready") {
+              const promise = executeSingleToolCall(
+                event.toolCall,
+                startedToolIdsInAttempt,
+                attemptAbort.signal
+              );
+              dispatchedInAttempt.push({ callId: event.toolCall.id, promise });
             }
           }
-
-          return (result = await options.adapter.runToolTurn(turnParams));
-        } finally {
-          reservation?.finish(result?.usage);
+        ));
+      } catch (err) {
+        if (stoppedToAnswer) return (result = abortedToolTurnResult());
+        attemptAbort.abort(err instanceof Error ? err : new Error("Stream failed"));
+        await settleDispatchedTools(dispatchedInAttempt, attemptAbort.signal);
+        throw err;
+      } finally {
+        options.signal?.removeEventListener("abort", onParentAbort);
+        deadline.removeEventListener("abort", onDeadline);
+        options.onReasoningEnd?.();
+        // A call the model never finished writing will not run; do not leave it "running".
+        for (const [id, toolName] of announcedToolCalls) {
+          if (dispatchedInAttempt.some((entry) => entry.callId === id)) continue;
+          options.onToolEvent?.({
+            id,
+            agentId,
+            toolName,
+            status: "failed",
+            summary: `${toolName} was cut off before it could run`,
+          });
         }
-      },
-    });
+        reservation?.finish(result?.usage);
+      }
+    };
+
+    const runTurn = () =>
+      runTurnWithResilience({
+        signal: options.signal,
+        sleep: options.sleep,
+        hasEmittedOutput: () => attemptEmittedOutput || dispatchedInAttempt.length > 0,
+        onContextOverflow: async () => {
+          const recovered = await compactHistoryOnContextOverflow({
+            history: conversationHistory,
+            onCompact: options.onContextOverflowCompact,
+          });
+          if (recovered.recovered) {
+            conversationHistory.splice(0, conversationHistory.length, ...recovered.history);
+            return true;
+          }
+          return false;
+        },
+        invoke: invokeTurn,
+      });
+
+    let turn: SwarmToolTurnResult;
+    try {
+      turn = await runTurn();
+    } catch (err) {
+      if (!wrapUp || refusesTextOnly || classifyProviderFailure(err) !== "invalid_request") {
+        throw err;
+      }
+      // This provider does not accept `none`. Ask without it; a call it makes still never runs.
+      refusesTextOnly = true;
+      turn = await runTurn();
+    }
+    if (wrapUp) turn = textOnlyTurn(turn);
 
     turnUsages.push(turn.usage);
-    lastStopReason = turn.stopReason;
+    lastEmptyReason = turn.emptyReason;
+    // The same name the plain streaming path uses, so the answer gets the same notice.
+    lastStopReason = turn.stopReason === "interrupted" ? "STREAM_INTERRUPTED" : turn.stopReason;
 
     if (options.signal?.aborted || turn.stopReason === "aborted") {
       await settleDispatchedTools(dispatchedInAttempt, options.signal);
+      if (stoppedToAnswer && !options.signal?.aborted) continue;
       break;
     }
 
@@ -619,8 +850,7 @@ export async function runProviderToolLoop(
       turn.text.length > 0 &&
       options.onDelta
     ) {
-      didStreamDelta = true;
-      options.onDelta(turn.text);
+      didStreamDelta = emitText(turn.text) || didStreamDelta;
     }
 
     if (turn.stopReason !== "tool_use" || turn.toolCalls.length === 0) {
@@ -638,11 +868,14 @@ export async function runProviderToolLoop(
         if (turn.text.trim()) {
           conversationHistory.push({ role: "assistant", content: turn.text });
           conversationHistory.push({ role: "user", content: AUTO_CONTINUE_PROMPT });
+          continuesAnswer = true;
         } else {
-          conversationHistory.push({ role: "user", content: EMPTY_MAX_TOKENS_CONTINUE_PROMPT });
+          askToContinue(wrapUp ? WRAP_UP_RETRY_PROMPT : EMPTY_MAX_TOKENS_CONTINUE_PROMPT);
         }
         continue;
       }
+      // From here on, any further text is a new passage rather than the rest of this one.
+      startsNewPassage = true;
 
       if (
         turn.stopReason !== "max_tokens" &&
@@ -658,7 +891,7 @@ export async function runProviderToolLoop(
         const nudge = hasOpenTodoItems(toolTraces)
           ? `${EMPTY_POST_TOOL_CONTINUE_PROMPT} Note: your todowrite list still has in-progress or pending items.`
           : EMPTY_POST_TOOL_CONTINUE_PROMPT;
-        conversationHistory.push({ role: "user", content: nudge });
+        askToContinue(wrapUp ? WRAP_UP_RETRY_PROMPT : nudge);
         continue;
       }
 
@@ -674,17 +907,27 @@ export async function runProviderToolLoop(
         pendingPostToolTurn = false;
       }
 
-      const wakeupNotifications = options.waitForPendingWakeup
-        ? await options.waitForPendingWakeup(options.signal)
-        : null;
-      if (wakeupNotifications && wakeupNotifications.length > 0 && !options.signal?.aborted) {
+      if (options.signal?.aborted) break;
+      const interruptions = [deadline, options.signal, options.steeringArrived?.()].filter(
+        (signal) => signal !== undefined
+      );
+      const wakeupNotifications = wrapUp
+        ? null
+        : await options.waitForPendingWakeup?.(AbortSignal.any(interruptions));
+      if (options.signal?.aborted) break;
+      // Out of time or budget, a message has to wait for the next run.
+      if (!wrapUp || wrapUp === "steps") takeSteeringNotes();
+      if (
+        wakeupNotifications?.length ||
+        (mustWrapUp() && options.hasPendingWork?.()) ||
+        steeringNotes.length > 0
+      ) {
         if (turn.text) {
           conversationHistory.push({ role: "assistant", content: turn.text });
         }
-        conversationHistory.push({
-          role: "user",
-          content: wakeupNotifications.join("\n\n"),
-        });
+        if (wakeupNotifications?.length) {
+          conversationHistory.push({ role: "user", content: wakeupNotifications.join("\n\n") });
+        }
         pendingPostToolTurn = true;
         continuationParts.length = 0;
         continuationsUsed = 0;
@@ -693,10 +936,10 @@ export async function runProviderToolLoop(
       break;
     }
 
+    calledTools = true;
     pendingPostToolTurn = true;
-    if (turn.text) {
-      finalText = turn.text;
-    }
+    startsNewPassage = true;
+    if (turn.text) lastRemark = turn.text;
 
     const assistantBlocks: Array<Record<string, unknown>> = [];
     if (turn.text) {
@@ -755,10 +998,16 @@ export async function runProviderToolLoop(
   const totalUsage = accumulateToolTurnUsage(turnUsages);
   const completion = resolveLoopCompletion({
     finalText,
+    lastRemark,
     toolTraces,
     lastStopReason,
-    reachedMaxIterations: iteration >= maxIterations,
+    wrapUp,
   });
+  // The reader has only seen the remarks along the way, so the notice has to reach them too.
+  if (completion.isNotice && options.onDelta) {
+    startsNewPassage = true;
+    didStreamDelta = emitText(completion.finalText) || didStreamDelta;
+  }
 
   return {
     finalText: completion.finalText,
@@ -770,5 +1019,14 @@ export async function runProviderToolLoop(
     ...(totalUsage ? { usage: totalUsage } : {}),
     streamedDelta: didStreamDelta,
     ...(completion.awaitingClarification ? { awaitingClarification: true } : {}),
+    ...(completion.finalText.trim() || completion.awaitingClarification
+      ? {}
+      : { emptyReason: lastEmptyReason ?? describeEmptyStop(lastStopReason) }),
   };
+}
+
+function describeEmptyStop(stopReason: string): string {
+  return stopReason === "max_tokens"
+    ? "FINISH_REASON:MAX_TOKENS"
+    : "The selected provider returned no text.";
 }

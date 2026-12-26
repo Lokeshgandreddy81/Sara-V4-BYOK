@@ -1,38 +1,54 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { actionableProviderError } from "../providers/providerErrors.js";
-import { MODE_UNAVAILABLE_PREFIX, teachingPracticeUnavailableReason } from "./slashCommands.js";
+import { assertStudyModeCanRun } from "./studyTurn.js";
 
 const ready = {
-  mode: "teaching" as const,
-  hasConversation: true,
+  owner: { userId: "user", conversationId: "chat" },
   hasApiKey: true,
   modelSupportsTools: true,
 };
 
-describe("teaching/practice availability", () => {
+function reasonShown(
+  mode: Parameters<typeof assertStudyModeCanRun>[0],
+  request: Parameters<typeof assertStudyModeCanRun>[1]
+): string {
+  try {
+    assertStudyModeCanRun(mode, request);
+  } catch (error) {
+    return actionableProviderError((error as Error).message);
+  }
+  return "";
+}
+
+describe("study mode availability", () => {
   it("allows a request that can run the tool loop", () => {
-    assert.equal(teachingPracticeUnavailableReason(ready), null);
+    assert.equal(reasonShown("teaching", ready), "");
   });
 
-  it("explains each missing requirement in the learner's terms", () => {
-    assert.match(
-      teachingPracticeUnavailableReason({ ...ready, hasApiKey: false }) ?? "",
-      /API key/
-    );
-    assert.match(
-      teachingPracticeUnavailableReason({ ...ready, modelSupportsTools: false }) ?? "",
-      /model that can use tools/
-    );
-    assert.match(
-      teachingPracticeUnavailableReason({ ...ready, mode: "practice", hasConversation: false }) ??
-        "",
-      /^Practice mode needs a saved conversation/
-    );
-  });
-
-  it("shows the reason without the internal prefix", () => {
-    const reason = teachingPracticeUnavailableReason({ ...ready, modelSupportsTools: false })!;
-    assert.equal(actionableProviderError(`${MODE_UNAVAILABLE_PREFIX}${reason}`), reason);
+  it("explains each missing requirement in the learner's terms, for every mode", () => {
+    for (const [mode, name] of [
+      ["teaching", "Teaching"],
+      ["practice", "Practice"],
+      ["diagnose", "Diagnose"],
+      ["flashcards", "Flashcards"],
+      ["coding", "Coding"],
+      ["debug", "Debug"],
+      ["teachback", "Teach-back"],
+      ["sql", "SQL"],
+    ] as const) {
+      const needs = `${name} mode needs`;
+      assert.ok(
+        reasonShown(mode, { ...ready, hasApiKey: false }).startsWith(`${needs} your own API key`)
+      );
+      assert.ok(
+        reasonShown(mode, { ...ready, modelSupportsTools: false }).startsWith(
+          `${needs} a model that can use tools`
+        )
+      );
+      assert.ok(
+        reasonShown(mode, { ...ready, owner: null }).startsWith(`${needs} a saved conversation`)
+      );
+    }
   });
 });

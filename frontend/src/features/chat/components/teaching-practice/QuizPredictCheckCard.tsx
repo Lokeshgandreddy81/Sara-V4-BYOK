@@ -5,6 +5,7 @@ import {
   type LearnerQuestionCard,
   type LearnerQuizCard,
 } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export const CONFIDENCE_STOPS = [0, 30, 50, 70, 90, 100] as const;
 export type ConfidenceStop = (typeof CONFIDENCE_STOPS)[number];
@@ -170,9 +171,9 @@ export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
       </header>
 
       <div className="space-y-1">
-        <p className="text-[13.5px] font-medium leading-relaxed text-[var(--text-strong,#161616)]">
-          {card.question}
-        </p>
+        <div className="text-[13.5px] font-medium leading-relaxed text-[var(--text-strong,#161616)]">
+          <ExerciseText text={card.question} />
+        </div>
         {card.details && (
           <p className="text-[12px] leading-relaxed text-[var(--text-muted,#737373)]">
             {card.details}
@@ -199,7 +200,9 @@ export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
                     : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)]/70"
                 } ${submitted ? "cursor-default opacity-90" : "cursor-pointer"}`}
               >
-                <span className="min-w-0 flex-1">{opt.label}</span>
+                <span className="min-w-0 flex-1">
+                  <ExerciseText text={opt.label} />
+                </span>
                 {isSelected && (
                   <Check size={14} strokeWidth={2.2} className="shrink-0" aria-hidden="true" />
                 )}
@@ -239,7 +242,7 @@ export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
                   onClick={() => setConfidence(stop)}
                   className={`rounded-full border px-2 py-0.5 text-[11px] tabular-nums transition-colors cursor-pointer ${
                     active
-                      ? "border-[var(--text-strong,#161616)] bg-[var(--text-strong,#161616)] text-white font-medium"
+                      ? "border-[var(--text-strong,#161616)] bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] font-medium"
                       : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-muted,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
                   }`}
                 >
@@ -285,9 +288,9 @@ export const QuizPredictCheckCard: React.FC<QuizPredictCheckCardProps> = ({
                 <span className="font-normal">{formatCorrectAnswer(reveal.correctAnswer)}</span>
               </div>
               {reveal.explanation && (
-                <p className="leading-relaxed text-[var(--text-muted,#5c5c5c)]">
-                  {reveal.explanation}
-                </p>
+                <div className="leading-relaxed text-[var(--text-muted,#5c5c5c)]">
+                  <ExerciseText text={reveal.explanation} />
+                </div>
               )}
             </>
           ) : (

@@ -70,6 +70,7 @@ import { ProofPanel } from "./ProofPanel";
 import { COST_CENTER_OPTIONS } from "../data/costCenters";
 import { useModelCatalog } from "../../customize/publicApi";
 import { modelSupportsInput, PROVIDER_CATALOG } from "@charan-interiors/contracts";
+import { pageRect } from "../../../app/theme/pageZoom";
 
 const LazyRoadmapCanvas = lazy(() =>
   import("../../roadmaps").then((feature) => ({ default: feature.RoadmapCanvas }))
@@ -426,7 +427,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     const rects = new Map<string, DOMRect>();
     tileElementsRef.current.forEach((el, id) => {
       if (el && el.isConnected) {
-        rects.set(id, el.getBoundingClientRect());
+        rects.set(id, pageRect(el));
       }
     });
     flipSnapshotRef.current = { rects, durationMs, easing };
@@ -443,7 +444,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     tileElementsRef.current.forEach((el, id) => {
       const prevRect = rects.get(id);
       if (!prevRect || !el || !el.isConnected) return;
-      const nextRect = el.getBoundingClientRect();
+      const nextRect = pageRect(el);
       if (nextRect.width <= 0 || nextRect.height <= 0) return;
 
       const dx = prevRect.left - nextRect.left;

@@ -1,13 +1,10 @@
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import { ChevronDown, Search, FileText, Files, Trash2, Edit2, X, Plus } from "lucide-react";
-import {
-  MAX_PROJECT_TOKENS,
-  estimateProjectTokens,
-  formatTokens,
-  type ProjectItem,
-  type ProjectSession,
-} from "./projectTypes";
-import { readChatAttachments } from "../../../app/files/chatAttachments";
+import type { ProjectItem, ProjectSession } from "./projectTypes";
+import { ProjectFilesNotice } from "./ProjectFilesNotice";
+import { useProjectFiles } from "./useProjectFiles";
+import { useChatAuth } from "../../../app/auth/useChatAuth";
+import { rememberChosenModel, useStartingModel } from "../../customize/publicApi";
 import { ChatInput, type AiModelId, type EffortLevel } from "../../chat";
 import type { ChatAttachmentFile } from "../../../app/files/chatAttachments";
 import { ProjectProgressTimeline } from "./ProjectProgressTimeline";
@@ -23,7 +20,7 @@ export interface ProjectWorkspaceViewProps {
   onBackToProjects: () => void;
   onStartSession: (
     initialPrompt: string,
-    modelId?: AiModelId,
+    modelId: AiModelId,
     effort?: EffortLevel,
     attachments?: ChatAttachmentFile[]
   ) => void;
@@ -52,9 +49,10 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
   onOpenPlugins,
   onOpenBenchmarks,
 }) => {
-  const [selectedModelId, setSelectedModelId] = useState<AiModelId>(
-    "openrouter-nemotron-3.5-lightning-free"
-  );
+  const userId = useChatAuth().user?.uid ?? null;
+  const startingModel = useStartingModel() as AiModelId;
+  const [chosenModel, setChosenModel] = useState<AiModelId | null>(null);
+  const selectedModelId = chosenModel ?? startingModel;
   const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
   const [isInstructionsModalOpen, setIsInstructionsModalOpen] = useState(false);
   const [isSessionSearchOpen, setIsSessionSearchOpen] = useState(false);
@@ -62,7 +60,13 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
   const [instructionsText, setInstructionsText] = useState(project.customInstructions || "");
   const [projectName, setProjectName] = useState(project.name);
   const [projectDescription, setProjectDescription] = useState(project.description || "");
-  const [fileError, setFileError] = useState("");
+  const { addFiles, notice } = useProjectFiles(project.files ?? [], (files) =>
+    onUpdateProject({
+      ...project,
+      files: [...(project.files ?? []), ...files],
+      updatedAt: Date.now(),
+    })
+  );
   const [isDraggingFiles, setIsDraggingFiles] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const headerMenuRef = useRef<HTMLDivElement>(null);
@@ -78,7 +82,8 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
         } else if (isSessionSearchOpen) {
           setIsSessionSearchOpen(false);
           setSessionSearch("");
-        }
+        } else return;
+        e.preventDefault();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -105,14 +110,9 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
       .sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
   }, [project.sessions, sessionSearch]);
 
-  const estimatedTokens = estimateProjectTokens(project.customInstructions, project.files);
-  const capacityPercentage = Math.min(
-    100,
-    Math.round((estimatedTokens / MAX_PROJECT_TOKENS) * 100)
-  );
-
   const handleModelChange = (model: AiModelId) => {
-    setSelectedModelId(model);
+    setChosenModel(model);
+    rememberChosenModel(model, userId);
   };
 
   const handleSaveInstructions = () => {
@@ -127,19 +127,8 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
     setIsInstructionsModalOpen(false);
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-    const result = await readChatAttachments(Array.from(files), project.files || []);
-    setFileError(result.errors.join(" "));
-    const newFiles = result.files;
-
-    onUpdateProject({
-      ...project,
-      files: [...(project.files || []), ...newFiles],
-      updatedAt: Date.now(),
-    });
-
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void addFiles(Array.from(e.target.files ?? []));
     e.target.value = "";
   };
 
@@ -155,21 +144,11 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
     setIsDraggingFiles(false);
   };
 
-  const handleDropFiles = async (e: React.DragEvent) => {
+  const handleDropFiles = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDraggingFiles(false);
-    const files = e.dataTransfer.files;
-    if (!files || files.length === 0) return;
-    const result = await readChatAttachments(Array.from(files), project.files || []);
-    setFileError(result.errors.join(" "));
-    const newFiles = result.files;
-
-    onUpdateProject({
-      ...project,
-      files: [...(project.files || []), ...newFiles],
-      updatedAt: Date.now(),
-    });
+    void addFiles(Array.from(e.dataTransfer.files));
   };
 
   const handleRemoveFile = (fileId: string) => {
@@ -213,7 +192,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
     <div className="flex-1 w-full h-full bg-white flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
       {/* Compact project breadcrumb bar */}
       <header className="w-full shrink-0 bg-white border-b border-neutral-200/60">
-        <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-start gap-3">
+        <div className="w-full pl-15 pr-4 sm:pr-6 md:pl-9 h-14 flex items-center justify-start gap-3">
           {/* Left: Breadcrumbs */}
           <div className="flex items-center gap-2 text-[14px]">
             <button
@@ -442,30 +421,6 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
               </p>
             </div>
 
-            {/* Context Token Indicator (Claude Projects standard) */}
-            <div className="p-3.5 rounded-2xl bg-white border border-neutral-200/60 shadow-2xs">
-              <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-neutral-800">Project knowledge capacity</span>
-                <span className="text-neutral-500 tabular-nums">{capacityPercentage}% used</span>
-              </div>
-              <div className="h-1.5 w-full bg-neutral-100 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-300 ${
-                    capacityPercentage > 95
-                      ? "bg-rose-500"
-                      : capacityPercentage > 80
-                        ? "bg-amber-500"
-                        : "bg-neutral-900"
-                  }`}
-                  style={{ width: `${Math.max(capacityPercentage, estimatedTokens > 0 ? 3 : 0)}%` }}
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
-                <span className="tabular-nums">{formatTokens(estimatedTokens)} tokens used</span>
-                <span className="tabular-nums">200k max</span>
-              </div>
-            </div>
-
             {/* Instructions Section */}
             <div className="flex flex-col gap-2 border-t border-neutral-200/60 pt-4">
               <div className="flex items-center justify-between">
@@ -584,11 +539,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
                   </span>
                 </button>
               )}
-              {fileError && (
-                <p role="alert" className="text-xs text-rose-700">
-                  {fileError}
-                </p>
-              )}
+              <ProjectFilesNotice notice={notice} />
             </div>
 
             {/* Private Tag */}

@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 interface LabelAuditResult {
   svgWidth: number;
@@ -80,15 +80,16 @@ async function auditRenderedSvg(container: Locator): Promise<LabelAuditResult> {
     };
 
     const resolveBackgroundForText = (textEl: Element): [number, number, number] => {
-      // Check containing SVG group shape (node rect/polygon/path/circle or edgeLabel rect)
+      // The group's shape in the SVG (node rect/polygon/path/circle or edgeLabel rect), otherwise
+      // the nearest background behind the diagram.
       let cursor: Element | null = textEl.parentElement;
-      while (cursor && cursor !== svgEl) {
+      while (cursor) {
         const textRect = textEl.getBoundingClientRect();
         const centerX = textRect.left + textRect.width / 2;
         const centerY = textRect.top + textRect.height / 2;
         const shapes = Array.from(
           cursor.querySelectorAll(
-            ":scope > rect, :scope > polygon, :scope > circle, :scope > ellipse, :scope > path.basic"
+            ":scope > rect, :scope > polygon, :scope > circle, :scope > ellipse, :scope > path.basic, :scope > .label-container > path"
           )
         );
         const shape = shapes.find((candidate) => {
@@ -113,7 +114,6 @@ async function auditRenderedSvg(container: Locator): Promise<LabelAuditResult> {
         }
         cursor = cursor.parentElement;
       }
-      // Fall back to white chat/artifact canvas
       return [255, 255, 255];
     };
 
@@ -138,7 +138,9 @@ async function auditRenderedSvg(container: Locator): Promise<LabelAuditResult> {
       }
       visibleTexts.push(content);
 
-      const fgRaw = parseRgb(style.fill) ?? parseRgb(style.color) ?? [15, 23, 42, 1];
+      // The line inside a label can have a colour of its own.
+      const ink = window.getComputedStyle(textEl.querySelector("tspan:not(:has(*))") ?? textEl);
+      const fgRaw = parseRgb(ink.fill) ?? parseRgb(ink.color) ?? [15, 23, 42, 1];
       const bgRgb = resolveBackgroundForText(textEl);
       const ratio = contrastRatio([fgRaw[0], fgRaw[1], fgRaw[2]], bgRgb);
       if (ratio < minContrast) minContrast = ratio;
@@ -162,13 +164,33 @@ async function auditRenderedSvg(container: Locator): Promise<LabelAuditResult> {
   });
 }
 
+async function openPreview(page: Page, themeId: string) {
+  await page.addInitScript((id) => localStorage.setItem("sara_color_theme_v1", id), themeId);
+  await page.goto("/visual-pipeline-preview.html");
+  await expect(page.locator("html")).toHaveAttribute("data-color-theme", themeId);
+  const renderedDiagrams = page.locator(".diagram-render-reveal svg");
+  await expect(renderedDiagrams).toHaveCount(7);
+  await expect(renderedDiagrams.first()).toBeVisible();
+}
+
+test("every diagram label stays readable in a dark theme", async ({ page }) => {
+  await openPreview(page, "dark-modern");
+  for (const testId of [
+    "case-compact-flowchart",
+    "case-sequence-diagram",
+    "case-state-diagram",
+    "case-class-diagram",
+    "case-composite-chart",
+    "case-persisted-artifact",
+  ]) {
+    const audit = await auditRenderedSvg(page.getByTestId(testId));
+    expect(audit.visibleTexts.length, testId).toBeGreaterThan(1);
+    expect(audit.failingLabels, testId).toEqual([]);
+  }
+});
+
 test.describe("Sara Visual Pipeline E2E (Chromium + WebKit)", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/visual-pipeline-preview.html");
-    const renderedDiagrams = page.locator(".diagram-render-reveal svg");
-    await expect(renderedDiagrams).toHaveCount(7);
-    await expect(renderedDiagrams.first()).toBeVisible();
-  });
+  test.beforeEach(({ page }) => openPreview(page, "total-default"));
 
   test("renders flowchart with visible labels, non-zero bounding box, and >= 4.5:1 contrast", async ({
     page,

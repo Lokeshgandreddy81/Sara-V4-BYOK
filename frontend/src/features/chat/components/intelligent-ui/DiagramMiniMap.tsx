@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { pageZoom } from "../../../../app/theme/pageZoom";
 
 interface DiagramMiniMapProps {
   viewportRef: React.RefObject<HTMLDivElement | null>;
@@ -112,10 +113,11 @@ export const DiagramMiniMap: React.FC<DiagramMiniMapProps> = ({
         }
         try {
           const viewportRect = viewport.getBoundingClientRect();
-          const left = viewportRect.left + viewport.clientLeft;
-          const top = viewportRect.top + viewport.clientTop;
-          const right = left + viewport.clientWidth;
-          const bottom = top + viewport.clientHeight;
+          const onScreen = pageZoom();
+          const left = viewportRect.left + viewport.clientLeft * onScreen;
+          const top = viewportRect.top + viewport.clientTop * onScreen;
+          const right = left + viewport.clientWidth * onScreen;
+          const bottom = top + viewport.clientHeight * onScreen;
           const inverse = matrix.inverse();
           const corners = [
             new DOMPoint(left, top),

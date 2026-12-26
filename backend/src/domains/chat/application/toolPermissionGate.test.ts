@@ -22,7 +22,16 @@ import {
   computeToolCallSignature,
   createDoomLoopGuard,
 } from "./doomLoopGuard.js";
-import type { ChatPermissionRequest } from "@charan-interiors/contracts";
+import {
+  FLASHCARDS_TOOL_NAMES,
+  TEACHING_PRACTICE_TOOL_NAMES,
+  type ChatPermissionRequest,
+} from "@charan-interiors/contracts";
+import { CODING_CHALLENGE_TOOL_NAMES } from "./codingChallengesTools.js";
+import { SUGGEST_CONNECTOR_TOOL } from "./connectorSuggestion.js";
+import { DEBUG_LAB_TOOL_NAMES } from "./debugLabTools.js";
+import { SQL_LAB_TOOL_NAMES } from "./sqlLabTools.js";
+import { TEACHBACK_TOOL_NAMES } from "./teachbackTools.js";
 
 test("matchWildcard supports prefix, suffix, globstar, trailing space args, and separator normalization", () => {
   assert.equal(matchWildcard("src/app.ts", "*"), true);
@@ -120,6 +129,9 @@ test("classifyToolAction maps read-only, write, bash, MCP/network, and project/c
     ["read_file", { path: "src/index.ts" }, "src/index.ts"],
     ["list_files", { path: "src" }, "src"],
     ["search_files", { query: "router", path: "backend" }, "backend"],
+    ["list_documents", {}, "attached_documents"],
+    ["search_documents", { query: "deposit", document: "Lease.pdf" }, "Lease.pdf"],
+    ["read_document_pages", { document: "Lease.pdf", startPage: 3 }, "Lease.pdf"],
     ["Glob", { pattern: "**/*.ts" }, "**/*.ts"],
     ["grep", { pattern: "TODO", path: "src" }, "src"],
     ["Skill", { skill: "design-critique" }, "design-critique"],
@@ -185,6 +197,38 @@ test("classifyToolAction maps read-only, write, bash, MCP/network, and project/c
   const projectRead = classifyToolAction("project_health", { projectId: "proj-42" });
   assert.equal(projectRead.action, "read_only");
   assert.equal(projectRead.sandboxScope, "read_only");
+});
+
+test("studying with Sara never asks for permission", async () => {
+  const coordinator = createRunPermissionCoordinator({ runId: "run-study", ownerId: "user-1" });
+  try {
+    for (const tool of [
+      ...TEACHING_PRACTICE_TOOL_NAMES,
+      ...FLASHCARDS_TOOL_NAMES,
+      ...TEACHBACK_TOOL_NAMES,
+      ...CODING_CHALLENGE_TOOL_NAMES,
+      ...DEBUG_LAB_TOOL_NAMES,
+      ...SQL_LAB_TOOL_NAMES,
+      SUGGEST_CONNECTOR_TOOL,
+      "publish_artifact",
+    ]) {
+      assert.deepEqual(await coordinator.evaluateToolCall(tool, {}), { decision: "allow" }, tool);
+    }
+  } finally {
+    coordinator.dispose();
+  }
+});
+
+test("grading asks first where it may start programs on the server", (t) => {
+  const before = process.env["SARA_CODING_PROCESS_RUNNER"];
+  t.after(() => {
+    if (before === undefined) delete process.env["SARA_CODING_PROCESS_RUNNER"];
+    else process.env["SARA_CODING_PROCESS_RUNNER"] = before;
+  });
+  process.env["SARA_CODING_PROCESS_RUNNER"] = "enabled";
+  assert.equal(classifyToolAction("grade_coding_submission").action, "sandbox_exec");
+  assert.equal(classifyToolAction("grade_debug_patch").action, "sandbox_exec");
+  assert.equal(classifyToolAction("quiz").action, "orchestration_control");
 });
 
 test("classifyToolAction treats run_workflow as code execution (sandbox_exec)", () => {

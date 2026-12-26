@@ -304,6 +304,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
         } else {
           onClose();
         }
+        e.preventDefault();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -1459,7 +1460,7 @@ export const ScheduledTasksView: React.FC<ScheduledTasksViewProps> = ({
         className={`${!selectedTaskId && !mobileShowTemplates ? "hidden md:flex" : "flex"} flex-1 min-w-0 h-full flex-col bg-white relative overflow-y-auto cool-scrollbar`}
       >
         {/* Top Header Bar */}
-        <div className="w-full h-13 pl-14 pr-4 sm:pl-[104px] sm:pr-5 md:px-5 lg:px-8 flex items-center justify-between border-b border-neutral-100 shrink-0 bg-white">
+        <div className="w-full h-13 pl-15 pr-4 sm:pl-[104px] sm:pr-5 md:px-5 lg:px-8 flex items-center justify-between border-b border-neutral-100 shrink-0 bg-white">
           {selectedTask ? (
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               <button

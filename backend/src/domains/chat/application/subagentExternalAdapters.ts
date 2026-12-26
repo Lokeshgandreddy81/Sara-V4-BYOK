@@ -26,6 +26,8 @@ export interface McpToolBinding {
   close?: () => Promise<void>;
   /** The connector server and its own name for the tool, for activity traces. */
   origin?: { server: string; tool: string };
+  /** Not in the model's tool list, which has no room for it. The model finds it by searching. */
+  isUnlisted?: boolean;
 }
 
 export type McpFetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -55,20 +57,22 @@ export type McpRequestForm = (request: {
 const DISCOVERY_TIMEOUT_MS = 8_000;
 const TOOL_CALL_TIMEOUT_MS = 60_000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+/** How many tools Sara keeps in memory for a turn, per server and in all. */
+const MAX_TOOLS_PER_SERVER = 500;
+const MAX_TOTAL_TOOLS = 1_000;
 /**
- * Caps one server's tools. High enough for the big hosted servers (Gmail lists 25, GitHub and
- * Atlassian more), which a lower cap cut off silently.
+ * How many tools the model is shown on every step, and how long their schemas may be together.
+ * Servers that do not fit are searched instead (see connectorToolSearch.ts).
  */
-const MAX_TOOLS_PER_SERVER = 64;
-/** Caps the tools all of a user's servers add to one turn, so the tool list stays usable. */
-const MAX_TOTAL_TOOLS = 80;
+const MAX_LISTED_TOOLS = 80;
+const MAX_LISTED_SCHEMA_CHARS = 150_000;
 /**
  * A tool's description is how its server teaches the model to use it (Hugging Face's `hf_fs`
  * spends 3,700 characters on command syntax, Context7 1,900 on call order), so it is kept whole up
  * to this length.
  */
 const MAX_TOOL_DESCRIPTION_CHARS = 4_000;
-/** All of a turn's MCP tool descriptions together; past it, each long one is cut to a fair share. */
+/** All listed descriptions together; past it, each long one is cut to a fair share. */
 const MAX_TOTAL_DESCRIPTION_CHARS = 48_000;
 /** No description is cut below this when sharing the budget. */
 const MIN_TOOL_DESCRIPTION_CHARS = 500;
@@ -663,11 +667,18 @@ async function listMcpTools(
   const tools: unknown[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 10 && tools.length < MAX_TOOLS_PER_SERVER; page += 1) {
-    const listed = await client.request(
-      "tools/list",
-      { ...(cursor ? { cursor } : {}), ...(meta ? { _meta: meta } : {}) },
-      signal
-    );
+    let listed: Record<string, unknown>;
+    try {
+      listed = await client.request(
+        "tools/list",
+        { ...(cursor ? { cursor } : {}), ...(meta ? { _meta: meta } : {}) },
+        signal
+      );
+    } catch (error) {
+      // A slow or broken later page must not cost the tools that already arrived.
+      if (tools.length === 0) throw error;
+      break;
+    }
     if (Array.isArray(listed["tools"])) tools.push(...(listed["tools"] as unknown[]));
     const next = listed["nextCursor"];
     cursor = typeof next === "string" && next ? next : undefined;
@@ -891,8 +902,24 @@ export async function discoverMcpToolBindings(
     const origin = origins.get(binding);
     if (origin) binding.definition.name = mcpToolName(origin.server, origin.tool, taken);
   }
-  fitDescriptionBudget(kept);
+  markUnlisted(perServer);
+  fitDescriptionBudget(kept.filter((binding) => !binding.isUnlisted));
   return kept;
+}
+
+/** Lists whole servers while they fit, in the user's order, and marks the tools of the others. */
+function markUnlisted(perServer: readonly McpToolBinding[][]): void {
+  let count = 0;
+  let chars = 0;
+  for (const bindings of perServer) {
+    const size = JSON.stringify(bindings.map(({ definition }) => definition.input_schema)).length;
+    if (count + bindings.length > MAX_LISTED_TOOLS || chars + size > MAX_LISTED_SCHEMA_CHARS) {
+      for (const binding of bindings) binding.isUnlisted = true;
+      continue;
+    }
+    count += bindings.length;
+    chars += size;
+  }
 }
 
 /**

@@ -22,6 +22,8 @@ test("Plan mode allows only read-only tools at the execution boundary", () => {
     "load_ui_schema",
     "lookup_roadmap_node",
     "lookup_benchmark_data",
+    "web_search",
+    "web_fetch",
   ])
     assert.equal(isPlanModeToolAllowed(toolName), true, `${toolName} should remain available`);
 

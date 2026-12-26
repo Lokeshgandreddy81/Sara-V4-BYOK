@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRoadmapEmbedded } from "./RoadmapIdContext";
 import { RoadmapTopicInspector, type RoadmapTopicInspectorProps } from "./RoadmapTopicInspector";
+import { pagePoint, pageRect } from "../../../app/theme/pageZoom";
 
 const DEFAULT_WIDTH = 440;
 const MIN_WIDTH = 340;
@@ -54,9 +55,8 @@ export const RoadmapSplitLayout: React.FC<RoadmapSplitLayoutProps> = ({
   useEffect(() => {
     const onPointerMove = (event: PointerEvent) => {
       if (!draggingRef.current || !containerRef.current) return;
-      const bounds = containerRef.current.getBoundingClientRect();
-      const nextWidth = bounds.right - event.clientX;
-      setInspectorWidth(clampWidth(nextWidth));
+      const { right } = pageRect(containerRef.current);
+      setInspectorWidth(clampWidth(right - pagePoint(event).x));
     };
 
     const onPointerUp = () => {

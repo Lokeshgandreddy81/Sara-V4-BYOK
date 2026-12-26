@@ -111,3 +111,32 @@ test("PromptCachePlanner converts string penultimate message to text block with 
   ]);
   assert.equal(result.messages[2]?.content, "Follow-up question");
 });
+
+test("the files of a chat are cached on their own, whatever the questions around them", () => {
+  const files = `<files>\n\n${"Text of the file. ".repeat(100)}\n\n</files>`;
+  const plan = (messages: Array<{ role: "user" | "assistant"; content: string }>) =>
+    planAnthropicCacheBreakpoints({
+      system: "S".repeat(1400),
+      tools: [{ name: "search", description: "T".repeat(1200), input_schema: {} }],
+      messages,
+    });
+  const cached = { type: "text", text: files, cache_control: ANTHROPIC_EPHEMERAL_CACHE_CONTROL };
+
+  const first = plan([
+    { role: "user", content: `${files}\n\n<passages>For this one.</passages>\n\nWhy?` },
+  ]);
+  assert.equal(first.breakpointsPlaced, 3);
+  assert.deepEqual(first.messages[0]?.content, [
+    cached,
+    { type: "text", text: "<passages>For this one.</passages>\n\nWhy?" },
+  ]);
+
+  const history = Array.from({ length: 4 }, () => [
+    { role: "assistant" as const, content: "Because." },
+    { role: "user" as const, content: "And then?" },
+  ]).flat();
+  const later = plan([{ role: "user", content: `${files}\n\nWhy?` }, ...history]);
+  assert.equal(later.breakpointsPlaced, MAX_ANTHROPIC_CACHE_BREAKPOINTS);
+  assert.deepEqual(later.messages[0]?.content, [cached, { type: "text", text: "Why?" }]);
+  assert.equal(JSON.stringify(later).match(/cache_control/g)?.length, 4);
+});

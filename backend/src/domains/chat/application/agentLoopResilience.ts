@@ -1,10 +1,17 @@
 import {
   classifyProviderFailure,
+  MAX_RETRY_AFTER_MS,
+  ProviderHttpError,
   type ProviderFailureCategory,
 } from "../providers/providerErrors.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
-import type { SwarmToolTurnMessage, SwarmToolTurnUsage } from "./swarmToolTurnAdapter.js";
-import { pruneStaleToolResults } from "./toolOutputSpill.js";
+import {
+  readImageBlock,
+  type SwarmToolTurnDefinition,
+  type SwarmToolTurnMessage,
+  type SwarmToolTurnUsage,
+} from "./swarmToolTurnAdapter.js";
+import { pruneStaleToolResults, type PruneStaleToolResultsOptions } from "./toolOutputSpill.js";
 
 const DEFAULT_MAX_TRANSIENT_RETRIES = 2;
 const DEFAULT_BASE_DELAY_MS = 400;
@@ -195,7 +202,13 @@ export async function runTurnWithResilience<T>(params: RunTurnWithResiliencePara
         !(params.hasEmittedOutput?.() ?? false) &&
         isTransientProviderError(error)
       ) {
-        const delayMs = computeRetryBackoffMs(transientRetries, baseDelayMs, maxDelayMs);
+        const retryAfterMs = error instanceof ProviderHttpError ? (error.retryAfterMs ?? 0) : 0;
+        // The provider will not be ready while the user watches; tell them now.
+        if (retryAfterMs > MAX_RETRY_AFTER_MS) throw error;
+        const delayMs = Math.max(
+          retryAfterMs,
+          computeRetryBackoffMs(transientRetries, baseDelayMs, maxDelayMs)
+        );
         transientRetries += 1;
         await sleepFn(delayMs, params.signal);
         continue;
@@ -250,9 +263,9 @@ export function accumulateToolTurnUsage(
 }
 
 /** Applies stale `tool_result` pruning and returns normalized `SwarmToolTurnMessage` history. */
-export function applyHistoryToolPruning(
+function applyHistoryToolPruning(
   history: SwarmToolTurnMessage[],
-  options?: { keepRecentTurns?: number | undefined; minPruneChars?: number | undefined }
+  options?: PruneStaleToolResultsOptions
 ): { history: SwarmToolTurnMessage[]; changed: boolean } {
   const pruned = pruneStaleToolResults(history, options);
   if (pruned.prunedCount === 0) {
@@ -265,6 +278,71 @@ export function applyHistoryToolPruning(
     })),
     changed: true,
   };
+}
+
+/** Bytes, not characters, so scripts that take more tokens per character count for more. */
+const BYTES_PER_TOKEN = 4;
+const TOKENS_PER_IMAGE = 1_600;
+const CONTEXT_WINDOW_SHARE = 0.6;
+/** Google charges more per token for requests over 200,000 tokens, and OpenAI over 272,000. */
+const MAX_CONTEXT_BUDGET_TOKENS = 180_000;
+const UNKNOWN_WINDOW_BUDGET_TOKENS = 100_000;
+const CLEAR_DOWN_TO_SHARE = 0.5;
+const TURNS_NEVER_CLEARED = 3;
+
+/** A specialist's run is short and shares one token cap with its team, so it holds less. */
+export const SPECIALIST_CONTEXT_BUDGET_TOKENS = 40_000;
+
+/** How many tokens a run may send before its oldest tool results are cleared. */
+export function contextBudgetForWindow(contextWindowTokens: number | undefined): number {
+  if (!contextWindowTokens) return UNKNOWN_WINDOW_BUDGET_TOKENS;
+  return Math.min(
+    MAX_CONTEXT_BUDGET_TOKENS,
+    Math.floor(contextWindowTokens * CONTEXT_WINDOW_SHARE)
+  );
+}
+
+function estimateTokens(value: unknown): number {
+  const text = typeof value === "string" ? value : JSON.stringify(value);
+  return Math.ceil(Buffer.byteLength(text, "utf8") / BYTES_PER_TOKEN);
+}
+
+/** A rough size of the next request. It only decides when to clear, so it need not be exact. */
+export function estimateRequestTokens(request: {
+  history: readonly SwarmToolTurnMessage[];
+  systemPrompt: string;
+  tools: readonly SwarmToolTurnDefinition[];
+}): number {
+  let tokens = estimateTokens(request.systemPrompt) + estimateTokens(request.tools);
+  for (const { content } of request.history) {
+    if (typeof content === "string") {
+      tokens += estimateTokens(content);
+      continue;
+    }
+    for (const block of content) {
+      tokens += readImageBlock(block) ? TOKENS_PER_IMAGE : estimateTokens(block);
+    }
+  }
+  return tokens;
+}
+
+/**
+ * Keeps every tool result until the request outgrows `budgetTokens`, then clears the oldest in
+ * one batch. Clearing changes text the provider has cached, and each change makes it read the
+ * rest of the request again at full price, so it is done rarely and frees plenty of room.
+ */
+export function clearOldToolResults(params: {
+  history: SwarmToolTurnMessage[];
+  systemPrompt: string;
+  tools: readonly SwarmToolTurnDefinition[];
+  budgetTokens: number;
+}): { history: SwarmToolTurnMessage[]; changed: boolean } {
+  const usedTokens = estimateRequestTokens(params);
+  if (usedTokens <= params.budgetTokens) return { history: params.history, changed: false };
+  return applyHistoryToolPruning(params.history, {
+    keepRecentTurns: TURNS_NEVER_CLEARED,
+    charsToFree: (usedTokens - params.budgetTokens * CLEAR_DOWN_TO_SHARE) * BYTES_PER_TOKEN,
+  });
 }
 
 /**

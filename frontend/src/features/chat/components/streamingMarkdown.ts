@@ -1,92 +1,119 @@
-type InlineMarker = "**" | "~~" | "*" | "`";
+const MARKERS = ["***", "**", "*", "_", "~~"] as const;
+type EmphasisMarker = (typeof MARKERS)[number];
 
-function isEscaped(value: string, index: number): boolean {
-  let slashCount = 0;
-  for (let cursor = index - 1; cursor >= 0 && value[cursor] === "\\"; cursor -= 1) {
-    slashCount += 1;
-  }
-  return slashCount % 2 === 1;
+interface OpenMarker {
+  marker: EmphasisMarker;
+  index: number;
 }
 
-function canOpen(value: string, index: number, marker: InlineMarker): boolean {
+const WORD = /[\p{L}\p{N}]/u;
+
+/**
+ * A line that is only the start of something: a heading, list item, quote, table, rule or emphasis
+ * whose text has not arrived yet.
+ */
+const BARE_MARKER =
+  /^\s*(?:#{1,6}|-+|[+>|]|\d{1,2}[.)]?|[*_]+|`{1,2}|~{1,2}|\${1,2}|[-+*]\s+\[[ xX]?\]?)\s*$/;
+
+/** Drops a last line of which only the marker has arrived. The first line opens the block. */
+export function withoutBareMarker(lines: string[]): string[] {
+  const isLiteral = /^\s*(?:`{3}|~{3}|\$\$|\\\[)/.test(lines[0] ?? "");
+  return !isLiteral && BARE_MARKER.test(lines.at(-1) ?? "") ? lines.slice(0, -1) : lines;
+}
+
+function canOpen(value: string, index: number, marker: EmphasisMarker): boolean {
   const next = value[index + marker.length];
   if (!next || /\s/.test(next)) return false;
-  if (
-    marker === "*" &&
-    /[\p{L}\p{N}]/u.test(value[index - 1] ?? "") &&
-    /[\p{L}\p{N}]/u.test(next)
-  ) {
-    return false;
-  }
   const previous = value[index - 1];
-  return marker === "**" || !previous || /[\s([{<"'“‘—–-]/.test(previous);
+  if (marker === "**") return true;
+  // Inside a word or a product, as in snake_case and 2*3.
+  return !previous || !WORD.test(previous);
 }
 
-function canClose(value: string, index: number, marker: InlineMarker): boolean {
+function canClose(value: string, index: number, marker: EmphasisMarker): boolean {
   const previous = value[index - 1];
   if (!previous || /\s/.test(previous)) return false;
   const next = value[index + marker.length];
-  return !next || /[\s.,!?;:)}\]}>"'”’—–-]/.test(next);
+  return !next || marker === "**" || !WORD.test(next);
 }
 
-export function completeStreamingInlineMarkdown(value: string): string {
-  const openMarkers: Array<{ marker: InlineMarker; index: number }> = [];
-  let inCode = false;
+/**
+ * Shows an unfinished link as its label, without the brackets and the address being written. A
+ * number could also be a citation like [1], so it waits until that is clear.
+ */
+function withoutUnfinishedLink(value: string): string {
+  const unfinished =
+    /(?<![\\\p{L}\p{N}\])])!?\[((?:[^[\]]|\[[^[\]]*\])*)(?:\](?:\((?:[^()]|\([^()]*\))*(?:\([^()]*)?)?)?$/u;
+  return value.replace(unfinished, (_link, label: string) => (/^\^?\d*$/.test(label) ? "" : label));
+}
+
+/** Closes a code span that is still being written. */
+function closeCode(value: string): { value: string; wasOpen: boolean } {
+  const ticks = [...value.matchAll(/(?<!\\)`+/g)];
+  for (let index = 0; index < ticks.length; index += 1) {
+    const opening = ticks[index]!;
+    const length = opening[0].length;
+    const closing = ticks.findIndex((run, next) => next > index && run[0].length === length);
+    if (closing >= 0) {
+      index = closing;
+      continue;
+    }
+    const code = value.slice(opening.index + length).replace(/`+$/, "");
+    return code.trim()
+      ? {
+          value: `${value.slice(0, opening.index)}${opening[0]}${code}${opening[0]}`,
+          wasOpen: true,
+        }
+      : { value: value.slice(0, opening.index), wasOpen: false };
+  }
+  return { value, wasOpen: false };
+}
+
+/** Code, links and escaped marks, in which `*`, `_` and `~` mean nothing. */
+const LITERAL =
+  /^(?:\\.|(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|https?:\/\/\S+|\]\((?:[^()]|\([^()]*\))*\))/;
+
+/**
+ * Makes the last line of an arriving answer read as it will once it is complete: open emphasis and
+ * code are closed, and a marker that has only partly arrived is left out.
+ */
+export function completeStreamingInlineMarkdown(source: string): string {
+  const code = closeCode(source);
+  let value = code.wasOpen
+    ? code.value
+    : withoutUnfinishedLink(code.value).replace(/(^|\s)\$$|\\$/, "$1");
+  const open: OpenMarker[] = [];
+
   let index = 0;
-
   while (index < value.length) {
-    if (!inCode && value[index] === "\\") {
-      index += 2;
+    const rest = value.slice(index);
+    const literal = LITERAL.exec(rest)?.[0];
+    const run = literal ? undefined : /^(?:\*+|~+|_+)/.exec(rest)?.[0];
+    if (!run) {
+      index += literal?.length ?? 1;
       continue;
     }
-
-    if (value[index] === "]" && value[index + 1] === "(") {
-      const destinationEnd = value.indexOf(")", index + 2);
-      if (destinationEnd === -1) break;
-      index = destinationEnd + 1;
-      continue;
+    const marker = MARKERS.find((known) => known === run);
+    const opened = open.findIndex((item) => item.marker === marker);
+    if (marker && opened >= 0 && canClose(value, index, marker)) {
+      open.length = opened;
+    } else if (run.length === rest.length) {
+      // The start of an opening marker, or the first part of a closing one.
+      value = value.slice(0, index);
+      break;
+    } else if (marker && opened < 0 && canOpen(value, index, marker)) {
+      open.push({ marker, index });
     }
-
-    if (value[index] === "`" && value[index - 1] !== "`") {
-      if (value[index + 1] === "`") return value;
-      if (inCode) {
-        inCode = false;
-        if (openMarkers.at(-1)?.marker === "`") openMarkers.pop();
-        else return value;
-      } else {
-        inCode = true;
-        openMarkers.push({ marker: "`", index });
-      }
-      index += 1;
-      continue;
-    }
-    if (inCode) {
-      index += 1;
-      continue;
-    }
-
-    const markerRun = value.slice(index).match(/^(\*+|~+)/)?.[0] ?? "";
-    if ((markerRun.startsWith("*") && markerRun.length > 2) || markerRun === "~") return value;
-    const marker: InlineMarker | null =
-      markerRun === "**" ? "**" : markerRun === "*" ? "*" : markerRun === "~~" ? "~~" : null;
-    if (!marker || isEscaped(value, index)) {
-      index += 1;
-      continue;
-    }
-
-    const top = openMarkers.at(-1);
-    if (top?.marker === marker && canClose(value, index, marker)) {
-      openMarkers.pop();
-    } else if (openMarkers.some((open) => open.marker === marker)) {
-      return value;
-    } else if (canOpen(value, index, marker)) {
-      openMarkers.push({ marker, index });
-    }
-    index += markerRun.length;
+    index += run.length;
   }
 
-  if (openMarkers.length !== 1) return value;
-  const open = openMarkers[0]!;
-  if (!canClose(value, value.length, open.marker)) return value;
-  return value + open.marker;
+  const [outer, inner] = open;
+  if (!outer) return value;
+  // The only nesting the renderer reads is italics within bold; otherwise keep the inner marker.
+  if (inner && !(outer.marker === "**" && (inner.marker === "*" || inner.marker === "_"))) {
+    const withoutOuter =
+      value.slice(0, outer.index) + value.slice(outer.index + outer.marker.length);
+    return completeStreamingInlineMarkdown(withoutOuter);
+  }
+  return `${value.trimEnd()}${inner?.marker ?? ""}${outer.marker}`;
 }

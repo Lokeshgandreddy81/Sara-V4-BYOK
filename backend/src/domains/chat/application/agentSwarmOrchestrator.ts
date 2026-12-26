@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { ChatRunSteering } from "./activeRunSteering.js";
 import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import type {
@@ -56,15 +57,10 @@ import {
 import type { SwarmToolTurnAdapter } from "./swarmToolTurnAdapter.js";
 import type { SwarmToolCoalescer, SwarmToolDefinition } from "./swarmWorkspaceTools.js";
 import type { SwarmSessionExtraTool, SwarmToolSessionBudgetLimits } from "./swarmToolSession.js";
-import type { SpendCircuitBreaker } from "../../../platform/billing/spendCircuitBreaker.js";
-import type { DurableStepCheckpointStore } from "../../../platform/cron/durableStepRunner.js";
 import {
-  createSwarmDurableRunner,
-  SwarmSpendCapExceededError,
-  SwarmSpendGuard,
-  wrapSwarmAdapterWithSpendGuard,
-  wrapSwarmDepsWithSpendGuard,
-} from "./swarmProductionGuard.js";
+  DurableStepRunner,
+  type DurableStepCheckpointStore,
+} from "../../../platform/cron/durableStepRunner.js";
 
 const MAX_SPECIALIST_AGENTS = 12;
 const MIN_SPECIALIST_AGENTS = 2;
@@ -362,7 +358,7 @@ function formatPartialEvidenceSection(
       if (record.status !== "ok" || !record.excerpt) continue;
       const item = `- Slot ${slotIndex} [Evidence ID: ${record.id}] (${record.toolName}; ${record.sourceLabel}):\n${record.excerpt}`;
       const nextLength = lines.join("\n").length + 1 + item.length;
-      if (nextLength > MAX_PARTIAL_EVIDENCE_CHARS) return includedRecords ? lines.join("\n") : "";
+      if (nextLength > MAX_PARTIAL_EVIDENCE_CHARS) continue;
       lines.push(item);
       includedRecords += 1;
     }
@@ -381,7 +377,6 @@ export interface RunAgentSwarmParams {
   onDelta?: ((delta: string) => void) | undefined;
   userId?: string | undefined;
   runId?: string | undefined;
-  spendCircuitBreaker?: SpendCircuitBreaker | undefined;
   stepCheckpoints?: DurableStepCheckpointStore | undefined;
   deps?: SwarmLlmDeps | undefined;
   resolveSupervisionMode?: ((runId: string) => SupervisionMode) | undefined;
@@ -393,11 +388,12 @@ export interface RunAgentSwarmParams {
         workspaceTools: SwarmToolDefinition[];
         coalescer: SwarmToolCoalescer;
         workspaceToolsEnabled: boolean;
+        documentsReadable?: boolean;
         runAgentSession?: SwarmLlmDeps["runAgentSession"];
         extraSpecialistTools?: SwarmSessionExtraTool[];
         priorDigest?: ChatSwarmDigest;
         priorThreads?: PriorSwarmThreadSnapshot[];
-        consumeSteeringNotes?: () => string[];
+        steering?: ChatRunSteering | undefined;
         /** The user has connectors: specialists may be granted them, and the lead may call them. */
         connectorsAvailable?: boolean;
         connectorTools?: SwarmToolDefinition[];
@@ -863,15 +859,8 @@ async function runAgentSwarmOrchestrationInternal(
   telemetry: SwarmRunTelemetry,
   runStartedAt: number
 ): Promise<RunAgentSwarmResult> {
-  const rawDeps = params.deps ?? DEFAULT_SWARM_DEPS;
-  const spendGuard = params.userId
-    ? new SwarmSpendGuard({
-        userId: params.userId,
-        ...(params.spendCircuitBreaker ? { breaker: params.spendCircuitBreaker } : {}),
-      })
-    : null;
-  const deps = spendGuard ? wrapSwarmDepsWithSpendGuard(rawDeps, spendGuard) : rawDeps;
-  const stepRunner = createSwarmDurableRunner({
+  const deps = params.deps ?? DEFAULT_SWARM_DEPS;
+  const stepRunner = new DurableStepRunner({
     runId: swarmId,
     ...(params.stepCheckpoints ? { checkpoints: params.stepCheckpoints } : {}),
   });
@@ -883,23 +872,9 @@ async function runAgentSwarmOrchestrationInternal(
     telemetry.interleavedLeadToolCalls = 0;
     telemetry.tools.available = params.dynamicLead.workspaceToolsEnabled;
     if (!params.dynamicLead.workspaceToolsEnabled) telemetry.tools.workspaceFileCountBucket = "0";
-    const rawDynamicLeadSession = params.dynamicLead.runAgentSession;
-    const guardedDynamicLeadSession =
-      rawDynamicLeadSession && spendGuard
-        ? wrapSwarmDepsWithSpendGuard(
-            {
-              generateChat: rawDeps.generateChat,
-              generateChatStream: rawDeps.generateChatStream,
-              runAgentSession: rawDynamicLeadSession,
-            },
-            spendGuard
-          ).runAgentSession
-        : rawDynamicLeadSession;
-    const effectiveDynamicLeadSession = guardedDynamicLeadSession ?? deps.runAgentSession;
+    const runAgentSession = params.dynamicLead.runAgentSession ?? deps.runAgentSession;
     const result = await runDynamicLeadOrchestrator({
-      adapter: spendGuard
-        ? wrapSwarmAdapterWithSpendGuard(params.dynamicLead.adapter, spendGuard)
-        : params.dynamicLead.adapter,
+      adapter: params.dynamicLead.adapter,
       payload: params.payload,
       baseParams: params.baseParams,
       systemInstruction: params.systemInstruction,
@@ -911,6 +886,7 @@ async function runAgentSwarmOrchestrationInternal(
       budgetClock: params.budgetClock ?? new SwarmBudgetClock(),
       workspaceTools: params.dynamicLead.workspaceTools,
       workspaceToolsEnabled: params.dynamicLead.workspaceToolsEnabled,
+      documentsReadable: params.dynamicLead.documentsReadable,
       ...(params.dynamicLead.priorDigest ? { priorDigest: params.dynamicLead.priorDigest } : {}),
       ...(params.dynamicLead.priorThreads?.length
         ? { priorThreads: params.dynamicLead.priorThreads }
@@ -919,14 +895,12 @@ async function runAgentSwarmOrchestrationInternal(
       ...(params.dynamicLead.extraSpecialistTools?.length
         ? { extraSpecialistTools: params.dynamicLead.extraSpecialistTools }
         : {}),
-      ...(effectiveDynamicLeadSession ? { runAgentSession: effectiveDynamicLeadSession } : {}),
+      ...(runAgentSession ? { runAgentSession } : {}),
       generateChat: deps.generateChat,
       generateChatStream: deps.generateChatStream,
       ...(params.onProgress ? { onProgress: params.onProgress } : {}),
       ...(params.onDelta ? { onDelta: params.onDelta } : {}),
-      ...(params.dynamicLead.consumeSteeringNotes
-        ? { consumeSteeringNotes: params.dynamicLead.consumeSteeringNotes }
-        : {}),
+      steering: params.dynamicLead.steering,
       ...(params.dynamicLead.connectorsAvailable ? { connectorsAvailable: true } : {}),
       ...(params.dynamicLead.connectorTools?.length && params.dynamicLead.permissionCoordinator
         ? {
@@ -1086,7 +1060,6 @@ async function runAgentSwarmOrchestrationInternal(
   );
   const userCancelledAgents = new Set<string>();
   const settledSpecialistCalls = new Set<string>();
-  let spendCapError: SwarmSpendCapExceededError | null = null;
   const updateToolSummary = (agent: ChatSubagentNode, slotIndex: number) => {
     const records = evidenceLedger.forSlot(slotIndex);
     if (records.length === 0) {
@@ -1492,7 +1465,6 @@ async function runAgentSwarmOrchestrationInternal(
                 maxAttempts: 1,
               });
             } catch (firstErr) {
-              if (firstErr instanceof SwarmSpendCapExceededError) throw firstErr;
               const failureCategory = classifyProviderFailure(firstErr);
               const isTransient =
                 failureCategory === "rate_limit" ||
@@ -1595,12 +1567,6 @@ async function runAgentSwarmOrchestrationInternal(
               `Subagent [${agent.name}]: Completed Round 1 analysis in ${Math.max(1, Math.round(durationMs / 1000))}s.`
             );
           } catch (err) {
-            if (err instanceof SwarmSpendCapExceededError) {
-              spendCapError ??= err;
-              for (const [id, entry] of agentControllers) {
-                if (id !== agent.id) entry.controller.abort(err);
-              }
-            }
             const durationMs = Date.now() - startedAt;
             const releaseReason = releaseReasons.get(agent.id);
             const phaseTimedOut =
@@ -1734,7 +1700,6 @@ async function runAgentSwarmOrchestrationInternal(
     );
   }
 
-  if (spendCapError) throw spendCapError;
   throwIfAborted(params.baseParams.signal);
 
   const completedAgents = agents.filter((a) => a.status === "completed");
@@ -1847,7 +1812,6 @@ async function runAgentSwarmOrchestrationInternal(
         verificationAudit = parsedAudit;
       }
     } catch (auditErr) {
-      if (auditErr instanceof SwarmSpendCapExceededError) throw auditErr;
       if (params.baseParams.signal?.aborted) throwIfAborted(params.baseParams.signal);
       telemetry.verification.outcome = verificationLease.didPhaseTimeout() ? "timed_out" : "failed";
       recordCallUsage(telemetry, "verification", undefined);

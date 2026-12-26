@@ -22,6 +22,7 @@ import {
   parseMarkdownFence,
   type DiagramPreview,
 } from "../../chat/publicApi";
+import { pagePoint } from "../../../app/theme/pageZoom";
 
 interface ArtifactContentViewProps {
   category: "Code" | "Documents";
@@ -76,8 +77,7 @@ const ArtifactDiagramPreviewHost: React.FC<{ children: React.ReactNode }> = ({ c
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (zoom <= 1 || !viewportRef.current) return;
     panStateRef.current = {
-      x: event.clientX,
-      y: event.clientY,
+      ...pagePoint(event),
       scrollLeft: viewportRef.current.scrollLeft,
       scrollTop: viewportRef.current.scrollTop,
     };
@@ -86,8 +86,9 @@ const ArtifactDiagramPreviewHost: React.FC<{ children: React.ReactNode }> = ({ c
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const pan = panStateRef.current;
     if (!pan || !viewportRef.current) return;
-    viewportRef.current.scrollLeft = pan.scrollLeft - (event.clientX - pan.x);
-    viewportRef.current.scrollTop = pan.scrollTop - (event.clientY - pan.y);
+    const { x, y } = pagePoint(event);
+    viewportRef.current.scrollLeft = pan.scrollLeft - (x - pan.x);
+    viewportRef.current.scrollTop = pan.scrollTop - (y - pan.y);
   };
 
   const handlePointerEnd = () => {

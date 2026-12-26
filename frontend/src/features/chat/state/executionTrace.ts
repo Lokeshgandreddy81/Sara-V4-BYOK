@@ -1,6 +1,7 @@
 import type { ChatMessage } from "../components/chatTypes";
 import { formatCompactTokenCount } from "./contextCompaction";
 import { extractTurnDiffs, type TurnDiffItem } from "./turnDiffs";
+import { describeTool } from "../components/toolLabels";
 
 export interface ExecutionTraceTokenBreakdown {
   inputLabel: string;
@@ -106,8 +107,8 @@ export function deriveExecutionTraceView(message: ChatMessage): ExecutionTraceVi
   const headline = summaryParts.length > 0 ? summaryParts.join(" · ") : "Details";
 
   const toolSummaries = swarmToolEvents.slice(0, 6).map((event) => ({
-    name: event.toolName,
-    summary: event.summary,
+    name: describeTool({ ...event, kind: "tool", status: "completed" }).label,
+    summary: event.target ?? "",
     status: event.status,
     ...(typeof event.durationMs === "number"
       ? {

@@ -7,8 +7,11 @@ import {
   fromAssistantUiMessage,
   toAssistantUiMessage,
 } from "./components/assistantUiMessageAdapter.js";
+import { initializeColorTheme } from "../../app/theme/colorTheme.js";
 import "../../index.css";
 import "@xyflow/react/dist/style.css";
+
+initializeColorTheme();
 
 const payload: ComparisonTablePayload = {
   type: "comparison_table",

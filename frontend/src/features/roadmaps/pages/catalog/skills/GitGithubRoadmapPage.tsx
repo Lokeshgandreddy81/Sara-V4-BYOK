@@ -11,7 +11,7 @@ export type GitGithubRoadmapPageProps = Pick<SkillRoadmapPageProps, "onBack" | "
 export const GitGithubRoadmapPage: React.FC<GitGithubRoadmapPageProps> = (props) => (
   <SkillRoadmapPage
     {...props}
-    title={"Git &amp; GitHub Roadmap"}
+    title="Git & GitHub Roadmap"
     sections={GIT_GITHUB_SECTIONS}
     markers={GIT_GITHUB_MARKERS}
     relatedRoadmaps={GIT_GITHUB_RELATED_ROADMAPS}

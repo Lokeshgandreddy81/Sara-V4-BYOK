@@ -2,40 +2,28 @@ import React, { useState, useRef, useEffect } from "react";
 import type { ComparisonTablePayload } from "@charan-interiors/contracts";
 import { ChevronDown, Trash2, Files, FileText, X, Edit2, Check, Plus } from "lucide-react";
 import {
-  confirmUnredactedImages,
+  fetchAccountProviders,
   getKeyForModel,
-  getProviderChatRequestConfig,
-  UNREDACTED_IMAGES_DECLINED_MESSAGE,
+  rememberChosenModel,
+  useStartingModel,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import {
-  authenticatedChatFetch,
-  consumeChatStream,
-  formatChatRequestError,
-} from "../../../app/api/chatApi";
+import { filesToResend } from "../../../app/files/attachedFiles";
 import {
   ChatInput,
   ChatMessages,
+  UnansweredQuestion,
   type AiModelId,
   type ChatMessage,
   type EffortLevel,
 } from "../../chat";
-import {
-  chatAttachmentsForContext,
-  chatImageAttachments,
-  readChatAttachments,
-  type ChatAttachmentFile,
-} from "../../../app/files/chatAttachments";
-import {
-  MAX_PROJECT_TOKENS,
-  estimateProjectTokens,
-  formatTokens,
-  type ProjectItem,
-  type ProjectSession,
-  type ProjectSessionMessage,
-} from "./projectTypes";
+import type { ChatAttachmentFile } from "../../../app/files/chatAttachments";
+import { ProjectFilesNotice } from "./ProjectFilesNotice";
+import { askInProject, attachmentsForMessage, ProviderKeyMissingError } from "./projectQuestion";
+import type { ProjectItem, ProjectSession, ProjectSessionMessage } from "./projectTypes";
 import { toLocalCalendarDate } from "./projectTaskProjection";
 import { RecommendationTaskEditor } from "./RecommendationTaskEditor";
+import { useProjectFiles } from "./useProjectFiles";
 
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -76,6 +64,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   isInitialGenerating,
   onStopInitialGeneration,
 }) => {
+  const { user } = useChatAuth();
   const [isHeaderMenuOpen, setIsHeaderMenuOpen] = useState(false);
   const [isKnowledgeDrawerOpen, setIsKnowledgeDrawerOpen] = useState(false);
   const [isEditingDrawerInstructions, setIsEditingDrawerInstructions] = useState(false);
@@ -84,7 +73,13 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   );
   const [isRenamingSession, setIsRenamingSession] = useState(false);
   const [sessionTitleDraft, setSessionTitleDraft] = useState(session.title || "");
-  const [drawerFileError, setDrawerFileError] = useState("");
+  const { addFiles, notice: filesNotice } = useProjectFiles(project.files ?? [], (files) =>
+    onUpdateProject?.({
+      ...project,
+      files: [...(project.files ?? []), ...files],
+      updatedAt: Date.now(),
+    })
+  );
   const [recommendation, setRecommendation] = useState<NonNullable<
     ComparisonTablePayload["recommendation"]
   > | null>(null);
@@ -99,22 +94,9 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     setDrawerInstructionsDraft(project.customInstructions || "");
   }, [project.customInstructions]);
 
-  const handleDrawerFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0 || !onUpdateProject) return;
-    try {
-      const result = await readChatAttachments(Array.from(files), project.files || []);
-      setDrawerFileError(result.errors.join(" "));
-      onUpdateProject({
-        ...project,
-        files: [...(project.files || []), ...result.files],
-        updatedAt: Date.now(),
-      });
-    } catch (err) {
-      setDrawerFileError(err instanceof Error ? err.message : "Failed to read files.");
-    } finally {
-      e.target.value = "";
-    }
+  const handleDrawerFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void addFiles(Array.from(e.target.files ?? []));
+    e.target.value = "";
   };
 
   const handleDrawerRemoveFile = (fileId: string) => {
@@ -136,9 +118,9 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     setIsEditingDrawerInstructions(false);
   };
 
-  const [selectedModelId, setSelectedModelId] = useState<AiModelId>(
-    (session.modelId as AiModelId | undefined) || "openrouter-nemotron-3.5-lightning-free"
-  );
+  const startingModel = useStartingModel() as AiModelId;
+  const selectedModelId = (session.modelId as AiModelId | undefined) ?? startingModel;
+  const [modelWithoutKey, setModelWithoutKey] = useState<AiModelId | null>(null);
   const [isGeneratingLocal, setIsGeneratingLocal] = useState(false);
   const isGenerating = isGeneratingLocal || isInitialGenerating;
   const [thinkingElapsedSeconds, setThinkingElapsedSeconds] = useState(0);
@@ -147,20 +129,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   const thinkingStartedAtRef = useRef<number | null>(null);
   const headerMenuRef = useRef<HTMLDivElement>(null);
 
-  const estimatedTokens = estimateProjectTokens(project.customInstructions, project.files);
-  const capacityPercentage = Math.min(
-    100,
-    Math.round((estimatedTokens / MAX_PROJECT_TOKENS) * 100)
-  );
-
-  const { user } = useChatAuth();
   const currentMessages: ChatMessage[] = session.messages;
-
-  useEffect(() => {
-    setSelectedModelId(
-      (session.modelId as AiModelId | undefined) || "openrouter-nemotron-3.5-lightning-free"
-    );
-  }, [session.id, session.modelId]);
 
   useEffect(() => {
     if (isInitialGenerating && thinkingStartedAtRef.current === null) {
@@ -197,16 +166,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
       role: "user",
       content: trimmed || "Please review the attached file(s).",
       timestamp: new Date().toISOString(),
-      ...(attachments.length > 0
-        ? {
-            attachments: attachments.map(({ id, name, size, type }) => ({
-              id,
-              name,
-              size,
-              type,
-            })),
-          }
-        : {}),
+      ...attachmentsForMessage(attachments),
     };
 
     const newMessages = [...priorMessages, userMsg];
@@ -214,7 +174,6 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     thinkingStartedAtRef.current = startMs;
     setThinkingElapsedSeconds(1);
     setIsGeneratingLocal(true);
-    setSelectedModelId(model);
 
     onUpdateSession({
       ...session,
@@ -228,107 +187,33 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     const controller = new AbortController();
     activeRequestRef.current = controller;
     userStoppedRequestRef.current = false;
-    const requestTimeoutId = window.setTimeout(() => controller.abort(), 90_000);
     try {
-      const providerConfig = getProviderChatRequestConfig(model, user?.uid ?? null);
-      const imageAttachments = chatImageAttachments([...attachments, ...(project.files || [])]);
-      const headers = new Headers(providerConfig.headers);
-      if (!confirmUnredactedImages(headers, imageAttachments)) {
-        throw new Error(UNREDACTED_IMAGES_DECLINED_MESSAGE);
-      }
-      const requestBody = JSON.stringify({
-        messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
-        ...(imageAttachments.length > 0 ? { images: imageAttachments } : {}),
+      await askInProject({
+        project,
+        messages: newMessages,
+        attachments,
         model,
-        ...providerConfig.customModelFields,
         effort,
-        context: {
-          docTitle: project.name,
-          projectInstructions: project.customInstructions,
-          projectFiles: [
-            ...chatAttachmentsForContext(project.files),
-            ...chatAttachmentsForContext(attachments),
-          ],
-        },
-      });
-      const requestInit = {
-        method: "POST",
-        headers,
-        body: requestBody,
-        signal: controller.signal,
-      };
-      const response = await (user
-        ? authenticatedChatFetch("/api/chat/stream", requestInit, user.uid)
-        : fetch("/api/chat/stream", requestInit));
-
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        if (
-          response.status === 401 &&
-          typeof errData.error === "string" &&
-          errData.error.startsWith("MISSING_API_KEY:")
-        ) {
-          const missingKeyMsg: ProjectSessionMessage = {
-            id: assistantId,
-            role: "assistant",
-            content: `**${providerConfig.providerName} key unavailable**\n\nRetry the question or check the provider connection in Customize → Providers to use **${providerConfig.modelName}**.`,
-            timestamp: new Date().toISOString(),
-            actionChips: ["Check provider connection"],
-            ...(attachments.length === 0 && trimmed
-              ? { retryPayload: { prompt: trimmed, model, effort, attachments: [] } }
-              : {}),
-          };
+        userId: user?.uid ?? null,
+        controller,
+        onText: (text) => {
+          replyContent = text;
           onUpdateSession({
             ...session,
-            modelId: model,
-            messages: [...newMessages, missingKeyMsg],
+            messages: [
+              ...newMessages,
+              {
+                id: assistantId,
+                role: "assistant",
+                content: text,
+                timestamp: new Date().toISOString(),
+                isStreaming: true,
+              },
+            ],
             updatedAt: Date.now(),
           });
-          return;
-        }
-        const validationDetails = Array.isArray(errData.details)
-          ? errData.details
-              .map((detail: { path?: unknown; message?: unknown }) =>
-                [detail.path, detail.message].filter(Boolean).join(": ")
-              )
-              .filter(Boolean)
-              .join("; ")
-          : "";
-        const message = [formatChatRequestError(errData, response.status), validationDetails]
-          .filter(Boolean)
-          .join("\n");
-        throw new Error(message);
-      }
-
-      const updateStreamedReply = (content: string) => {
-        onUpdateSession({
-          ...session,
-          messages: [
-            ...newMessages,
-            {
-              id: assistantId,
-              role: "assistant",
-              content,
-              timestamp: new Date().toISOString(),
-              isStreaming: true,
-            },
-          ],
-          updatedAt: Date.now(),
-        });
-      };
-      replyContent = await consumeChatStream(
-        response,
-        (delta) => {
-          replyContent += delta;
-          updateStreamedReply(replyContent);
         },
-        (event) => {
-          if (event.type === "ai-sdk-ui" && event.data.type === "reset-step") {
-            replyContent = typeof event.data.content === "string" ? event.data.content : "";
-            updateStreamedReply(replyContent);
-          }
-        }
-      );
+      });
       activeRequestRef.current = null;
 
       const assistantMsg: ProjectSessionMessage = {
@@ -348,6 +233,11 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
       });
     } catch (error: unknown) {
       activeRequestRef.current = null;
+      if (error instanceof ProviderKeyMissingError) {
+        setModelWithoutKey(model);
+        if (user) void fetchAccountProviders(user.uid);
+        return;
+      }
       if (userStoppedRequestRef.current) {
         onUpdateSession({
           ...session,
@@ -361,9 +251,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
               timestamp: new Date().toISOString(),
               thinkingTime: `${Math.max(1, Math.ceil((Date.now() - startMs) / 1000))}s`,
               generationStatus: "stopped",
-              ...(attachments.length === 0 && trimmed
-                ? { retryPayload: { prompt: trimmed, model, effort, attachments: [] } }
-                : {}),
+              retryPayload: { prompt: userMsg.content, model, effort, attachments: [] },
             },
           ],
           updatedAt: Date.now(),
@@ -384,9 +272,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
           : `I couldn’t get a response from the model. ${errorMessage}`,
         timestamp: new Date().toISOString(),
         generationStatus: "error",
-        ...(attachments.length === 0 && trimmed
-          ? { retryPayload: { prompt: trimmed, model, effort, attachments: [] } }
-          : {}),
+        retryPayload: { prompt: userMsg.content, model, effort, attachments: [] },
       };
       onUpdateSession({
         ...session,
@@ -394,7 +280,6 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
         updatedAt: Date.now(),
       });
     } finally {
-      window.clearTimeout(requestTimeoutId);
       activeRequestRef.current = null;
       userStoppedRequestRef.current = false;
       thinkingStartedAtRef.current = null;
@@ -402,8 +287,31 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     }
   };
 
+  /** Asks a question of this chat again, with its files. What follows it is replaced. */
+  const askAgain = (
+    questionIndex: number,
+    change: { text?: string; model?: AiModelId; effort?: EffortLevel } = {}
+  ) => {
+    const question = session.messages[questionIndex];
+    if (question?.role !== "user") return;
+    void handleSendMessage(
+      change.text ?? question.content,
+      change.model ?? selectedModelId,
+      change.effort,
+      filesToResend(question),
+      session.messages.slice(0, questionIndex)
+    );
+  };
+  const indexOfMessage = (messageId: string) =>
+    session.messages.findIndex((message) => message.id === messageId);
+  const questionBefore = (messageId: string) =>
+    session.messages
+      .slice(0, Math.max(0, indexOfMessage(messageId)))
+      .map((message) => message.role)
+      .lastIndexOf("user");
+
   const handleModelChange = (model: AiModelId) => {
-    setSelectedModelId(model);
+    rememberChosenModel(model, user?.uid ?? null);
     onUpdateSession({ ...session, modelId: model, updatedAt: Date.now() });
   };
 
@@ -435,14 +343,12 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   };
 
   useEffect(() => {
-    if (!isKnowledgeDrawerOpen && !isHeaderMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (isKnowledgeDrawerOpen) {
-          setIsKnowledgeDrawerOpen(false);
-        } else if (isHeaderMenuOpen) {
-          setIsHeaderMenuOpen(false);
-        }
+        if (isKnowledgeDrawerOpen) setIsKnowledgeDrawerOpen(false);
+        else setIsHeaderMenuOpen(false);
+        // Never out of a chat: Escape is pressed too easily for that.
+        e.preventDefault();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -464,7 +370,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
     <div className="flex-1 w-full h-full bg-white flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
       {/* Session navigation */}
       <header className="w-full shrink-0 bg-white border-b border-neutral-200/60">
-        <div className="flex h-14 w-full items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+        <div className="flex h-14 w-full items-center justify-between gap-2 pl-15 pr-4 sm:gap-4 sm:pr-6 md:pl-9">
           {/* Left: Breadcrumbs */}
           <div className="flex min-w-0 max-w-[calc(100%-90px)] items-center gap-1 text-[14px] sm:gap-2">
             <button
@@ -495,6 +401,9 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                   type="text"
                   value={sessionTitleDraft}
                   onChange={(e) => setSessionTitleDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setIsRenamingSession(false);
+                  }}
                   maxLength={100}
                   className="h-7 rounded-lg border border-neutral-300 bg-white px-2 text-[13px] text-neutral-900 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900/10 w-44 sm:w-64"
                 />
@@ -522,6 +431,8 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsHeaderMenuOpen((v) => !v)}
+                  aria-haspopup="menu"
+                  aria-expanded={isHeaderMenuOpen}
                   className="flex max-w-[min(30vw,520px)] items-center gap-1.5 rounded-full px-1 py-0.5 font-medium text-neutral-900 transition-colors hover:bg-neutral-100 hover:text-neutral-700 sm:max-w-[min(42vw,520px)] sm:px-2"
                 >
                   <span className="truncate">{session.title || "New session"}</span>
@@ -531,11 +442,13 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                 {/* Session dropdown options */}
                 {isHeaderMenuOpen && (
                   <div
+                    role="menu"
                     onClick={(e) => e.stopPropagation()}
                     className="absolute left-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-xl border border-neutral-200/60 py-1.5 z-40 text-xs animate-in fade-in duration-100"
                   >
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setIsHeaderMenuOpen(false);
                         setSessionTitleDraft(session.title || "");
@@ -549,6 +462,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                     <div className="my-1 border-t border-neutral-100" />
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={() => {
                         setIsHeaderMenuOpen(false);
                         onDeleteSession(session.id);
@@ -616,32 +530,22 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
           isThinking={isGenerating}
           isResponding={false}
           thinkingElapsedSeconds={thinkingElapsedSeconds}
-          onEditMessage={(messageId, content) => {
-            const messageIndex = session.messages.findIndex((message) => message.id === messageId);
-            if (messageIndex < 0) return;
-            void handleSendMessage(
-              content,
-              selectedModelId,
-              "Medium",
-              [],
-              session.messages.slice(0, messageIndex)
-            );
-          }}
-          onRetryMessage={(messageId, payload) => {
-            const messageIndex = session.messages.findIndex((message) => message.id === messageId);
-            if (messageIndex < 0) return;
-            const priorMessages = session.messages.slice(0, messageIndex);
-            const userMessageIndex = priorMessages
-              .map((message) => message.role)
-              .lastIndexOf("user");
-            void handleSendMessage(
-              payload.prompt,
-              payload.model,
-              payload.effort,
-              payload.attachments,
-              userMessageIndex < 0 ? priorMessages : priorMessages.slice(0, userMessageIndex)
-            );
-          }}
+          onEditMessage={(messageId, text) => askAgain(indexOfMessage(messageId), { text })}
+          onRetryMessage={(messageId, { model, effort }) =>
+            askAgain(questionBefore(messageId), { model, effort })
+          }
+          onRegenerateMessage={(messageId) => askAgain(questionBefore(messageId))}
+          afterMessages={
+            currentMessages.at(-1)?.role === "user" &&
+            !isGenerating && (
+              <UnansweredQuestion
+                model={selectedModelId}
+                isKeyMissing={modelWithoutKey === selectedModelId}
+                onAnswer={(model) => askAgain(currentMessages.length - 1, { model })}
+                onOpenProviders={onOpenProviders}
+              />
+            )
+          }
           onSaveArtifact={handleSaveArtifact}
           onSaveRecommendationAsTask={
             onUpdateProject && (project.tasks?.length ?? 0) < 200
@@ -651,8 +555,8 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
               : undefined
           }
           onSelectActionChip={(chip, messageId) => {
-            if (chip === "Connect API Key" || chip === "Check provider connection")
-              onOpenProviders();
+            // Saved in chats from before a question without a key simply stayed unanswered.
+            if (chip === "Check provider connection") onOpenProviders();
             if (chip === "Export findings" || chip === "Export sequence") {
               const message = session.messages.find((item) => item.id === messageId);
               if (message?.role === "assistant") {
@@ -716,8 +620,9 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
           />
 
           <div
-            role="complementary"
-            aria-label="Project knowledge context"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Project knowledge"
             className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-neutral-200/60 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
           >
             {/* Drawer Header */}
@@ -740,31 +645,6 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
 
             {/* Drawer Body */}
             <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
-              {/* Context Token Capacity Indicator */}
-              <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200/60 shadow-2xs">
-                <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-medium text-neutral-800">Project knowledge capacity</span>
-                  <span className="text-neutral-500 tabular-nums">{capacityPercentage}% used</span>
-                </div>
-                <div className="h-1.5 w-full bg-neutral-200/70 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      capacityPercentage > 95
-                        ? "bg-rose-500"
-                        : capacityPercentage > 80
-                          ? "bg-amber-500"
-                          : "bg-neutral-900"
-                    }`}
-                    style={{
-                      width: `${Math.max(capacityPercentage, estimatedTokens > 0 ? 3 : 0)}%`,
-                    }}
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
-                  <span className="tabular-nums">{formatTokens(estimatedTokens)} tokens used</span>
-                  <span className="tabular-nums">200k max</span>
-                </div>
-              </div>
               {/* Custom Instructions */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
@@ -852,11 +732,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                   className="hidden"
                   onChange={handleDrawerFileUpload}
                 />
-                {drawerFileError && (
-                  <p role="alert" className="text-xs text-rose-700">
-                    {drawerFileError}
-                  </p>
-                )}
+                <ProjectFilesNotice notice={filesNotice} />
 
                 {project.files && project.files.length > 0 ? (
                   <div className="flex flex-col gap-2">

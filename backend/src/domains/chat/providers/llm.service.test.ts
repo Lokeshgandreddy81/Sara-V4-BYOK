@@ -1154,7 +1154,7 @@ test("8. Text-only model protection in chat.service.ts", async () => {
       messages: [{ role: "user", content: "Analyze" }],
       images,
     });
-  }, /Flint v1.0 \(Free\) does not support image analysis/);
+  }, /Flint 1\.1 \(Free\) does not support image analysis/);
 
   await assert.rejects(
     processChatStream(
@@ -1973,7 +1973,8 @@ test("OpenAI generation forwards all advertised effort levels for every catalog 
       efforts.map((effort) => ({
         url: "https://1.1.1.1/v1/chat/completions",
         model: model.upstreamModelId,
-        reasoningEffort: effort === "Extra" ? "xhigh" : effort.toLowerCase(),
+        // Chat Completions has no `max`.
+        reasoningEffort: effort === "Extra" || effort === "Max" ? "xhigh" : effort.toLowerCase(),
         maxCompletionTokens: 128000,
       }))
     )
@@ -2017,7 +2018,7 @@ test("streaming OpenAI adapter forwards all advertised effort levels for every c
     })),
     models.flatMap(() =>
       efforts.map((effort) => ({
-        effort: effort === "Extra" ? "xhigh" : effort.toLowerCase(),
+        effort: effort === "Extra" || effort === "Max" ? "xhigh" : effort.toLowerCase(),
         maxTokens: 128000,
       }))
     )
@@ -2394,7 +2395,7 @@ test("Google streaming returns generated text and emits incremental candidate co
     requestHeaders = new Headers(init?.headers);
     return chunkedSseResponse([
       'data: {"candidates":[{"content":{"role":"model","parts":[{"text":"Gem"}]}}]}\n\n',
-      'data: {"candidates":[{"content":{"role":"model","parts":[{"text":"ini"}]}}]}\n\n',
+      'data: {"candidates":[{"content":{"role":"model","parts":[{"text":"ini"}]},"finishReason":"STOP"}]}\n\n',
     ]);
   });
 
@@ -2417,6 +2418,7 @@ test("Google streaming returns generated text and emits incremental candidate co
     text: "Gemini",
     modelUsed: "gemini-3.8-flash",
     providerUsed: "google",
+    finishReason: "STOP",
   });
 });
 
@@ -2572,7 +2574,7 @@ test("Google streaming does not switch models when the selected model is unavail
       return new Response(
         JSON.stringify({
           error: {
-            message: "models/gemini-4-argon is not found for API version v1beta",
+            message: "models/gemini-4-carbon is not found for API version v1beta",
           },
         }),
         {
@@ -2589,7 +2591,7 @@ test("Google streaming does not switch models when the selected model is unavail
   await assert.rejects(
     generateMultiProviderChatStream(
       {
-        modelId: "gemini-4-argon",
+        modelId: "google/gemini-4-carbon",
         messages: [{ role: "user", content: "hello" }],
         systemInstruction: "Be concise.",
         injectedApiKey: "google-enterprise-token",
@@ -2600,10 +2602,10 @@ test("Google streaming does not switch models when the selected model is unavail
   );
 
   assert.equal(requests.length, 1);
-  assert.match(requests[0]!, /\/models\/gemini-4-argon:streamGenerateContent/);
+  assert.match(requests[0]!, /\/models\/gemini-4-carbon:streamGenerateContent/);
 });
 
-test("Google streaming does not retry a request after it has emitted text", async (t) => {
+test("Google streaming keeps emitted text and does not retry when the stream breaks", async (t) => {
   let requestCount = 0;
   const encoder = new TextEncoder();
   t.mock.method(globalThis, "fetch", async () => {
@@ -2629,20 +2631,19 @@ test("Google streaming does not retry a request after it has emitted text", asyn
   });
 
   const deltas: string[] = [];
-  await assert.rejects(
-    generateMultiProviderChatStream(
-      {
-        modelId: "gemini-4-argon",
-        messages: [{ role: "user", content: "hello" }],
-        systemInstruction: "Be concise.",
-        injectedApiKey: "google-enterprise-token",
-        injectedBaseUrl: "https://1.1.1.1/v1beta",
-      },
-      (delta) => deltas.push(delta)
-    ),
-    /Provider stream interrupted/
+  const result = await generateMultiProviderChatStream(
+    {
+      modelId: "gemini-4-argon",
+      messages: [{ role: "user", content: "hello" }],
+      systemInstruction: "Be concise.",
+      injectedApiKey: "google-enterprise-token",
+      injectedBaseUrl: "https://1.1.1.1/v1beta",
+    },
+    (delta) => deltas.push(delta)
   );
 
+  assert.equal(result.text, "partial");
+  assert.equal(result.finishReason, "STREAM_INTERRUPTED");
   assert.equal(requestCount, 1);
   assert.deepEqual(deltas, ["partial"]);
 });
@@ -2865,16 +2866,12 @@ test("streaming provider request forwards cancellation to the active fetch", asy
   assert.equal(fetchSignal, controller.signal);
 });
 
-test("malformed provider SSE data fails clearly instead of returning an incomplete answer", async (t) => {
-  t.mock.method(globalThis, "fetch", async () =>
-    chunkedSseResponse([
-      'data: {"choices":[{"delta":{"content":"partial"}}]}\n\n',
-      'data: {"choices":[\n\n',
-    ])
-  );
-
+test("malformed provider SSE data marks a started answer as interrupted and fails an unstarted one", async (t) => {
+  const malformed = 'data: {"choices":[\n\n';
+  let chunks: string[] = [];
+  t.mock.method(globalThis, "fetch", async () => chunkedSseResponse(chunks));
   const deltas: string[] = [];
-  await assert.rejects(
+  const generate = () =>
     generateMultiProviderChatStream(
       {
         modelId: "deepseek-v4.1-flash",
@@ -2884,15 +2881,21 @@ test("malformed provider SSE data fails clearly instead of returning an incomple
         injectedBaseUrl: "https://1.1.1.1/v1",
       },
       (delta) => deltas.push(delta)
-    ),
-    (error: unknown) => {
-      assert.ok(error instanceof Error);
-      assert.equal(error.message, "Provider returned malformed streaming data.");
-      assert.match(actionableProviderError(error.message), /unreadable response stream/i);
-      return true;
-    }
-  );
+    );
+
+  chunks = ['data: {"choices":[{"delta":{"content":"partial"}}]}\n\n', malformed];
+  const interrupted = await generate();
+  assert.equal(interrupted.text, "partial");
+  assert.equal(interrupted.finishReason, "STREAM_INTERRUPTED");
   assert.deepEqual(deltas, ["partial"]);
+
+  chunks = [malformed];
+  await assert.rejects(generate(), (error: unknown) => {
+    assert.ok(error instanceof Error);
+    assert.equal(error.message, "Provider returned malformed streaming data.");
+    assert.match(actionableProviderError(error.message), /unreadable response stream/i);
+    return true;
+  });
 });
 
 test("OpenAI streaming requests include_usage and captures streamed token counts", async (t) => {

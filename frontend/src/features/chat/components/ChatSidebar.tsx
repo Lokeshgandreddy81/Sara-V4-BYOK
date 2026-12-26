@@ -37,6 +37,7 @@ import type {
   ChatElicitationValue,
 } from "@charan-interiors/contracts";
 import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInboxPanel";
+import { LoadFailed } from "./LoadFailed";
 import { SidebarAgentCount, SidebarAgentList } from "./SidebarAgentNest";
 import { groupWorkspaceSessionsByConversation } from "../state/workspaceNavigation";
 import { groupConversationsByDate } from "../state/sidebarDateGroups";
@@ -49,6 +50,7 @@ import {
   splitHighlightedText,
   type SidebarSearchEntry,
 } from "../state/conversationSearch";
+import { pageRect, pageSize } from "../../../app/theme/pageZoom";
 
 function renderHighlightedSegments(
   text: string,
@@ -92,6 +94,8 @@ interface ChatSidebarProps {
   conversations: ChatConversation[];
   /** True until the saved chat list has loaded: Recents stays empty instead of claiming there are none. */
   conversationsLoading?: boolean;
+  conversationsFailed?: boolean;
+  onRetryConversations?: () => void;
   activeConversationId: string;
   onSelectConversation: (id: string) => void;
   onOpenBranchInSidePane?: (parentId: string, branchId: string) => void;
@@ -259,6 +263,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
   function ChatSidebar({
     conversations,
     conversationsLoading = false,
+    conversationsFailed = false,
+    onRetryConversations,
     activeConversationId,
     onSelectConversation,
     onOpenBranchInSidePane,
@@ -665,7 +671,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
         {/* ─── PERMANENT PRIMARY RAIL (46px) — Unified #fafafa OpenCode surface ─── */}
         <div
           data-testid="primary-navigation-rail"
-          className="hidden md:flex h-full w-[46px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border-weak,#efefef)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none z-[100]"
+          className="hidden md:flex h-full w-[46px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border-weak,#efefef)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none z-[45]"
         >
           {railItems.map((item) => {
             const Icon = item.icon;
@@ -998,6 +1004,13 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   )
                 ) : conversationsLoading && conversations.length === 0 ? (
                   <div aria-hidden="true" data-testid="chat-sidebar-recents-loading" />
+                ) : conversationsFailed && onRetryConversations && conversations.length === 0 ? (
+                  <div className="px-2 py-2.5">
+                    <LoadFailed
+                      message="Your chats couldn't be loaded."
+                      onRetry={onRetryConversations}
+                    />
+                  </div>
                 ) : conversations.every((conversation) => conversation.isArchived) ? (
                   <div className="px-2 py-2.5 text-[12.5px] text-[var(--text-muted,#8c8c8c)] font-normal select-none">
                     No recent chats
@@ -1177,19 +1190,19 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                       setMenuOpenId(null);
                                       setMenuPosition(null);
                                     } else {
-                                      const rect = e.currentTarget.getBoundingClientRect();
-                                      const sidebarRect =
-                                        sidebarRef.current?.getBoundingClientRect();
-                                      const rawLeft =
-                                        (sidebarRect ? sidebarRect.right : rect.right) + 8;
+                                      const page = pageSize();
+                                      const rect = pageRect(e.currentTarget);
+                                      const beside = sidebarRef.current
+                                        ? pageRect(sidebarRef.current)
+                                        : rect;
                                       const menuWidth = 176;
-                                      const left =
-                                        rawLeft + menuWidth > window.innerWidth - 8
-                                          ? Math.max(8, window.innerWidth - menuWidth - 8)
-                                          : rawLeft;
+                                      const left = Math.max(
+                                        8,
+                                        Math.min(beside.right + 8, page.width - menuWidth - 8)
+                                      );
                                       const top = Math.max(
                                         16,
-                                        Math.min(rect.top - 4, window.innerHeight - 340)
+                                        Math.min(rect.top - 4, page.height - 340)
                                       );
                                       setMenuPosition({ top, left });
                                       setMenuOpenId(conv.id);
@@ -1564,6 +1577,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const nextRuns = next.activeRuns ?? [];
     if (prev.isOpen !== next.isOpen) return false;
     if (prev.conversationsLoading !== next.conversationsLoading) return false;
+    if (prev.conversationsFailed !== next.conversationsFailed) return false;
     if (prev.activeConversationId !== next.activeConversationId) return false;
     if (prev.activeRunKey !== next.activeRunKey) return false;
     if (prev.activeView !== next.activeView) return false;
@@ -1578,7 +1592,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     if (prev.initialWorkspaceProjectId !== next.initialWorkspaceProjectId) return false;
     if (prev.onOpenWorkspaceSession !== next.onOpenWorkspaceSession) return false;
     if (prev.onOpenAgentsWorkspace !== next.onOpenAgentsWorkspace) return false;
-    if ((prev.projectGroups?.length ?? 0) !== (next.projectGroups?.length ?? 0)) return false;
+    if (prev.projectGroups !== next.projectGroups) return false;
+    if (prev.dueFlashcardsCount !== next.dueFlashcardsCount) return false;
     if (prev.forkLineageById !== next.forkLineageById) return false;
     const prevRemote = prev.remoteSearchResults ?? [];
     const nextRemote = next.remoteSearchResults ?? [];

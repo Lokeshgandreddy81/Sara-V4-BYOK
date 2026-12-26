@@ -1,21 +1,21 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import {
   authenticatedChatFetch,
   consumeChatStream,
   StreamStallError,
 } from "../../../app/api/chatApi";
 import { createSseFrameScanner, type SseFrame } from "../../../app/api/sseStreamScanner";
+import type { ChatMessage } from "../components/chatTypes";
 import { chatConversationStore } from "./chatConversationStore";
 import {
   attemptReconnectStream,
   clearResumableChatRun,
-  createStreamTextPacer,
+  createStreamTextBatcher,
   fetchWithBoundedConnectTimeout,
   markRunStoppedByUser,
   resumeActiveChatRun,
 } from "./chatRunExecutor";
-import { nextSliceEnd } from "../components/pacedText";
 import { chatRunStore } from "./chatRunStore";
 
 const encoder = new TextEncoder();
@@ -739,66 +739,30 @@ test("pressure: 3 concurrent parallel streams under mixed chaos isolate cleanly 
   }
 });
 
-test("pressure: createStreamTextPacer smooths large emoji bursts across frames without splitting UTF-16 surrogates", () => {
+test("pressure: createStreamTextBatcher groups a frame's worth of events into one update", () => {
   const previousWindow = (globalThis as { window?: unknown }).window;
-  const rafCallbacks = new Map<number, (ts: number) => void>();
-  let nextRafId = 1;
+  let runFrame: (() => void) | undefined;
   (globalThis as { window?: unknown }).window = {
-    requestAnimationFrame: (cb: (ts: number) => void) => {
-      const id = nextRafId++;
-      rafCallbacks.set(id, cb);
-      return id;
+    requestAnimationFrame: (callback: () => void) => {
+      runFrame = callback;
+      return 1;
     },
-    cancelAnimationFrame: (id: number) => {
-      rafCallbacks.delete(id);
-    },
+    cancelAnimationFrame: () => undefined,
   };
 
   try {
-    const chunks: string[] = [];
-    const pacer = createStreamTextPacer((chunk) => chunks.push(chunk), 16, {
-      backgroundFallbackMs: 0,
-      burstSmoothThreshold: 40,
-    });
-    const payload = "🚀".repeat(200);
-    pacer.queue(payload);
+    const updates: string[] = [];
+    const batcher = createStreamTextBatcher((chunk) => updates.push(chunk));
+    for (const token of ["One ", "frame ", "\u{1f680}"]) batcher.queue(token);
+    assert.deepEqual(updates, []);
 
-    let now = 16;
-    let ticks = 0;
-    while (rafCallbacks.size > 0 && ticks < 50) {
-      const entries = [...rafCallbacks.entries()];
-      rafCallbacks.clear();
-      for (const [, cb] of entries) {
-        cb(now);
-      }
-      now += 16;
-      ticks += 1;
-    }
-    pacer.flush();
+    runFrame?.();
+    assert.deepEqual(updates, ["One frame \u{1f680}"]);
 
-    assert.ok(
-      chunks.length >= 3,
-      `Expected multi-frame burst smoothing, got ${chunks.length} chunks`
-    );
-    for (const chunk of chunks) {
-      let wellFormed = true;
-      for (let i = 0; i < chunk.length; i += 1) {
-        const code = chunk.charCodeAt(i);
-        if (code >= 0xd800 && code <= 0xdbff) {
-          const next = i + 1 < chunk.length ? chunk.charCodeAt(i + 1) : 0;
-          if (next < 0xdc00 || next > 0xdfff) {
-            wellFormed = false;
-            break;
-          }
-          i += 1;
-        } else if (code >= 0xdc00 && code <= 0xdfff) {
-          wellFormed = false;
-          break;
-        }
-      }
-      assert.equal(wellFormed, true, "Emitted frame chunk split a UTF-16 surrogate pair");
-    }
-    assert.equal(chunks.join(""), payload);
+    batcher.queue("dropped");
+    batcher.cancel();
+    batcher.flush();
+    assert.equal(updates.length, 1, "cancelled text must not reach the answer");
   } finally {
     if (previousWindow === undefined) {
       delete (globalThis as { window?: unknown }).window;
@@ -808,7 +772,7 @@ test("pressure: createStreamTextPacer smooths large emoji bursts across frames w
   }
 });
 
-test("pressure: createStreamTextPacer flushes via background-tab fallback timer when rAF is paused", async () => {
+test("pressure: createStreamTextBatcher still delivers text in a background tab, where frames are paused", async () => {
   const previousWindow = (globalThis as { window?: unknown }).window;
   (globalThis as { window?: unknown }).window = {
     requestAnimationFrame: () => 1,
@@ -817,16 +781,14 @@ test("pressure: createStreamTextPacer flushes via background-tab fallback timer 
 
   try {
     const chunks: string[] = [];
-    const pacer = createStreamTextPacer((chunk) => chunks.push(chunk), 16, {
-      backgroundFallbackMs: 40,
-    });
-    pacer.queue("Hello from background tab!");
+    const batcher = createStreamTextBatcher((chunk) => chunks.push(chunk), 40);
+    batcher.queue("Hello from background tab!");
     assert.equal(chunks.length, 0, "Should wait for rAF or fallback timer");
 
     await new Promise((resolve) => setTimeout(resolve, 90));
     assert.equal(chunks.join(""), "Hello from background tab!");
-    assert.equal(pacer.getPending(), "");
-    pacer.cancel();
+    assert.equal(batcher.getPending(), "");
+    batcher.cancel();
   } finally {
     if (previousWindow === undefined) {
       delete (globalThis as { window?: unknown }).window;
@@ -945,20 +907,6 @@ test("pressure: attemptReconnectStream times out hung reconnect socket and succe
   assert.equal(result.response.status, 200);
 });
 
-test("pressure: nextSliceEnd never splits UTF-16 surrogate pairs on emoji-only bursts", () => {
-  const text = "🚀".repeat(400);
-  let cursor = 0;
-  let steps = 0;
-  while (cursor < text.length && steps < 100) {
-    const next = nextSliceEnd(text, cursor);
-    assert.ok(next > cursor);
-    assert.equal(next % 2, 0, `Slice end ${next} split a UTF-16 surrogate pair`);
-    cursor = next;
-    steps += 1;
-  }
-  assert.equal(cursor, text.length);
-});
-
 test("pressure: resumeActiveChatRun bounds hung 404 resume-plan lookup and clears stale pointer", async () => {
   const convId = "conv-chaos-hung-plan";
   const runId = "run-chaos-hung-plan-1";
@@ -1041,4 +989,169 @@ test("pressure: fetchWithBoundedConnectTimeout keeps Stop signal forwarding acti
   // User clicks Stop mid-stream: parent abort MUST propagate to cancel the SSE body.
   parent.abort("user_stopped");
   assert.equal(capturedSignal.aborted, true, "Parent Stop signal must remain forwarded");
+});
+
+const RESUME_USER = "user-resume";
+
+/** Runs `body` with a chat whose run `run-1` can be resumed, and with reconnect delays cut short. */
+async function withResumableRun(
+  t: TestContext,
+  convId: string,
+  body: (chat: {
+    pointer: () => Record<string, unknown> | null;
+    messages: () => ReturnType<typeof makeConversation>["messages"];
+    resume: (events: (lastEventId: string) => Response) => Promise<boolean>;
+  }) => Promise<void>
+) {
+  const pointerKey = `sara:active-stream:${convId}`;
+  const restoreStorage = installMockSessionStorage({
+    [pointerKey]: JSON.stringify({
+      runId: "run-1",
+      steerToken: "steer-tok",
+      lastEventId: "0",
+      conversationId: convId,
+      startedAt: Date.now(),
+    }),
+  });
+  const realSetTimeout = globalThis.setTimeout;
+  t.mock.method(globalThis, "setTimeout", ((fn: () => void, ms = 0) =>
+    realSetTimeout(fn, ms >= 1_000 && ms <= 8_000 ? 1 : ms)) as typeof setTimeout);
+  try {
+    chatRunStore.setIdentity(RESUME_USER);
+    chatConversationStore.setConversations([makeConversation(convId)]);
+    await body({
+      pointer: () => JSON.parse(globalThis.sessionStorage.getItem(pointerKey) ?? "null"),
+      messages: () =>
+        (chatConversationStore.getSnapshot().conversations.find((conv) => conv.id === convId)
+          ?.messages ?? []) as ReturnType<typeof makeConversation>["messages"],
+      resume: (events) =>
+        resumeActiveChatRun({
+          conversationId: convId,
+          user: { uid: RESUME_USER },
+          model: "gemini-3.5-flash-lite",
+          getAccessToken: async () => "token",
+          fetcher: async (input, init) =>
+            String(input).includes("/messages")
+              ? Response.json({ message: { id: "saved", sequence: 2 } })
+              : events(new Headers(init?.headers).get("Last-Event-ID") ?? ""),
+        }),
+    });
+  } finally {
+    clearResumableChatRun(convId);
+    chatRunStore.setIdentity(null);
+    restoreStorage();
+  }
+}
+
+test("a long answer survives any number of dropped connections while each one makes progress", async (t) => {
+  const words = Array.from({ length: 20 }, (_, i) => `word${i} `);
+  await withResumableRun(t, "conv-flaky", async ({ messages, resume }) => {
+    const resumed = await resume((lastEventId) => {
+      const seen = Number(lastEventId);
+      const next = seen + 1;
+      return createSseStreamResponse([
+        seen < words.length
+          ? `id: ${next}\nevent: token\ndata: ${JSON.stringify({ delta: words[seen] })}\n\n`
+          : `id: ${next}\nevent: done\ndata: ${JSON.stringify({ content: words.join("") })}\n\n`,
+      ]);
+    });
+    assert.equal(resumed, true);
+    assert.equal(messages().at(-1)?.content, words.join(""));
+  });
+});
+
+test("reconnecting stops once the server only ever hangs up", async (t) => {
+  await withResumableRun(t, "conv-hangup", async ({ pointer, resume }) => {
+    let connections = 0;
+    const resumed = await resume(() => {
+      connections += 1;
+      return createSseStreamResponse([": open\n\n"]);
+    });
+    assert.equal(resumed, false);
+    assert.ok(connections > 2 && connections < 10, `connected ${connections} times`);
+    assert.equal(chatRunStore.getRun("conv-hangup")?.status, "error");
+    assert.ok(pointer(), "a lost connection stays resumable");
+  });
+});
+
+test("reopening a chat after a lost connection completes the failed bubble instead of adding one", async (t) => {
+  await withResumableRun(t, "conv-reopen", async ({ messages, resume }) => {
+    let online = true;
+    await resume(() => {
+      if (!online) throw new TypeError("Failed to fetch");
+      online = false;
+      return createSseStreamResponse(['id: 1\nevent: token\ndata: {"delta":"First half, "}\n\n']);
+    });
+    assert.equal(messages().length, 2);
+
+    let resumedFrom = "";
+    const resumed = await resume((lastEventId) => {
+      resumedFrom = lastEventId;
+      return createSseStreamResponse([
+        'id: 2\nevent: token\ndata: {"delta":"second half."}\n\n',
+        "id: 3\nevent: done\ndata: {}\n\n",
+      ]);
+    });
+    assert.equal(resumed, true);
+    assert.equal(resumedFrom, "1");
+    assert.equal(messages().length, 2);
+    assert.equal(messages().at(-1)?.content, "First half, second half.");
+    assert.equal(
+      (messages().at(-1) as { generationStatus?: string }).generationStatus,
+      undefined,
+      "the recovered answer no longer shows as failed"
+    );
+  });
+});
+
+test("a run that breaks off keeps its plan and its agents, and nobody is shown at work", async (t) => {
+  const agent = { id: "reader", name: "Reader", role: "Research", objective: "Read the docs" };
+  const progress = (id: number, event: Record<string, unknown>) =>
+    `id: ${id}\nevent: progress\ndata: ${JSON.stringify(event)}\n\n`;
+  await withResumableRun(t, "conv-broke-off", async ({ messages, resume }) => {
+    await resume(() =>
+      createSseStreamResponse([
+        progress(1, {
+          type: "plan",
+          tasks: [{ id: "read", title: "Read the docs", status: "in_progress" }],
+        }),
+        progress(2, {
+          type: "swarm_started",
+          swarmId: "team",
+          goal: "Compare the queues",
+          agents: [{ ...agent, status: "running" }],
+          toolsAvailable: true,
+        }),
+        'id: 3\nevent: error\ndata: {"error":"This model is overloaded."}\n\n',
+      ])
+    );
+    const answer = messages().at(-1) as ChatMessage;
+    assert.deepEqual(
+      answer.taskPlan?.map((task) => task.title),
+      ["Read the docs"]
+    );
+    assert.equal(answer.swarmState?.phase, "failed");
+    assert.deepEqual(
+      answer.swarmState?.agents.map(({ name, status }) => [name, status]),
+      [["Reader", "failed"]]
+    );
+  });
+});
+
+test("a run the server reports as failed is shown once and not resumed again", async (t) => {
+  await withResumableRun(t, "conv-failed", async ({ pointer, messages, resume }) => {
+    let connections = 0;
+    const serverError = () => {
+      connections += 1;
+      return createSseStreamResponse([
+        'id: 1\nevent: error\ndata: {"error":"This model is overloaded."}\n\n',
+      ]);
+    };
+    await resume(serverError);
+    await resume(serverError);
+    assert.equal(connections, 1);
+    assert.equal(pointer(), null);
+    assert.equal(messages().length, 2);
+    assert.match(messages().at(-1)?.content ?? "", /This model is overloaded/);
+  });
 });

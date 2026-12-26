@@ -350,8 +350,8 @@ test("processChatStream streams live tokens during tool execution without duplic
 
     assert.equal(turnNumber, 3);
     assert.deepEqual(deltasDuringTurn1, ["Scanning workspace... "]);
-    assert.equal(streamedDeltas.join(""), "Scanning workspace... Updated config to published.");
-    assert.equal(result.content, "Scanning workspace... Updated config to published.");
+    assert.equal(streamedDeltas.join(""), "Scanning workspace... \n\nUpdated config to published.");
+    assert.equal(result.content, "Scanning workspace... \n\nUpdated config to published.");
 
     assert.ok(capturedSystems[0]?.includes(COMPACT_ADAPTIVE_UI_INDEX));
     assert.equal(capturedSystems[0]?.includes("Sara OpenUI Lang 1.1 subset"), false);

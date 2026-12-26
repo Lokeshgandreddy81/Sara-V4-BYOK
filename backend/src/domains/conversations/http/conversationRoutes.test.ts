@@ -544,3 +544,98 @@ test("PATCH /api/conversations/:id/messages/:messageId/attachments allows owned 
   );
   assert.equal(otherUserPdf.status, 400);
 });
+
+test("files go with the last message that uses them, and stay for a message sent again", async (t) => {
+  const uid = `file-owner-${crypto.randomUUID()}`;
+  const server: Server = createServer(createApp());
+  const removed: string[] = [];
+  mockSupabaseUserLookup(t);
+  const signIn = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("/storage/v1/object/")) return signIn(input, init);
+    removed.push(...(JSON.parse(String(init?.body)) as { prefixes: string[] }).prefixes);
+    return Response.json([]);
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const { port } = server.address() as { port: number };
+  const request = async (method: string, route: string, body?: unknown) => {
+    const response = await nativeFetch(`http://127.0.0.1:${port}/api${route}`, {
+      method,
+      headers: { Authorization: `Bearer ${tokenFor(uid)}`, "Content-Type": "application/json" },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+    assert.ok(response.ok, `${method} ${route}: ${response.status}`);
+    return response.status === 204 ? null : ((await response.json()) as Record<string, any>);
+  };
+  const hashOf = (name: string) => Buffer.from(name.padEnd(32, ".")).toString("hex");
+  const photoOf = (n: number) => `${uid}/image/${n}0000000-0000-4000-8000-000000000000.png`;
+  const store = (name: string) =>
+    request("PUT", `/documents/${hashOf(name)}/text`, { title: name, content: `Text of ${name}.` });
+  const isStored = async (name: string) =>
+    (await request("GET", `/documents/${hashOf(name)}/index-status`))!["indexed"];
+  const newChat = async () =>
+    (await request("POST", "/conversations", { title: "Files", model: "gemini-3.8-flash" }))![
+      "conversation"
+    ].id as string;
+  const send = async (chat: string, file: string, photo?: number) => {
+    const attachments = [
+      { name: file, size: 9, documentHash: hashOf(file) },
+      ...(photo
+        ? [{ name: "a.png", size: 9, mimeType: "image/png", storagePath: photoOf(photo) }]
+        : []),
+    ];
+    const message = {
+      role: "user",
+      content: "Look.",
+      status: "complete",
+      metadata: { attachments },
+    };
+    return (await request("POST", `/conversations/${chat}/messages`, message))!["message"]
+      .id as string;
+  };
+
+  for (const name of ["shared.pdf", "first.pdf", "second.pdf", "project.pdf"]) await store(name);
+  const [chat, otherChat] = [await newChat(), await newChat()];
+  await send(otherChat, "shared.pdf");
+  await send(chat, "shared.pdf");
+  await send(chat, "project.pdf");
+  const first = await send(chat, "first.pdf", 1);
+  await send(chat, "second.pdf", 2);
+  const times = { createdAt: 1, updatedAt: 1 };
+  const inProject = {
+    id: "m1",
+    role: "user",
+    content: "Look.",
+    timestamp: "",
+    attachments: [{ name: "project.pdf", size: 9, documentHash: hashOf("project.pdf") }],
+  };
+  const session = { id: "s1", projectId: "p1", title: "Files", messages: [inProject], ...times };
+  const project = { id: "p1", name: "Thesis", colorTag: "stone", sessionCount: 1, ...times };
+  await request("PUT", "/projects", { projects: [{ ...project, sessions: [session] }] });
+
+  await request("DELETE", `/conversations/${chat}/messages/${first}?resend=1`);
+  assert.deepEqual(removed, [photoOf(2)]);
+  assert.deepEqual([await isStored("first.pdf"), await isStored("second.pdf")], [true, false]);
+
+  await send(chat, "first.pdf", 1);
+  await request("DELETE", `/conversations/${chat}`);
+  assert.deepEqual(removed, [photoOf(2), photoOf(1)]);
+  assert.deepEqual(
+    [await isStored("first.pdf"), await isStored("shared.pdf"), await isStored("project.pdf")],
+    [false, true, true]
+  );
+
+  // A project's own files go the same way, once nothing else has them.
+  const files = ["shared.pdf", "project.pdf"].map((name) => ({
+    id: name,
+    name,
+    size: 9,
+    uploadedAt: 1,
+    documentHash: hashOf(name),
+  }));
+  await request("PUT", "/projects", { projects: [{ ...project, files }] });
+  assert.equal(await isStored("project.pdf"), true);
+  await request("PUT", "/projects", { projects: [project] });
+  assert.deepEqual([await isStored("project.pdf"), await isStored("shared.pdf")], [false, true]);
+});

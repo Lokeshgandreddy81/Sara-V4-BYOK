@@ -3,7 +3,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ChatSwarmState, TeamPreset } from "@charan-interiors/contracts";
+import type { ChatSubagentStatus, ChatSwarmState, TeamPreset } from "@charan-interiors/contracts";
 
 registerHooks({
   load(url, context, nextLoad) {
@@ -47,7 +47,7 @@ test("agent rows use compact task surfaces and keep assignments and output off t
   assert.match(markup, /data-component="task-tool-card"/);
   assert.match(
     markup,
-    /data-component="task-tool-surface" class="flex min-w-0 flex-1 items-center gap-2 rounded-\[8px\] bg-neutral-100 px-3 py-2"/
+    /data-component="task-tool-surface" class="flex min-w-0 flex-1 items-center gap-x-2 rounded-\[8px\] bg-neutral-100 px-3 py-2 max-sm:flex-wrap"/
   );
   assert.match(markup, /data-component="task-tool-title"[^>]*>Redis Specialist</);
   assert.equal((markup.match(/data-testid="subagent-progress-indicator"/g) ?? []).length, 1);
@@ -95,6 +95,43 @@ test("settled agent rows remain compact and the completion label appears once", 
     markup,
     /Find blocking release risks|rollback path is ready|Verify rollback readiness/
   );
+});
+
+test("agents stay listed until the last one is done, also when Sara has begun to write", () => {
+  const panelWith = (
+    options: Parameters<typeof renderSwarm>[1],
+    ...statuses: ChatSubagentStatus[]
+  ) => {
+    const markup = renderSwarm(
+      {
+        swarmId: "listed-run",
+        goal: "Compare",
+        phase: "deliberating",
+        agents: statuses.map((status, index) => ({
+          id: `agent-${index}`,
+          name: `Agent ${index}`,
+          role: "Research",
+          objective: "Read.",
+          status,
+        })),
+        messages: [],
+        toolEvents: [],
+      },
+      options
+    );
+    return markup.match(/aria-expanded="(\w+)"/)![1] + markup.replace(/<[^>]*>/g, "|");
+  };
+  const panel = (...statuses: ChatSubagentStatus[]) =>
+    panelWith({ collapseAfterResponse: true }, ...statuses);
+  assert.match(panel("running", "running"), /^true\|+Working\|/);
+  assert.match(panel("running", "queued", "completed"), /^true\|+2 of 3 still working\|/);
+  assert.match(
+    panel("waiting_approval", "completed"),
+    /^true\|+1 of 2 still working · 1 waiting for you\|/
+  );
+  assert.match(panel("completed", "failed"), /^false\|+Reviewing findings\|/);
+  // A saved answer starts folded, even if one of its agents never got to finish.
+  assert.match(panelWith({ defaultExpanded: false }, "running", "completed"), /^false\|/);
 });
 
 test("agent tool summaries report recorded results and successful outcomes", () => {

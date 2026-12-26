@@ -663,9 +663,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
   return (
     <div className="flex-1 w-full h-full min-w-0 bg-[var(--surface-base)] text-[var(--text-strong)] flex flex-col font-sans select-none overflow-y-auto overflow-x-hidden">
-      <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-6 sm:pt-7 md:pt-8 pb-12 flex flex-col min-w-0">
+      <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-2 md:pt-8 pb-12 flex flex-col min-w-0">
         {/* Title in Editorial Serif font matching design */}
-        <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-10">
+        <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-11">
           <div className="min-w-0">
             <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
               {activeCategory === "Providers"

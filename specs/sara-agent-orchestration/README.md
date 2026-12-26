@@ -2,7 +2,7 @@
 
 ## Status
 
-Orchestration slices 06–10 and Phase 2 slices 2A–2D are implemented locally. Phase 3A has started with OpenAI-compatible and Gemini single-turn tool adapters behind the existing provider-neutral seam. Supervision is detached from specialist completion and fenced at phase close. Per-run telemetry contains aggregate counters only; tool arguments, paths, excerpts, and model text stay out of telemetry. The Pino sink writes a compact version of that record to preserve stdout headroom. Tool activity is an ephemeral running-card status, while settled cards retain only a compact count summary. Workspace tools still require `SWARM_WORKSPACE_TOOLS_ENABLED=true` and readable files; provider parity has not had a real-provider Preview smoke test, and production remains unverified.
+Orchestration slices 06–10 and Phase 2 slices 2A–2D are implemented locally. Phase 3A has started with OpenAI-compatible and Gemini single-turn tool adapters behind the existing provider-neutral seam. Supervision is detached from specialist completion and fenced at phase close. Per-run telemetry contains aggregate counters only; tool arguments, paths, excerpts, and model text stay out of telemetry. The Pino sink writes a compact version of that record to preserve stdout headroom. Tool activity is an ephemeral running-card status, while settled cards retain only a compact count summary. Workspace tools need readable files. Since 2026-12-26 they are on by default ([agent parity](../agent-parity/choices.md), choice 17). Provider parity has not had a real-provider Preview smoke test, and production remains unverified.
 
 Next pickup: enable the feature flag only in Preview and run the real-Anthropic tool-use smoke check against a small fixture workspace before enabling it in production. Keep shadow supervision enabled until compute and critical-path ROI is measurable.
 
@@ -83,7 +83,7 @@ Any slice that changes the UI must use `screenshot-critique` as its last visual 
 
 ## Known issues and limits
 
-- Workspace tools are locally available for eligible Anthropic, Gemini, and OpenAI-compatible model sessions with a nonempty readable workspace. They remain behind `SWARM_WORKSPACE_TOOLS_ENABLED`; real-provider Preview coverage is still required before production enablement.
+- Workspace tools are locally available for eligible Anthropic, Gemini, and OpenAI-compatible model sessions with a nonempty readable workspace. Since 2026-12-26 they are on by default. The real-provider Preview test that this spec asks for before production is still to be done.
 - Single-shot specialists still share the same text context; real information asymmetry depends on future scoped tool integrations.
 - Provider results expose normalized input/output/total token counts, but not cached-token counts; aborted streams may omit final usage entirely.
 - Free-text claims cannot be reliably compared by deterministic code. Structured machine-gatable signals only trigger verification; they do not establish factual truth.

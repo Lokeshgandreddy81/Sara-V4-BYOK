@@ -15,6 +15,8 @@ Global TODO:
 For the current release, specialist agents must not advertise or execute general-purpose workspace/file, web-search, browser, image-generation, shell/write/edit, MCP, workflow or scheduling capabilities. Keep the multi-agent workforce itself usable: specialists can be launched in parallel, receive and send coordination messages/handoffs, be waited on or cancelled individually, and return findings for synthesis. The UI must show only activity the system observed and must not imply removed tools ran.
 
 > Amended 2026-12-17 (`specs/agent-readiness`, T6): the lead may grant a specialist the user's own connectors (MCP tools and web search) for one handoff via `UseConnectors`. Each such call is approval-gated, the grant cannot widen down the tree, and every other restriction above still holds.
+>
+> Amended 2026-12-26 ([agent parity](../agent-parity/choices.md), choices 17 and 18): the owner allowed general specialists to read the workspace, attached documents and the web by themselves. Nothing else was opened: no writing, commands, browser, images, workflows or scheduling, and connectors only as above.
 
 This restriction applies to specialist/subagent execution, including the dynamic swarm path. Parent Sara chat tools outside the specialist boundary remain unchanged unless an integration test shows they are reintroduced to a specialist.
 

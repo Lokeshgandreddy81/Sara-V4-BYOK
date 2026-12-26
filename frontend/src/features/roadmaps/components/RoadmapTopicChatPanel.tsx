@@ -3,7 +3,7 @@ import { ArrowUp, RotateCcw, Square } from "lucide-react";
 import { getChatModels } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { AssistantResponse, ThinkingProgressIndicator } from "../../chat/publicApi";
+import { AssistantResponse } from "../../chat/publicApi";
 import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
 import type { RoadmapNodeGuide } from "../data/nodeGuides";
 import type { RoadmapTopicDescriptor } from "../services/roadmapProgressStore";
@@ -83,7 +83,7 @@ interface RoadmapTopicChatThreadProps {
   topicTitle: string;
   messages: TopicChatMessage[];
   isStreaming: boolean;
-  elapsedSeconds: number;
+  startedAt?: number | undefined;
   onReset: () => void;
 }
 
@@ -91,7 +91,7 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
   topicTitle,
   messages,
   isStreaming,
-  elapsedSeconds,
+  startedAt,
   onReset,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -131,15 +131,13 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
             key={msg.id}
             className="min-w-0 space-y-2 text-[13.5px] leading-6 text-[var(--text-strong,#161616)]"
           >
-            {msg.isStreaming && !msg.content && (
-              <ThinkingProgressIndicator
-                progress={{ mode: "status", summary: `Thinking about ${topicTitle}` }}
-                elapsedSeconds={elapsedSeconds}
-                collapseAfterResponse={false}
+            {msg.content || msg.isStreaming ? (
+              <AssistantResponse
+                content={msg.content}
+                isStreaming={Boolean(msg.isStreaming)}
+                workLabel={`Thinking about ${topicTitle}`}
+                runStartedAt={startedAt}
               />
-            )}
-            {msg.content ? (
-              <AssistantResponse content={msg.content} isStreaming={Boolean(msg.isStreaming)} />
             ) : null}
             {msg.error ? (
               <p className="rounded-[10px] bg-red-500/10 px-3 py-2 text-[12px] text-red-500">
@@ -206,7 +204,7 @@ export function useRoadmapTopicChat({
   const [messages, setMessages] = useState<TopicChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [startedAt, setStartedAt] = useState<number>();
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -215,17 +213,7 @@ export function useRoadmapTopicChat({
     setMessages([]);
     setDraft("");
     setIsStreaming(false);
-    setElapsedSeconds(0);
   }, [topic.id]);
-
-  useEffect(() => {
-    if (!isStreaming) return;
-    const started = Date.now();
-    const timer = setInterval(() => {
-      setElapsedSeconds((Date.now() - started) / 1000);
-    }, 250);
-    return () => clearInterval(timer);
-  }, [isStreaming]);
 
   const stop = () => {
     abortRef.current?.abort();
@@ -264,7 +252,7 @@ export function useRoadmapTopicChat({
 
     setDraft("");
     setIsStreaming(true);
-    setElapsedSeconds(0);
+    setStartedAt(Date.now());
     setMessages((prev) => [...prev, userMsg, assistantMsg]);
 
     const controller = new AbortController();
@@ -348,7 +336,7 @@ export function useRoadmapTopicChat({
     draft,
     setDraft,
     isStreaming,
-    elapsedSeconds,
+    startedAt,
     send,
     stop,
     reset,

@@ -176,6 +176,18 @@ function coordinationReplyLabel(
   return null;
 }
 
+/** What an agent is doing. On a phone it has a line of its own, below the name. */
+const AGENT_ACTION_CLASS =
+  "min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)] max-sm:order-last max-sm:basis-full";
+
+/** How far the agents are, for as long as one of them works. */
+function workingLabel(agents: readonly ChatSubagentNode[]): string {
+  const live = agents.filter((agent) => isLiveSubagentStatus(agent.status)).length;
+  const asking = agents.filter((agent) => agent.status === "waiting_approval").length;
+  const working = live === agents.length ? "Working" : `${live} of ${agents.length} still working`;
+  return asking > 0 ? `${working} · ${asking} waiting for you` : working;
+}
+
 function coordinationAgentName(agentId: string, agents: ChatSubagentNode[]) {
   if (agentId === "coordinator") return "Coordinator";
   if (agentId === "Sara") return "Sara";
@@ -261,7 +273,13 @@ export function AgentSwarmPanel({
   activeTeamPresetId = null,
   onSelectiveRerun,
 }: AgentSwarmPanelProps) {
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded && swarm.phase !== "synthesizing");
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const hasRunningAgents = swarm.agents.some((agent) => isLiveSubagentStatus(agent.status));
+  // Until the reader decides, the agents are listed for as long as one of them works.
+  const isExpanded =
+    choice ??
+    (defaultExpanded &&
+      (hasRunningAgents || (!collapseAfterResponse && swarm.phase !== "synthesizing")));
   const [localInspectorAgentId, setLocalInspectorAgentId] = useState<string | null>(null);
   // The compact list stays the default; the graph is an optional view of the same agents.
   const [view, setView] = useState<SwarmView>("list");
@@ -277,10 +295,6 @@ export function AgentSwarmPanel({
   const [rerunBusy, setRerunBusy] = useState(false);
   const [rerunError, setRerunError] = useState<string | null>(null);
   const [rerunResult, setRerunResult] = useState<SelectiveRerunResponse | null>(null);
-
-  useEffect(() => {
-    if (collapseAfterResponse || swarm.phase === "synthesizing") setIsExpanded(false);
-  }, [collapseAfterResponse, swarm.phase]);
 
   useEffect(() => {
     if (teamPresets.length === 0) {
@@ -372,7 +386,6 @@ export function AgentSwarmPanel({
     (message) => message.kind === "handoff" || (message.kind === undefined && message.round > 1)
   ).length;
   const isDelegating = ["planning", "spawning"].includes(swarm.phase);
-  const hasRunningAgents = swarm.agents.some((agent) => isLiveSubagentStatus(agent.status));
   const coordinationMessages = swarm.messages.filter(
     (message) =>
       message.round > 1 ||
@@ -433,15 +446,17 @@ export function AgentSwarmPanel({
             ? "Mapping out the specialist plan"
             : swarm.phase === "spawning"
               ? `Launching ${totalCount} ${totalCount === 1 ? "specialist" : "specialists"}`
-              : swarm.phase === "deliberating"
-                ? "Reviewing findings"
-                : swarm.phase === "handoffs"
-                  ? "Waiting on specialist updates"
-                  : swarm.phase === "verifying"
-                    ? "Cross-checking findings for gaps"
-                    : swarm.phase === "synthesizing"
-                      ? "Bringing findings together"
-                      : `Thinking ${elapsed}s`;
+              : swarm.phase === "verifying"
+                ? "Cross-checking findings for gaps"
+                : hasRunningAgents
+                  ? workingLabel(swarm.agents)
+                  : swarm.phase === "deliberating"
+                    ? "Reviewing findings"
+                    : swarm.phase === "handoffs"
+                      ? "Waiting on specialist updates"
+                      : swarm.phase === "synthesizing"
+                        ? "Bringing findings together"
+                        : `Thinking ${elapsed}s`;
 
   return (
     <section
@@ -501,7 +516,7 @@ export function AgentSwarmPanel({
             type="button"
             aria-expanded={isExpanded}
             aria-label={`${isExpanded ? "Hide" : "Show"} ${countLabel}`}
-            onClick={() => setIsExpanded((previous) => !previous)}
+            onClick={() => setChoice(!isExpanded)}
             className="mb-2 inline-flex h-8 min-w-0 items-center gap-2 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)]"
           >
             {(hasRunningAgents || isDelegating) && <SubagentProgressIndicator />}
@@ -554,7 +569,7 @@ export function AgentSwarmPanel({
                       onClick={() => setView(option.value)}
                       className={`inline-flex h-6 items-center rounded-full border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
                         activeView === option.value
-                          ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-white"
+                          ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                           : "border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#171717)]"
                       }`}
                     >
@@ -621,7 +636,7 @@ export function AgentSwarmPanel({
                             >
                               <div
                                 data-component="task-tool-surface"
-                                className="flex min-w-0 flex-1 items-center gap-2 rounded-[8px] bg-neutral-100 px-3 py-2"
+                                className="flex min-w-0 flex-1 items-center gap-x-2 rounded-[8px] bg-neutral-100 px-3 py-2 max-sm:flex-wrap"
                               >
                                 {agent.status === "running" && (
                                   <SubagentProgressIndicator testId="subagent-progress-indicator" />
@@ -644,7 +659,7 @@ export function AgentSwarmPanel({
                                 {activeToolEvent ? (
                                   <span
                                     data-slot="basic-tool-tool-subtitle"
-                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                    className={AGENT_ACTION_CLASS}
                                   >
                                     {extraRunningTools > 0
                                       ? `${activeToolEvent.summary} (+${extraRunningTools} more)`
@@ -653,14 +668,14 @@ export function AgentSwarmPanel({
                                 ) : agent.currentAction ? (
                                   <span
                                     data-slot="basic-tool-tool-subtitle"
-                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                    className={AGENT_ACTION_CLASS}
                                   >
                                     {agent.currentAction}
                                   </span>
                                 ) : toolSummary ? (
                                   <span
                                     data-slot="basic-tool-tool-subtitle"
-                                    className="min-w-0 flex-1 truncate text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-weak,#5c5c5c)]"
+                                    className={AGENT_ACTION_CLASS}
                                     data-testid="chat-agent-tool-summary"
                                   >
                                     {toolSummary.calls}{" "}
@@ -955,7 +970,7 @@ export function AgentSwarmPanel({
                           disabled={rerunBusy || !selectedRerunPreset}
                           onClick={() => void handleRunSelectiveRerun()}
                           data-testid="selective-rerun-submit"
-                          className="rounded-[5px] bg-[var(--text-strong,#171717)] px-2.5 py-1 text-[11px] font-medium text-white hover:opacity-90 disabled:opacity-50"
+                          className="rounded-[5px] bg-[var(--text-strong,#171717)] px-2.5 py-1 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 disabled:opacity-50"
                         >
                           {rerunBusy ? "Re-running…" : "Re-run selected"}
                         </button>

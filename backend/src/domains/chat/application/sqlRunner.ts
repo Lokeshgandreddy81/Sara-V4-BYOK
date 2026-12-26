@@ -1,4 +1,6 @@
-import Database from "better-sqlite3";
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import os from "node:os";
 import {
   SQL_LAB_DEFAULT_TIMEOUT_MS,
   SQL_LAB_MAX_ROWS,
@@ -6,6 +8,8 @@ import {
   type SqlResultSet,
   type SqlTableSchemaSummary,
 } from "@charan-interiors/contracts";
+import { createToolConcurrencyQueue } from "./agentLoopResilience.js";
+import { learnerProcessEnvironment } from "./codingRunner.js";
 
 const ALLOWED_LEADING_KEYWORDS = new Set(["SELECT", "WITH", "VALUES", "EXPLAIN"]);
 
@@ -129,74 +133,134 @@ export function validateLearnerSql(
   };
 }
 
-function normalizeCellValue(raw: unknown): SqlCellValue {
-  if (raw === null || raw === undefined) return null;
-  if (typeof raw === "string" || typeof raw === "number" || typeof raw === "boolean") {
-    return raw;
-  }
-  if (typeof raw === "bigint") {
-    const asNum = Number(raw);
-    return Number.isSafeInteger(asNum) ? asNum : raw.toString();
-  }
-  if (raw instanceof Uint8Array || Buffer.isBuffer(raw)) {
-    return Buffer.from(raw).toString("utf8");
-  }
-  return String(raw);
-}
-
-interface MasterTableRow {
-  name: string;
-}
-
-interface TableInfoRow {
-  name: string;
-  type: string;
-  notnull: number;
-  pk: number;
-}
-
-interface CountRow {
-  count: number;
-}
-
-function quoteIdentifier(name: string): string {
-  return `"${name.replace(/"/g, '""')}"`;
-}
+/** Exercises share the server, so only a few run at a time. */
+const MAX_RUNNING = 3;
+const MAX_MEMORY_BYTES = 200 * 1024 * 1024;
+const MAX_OUTPUT_BYTES = 1024 * 1024;
+/** For starting the process. The limit itself is counted from the first statement. */
+const STARTUP_MS = 10_000;
 
 /**
- * Seeds an isolated in-memory SQLite database with `schemaSql` and introspects
- * all user tables, columns, and sample row counts.
+ * SQLite can't be interrupted, and this build ignores SQLite's own memory limits. So a second
+ * thread watches both and ends the whole process.
  */
-export function introspectSeededSchema(schemaSql: string): SqlTableSchemaSummary[] {
-  const db = new Database(":memory:");
-  try {
-    db.exec(schemaSql);
-    const tables = db
-      .prepare(
-        `SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name ASC`
-      )
-      .all() as MasterTableRow[];
+const WATCHDOG_SOURCE = `"use strict";
+const { writeSync } = require("node:fs");
+const { timeoutMs, maxBytes } = require("node:worker_threads").workerData;
+const startedAt = Date.now();
+const before = process.memoryUsage.rss();
+setInterval(() => {
+  const stopped =
+    Date.now() - startedAt > timeoutMs
+      ? "time"
+      : process.memoryUsage.rss() - before > maxBytes
+        ? "memory"
+        : null;
+  if (!stopped) return;
+  writeSync(1, JSON.stringify({ stopped }));
+  process.kill(process.pid, "SIGKILL");
+}, 10);`;
 
-    return tables.map((table) => {
-      const safeName = quoteIdentifier(table.name);
-      const colRows = db.prepare(`PRAGMA table_info(${safeName})`).all() as TableInfoRow[];
-      const countRow = db.prepare(`SELECT COUNT(*) AS count FROM ${safeName}`).get() as
-        CountRow | undefined;
-      return {
-        name: table.name,
-        columns: colRows.map((col) => ({
-          name: col.name,
-          type: col.type || "TEXT",
-          nullable: col.notnull === 0,
-          ...(col.pk > 0 ? { primaryKey: true } : {}),
-        })),
-        sampleRowCount: countRow?.count ?? 0,
-      };
-    });
-  } finally {
-    db.close();
+/**
+ * The process that runs an exercise. A setup script may only build tables: `ATTACH` and
+ * `VACUUM INTO` would open files of the server. SQLite itself says where each statement ends, so
+ * none can hide behind a quote or a comment.
+ */
+const SANDBOX_SOURCE = `"use strict";
+const { Worker } = require("node:worker_threads");
+const SETUP = new Set(["CREATE", "INSERT", "REPLACE", "UPDATE", "DELETE", "WITH", "SELECT",
+  "ALTER", "DROP", "BEGIN", "COMMIT", "END", "ANALYZE"]);
+const LEADING = /^(?:[\\s;]+|--[^\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$))*/;
+
+function seed(db, script) {
+  let rest = script.replace(LEADING, "");
+  while (rest) {
+    const keyword = (/^[a-z]+/i.exec(rest)?.[0] ?? "").toUpperCase();
+    if (keyword === "PRAGMA") {
+      // Settings are left out. Foreign keys are on anyway.
+      rest = rest.replace(/^[^;]*/, "").replace(LEADING, "");
+      continue;
+    }
+    if (!SETUP.has(keyword)) {
+      throw new Error((keyword || rest.slice(0, 20)) + " can't be used to set up an exercise. Use CREATE TABLE and INSERT.");
+    }
+    let end = -1;
+    for (;;) {
+      const next = rest.indexOf(";", end + 1);
+      end = next === -1 ? rest.length : next;
+      try {
+        db.prepare(rest.slice(0, end + 1));
+        break;
+      } catch (error) {
+        const goesOn = /incomplete input|unrecognized token/.test(error.message);
+        if (!goesOn || next === -1) throw error;
+      }
+    }
+    db.exec(rest.slice(0, end + 1));
+    rest = rest.slice(end + 1).replace(LEADING, "");
   }
 }
+
+function describeTables(db) {
+  const names = db
+    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
+    .pluck()
+    .all();
+  return names.map((name) => {
+    const quoted = '"' + name.replaceAll('"', '""') + '"';
+    return {
+      name,
+      columns: db.prepare("PRAGMA table_info(" + quoted + ")").all().map((column) => ({
+        name: column.name,
+        type: column.type || "TEXT",
+        nullable: column.notnull === 0,
+        ...(column.pk > 0 ? { primaryKey: true } : {}),
+      })),
+      sampleRowCount: db.prepare("SELECT COUNT(*) FROM " + quoted).pluck().get(),
+    };
+  });
+}
+
+function run({ sqlite, schemaSql, querySql, maxRows }) {
+  const Database = require(sqlite);
+  const db = new Database(":memory:");
+  const startedAt = Date.now();
+  let stage = "schema";
+  try {
+    seed(db, schemaSql);
+    const tables = describeTables(db);
+    stage = "query";
+    db.pragma("query_only = ON");
+    const statement = db.prepare(querySql);
+    if (!statement.reader) {
+      throw new Error("Statement did not return a result set. Submit a read-only SELECT query.");
+    }
+    const columns = statement.columns().map((column) => column.name);
+    const rows = [];
+    let truncated = false;
+    for (const row of statement.raw(true).iterate()) {
+      if (rows.length >= maxRows) {
+        truncated = true;
+        break;
+      }
+      rows.push(row.map((cell) => (Buffer.isBuffer(cell) ? cell.toString("utf8") : cell)));
+    }
+    const durationMs = Date.now() - startedAt;
+    return { ok: true, tables, result: { columns, rows, rowCount: rows.length, truncated, durationMs } };
+  } catch (error) {
+    return { ok: false, stage, error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => (input += chunk));
+process.stdin.on("end", () => {
+  const { watchdog, limits, ...exercise } = JSON.parse(input);
+  new Worker(watchdog, { eval: true, workerData: limits }).once("online", () => {
+    process.stdout.write(JSON.stringify(run(exercise)), () => process.exit());
+  });
+});`;
 
 export interface ExecuteSandboxedSqlParams {
   schemaSql: string;
@@ -206,81 +270,85 @@ export interface ExecuteSandboxedSqlParams {
 }
 
 export type ExecuteSandboxedSqlOutcome =
-  { ok: true; result: SqlResultSet } | { ok: false; error: string; timedOut?: boolean | undefined };
+  | { ok: true; tables: SqlTableSchemaSummary[]; result: SqlResultSet }
+  | { ok: false; stage: "schema" | "query"; error: string; timedOut?: boolean };
+
+const running = createToolConcurrencyQueue(MAX_RUNNING);
 
 /**
- * Executes a single read-only SQL query against an isolated, freshly seeded
- * in-memory `better-sqlite3` database with `PRAGMA query_only = ON`, row cap,
- * and wall-clock timeout guard.
+ * Sets up a fresh in-memory database with `schemaSql` and runs one read-only query on it, in a
+ * process of its own that is ended when it takes too much time or memory.
  */
-export function executeSandboxedSql(params: ExecuteSandboxedSqlParams): ExecuteSandboxedSqlOutcome {
+export async function executeSandboxedSql(
+  params: ExecuteSandboxedSqlParams
+): Promise<ExecuteSandboxedSqlOutcome> {
   const validation = validateLearnerSql(params.querySql);
-  if (!validation.ok) {
-    return { ok: false, error: validation.error };
-  }
-
-  const maxRows = Math.max(1, Math.min(SQL_LAB_MAX_ROWS, params.maxRows ?? SQL_LAB_MAX_ROWS));
+  if (!validation.ok) return { ok: false, stage: "query", error: validation.error };
   const timeoutMs = Math.max(10, Math.min(10_000, params.timeoutMs ?? SQL_LAB_DEFAULT_TIMEOUT_MS));
-
-  const db = new Database(":memory:", { timeout: timeoutMs });
-  const startedAt = Date.now();
-  const deadline = startedAt + timeoutMs;
-
-  try {
-    db.exec(params.schemaSql);
-    // Enforce read-only mode at the SQLite engine level after seeding.
-    db.pragma("query_only = ON");
-
-    const stmt = db.prepare(validation.normalizedSql);
-    if (!stmt.reader) {
-      return {
-        ok: false,
-        error: "Statement did not return a result set. Submit a read-only SELECT query.",
-      };
-    }
-
-    const columns = stmt.columns().map((col) => col.name);
-    const rows: SqlCellValue[][] = [];
-    let truncated = false;
-
-    const iterator = stmt.raw(true).iterate();
-    for (const rawRow of iterator) {
-      if (Date.now() > deadline) {
-        return {
-          ok: false,
-          timedOut: true,
-          error: `Query exceeded the ${timeoutMs}ms execution timeout.`,
-        };
-      }
-      if (rows.length >= maxRows) {
-        truncated = true;
-        break;
-      }
-      const tuple = Array.isArray(rawRow)
-        ? rawRow.map(normalizeCellValue)
-        : [normalizeCellValue(rawRow)];
-      rows.push(tuple);
-    }
-
-    return {
-      ok: true,
-      result: {
-        columns,
-        rows,
-        rowCount: rows.length,
-        truncated,
-        durationMs: Math.max(0, Date.now() - startedAt),
+  const output = await running.run(() =>
+    runSandbox(
+      {
+        sqlite: createRequire(import.meta.url).resolve("better-sqlite3"),
+        schemaSql: params.schemaSql,
+        querySql: validation.normalizedSql,
+        maxRows: Math.max(1, Math.min(SQL_LAB_MAX_ROWS, params.maxRows ?? SQL_LAB_MAX_ROWS)),
+        watchdog: WATCHDOG_SOURCE,
+        limits: { timeoutMs, maxBytes: MAX_MEMORY_BYTES },
       },
-    };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+      timeoutMs + STARTUP_MS
+    )
+  );
+  if (output === "too large") {
     return {
       ok: false,
-      error: message,
+      stage: "query",
+      error: "The result is too large to show. Select fewer rows or columns.",
     };
-  } finally {
-    db.close();
   }
+  let answer: ExecuteSandboxedSqlOutcome | { stopped: "time" | "memory" };
+  try {
+    answer = JSON.parse(output) as typeof answer;
+  } catch {
+    return { ok: false, stage: "query", error: "The query could not be run. Try it again." };
+  }
+  if (!("stopped" in answer)) return answer;
+  return {
+    ok: false,
+    stage: "query",
+    ...(answer.stopped === "time"
+      ? {
+          timedOut: true,
+          error: `This took longer than ${timeoutMs / 1000} seconds and was stopped. Look for a join without a condition, or a recursion that never ends.`,
+        }
+      : { error: "This needed too much memory and was stopped. Work with fewer rows." }),
+  };
+}
+
+/** What the process printed; nothing if it broke down. */
+function runSandbox(exercise: object, killAfterMs: number): Promise<string> {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, ["-e", SANDBOX_SOURCE], {
+      cwd: os.tmpdir(),
+      env: learnerProcessEnvironment(),
+      stdio: ["pipe", "pipe", "ignore"],
+      timeout: killAfterMs,
+      killSignal: "SIGKILL",
+    });
+    let output = "";
+    child.stdout.setEncoding("utf8");
+    child.stdout.on("data", (chunk: string) => {
+      output += chunk;
+      if (output.length <= MAX_OUTPUT_BYTES) return;
+      output = "too large";
+      child.stdout.destroy();
+      child.kill("SIGKILL");
+    });
+    // The process may end before it has read everything.
+    child.stdin.on("error", () => {});
+    child.on("error", () => resolve(""));
+    child.on("close", () => resolve(output));
+    child.stdin.end(JSON.stringify(exercise));
+  });
 }
 
 function normalizeCellForComparison(cell: SqlCellValue): string {

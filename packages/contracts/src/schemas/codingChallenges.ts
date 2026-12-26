@@ -201,7 +201,6 @@ export const CodingChallengeSubmitResponseSchema = z
 
 export const PoseCodingChallengeInputSchema = z
   .object({
-    id: z.string().trim().min(1).max(120).optional(),
     title: z.string().trim().min(1).max(300),
     prompt: NonWhitespaceStringSchema.max(20_000),
     language: NonWhitespaceStringSchema.max(80),

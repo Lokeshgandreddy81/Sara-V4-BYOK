@@ -98,7 +98,6 @@ describe("debugLab contract schemas", () => {
         messages: [{ role: "user", content: "/debug binary search" }],
         model: "gemini-2.5-flash",
         chatMode: "debug",
-        debugSubmission: { challengeId: "dbg-1" },
       }).success,
       true
     );

@@ -23,7 +23,19 @@ import {
   tokenizeProviderRequest,
   unredactedImagesAllowed,
 } from "../../../platform/privacy/providerPiiBoundary.js";
+import {
+  consumeSseFrames,
+  parseSseJsonPayload,
+  PROVIDER_FIRST_OUTPUT_TIMEOUT_MS,
+  type SseFrameSignal,
+  type SseSilenceLimits,
+} from "../application/swarmToolTurnAdapter.js";
 import { planAnthropicCacheBreakpoints } from "./promptCachePlanner.js";
+import {
+  classifyProviderFailure,
+  ProviderHttpError,
+  ProviderStalledError,
+} from "./providerErrors.js";
 
 export interface LlmGenerateParams {
   modelId: string;
@@ -61,37 +73,9 @@ export interface LlmGenerateResult {
 export type LlmStreamEvent =
   { type: "token"; delta: string } | { type: "done"; result: LlmGenerateResult };
 
-function getSseProviderError(
-  data: unknown,
-  eventType: string
-): { message: string; status?: number } | null {
-  if (!data || typeof data !== "object") return null;
-  const payload = data as Record<string, unknown>;
-  const error = payload.error;
-  if (!error && eventType !== "error" && payload.type !== "error") return null;
-
-  const errorPayload =
-    error && typeof error === "object" ? (error as Record<string, unknown>) : payload;
-  const message =
-    typeof error === "string"
-      ? error
-      : typeof errorPayload.message === "string"
-        ? errorPayload.message
-        : JSON.stringify(errorPayload);
-  const code = errorPayload.code ?? errorPayload.status ?? payload.code ?? payload.status;
-  const status = typeof code === "number" && code >= 400 && code <= 599 ? code : undefined;
-  const type = typeof errorPayload.type === "string" ? errorPayload.type : undefined;
-  const fullMessage = type && !message.includes(type) ? `${type}: ${message}` : message;
-
-  return { message: redactSecretsString(fullMessage), ...(status ? { status } : {}) };
-}
-
-const DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS = 90_000;
-const DEFAULT_SSE_CHUNK_TIMEOUT_MS = 25_000;
-const DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS = 120_000;
-const DEFAULT_SSE_EVENT_TIMEOUT_MS = 30_000;
+/** Longest silence once an answer without tools has started; such answers stream steadily. */
+const TEXT_STREAM_SILENCE_MS = 30_000;
 const PROVIDER_CONNECT_TIMEOUT_MS = 15_000;
-const PROVIDER_HEADERS_TIMEOUT_MS = 90_000;
 /** Longest silence allowed between response body chunks before the socket is dropped. */
 const PROVIDER_BODY_IDLE_TIMEOUT_MS = 300_000;
 
@@ -105,7 +89,7 @@ function cancelStreamReaderBounded(reader: ReadableStreamDefaultReader<Uint8Arra
 function readStreamChunkWithTimeout(
   reader: ReadableStreamDefaultReader<Uint8Array>,
   signal?: AbortSignal,
-  chunkTimeoutMs = DEFAULT_SSE_CHUNK_TIMEOUT_MS
+  chunkTimeoutMs = TEXT_STREAM_SILENCE_MS
 ): Promise<ReadableStreamReadResult<Uint8Array>> {
   if (signal?.aborted) {
     return Promise.reject(
@@ -136,11 +120,7 @@ function readStreamChunkWithTimeout(
             if (settled) return;
             settled = true;
             cleanup();
-            const err = new Error("Provider stream stalled (no data received).") as Error & {
-              code?: string;
-            };
-            err.code = "ETIMEDOUT";
-            reject(err);
+            reject(new ProviderStalledError("Provider stream stalled (no data received)."));
           }, chunkTimeoutMs)
         : undefined;
     signal?.addEventListener("abort", onAbort, { once: true });
@@ -161,171 +141,62 @@ function readStreamChunkWithTimeout(
   });
 }
 
+/** Streams a text-only answer: `extract` picks the text out of each event, `onEvent` sees it all. */
 export async function consumeSseResponse(
   response: Response,
   extract: (data: unknown) => string | null,
   onDelta: (delta: string) => void,
-  onEvent?: (data: unknown, eventType: string) => void,
+  onEvent?: (data: unknown, eventType: string) => SseFrameSignal | void,
   options?: {
     signal?: AbortSignal | undefined;
-    chunkTimeoutMs?: number | undefined;
-    eventTimeoutMs?: number | undefined;
+    limits?: Partial<SseSilenceLimits> | undefined;
+    /** Called when the provider closed the stream without saying the answer was finished. */
+    onCutShort?: (() => void) | undefined;
   }
 ): Promise<string> {
   if (!response.ok) {
-    const body = await response.text().catch(() => "");
-    const safeBody = redactSecretsString(body.slice(0, 1000) || response.statusText);
-    throw new Error(`Provider API error (${response.status}): ${safeBody}`);
+    throw new ProviderHttpError(
+      "Provider",
+      response,
+      (await response.text().catch(() => "")).slice(0, 1000)
+    );
   }
-  if (!response.body) throw new Error("Provider returned no streaming body.");
-  if (options?.signal?.aborted) {
-    await response.body.cancel().catch(() => undefined);
-    throw options.signal.reason instanceof Error
-      ? options.signal.reason
-      : new DOMException("The provider request was aborted.", "AbortError");
-  }
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let pending = "";
-  let currentEvent = "";
-  let dataLines: string[] = [];
+  const signal = options?.signal ?? new AbortController().signal;
   let full = "";
-  let reachedEnd = false;
-  // The short steady-state timeouts start at the first text, not the first byte: providers often
-  // send a content-less opening frame (role, message_start) and then reason in silence, and that
-  // wait is still part of time-to-first-token.
-  let receivedAnyText = false;
-  let lastFrameAt = Date.now();
+  const { aborted, completed } = await consumeSseFrames(
+    response,
+    signal,
+    ({ data, event }) => {
+      if (!data) return;
+      if (data === "[DONE]") return "end";
 
-  const dispatchFrame = () => {
-    if (dataLines.length === 0) {
-      currentEvent = "";
-      return;
-    }
-    const data = dataLines.join("\n");
-    const eventType = currentEvent;
-    currentEvent = "";
-    dataLines = [];
-    if (!data) return;
-    lastFrameAt = Date.now();
-    if (data === "[DONE]") return;
-
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(data);
-    } catch {
-      throw new Error("Provider returned malformed streaming data.");
-    }
-
-    const providerError = getSseProviderError(parsed, eventType);
-    if (providerError) {
-      const prefix = providerError.status ? ` (${providerError.status})` : "";
-      throw new Error(
-        `Provider API error${prefix}: ${providerError.message || response.statusText}`
-      );
-    }
-
-    onEvent?.(parsed, eventType);
-    const delta = extract(parsed);
-    if (delta) {
-      receivedAnyText = true;
-      full += delta;
-      onDelta(delta);
-    }
-  };
-
-  const processLine = (line: string) => {
-    if (line === "") {
-      dispatchFrame();
-      return;
-    }
-    if (line.startsWith(":")) return;
-    const colonIndex = line.indexOf(":");
-    const field = colonIndex === -1 ? line : line.slice(0, colonIndex);
-    const rawValue = colonIndex === -1 ? "" : line.slice(colonIndex + 1);
-    const value = rawValue.startsWith(" ") ? rawValue.slice(1) : rawValue;
-    if (field === "event") {
-      currentEvent = value.trim().toLowerCase();
-    } else if (field === "data") {
-      dataLines.push(value);
-    }
-  };
-
-  const drainLines = (flushRemainder: boolean) => {
-    let cursor = 0;
-    while (cursor < pending.length) {
-      const lfIndex = pending.indexOf("\n", cursor);
-      const crIndex = pending.indexOf("\r", cursor);
-      if (lfIndex === -1 && crIndex === -1) break;
-      const nextBreak =
-        lfIndex === -1 ? crIndex : crIndex === -1 ? lfIndex : Math.min(lfIndex, crIndex);
-      if (pending[nextBreak] === "\r" && nextBreak === pending.length - 1 && !flushRemainder) {
-        break;
+      const { payload, error } = parseSseJsonPayload(data, event);
+      if (error) {
+        const prefix = error.status ? ` (${error.status})` : "";
+        throw new Error(
+          `Provider API error${prefix}: ${redactSecretsString(error.message || response.statusText)}`
+        );
       }
-      processLine(pending.slice(cursor, nextBreak));
-      cursor =
-        pending[nextBreak] === "\r" && pending[nextBreak + 1] === "\n"
-          ? nextBreak + 2
-          : nextBreak + 1;
-    }
-    pending = pending.slice(cursor);
-    if (flushRemainder) {
-      if (pending.length > 0) {
-        processLine(pending);
-        pending = "";
-      }
-      dispatchFrame();
-    }
-  };
 
-  try {
-    while (true) {
-      const effectiveChunkTimeoutMs =
-        options?.chunkTimeoutMs ??
-        (receivedAnyText ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS);
-      const effectiveEventBudgetMs =
-        options?.eventTimeoutMs ??
-        (receivedAnyText ? DEFAULT_SSE_EVENT_TIMEOUT_MS : DEFAULT_SSE_INITIAL_EVENT_TIMEOUT_MS);
-      const remainingEventMs =
-        effectiveEventBudgetMs > 0
-          ? Math.max(0, effectiveEventBudgetMs - (Date.now() - lastFrameAt))
-          : effectiveChunkTimeoutMs;
-      if (effectiveEventBudgetMs > 0 && remainingEventMs === 0) {
-        const err = new Error(
-          "Provider stream stalled (no streaming events received)."
-        ) as Error & { code?: string };
-        err.code = "ETIMEDOUT";
-        throw err;
+      const signalled = onEvent?.(payload, event);
+      const delta = extract(payload);
+      if (delta) {
+        full += delta;
+        onDelta(delta);
       }
-      const effectiveTimeoutMs =
-        effectiveEventBudgetMs > 0 && effectiveChunkTimeoutMs > 0
-          ? Math.min(effectiveChunkTimeoutMs, remainingEventMs)
-          : effectiveEventBudgetMs > 0
-            ? remainingEventMs
-            : effectiveChunkTimeoutMs;
-      const { value, done } = await readStreamChunkWithTimeout(
-        reader,
-        options?.signal,
-        effectiveTimeoutMs
-      );
-      pending += decoder.decode(value, { stream: !done });
-      drainLines(done);
-      if (done) {
-        reachedEnd = true;
-        break;
-      }
-    }
-  } finally {
-    if (!reachedEnd) {
-      await cancelStreamReaderBounded(reader);
-    }
-    try {
-      reader.releaseLock();
-    } catch {
-      // Ignore already released lock.
-    }
-  }
+      return signalled ?? (delta ? "output" : undefined);
+    },
+    { betweenFramesMs: TEXT_STREAM_SILENCE_MS, ...options?.limits }
+  );
+  if (aborted) throw abortReason(signal);
+  if (!completed) options?.onCutShort?.();
   return full;
+}
+
+function abortReason(signal: AbortSignal): Error {
+  return signal.reason instanceof Error
+    ? signal.reason
+    : new DOMException("The provider request was aborted.", "AbortError");
 }
 
 export function normalizeMimeType(mime: string): string {
@@ -643,11 +514,17 @@ async function streamMultiProviderChat(
     text += delta;
     onDelta(delta);
   };
+  const markInterrupted = () => {
+    if (text.trim()) providerFinishReason ??= "STREAM_INTERRUPTED";
+  };
+  // Whatever broke the stream, the user has already read this much of the answer: keep it.
   const recoverInterruptedStream = (error: unknown) => {
-    if (!text.trim() || params.signal?.aborted || !isTransientProviderNetworkError(error)) {
-      throw error;
-    }
-    providerFinishReason ??= "STREAM_INTERRUPTED";
+    if (!text.trim() || params.signal?.aborted) throw error;
+    logEvent("Provider stream interrupted", {
+      provider,
+      failureCategory: classifyProviderFailure(error),
+    });
+    markInterrupted();
   };
 
   const genAiSpan = startGenAiSpan({
@@ -682,7 +559,6 @@ async function streamMultiProviderChat(
         });
         try {
           const iterator = stream[Symbol.asyncIterator]();
-          let receivedAnyChunk = false;
           while (true) {
             const nextPromise = iterator.next();
             const step = await new Promise<Awaited<typeof nextPromise>>((resolve, reject) => {
@@ -716,15 +592,9 @@ async function streamMultiProviderChat(
                   settled = true;
                   cleanup();
                   void iterator.return?.(undefined).catch(() => undefined);
-                  const err = new Error("Provider stream stalled (no data received).") as Error & {
-                    code?: string;
-                  };
-                  err.code = "ETIMEDOUT";
-                  reject(err);
+                  reject(new ProviderStalledError("Provider stream stalled (no data received)."));
                 },
-                receivedAnyChunk
-                  ? DEFAULT_SSE_CHUNK_TIMEOUT_MS
-                  : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+                text ? TEXT_STREAM_SILENCE_MS : PROVIDER_FIRST_OUTPUT_TIMEOUT_MS
               );
               params.signal?.addEventListener("abort", onAbort, { once: true });
               nextPromise.then(
@@ -743,7 +613,6 @@ async function streamMultiProviderChat(
               );
             });
             if (step.done) break;
-            receivedAnyChunk = true;
             const chunk = step.value;
             const candidates = (chunk as { candidates?: Array<{ finishReason?: unknown }> })
               .candidates;
@@ -774,13 +643,14 @@ async function streamMultiProviderChat(
               emitDelta(delta);
             }
           }
+          if (!googleFinishReason) markInterrupted();
           break;
         } catch (error) {
           if (
             geminiAttempt === 0 &&
             !text.trim() &&
             !params.signal?.aborted &&
-            isTransientProviderNetworkError(error)
+            isRetryableConnectionError(error)
           ) {
             await waitForProviderRetry(params.signal);
             continue;
@@ -808,18 +678,17 @@ async function streamMultiProviderChat(
       const reader = response.body.getReader();
       const events = new BedrockEventStream();
       let reachedEnd = false;
-      let receivedAnyChunk = false;
       try {
         while (true) {
           const { value, done } = await readStreamChunkWithTimeout(
             reader,
             params.signal,
-            receivedAnyChunk ? DEFAULT_SSE_CHUNK_TIMEOUT_MS : DEFAULT_SSE_INITIAL_CHUNK_TIMEOUT_MS
+            text ? TEXT_STREAM_SILENCE_MS : PROVIDER_FIRST_OUTPUT_TIMEOUT_MS
           );
-          receivedAnyChunk = true;
           if (done) {
             reachedEnd = true;
             events.finish();
+            if (!providerFinishReason) markInterrupted();
             break;
           }
           for (const { type, payload } of events.push(value)) {
@@ -893,6 +762,7 @@ async function streamMultiProviderChat(
                 cache_read_input_tokens?: unknown;
               };
             };
+            if (item.type === "message_stop") return "end";
             if (item.type !== "message_start" && item.type !== "message_delta") return;
             if (item.type === "message_delta") {
               providerFinishReason ??= safeProviderReason(item.delta?.stop_reason);
@@ -914,8 +784,9 @@ async function streamMultiProviderChat(
                 undefined,
                 anthropicCachedTokens
               ) ?? usage;
+            return item.type === "message_delta" && providerFinishReason ? "finish" : undefined;
           },
-          { signal: params.signal }
+          { signal: params.signal, onCutShort: markInterrupted }
         );
       } catch (error) {
         recoverInterruptedStream(error);
@@ -987,8 +858,9 @@ async function streamMultiProviderChat(
               item.usage?.prompt_tokens_details?.cached_tokens ?? item.usage?.cached_tokens
             );
             if (parsedUsage) usage = parsedUsage;
+            return providerFinishReason ? "finish" : undefined;
           },
-          { signal: params.signal }
+          { signal: params.signal, onCutShort: markInterrupted }
         );
       } catch (error) {
         recoverInterruptedStream(error);
@@ -997,12 +869,13 @@ async function streamMultiProviderChat(
     // If streaming finished without emitting any visible text, fall back once to non-streaming
     // with a boosted token budget before failing the turn. This recovers from streaming chunk drops,
     // reasoning models exhausting small streaming buffers, or empty SSE streams.
-    if (!text.trim() && !params.signal?.aborted) {
-      // Boost the budget for the retry, but never past the model's documented output limit.
-      const recoveryTokens = Math.max(
-        maxTokens,
-        Math.min(16384, modelMeta.maxOutputTokens ?? 16384)
-      );
+    // Boost the budget for the retry, but never past the model's documented output limit.
+    const recoveryTokens = Math.max(maxTokens, Math.min(16384, modelMeta.maxOutputTokens ?? 16384));
+    if (
+      !text.trim() &&
+      !params.signal?.aborted &&
+      retryCouldProduceText(providerFinishReason, recoveryTokens > maxTokens)
+    ) {
       try {
         if (usesGeminiApi(provider)) {
           if (!googleBlockReason && !googleFinishReason) {
@@ -1339,7 +1212,7 @@ async function fetchProviderWithRetry(
   try {
     response = await fetchProviderAttempt(url, init, allowLocalHttpForTests);
   } catch (error) {
-    if (!canReplayBody || init.signal?.aborted || !isTransientProviderNetworkError(error)) {
+    if (!canReplayBody || init.signal?.aborted || !isRetryableConnectionError(error)) {
       throw error;
     }
     await waitForProviderRetry(init.signal);
@@ -1358,6 +1231,14 @@ async function fetchProviderWithRetry(
   await response.body?.cancel().catch(() => undefined);
   await waitForProviderRetry(init.signal);
   return fetchProviderAttempt(url, init, allowLocalHttpForTests);
+}
+
+/** Whether asking again could help after an empty answer, given why the provider stopped. */
+function retryCouldProduceText(finishReason: string | undefined, hasLargerBudget: boolean) {
+  if (finishReason === "LENGTH" || finishReason === "MAX_TOKENS") return hasLargerBudget;
+  return !["CONTENT_FILTER", "CONTENT_FILTERED", "REFUSAL", "GUARDRAIL_INTERVENED"].includes(
+    finishReason ?? ""
+  );
 }
 
 function safeProviderReason(value: unknown): string | undefined {
@@ -1388,7 +1269,12 @@ function waitForProviderRetry(signal?: AbortSignal | null): Promise<void> {
   });
 }
 
-function isTransientProviderNetworkError(error: unknown): boolean {
+/**
+ * True when the request never got a proper answer from the provider and is worth sending again.
+ * A provider that accepted the request and then stayed silent is not: that would only double an
+ * already long wait.
+ */
+function isRetryableConnectionError(error: unknown): boolean {
   const connectionFailureCodes = new Set([
     "ECONNREFUSED",
     "ECONNRESET",
@@ -1400,12 +1286,10 @@ function isTransientProviderNetworkError(error: unknown): boolean {
     "EPIPE",
     "UND_ERR_CONNECT_TIMEOUT",
     "UND_ERR_SOCKET",
-    "UND_ERR_HEADERS_TIMEOUT",
-    "UND_ERR_BODY_TIMEOUT",
   ]);
   let cause: unknown = error;
   for (let depth = 0; depth < 4 && cause instanceof Error; depth += 1) {
-    if (cause.name === "AbortError") return false;
+    if (cause.name === "AbortError" || cause instanceof ProviderStalledError) return false;
     const code = (cause as Error & { code?: unknown }).code;
     if (typeof code === "string" && connectionFailureCodes.has(code)) return true;
     if (
@@ -1418,6 +1302,15 @@ function isTransientProviderNetworkError(error: unknown): boolean {
     cause = cause.cause;
   }
   return false;
+}
+
+/** Undici reports a header timeout as a bare "fetch failed"; name it for what it is. */
+function asStalledIfHeadersTimedOut(error: unknown): unknown {
+  const cause = error instanceof Error ? error.cause : undefined;
+  const code = cause instanceof Error ? (cause as Error & { code?: unknown }).code : undefined;
+  return code === "UND_ERR_HEADERS_TIMEOUT"
+    ? new ProviderStalledError("Provider timed out before starting a response.", { cause: error })
+    : error;
 }
 
 /**
@@ -1478,7 +1371,7 @@ async function fetchProviderAttempt(
   }) as LookupFunction;
   const dispatcher = new Agent({
     connectTimeout: PROVIDER_CONNECT_TIMEOUT_MS,
-    headersTimeout: PROVIDER_HEADERS_TIMEOUT_MS,
+    headersTimeout: PROVIDER_FIRST_OUTPUT_TIMEOUT_MS,
     bodyTimeout: PROVIDER_BODY_IDLE_TIMEOUT_MS,
     connect: { lookup: pinnedLookup },
   });
@@ -1487,7 +1380,7 @@ async function fetchProviderAttempt(
     response = await fetch(url, { ...init, redirect: "error", dispatcher } as RequestInit);
   } catch (error) {
     await dispatcher.close();
-    throw error;
+    throw asStalledIfHeadersTimedOut(error);
   }
   if (!response.body) {
     await dispatcher.close();
@@ -1715,7 +1608,7 @@ function resolveProviderReasoningEffort(
   if (provider === "openrouter" && getModelMeta(modelId).supportsReasoning === true) {
     return effort === "xhigh" ? "high" : effort;
   }
-  if (provider === "xai" && modelId === "grok-4.7") return effort === "max" ? undefined : effort;
+  if (provider === "xai" && modelId === "grok-4.7") return effort === "max" ? "xhigh" : effort;
   if (provider === "kimi" && modelId === "kimi-k3.1-pro") {
     return effort === "low" || effort === "max" ? effort : "high";
   }
@@ -1782,9 +1675,29 @@ function supportsProviderReasoningEffort(provider: ProviderId, modelId: string):
   if (provider === "google") return getModelMeta(modelId).supportsReasoning === true;
   return (
     resolveProviderReasoningEffort(provider, modelId, "medium") !== undefined ||
-    (provider === "xai" && modelId === "grok-4.7") ||
     (provider === "deepseek" && ["deepseek-v4.1-flash", "deepseek-v4-pro"].includes(modelId))
   );
+}
+
+/**
+ * The effort to send with a tool turn, in the provider's own terms. Undefined leaves the model on
+ * its provider's default: the user chose nothing, or the model has no reviewed effort control.
+ */
+export function resolveToolTurnEffort(
+  params: Pick<LlmGenerateParams, "modelId" | "effort">,
+  provider: ProviderId,
+  upstreamModelId: string
+): string | undefined {
+  if (!params.effort) return undefined;
+  const effortModelId = resolveEffortModelId(params.modelId, provider, upstreamModelId);
+  if (!supportsNativeReasoningEffort(effortModelId, provider, upstreamModelId)) return undefined;
+  const effort = resolveEffort(params.effort);
+  if (provider === "google") return resolveGeminiThinkingLevel(effort);
+  // An OpenAI model Sara has not reviewed may stop at high; every one of them accepts that.
+  if (provider === "openai" && !CURATED_MODELS.has(effortModelId)) {
+    return effort === "xhigh" || effort === "max" ? "high" : effort;
+  }
+  return resolveProviderReasoningEffort(provider, effortModelId, effort);
 }
 
 function openAiCompatibleEffortPayload(
@@ -1797,12 +1710,13 @@ function openAiCompatibleEffortPayload(
   const isReasoning =
     supportsNativeEffort || (provider === "openai" && isOpenAiReasoningModel(modelId));
   if (OPENAI_API_FAMILY.has(provider) && isReasoning) {
-    return { reasoning_effort: effort, max_completion_tokens: maxTokens };
+    return {
+      // Chat Completions stops at xhigh; only the Responses API takes max.
+      reasoning_effort: effort === "max" ? "xhigh" : effort,
+      max_completion_tokens: maxTokens,
+    };
   }
   if (!supportsNativeEffort) return { temperature: 0.2, max_tokens: maxTokens };
-  if (provider === "openai") {
-    return { reasoning_effort: effort, max_completion_tokens: maxTokens };
-  }
 
   const reasoningEffort = resolveProviderReasoningEffort(provider, modelId, effort);
   return {
@@ -1934,7 +1848,7 @@ async function callAnthropic(params: {
   const finishReason = safeProviderReason(data.stop_reason);
   if (
     params.responseFormat === "json" &&
-    finishReason === "max_tokens" &&
+    finishReason === "MAX_TOKENS" &&
     toolInput !== undefined &&
     typeof toolInput === "object" &&
     toolInput !== null &&

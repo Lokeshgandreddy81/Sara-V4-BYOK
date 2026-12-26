@@ -17,6 +17,7 @@ import {
   type DebugLabGradeResult,
   type SanitizedDebugLabChallenge,
 } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export function canSubmitDebugPatch(code: string, isSubmitting = false): boolean {
   return !isSubmitting && isCodingAnswerReady(code);
@@ -175,7 +176,9 @@ export const DebugLabCard: React.FC<DebugLabCardProps> = ({
         <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-wide text-amber-800">
           Reported Symptom
         </div>
-        <div className="whitespace-pre-wrap">{vm.symptom}</div>
+        <div className="whitespace-pre-wrap">
+          <ExerciseText text={vm.symptom} />
+        </div>
       </div>
 
       {/* Hints */}
@@ -205,7 +208,9 @@ export const DebugLabCard: React.FC<DebugLabCardProps> = ({
           {revealedHintCount > 0 && (
             <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
               {hints.slice(0, revealedHintCount).map((hint, idx) => (
-                <li key={idx}>{hint}</li>
+                <li key={idx}>
+                  <ExerciseText text={hint} />
+                </li>
               ))}
             </ol>
           )}

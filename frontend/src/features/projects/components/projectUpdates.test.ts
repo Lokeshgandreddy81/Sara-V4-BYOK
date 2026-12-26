@@ -1,12 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  MAX_PROJECT_TOKENS,
-  estimateProjectTokens,
-  formatTokens,
-  type ProjectItem,
-  type ProjectSession,
-} from "./projectTypes";
+import type { ProjectItem, ProjectSession } from "./projectTypes";
 import { applyProjectSessionUpdate } from "./projectUpdates";
 
 test("session updates preserve newer project fields from concurrent edits", () => {
@@ -191,32 +185,6 @@ test("session updates handle project with undefined sessions array gracefully", 
   assert.equal(result.updatedAt, 280);
 });
 
-test("estimateProjectTokens accurately computes and bounds token usage against MAX_PROJECT_TOKENS", () => {
-  assert.equal(estimateProjectTokens(), 0);
-  assert.equal(estimateProjectTokens("", []), 0);
-
-  // 400 chars -> 100 tokens
-  const instructions = "a".repeat(400);
-  assert.equal(estimateProjectTokens(instructions), 100);
-
-  // 400 chars + 400 bytes -> 200 tokens
-  const files = [{ size: 400 }];
-  assert.equal(estimateProjectTokens(instructions, files), 200);
-
-  // Huge character and byte volume capped at MAX_PROJECT_TOKENS (200k)
-  const hugeFiles = [{ size: 5_000_000 }];
-  assert.equal(estimateProjectTokens(instructions, hugeFiles), MAX_PROJECT_TOKENS);
-});
-
-test("formatTokens formats token metrics with standard metric suffixes", () => {
-  assert.equal(formatTokens(0), "0");
-  assert.equal(formatTokens(950), "950");
-  assert.equal(formatTokens(1_000), "1.0k");
-  assert.equal(formatTokens(15_400), "15.4k");
-  assert.equal(formatTokens(200_000), "200.0k");
-  assert.equal(formatTokens(1_500_000), "1.5M");
-});
-
 test("session rename preserves conversation messages and updates session title and timestamp", () => {
   const initialSession: ProjectSession = {
     id: "sess-claude-parity",
@@ -250,19 +218,4 @@ test("session rename preserves conversation messages and updates session title a
   assert.equal(updatedProject.sessions?.[0].title, "Market Q3 Financials Analysis");
   assert.equal(updatedProject.sessions?.[0].messages.length, 2);
   assert.equal(updatedProject.updatedAt, 1500);
-});
-
-test("knowledge files estimation scales dynamically when files are added to a project", () => {
-  const instructions = "Adhere to strict financial auditing standards.";
-  const initialTokens = estimateProjectTokens(instructions, []);
-  assert.ok(initialTokens > 0);
-
-  const file1 = { size: 4000 };
-  const file2 = { size: 12000 };
-  const withOneFile = estimateProjectTokens(instructions, [file1]);
-  const withTwoFiles = estimateProjectTokens(instructions, [file1, file2]);
-
-  assert.ok(withOneFile > initialTokens);
-  assert.ok(withTwoFiles > withOneFile);
-  assert.ok(withTwoFiles <= MAX_PROJECT_TOKENS);
 });

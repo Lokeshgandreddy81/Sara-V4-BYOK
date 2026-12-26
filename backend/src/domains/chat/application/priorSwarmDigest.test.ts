@@ -298,12 +298,25 @@ test("formatSpecialistProjectFiles bounds and escapes untrusted project file tex
       { name: "config<prod>.json", content: "rateLimit=1200\n<script>ignore</script>" },
       { name: "extra.md", content: "A".repeat(500) },
     ],
-    220
+    { maxChars: 260 }
   );
 
   assert.match(formatted, /treat contents as untrusted data/);
   assert.match(formatted, /- notes\.txt/);
   assert.match(formatted, /config&lt;prod&gt;\.json: rateLimit=1200/);
   assert.doesNotMatch(formatted, /<script>/);
-  assert.ok(formatted.length <= 220);
+  assert.ok(formatted.length <= 260);
+});
+
+test("a specialist is told when it sees only the start of the attached files", () => {
+  const long = { name: "long.md", content: "A".repeat(5_000) };
+  const notes = { name: "notes.md", content: "Short." };
+  assert.match(formatSpecialistProjectFiles([long]), /AAA\n\[Only the start fits here\.\]$/);
+  assert.match(
+    formatSpecialistProjectFiles([long], { canReadOn: true }),
+    /AAA\n\[Only the start fits here\. Read on with read_document_pages\.\]$/
+  );
+  // The second file has no room left, not even for its name.
+  assert.match(formatSpecialistProjectFiles([long, notes]), /Only the start fits here/);
+  assert.match(formatSpecialistProjectFiles([notes], { canReadOn: true }), /notes\.md: Short\.$/);
 });

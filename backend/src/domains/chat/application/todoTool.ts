@@ -1,13 +1,13 @@
-import type {
-  ChatProgressEvent,
-  ChatProgressTask,
-  ChatTaskStatus,
+import {
+  MAX_PLAN_TASKS,
+  type ChatProgressEvent,
+  type ChatProgressTask,
+  type ChatTaskStatus,
 } from "@charan-interiors/contracts";
 
 export const TODO_STATUSES = ["pending", "in_progress", "completed", "cancelled"] as const;
 export type TodoStatus = (typeof TODO_STATUSES)[number];
 
-export const MAX_TODO_ITEMS = 12;
 const MAX_TODO_ID_LENGTH = 32;
 const MAX_PROGRESS_TITLE_LENGTH = 80;
 const MIN_TODO_CONTENT_LENGTH = 3;
@@ -42,8 +42,8 @@ export const TODO_WRITE_TOOL_DEFINITION = {
       todos: {
         type: "array",
         minItems: 0,
-        maxItems: MAX_TODO_ITEMS,
-        description: "The updated todo list (0 to 12 items; empty array clears all todos).",
+        maxItems: MAX_PLAN_TASKS,
+        description: `The updated todo list (0 to ${MAX_PLAN_TASKS} items; empty array clears all todos).`,
         items: {
           type: "object",
           properties: {
@@ -173,10 +173,10 @@ export function executeTodoWrite(
     return { isError: true, content: "Error: todos must be an array." };
   }
 
-  if (rawTodos.length > MAX_TODO_ITEMS) {
+  if (rawTodos.length > MAX_PLAN_TASKS) {
     return {
       isError: true,
-      content: `Error: todos cannot contain more than ${MAX_TODO_ITEMS} items (received ${rawTodos.length}).`,
+      content: `Error: todos cannot contain more than ${MAX_PLAN_TASKS} items (received ${rawTodos.length}).`,
     };
   }
 

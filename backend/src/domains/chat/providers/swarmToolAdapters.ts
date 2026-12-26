@@ -4,18 +4,25 @@ import type {
   SwarmToolCall,
   SwarmToolStreamEvent,
   SwarmToolTurnAdapter,
+  SwarmToolTurnParams,
   SwarmToolTurnResult,
 } from "../application/swarmToolTurnAdapter.js";
 import {
   activeProviderPiiVault,
   type ProviderPiiVault,
 } from "../../../platform/privacy/providerPiiBoundary.js";
+import {
+  createLeakedMarkupFilter,
+  parseWrittenToolCalls,
+  takeOutLeakedMarkup,
+} from "../application/leakedMarkup.js";
 import { createAnthropicSwarmToolTurnAdapter } from "./anthropicSwarmToolAdapter.js";
 import { createGeminiSwarmToolTurnAdapter } from "./geminiSwarmToolAdapter.js";
 import {
   createOpenAiCompatibleSwarmToolTurnAdapter,
   isOpenAiCompatibleSwarmProvider,
 } from "./openAiCompatibleSwarmToolAdapter.js";
+import { createOpenAiResponsesSwarmToolTurnAdapter } from "./openAiResponsesSwarmToolAdapter.js";
 
 type AdapterParams = Pick<
   LlmGenerateParams,
@@ -25,6 +32,7 @@ type AdapterParams = Pick<
   | "injectedApiKey"
   | "injectedBaseUrl"
   | "allowLocalHttpForTests"
+  | "effort"
 >;
 
 export function supportsSwarmTools(provider: ProviderId): boolean {
@@ -50,8 +58,74 @@ export function createSwarmToolTurnAdapter(params: AdapterParams): SwarmToolTurn
   const adapter =
     createAnthropicSwarmToolTurnAdapter(params) ??
     createGeminiSwarmToolTurnAdapter(params) ??
+    createOpenAiResponsesSwarmToolTurnAdapter(params) ??
     createOpenAiCompatibleSwarmToolTurnAdapter(params);
-  return adapter ? withProviderPiiRestore(adapter) : null;
+  if (!adapter) return null;
+  const { contextWindowTokens } = getModelMeta(resolveLiveModelId(params.modelId));
+  return { ...withProviderPiiRestore(withoutLeakedMarkup(adapter)), contextWindowTokens };
+}
+
+/**
+ * Keeps markup some models write into their answer, for thoughts and tool calls, away from the
+ * reader and out of the history. A tool call written that way still runs, if the turn made no
+ * proper one; otherwise the model would wait for a result that never comes.
+ */
+export function withoutLeakedMarkup(adapter: SwarmToolTurnAdapter): SwarmToolTurnAdapter {
+  const clean = (result: SwarmToolTurnResult, turnParams: SwarmToolTurnParams) => {
+    const { text, toolMarkup } = takeOutLeakedMarkup(result.text);
+    if (text === result.text) return result;
+    const offered = new Set(turnParams.tools.map((tool) => tool.name));
+    const written =
+      result.toolCalls.length === 0 && result.stopReason === "end_turn"
+        ? toolMarkup.flatMap((markup) => parseWrittenToolCalls(markup, offered))
+        : [];
+    return {
+      ...result,
+      text: text.trim() ? text : "",
+      ...(written.length > 0
+        ? {
+            stopReason: "tool_use" as const,
+            toolCalls: written.map((call, index) => ({
+              ...call,
+              id: `written_${turnParams.messages.length}_${index}`,
+            })),
+          }
+        : {}),
+    };
+  };
+  const stream = adapter.streamToolTurn?.bind(adapter);
+  return {
+    providerId: adapter.providerId,
+    modelUsed: adapter.modelUsed,
+    runToolTurn: async (turnParams) => clean(await adapter.runToolTurn(turnParams), turnParams),
+    ...(stream
+      ? {
+          async streamToolTurn(
+            turnParams: SwarmToolTurnParams,
+            onEvent: (event: SwarmToolStreamEvent) => void
+          ) {
+            const filter = createLeakedMarkupFilter({
+              onText: (delta) => onEvent({ type: "text_delta", delta }),
+              onThinking: (delta) => onEvent({ type: "reasoning_delta", delta }),
+            });
+            const result = await stream(turnParams, (event) => {
+              if (event.type === "text_delta") {
+                filter.push(event.delta);
+                return;
+              }
+              if (event.type === "finish") {
+                filter.finish();
+                onEvent({ ...event, result: clean(event.result, turnParams) });
+                return;
+              }
+              onEvent(event);
+            });
+            filter.finish();
+            return clean(result, turnParams);
+          },
+        }
+      : {}),
+  };
 }
 
 /** Signatures and provider reasoning stay as the model sent them; only inputs carry user values. */

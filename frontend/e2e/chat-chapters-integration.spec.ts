@@ -22,7 +22,7 @@ const MINIMAL_VALID_PDF = Buffer.from(
 );
 
 test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)", () => {
-  test("keeps plain threads clean, verifies honest Hybrid RAG status, handles multi-PDF & re-attach into 3-pane reader, and prevents cross-thread leakage", async ({
+  test("keeps plain threads clean, says honestly whether a PDF is searchable, handles multi-PDF & re-attach into 3-pane reader, and prevents cross-thread leakage", async ({
     page,
   }) => {
     const plainConvId = "e2e-plain-thread-1";
@@ -300,7 +300,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(page.getByTestId("inline-chapters-entry-card")).toHaveCount(0);
     await page.screenshot({ path: "/tmp/option-b-1-plain-thread.png", fullPage: false });
 
-    // 2. Unindexed PDF-linked thread: backend index-status=false overwrites stale true -> NO Hybrid RAG pill!
+    // 2. Unindexed PDF-linked thread: backend index-status=false overwrites stale true -> not called searchable
     const pdfThreadBtn = page
       .getByRole("group", { name: /Conversation: DDIA Chapter 5 Replication/ })
       .getByRole("button")
@@ -319,7 +319,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(inlineCard).toBeVisible();
     await expect(inlineCard).toContainText("DDIA_Chapter5_Replication.pdf");
     await expect(inlineCard).toContainText("3 pages");
-    await expect(inlineCard).not.toContainText("Hybrid RAG");
+    await expect(inlineCard).not.toContainText("Searchable");
     await expect(page.getByTestId("inline-open-chapters-cta")).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-2-pdf-linked-thread.png", fullPage: false });
 
@@ -332,7 +332,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
       "aria-selected",
       "true"
     );
-    await expect(page.getByText("Hybrid RAG ready")).toHaveCount(0);
+    await expect(page.getByText("Searchable")).toHaveCount(0);
     await expect(page.getByTestId("reattach-linked-pdf-button")).toBeVisible();
     await page.screenshot({ path: "/tmp/option-b-3-chapters-view.png", fullPage: false });
 
@@ -376,7 +376,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     await expect(page.getByTestId("chat-chapters-mode-toggle")).toHaveCount(0);
     await expect(page.getByTestId("inline-chapters-entry-card")).toBeVisible();
 
-    // 6. Multi-PDF thread: ONLY latest PDF turn renders the card, and real indexed=true shows Hybrid RAG pill.
+    // 6. Multi-PDF thread: ONLY latest PDF turn renders the card, and real indexed=true says so.
     const multiPdfBtn = page
       .getByRole("group", { name: /Conversation: Multi-PDF Consensus Study/ })
       .getByRole("button")
@@ -387,7 +387,7 @@ test.describe("Option B — Seamless In-Thread Chat ↔ Chapters (Gemini Dark)",
     const multiCard = page.getByTestId("inline-chapters-entry-card");
     await expect(multiCard).toContainText("BookB_Consensus.pdf");
     await expect(multiCard).toContainText("2 pages");
-    await expect(multiCard).toContainText("Hybrid RAG");
+    await expect(multiCard).toContainText("Searchable");
     await page.screenshot({ path: "/tmp/option-b-5-multi-pdf-hybrid.png", fullPage: false });
 
     // 6b. Click "Open Chapters" on a saved-PDF thread (with storagePath): auto-loads directly into full-screen 3-pane reader!

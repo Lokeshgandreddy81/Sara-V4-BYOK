@@ -44,6 +44,10 @@ export interface SwarmToolDefinition {
   readOnly: boolean;
   /** Overrides the session's per-tool timeout (remote connectors are slower than local reads). */
   timeoutMs?: number;
+  /** Overrides how much of a result the caller reads, for tools that return whole texts. */
+  maxOutputChars?: number;
+  /** Not in the model's tool list, which has no room for it. The model finds it by searching. */
+  isUnlisted?: boolean;
   /** Activity line shown while the tool runs. */
   activityLabel?: (input: Record<string, unknown>) => string;
   description: string;

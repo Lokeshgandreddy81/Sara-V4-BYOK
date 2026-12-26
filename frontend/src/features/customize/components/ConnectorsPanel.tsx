@@ -775,7 +775,7 @@ function OAuthClientForm({
       <p className="mt-0.5 text-[12.5px] text-neutral-500">
         {replacingExisting
           ? "Create or select the replacement OAuth app in the service's developer settings with this redirect URL, then enter its client ID. The secret is only needed if the service issued one. Your current connection stays available until sign-in succeeds."
-          : "This server doesn&rsquo;t let apps register themselves. Create an OAuth app in its developer settings with this redirect URL, then enter the app&rsquo;s client ID. The secret is only needed if the server issued one. Both are stored encrypted in your vault."}
+          : "This server doesn’t let apps register themselves. Create an OAuth app in its developer settings with this redirect URL, then enter the app’s client ID. The secret is only needed if the server issued one. Both are stored encrypted in your vault."}
       </p>
       {catalog?.oauthSetup && (
         <p className="mt-2 text-[12.5px] text-neutral-700">

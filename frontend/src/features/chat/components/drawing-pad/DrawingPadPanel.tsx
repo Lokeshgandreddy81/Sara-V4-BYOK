@@ -9,6 +9,8 @@ export interface DrawingPadPanelProps {
   onStateChange: (next: DrawingCanvasSnapshot) => void;
   reference: DrawingReference | null;
   onClose: () => void;
+  /** Where it is shown. */
+  className?: string;
 }
 
 /**
@@ -20,13 +22,14 @@ export const DrawingPadPanel: React.FC<DrawingPadPanelProps> = ({
   onStateChange,
   reference,
   onClose,
+  className = "",
 }) => {
   const pending = isDrawingPending(state);
   return (
     <aside
       data-testid="drawing-pad-panel"
       aria-label="Drawing pad"
-      className="fixed bottom-28 left-1/2 z-[60] flex w-[min(46rem,calc(100vw-2rem))] -translate-x-1/2 flex-col gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-3 shadow-lg"
+      className={`flex flex-col gap-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-3 shadow-lg ${className}`}
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}

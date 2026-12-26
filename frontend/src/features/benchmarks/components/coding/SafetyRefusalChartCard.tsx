@@ -11,6 +11,7 @@ import { ChartModelLabels } from "../ui/ChartModelLabels";
 import { computeResponsiveBarChartLayout } from "../ui/chartModelLabelLayout";
 import { useChartContainerWidth } from "../ui/useChartContainerWidth";
 import { ModelsFilterControl } from "../ui/ChartCardControls";
+import { pageRect } from "../../../../app/theme/pageZoom";
 
 type SafetyTab = "index" | "deepSwe" | "terminalBench" | "sweAtlas";
 
@@ -176,8 +177,8 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
     model: CodingAgentModelItem,
     topY: number
   ) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    const clientRect = event.currentTarget.getBoundingClientRect();
+    const rect = containerRef.current && pageRect(containerRef.current);
+    const clientRect = pageRect(event.currentTarget);
     if (rect) {
       setTooltipPos({
         x: clientRect.left - rect.left + clientRect.width / 2,

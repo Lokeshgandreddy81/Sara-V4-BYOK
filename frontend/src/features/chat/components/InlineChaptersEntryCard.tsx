@@ -24,7 +24,7 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
     metaParts.push(`${chapterCount} ${chapterCount === 1 ? "chapter" : "chapters"}`);
   }
   if (hybridRagIndexed) {
-    metaParts.push("Hybrid RAG");
+    metaParts.push("Searchable");
   }
   if (metaParts.length === 0) {
     metaParts.push("PDF document");

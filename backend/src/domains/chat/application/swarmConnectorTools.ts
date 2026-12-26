@@ -1,7 +1,24 @@
 import crypto from "node:crypto";
-import type { WebSearchFn } from "./subagentBuiltinTypes.js";
+import {
+  connectorSearchTools,
+  FIND_CONNECTOR_TOOLS_NAME,
+  findConnectorTools,
+} from "./connectorToolSearch.js";
 import type { McpToolBinding } from "./subagentExternalAdapters.js";
 import type { SwarmToolDefinition, SwarmToolExecutionResult } from "./swarmWorkspaceTools.js";
+import {
+  executeWebFetch,
+  formatWebSearchResults,
+  readWebFetchUrl,
+  readWebSearchInput,
+  WEB_FETCH_TOOL_DEFINITION,
+  WEB_FETCH_TOOL_NAME,
+  WEB_SEARCH_TOOL_DEFINITION,
+  WEB_SEARCH_TOOL_NAME,
+  type WebFetchFn,
+  type WebSearchFn,
+} from "./webTools.js";
+import { sanitizeTraceSegment } from "./toolTrace.js";
 
 /** Remote MCP servers and search APIs answer slower than local workspace reads. */
 export const SWARM_CONNECTOR_TIMEOUT_MS = 45_000;
@@ -10,6 +27,8 @@ export const SWARM_CONNECTOR_TIMEOUT_MS = 45_000;
  * up to the five-minute approval timeout, so its budget covers that wait too.
  */
 export const SWARM_MCP_TIMEOUT_MS = SWARM_CONNECTOR_TIMEOUT_MS + 5 * 60_000;
+/** A long article. The usual limit would cut a page after its introduction. */
+const MAX_PAGE_CHARS = 20_000;
 
 function canonicalizeJson(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalizeJson);
@@ -107,6 +126,7 @@ function fromMcpBinding(
     name,
     capabilityId: "connectors",
     readOnly: false,
+    ...(binding.isUnlisted ? { isUnlisted: true } : {}),
     timeoutMs: SWARM_MCP_TIMEOUT_MS,
     description: binding.definition.description,
     inputSchema: binding.definition.input_schema,
@@ -137,41 +157,28 @@ function fromMcpBinding(
 
 function webSearchTool(webSearchFn: WebSearchFn): SwarmToolDefinition {
   return {
-    name: "web_search",
+    name: WEB_SEARCH_TOOL_NAME,
     capabilityId: "connectors",
     readOnly: true,
     timeoutMs: SWARM_CONNECTOR_TIMEOUT_MS,
-    description:
-      "Search the web with the user's own search key. Returns titles, URLs and snippets; cite the URLs you rely on.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "The search query." },
-        maxResults: { type: "number", description: "1 to 10 results (default 5)." },
-      },
-      required: ["query"],
+    description: WEB_SEARCH_TOOL_DEFINITION.description,
+    inputSchema: WEB_SEARCH_TOOL_DEFINITION.input_schema,
+    activityLabel: (input) => {
+      const { query } = readWebSearchInput(input);
+      return query ? `Searching the web for “${query.slice(0, 60)}”` : "Searching the web";
     },
-    activityLabel: (input) =>
-      typeof input["query"] === "string"
-        ? `Searching the web for “${input["query"].slice(0, 60)}”`
-        : "Searching the web",
     execute: async (input, ctx): Promise<SwarmToolExecutionResult> => {
-      const query = typeof input["query"] === "string" ? input["query"].trim() : "";
+      const { query, maxResults } = readWebSearchInput(input);
       if (!query) {
         return {
           status: "failed",
-          sourceLabel: "web_search",
+          sourceLabel: WEB_SEARCH_TOOL_NAME,
           excerpt: "",
           errorCode: "invalid_arguments",
         };
       }
-      const requested = Number(input["maxResults"]);
-      const maxResults = Number.isFinite(requested) ? Math.min(10, Math.max(1, requested)) : 5;
       const results = await webSearchFn(query, maxResults, ctx.signal);
-      const text = results
-        .map((result, index) => `${index + 1}. ${result.title}\n${result.url}\n${result.snippet}`)
-        .join("\n\n");
-      const { excerpt, truncated } = clip(text, ctx.maxOutputChars);
+      const { excerpt, truncated } = clip(formatWebSearchResults(results), ctx.maxOutputChars);
       return {
         status: results.length ? "ok" : "empty",
         sourceLabel: `web search: ${query.slice(0, 80)}`,
@@ -182,20 +189,69 @@ function webSearchTool(webSearchFn: WebSearchFn): SwarmToolDefinition {
   };
 }
 
+function webFetchTool(webFetchFn: WebFetchFn): SwarmToolDefinition {
+  const siteIn = (input: Record<string, unknown>) =>
+    sanitizeTraceSegment(readWebFetchUrl(input), { maxLength: 80 }) ?? "a web page";
+  return {
+    name: WEB_FETCH_TOOL_NAME,
+    capabilityId: "connectors",
+    readOnly: true,
+    timeoutMs: SWARM_CONNECTOR_TIMEOUT_MS,
+    maxOutputChars: MAX_PAGE_CHARS,
+    description: WEB_FETCH_TOOL_DEFINITION.description,
+    inputSchema: WEB_FETCH_TOOL_DEFINITION.input_schema,
+    activityLabel: (input) => `Opening ${siteIn(input)}`,
+    execute: async (input, ctx): Promise<SwarmToolExecutionResult> => {
+      const page = await executeWebFetch(input, webFetchFn, ctx.signal);
+      const { excerpt, truncated } = clip(page.content, ctx.maxOutputChars);
+      return {
+        status: page.isError ? "failed" : "ok",
+        sourceLabel: `web page: ${siteIn(input)}`,
+        excerpt,
+        ...(page.isError ? { errorCode: "remote_error" } : {}),
+        ...(truncated ? { truncated: true } : {}),
+      };
+    },
+  };
+}
+
+/** Finding and calling the tools that are too many to list. A call is unwrapped before it runs. */
+function connectorSearchToolset(mcpBindings: readonly McpToolBinding[]): SwarmToolDefinition[] {
+  return connectorSearchTools(mcpBindings).map(({ name, description, input_schema }) => ({
+    name,
+    capabilityId: "connectors",
+    readOnly: true,
+    maxOutputChars: MAX_PAGE_CHARS,
+    description,
+    inputSchema: input_schema,
+    activityLabel: () => "Looking for the right connector tool",
+    execute: async (input): Promise<SwarmToolExecutionResult> => {
+      const found =
+        name === FIND_CONNECTOR_TOOLS_NAME ? findConnectorTools(input, mcpBindings) : undefined;
+      return found
+        ? { status: "ok", sourceLabel: "connector tools", excerpt: found.content }
+        : { status: "failed", sourceLabel: name, excerpt: "", errorCode: "invalid_arguments" };
+    },
+  }));
+}
+
 /**
- * The user's connectors as Teamwork tools under the `connectors` capability. Every call still
- * goes through the run's permission coordinator in the tool session, and results land in the
- * evidence ledger so specialists can cite them.
+ * The web and the user's connectors as Teamwork tools under the `connectors` capability. Every
+ * call still goes through the run's permission coordinator in the tool session, and results land
+ * in the evidence ledger so specialists can cite them.
  */
 export function createSwarmConnectorTools(params: {
   mcpBindings: readonly McpToolBinding[];
   webSearchFn?: WebSearchFn | undefined;
+  webFetchFn?: WebFetchFn | undefined;
   pinnedToolHashes?: Readonly<Record<string, string>> | undefined;
 }): SwarmToolDefinition[] {
   return [
     ...(params.webSearchFn ? [webSearchTool(params.webSearchFn)] : []),
+    ...(params.webFetchFn ? [webFetchTool(params.webFetchFn)] : []),
     ...params.mcpBindings.map((binding) =>
       fromMcpBinding(binding, params.pinnedToolHashes?.[binding.definition.name])
     ),
+    ...connectorSearchToolset(params.mcpBindings),
   ];
 }

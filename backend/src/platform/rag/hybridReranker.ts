@@ -6,8 +6,7 @@
  * Stage 2: `rerankHybridHits()` applies an optional BYOK cross-encoder reranker
  *          (`cohere-rerank-v5.0-fast`, `voyage-rerank-3`, `jina-reranker-v3.5`, or
  *          self-hosted BGE-Reranker-v2-M3) via a caller-supplied or env-configured
- *          endpoint, with automatic zero-dependency lexical cross-feature fallback
- *          on error or when no reranker key/endpoint is configured.
+ *          endpoint. Without one, or when it fails, the order of stage 1 stays.
  *
  * Also provides chapter-scoped contextual prefixing (<50 tokens per chunk) and
  * page/offset citation metadata for clickable inline RAG citations.
@@ -15,7 +14,7 @@
 
 import type { DocumentChunkHit, DocumentChunkInput } from "./documentChunkRepository.js";
 
-export type RerankerProviderId = "cohere" | "voyage" | "jina" | "self-hosted" | "lexical-fallback";
+export type RerankerProviderId = "cohere" | "voyage" | "jina" | "self-hosted" | "search-order";
 
 export interface RerankerConfig {
   provider: RerankerProviderId;
@@ -47,7 +46,7 @@ export interface RerankedDocumentChunkHit extends DocumentChunkHit {
 }
 
 export const DEFAULT_RERANKER_MODELS: Record<
-  Exclude<RerankerProviderId, "lexical-fallback">,
+  Exclude<RerankerProviderId, "search-order">,
   string
 > = {
   cohere: "cohere-rerank-v5.0-fast",
@@ -56,7 +55,7 @@ export const DEFAULT_RERANKER_MODELS: Record<
   "self-hosted": "BAAI/bge-reranker-v2-m3",
 };
 
-const RERANKER_ENV_KEYS: Record<Exclude<RerankerProviderId, "lexical-fallback">, string> = {
+const RERANKER_ENV_KEYS: Record<Exclude<RerankerProviderId, "search-order">, string> = {
   cohere: "SARA_COHERE_RERANK_ENDPOINT",
   voyage: "SARA_VOYAGE_RERANK_ENDPOINT",
   jina: "SARA_JINA_RERANK_ENDPOINT",
@@ -65,22 +64,6 @@ const RERANKER_ENV_KEYS: Record<Exclude<RerankerProviderId, "lexical-fallback">,
 
 const MAX_CANDIDATES = 40;
 const MAX_CONTEXT_PREFIX_CHARS = 220; // ~50 tokens
-
-function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9_+#.-]+/g, " ")
-    .split(/\s+/)
-    .filter((tok) => tok.length >= 2);
-}
-
-function buildBigrams(tokens: readonly string[]): Set<string> {
-  const out = new Set<string>();
-  for (let i = 0; i < tokens.length - 1; i += 1) {
-    out.add(`${tokens[i]} ${tokens[i + 1]}`);
-  }
-  return out;
-}
 
 /**
  * Builds clickable page/section citation metadata for a retrieved chunk hit.
@@ -125,56 +108,13 @@ export function buildChunkCitation(
   };
 }
 
-/**
- * Zero-dependency lexical + phrase + heading + RRF rescorer used when no BYOK
- * reranker key is provided or as an automatic fail-safe fallback.
- */
-export function scoreCandidateLexically(query: string, hit: DocumentChunkHit): number {
-  const queryLower = query.trim().toLowerCase();
-  const queryTokens = [...new Set(tokenize(queryLower))];
-  if (queryTokens.length === 0) return hit.score;
-
-  const contentLower = hit.content.toLowerCase();
-  const titleHeadingLower = `${hit.documentTitle} ${hit.headingPath ?? ""}`.toLowerCase();
-  const docTokens = tokenize(`${titleHeadingLower} ${contentLower}`);
-  const docTokenSet = new Set(docTokens);
-
-  let matchedTerms = 0;
-  let headingMatches = 0;
-  for (const term of queryTokens) {
-    if (docTokenSet.has(term)) matchedTerms += 1;
-    if (titleHeadingLower.includes(term)) headingMatches += 1;
-  }
-
-  const coverage = matchedTerms / queryTokens.length;
-  const headingBoost = (headingMatches / queryTokens.length) * 0.25;
-
-  const queryBigrams = buildBigrams(queryTokens);
-  const docBigrams = buildBigrams(docTokens);
-  let bigramOverlap = 0;
-  if (queryBigrams.size > 0) {
-    for (const bg of queryBigrams) {
-      if (docBigrams.has(bg)) bigramOverlap += 1;
-    }
-    bigramOverlap /= queryBigrams.size;
-  }
-
-  const exactPhraseBonus = queryLower.length >= 6 && contentLower.includes(queryLower) ? 0.35 : 0;
-  const rrfNormalized = Math.min(1, hit.score * 25);
-
-  const combined =
-    0.45 * coverage + 0.2 * bigramOverlap + 0.15 * rrfNormalized + headingBoost + exactPhraseBonus;
-
-  return Math.round(Math.min(1, combined) * 10_000) / 10_000;
-}
-
 async function callRemoteReranker(
   query: string,
   candidates: readonly DocumentChunkHit[],
   config: RerankerConfig,
   topN: number
 ): Promise<Array<{ index: number; relevanceScore: number }> | null> {
-  if (config.provider === "lexical-fallback") return null;
+  if (config.provider === "search-order") return null;
 
   const envEndpoint = process.env[RERANKER_ENV_KEYS[config.provider]]?.trim();
   const endpoint = config.endpointUrl?.trim() || envEndpoint;
@@ -241,8 +181,9 @@ async function callRemoteReranker(
 }
 
 /**
- * Two-stage reranker over up to top-40 hybrid RRF candidates.
- * Falls back cleanly to `lexical-fallback` on missing API key/endpoint or upstream failure.
+ * The best of up to 40 candidates, from one search or several. Without a reranking model, that is
+ * what the search ranked first: it weighs rare words and meaning, and its scores can be compared
+ * with those of other searches. Counting shared words instead ranked passages worse.
  */
 export async function rerankHybridHits(
   query: string,
@@ -257,10 +198,10 @@ export async function rerankHybridHits(
   const topN = Math.max(1, Math.min(bounded.length, Math.floor(options?.topN ?? 8)));
 
   const requestedConfig: RerankerConfig = options?.reranker ?? {
-    provider: "lexical-fallback",
+    provider: "search-order",
   };
 
-  if (requestedConfig.provider !== "lexical-fallback") {
+  if (requestedConfig.provider !== "search-order") {
     const remoteResults = await callRemoteReranker(query, bounded, requestedConfig, topN);
     if (remoteResults && remoteResults.length > 0) {
       remoteResults.sort((a, b) => b.relevanceScore - a.relevanceScore);
@@ -276,22 +217,12 @@ export async function rerankHybridHits(
     }
   }
 
-  const scored = bounded.map((hit) => ({
-    hit,
-    rerankScore: scoreCandidateLexically(query, hit),
-  }));
-  scored.sort(
-    (a, b) =>
-      b.rerankScore - a.rerankScore ||
-      b.hit.score - a.hit.score ||
-      b.hit.updatedAt - a.hit.updatedAt
-  );
-
-  return scored.slice(0, topN).map((entry, idx) => ({
-    ...entry.hit,
-    rerankScore: entry.rerankScore,
-    rerankProvider: "lexical-fallback",
-    citation: buildChunkCitation(entry.hit, idx + 1),
+  const best = [...candidates].sort((a, b) => b.score - a.score).slice(0, topN);
+  return best.map((hit, idx) => ({
+    ...hit,
+    rerankScore: hit.score,
+    rerankProvider: "search-order",
+    citation: buildChunkCitation(hit, idx + 1),
   }));
 }
 

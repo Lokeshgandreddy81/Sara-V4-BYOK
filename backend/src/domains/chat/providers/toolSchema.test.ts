@@ -172,8 +172,11 @@ test("Gemini conversion keeps the meaning it can express", () => {
       required: ["name"],
     },
   });
-  // An object whose properties are empty must not send `properties: {}`.
-  assert.deepEqual(p["metadata"], { type: "object" });
+  // Gemini refuses an object that names no properties, so the model writes it as text.
+  assert.deepEqual(p["metadata"], {
+    type: "string",
+    description: "A JSON object, written as text.",
+  });
   assert.deepEqual(parameters["required"], ["title", "default"]);
 
   const deepWiki = toGeminiToolParameters(deepWikiAsk)!;

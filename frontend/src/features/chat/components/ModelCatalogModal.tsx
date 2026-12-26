@@ -28,7 +28,7 @@ export function describeModelCapabilities(metadata: ReturnType<typeof getModelMe
       ? `${formatCatalogTokenLimit(metadata.contextWindowTokens)} context`
       : undefined,
     metadata.supportsReasoning ? "Reasoning" : undefined,
-    metadata.supportsTools ? "Provider tools" : undefined,
+    metadata.supportsTools ? "Tools" : undefined,
   ]
     .filter(Boolean)
     .join(" · ");

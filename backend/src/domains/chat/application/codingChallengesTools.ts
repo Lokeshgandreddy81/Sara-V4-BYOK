@@ -3,7 +3,6 @@ import {
   GradeCodingSubmissionInputSchema,
   PoseCodingChallengeInputSchema,
   type CodingChallenge,
-  type CodingChallengeConversationSnapshot,
   type CodingChallengeMetadata,
   type CodingGradeResult,
   type CodingTestCase,
@@ -12,6 +11,9 @@ import {
   type SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
 import { runCodingTestCases, runCodingTests } from "./codingRunner.js";
+import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
+
+export type CodingChallengeStore = ExerciseStore<CodingChallenge, CodingGradeResult>;
 
 export interface CodingAnthropicToolDefinition {
   name: CodingChallengeToolName;
@@ -75,18 +77,6 @@ export function getCodingChallengeSystemPrompt(): string {
 /** The prompt with the LearnHarness process recipe, kept for parity tests. */
 export const CODING_CHALLENGE_SYSTEM_PROMPT = codingChallengeSystemPrompt(true);
 
-interface StoredChallengeRecord {
-  challenge: CodingChallenge;
-  ownerId?: string | undefined;
-  conversationId?: string | undefined;
-  attempts: number;
-  passed: boolean;
-  passedCount: number;
-  totalCount: number;
-  solutionRevealed: boolean;
-  lastGrade?: CodingGradeResult | undefined;
-}
-
 function sanitizeTestCase(tc: CodingTestCase, revealHidden: boolean): CodingTestCase {
   if (!tc.hidden || revealHidden) {
     return { ...tc };
@@ -98,210 +88,49 @@ function sanitizeTestCase(tc: CodingTestCase, revealHidden: boolean): CodingTest
   };
 }
 
-/**
- * In-memory server-side store for coding challenges.
- * Keeps `referenceSolution` and hidden test assertions server-side until
- * the learner passes all tests or explicitly requests a reveal.
- */
-export class CodingChallengeStore {
-  private readonly records = new Map<string, StoredChallengeRecord>();
-  private readonly latestByConversation = new Map<string, string>();
-
-  saveChallenge(
-    challenge: CodingChallenge,
-    conversationId?: string,
-    ownerId?: string
-  ): SanitizedCodingChallenge {
-    const record: StoredChallengeRecord = {
-      challenge: structuredClone(challenge),
-      ...(ownerId ? { ownerId } : {}),
-      ...(conversationId ? { conversationId } : {}),
-      attempts: 0,
-      passed: false,
-      passedCount: 0,
-      totalCount: challenge.testCases.length,
-      solutionRevealed: false,
-    };
-    this.records.set(challenge.id, record);
-    if (conversationId) {
-      this.latestByConversation.set(conversationId, challenge.id);
-    }
-    return this.toSanitized(record);
-  }
-
-  getRecord(challengeId: string): StoredChallengeRecord | null {
-    return this.records.get(challengeId) ?? null;
-  }
-
-  getSanitizedChallenge(challengeId: string): SanitizedCodingChallenge | null {
-    const record = this.records.get(challengeId);
-    return record ? this.toSanitized(record) : null;
-  }
-
-  getLatestChallengeForConversation(conversationId: string): SanitizedCodingChallenge | null {
-    const id = this.latestByConversation.get(conversationId);
-    if (!id) return null;
-    return this.getSanitizedChallenge(id);
-  }
-
-  getActiveMetadataForConversation(
-    conversationId: string,
-    fallbackTopic?: string
-  ): CodingChallengeMetadata {
-    const id = this.latestByConversation.get(conversationId);
-    const record = id ? this.records.get(id) : undefined;
-    const topic = fallbackTopic || record?.challenge.topic || undefined;
-    if (!record) {
-      return {
-        mode: "coding",
-        ...(topic ? { topic } : {}),
-      };
-    }
-    return {
-      mode: "coding",
-      activeChallengeId: record.challenge.id,
-      language: record.challenge.language,
-      passedCount: record.passedCount,
-      totalCount: record.totalCount,
-      solutionRevealed: record.solutionRevealed,
-      challenge: this.toSanitized(record),
-      ...(record.lastGrade ? { lastGrade: structuredClone(record.lastGrade) } : {}),
-      ...(topic ? { topic } : {}),
-    };
-  }
-
-  revealSolution(challengeId: string): SanitizedCodingChallenge | null {
-    const record = this.records.get(challengeId);
-    if (!record) return null;
-    record.solutionRevealed = true;
-    return this.toSanitized(record);
-  }
-
-  recordAttempt(
-    challengeId: string,
-    passed: boolean,
-    revealRequested: boolean,
-    passedCount?: number,
-    totalCount?: number
-  ): {
-    attemptNumber: number;
-    solutionRevealed: boolean;
-    referenceSolution?: string;
-    challenge: CodingChallenge;
-  } {
-    const record = this.records.get(challengeId);
-    if (!record) {
-      throw new Error(`Coding challenge "${challengeId}" not found.`);
-    }
-    record.attempts += 1;
-    if (typeof passedCount === "number") record.passedCount = passedCount;
-    if (typeof totalCount === "number") record.totalCount = totalCount;
-    if (passed) {
-      record.passed = true;
-      record.solutionRevealed = true;
-    } else if (revealRequested) {
-      record.solutionRevealed = true;
-    }
-    return {
-      attemptNumber: record.attempts,
-      solutionRevealed: record.solutionRevealed,
-      ...(record.solutionRevealed ? { referenceSolution: record.challenge.referenceSolution } : {}),
-      challenge: record.challenge,
-    };
-  }
-
-  saveLastGrade(challengeId: string, grade: CodingGradeResult): void {
-    const record = this.records.get(challengeId);
-    if (!record) return;
-    record.lastGrade = structuredClone(grade);
-  }
-
-  exportConversationSnapshot(
-    ownerId: string,
-    conversationId: string
-  ): CodingChallengeConversationSnapshot | null {
-    const records: CodingChallengeConversationSnapshot["records"] = [];
-    for (const record of this.records.values()) {
-      if (record.conversationId !== conversationId) continue;
-      if (record.ownerId && record.ownerId !== ownerId) continue;
-      records.push({
-        challenge: structuredClone(record.challenge),
-        ownerId,
-        conversationId,
-        attempts: record.attempts,
-        passed: record.passed,
-        passedCount: record.passedCount,
-        totalCount: record.totalCount,
-        solutionRevealed: record.solutionRevealed,
-        ...(record.lastGrade ? { lastGrade: structuredClone(record.lastGrade) } : {}),
-      });
-    }
-    if (records.length === 0) return null;
-    const latestChallengeId = this.latestByConversation.get(conversationId);
-    const updatedAt = Math.max(...records.map((r) => r.challenge.createdAt), Date.now());
-    return {
-      version: 1,
-      ownerId,
-      conversationId,
-      records,
-      ...(latestChallengeId ? { latestChallengeId } : {}),
-      updatedAt,
-    };
-  }
-
-  restoreConversationSnapshot(snapshot: CodingChallengeConversationSnapshot): void {
-    for (const [id, existing] of this.records.entries()) {
-      if (
-        existing.conversationId === snapshot.conversationId &&
-        (!existing.ownerId || existing.ownerId === snapshot.ownerId)
-      ) {
-        this.records.delete(id);
-      }
-    }
-    for (const rec of snapshot.records) {
-      this.records.set(rec.challenge.id, {
-        challenge: structuredClone(rec.challenge),
-        ownerId: rec.ownerId ?? snapshot.ownerId,
-        conversationId: rec.conversationId ?? snapshot.conversationId,
-        attempts: rec.attempts,
-        passed: rec.passed,
-        passedCount: rec.passedCount,
-        totalCount: rec.totalCount,
-        solutionRevealed: rec.solutionRevealed,
-        ...(rec.lastGrade ? { lastGrade: structuredClone(rec.lastGrade) } : {}),
-      });
-    }
-    if (snapshot.latestChallengeId) {
-      this.latestByConversation.set(snapshot.conversationId, snapshot.latestChallengeId);
-    } else if (snapshot.records.length > 0) {
-      this.latestByConversation.set(
-        snapshot.conversationId,
-        snapshot.records[snapshot.records.length - 1]!.challenge.id
-      );
-    }
-  }
-
-  private toSanitized(record: StoredChallengeRecord): SanitizedCodingChallenge {
-    const { challenge, solutionRevealed } = record;
-    const hiddenTestCount = challenge.testCases.filter((tc) => tc.hidden).length;
-    return {
-      id: challenge.id,
-      title: challenge.title,
-      prompt: challenge.prompt,
-      language: challenge.language,
-      ...(challenge.starterCode !== undefined ? { starterCode: challenge.starterCode } : {}),
-      testCases: challenge.testCases.map((tc) => sanitizeTestCase(tc, solutionRevealed)),
-      hiddenTestCount,
-      hints: [...challenge.hints],
-      ...(challenge.topic !== undefined ? { topic: challenge.topic } : {}),
-      solutionRevealed,
-      ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
-      createdAt: challenge.createdAt,
-    };
-  }
+/** The challenge as the learner sees it: without hidden tests and solution until it is revealed. */
+export function sanitizeCodingChallenge({
+  challenge,
+  solutionRevealed,
+}: ExerciseRecord<CodingChallenge, CodingGradeResult>): SanitizedCodingChallenge {
+  return {
+    id: challenge.id,
+    title: challenge.title,
+    prompt: challenge.prompt,
+    language: challenge.language,
+    ...(challenge.starterCode !== undefined ? { starterCode: challenge.starterCode } : {}),
+    testCases: challenge.testCases.map((tc) => sanitizeTestCase(tc, solutionRevealed)),
+    hiddenTestCount: challenge.testCases.filter((tc) => tc.hidden).length,
+    hints: [...challenge.hints],
+    ...(challenge.topic !== undefined ? { topic: challenge.topic } : {}),
+    solutionRevealed,
+    ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
+    createdAt: challenge.createdAt,
+  };
 }
 
-export const codingChallengeStore = new CodingChallengeStore();
+export function toCodingMetadata(
+  store: CodingChallengeStore,
+  askedTopic?: string
+): CodingChallengeMetadata {
+  const record = store.latest;
+  const topic = askedTopic ?? record?.challenge.topic;
+  return {
+    mode: "coding",
+    ...(topic ? { topic } : {}),
+    ...(record
+      ? {
+          activeChallengeId: record.challenge.id,
+          language: record.challenge.language,
+          passedCount: record.lastGrade?.passedCount ?? 0,
+          totalCount: record.lastGrade?.totalCount ?? record.challenge.testCases.length,
+          solutionRevealed: record.solutionRevealed,
+          challenge: sanitizeCodingChallenge(record),
+          ...(record.lastGrade ? { lastGrade: record.lastGrade } : {}),
+        }
+      : {}),
+  };
+}
 
 export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefinition[] {
   const definitions: CodingAnthropicToolDefinition[] = [
@@ -312,7 +141,6 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
       input_schema: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Optional stable challenge identifier." },
           title: { type: "string", description: "Short challenge title." },
           prompt: { type: "string", description: "Clear problem statement and constraints." },
           language: {
@@ -409,9 +237,7 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
 }
 
 export interface CodingChallengeToolExecutionContext {
-  conversationId?: string | undefined;
-  ownerId?: string | undefined;
-  store?: CodingChallengeStore | undefined;
+  store: CodingChallengeStore;
   dataDirectory?: string | undefined;
   now?: number | undefined;
   signal?: AbortSignal | undefined;
@@ -427,9 +253,9 @@ export interface CodingChallengeToolExecutionResult {
 export async function executeCodingChallengeTool(
   toolName: CodingChallengeToolName,
   rawInput: Record<string, unknown>,
-  context: CodingChallengeToolExecutionContext = {}
+  context: CodingChallengeToolExecutionContext
 ): Promise<CodingChallengeToolExecutionResult> {
-  const store = context.store ?? codingChallengeStore;
+  const { store } = context;
   const now = context.now ?? Date.now();
 
   if (toolName === "pose_coding_challenge") {
@@ -451,14 +277,8 @@ export async function executeCodingChallengeTool(
           "Process test recipes (tests: { program, args, code }) are disabled on this server. Pose a JavaScript or TypeScript challenge with testCases instead.",
       };
     }
-    const requestedId = input.id?.trim();
-    const existing = requestedId ? store.getRecord(requestedId) : null;
-    // A model-chosen id must never take over another learner's challenge.
-    const idTaken =
-      existing !== null &&
-      (existing.ownerId !== context.ownerId || existing.conversationId !== context.conversationId);
     const challenge: CodingChallenge = {
-      id: requestedId && !idTaken ? requestedId : `challenge-${randomUUID()}`,
+      id: `challenge-${randomUUID()}`,
       title: input.title,
       prompt: input.prompt,
       language: input.language,
@@ -471,7 +291,7 @@ export async function executeCodingChallengeTool(
       createdAt: now,
     };
 
-    const sanitized = store.saveChallenge(challenge, context.conversationId, context.ownerId);
+    const sanitized = sanitizeCodingChallenge(store.add(challenge));
     return {
       challenge: sanitized,
       content: JSON.stringify({
@@ -493,19 +313,15 @@ export async function executeCodingChallengeTool(
   }
 
   const input = parsed.data;
-  const stored = store.getRecord(input.challengeId);
-  if (
-    !stored ||
-    (context.ownerId !== undefined && stored.ownerId !== context.ownerId) ||
-    (context.conversationId !== undefined && stored.conversationId !== context.conversationId)
-  ) {
+  const record = store.find(input.challengeId);
+  if (!record) {
     return {
       isError: true,
       content: `Coding challenge "${input.challengeId}" was not found.`,
     };
   }
 
-  const { challenge } = stored;
+  const { challenge } = record;
   let testResult: CodingTestResult;
   let caseResults: CodingTestCaseResult[];
 
@@ -550,17 +366,11 @@ export async function executeCodingChallengeTool(
   const totalCount = caseResults.length;
   const passed = testResult.status === "passed" && passedCount === totalCount && totalCount > 0;
 
-  const attempt = store.recordAttempt(
-    challenge.id,
-    passed,
-    Boolean(input.revealSolution),
-    passedCount,
-    totalCount
-  );
+  const solutionRevealed = record.solutionRevealed || passed || input.revealSolution === true;
 
   // Mask hidden test case actual/expected details when not revealed
   const safeCaseResults: CodingTestCaseResult[] = caseResults.map((res) => {
-    if (!res.hidden || attempt.solutionRevealed) return res;
+    if (!res.hidden || solutionRevealed) return res;
     return {
       id: res.id,
       name: res.name,
@@ -579,14 +389,12 @@ export async function executeCodingChallengeTool(
     testResult,
     caseResults: safeCaseResults,
     diagnostics: testResult.diagnostics ?? [],
-    solutionRevealed: attempt.solutionRevealed,
-    ...(attempt.referenceSolution !== undefined
-      ? { referenceSolution: attempt.referenceSolution }
-      : {}),
-    attemptNumber: attempt.attemptNumber,
+    solutionRevealed,
+    ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
+    attemptNumber: record.attempts + 1,
   };
 
-  store.saveLastGrade(challenge.id, grade);
+  store.recordGrade(grade.challengeId, grade);
 
   return {
     grade,

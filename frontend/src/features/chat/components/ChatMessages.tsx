@@ -30,11 +30,13 @@ import {
   MoreHorizontal,
   PanelRightOpen,
   Pencil,
+  PenLine,
   RotateCcw,
   Square,
   ThumbsDown,
   ThumbsUp,
   Undo2,
+  Volume2,
   ZoomIn,
 } from "lucide-react";
 import type { ChatMessage } from "./chatTypes";
@@ -43,21 +45,31 @@ import { formatQuoteLocationLabel } from "../state/chatQuotes";
 import { extractTurnDiffs, TURN_DIFF_ROW_LIMIT } from "../state/turnDiffs";
 import { isReviewableArtifactMessage } from "../state/artifactReview";
 import { hasStructuredMarkdown } from "../state/structuredMarkdown";
-import { isComparisonWorkspaceStage, type LiveChatProgress } from "./thinkingProgress";
+import {
+  isComparisonWorkspaceStage,
+  planTasks,
+  type LiveChatActivity,
+  type LiveChatProgress,
+} from "./thinkingProgress";
+import { isAnswerStep, statusText } from "./answerTimeline";
 import { AgentSwarmPanel } from "./AgentSwarmPanel";
 import { AssistantResponse } from "./AssistantResponse";
+import { usePrefersReducedMotion } from "../../../app/hooks/usePrefersReducedMotion";
+import { pageRect, pageSize, pageZoom } from "../../../app/theme/pageZoom";
 import { SessionRetryCard } from "./SessionRetryCard";
-import { SpeechPlaybackControl } from "./SpeechPlaybackControl";
+import { canReadAloud, ReadingAloud } from "./SpeechPlaybackControl";
 import { deriveTurnPhase, viewTurnPhase, type TurnRetryState } from "../state/turnPhase";
 import {
   applyManualScrollFollow,
+  nextFollowScrollTop,
   preserveScrollAnchor,
   rearmFollowForNewUserTurn,
   type FollowLatestState,
+  type ScrollMetrics,
   type ScrollAnchor,
 } from "./chatScrollBehavior";
 import { ImageLightboxModal } from "./ImageLightboxModal";
-import { ThinkingProgressIndicator } from "./ThinkingProgressIndicator";
+import { TaskPlanProgress } from "./TaskPlanProgress";
 import { ExecutionTraceSummary } from "./ExecutionTraceSummary";
 import { TimelineSeparator } from "./TimelineSeparator";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
@@ -77,7 +89,8 @@ import type {
   PracticeAttemptSubmission,
   QuestionAnswerSubmission,
   ReviewRating,
-  FlashcardRateResponse,
+  FlashcardsMetadata,
+  LearnerFlashcard,
   CodingChallengeSubmitResponse,
   CodingChallengeRevealResponse,
   SanitizedCodingChallenge,
@@ -95,7 +108,9 @@ import {
   ReadinessVerdictCard,
   TeachingPlanCard,
 } from "./teaching-practice";
-import { introducesDueFlashcard, introducesFlashcardsDeck } from "../state/flashcardsMessage";
+import { textBesideCard } from "../state/modeMetadata";
+import { introducesFlashcardsDeck, showsFlashcardReview } from "../state/flashcardsMessage";
+import { TextWithCodeBlocks } from "./TextWithCodeBlocks";
 import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
 import { FlashcardReviewSession } from "./flashcards/FlashcardReviewSession";
 import { introducesCodingChallenge } from "../state/codingChallengeMessage";
@@ -412,7 +427,10 @@ interface MemoizedAssistantMessageBodyProps {
   activeRunKey?: string | undefined;
   isStreaming: boolean;
   isLatestResponse: boolean;
+  isComplete: boolean;
   repairStatus: string | null;
+  activities?: readonly LiveChatActivity[] | undefined;
+  workLabel?: string | undefined;
   onSelectActionChip?: ((chipText: string, messageId: string) => void) | undefined;
   onSaveRecommendationAsTask?:
     ((recommendation: NonNullable<ComparisonTablePayload["recommendation"]>) => void) | undefined;
@@ -436,26 +454,39 @@ const MemoizedAssistantMessageBody = React.memo(
     activeRunKey,
     isStreaming,
     isLatestResponse,
+    isComplete,
     repairStatus,
+    activities,
+    workLabel,
     onSelectActionChip,
     onSaveRecommendationAsTask,
     onAnnotateCodeLines,
     interactiveUiStateUserId,
     interactiveUiStateConversationId,
   }: MemoizedAssistantMessageBodyProps) {
+    const liveRunKey = isStreaming && isLatestResponse ? activeRunKey : undefined;
     const getStreamedContentSnapshot = () =>
-      activeRunKey && isStreaming && isLatestResponse
-        ? chatRunStore.getStreamingContent(activeRunKey)
-        : "";
+      liveRunKey ? chatRunStore.getStreamingContent(liveRunKey) : "";
+    const getLiveActivitiesSnapshot = () =>
+      liveRunKey ? chatRunStore.getStreamingActivities(liveRunKey) : undefined;
+    const liveActivities = React.useSyncExternalStore(
+      chatRunStore.subscribeContent,
+      getLiveActivitiesSnapshot,
+      getLiveActivitiesSnapshot
+    );
     const streamedContent = React.useSyncExternalStore(
       chatRunStore.subscribeContent,
       getStreamedContentSnapshot,
       getStreamedContentSnapshot
     );
-    const displayContent =
-      activeRunKey && isStreaming && isLatestResponse && streamedContent.length > 0
-        ? streamedContent
-        : content;
+    const getWaitingNotesSnapshot = () =>
+      liveRunKey ? chatRunStore.getWaitingNotes(liveRunKey) : undefined;
+    const waitingNotes = React.useSyncExternalStore(
+      chatRunStore.subscribe,
+      getWaitingNotesSnapshot,
+      getWaitingNotesSnapshot
+    );
+    const displayContent = liveRunKey && streamedContent.length > 0 ? streamedContent : content;
     const onSelectActionChipRef = React.useRef(onSelectActionChip);
     onSelectActionChipRef.current = onSelectActionChip;
     const onSaveRecommendationRef = React.useRef(onSaveRecommendationAsTask);
@@ -503,7 +534,12 @@ const MemoizedAssistantMessageBody = React.memo(
         content={displayContent}
         isStreaming={isStreaming}
         isLatestResponse={isLatestResponse}
+        isComplete={isComplete}
         repairStatus={repairStatus}
+        activities={liveActivities ?? activities}
+        waitingNotes={waitingNotes}
+        workLabel={workLabel}
+        runStartedAt={liveRunKey ? chatRunStore.getRun(liveRunKey)?.startedAt : undefined}
         onSelectSuggestion={onSelectActionChip ? handleSelectSuggestion : undefined}
         onSaveRecommendationAsTask={
           onSaveRecommendationAsTask ? handleSaveRecommendation : undefined
@@ -520,7 +556,10 @@ const MemoizedAssistantMessageBody = React.memo(
     prev.activeRunKey === next.activeRunKey &&
     prev.isStreaming === next.isStreaming &&
     prev.isLatestResponse === next.isLatestResponse &&
+    prev.isComplete === next.isComplete &&
     prev.repairStatus === next.repairStatus &&
+    prev.activities === next.activities &&
+    prev.workLabel === next.workLabel &&
     prev.interactiveUiStateUserId === next.interactiveUiStateUserId &&
     prev.interactiveUiStateConversationId === next.interactiveUiStateConversationId &&
     Boolean(prev.onSelectActionChip) === Boolean(next.onSelectActionChip) &&
@@ -549,10 +588,12 @@ interface ChatMessagesProps {
   onSubmitQuestionAnswer?: (text: string, answer: QuestionAnswerSubmission) => void;
   /** Sends the learner's attempt on an active /practice problem card. */
   onSubmitPracticeAttempt?: (text: string, attempt: PracticeAttemptSubmission) => void;
+  /** The cards of this chat as they are now. */
+  flashcardDeck?: FlashcardsMetadata | undefined;
   /** Reveals a single flashcard back from the backend after explicit learner action. */
   onRevealFlashcard?: (cardId: string) => Promise<string>;
-  /** Records an FSRS rating for an owned flashcard; resolves with the next due card. */
-  onRateFlashcard?: (cardId: string, rating: ReviewRating) => Promise<FlashcardRateResponse>;
+  /** Saves the rating of a card; `flashcardDeck` then has the next one. */
+  onRateFlashcard?: (card: LearnerFlashcard, rating: ReviewRating) => Promise<void>;
   /** Runs learner code for an owned coding challenge and returns the grade. */
   onSubmitCodingCode?: (
     challengeId: string,
@@ -603,6 +644,8 @@ interface ChatMessagesProps {
   onSelectUserBranch?: (messageId: string, targetIndex: number) => void;
   onRetryMessage?: (messageId: string, payload: NonNullable<ChatMessage["retryPayload"]>) => void;
   onRegenerateMessage?: (messageId: string) => void;
+  /** Shown at the end of the chat. */
+  afterMessages?: React.ReactNode;
   onSelectResponseVersion?: (messageId: string, versionIndex: number) => void;
   onMessageFeedback?: (messageId: string, rating: "up" | "down" | null) => void;
   onOpenReviewPane?: (messageId?: string) => void;
@@ -691,6 +734,24 @@ function isSupersededUnansweredUserMessage(
   return !message.attachments?.length && !message.quotes?.length;
 }
 
+/**
+ * Puts a menu on the side of its button with more room and keeps it inside: the header and the
+ * composer cover whatever is beyond.
+ */
+function placeMenu(button: HTMLElement, messageArea: HTMLElement): React.CSSProperties {
+  const area = pageRect(messageArea);
+  const { top, bottom } = pageRect(button);
+  const above = top - area.top - 12;
+  const below = area.bottom - bottom - 12;
+  return below > above
+    ? { top: "100%", marginTop: 6, maxHeight: below }
+    : { bottom: "100%", marginBottom: 6, maxHeight: above };
+}
+
+function readScrollMetrics({ scrollHeight, scrollTop, clientHeight }: HTMLElement): ScrollMetrics {
+  return { scrollHeight, scrollTop, clientHeight };
+}
+
 export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
   ({
     messages,
@@ -711,6 +772,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSelectActionChip,
     onSubmitQuestionAnswer,
     onSubmitPracticeAttempt,
+    flashcardDeck,
     onRevealFlashcard,
     onRateFlashcard,
     onSubmitCodingCode,
@@ -735,6 +797,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSelectUserBranch,
     onRetryMessage,
     onRegenerateMessage,
+    afterMessages,
     onSelectResponseVersion,
     onMessageFeedback,
     onOpenReviewPane,
@@ -795,6 +858,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     const [showAllDiffTurnIds, setShowAllDiffTurnIds] = useState<Record<string, boolean>>({});
     const [openMoreMenuId, setOpenMoreMenuId] = useState<string | null>(null);
     const [openRefineMissId, setOpenRefineMissId] = useState<string | null>(null);
+    const [responseMenuPlace, setResponseMenuPlace] = useState<React.CSSProperties>();
+    const [readAloudId, setReadAloudId] = useState<string | null>(null);
     const [feedbackDraftMessageId, setFeedbackDraftMessageId] = useState<string | null>(null);
     const [feedbackDraftText, setFeedbackDraftText] = useState("");
 
@@ -918,8 +983,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       shouldFollow: true,
       observedUserMessageId: latestUserMessageId,
     });
+    const prefersReducedMotion = usePrefersReducedMotion();
     const followScrollRafRef = React.useRef<number | null>(null);
     const isProgrammaticScrollRef = React.useRef(false);
+    const lastScrollRef = React.useRef<ScrollMetrics>({
+      scrollHeight: 0,
+      scrollTop: 0,
+      clientHeight: 0,
+    });
     const programmaticScrollCleanupRef = React.useRef<(() => void) | null>(null);
     const touchStartYRef = React.useRef<number | null>(null);
 
@@ -929,19 +1000,25 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       isProgrammaticScrollRef.current = false;
     }, []);
 
-    const scrollToBottomProgrammatically = React.useCallback(
-      (scrollContainer: HTMLDivElement, behavior: "auto" | "smooth") => {
+    const setScrollTopProgrammatically = React.useCallback(
+      (scrollContainer: HTMLDivElement, top: number) => {
         clearProgrammaticScroll();
         isProgrammaticScrollRef.current = true;
-        if (behavior === "auto") {
-          scrollContainer.scrollTop = scrollContainer.scrollHeight;
-          const rafId = window.requestAnimationFrame(() => {
-            isProgrammaticScrollRef.current = false;
-            programmaticScrollCleanupRef.current = null;
-          });
-          programmaticScrollCleanupRef.current = () => window.cancelAnimationFrame(rafId);
-          return;
-        }
+        scrollContainer.scrollTop = top;
+        lastScrollRef.current = readScrollMetrics(scrollContainer);
+        const rafId = window.requestAnimationFrame(() => {
+          isProgrammaticScrollRef.current = false;
+          programmaticScrollCleanupRef.current = null;
+        });
+        programmaticScrollCleanupRef.current = () => window.cancelAnimationFrame(rafId);
+      },
+      [clearProgrammaticScroll]
+    );
+
+    const scrollToBottomSmoothly = React.useCallback(
+      (scrollContainer: HTMLDivElement) => {
+        clearProgrammaticScroll();
+        isProgrammaticScrollRef.current = true;
         const onScrollEnd = () => {
           clearProgrammaticScroll();
         };
@@ -972,22 +1049,44 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       setShowJumpToLatest(true);
     }, [clearProgrammaticScroll]);
 
+    const jumpTargetId = navigationHighlightId ?? activeFindMessageId;
+    React.useLayoutEffect(() => {
+      const scrollContainer = scrollContainerRef.current;
+      if (!jumpTargetId || !scrollContainer) return;
+      const target = scrollContainer.querySelector(
+        `[data-message-id="${CSS.escape(jumpTargetId)}"]`
+      );
+      // Following would cancel the jump before it gets going.
+      if (
+        target &&
+        target.getBoundingClientRect().top < scrollContainer.getBoundingClientRect().top
+      ) {
+        disengageAutoFollow();
+      }
+    }, [disengageAutoFollow, jumpTargetId]);
+
     const scheduleFollowBottom = React.useCallback(() => {
       if (followScrollRafRef.current !== null) return;
-      followScrollRafRef.current = window.requestAnimationFrame(() => {
+      let last = performance.now();
+      const step = (now: number) => {
         followScrollRafRef.current = null;
         const scrollContainer = scrollContainerRef.current;
         if (!scrollContainer || !followLatestRef.current.shouldFollow) return;
-        const distanceFromBottom =
-          scrollContainer.scrollHeight - scrollContainer.clientHeight - scrollContainer.scrollTop;
-        if (distanceFromBottom <= 1) {
-          setShowJumpToLatest((prev) => (prev ? false : prev));
-          return;
-        }
-        scrollToBottomProgrammatically(scrollContainer, "auto");
         setShowJumpToLatest((prev) => (prev ? false : prev));
-      });
-    }, [scrollToBottomProgrammatically]);
+        const { scrollHeight, clientHeight, scrollTop } = scrollContainer;
+        if (scrollHeight - clientHeight - scrollTop <= 1) return;
+        const elapsed = Math.max(0, now - last);
+        last = now;
+        setScrollTopProgrammatically(
+          scrollContainer,
+          prefersReducedMotion ? scrollHeight : nextFollowScrollTop(scrollContainer, elapsed)
+        );
+        if (lastScrollRef.current.scrollTop > scrollTop) {
+          followScrollRafRef.current = window.requestAnimationFrame(step);
+        }
+      };
+      followScrollRafRef.current = window.requestAnimationFrame(step);
+    }, [prefersReducedMotion, setScrollTopProgrammatically]);
 
     React.useEffect(
       () => () => {
@@ -1012,7 +1111,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         if (isThinking || latestMessage?.isStreaming) {
           scheduleFollowBottom();
         } else {
-          scrollToBottomProgrammatically(scrollContainer, "smooth");
+          scrollToBottomSmoothly(scrollContainer);
           setShowJumpToLatest((prev) => (prev ? false : prev));
         }
       }
@@ -1024,7 +1123,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       latestMessage?.isStreaming,
       isThinking,
       scheduleFollowBottom,
-      scrollToBottomProgrammatically,
+      scrollToBottomSmoothly,
     ]);
 
     React.useEffect(() => {
@@ -1040,10 +1139,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
 
         const anchor = manualScrollAnchorRef.current;
         if (!anchor) return;
-        const adjustment = preserveScrollAnchor(scrollContainer, anchor);
-        if (adjustment !== 0) {
-          manualScrollAnchorRef.current = anchor;
-        }
+        preserveScrollAnchor(scrollContainer, anchor, pageZoom());
+        lastScrollRef.current = readScrollMetrics(scrollContainer);
       });
       resizeObserver.observe(contentColumn);
       return () => resizeObserver.disconnect();
@@ -1053,9 +1150,21 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       const scrollContainer = scrollContainerRef.current;
       const contentColumn = contentColumnRef.current;
       if (!scrollContainer || !contentColumn) return;
-      if (isProgrammaticScrollRef.current) return;
-      followLatestRef.current = applyManualScrollFollow(followLatestRef.current, scrollContainer);
+      const previousScroll = lastScrollRef.current;
+      lastScrollRef.current = readScrollMetrics(scrollContainer);
+      const isOwnCorrection = lastScrollRef.current.scrollTop === previousScroll.scrollTop;
+      // Taking a new anchor after each correction would let their rounding errors add up.
+      if (manualScrollAnchorRef.current && isOwnCorrection) return;
+      followLatestRef.current = applyManualScrollFollow(
+        followLatestRef.current,
+        previousScroll,
+        lastScrollRef.current
+      );
       const isFollowing = followLatestRef.current.shouldFollow;
+      if (isProgrammaticScrollRef.current) {
+        if (isFollowing) return;
+        clearProgrammaticScroll();
+      }
       manualScrollAnchorRef.current = isFollowing
         ? null
         : captureVisibleScrollAnchor(scrollContainer, contentColumn);
@@ -1068,7 +1177,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (!scrollContainer) return;
       followLatestRef.current = { ...followLatestRef.current, shouldFollow: true };
       manualScrollAnchorRef.current = null;
-      scrollToBottomProgrammatically(scrollContainer, "smooth");
+      scrollToBottomSmoothly(scrollContainer);
       setShowJumpToLatest(false);
     };
 
@@ -1092,18 +1201,19 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       const element = node instanceof Element ? node : node.parentElement;
       const response = element?.closest(".assistant-response-content");
       const message = response?.closest<HTMLElement>("[data-message-id]");
-      const rect = range.getBoundingClientRect();
+      const rect = pageRect(range);
       if (!response || !message?.dataset.messageId || rect.width === 0 || rect.height === 0) {
         setSelectedResponse(null);
         return;
       }
-      const toolbarWidth = 240;
+      // The toolbar is centred on the words; this keeps it on the page.
+      const halfToolbar = 200;
       setSelectedResponse({
         text: selection.toString().trim(),
         messageId: message.dataset.messageId,
-        left: Math.min(
-          Math.max(rect.left + rect.width / 2 - toolbarWidth / 2, 12),
-          Math.max(12, window.innerWidth - toolbarWidth - 12)
+        left: Math.max(
+          halfToolbar,
+          Math.min(rect.left + rect.width / 2, pageSize().width - halfToolbar)
         ),
         top: Math.max(rect.top - 50, 8),
       });
@@ -1264,7 +1374,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 );
 
                 return (
-                  <React.Fragment key={message.id}>
+                  <React.Fragment key={message.renderKey ?? message.id}>
                     {checkpointBoundaryMessageId === message.id && (
                       <CheckpointDivider checkpoint={checkpoint} />
                     )}
@@ -1438,7 +1548,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     })}
                                   </div>
                                 )}
-                                {message.content}
+                                <TextWithCodeBlocks text={message.content} />
                               </div>
                             </CollapsibleMessageContent>
                             {/* Action buttons below the user prompt: edit, copy, and labelled overflow */}
@@ -1661,18 +1771,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
               // Assistant responses use readable prose and structured Markdown.
               const hasCompletedResponse =
                 !message.isStreaming && message.content.trim().length > 0;
-              const thinkingDuration = message.thinkingTime?.replace(/^thinking\s*/i, "").trim();
               const isThinkingOnThisResponse =
                 isThinking && message.isStreaming && (!isResponding || Boolean(thinkingProgress));
-              const isLiveTaskPlan =
-                isThinking &&
-                message.id === lastAssistantMessageId &&
-                thinkingProgress?.mode === "tasks";
-              const isLiveSwarm =
-                isThinking &&
-                message.id === lastAssistantMessageId &&
-                thinkingProgress?.mode === "swarm";
-              const responsePhaseLabel = thinkingLabel || "Thinking";
+              const liveProgress =
+                isThinking && message.id === lastAssistantMessageId ? thinkingProgress : null;
+              const livePlan = planTasks(liveProgress);
+              const liveSwarm = liveProgress?.mode === "swarm" ? liveProgress.swarm : null;
+              // Before Sara's first own step, the panel of the agents says all there is to say.
+              const isWorkOfAgents = liveSwarm && !liveProgress?.activities?.some(isAnswerStep);
+              const workLabel =
+                isThinkingOnThisResponse && !isWorkOfAgents
+                  ? statusText(liveProgress) || thinkingLabel || "Thinking"
+                  : undefined;
               const isComparisonWorkspaceLoading =
                 isThinking &&
                 message.id === lastAssistantMessageId &&
@@ -1711,7 +1821,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 Boolean(message.retryPayload);
 
               return (
-                <React.Fragment key={message.id}>
+                <React.Fragment key={message.renderKey ?? message.id}>
                   {checkpointBoundaryMessageId === message.id && (
                     <CheckpointDivider checkpoint={checkpoint} />
                   )}
@@ -1738,30 +1848,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                     className={`scroll-mt-16 group/assistant flex items-start w-full max-w-full ${!message.isStreaming && message.id !== lastAssistantMessageId && !message.content.includes("|") && !message.content.includes("```") && !isActiveFind && !isNavigationHighlight && openRefineMissId !== message.id && openMoreMenuId !== message.id ? "[content-visibility:auto] [contain-intrinsic-size:auto_180px]" : ""} ${highlightClass}`}
                   >
                     <div className="min-w-0 flex-1">
-                      {((isThinkingOnThisResponse &&
-                        thinkingProgress?.mode !== "tasks" &&
-                        thinkingProgress?.mode !== "swarm") ||
-                        isStopped ||
-                        isError) && (
+                      {(isStopped || isError) && (
                         <div className="mb-2.5">
-                          {isThinkingOnThisResponse ? (
-                            thinkingProgress?.mode === "status" ? (
-                              <ThinkingProgressIndicator
-                                progress={thinkingProgress}
-                                elapsedSeconds={thinkingElapsedSeconds}
-                                collapseAfterResponse={isResponding}
-                              />
-                            ) : (
-                              <div className="chat-thinking-status inline-flex items-center gap-2 py-1 text-[13px] font-[530] leading-5 tracking-[-0.04px]">
-                                <span className="opencode-spinner shrink-0" aria-hidden="true">
-                                  <span />
-                                  <span />
-                                  <span />
-                                </span>
-                                <span className="opencode-text-shimmer">{responsePhaseLabel}</span>
-                              </div>
-                            )
-                          ) : isError ? (
+                          {isError ? (
                             <div
                               className="chat-thinking-status inline-flex items-center gap-1.5 text-[12px] text-neutral-900 font-medium"
                               role="alert"
@@ -1777,13 +1866,34 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           )}
                         </div>
                       )}
-                      {isLiveSwarm && thinkingProgress?.mode === "swarm" && (
+                      {livePlan && (
                         <div className="mb-4">
-                          <AgentSwarmPanel
-                            swarm={thinkingProgress.swarm}
+                          <TaskPlanProgress
+                            tasks={livePlan}
                             elapsedSeconds={thinkingElapsedSeconds}
                             collapseAfterResponse={isResponding}
-                            activities={thinkingProgress.activities}
+                          />
+                        </div>
+                      )}
+                      {!livePlan && message.taskPlan && (
+                        <div className="mb-4">
+                          <TaskPlanProgress
+                            tasks={message.taskPlan}
+                            elapsedSeconds={0}
+                            isArchived
+                            defaultExpanded={message.id === lastAssistantMessageId}
+                          />
+                        </div>
+                      )}
+                      {liveSwarm && (
+                        <div className="mb-4">
+                          <AgentSwarmPanel
+                            swarm={liveSwarm}
+                            elapsedSeconds={thinkingElapsedSeconds}
+                            collapseAfterResponse={isResponding}
+                            activities={liveProgress?.activities?.filter(
+                              (activity) => !isAnswerStep(activity)
+                            )}
                             inspectorAgentId={inspectorAgentId}
                             inspectorSwarmId={inspectorSwarmId}
                             onInspectAgent={onInspectAgent}
@@ -1798,7 +1908,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           />
                         </div>
                       )}
-                      {!isLiveSwarm && message.swarmState && (
+                      {!liveSwarm && message.swarmState && (
                         <div className="mb-4">
                           <AgentSwarmPanel
                             swarm={message.swarmState}
@@ -1821,45 +1931,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           />
                         </div>
                       )}
-                      {isLiveTaskPlan && thinkingProgress?.mode === "tasks" && (
-                        <div className="mb-4">
-                          <ThinkingProgressIndicator
-                            progress={thinkingProgress}
-                            elapsedSeconds={thinkingElapsedSeconds}
-                            collapseAfterResponse={isResponding}
-                          />
-                        </div>
-                      )}
                       {isComparisonWorkspaceLoading && <ComparisonWorkspaceSkeleton />}
-                      {!isLiveTaskPlan && message.taskPlan && (
-                        <div className="mb-4">
-                          <ThinkingProgressIndicator
-                            progress={{ mode: "tasks", tasks: message.taskPlan }}
-                            elapsedSeconds={0}
-                            isArchived
-                            defaultExpanded={message.id === lastAssistantMessageId}
-                          />
-                        </div>
-                      )}
-                      {!isThinkingOnThisResponse &&
-                        !isLiveTaskPlan &&
-                        !message.taskPlan &&
-                        message.activities &&
-                        message.activities.length > 0 && (
-                          <div className="mb-2.5">
-                            <ThinkingProgressIndicator
-                              progress={{
-                                mode: "status",
-                                summary: "Thought",
-                                activities: message.activities,
-                              }}
-                              elapsedSeconds={Number.parseFloat(thinkingDuration ?? "0") || 0}
-                              isArchived
-                              defaultExpanded={false}
-                              collapseAfterResponse
-                            />
-                          </div>
-                        )}
                       {/* Assistant prose and structured Markdown */}
                       <div
                         className={`w-full select-text ${isError ? "rounded-xl border-0 bg-neutral-100 px-4 py-3 text-xs font-medium text-neutral-900" : ""}`}
@@ -1870,15 +1942,18 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         >
                           <MemoizedAssistantMessageBody
                             messageId={message.id}
-                            content={message.content}
+                            content={textBesideCard(message)}
                             activeRunKey={
                               message.id === lastAssistantMessageId ? activeRunKey : undefined
                             }
                             isStreaming={Boolean(message.isStreaming)}
                             isLatestResponse={message.id === lastAssistantMessageId}
+                            isComplete={!isStopped && !isError}
                             repairStatus={
                               message.id === lastAssistantMessageId ? visualRepairStatus : null
                             }
+                            activities={message.activities}
+                            workLabel={workLabel}
                             onSelectActionChip={onSelectActionChip}
                             onSaveRecommendationAsTask={onSaveRecommendationAsTask}
                             onAnnotateCodeLines={onAnnotateCodeLines}
@@ -1999,7 +2074,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           <div className="mt-3" data-testid="flashcards-deck-summary">
                             <FlashcardDeckSummary
                               deck={message.flashcards.deck}
-                              stats={message.flashcards.stats}
+                              stats={flashcardDeck?.stats ?? message.flashcards.stats}
+                              userId={interactiveUiStateUserId}
                             />
                           </div>
                         )}
@@ -2007,13 +2083,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         !message.isStreaming &&
                         onRevealFlashcard &&
                         onRateFlashcard &&
-                        introducesDueFlashcard(messages, messageIndex) && (
+                        showsFlashcardReview(messages, messageIndex) && (
                           <div className="mt-3" data-testid="flashcards-due-card">
                             <FlashcardReviewSession
-                              key={message.flashcards.dueCard.id}
-                              dueCard={message.flashcards.dueCard}
-                              totalDue={message.flashcards.stats?.dueNow}
-                              intervalPreviews={message.flashcards.intervalPreviews}
+                              dueCard={(flashcardDeck ?? message.flashcards).dueCard}
+                              totalDue={(flashcardDeck ?? message.flashcards).dueCount}
+                              intervalPreviews={
+                                (flashcardDeck ?? message.flashcards).intervalPreviews
+                              }
                               onReveal={onRevealFlashcard}
                               onRate={onRateFlashcard}
                             />
@@ -2220,7 +2297,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         !isThinkingOnThisResponse &&
                         !isError &&
                         !isStopped &&
-                        Boolean(thinkingDuration || message.executionTrace || message.usage) && (
+                        Boolean(
+                          message.thinkingTime || message.executionTrace || message.usage
+                        ) && (
                           <div className="mt-2.5">
                             <ExecutionTraceSummary
                               message={message}
@@ -2356,15 +2435,21 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               Boolean(onSaveToMemory) ||
                               Boolean(onRefinePromptFromMiss) ||
                               Boolean(onForkFromMessage) ||
-                              Boolean(onMessageFeedback)) && (
+                              Boolean(onMessageFeedback) ||
+                              canReadAloud(message.content)) && (
                               <div className="relative" data-assistant-more-menu>
                                 <button
                                   type="button"
-                                  onClick={() =>
+                                  onClick={(event) => {
+                                    if (scrollContainerRef.current) {
+                                      setResponseMenuPlace(
+                                        placeMenu(event.currentTarget, scrollContainerRef.current)
+                                      );
+                                    }
                                     setOpenMoreMenuId((prev) =>
                                       prev === message.id ? null : message.id
-                                    )
-                                  }
+                                    );
+                                  }}
                                   aria-haspopup="menu"
                                   aria-expanded={openMoreMenuId === message.id}
                                   aria-label="More response actions"
@@ -2381,8 +2466,26 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   <div
                                     role="menu"
                                     aria-label="Response actions"
-                                    className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                    style={responseMenuPlace}
+                                    className="absolute left-0 z-40 w-48 overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
                                   >
+                                    {/* An older answer can't be replaced without losing what came after it. */}
+                                    {onRegenerateMessage &&
+                                      messageIndex === messages.length - 1 && (
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          disabled={isThinking}
+                                          onClick={() => {
+                                            setOpenMoreMenuId(null);
+                                            onRegenerateMessage(message.id);
+                                          }}
+                                          className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                        >
+                                          <RotateCcw size={13} strokeWidth={1.75} />
+                                          <span>Try again</span>
+                                        </button>
+                                      )}
                                     {message.canSaveArtifact !== false && onSaveArtifact && (
                                       <button
                                         type="button"
@@ -2473,16 +2576,24 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                           }}
                                           className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                                         >
+                                          <PenLine size={13} strokeWidth={1.75} />
                                           <span>Refine prompt</span>
                                         </button>
                                       )}
-                                    <div className="px-1 py-0.5">
-                                      <SpeechPlaybackControl
-                                        content={message.content}
-                                        isStreaming={Boolean(message.isStreaming)}
-                                        compact
-                                      />
-                                    </div>
+                                    {!message.isStreaming && canReadAloud(message.content) && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        onClick={() => {
+                                          setOpenMoreMenuId(null);
+                                          setReadAloudId(message.id);
+                                        }}
+                                        className="w-full flex items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] border-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                                      >
+                                        <Volume2 size={13} strokeWidth={1.75} />
+                                        <span>Read aloud</span>
+                                      </button>
+                                    )}
                                     {onForkFromMessage && (
                                       <button
                                         type="button"
@@ -2572,9 +2683,11 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     return (
                                       <div
                                         role="menu"
+                                        data-assistant-refine-miss-menu
                                         data-testid="chat-refine-from-miss-menu"
                                         aria-label="Why did this miss?"
-                                        className="absolute left-0 bottom-full mb-1.5 z-40 w-48 rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
+                                        style={responseMenuPlace}
+                                        className="absolute left-0 z-40 w-48 overflow-y-auto rounded-[10px] bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] text-[12px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in zoom-in-95 duration-100"
                                       >
                                         <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--text-muted,#808080)]">
                                           What missed?
@@ -2603,6 +2716,16 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   })()}
                               </div>
                             )}
+                          {readAloudId === message.id && (
+                            <ReadingAloud
+                              content={message.content}
+                              onEnd={() =>
+                                setReadAloudId((current) =>
+                                  current === message.id ? null : current
+                                )
+                              }
+                            />
+                          )}
                           {forkingMessageId === message.id && (
                             <span className="inline-flex items-center gap-1 px-1.5 text-xs text-neutral-500">
                               <Loader2 size={12} className="animate-spin" aria-hidden="true" />
@@ -2844,11 +2967,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 }
               />
             ) : null}
+            {afterMessages}
           </div>
         </div>
         {selectedResponse && (
           <div
-            className="fixed z-40 inline-flex items-center gap-1 rounded-[8px] border-0 bg-white/95 p-1 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.08)] backdrop-blur-sm animate-in fade-in zoom-in-95 duration-100"
+            className="fixed z-40 inline-flex -translate-x-1/2 items-center gap-1 rounded-[8px] border-0 bg-white/95 p-1 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.08)] backdrop-blur-sm animate-in fade-in zoom-in-95 duration-100"
             style={{ left: selectedResponse.left, top: selectedResponse.top }}
             role="toolbar"
             aria-label="Selected response actions"

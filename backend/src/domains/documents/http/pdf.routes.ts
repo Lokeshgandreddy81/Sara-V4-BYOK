@@ -3,14 +3,17 @@ import {
   IndexChapterDocumentRequestSchema,
   ParsePdfChaptersRequestSchema,
   SaveChapterCorrectionRequestSchema,
+  StoreDocumentTextRequestSchema,
 } from "@charan-interiors/contracts";
 import {
   handleDeleteDocumentIndex,
+  handleEmbedStoredDocument,
   handleGetChapterCorrection,
   handleGetDocumentIndexStatus,
   handleIndexChapterDocument,
   handleParsePdfChapters,
   handleSaveChapterCorrection,
+  handleStoreDocumentText,
 } from "./pdf.controller.js";
 import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
@@ -36,6 +39,14 @@ pdfRouter.post(
   validateBody(IndexChapterDocumentRequestSchema),
   asyncHandler(handleIndexChapterDocument)
 );
+
+pdfRouter.put(
+  "/documents/:documentId/text",
+  validateBody(StoreDocumentTextRequestSchema),
+  asyncHandler(handleStoreDocumentText)
+);
+
+pdfRouter.post("/documents/:documentId/embeddings", asyncHandler(handleEmbedStoredDocument));
 
 pdfRouter.get("/documents/:documentId/index-status", asyncHandler(handleGetDocumentIndexStatus));
 

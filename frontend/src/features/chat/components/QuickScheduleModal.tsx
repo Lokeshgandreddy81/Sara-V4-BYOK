@@ -256,7 +256,7 @@ export const QuickScheduleModal: React.FC<QuickScheduleModalProps> = ({
               <button
                 type="submit"
                 disabled={saving || Boolean(saved)}
-                className="rounded-[6px] bg-[var(--text-strong,#161616)] px-4 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50 border-0"
+                className="rounded-[6px] bg-[var(--text-strong,#161616)] px-4 py-1.5 text-xs font-medium text-[var(--surface-base,#ffffff)] hover:bg-neutral-800 disabled:opacity-50 border-0"
               >
                 {saving
                   ? "Saving…"

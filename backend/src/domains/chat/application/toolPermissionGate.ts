@@ -6,6 +6,7 @@ import type {
   ChatPermissionRequest,
 } from "@charan-interiors/contracts";
 import { safeSecretEquals } from "./activeRunSteering.js";
+import { isCodingProcessRunnerEnabled } from "./codingChallengesTools.js";
 import { validateElicitationValues } from "./elicitationForm.js";
 
 export type PermissionEffect = "allow" | "deny" | "ask";
@@ -70,6 +71,11 @@ export interface CreateRunPermissionCoordinatorParams {
    * answer it. Defaults to `onAskPermission`.
    */
   onAskServer?: ((req: ChatPermissionRequest) => void) | undefined;
+  /**
+   * Whether the run came across a web address instead of making it up. Pages at such addresses
+   * open without asking.
+   */
+  isKnownLink?: ((url: string) => boolean) | undefined;
   approvalTimeoutMs?: number | undefined;
 }
 
@@ -180,6 +186,9 @@ const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new
   ["read_file", "read_only"],
   ["list_files", "read_only"],
   ["search_files", "read_only"],
+  ["list_documents", "read_only"],
+  ["search_documents", "read_only"],
+  ["read_document_pages", "read_only"],
   ["glob", "read_only"],
   ["grep", "read_only"],
   ["skill", "read_only"],
@@ -199,6 +208,7 @@ const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new
   ["memory_search", "read_only"],
   ["search_project_knowledge", "read_only"],
   ["list_plugin_workflows", "read_only"],
+  ["find_connector_tools", "read_only"],
   ["run_plugin_workflow", "read_only"],
   ["run_custom_workflow", "read_only"],
   // Orchestration & agent coordination tools
@@ -215,6 +225,31 @@ const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new
   ["todowrite", "orchestration_control"],
   ["memory_save", "orchestration_control"],
   ["memory_delete", "orchestration_control"],
+  ["publish_artifact", "orchestration_control"],
+  ["suggest_connector", "orchestration_control"],
+  // Study tools: they change nothing but the learner's own lesson, cards and exercises in Sara
+  ["probe", "orchestration_control"],
+  ["recall", "orchestration_control"],
+  ["probe_done", "orchestration_control"],
+  ["plan_init", "orchestration_control"],
+  ["quiz", "orchestration_control"],
+  ["explain", "orchestration_control"],
+  ["problem", "orchestration_control"],
+  ["conclude", "orchestration_control"],
+  ["diagnose_verdict", "orchestration_control"],
+  ["generate_flashcards", "orchestration_control"],
+  ["review_flashcard", "orchestration_control"],
+  ["start_teachback_session", "orchestration_control"],
+  ["record_teachback_probe", "orchestration_control"],
+  ["emit_teachback_verdict", "orchestration_control"],
+  ["pose_coding_challenge", "orchestration_control"],
+  ["grade_coding_submission", "orchestration_control"],
+  ["pose_debug_challenge", "orchestration_control"],
+  ["grade_debug_patch", "orchestration_control"],
+  ["reveal_debug_fix", "orchestration_control"],
+  ["pose_sql_challenge", "orchestration_control"],
+  ["grade_sql_query", "orchestration_control"],
+  ["reveal_sql_solution", "orchestration_control"],
   // Workspace write tools
   ["write", "workspace_write"],
   ["edit", "workspace_write"],
@@ -550,6 +585,13 @@ function classifyReadOnlyResource(toolName: string, input: Record<string, unknow
   if (lower === "list_scratch") {
     return firstString(input, ["fromAgentId", "agentId", "path"]) ?? ".";
   }
+  if (
+    lower === "list_documents" ||
+    lower === "search_documents" ||
+    lower === "read_document_pages"
+  ) {
+    return firstString(input, ["document"]) ?? "attached_documents";
+  }
   return (
     firstString(input, [
       "path",
@@ -630,6 +672,19 @@ export function classifyToolAction(
       actionKind: "sandbox_exec",
       sandboxScope: "workspace",
       summary: `Run Python workflow: ${normalizeSingleLine(resource, 160)}`,
+    };
+  }
+
+  if (
+    (lower === "grade_coding_submission" || lower === "grade_debug_patch") &&
+    isCodingProcessRunnerEnabled()
+  ) {
+    return {
+      action: "sandbox_exec",
+      resource: toolName,
+      actionKind: "sandbox_exec",
+      sandboxScope: "workspace",
+      summary: "Run the tests of this exercise, which can start a program on the server.",
     };
   }
 
@@ -758,6 +813,19 @@ export function classifyToolAction(
     };
   }
 
+  if (lower === "web_fetch") {
+    // Approving one page for the rest of the run covers its site. The whole address is shown,
+    // because it is what the site gets to see.
+    const url = firstString(input, ["url"]) ?? "";
+    return {
+      action: "external_call",
+      resource: URL.canParse(url) ? new URL(url).origin : url || toolName,
+      actionKind: "external_call",
+      sandboxScope: "external",
+      summary: `Open and read ${normalizeSingleLine(url, 200)}`,
+    };
+  }
+
   if (isExternalTool(toolName)) {
     const isMcp = toolName.startsWith("mcp_") || toolName.startsWith("mcp__");
     const url = firstString(input, ["url", "endpoint", "target", "path"]);
@@ -801,6 +869,7 @@ function titleForAction(classified: ClassifiedToolAction, toolName: string): str
       return "Apply bulk update";
     case "external_call":
       if (toolName === "browser_navigate") return "Allow browsing this site";
+      if (toolName === "web_fetch") return "Open a web page";
       return toolName.startsWith("mcp_") || toolName.startsWith("mcp__")
         ? "Call external MCP tool"
         : "Call external service";
@@ -1176,6 +1245,12 @@ export function createRunPermissionCoordinator(
         );
         if (remembered?.effect === "allow") return { decision: "allow" };
       } else if (matched.effect === "allow") {
+        return { decision: "allow" };
+      } else if (
+        matched.effect === "ask" &&
+        toolName === "web_fetch" &&
+        params.isKnownLink?.(String(input["url"]))
+      ) {
         return { decision: "allow" };
       }
 

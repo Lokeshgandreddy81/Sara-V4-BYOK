@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createSubagentToolCoordinator } from "./subagentExecutor.js";
-import { createSpecialistBudget } from "./specialistBudget.js";
+import { createSpecialistBudget, withThinkingRoom } from "./specialistBudget.js";
 import { runProviderToolLoop } from "./providerToolLoop.js";
 
 test("one slot and ten tokens admit only A across queued, new and legacy calls", async () => {
@@ -187,4 +187,62 @@ test("hard-dollar mode stops unpriced custom entries unless an explicit rate bou
   );
   assert.deepEqual(boundRequests, ["custom:custom-model"]);
   assert.equal(observedCap, 2);
+});
+
+/** The output limits that `count` calls get when they all start before the first one ends. */
+async function limitsForParallelCalls(
+  count: number,
+  modelId: string,
+  remaining: Parameters<typeof createSpecialistBudget>[0]
+): Promise<number[]> {
+  const run = createSpecialistBudget(remaining, { concurrentCalls: count });
+  let release!: () => void;
+  const allStarted = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const limits: number[] = [];
+  await Promise.all(
+    Array.from({ length: count }, () =>
+      run(
+        modelId,
+        4_096,
+        () => {},
+        async (limit) => {
+          limits.push(limit);
+          if (limits.length === count) release();
+          await allStarted;
+          return {};
+        }
+      )
+    )
+  );
+  return limits;
+}
+
+test("a model that thinks gets room for it, but never at another specialist's expense", async () => {
+  const cheap = await limitsForParallelCalls(8, "claude-haiku-5.5", () => ({
+    tokens: 1_000_000,
+    usd: 2,
+  }));
+  assert.deepEqual(new Set(cheap), new Set([withThinkingRoom("claude-haiku-5.5", 4_096)]));
+  assert.ok(cheap[0]! >= 16_000);
+
+  // At $20 per million output tokens, one dollar buys 50,000.
+  const expensive = await limitsForParallelCalls(8, "claude-opus-5.5", () => ({
+    tokens: 1_000_000,
+    usd: 1,
+  }));
+  assert.ok(expensive.every((limit) => limit > 6_200 && limit <= 6_250));
+
+  const almostUsedUp = await limitsForParallelCalls(2, "claude-opus-5.5", () => ({
+    tokens: 1_000_000,
+    usd: 0.2,
+  }));
+  assert.ok(almostUsedUp.every((limit) => limit >= 4_096));
+});
+
+test("a run may use fewer tokens of a model whose price is unknown", async () => {
+  const remaining = () => ({ tokens: 1_000_000, unpricedTokens: 3_000, usd: 2 });
+  assert.deepEqual(await limitsForParallelCalls(1, "fixture", remaining), [3_000]);
+  assert.ok((await limitsForParallelCalls(1, "claude-haiku-5.5", remaining))[0]! > 3_000);
 });

@@ -10,6 +10,7 @@ export function snapshotMessageAsVersion(
     ...(fallbackModel ? { model: fallbackModel } : {}),
     ...(message.thinkingTime ? { thinkingTime: message.thinkingTime } : {}),
     ...(message.usage ? { usage: message.usage } : {}),
+    ...(message.activities ? { activities: message.activities } : {}),
     createdAt: Date.now(),
   };
 }
@@ -59,6 +60,7 @@ export function selectMessageVersion(message: ChatMessage, requestedIndex: numbe
     content: selected.content,
     thinkingTime: selected.thinkingTime,
     usage: selected.usage,
+    activities: selected.activities,
     activeVersionIndex: clampedIndex,
   };
 }

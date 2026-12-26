@@ -1,8 +1,22 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import Sitemap from "vite-plugin-sitemap";
+
+/**
+ * Node needs `with: { type: "json" }` to import JSON. Vite's development server answers with
+ * JavaScript, which a browser refuses for such an import, so the model list would never load.
+ */
+const jsonImportsInDevelopment: Plugin = {
+  name: "json-imports-in-development",
+  apply: "serve",
+  enforce: "pre",
+  transform: (code, id) =>
+    /\/contracts\/src\/types\/models\.ts$/.test(id)
+      ? code.replace(/,\s*\{\s*with: \{ type: "json" \},?\s*\}/, "")
+      : null,
+};
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, import.meta.dirname, "VITE_");
@@ -10,6 +24,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: "/",
     plugins: [
+      jsonImportsInDevelopment,
       react(),
       tailwindcss(),
       Sitemap({

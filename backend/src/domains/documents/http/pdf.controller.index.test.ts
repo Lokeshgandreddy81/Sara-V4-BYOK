@@ -7,6 +7,7 @@ import {
   handleDeleteDocumentIndex,
   handleGetDocumentIndexStatus,
   handleIndexChapterDocument,
+  handleStoreDocumentText,
 } from "./pdf.controller.js";
 import { indexChapterDocument } from "../application/chapterIndexing.service.js";
 
@@ -20,6 +21,9 @@ function createMockRes() {
     },
     json(data: unknown) {
       body = data;
+      return this;
+    },
+    end() {
       return this;
     },
   };
@@ -138,10 +142,10 @@ test("DocumentChunkRepository uses Postgres vector column & scoped hybrid SQL on
   assert.equal(hits.length, 1);
   assert.equal(hits[0]!.pageNumber, 12);
   assert.ok(queries[1]!.sql.includes("dc.user_id = ?"));
-  assert.ok(queries[1]!.sql.includes("dc.document_id = ?"));
+  assert.ok(queries[1]!.sql.includes("dc.document_id = ANY(?::text[])"));
   assert.ok(queries[1]!.sql.includes("dc.page_number >= ?"));
   assert.ok(queries[1]!.sql.includes("dc.page_number <= ?"));
-  assert.ok(queries[1]!.sql.includes("websearch_to_tsquery"));
+  assert.ok(queries[1]!.sql.includes("s.fts @@ words.query"));
   assert.ok(queries[1]!.sql.includes("s.embedding <=> ?::vector"));
 });
 
@@ -168,4 +172,63 @@ test("deleteDocumentChunks enforces strict tenant isolation in SQLite", async ()
   assert.equal(await repo.deleteDocumentChunks("user-owner", "shared-doc-id"), 1);
   const ownerStatus = await repo.getDocumentIndexStatus("user-owner", "shared-doc-id");
   assert.equal(ownerStatus.indexed, false);
+});
+
+test("the text of an attached file is stored for its owner, page by page", async () => {
+  const documentId = `attached-${crypto.randomUUID()}`;
+  const store = async (content: string, uid?: string) => {
+    const { res, getStatus } = createMockRes();
+    const principal = uid ? { uid } : undefined;
+    const body = { title: "Demand.pdf", content };
+    await handleStoreDocumentText({ principal, params: { documentId }, body } as any, res);
+    return getStatus();
+  };
+  const repo = new DocumentChunkRepository();
+  const content = "--- Page 1 ---\nDemand falls.\n\n--- Page 3 ---\nThe exam is on 14 May.";
+
+  assert.equal(await store(content), 401);
+  assert.equal(await store(content, "owner"), 204);
+  assert.deepEqual(await repo.readStoredPages("owner", documentId), [
+    { pageNumber: 1, text: "Demand falls." },
+    { pageNumber: 3, text: "The exam is on 14 May." },
+  ]);
+  assert.deepEqual(await repo.readStoredPages("somebody-else", documentId), []);
+
+  // The same file again, in another chat: what is stored may have embeddings by now.
+  assert.equal(await store("Something else.", "owner"), 204);
+  assert.equal((await repo.readStoredPages("owner", documentId)).length, 2);
+  // Unless there was no room for all of its pages the first time.
+  assert.equal(await store(`${content}\n\n--- Page 4 ---\nThe end.`, "owner"), 204);
+  assert.equal((await repo.readStoredPages("owner", documentId)).at(-1)!.text, "The end.");
+});
+
+test("a whole textbook is stored, and embedded only up to a fair price", async () => {
+  const repo = new DocumentChunkRepository(new Database(":memory:"), { driver: "sqlite" });
+  let embedded = 0;
+  const index = (pageCount: number) =>
+    indexChapterDocument({
+      repository: repo,
+      userId: "student",
+      documentId: "book",
+      request: {
+        documentTitle: "Book",
+        pages: Array.from({ length: pageCount }, (_, i) => ({
+          pageNumber: i + 1,
+          text: `Section ${i + 1}. ${"Text of the section. ".repeat(60)}`,
+        })),
+      },
+      embedBatch: async (texts) => {
+        embedded += texts.length;
+        return { model: "test", vectors: texts.map(() => [1, 0]) };
+      },
+    });
+
+  assert.deepEqual(
+    [(await index(300)).mode, embedded, (await index(900)).mode, embedded],
+    ["hybrid", 300, "lexical", 300]
+  );
+  const [last] = await repo.readStoredPages("student", "book", {
+    pages: { first: 900, last: 900 },
+  });
+  assert.match(last!.text, /Section 900\./);
 });

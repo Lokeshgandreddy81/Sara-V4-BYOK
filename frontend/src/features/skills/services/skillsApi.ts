@@ -70,10 +70,12 @@ export interface SkillAnalytics {
 
 const LOCAL_SKILLS_PREFIX = "openedup_skills_";
 
+/** Chats the server doesn't know: their skills are kept in the browser until they are saved. */
 function isLocalConversation(conversationId: string): boolean {
   return (
     conversationId === "default" ||
     conversationId === "guest-chat" ||
+    conversationId.startsWith("draft:") ||
     conversationId.startsWith("chat-")
   );
 }
@@ -389,30 +391,23 @@ export async function deleteSkill(id: string, userId?: string | null): Promise<v
 }
 
 export async function getConversationSkills(
-  conversationId?: string,
+  conversationId: string | undefined,
   userId?: string | null
 ): Promise<SkillItem[]> {
   const targetId = conversationId || "default";
-  const localOnly = isLocalConversation(targetId);
-
   try {
+    if (isLocalConversation(targetId)) {
+      const saved = localStorage.getItem(localConversationSkillsKey(targetId, userId));
+      return saved ? JSON.parse(saved) : [];
+    }
     const res = await safeFetch(
       `/api/conversations/${encodeURIComponent(targetId)}/skills`,
       {},
       userId
     );
-    if (res.ok) {
-      const data = await res.json();
-      return data.skills || [];
-    }
-  } catch {
-    if (!localOnly) return [];
-  }
-
-  if (!localOnly) return [];
-  try {
-    const saved = localStorage.getItem(localConversationSkillsKey(targetId, userId));
-    return saved ? JSON.parse(saved) : [];
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data.skills || [];
   } catch {
     return [];
   }
@@ -424,47 +419,44 @@ export async function setConversationSkills(
   options: { userId?: string | null; localSkills?: SkillItem[] } = {}
 ): Promise<SkillItem[]> {
   const targetId = conversationId || "default";
-  const localOnly = isLocalConversation(targetId);
-
-  try {
-    const res = await safeFetch(
-      `/api/conversations/${encodeURIComponent(targetId)}/skills`,
-      {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ skill_ids: skillIds }),
-      },
-      options.userId
+  if (isLocalConversation(targetId)) {
+    const known = options.localSkills ?? (await getConversationSkills(targetId, options.userId));
+    const selected = skillIds.flatMap((id) => known.find((skill) => skill.id === id) ?? []);
+    localStorage.setItem(
+      localConversationSkillsKey(targetId, options.userId),
+      JSON.stringify(selected)
     );
-
-    if (res.ok) {
-      const data = await res.json();
-      const skills = data.skills || [];
-      if (localOnly) {
-        localStorage.setItem(
-          localConversationSkillsKey(targetId, options.userId),
-          JSON.stringify(skills)
-        );
-      }
-      return skills;
-    }
-    if (!localOnly) throw new Error(`Failed to save conversation skills (${res.status}).`);
-  } catch (error) {
-    if (!localOnly) throw error;
+    return selected;
   }
 
-  const fallbackSkills =
-    options.localSkills ?? (await getConversationSkills(targetId, options.userId));
-  const skillsById = new Map(fallbackSkills.map((skill) => [skill.id, skill]));
-  const selectedSkills = skillIds.flatMap((skillId) => {
-    const skill = skillsById.get(skillId);
-    return skill ? [skill] : [];
-  });
-  localStorage.setItem(
-    localConversationSkillsKey(targetId, options.userId),
-    JSON.stringify(selectedSkills)
+  const res = await safeFetch(
+    `/api/conversations/${encodeURIComponent(targetId)}/skills`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ skill_ids: skillIds }),
+    },
+    options.userId
   );
-  return selectedSkills;
+  if (!res.ok) throw new Error(`Failed to save conversation skills (${res.status}).`);
+  const data = await res.json();
+  return data.skills || [];
+}
+
+/** Moves the skills chosen in a new chat to the chat the server created for it. */
+export async function keepSkillsForSavedConversation(
+  localConversationId: string,
+  savedConversationId: string,
+  skills: SkillItem[],
+  userId?: string | null
+): Promise<void> {
+  if (skills.length > 0) {
+    // A chat in a project already has the project's skills.
+    const inherited = await getConversationSkills(savedConversationId, userId);
+    const ids = new Set([...inherited, ...skills].map((skill) => skill.id));
+    await setConversationSkills(savedConversationId, [...ids], { userId: userId ?? null });
+  }
+  localStorage.removeItem(localConversationSkillsKey(localConversationId, userId));
 }
 
 export async function getProjectSkills(

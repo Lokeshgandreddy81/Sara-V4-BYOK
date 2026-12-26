@@ -8,6 +8,7 @@ import { DocsByok } from "../components/docs/DocsByok";
 import { DocsFaq } from "../components/docs/DocsFaq";
 import { DocsReference } from "../components/docs/DocsReference";
 import { DocsCta } from "../components/docs/DocsCta";
+import { pageRect } from "../../../app/theme/pageZoom";
 
 const sectionLinks = [
   { label: "Quickstart", id: "quickstart" },
@@ -79,7 +80,7 @@ export const DocsPage: React.FC = () => {
     const target = document.getElementById(id);
 
     if (container && target) {
-      const top = target.getBoundingClientRect().top + container.scrollTop - 88;
+      const top = pageRect(target).top + container.scrollTop - 88;
       container.scrollTo({ top, behavior: "smooth" });
     }
 

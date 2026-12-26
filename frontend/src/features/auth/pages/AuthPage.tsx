@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { LoaderCircle } from "lucide-react";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { usePrefersReducedMotion } from "../../../app/hooks/usePrefersReducedMotion";
@@ -133,6 +133,7 @@ export const AuthPage: React.FC = () => {
       ? `${redirectState.from.pathname}${redirectState.from.search ?? ""}${redirectState.from.hash ?? ""}`
       : null
   );
+  const [searchParams] = useSearchParams();
   const { user, loading, signIn, signInError } = useChatAuth();
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
 
@@ -185,6 +186,15 @@ export const AuthPage: React.FC = () => {
               Continue to Sara
             </h1>
           </div>
+
+          {searchParams.has("erased") && (
+            <p
+              role="status"
+              className="mb-5 rounded-md border border-neutral-200 bg-neutral-50 px-3.5 py-3 text-left text-[13px] leading-5 text-neutral-800"
+            >
+              Your data is erased. You can sign in again to start fresh.
+            </p>
+          )}
 
           {signInError && (
             <p

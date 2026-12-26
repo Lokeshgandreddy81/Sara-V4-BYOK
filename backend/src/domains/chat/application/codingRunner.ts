@@ -25,7 +25,8 @@ function checkAbort(signal?: AbortSignal): void {
 
 const LEARNER_PROCESS_ENV_KEYS = ["PATH", "HOME", "TMPDIR", "TEMP", "TMP", "LANG", "SYSTEMROOT"];
 
-function learnerProcessEnvironment(): NodeJS.ProcessEnv {
+/** What a process with a learner's code may see: none of the server's secrets. */
+export function learnerProcessEnvironment(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {};
   for (const key of LEARNER_PROCESS_ENV_KEYS) {
     const value = process.env[key];

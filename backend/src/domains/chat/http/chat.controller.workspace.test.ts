@@ -634,8 +634,9 @@ test("handleGetWorkspaceSpend aggregates recorded usage/cost per owner and surfa
     hardDollarMode: false,
     maxRunCostUsd: 2.0,
     costSource: "default",
-    maxRunTokens: 250_000,
+    maxRunTokens: 3_000_000,
     tokensSource: "default",
+    maxUnpricedRunTokens: 250_000,
   });
   assert.doesNotMatch(JSON.stringify(unconfigured.body), LEAKED_FIELDS);
   assert.doesNotMatch(JSON.stringify(unconfigured.body), /exportPath|basePath|sandboxes/);

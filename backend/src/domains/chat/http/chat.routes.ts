@@ -33,10 +33,6 @@ import {
   handleChat,
   handleChatStream,
   handleDraftFlashcards,
-  handleGetFlashcardsDue,
-  handleGetFlashcardsMastery,
-  handleSaveFlashcardBatch,
-  handleUpdateFlashcard,
   handleBuildInterruptedRunResume,
   handleGetRunStatus,
   handleResumeChatStream,
@@ -77,14 +73,6 @@ import {
   handleGetSkills,
   handleGetRules,
   handlePromptGenieUpgrade,
-  handleRevealCodingSolution,
-  handleRevealDebugLab,
-  handleRevealSqlLab,
-  handleRevealFlashcard,
-  handleRateFlashcard,
-  handleSubmitCodingChallenge,
-  handleSubmitDebugLab,
-  handleSubmitSqlLab,
   handleSaveChatPreferences,
   handleSaveRules,
   handleListMemories,
@@ -123,6 +111,21 @@ import {
   handleGetConversationUsage,
   handleUpdateUsageBudget,
 } from "./chat.controller.js";
+import {
+  handleGetFlashcardDeck,
+  handleGetFlashcardsDue,
+  handleGetFlashcardsMastery,
+  handleRateFlashcard,
+  handleRevealCodingSolution,
+  handleRevealDebugLab,
+  handleRevealFlashcard,
+  handleRevealSqlLab,
+  handleSaveFlashcardBatch,
+  handleSubmitCodingChallenge,
+  handleSubmitDebugLab,
+  handleSubmitSqlLab,
+  handleUpdateFlashcard,
+} from "./study.controller.js";
 import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
 import { requireSupabaseUser } from "../../../platform/auth/supabaseAuth.js";
@@ -133,7 +136,10 @@ import {
 
 export const chatRouter = Router();
 
+/** For requests that call a model or run code. */
 export const chatRateLimiter = createChatRateLimiter();
+/** Loading and saving is frequent and cheap: its own budget, so it never eats the messages. */
+export const chatDataRateLimiter = createChatRateLimiter({ maxRequests: 300 });
 export const chatStreamLimiter = createConcurrentStreamLimiter();
 
 chatRouter.post(
@@ -149,18 +155,22 @@ chatRouter.post(
   validateBody(ChatRequestSchema),
   asyncHandler(handleChatStream)
 );
-chatRouter.get("/chat/runs/:runId/status", chatRateLimiter, asyncHandler(handleGetRunStatus));
+chatRouter.get("/chat/runs/:runId/status", chatDataRateLimiter, asyncHandler(handleGetRunStatus));
 chatRouter.get(
   "/chat/runs/:runId/resume-plan",
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleBuildInterruptedRunResume)
 );
-chatRouter.get("/chat/runs/:runId/events", chatRateLimiter, asyncHandler(handleResumeChatStream));
+chatRouter.get(
+  "/chat/runs/:runId/events",
+  chatDataRateLimiter,
+  asyncHandler(handleResumeChatStream)
+);
 chatRouter.post("/chat/runs/:runId/cancel", asyncHandler(handleCancelActiveRun));
-chatRouter.post("/chat/runs/:runId/steer", chatRateLimiter, asyncHandler(handleSteerActiveRun));
+chatRouter.post("/chat/runs/:runId/steer", chatDataRateLimiter, asyncHandler(handleSteerActiveRun));
 chatRouter.post(
   "/chat/runs/:runId/permissions/:permissionId",
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleResolvePermission)
 );
 chatRouter.post(
@@ -175,51 +185,51 @@ chatRouter.get(
 chatRouter.get(
   "/chat/workspace/approvals",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListWorkspaceApprovals)
 );
 chatRouter.get(
   "/chat/workspace/sessions",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListWorkspaceSessions)
 );
 chatRouter.get(
   "/chat/workspace/spend",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetWorkspaceSpend)
 );
 chatRouter.get(
   "/chat/workspace/teams",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListTeamPresets)
 );
 chatRouter.get(
   "/chat/workspace/teams/:teamId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetTeamPreset)
 );
 chatRouter.post(
   "/chat/workspace/teams",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(CreateTeamPresetRequestSchema),
   asyncHandler(handleCreateTeamPreset)
 );
 chatRouter.patch(
   "/chat/workspace/teams/:teamId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(UpdateTeamPresetRequestSchema),
   asyncHandler(handleUpdateTeamPreset)
 );
 chatRouter.delete(
   "/chat/workspace/teams/:teamId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleDeleteTeamPreset)
 );
 chatRouter.post(
@@ -232,13 +242,13 @@ chatRouter.post(
 chatRouter.get(
   "/chat/conversations/:conversationId/subagents/:subagentId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetSubagentSession)
 );
 chatRouter.post(
   "/chat/conversations/:conversationId/subagents/:subagentId/branch",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(BranchSubagentRequestSchema),
   asyncHandler(handleBranchSubagentSession)
 );
@@ -251,26 +261,26 @@ chatRouter.post(
 chatRouter.get(
   "/chat/conversations/:conversationId/patches",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListSubagentPatches)
 );
 chatRouter.get(
   "/chat/conversations/:conversationId/patches/:subagentId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetSubagentPatch)
 );
 chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/apply",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(ApplySubagentPatchRequestSchema),
   asyncHandler(handleApplySubagentPatch)
 );
 chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/reject",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(RejectSubagentPatchRequestSchema),
   asyncHandler(handleRejectSubagentPatch)
 );
@@ -284,7 +294,7 @@ chatRouter.post(
 chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/comments",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(CommentSubagentPatchRequestSchema),
   asyncHandler(handleCommentSubagentPatch)
 );
@@ -298,7 +308,7 @@ chatRouter.post(
 chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/rollback",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(RollbackSubagentPatchRequestSchema),
   asyncHandler(handleRollbackSubagentPatch)
 );
@@ -323,7 +333,7 @@ chatRouter.get(
 chatRouter.put(
   "/chat/chapter/threads/:documentId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleSaveChapterChatThreads)
 );
 // Roadmap node progress is a click-per-write surface: its own budget, so it never eats chat's.
@@ -380,31 +390,32 @@ chatRouter.post(
 );
 chatRouter.post(
   "/chat/flashcards/save",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(FlashcardBatchSaveRequestSchema),
   asyncHandler(handleSaveFlashcardBatch)
 );
-chatRouter.get("/chat/flashcards/due", chatRateLimiter, asyncHandler(handleGetFlashcardsDue));
+chatRouter.get("/chat/flashcards/due", chatDataRateLimiter, asyncHandler(handleGetFlashcardsDue));
+chatRouter.get("/chat/flashcards/deck", chatDataRateLimiter, asyncHandler(handleGetFlashcardDeck));
 chatRouter.get(
   "/chat/flashcards/mastery",
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetFlashcardsMastery)
 );
 chatRouter.patch(
   "/chat/flashcards/:cardId",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(FlashcardUpdateRequestSchema),
   asyncHandler(handleUpdateFlashcard)
 );
 chatRouter.post(
   "/chat/flashcards/:cardId/reveal",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(FlashcardRevealRequestSchema),
   asyncHandler(handleRevealFlashcard)
 );
 chatRouter.post(
   "/chat/flashcards/:cardId/rate",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(FlashcardRateRequestSchema),
   asyncHandler(handleRateFlashcard)
 );
@@ -416,7 +427,7 @@ chatRouter.post(
 );
 chatRouter.post(
   "/chat/coding/:challengeId/reveal",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(CodingChallengeRevealRequestSchema),
   asyncHandler(handleRevealCodingSolution)
 );
@@ -428,7 +439,7 @@ chatRouter.post(
 );
 chatRouter.post(
   "/chat/debug-lab/:challengeId/reveal",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(DebugLabRevealRequestSchema),
   asyncHandler(handleRevealDebugLab)
 );
@@ -440,7 +451,7 @@ chatRouter.post(
 );
 chatRouter.post(
   "/chat/sql-lab/:challengeId/reveal",
-  chatRateLimiter,
+  chatDataRateLimiter,
   validateBody(SqlLabRevealRequestSchema),
   asyncHandler(handleRevealSqlLab)
 );
@@ -449,79 +460,79 @@ chatRouter.post(
 chatRouter.get(
   "/chat/memories",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListMemories)
 );
 chatRouter.post(
   "/chat/memories",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleCreateMemory)
 );
 chatRouter.put(
   "/chat/memories/settings",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleUpdateMemorySettings)
 );
 chatRouter.delete(
   "/chat/memories/auto",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleClearAutoMemories)
 );
 chatRouter.post(
   "/chat/memories/resolve-conflict",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleResolveMemoryConflict)
 );
 chatRouter.post(
   "/chat/memories/preview",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handlePreviewMemoryInjection)
 );
 chatRouter.post(
   "/chat/memories/bulk",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleBulkMemories)
 );
 chatRouter.post(
   "/chat/memories/merge-duplicate",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleMergeMemoryDuplicate)
 );
 chatRouter.get(
   "/chat/memories/trash",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListMemoryTrash)
 );
 chatRouter.delete(
   "/chat/memories/trash",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleEmptyMemoryTrash)
 );
 chatRouter.patch(
   "/chat/memories/:memoryId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleUpdateMemory)
 );
 chatRouter.delete(
   "/chat/memories/:memoryId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleDeleteMemory)
 );
 chatRouter.post(
   "/chat/memories/:memoryId/restore",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleRestoreMemory)
 );
 
@@ -529,7 +540,7 @@ chatRouter.post(
 chatRouter.get(
   "/chat/plugins/workflows",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListPluginWorkflows)
 );
 chatRouter.post(
@@ -543,55 +554,55 @@ chatRouter.post(
 chatRouter.get(
   "/chat/plugins/custom-workflows",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListCustomWorkflows)
 );
 chatRouter.post(
   "/chat/plugins/custom-workflows",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleCreateCustomWorkflow)
 );
 chatRouter.get(
   "/chat/plugins/custom-workflows/export",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleExportAllCustomWorkflows)
 );
 chatRouter.post(
   "/chat/plugins/custom-workflows/import",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleImportCustomWorkflow)
 );
 chatRouter.patch(
   "/chat/plugins/custom-workflows/:workflowId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleUpdateCustomWorkflow)
 );
 chatRouter.delete(
   "/chat/plugins/custom-workflows/:workflowId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleDeleteCustomWorkflow)
 );
 chatRouter.post(
   "/chat/plugins/custom-workflows/:workflowId/clone",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleCloneCustomWorkflow)
 );
 chatRouter.post(
   "/chat/plugins/custom-workflows/:workflowId/validate",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleValidateCustomWorkflow)
 );
 chatRouter.get(
   "/chat/plugins/custom-workflows/:workflowId/export",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleExportCustomWorkflow)
 );
 chatRouter.post(
@@ -603,7 +614,7 @@ chatRouter.post(
 chatRouter.get(
   "/chat/plugins/workflow-runs",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleListWorkflowRuns)
 );
 chatRouter.post(
@@ -615,13 +626,13 @@ chatRouter.post(
 chatRouter.delete(
   "/chat/plugins/workflow-runs",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handlePruneWorkflowRuns)
 );
 chatRouter.delete(
   "/chat/plugins/workflow-runs/:runId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleDeleteWorkflowRun)
 );
 
@@ -643,24 +654,24 @@ chatRouter.post(
 chatRouter.get(
   "/chat/usage/summary",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetUsageSummary)
 );
 chatRouter.get(
   "/chat/usage/conversations/:conversationId",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleGetConversationUsage)
 );
 chatRouter.put(
   "/chat/usage/budget",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handleUpdateUsageBudget)
 );
 chatRouter.delete(
   "/chat/usage/events",
   requireSupabaseUser,
-  chatRateLimiter,
+  chatDataRateLimiter,
   asyncHandler(handlePruneUsageEvents)
 );

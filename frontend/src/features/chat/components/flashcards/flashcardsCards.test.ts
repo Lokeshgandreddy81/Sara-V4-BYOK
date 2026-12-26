@@ -200,13 +200,12 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
       React.createElement(FlashcardDeckSummary, {
         deck,
         stats,
-        onStartReview: () => undefined,
-        onStartPractice: () => undefined,
       })
     );
     assert.ok(html.includes("Database Foundations"));
     assert.ok(html.includes("90%"));
-    assert.ok(html.includes("Review Due (3)"));
+    assert.match(html, /data-testid="deck-due-now"[^>]*>3</);
+    assert.ok(html.includes("Progress"));
     assert.ok(html.includes("New: 2"));
     assert.ok(html.includes("Review: 5"));
   });

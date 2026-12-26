@@ -35,7 +35,10 @@ export function splitUnclosedInlineMath(span: string): UnclosedInlineMath | null
         const prevChar = index > 0 ? span[index - 1]! : "";
         const nextChar = span[index + 1] ?? "";
         const afterDollar = span.slice(index + 1);
-        const looksLikeCurrency = /^\d[\d,.]*(?:\s|$|[,.;:!?)\]])/.test(afterDollar);
+        // "$5", "$20/month", "$5-10", "$3M"; but not "$2x" or "$10^5".
+        const looksLikeCurrency = /^\d[\d,.]*[KMBT]?(?:\s|$|[,.;:!?)\]/%"'*–—-])/i.test(
+          afterDollar
+        );
         if (
           nextChar &&
           !/\s/.test(nextChar) &&

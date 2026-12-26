@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { ExerciseStore } from "./exerciseStore.js";
 import {
-  SqlLabStore,
   executeSqlLabTool,
   getSqlLabToolDefinitions,
   isSqlLabToolName,
+  type SqlLabStore,
 } from "./sqlLabTools.js";
 
 const SCHEMA_SQL = `
@@ -20,7 +21,7 @@ INSERT INTO sales (id, region, revenue) VALUES
 `;
 
 describe("sqlLabTools", () => {
-  it("registers pose, grade, reveal, and lookup_roadmap_node tools", () => {
+  it("registers pose, grade, reveal, and lookup_roadmap_node tools", async () => {
     const names = getSqlLabToolDefinitions().map((t) => t.name);
     assert.deepEqual(names, [
       "pose_sql_challenge",
@@ -34,12 +35,11 @@ describe("sqlLabTools", () => {
     assert.equal(isSqlLabToolName("drop_table"), false);
   });
 
-  it("hides referenceSql and expectedResult until pass or explicit Reveal", () => {
-    const store = new SqlLabStore();
-    const posed = executeSqlLabTool(
+  it("hides referenceSql and expectedResult until pass or explicit Reveal", async () => {
+    const store: SqlLabStore = new ExerciseStore();
+    const posed = await executeSqlLabTool(
       "pose_sql_challenge",
       {
-        id: "sql-rev-1",
         title: "Revenue by region",
         prompt: "Return region and total_revenue ordered by total_revenue DESC.",
         schemaSql: SCHEMA_SQL,
@@ -48,7 +48,7 @@ describe("sqlLabTools", () => {
         orderSensitive: true,
         hints: ["Use GROUP BY region."],
       },
-      { conversationId: "conv-sql-1", ownerId: "user-1", store }
+      store
     );
 
     assert.equal(posed.isError, undefined);
@@ -60,13 +60,13 @@ describe("sqlLabTools", () => {
     assert.equal(posed.challenge.tables[0]?.sampleRowCount, 3);
 
     // Wrong query fails without leaking referenceSql
-    const wrong = executeSqlLabTool(
+    const wrong = await executeSqlLabTool(
       "grade_sql_query",
       {
-        challengeId: "sql-rev-1",
+        challengeId: posed.challenge.id,
         sql: "SELECT region, revenue AS total_revenue FROM sales",
       },
-      { conversationId: "conv-sql-1", ownerId: "user-1", store }
+      store
     );
     assert.equal(wrong.isError, undefined);
     assert.equal(wrong.grade?.passed, false);
@@ -74,13 +74,13 @@ describe("sqlLabTools", () => {
     assert.equal(wrong.grade?.referenceSql, undefined);
 
     // Passing query unlocks referenceSql
-    const right = executeSqlLabTool(
+    const right = await executeSqlLabTool(
       "grade_sql_query",
       {
-        challengeId: "sql-rev-1",
+        challengeId: posed.challenge.id,
         sql: "SELECT region, SUM(revenue) AS total_revenue FROM sales GROUP BY region ORDER BY total_revenue DESC",
       },
-      { conversationId: "conv-sql-1", ownerId: "user-1", store }
+      store
     );
     assert.equal(right.isError, undefined);
     assert.equal(right.grade?.passed, true);
@@ -88,25 +88,24 @@ describe("sqlLabTools", () => {
     assert.ok(right.grade?.referenceSql?.includes("SUM(revenue)"));
   });
 
-  it("reveals referenceSql when reveal_sql_solution is invoked", () => {
-    const store = new SqlLabStore();
-    executeSqlLabTool(
+  it("reveals referenceSql when reveal_sql_solution is invoked", async () => {
+    const store: SqlLabStore = new ExerciseStore();
+    const { challenge } = await executeSqlLabTool(
       "pose_sql_challenge",
       {
-        id: "sql-rev-2",
         title: "Count rows",
         prompt: "Count all sales rows.",
         schemaSql: SCHEMA_SQL,
         referenceSql: "SELECT COUNT(*) AS n FROM sales",
         orderSensitive: false,
       },
-      { conversationId: "conv-sql-2", store }
+      store
     );
 
-    const revealed = executeSqlLabTool(
+    const revealed = await executeSqlLabTool(
       "reveal_sql_solution",
-      { challengeId: "sql-rev-2" },
-      { conversationId: "conv-sql-2", store }
+      { challengeId: challenge!.id },
+      store
     );
     assert.equal(revealed.isError, undefined);
     assert.equal(revealed.challenge?.solutionRevealed, true);

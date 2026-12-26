@@ -4,6 +4,7 @@ import {
   completeProviderOAuth,
   readProviderOAuthReturn,
   stripProviderOAuthReturn,
+  takeReturnAfterSignIn,
 } from "./providerOAuth";
 
 /** Phase 1 has one sign-in provider; its return carries no provider id of its own. */
@@ -41,6 +42,7 @@ export function useProviderOAuthReturn(
       "",
       stripProviderOAuthReturn(window.location.href)
     );
+    const returnTo = takeReturnAfterSignIn();
     const name = PROVIDER_CATALOG[SIGN_IN_PROVIDER].name;
     if (returned.error || !returned.code || !returned.state) {
       setNotice({ tone: "error", text: `Signing in to ${name} was not completed.` });
@@ -50,6 +52,10 @@ export function useProviderOAuthReturn(
     void completeProviderOAuth(userId, SIGN_IN_PROVIDER, returned.code, returned.state)
       .then(async () => {
         await onConnectedRef.current(SIGN_IN_PROVIDER);
+        if (returnTo) {
+          window.location.replace(returnTo);
+          return;
+        }
         setNotice({ tone: "success", text: `Connected with your ${name} account.` });
       })
       .catch((error: unknown) =>

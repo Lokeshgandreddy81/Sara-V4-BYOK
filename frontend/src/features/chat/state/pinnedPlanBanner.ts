@@ -1,4 +1,5 @@
 import type { LiveChatProgress } from "../components/thinkingProgress";
+import { currentStep, statusText } from "../components/answerTimeline";
 
 export interface PinnedChecklistStep {
   id: string;
@@ -87,12 +88,10 @@ export function derivePinnedPlanView(
   }
 
   // status mode
-  const activeActivity = progress.activities?.find((a) => a.status === "active");
-  const focusPhrase =
-    activeActivity?.summary ||
-    (progress.summary && progress.summary !== "Preparing your response"
-      ? progress.summary
-      : "Thinking");
+  const step = currentStep(progress.activities ?? []);
+  const focusPhrase = step
+    ? [step.label, step.target].filter(Boolean).join(" · ")
+    : (statusText(progress) ?? "Thinking");
 
   return {
     focusPhrase,

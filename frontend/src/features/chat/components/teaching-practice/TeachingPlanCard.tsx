@@ -7,7 +7,7 @@ export interface TeachingPlanCardProps {
   currentNodeId?: string | undefined;
 }
 
-type NodeStatus = "done" | "current" | "upcoming";
+type NodeStatus = "done" | "current" | "next" | "later";
 
 /** Orders plan nodes so every prerequisite comes before what builds on it (Kahn's algorithm, stable). */
 export function orderPlanNodes(plan: TeachingPlanTree): TeachingPlanTree["nodes"] {
@@ -34,7 +34,8 @@ export function orderPlanNodes(plan: TeachingPlanTree): TeachingPlanTree["nodes"
 const STATUS_LABEL: Record<NodeStatus, string> = {
   done: "Covered",
   current: "Now",
-  upcoming: "Next",
+  next: "Next",
+  later: "Later",
 };
 
 /** The teaching plan from `plan_init`: the path from the learner's starting point to the goal. */
@@ -45,8 +46,13 @@ export const TeachingPlanCard: React.FC<TeachingPlanCardProps> = ({
 }) => {
   const visited = new Set(visitedNodeIds);
   const nodes = orderPlanNodes(plan);
-  const statusOf = (id: string): NodeStatus =>
-    id === currentNodeId ? "current" : visited.has(id) ? "done" : "upcoming";
+  const isOpen = (id: string) => id !== currentNodeId && !visited.has(id);
+  const nextNodeId = nodes.find((node) => isOpen(node.id))?.id;
+  const statusOf = (id: string): NodeStatus => {
+    if (id === currentNodeId) return "current";
+    if (visited.has(id)) return "done";
+    return id === nextNodeId ? "next" : "later";
+  };
   const prerequisitesOf = (id: string) =>
     plan.edges
       .filter((edge) => edge.to === id)
@@ -98,7 +104,7 @@ export const TeachingPlanCard: React.FC<TeachingPlanCardProps> = ({
               <span
                 className={`shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
                   status === "current"
-                    ? "border-[var(--text-strong,#161616)] bg-[var(--text-strong,#161616)] text-white"
+                    ? "border-[var(--text-strong,#161616)] bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)]"
                     : "border-[var(--border-weak,rgba(0,0,0,0.12))] text-[var(--text-muted,#737373)]"
                 }`}
               >

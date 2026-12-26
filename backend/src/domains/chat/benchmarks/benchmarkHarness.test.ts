@@ -77,17 +77,15 @@ test("offline Direct/Auto/Swarm benchmark suite is bit-for-bit reproducible for 
     "auto steering-mid-run should execute multi-turn tool call + steered synthesis"
   );
 
-  // Direct mode is single-turn and cannot consume steering mid-run: steering is n/a and
-  // steering-mid-run is rejected because the steering note never reaches the model.
-  assert.equal(runA.modes.direct.steeringLatencyMs.sampleCount, 0);
-  assert.equal(runA.modes.direct.steeringLatencyMs.p50, null);
+  // Direct mode answers in one turn, and takes another for a message that came in meanwhile.
+  assert.equal(runA.modes.direct.steeringLatencyMs.sampleCount, 1);
   const directSteeringSample = runA.samples.find(
     (s) => s.mode === "direct" && s.workloadId === "steering-mid-run"
   );
   assert.ok(directSteeringSample);
-  assert.equal(directSteeringSample.accepted, false);
-  assert.equal(directSteeringSample.steeringLatencyMs, null);
-  assert.equal(runA.modes.direct.acceptedCount, 5);
+  assert.equal(directSteeringSample.accepted, true);
+  assert.equal(directSteeringSample.providerCalls, 2);
+  assert.equal(runA.modes.direct.acceptedCount, 6);
 
   // Every non-cancelled swarm run must parse the real planner JSON without falling back.
   const swarmNonCancelled = runA.samples.filter((s) => s.mode === "swarm" && !s.cancelled);

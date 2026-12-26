@@ -21,15 +21,12 @@ async function withTempDir(fn: (dir: string) => Promise<void>): Promise<void> {
   }
 }
 
-test("exports expected spill threshold constants", () => {
-  assert.equal(DEFAULT_SPILL_MAX_LINES, 150);
-  assert.equal(DEFAULT_SPILL_MAX_CHARS, 6000);
-  assert.equal(SPILL_DIR_NAME, ".sara-tool-outputs");
-});
+/** Room for the "omitted" marker and the note that says where the full result is. */
+const NOTE_CHARS = 800;
 
 test("returns output verbatim when within both line and char limits", async () => {
   await withTempDir(async (workspaceDir) => {
-    const exactLines = Array.from({ length: 150 }, (_, idx) => `line ${idx + 1}`).join("\n") + "\n";
+    const exactLines = "a line of code\n".repeat(DEFAULT_SPILL_MAX_LINES);
     const result = await spillOversizedToolOutput({
       toolName: "Read",
       output: exactLines,
@@ -39,10 +36,10 @@ test("returns output verbatim when within both line and char limits", async () =
     assert.equal(result.spilled, false);
     assert.equal(result.content, exactLines);
     assert.equal("relativePath" in result, false);
-    assert.equal(result.totalLines, 150);
+    assert.equal(result.totalLines, DEFAULT_SPILL_MAX_LINES);
     assert.equal(result.totalChars, exactLines.length);
 
-    const exactChars = "x".repeat(6000);
+    const exactChars = "x".repeat(DEFAULT_SPILL_MAX_CHARS);
     const charResult = await spillOversizedToolOutput({
       toolName: "Bash",
       output: exactChars,
@@ -62,8 +59,8 @@ test("returns output verbatim when within both line and char limits", async () =
 test("spills oversized output to .sara-tool-outputs with clean head/tail preview and footer", async () => {
   await withTempDir(async (workspaceDir) => {
     const lines = Array.from(
-      { length: 260 },
-      (_, idx) => `ROW_${String(idx + 1).padStart(3, "0")}: ${"payload_".repeat(6)}`
+      { length: 2_600 },
+      (_, idx) => `ROW_${String(idx + 1).padStart(4, "0")}: ${"payload_".repeat(6)}`
     );
     const output = lines.join("\n");
 
@@ -76,26 +73,33 @@ test("spills oversized output to .sara-tool-outputs with clean head/tail preview
     assert.equal(result.spilled, true);
     assert.ok(result.relativePath?.startsWith(`${SPILL_DIR_NAME}/tool_`));
     assert.ok(result.relativePath?.endsWith(".txt"));
-    assert.equal(result.totalLines, 260);
+    assert.equal(result.totalLines, 2_600);
     assert.equal(result.totalChars, output.length);
 
     const savedOnDisk = await fs.readFile(path.join(workspaceDir, result.relativePath!), "utf8");
     assert.equal(savedOnDisk, output);
 
-    assert.ok(result.content.includes("ROW_001:"));
-    assert.ok(result.content.includes("ROW_260:"));
-    assert.ok(!result.content.includes("ROW_130:"));
+    assert.ok(result.content.includes("ROW_0001:"));
+    assert.ok(result.content.includes("ROW_2600:"));
+    assert.ok(!result.content.includes("ROW_1300:"));
+    // The note names the first line that is missing, so the model can go straight to it.
+    const firstMissing = Number(result.content.match(/from line (\d+)/)?.[1]);
+    const row = (line: number) => `ROW_${String(line).padStart(4, "0")}:`;
+    assert.ok(result.content.includes(row(firstMissing - 1)));
+    assert.ok(!result.content.includes(row(firstMissing)));
     assert.ok(result.content.includes(result.relativePath!));
     assert.match(result.content, /Read\/read_file/);
     assert.match(result.content, /search_files/);
     assert.match(result.content, /\d+ lines \/ \d+ bytes omitted/);
-    assert.ok(result.content.length < 4800);
+    assert.ok(result.content.length < DEFAULT_SPILL_MAX_CHARS + NOTE_CHARS);
+    assert.ok(result.content.length > DEFAULT_SPILL_MAX_CHARS * 0.9, "the preview uses the room");
   });
 });
 
 test("triggers spill when line limit is exceeded even if char count is small", async () => {
   await withTempDir(async (workspaceDir) => {
-    const output = Array.from({ length: 180 }, (_, idx) => `L${idx + 1}`).join("\n");
+    const total = DEFAULT_SPILL_MAX_LINES + 30;
+    const output = Array.from({ length: total }, (_, idx) => `L${idx + 1}`).join("\n");
     assert.ok(output.length < DEFAULT_SPILL_MAX_CHARS);
 
     const result = await spillOversizedToolOutput({
@@ -105,17 +109,19 @@ test("triggers spill when line limit is exceeded even if char count is small", a
     });
 
     assert.equal(result.spilled, true);
-    assert.equal(result.totalLines, 180);
+    assert.equal(result.totalLines, total);
     assert.ok(result.content.includes("L1\n"));
-    assert.ok(result.content.includes("L180"));
-    assert.ok(!result.content.includes("L120\n"));
-    assert.match(result.content, /30 lines \/ \d+ bytes omitted/);
+    assert.ok(result.content.includes(`L${total}`));
+    assert.ok(!result.content.includes("L1420\n"));
+    const kept = result.content.split("\n").filter((line) => /^L\d+$/.test(line)).length;
+    assert.ok(kept <= DEFAULT_SPILL_MAX_LINES && kept > DEFAULT_SPILL_MAX_LINES * 0.9);
+    assert.match(result.content, new RegExp(`${total - kept} lines \\/ \\d+ bytes omitted`));
   });
 });
 
 test("sanitizes malicious toolName and rejects symlink escaping workspaceDir", async () => {
   await withTempDir(async (workspaceDir) => {
-    const output = "A".repeat(7000);
+    const output = "A".repeat(DEFAULT_SPILL_MAX_CHARS + 1_000);
     const sanitizedResult = await spillOversizedToolOutput({
       toolName: "../../../../etc/passwd\0;rm -rf",
       output,
@@ -139,7 +145,7 @@ test("sanitizes malicious toolName and rejects symlink escaping workspaceDir", a
     await fs.mkdir(outsideDir, { recursive: true });
     await fs.symlink(outsideDir, path.join(workspaceDir, SPILL_DIR_NAME));
 
-    const output = "B".repeat(7000);
+    const output = "B".repeat(DEFAULT_SPILL_MAX_CHARS + 1_000);
     const result = await spillOversizedToolOutput({
       toolName: "Bash",
       output,
@@ -148,14 +154,16 @@ test("sanitizes malicious toolName and rejects symlink escaping workspaceDir", a
 
     assert.equal(result.spilled, false);
     assert.equal("relativePath" in result, false);
-    assert.ok(result.content.length < 4800);
+    assert.ok(result.content.length < DEFAULT_SPILL_MAX_CHARS + NOTE_CHARS);
     const outsideEntries = await fs.readdir(outsideDir);
     assert.deepEqual(outsideEntries, []);
   });
 });
 
 test("falls back cleanly without throwing when workspaceDir is missing or unwritable", async () => {
-  const output = Array.from({ length: 200 }, (_, i) => `entry ${i}: ${"x".repeat(40)}`).join("\n");
+  const output = Array.from({ length: 2_200 }, (_, i) => `entry ${i}: ${"x".repeat(40)}`).join(
+    "\n"
+  );
 
   const noWs = await spillOversizedToolOutput({
     toolName: "Read",
@@ -164,8 +172,8 @@ test("falls back cleanly without throwing when workspaceDir is missing or unwrit
   assert.equal(noWs.spilled, false);
   assert.equal("relativePath" in noWs, false);
   assert.ok(noWs.content.includes("entry 0:"));
-  assert.ok(noWs.content.includes("entry 199:"));
-  assert.ok(noWs.content.length < 4800);
+  assert.ok(noWs.content.includes("entry 2199:"));
+  assert.ok(noWs.content.length < DEFAULT_SPILL_MAX_CHARS + NOTE_CHARS);
 
   await withTempDir(async (dir) => {
     const fileAsWorkspace = path.join(dir, "not-a-directory");
@@ -179,12 +187,12 @@ test("falls back cleanly without throwing when workspaceDir is missing or unwrit
     assert.equal(failedWrite.spilled, false);
     assert.equal("relativePath" in failedWrite, false);
     assert.ok(failedWrite.content.includes("entry 0:"));
-    assert.ok(failedWrite.content.length < 4800);
+    assert.ok(failedWrite.content.length < DEFAULT_SPILL_MAX_CHARS + NOTE_CHARS);
   });
 });
 
-test("preserves 70/30 head/tail split and valid UTF-16 surrogates on single-line output", async () => {
-  const output = "😀".repeat(4000); // 8000 UTF-16 code units, 1 line
+test("never cuts a character in half on single-line output", async () => {
+  const output = "😀".repeat(DEFAULT_SPILL_MAX_CHARS); // two UTF-16 code units each, 1 line
   const result = await spillOversizedToolOutput({
     toolName: "Bash",
     output,
@@ -193,7 +201,8 @@ test("preserves 70/30 head/tail split and valid UTF-16 surrogates on single-line
 
   assert.equal(result.spilled, false);
   assert.equal(result.totalLines, 1);
-  assert.equal(result.totalChars, 8000);
+  assert.equal(result.totalChars, output.length);
+  assert.ok(result.content.length < output.length);
   assert.equal(Buffer.from(result.content, "utf8").toString("utf8"), result.content);
 });
 
@@ -304,4 +313,16 @@ test("pruneStaleToolResults supports custom keepRecentTurns and minPruneChars", 
 
   const keep0 = pruneStaleToolResults(messages, { keepRecentTurns: 0, minPruneChars: 250 });
   assert.equal(keep0.prunedCount, 2);
+
+  // Asked for only a little room, it clears the oldest result and leaves the next one whole.
+  const freeSome = pruneStaleToolResults(messages, {
+    keepRecentTurns: 0,
+    minPruneChars: 250,
+    charsToFree: 10,
+  });
+  assert.equal(freeSome.prunedCount, 1);
+  assert.equal(
+    (freeSome.messages[4]!.content as Array<Record<string, unknown>>)[0]!["content"],
+    "Y".repeat(300)
+  );
 });

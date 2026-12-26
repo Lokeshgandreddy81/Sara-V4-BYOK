@@ -9,7 +9,9 @@ const dir = mkdtempSync(join(tmpdir(), "resume-route-"));
 process.env["CHAT_DB_PATH"] = join(dir, "chat.sqlite");
 process.env["CHAT_RUN_CHECKPOINT_DIR"] = join(dir, "runs");
 
-const { handleBuildInterruptedRunResume } = await import("./chat.controller.js");
+const { handleBuildInterruptedRunResume, handleResumeChatStream } =
+  await import("./chat.controller.js");
+const { createChatStreamReplay } = await import("../application/chatStreamReplay.js");
 const { writeBackgroundRunCheckpoint } = await import("../application/backgroundChatRunManager.js");
 const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
 const { getChatDatabase } = await import("../../../platform/database/chatDatabase.js");
@@ -91,4 +93,34 @@ test("resume uses the interrupted run's own children and settles its stale ones"
   assert.equal((await repo.getRun("owner", "crashed-done"))?.status, "completed");
   assert.equal((await repo.getRun("owner", "healthy-live"))?.status, "running");
   assert.equal((await repo.getRun("owner", "healthy-done"))?.status, "completed");
+});
+
+test("a run cut off by a restart is reported gone instead of leaving the client on pings", async () => {
+  const runId = "run-restarted-0001";
+  createChatStreamReplay({ runId, ownerId: "owner", persistDir: join(dir, "replays") }).record(
+    "token",
+    { delta: "Half an ans" }
+  );
+  const now = Date.now();
+  writeBackgroundRunCheckpoint({
+    runId,
+    ownerId: "owner",
+    model: "m",
+    status: "interrupted",
+    phase: "interrupted",
+    lastEventSeq: 1,
+    processPid: 999_999,
+    startedAt: now - 1_000,
+    updatedAt: now,
+    finishedAt: now,
+    recoverable: true,
+  });
+
+  const { res, result } = response();
+  await handleResumeChatStream(
+    { params: { runId }, headers: {}, principal: { uid: "owner" } } as unknown as Request,
+    res
+  );
+  assert.equal(result.statusCode, 404);
+  assert.equal(result.body?.["status"], "interrupted");
 });

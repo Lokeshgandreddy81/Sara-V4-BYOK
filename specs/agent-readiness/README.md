@@ -73,8 +73,9 @@ of Done. Every task ends green on the touched suites before the next one starts.
 - **T6, connectors in handoffs are an explicit per-handoff grant.** This supersedes the
   "specialists are context-only" rule in `specs/sara-agent-workforce` for connectors only:
   - `invoke_subagent` offers a `UseConnectors` flag only when the run has a permission
-    coordinator and the user has at least one connector. It defaults off, so specialists stay
-    context-only and cost no extra tool tokens unless the lead asks.
+    coordinator and the user has at least one connector. It defaults off, so specialists cost no
+    extra connector tokens unless the lead asks. (Since 2026-12-26 they read files, documents and
+    the web without a grant; see [agent parity](../agent-parity/choices.md), choice 17.)
   - A granted specialist gets the user's MCP tools, plus `web_search` when the user has a search
     key. Every specialist tool call goes through `executeGuardedChildTool`, so each MCP call asks
     the user (labelled with the specialist's role) in Ask mode; Auto mode follows the user's own

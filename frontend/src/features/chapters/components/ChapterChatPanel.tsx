@@ -19,11 +19,13 @@ import {
   chatImageAttachments,
   type ChatAttachmentFile,
 } from "../../../app/files/chatAttachments";
+import { rememberText, textThatFits } from "../../../app/files/attachedFiles";
 import { base64ToBlob, uploadBlobForProcessing } from "../../../app/files/storageUploads";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
   ChatInput,
   ChatMessages,
+  notifyFlashcardsUpdated,
   type AiModelId,
   type ChatMessage,
   type EffortLevel,
@@ -104,6 +106,10 @@ interface ChapterChatPanelProps {
   preferredModel?: string | undefined;
   onStudyFlashcards?: ((prompt: string) => void) | undefined;
 }
+
+/** What `ChapterChatRequestSchema` takes. */
+const MAX_ATTACHED_TEXT_BYTES = 120_000;
+const MAX_ATTACHED_TEXTS = 20;
 
 const DEFAULT_MODEL = "openrouter-nemotron-3.5-lightning-free";
 const CHAPTER_MODEL_STORAGE_PREFIX = "sara:chapter-chat-model:v1:";
@@ -863,13 +869,26 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
       publishHistory(requestUserId, nextHistory, historyTarget);
     const isCurrentIdentity = () => currentUserIdRef.current === requestUserId;
     const requestSupportsVision = getModelMeta(model).inputModalities?.includes("image") === true;
-    const textAttachments = chatAttachmentsForContext(attachedFiles);
+    rememberText(attachedFiles);
+    const earlierFiles =
+      analysisMode === "compare-sources"
+        ? []
+        : baseHistory.flatMap(({ attachments = [] }) => attachments);
+    const textAttachments = textThatFits(
+      [...earlierFiles, ...attachedFiles].slice(-MAX_ATTACHED_TEXTS),
+      MAX_ATTACHED_TEXT_BYTES
+    );
     const imageAttachments = chatImageAttachments(attachedFiles);
     if (imageAttachments.length && !requestSupportsVision) {
       setAttachmentError("Choose a vision-capable model to include image attachments.");
       return;
     }
-    setAttachmentError("");
+    const cutFiles = textAttachments.filter(({ isCut }) => isCut).map(({ name }) => name);
+    setAttachmentError(
+      cutFiles.length > 0
+        ? `Only the beginning of ${cutFiles.join(", ")} is used here. Attach long files in a chat to have all of them read.`
+        : ""
+    );
 
     const userMessage: ChapterChatMessage = {
       id: crypto.randomUUID(),
@@ -1021,7 +1040,14 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           ...provider.customModelFields,
           history: recentHistory,
           evidence,
-          ...(textAttachments.length ? { attachments: textAttachments } : {}),
+          ...(textAttachments.length
+            ? {
+                attachments: textAttachments.map(({ name, content }) => ({
+                  name: name.slice(0, 200),
+                  content,
+                })),
+              }
+            : {}),
           ...(imageAttachments.length
             ? {
                 images: await Promise.all(
@@ -1378,7 +1404,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
                   }}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-strong)]"
                 >
-                  Practice in FSRS
+                  Practice with flashcards
                   <ArrowRight size={11} aria-hidden="true" />
                 </button>
               )}
@@ -1394,11 +1420,7 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
             sourceText={chapterMessage.content}
             userId={userId}
             onClose={() => setActiveDraftMessageId(null)}
-            onSaved={() => {
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(new CustomEvent("sara:flashcards-updated"));
-              }
-            }}
+            onSaved={notifyFlashcardsUpdated}
           />
         )}
         {chapterMessage?.attachmentsUnavailable && (
@@ -1680,18 +1702,18 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
           {cloudIndexState === "indexing" && (
             <span
               className="hidden shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] sm:inline-flex"
-              title="Indexing full PDF for cross-chapter search"
+              title="Preparing the whole book for search"
             >
-              Indexing…
+              Preparing search…
             </span>
           )}
           {cloudIndexState === "hybrid" && (
             <span
               data-testid="chapter-cloud-index-badge"
               className="hidden shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] sm:inline-flex"
-              title="Full-book hybrid vector + keyword index active"
+              title="Sara searches the whole book, by words and by meaning"
             >
-              Hybrid RAG
+              Searchable
             </span>
           )}
           {cloudIndexState === "lexical" && (
@@ -1699,10 +1721,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               type="button"
               data-testid="chapter-cloud-index-badge"
               onClick={() => setCloudIndexRetryNonce((n) => n + 1)}
-              className="hidden shrink-0 cursor-pointer rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
-              title="Keyword index active. Click to re-index (upgrades to Hybrid RAG if an OpenAI or Google key is connected)."
+              className="hidden shrink-0 cursor-pointer items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
+              title="Sara searches the whole book by its words. With an OpenAI or Google key it also searches by meaning. Click to prepare the book again."
             >
-              Indexed · Upgrade
+              Searchable by words
             </button>
           )}
           {cloudIndexState === "error" && (
@@ -1710,10 +1732,10 @@ export const ChapterChatPanel: React.FC<ChapterChatPanelProps> = ({
               type="button"
               data-testid="chapter-cloud-index-retry"
               onClick={() => setCloudIndexRetryNonce((n) => n + 1)}
-              className="hidden shrink-0 cursor-pointer rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-weak,#71717a)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
-              title="Cloud indexing failed. Click to retry full-book indexing."
+              className="hidden shrink-0 cursor-pointer items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-weak,#71717a)] transition-colors hover:text-[var(--text-strong,#161616)] sm:inline-flex"
+              title="The book could not be prepared for search. Click to try again."
             >
-              Index failed · Retry
+              Not searchable · Retry
             </button>
           )}
         </div>

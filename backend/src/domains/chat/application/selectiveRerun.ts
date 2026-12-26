@@ -47,15 +47,17 @@ const TOOL_OR_WORKSPACE_MEMBER_TYPES = new Set([
 const DEFAULT_RERUN_MAX_OUTPUT_TOKENS = 4_096;
 
 /**
- * Returns true when a member type requires workspace, document, browser, write, or MCP
- * tools that single-turn selective re-execution cannot provide without silent downgrading.
+ * Whether a member type can't do its work in a rerun, which is a single text turn without tools.
+ * The general types may be able to look things up in a full run, but a correction works from what
+ * is already there.
  */
 export function isToolOrWorkspaceMemberType(typeName: string): boolean {
   const normalized = typeName.trim().toLowerCase();
   if (TOOL_OR_WORKSPACE_MEMBER_TYPES.has(normalized)) return true;
   const spec = BUILTIN_SPEC_BY_NAME.get(normalized);
-  if (!spec) return false;
-  return spec.enableWriteTools || spec.enableMcpTools || spec.builtinToolNames.length > 0;
+  return Boolean(
+    spec && (spec.enableWriteTools || spec.enableMcpTools || spec.builtinToolNames?.length)
+  );
 }
 
 /**
@@ -331,7 +333,7 @@ function buildMemberRerunPrompt(params: {
   }
 
   sections.push(
-    "Provide a concise, grounded, updated finding addressing your objective and any correction above."
+    "Provide a concise, grounded, updated finding addressing your objective and any correction above. You cannot look anything up in this pass, so work from the material above and say what would have to be checked again."
   );
   return sections.join("\n\n");
 }
@@ -469,6 +471,8 @@ export async function executeSelectiveRerun(
 
   const configuredBounds = readConfiguredSpendBounds(budget?.env);
   const maxRunTokens = budget?.maxRunTokens ?? configuredBounds.maxRunTokens;
+  const maxUnpricedRunTokens =
+    budget?.maxRunTokens ?? configuredBounds.maxUnpricedRunTokens ?? maxRunTokens;
   const maxRunCostUsd = budget?.maxRunCostUsd ?? configuredBounds.maxRunCostUsd;
   const hardDollarMode = budget?.hardDollarMode ?? configuredBounds.hardDollarMode;
 
@@ -538,11 +542,13 @@ export async function executeSelectiveRerun(
   }
 
   let cumulativeTokens = 0;
+  let cumulativeUnpricedTokens = 0;
   let cumulativeCostUsd = 0;
 
   const runBudgeted = createSpecialistBudget(
     () => ({
       tokens: Math.max(0, maxRunTokens - cumulativeTokens),
+      unpricedTokens: Math.max(0, maxUnpricedRunTokens - cumulativeUnpricedTokens),
       usd: Math.max(0, maxRunCostUsd - cumulativeCostUsd),
     }),
     {
@@ -557,10 +563,12 @@ export async function executeSelectiveRerun(
   );
 
   const assertWithinRunBounds = (stage: string) => {
-    if (cumulativeTokens > maxRunTokens || cumulativeCostUsd > maxRunCostUsd) {
+    const usedUnpriced = cumulativeUnpricedTokens > maxUnpricedRunTokens;
+    if (usedUnpriced || cumulativeTokens > maxRunTokens || cumulativeCostUsd > maxRunCostUsd) {
+      const tokenLimit = usedUnpriced ? maxUnpricedRunTokens : maxRunTokens;
       throw new SelectiveRerunError(
         400,
-        `Run budget limit reached (${cumulativeTokens}/${maxRunTokens} tokens, $${cumulativeCostUsd.toFixed(4)}/$${maxRunCostUsd.toFixed(2)} USD). Stopped after ${stage}.`
+        `Run budget limit reached (${cumulativeTokens}/${tokenLimit} tokens, $${cumulativeCostUsd.toFixed(4)}/$${maxRunCostUsd.toFixed(2)} USD). Stopped after ${stage}.`
       );
     }
   };
@@ -621,6 +629,7 @@ export async function executeSelectiveRerun(
             rateBound: bound,
           });
           cumulativeTokens += callAccounting.usage.totalTokens;
+          cumulativeUnpricedTokens += callAccounting.unpricedTokens;
           cumulativeCostUsd += callAccounting.billedCostUsd ?? callAccounting.estimatedCostUsd ?? 0;
         },
         async (maxOutputTokens, _reserve, bound) => {
@@ -778,6 +787,7 @@ export async function executeSelectiveRerun(
           rateBound: bound,
         });
         cumulativeTokens += callAccounting.usage.totalTokens;
+        cumulativeUnpricedTokens += callAccounting.unpricedTokens;
         cumulativeCostUsd += callAccounting.billedCostUsd ?? callAccounting.estimatedCostUsd ?? 0;
       },
       async (maxOutputTokens) =>

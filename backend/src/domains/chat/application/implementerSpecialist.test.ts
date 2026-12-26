@@ -23,6 +23,7 @@ import {
   createRunPermissionCoordinator,
   type RunPermissionCoordinator,
 } from "./toolPermissionGate.js";
+import { alsoServingResponsesApi } from "../providers/openAiResponsesMock.js";
 
 const gitEnv = {
   ...process.env,
@@ -504,38 +505,67 @@ test("implementer starts cleanly in an empty workspace and works end-to-end thro
     else process.env["SANDBOX_BASE_DIR"] = previousBaseDir;
   });
 
-  t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
-    const body = JSON.parse(String(init?.body ?? "{}")) as {
-      messages?: Array<{ role?: string; content?: unknown }>;
-    };
-    const system = JSON.stringify(body.messages?.find((m) => m.role === "system") ?? "");
-    const reply = (message: Record<string, unknown>, finish = "stop") =>
-      Response.json({ choices: [{ message, finish_reason: finish }] });
+  t.mock.method(
+    globalThis,
+    "fetch",
+    alsoServingResponsesApi(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as {
+        messages?: Array<{ role?: string; content?: unknown }>;
+      };
+      const system = JSON.stringify(body.messages?.find((m) => m.role === "system") ?? "");
+      const reply = (message: Record<string, unknown>, finish = "stop") =>
+        Response.json({ choices: [{ message, finish_reason: finish }] });
 
-    if (system.includes("isolated implementation specialist")) {
-      implCalls += 1;
-      if (implCalls === 1) {
+      if (system.includes("isolated implementation specialist")) {
+        implCalls += 1;
+        if (implCalls === 1) {
+          return reply(
+            {
+              content: "",
+              tool_calls: [
+                {
+                  id: "call_write",
+                  type: "function",
+                  function: {
+                    name: "Write",
+                    arguments: JSON.stringify({
+                      path: "created.txt",
+                      content: "from implementer\n",
+                    }),
+                  },
+                },
+                {
+                  id: "call_bash",
+                  type: "function",
+                  function: {
+                    name: "Bash",
+                    arguments: JSON.stringify({ command: "test -f created.txt && echo ok" }),
+                  },
+                },
+              ],
+            },
+            "tool_calls"
+          );
+        }
+        return reply({ content: "Created created.txt and verified with test -f." });
+      }
+
+      leadCalls += 1;
+      if (leadCalls === 1) {
         return reply(
           {
             content: "",
             tool_calls: [
               {
-                id: "call_write",
+                id: "call_impl",
                 type: "function",
                 function: {
-                  name: "Write",
+                  name: "invoke_subagent",
                   arguments: JSON.stringify({
-                    path: "created.txt",
-                    content: "from implementer\n",
+                    TypeName: "implementer",
+                    Role: "Code implementer",
+                    Prompt: "Create created.txt in the workspace.",
                   }),
-                },
-              },
-              {
-                id: "call_bash",
-                type: "function",
-                function: {
-                  name: "Bash",
-                  arguments: JSON.stringify({ command: "test -f created.txt && echo ok" }),
                 },
               },
             ],
@@ -543,34 +573,9 @@ test("implementer starts cleanly in an empty workspace and works end-to-end thro
           "tool_calls"
         );
       }
-      return reply({ content: "Created created.txt and verified with test -f." });
-    }
-
-    leadCalls += 1;
-    if (leadCalls === 1) {
-      return reply(
-        {
-          content: "",
-          tool_calls: [
-            {
-              id: "call_impl",
-              type: "function",
-              function: {
-                name: "invoke_subagent",
-                arguments: JSON.stringify({
-                  TypeName: "implementer",
-                  Role: "Code implementer",
-                  Prompt: "Create created.txt in the workspace.",
-                }),
-              },
-            },
-          ],
-        },
-        "tool_calls"
-      );
-    }
-    return reply({ content: "Implementer finished and left patch preview for review." });
-  });
+      return reply({ content: "Implementer finished and left patch preview for review." });
+    })
+  );
 
   const convId = "conv-impl-chat";
   const paths = initSandbox(convId);

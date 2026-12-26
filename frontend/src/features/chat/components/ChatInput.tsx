@@ -96,6 +96,7 @@ import {
   revokeChatAttachmentPreviewUrls,
   type ChatAttachmentFile,
 } from "../../../app/files/chatAttachments";
+import { pageRect, pageSize } from "../../../app/theme/pageZoom";
 import type { AiModelId, AiModelOption, ChatQuote, EffortLevel, SwarmMode } from "./chatTypes";
 import { ImageLightboxModal } from "./ImageLightboxModal";
 import { ComposerAttachments } from "./ComposerAttachments";
@@ -121,6 +122,7 @@ import {
   type SlashDirectiveSideEffects,
 } from "./slashCommandDirectives";
 import { describeModelCapabilities, ModelCatalogModal } from "./ModelCatalogModal";
+import { readComposerDraft, saveComposerDraft } from "../state/composerDrafts";
 import { formatContextMeterSummary } from "../state/contextCompaction";
 import {
   canNavigateHistoryOnKey,
@@ -178,7 +180,7 @@ interface ChatInputProps {
   isThinking: boolean;
   isSendDisabled?: boolean;
   onStopThinking?: () => void;
-  queuedMessages?: readonly { id: string; text: string }[];
+  queuedMessages?: readonly { id: string; text: string; attachments?: readonly unknown[] }[];
   onQueueMessage?: (
     message: string,
     model: AiModelId,
@@ -366,6 +368,7 @@ function renderSwarmModeIcon(mode: SwarmMode, size = 13, className = "shrink-0")
 const CURATED_MODELS = new Set<string>(CURATED_MODEL_IDS);
 /** Snapshot models shown per connected provider in the quick picker; the catalog lists the rest. */
 const QUICK_PICK_SNAPSHOT_LIMIT = 4;
+const MODEL_MENU_WIDTH = 320;
 
 function getEffortOptions(provider: string, modelId: AiModelId): EffortOption[] {
   if (provider === "openrouter") {
@@ -484,7 +487,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setPromptHistoryEntries(loadPromptHistory(userId));
     promptHistoryNavRef.current = { index: -1, draft: "" };
   }, [userId]);
-  const [text, setText] = useState(initialText);
+  const [text, setText] = useState(() => initialText || readComposerDraft(userId, draftScopeId));
   const [editingQuoteId, setEditingQuoteId] = useState<string | null>(null);
   const [editingQuoteNote, setEditingQuoteNote] = useState("");
   const [attachments, setAttachments] = useState<ChatAttachmentFile[]>([]);
@@ -635,6 +638,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const transferredPreviewUrlsRef = useRef(new Set<string>());
   const draftBelongsToCurrentIdentity = draftUserId === userId && draftScope === draftScopeId;
   const visibleText = draftBelongsToCurrentIdentity ? text : "";
+  useEffect(() => {
+    if (draftBelongsToCurrentIdentity) saveComposerDraft(userId, draftScopeId, text);
+  }, [draftBelongsToCurrentIdentity, draftScopeId, text, userId]);
+  const clearText = () => {
+    setText("");
+    // The first question of a chat replaces this composer before an effect can run.
+    saveComposerDraft(userId, draftScopeId, "");
+  };
   const visibleAttachments = draftBelongsToCurrentIdentity ? attachments : [];
   const visibleIsReadingFiles = draftBelongsToCurrentIdentity && isReadingFiles;
   const visibleFileError = draftBelongsToCurrentIdentity ? fileError : "";
@@ -679,6 +690,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const [modelMenuDirection, setModelMenuDirection] = useState<"up" | "down">("down");
   const [modelMenuAnchorOffset, setModelMenuAnchorOffset] = useState(8);
+  const [modelMenuShift, setModelMenuShift] = useState(0);
   const [effortFlyoutBottomOffset, setEffortFlyoutBottomOffset] = useState(56);
   const [dropdownMaxHeight, setDropdownMaxHeight] = useState<number>(460);
   const [hasFlyoutRoom, setHasFlyoutRoom] = useState<boolean>(true);
@@ -820,6 +832,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     promptHistoryNavRef.current = { index: -1, draft: "" };
     setText(nextText);
+    // A command can open another chat at once, and that reads the draft before an effect can run.
+    saveComposerDraft(userId, draftScopeId, nextText);
   };
 
   useEffect(() => {
@@ -827,8 +841,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setDraftUserId(userId);
     setDraftScope(draftScopeId);
     promptHistoryNavRef.current = { index: -1, draft: "" };
-    setText("");
-    setCursorPosition(0);
+    const draft = readComposerDraft(userId, draftScopeId);
+    setText(draft);
+    setCursorPosition(draft.length);
     setDismissedTriggerKey(null);
     setMenuActiveIndex(0);
     setAttachments((previous) => {
@@ -859,19 +874,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
     if (modelHoverTimeoutRef.current) clearTimeout(modelHoverTimeoutRef.current);
-    const rect = target.getBoundingClientRect();
+    const rect = pageRect(target);
+    const page = pageSize();
     const cardWidth = 256;
     const cardHeight = 230;
     const gap = 10;
-    const hasRoomRight = window.innerWidth - rect.right >= cardWidth + gap + 8;
+    const hasRoomRight = page.width - rect.right >= cardWidth + gap + 8;
     const hasRoomLeft = rect.left >= cardWidth + gap + 8;
     let left = hasRoomRight ? rect.right + gap : Math.max(8, rect.left - cardWidth - gap);
-    left = Math.max(8, Math.min(left, window.innerWidth - cardWidth - 8));
-    const top = hasRoomRight
-      ? Math.max(8, Math.min(rect.top, window.innerHeight - cardHeight - 8))
-      : hasRoomLeft && rect.top > cardHeight + gap
-        ? rect.top - cardHeight - gap
-        : Math.max(8, Math.min(rect.bottom + gap, window.innerHeight - cardHeight - 8));
+    left = Math.max(8, Math.min(left, page.width - cardWidth - 8));
+    const top =
+      hasRoomRight || hasRoomLeft
+        ? Math.max(8, Math.min(rect.top, page.height - cardHeight - 8))
+        : Math.max(8, Math.min(rect.bottom + gap, page.height - cardHeight - 8));
     setModelHoverCard({ model, left, top });
   };
 
@@ -1566,7 +1581,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
 
     if (command.id === "clear") {
-      setText("");
+      clearText();
       setAttachments((previous) => {
         revokeChatAttachmentPreviewUrls(previous);
         return [];
@@ -1924,7 +1939,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (btwMatch) {
       if (!onOpenBtwSideQuestion) return;
       const sideQuestion = btwMatch[1]?.trim() || undefined;
-      setText("");
+      clearText();
       setCursorPosition(0);
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
@@ -1938,7 +1953,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (scheduleMatch) {
       if (!onOpenSchedulePrompt) return;
       const initialSchedulePrompt = scheduleMatch[1]?.trim() ?? "";
-      setText("");
+      clearText();
       setCursorPosition(0);
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
@@ -1978,7 +1993,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (Object.prototype.hasOwnProperty.call(directSlashActions, directActionKey)) {
       const directAction = directSlashActions[directActionKey];
       if (!directAction) return;
-      setText("");
+      clearText();
       setCursorPosition(0);
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
@@ -2007,7 +2022,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (compactMatch) {
       if (!onCompactContext || isThinking || !canCompactContext) return;
       const compactFocus = compactMatch[1]?.trim() || undefined;
-      setText("");
+      clearText();
       setCursorPosition(0);
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
@@ -2096,7 +2111,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     genieAbortControllerRef.current = null;
     dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
     promptHistoryNavRef.current = { index: -1, draft: "" };
-    setText("");
+    clearText();
     setCursorPosition(0);
     setDismissedTriggerKey(null);
     setMenuActiveIndex(0);
@@ -2206,10 +2221,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   );
 
   const showEffortSubmenu = (trigger: HTMLElement) => {
-    const menuRect = modelMenuRef.current?.getBoundingClientRect();
-    if (menuRect) {
-      const triggerTop = trigger.getBoundingClientRect().top;
-      setEffortFlyoutBottomOffset(Math.max(0, menuRect.bottom - triggerTop + 8));
+    if (modelMenuRef.current) {
+      const menuBottom = pageRect(modelMenuRef.current).bottom;
+      setEffortFlyoutBottomOffset(Math.max(0, menuBottom - pageRect(trigger).top + 8));
     }
     setActiveSubmenu("effort");
   };
@@ -2296,10 +2310,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     <button
                       type="button"
                       onClick={() => onSendQueuedNow(queuedMessage.id)}
-                      disabled={isDispatchPending}
+                      disabled={isDispatchPending || Boolean(queuedMessage.attachments?.length)}
                       aria-label={`Steer with queued message ${index + 1}`}
-                      title="Inject into the current turn without stopping in-progress work"
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-wait disabled:opacity-50"
+                      title={
+                        queuedMessage.attachments?.length
+                          ? "Messages with files are sent when this answer is done"
+                          : "Sara reads this after the current step and keeps the work done so far"
+                      }
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <CornerDownRight size={16} aria-hidden="true" />
                       {isDispatchPending ? "Starting…" : "Steer"}
@@ -2773,8 +2791,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setIsPlusMenuOpen(false);
                       setIsTeamsSubmenuOpen(false);
                     } else {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const spaceBelow = window.innerHeight - rect.bottom;
+                      const rect = pageRect(e.currentTarget);
+                      const spaceBelow = pageSize().height - rect.bottom;
                       const spaceAbove = rect.top;
                       const isUp = spaceBelow < 280 && spaceAbove > spaceBelow;
                       setPlusMenuDirection(isUp ? "up" : "down");
@@ -2814,10 +2832,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     };
                     const syncTeamsSubmenuSide = () => {
                       if (!plusMenuRef.current) return;
-                      const rect = plusMenuRef.current.getBoundingClientRect();
+                      const rect = pageRect(plusMenuRef.current);
                       const submenuWidth = 242;
                       setTeamsSubmenuFlipLeft(
-                        rect.right + submenuWidth > window.innerWidth - 8 &&
+                        rect.right + submenuWidth > pageSize().width - 8 &&
                           rect.left >= submenuWidth
                       );
                     };
@@ -3242,8 +3260,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         if (isSwarmMenuOpen) {
                           setIsSwarmMenuOpen(false);
                         } else {
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const spaceBelow = window.innerHeight - rect.bottom;
+                          const rect = pageRect(e.currentTarget);
+                          const spaceBelow = pageSize().height - rect.bottom;
                           const spaceAbove = rect.top;
                           setSwarmMenuDirection(
                             spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
@@ -3366,35 +3384,32 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setIsModelDropdownOpen(false);
                       setActiveSubmenu(null);
                     } else {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const composerRect = e.currentTarget
-                        .closest<HTMLElement>('[data-testid="chat-composer-shell"]')
-                        ?.getBoundingClientRect();
-                      const headerBottom =
-                        document.querySelector("main header")?.getBoundingClientRect().bottom ?? 0;
-                      const spaceAbove = composerRect
-                        ? Math.max(0, composerRect.top - headerBottom - 16)
-                        : rect.top;
-                      const spaceBelow = composerRect
-                        ? Math.max(0, window.innerHeight - composerRect.bottom - 16)
-                        : window.innerHeight - rect.bottom;
-                      const spaceRight = window.innerWidth - rect.right;
+                      const rect = pageRect(e.currentTarget);
+                      const page = pageSize();
+                      const isPhone = window.innerWidth < 768;
+                      const composer = e.currentTarget.closest(
+                        '[data-testid="chat-composer-shell"]'
+                      );
+                      const composerRect = composer ? pageRect(composer) : rect;
+                      const header = document.querySelector("main header");
+                      const headerBottom = header ? pageRect(header).bottom : 0;
+                      const spaceAbove = Math.max(0, composerRect.top - headerBottom - 16);
+                      const spaceBelow = Math.max(0, page.height - composerRect.bottom - 16);
                       const estimatedHeight = supportsEffort ? 430 : 370;
                       const isUp = spaceAbove >= estimatedHeight || spaceAbove >= spaceBelow;
                       setModelMenuDirection(isUp ? "up" : "down");
-                      const availableHeight =
-                        window.innerWidth < 768
-                          ? Math.max(200, window.innerHeight - 112)
-                          : Math.max(120, (isUp ? spaceAbove : spaceBelow) - 16);
+                      const availableHeight = isPhone
+                        ? Math.max(200, page.height - 112)
+                        : Math.max(120, (isUp ? spaceAbove : spaceBelow) - 16);
                       setDropdownMaxHeight(Math.min(480, availableHeight));
                       setModelMenuAnchorOffset(
-                        composerRect
-                          ? isUp
-                            ? rect.top - composerRect.top + 8
-                            : composerRect.bottom - rect.bottom + 8
-                          : 8
+                        isUp
+                          ? rect.top - composerRect.top + 8
+                          : composerRect.bottom - rect.bottom + 8
                       );
-                      setHasFlyoutRoom(spaceRight >= 304 && window.innerWidth >= 768);
+                      const spaceFromMenu = page.width - rect.left - MODEL_MENU_WIDTH;
+                      setModelMenuShift(Math.min(0, spaceFromMenu - 8));
+                      setHasFlyoutRoom(!isPhone && spaceFromMenu >= 304);
                       setIsPlusMenuOpen(false);
                       setIsSwarmMenuOpen(false);
                       setIsContextMenuOpen(false);
@@ -3405,25 +3420,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       setActiveSubmenu(null);
                     }
                   }}
+                  aria-haspopup="dialog"
                   aria-expanded={isModelDropdownOpen}
                   aria-label={`Select model. Current model: ${currentModelName}`}
                   title={currentModelName}
-                  className={`h-[28px] min-w-0 max-w-full flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
-                    chapterContextLabel
-                      ? "max-w-[min(100%,360px)]"
-                      : "max-w-[min(100%,360px)] max-[340px]:max-w-[64px]"
-                  } ${
+                  className={`h-[28px] min-w-0 max-w-[min(100%,360px)] flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-[13px] font-[440] leading-[20px] text-[var(--text-strong,#161616)] transition-all duration-150 cursor-pointer hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f5f5f5)] hover:border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#a3a3a3)] sm:gap-2 ${
                     isModelDropdownOpen
                       ? "bg-[var(--surface-inset,#f5f5f5)] text-[var(--text-strong,#161616)] shadow-none"
                       : "bg-transparent shadow-none"
                   }`}
                 >
-                  <span className="hidden truncate text-[13px] lg:inline">{currentModelName}</span>
-                  <span className="chat-model-label hidden text-[12px] min-[361px]:inline lg:hidden">
-                    Model
-                  </span>
-                  <span className="chat-model-label-short text-[12px] min-[361px]:hidden lg:hidden">
-                    AI
+                  <span className="min-w-0 truncate text-[13px]">
+                    {/* Phones have no room for the suffix; the list shows which models are free. */}
+                    {currentModelName.replace(/ \(Free\)$/, "")}
                   </span>
                   <ChevronDown
                     size={12}
@@ -3440,11 +3449,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       <div
                         ref={modelMenuRef}
                         onClick={(event) => event.stopPropagation()}
+                        role="dialog"
+                        aria-label="Choose a model"
                         style={{
+                          left: modelMenuShift,
                           [modelMenuDirection === "down" ? "top" : "bottom"]:
                             `calc(100% + ${modelMenuAnchorOffset}px)`,
                         }}
-                        className="absolute right-0 chat-model-selector-dropdown z-50 flex items-start gap-2 animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 max-md:w-auto"
+                        className="absolute chat-model-selector-dropdown z-50 flex items-start gap-2 animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 max-md:w-auto"
                       >
                         {/* Effort submenu opens to the right when room allows. */}
                         {hasFlyoutRoom && activeSubmenu === "effort" && (
@@ -3574,7 +3586,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             </div>
                           ) : (
                             <>
-                              <div className="cool-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                              <div className="cool-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
                                 {selectedInMore && (
                                   <>
                                     <div className="px-2.5 pt-2 pb-1.5">
@@ -3603,67 +3615,78 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                     <div className="my-1.5 border-t border-neutral-100" />
                                   </>
                                 )}
-                                <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-2.5">
-                                  <span className="text-[13px] font-bold tracking-wide text-neutral-950">
-                                    Free
-                                  </span>
-                                  {!hasAccessToFreeModels && (
-                                    <span className="text-[10.5px] font-medium text-neutral-400">
-                                      OpenRouter key required
+                                <div
+                                  className={
+                                    hasAccessToFreeModels || connectedProviderIds.length === 0
+                                      ? ""
+                                      : "order-last mt-2 border-t border-neutral-100 pt-1"
+                                  }
+                                >
+                                  <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-2.5">
+                                    <span className="text-[13px] font-bold tracking-wide text-neutral-950">
+                                      Free
                                     </span>
-                                  )}
-                                </div>
-                                <div className="space-y-1">
-                                  {freeModels.map((model) => {
-                                    const isSelected = model.id === selectedModel;
-                                    return (
-                                      <button
-                                        key={model.id}
-                                        type="button"
-                                        onClick={() => handleModelSelection(model.id)}
-                                        aria-describedby={
-                                          modelHoverCard?.model.id === model.id
-                                            ? "model-hover-details"
-                                            : undefined
-                                        }
-                                        onMouseEnter={(event) =>
-                                          showModelHoverCard(model, event.currentTarget)
-                                        }
-                                        onMouseLeave={scheduleModelHoverCardClose}
-                                        onFocus={(event) =>
-                                          showModelHoverCard(model, event.currentTarget)
-                                        }
-                                        onBlur={scheduleModelHoverCardClose}
-                                        className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                                          isSelected
-                                            ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                                            : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                                        }`}
-                                      >
-                                        <div className="flex min-w-0 items-center gap-2 pr-2">
-                                          <span className="min-w-0">
-                                            <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                                              {model.name}
+                                    {!hasAccessToFreeModels && (
+                                      <span className="text-[10.5px] font-medium text-neutral-400">
+                                        OpenRouter key required
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="space-y-1">
+                                    {freeModels.map((model) => {
+                                      const isSelected = model.id === selectedModel;
+                                      return (
+                                        <button
+                                          key={model.id}
+                                          type="button"
+                                          onClick={() => handleModelSelection(model.id)}
+                                          aria-pressed={model.id === selectedModel}
+                                          aria-describedby={
+                                            modelHoverCard?.model.id === model.id
+                                              ? "model-hover-details"
+                                              : undefined
+                                          }
+                                          onMouseEnter={(event) =>
+                                            showModelHoverCard(model, event.currentTarget)
+                                          }
+                                          onMouseLeave={scheduleModelHoverCardClose}
+                                          onFocus={(event) =>
+                                            showModelHoverCard(model, event.currentTarget)
+                                          }
+                                          onBlur={scheduleModelHoverCardClose}
+                                          className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                            isSelected
+                                              ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                              : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                          }`}
+                                        >
+                                          <div className="flex min-w-0 items-center gap-2 pr-2">
+                                            <span className="min-w-0">
+                                              <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                {model.name}
+                                              </span>
+                                              <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                {describeModelCapabilities(getModelMeta(model.id))}
+                                              </span>
                                             </span>
-                                            <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
-                                              {describeModelCapabilities(getModelMeta(model.id))}
-                                            </span>
-                                          </span>
-                                        </div>
-                                        {isSelected && (
-                                          <Check
-                                            size={14}
-                                            className="text-neutral-900 shrink-0 stroke-[2.25] mt-0.5"
-                                          />
-                                        )}
-                                      </button>
-                                    );
-                                  })}
+                                          </div>
+                                          {isSelected && (
+                                            <Check
+                                              size={14}
+                                              className="text-neutral-900 shrink-0 stroke-[2.25] mt-0.5"
+                                            />
+                                          )}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
                                 </div>
 
                                 {connectedProviderIds.length > 0 && (
                                   <>
-                                    <div className="my-2 border-t border-neutral-100" />
+                                    {hasAccessToFreeModels && (
+                                      <div className="my-2 border-t border-neutral-100" />
+                                    )}
                                     {connectedProviderIds.map((providerId) => (
                                       <section
                                         key={providerId}
@@ -3708,6 +3731,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                   key={model.id}
                                                   type="button"
                                                   onClick={() => handleModelSelection(model.id)}
+                                                  aria-pressed={model.id === selectedModel}
                                                   disabled={googleModelNotListed}
                                                   aria-label={
                                                     googleModelNotListed
@@ -3874,8 +3898,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             setIsSandboxPolicyMenuOpen(false);
                             setIsPromptGenieMenuOpen(false);
                           } else {
-                            const rect = e.currentTarget.getBoundingClientRect();
-                            const spaceBelow = window.innerHeight - rect.bottom;
+                            const rect = pageRect(e.currentTarget);
+                            const spaceBelow = pageSize().height - rect.bottom;
                             const spaceAbove = rect.top;
                             setSandboxPolicyMenuDirection(
                               spaceBelow < 160 && spaceAbove > spaceBelow ? "up" : "down"
@@ -3988,8 +4012,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       if (isContextMenuOpen) {
                         setIsContextMenuOpen(false);
                       } else {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const spaceBelow = window.innerHeight - rect.bottom;
+                        const rect = pageRect(e.currentTarget);
+                        const spaceBelow = pageSize().height - rect.bottom;
                         const spaceAbove = rect.top;
                         setContextMenuDirection(
                           spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
@@ -4217,8 +4241,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     if (isPromptGenieMenuOpen) {
                       setIsPromptGenieMenuOpen(false);
                     } else {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const spaceBelow = window.innerHeight - rect.bottom;
+                      const rect = pageRect(e.currentTarget);
+                      const spaceBelow = pageSize().height - rect.bottom;
                       const spaceAbove = rect.top;
                       setPromptGenieMenuDirection(
                         spaceBelow < 320 && spaceAbove > spaceBelow ? "up" : "down"
@@ -4497,13 +4521,13 @@ function ModelDetailsCard({
         )}
         {metadata.supportsReasoning !== undefined && (
           <>
-            <dt>Provider reasoning</dt>
+            <dt>Reasoning</dt>
             <dd>{metadata.supportsReasoning ? "Supported" : "Not supported"}</dd>
           </>
         )}
         {metadata.supportsTools !== undefined && (
           <>
-            <dt>Provider tools</dt>
+            <dt>Tools</dt>
             <dd>{metadata.supportsTools ? "Supported" : "Not supported"}</dd>
           </>
         )}
@@ -4524,11 +4548,6 @@ function ModelDetailsCard({
           </>
         )}
       </dl>
-      {metadata.supportsTools && (
-        <p className="mt-2 border-t border-neutral-100 pt-2 text-[10px] leading-4 text-neutral-500">
-          Provider tool support is documented; chat does not send native provider tools yet.
-        </p>
-      )}
     </div>
   );
 }

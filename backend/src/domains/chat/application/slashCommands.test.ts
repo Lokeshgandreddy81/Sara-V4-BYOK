@@ -2,20 +2,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   isExplicitPracticeAdvanceMessage,
-  parseCodingSlashCommand,
-  parseFlashcardsSlashCommand,
+  parseExerciseCommand,
   parseTeachingPracticeSlashCommand,
-  resolveCodingTurn,
-  resolveFlashcardsTurn,
   resolveSideTurn,
   resolveTeachingPracticeTurn,
 } from "./slashCommands.js";
-import { CodingChallengeStore } from "./codingChallengesTools.js";
-import { FlashcardsStore } from "./flashcardsStore.js";
 import { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
 import { executeTeachingPracticeTool } from "./teachingPracticeTools.js";
 
-describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
+describe("slash commands and lesson turns", () => {
   it("parses /teaching and /practice with optional topics and ignores unrelated commands", () => {
     assert.deepEqual(parseTeachingPracticeSlashCommand("/teaching Backpropagation"), {
       command: "teaching",
@@ -43,7 +38,7 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(parseTeachingPracticeSlashCommand("Explain /teaching to me"), null);
   });
 
-  it("starts /teaching in prober phase with prober prompt and prober tools, then switches to teacher after probe_done", () => {
+  it("starts /teaching in prober phase, then switches to teacher after probe_done", () => {
     const store = new TeachingPracticeSessionStore(() => 100);
 
     const turn1 = resolveTeachingPracticeTurn({
@@ -56,11 +51,6 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(turn1.metadata?.mode, "teaching");
     assert.equal(turn1.metadata?.phase, "prober");
     assert.equal(turn1.metadata?.topic, "Transformer attention");
-    assert.deepEqual(
-      turn1.tools.map((t) => t.name),
-      ["probe", "recall", "probe_done"]
-    );
-    assert.ok(turn1.systemPrompt && turn1.systemPrompt.length > 500);
 
     const doneRes = executeTeachingPracticeTool({
       conversationId: "conv-s1",
@@ -79,13 +69,9 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(turn2.activeAgent, "teacher");
     assert.equal(turn2.metadata?.mode, "teaching");
     assert.equal(turn2.metadata?.phase, "teacher");
-    assert.deepEqual(
-      turn2.tools.map((t) => t.name),
-      ["plan_init", "quiz", "explain"]
-    );
   });
 
-  it("starts /practice in practice mode without system-prompt.md and enforces conclude pause until explicit advance", () => {
+  it("starts /practice in practice mode and enforces conclude pause until explicit advance", () => {
     const store = new TeachingPracticeSessionStore(() => 200);
 
     const turn1 = resolveTeachingPracticeTurn({
@@ -98,12 +84,6 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(turn1.metadata?.mode, "practice");
     assert.equal(turn1.metadata?.phase, undefined);
     assert.equal(turn1.metadata?.concludePaused, false);
-    assert.deepEqual(
-      turn1.tools.map((t) => t.name),
-      ["problem", "conclude"]
-    );
-    assert.ok(turn1.systemPrompt);
-    assert.equal(turn1.systemPrompt.includes("probe_done"), false);
 
     executeTeachingPracticeTool({
       conversationId: "conv-s2",
@@ -159,147 +139,36 @@ describe("slashCommands & teaching/practice/flashcards turn resolution", () => {
     assert.equal(turn.active, false);
     assert.equal(turn.activeAgent, null);
     assert.equal(turn.metadata, undefined);
-    assert.deepEqual(turn.tools, []);
   });
 
-  it("parses /flashcards and resolves flashcards turn without activating teaching/practice", () => {
-    assert.deepEqual(parseFlashcardsSlashCommand("/flashcards ACID transactions"), {
-      command: "flashcards",
-      mode: "flashcards",
-      topic: "ACID transactions",
-      rawInput: "/flashcards ACID transactions",
+  it("confirms an explicit exit with default-mode metadata", () => {
+    const store = new TeachingPracticeSessionStore();
+    const conversationId = "conv-exit";
+    resolveTeachingPracticeTurn({ conversationId, latestUserMessage: "/teaching stacks", store });
+    const exited = resolveTeachingPracticeTurn({
+      conversationId,
+      latestUserMessage: "thanks",
+      requestedMode: "default",
+      store,
     });
-    assert.deepEqual(parseFlashcardsSlashCommand("  /FLASHCARDS "), {
-      command: "flashcards",
-      mode: "flashcards",
-      topic: "",
-      rawInput: "  /FLASHCARDS ",
-    });
-    assert.equal(parseFlashcardsSlashCommand("/flashcards-extra topic"), null);
-    assert.equal(parseFlashcardsSlashCommand("make /flashcards for me"), null);
-
-    const fcStore = new FlashcardsStore();
-    const tpStore = new TeachingPracticeSessionStore(() => 400);
-
-    const fcTurn = resolveFlashcardsTurn({
-      conversationId: "conv-fc-1",
-      ownerId: "user-1",
-      latestUserMessage: "/flashcards Database isolation levels",
-      store: fcStore,
-    });
-    assert.equal(fcTurn.active, true);
-    assert.equal(fcTurn.metadata?.mode, "flashcards");
-    assert.equal(fcTurn.metadata?.topic, "Database isolation levels");
-    assert.deepEqual(
-      fcTurn.tools.map((t) => t.name),
-      ["generate_flashcards", "review_flashcard"]
-    );
-    assert.ok(fcTurn.systemPrompt?.includes("PURPOSE: DESIGN RETRIEVAL TASKS"));
-    assert.ok(fcTurn.systemPrompt?.includes("Database isolation levels"));
-
-    const tpTurn = resolveTeachingPracticeTurn({
-      conversationId: "conv-fc-1",
-      latestUserMessage: "/flashcards Database isolation levels",
-      requestedMode: "flashcards",
-      store: tpStore,
-    });
-    assert.equal(tpTurn.active, false);
-    assert.equal(tpTurn.activeAgent, null);
-
-    const deck = fcStore.createDeck({
-      ownerId: "user-1",
-      conversationId: "conv-fc-1",
-      title: "Isolation Deck",
-      topic: "Database isolation levels",
-    });
-    fcStore.upsertCards(deck.id, [
-      { front: "What anomaly does Repeatable Read prevent?", back: "Non-repeatable reads." },
-    ]);
-
-    const fcFollowUp = resolveFlashcardsTurn({
-      conversationId: "conv-fc-1",
-      ownerId: "user-1",
-      latestUserMessage: "Add two more cards on phantom reads",
-      requestedMode: "flashcards",
-      store: fcStore,
-    });
-    assert.equal(fcFollowUp.active, true);
-    assert.equal(fcFollowUp.metadata?.deckId, deck.id);
-    assert.equal(fcFollowUp.metadata?.deckTitle, "Isolation Deck");
-    assert.equal(fcFollowUp.metadata?.dueCount, 1);
-    assert.equal(fcFollowUp.metadata?.totalCards, 1);
+    assert.equal(exited.active, false);
+    assert.equal(exited.metadata?.mode, "default");
   });
 
-  it("parses /coding and resolves coding turn without activating teaching/practice or flashcards", () => {
-    assert.deepEqual(parseCodingSlashCommand("/coding Binary Search in TypeScript"), {
-      command: "coding",
-      topic: "Binary Search in TypeScript",
-    });
-    assert.deepEqual(parseCodingSlashCommand("  /CODING  "), {
-      command: "coding",
-    });
-    assert.equal(parseCodingSlashCommand("/coding-extra topic"), null);
-    assert.equal(parseCodingSlashCommand("try /coding later"), null);
-
-    const codingStore = new CodingChallengeStore();
-    const fcStore = new FlashcardsStore();
-    const tpStore = new TeachingPracticeSessionStore(() => 500);
-
-    const codingTurn = resolveCodingTurn({
-      conversationId: "conv-code-1",
-      latestUserMessage: "/coding Merge Intervals",
-      store: codingStore,
-    });
-    assert.equal(codingTurn.active, true);
-    assert.equal(codingTurn.metadata?.mode, "coding");
-    assert.equal(codingTurn.metadata?.topic, "Merge Intervals");
-    assert.deepEqual(
-      codingTurn.tools.map((t) => t.name),
-      ["pose_coding_challenge", "grade_coding_submission"]
-    );
-    assert.ok(codingTurn.systemPrompt?.includes("Merge Intervals"));
-
-    const tpTurn = resolveTeachingPracticeTurn({
-      conversationId: "conv-code-1",
-      latestUserMessage: "/coding Merge Intervals",
-      requestedMode: "coding",
-      store: tpStore,
-    });
-    assert.equal(tpTurn.active, false);
-
-    const fcTurn = resolveFlashcardsTurn({
-      conversationId: "conv-code-1",
-      latestUserMessage: "/coding Merge Intervals",
-      requestedMode: "coding",
-      store: fcStore,
-    });
-    assert.equal(fcTurn.active, false);
-
-    codingStore.saveChallenge(
-      {
-        id: "merge-intervals",
-        title: "Merge Intervals",
-        prompt: "Merge overlapping intervals.",
-        language: "javascript",
-        testCases: [{ id: "t1", name: "basic", assertionCode: "assertEqual(1, 1);" }],
-        hints: [],
-        referenceSolution: "```js\nfunction merge(x){return x;}\n```",
-        createdAt: 500,
-      },
-      "conv-code-1"
-    );
-
-    const followUp = resolveCodingTurn({
-      conversationId: "conv-code-1",
-      latestUserMessage: "Here is my solution",
-      requestedMode: "coding",
-      store: codingStore,
-    });
-    assert.equal(followUp.active, true);
-    assert.equal(followUp.metadata?.activeChallengeId, "merge-intervals");
-    assert.equal(followUp.metadata?.language, "javascript");
-    assert.equal(followUp.metadata?.totalCount, 1);
-    assert.equal(followUp.metadata?.solutionRevealed, false);
+  it("parses the exercise commands with an optional topic and ignores everything else", () => {
+    for (const mode of ["flashcards", "coding", "debug", "teachback", "sql"] as const) {
+      assert.deepEqual(parseExerciseCommand(`/${mode} Merge Intervals`), {
+        mode,
+        topic: "Merge Intervals",
+      });
+      assert.deepEqual(parseExerciseCommand(`  /${mode.toUpperCase()}  `), {
+        mode,
+        topic: undefined,
+      });
+      assert.equal(parseExerciseCommand(`/${mode}-extra topic`), null);
+      assert.equal(parseExerciseCommand(`try /${mode} later`), null);
+    }
+    assert.equal(parseExerciseCommand("/teaching stacks"), null);
   });
 });
 
@@ -327,33 +196,6 @@ describe("/side pane integration & isolation", () => {
 
     const beforeSnapshot = structuredClone(tpStore.get(convId));
     assert.ok(beforeSnapshot);
-
-    // Ensure every other pipeline resolver stays inactive when side pane mode is requested
-    assert.equal(
-      resolveTeachingPracticeTurn({
-        conversationId: convId,
-        latestUserMessage: "What is a subproblem?",
-        requestedMode: "side",
-        store: tpStore,
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveFlashcardsTurn({
-        conversationId: convId,
-        latestUserMessage: "What is a subproblem?",
-        requestedMode: "side",
-      }).active,
-      false
-    );
-    assert.equal(
-      resolveCodingTurn({
-        conversationId: convId,
-        latestUserMessage: "What is a subproblem?",
-        requestedMode: "side",
-      }).active,
-      false
-    );
 
     const sideTurn = resolveSideTurn({
       conversationId: convId,

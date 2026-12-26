@@ -1,4 +1,6 @@
 export const LATEST_SCROLL_THRESHOLD_PX = 112;
+/** Safari rounds each measurement, which leaves up to this much at the very bottom. */
+const BOTTOM_ROUNDING_PX = 2;
 
 export interface ScrollMetrics {
   scrollHeight: number;
@@ -42,28 +44,58 @@ export function rearmFollowForNewUserTurn(
   return { shouldFollow: true, observedUserMessageId: latestUserMessageId };
 }
 
-/** A manual scroll toggles follow based on whether the learner returned to the latest content. */
+const FOLLOW_EASE_MS = 90;
+/** Safari keeps whole pixels only, so with the page zoomed out a smaller step can round to none. */
+const MIN_FOLLOW_STEP_PX = 3;
+
+/**
+ * Next scroll position while following an answer. Gliding there keeps lines readable; jumping a
+ * whole line, table or code block at a time does not. A gap over a screen is closed at once.
+ */
+export function nextFollowScrollTop(
+  { scrollHeight, scrollTop, clientHeight }: ScrollMetrics,
+  elapsedMs: number
+): number {
+  const bottom = scrollHeight - clientHeight;
+  const distance = bottom - scrollTop;
+  if (distance <= MIN_FOLLOW_STEP_PX || distance > clientHeight) return bottom;
+  const eased = distance * (1 - Math.exp(-elapsedMs / FOLLOW_EASE_MS));
+  return scrollTop + Math.max(MIN_FOLLOW_STEP_PX, eased);
+}
+
+/**
+ * Follow after the position changed: moving up stops it, even close to the bottom, and moving down
+ * to the latest content starts it again.
+ */
 export function applyManualScrollFollow(
   state: FollowLatestState,
-  metrics: ScrollMetrics
+  previous: ScrollMetrics,
+  current: ScrollMetrics
 ): FollowLatestState {
-  const shouldFollow = isNearLatest(metrics);
+  const isAtBottom =
+    current.scrollHeight - current.clientHeight - current.scrollTop <= BOTTOM_ROUNDING_PX;
+  // A shorter answer or a taller window also lowers `scrollTop`, without anyone moving up.
+  const movedUp =
+    current.scrollHeight >= previous.scrollHeight && current.scrollTop < previous.scrollTop - 1;
+  const movedDown = current.scrollTop > previous.scrollTop;
+
+  let { shouldFollow } = state;
+  if (isAtBottom || (movedDown && isNearLatest(current))) shouldFollow = true;
+  else if (movedUp) shouldFollow = false;
   return shouldFollow === state.shouldFollow ? state : { ...state, shouldFollow };
 }
 
-export function getScrollAnchorAdjustment(previousOffset: number, currentOffset: number): number {
-  return currentOffset - previousOffset;
-}
-
+/** Puts the line being read back where it was. `zoom` is the page's, see `pageZoom`. */
 export function preserveScrollAnchor(
   scrollContainer: ScrollContainer,
-  anchor: ScrollAnchor
+  anchor: ScrollAnchor,
+  zoom: number
 ): number {
   const element = anchor.element.isConnected ? anchor.element : anchor.resolveElement?.();
   if (!element?.isConnected) return 0;
   const currentOffset =
     element.getBoundingClientRect().top - scrollContainer.getBoundingClientRect().top;
-  const adjustment = getScrollAnchorAdjustment(anchor.viewportOffset, currentOffset);
+  const adjustment = (currentOffset - anchor.viewportOffset) / zoom;
   if (adjustment !== 0) scrollContainer.scrollTop += adjustment;
   return adjustment;
 }

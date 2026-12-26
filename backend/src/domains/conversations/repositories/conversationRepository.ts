@@ -104,6 +104,29 @@ export function extractSearchSnippet(text: string, query: string, maxLength = 12
   return `${prefix}${normalized.slice(start, end).trim()}${suffix}`;
 }
 
+export interface AttachedFiles {
+  /** Where the files themselves are. */
+  storagePaths: Set<string>;
+  /** What their text is stored under: a hash of the file. */
+  documentIds: Set<string>;
+}
+
+export function attachedFilesOf(
+  messages: ReadonlyArray<{ metadata: Record<string, unknown> }>
+): AttachedFiles {
+  const files: AttachedFiles = { storagePaths: new Set(), documentIds: new Set() };
+  for (const { metadata } of messages) {
+    const attachments: unknown = metadata["attachments"];
+    if (!Array.isArray(attachments)) continue;
+    for (const attachment of attachments as Array<Record<string, unknown> | null>) {
+      const { storagePath, documentHash } = attachment ?? {};
+      if (typeof storagePath === "string") files.storagePaths.add(storagePath);
+      if (typeof documentHash === "string") files.documentIds.add(documentHash);
+    }
+  }
+  return files;
+}
+
 export class ConversationRepository {
   private readonly db: DatabaseClient;
 
@@ -422,27 +445,24 @@ export class ConversationRepository {
     })();
   }
 
+  /** What is attached to the messages of a user, in all chats together. */
+  async getAttachedFiles(userId: string): Promise<AttachedFiles> {
+    return this.readAttachedFiles("user_id = ? AND", [userId]);
+  }
+
   async getReferencedUploadPaths(): Promise<Set<string>> {
+    return (await this.readAttachedFiles("", [])).storagePaths;
+  }
+
+  private async readAttachedFiles(owner: string, params: string[]): Promise<AttachedFiles> {
     const rows = await this.db.all<{ metadata_json: string }>(
-      `SELECT metadata_json FROM chat_messages WHERE role = 'user'`
+      `SELECT metadata_json FROM chat_messages
+       WHERE ${owner} role = 'user' AND metadata_json LIKE '%"attachments"%'`,
+      params
     );
-    const paths = new Set<string>();
-    for (const row of rows) {
-      const metadata = JSON.parse(row.metadata_json) as Record<string, unknown>;
-      const attachments = metadata["attachments"];
-      if (!Array.isArray(attachments)) continue;
-      for (const attachment of attachments) {
-        if (
-          attachment &&
-          typeof attachment === "object" &&
-          "storagePath" in attachment &&
-          typeof attachment.storagePath === "string"
-        ) {
-          paths.add(attachment.storagePath);
-        }
-      }
-    }
-    return paths;
+    return attachedFilesOf(
+      rows.map((row) => ({ metadata: JSON.parse(row.metadata_json) as Record<string, unknown> }))
+    );
   }
 
   async appendMessage(

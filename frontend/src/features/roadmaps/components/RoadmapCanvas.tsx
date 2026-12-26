@@ -25,6 +25,7 @@ import { RoadmapTopicNode } from "./RoadmapTopicNode";
 import { RoadmapCheckpointNode } from "./RoadmapCheckpointNode";
 import { RoadmapExplorer } from "./RoadmapExplorer";
 import { RoadmapSplitLayout } from "./RoadmapSplitLayout";
+import { pageRect } from "../../../app/theme/pageZoom";
 
 export { RoadmapHeaderNode, SpineMilestoneNode, RoadmapTopicNode, RoadmapCheckpointNode };
 
@@ -431,7 +432,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
     if (!headerRef.current) return;
     const update = () => {
       if (headerRef.current) {
-        const h = Math.ceil(headerRef.current.getBoundingClientRect().height);
+        const h = Math.ceil(pageRect(headerRef.current).height);
         if (h > 0 && Math.abs(h - headerHeight) > 2) {
           setHeaderHeight(h);
         }
@@ -458,6 +459,7 @@ export const RoadmapCanvas: React.FC<RoadmapCanvasProps> = ({
         } else {
           onClose();
         }
+        e.preventDefault();
       }
     };
     window.addEventListener("keydown", handleKeyDown);

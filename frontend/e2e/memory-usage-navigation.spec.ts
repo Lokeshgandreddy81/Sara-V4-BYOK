@@ -233,7 +233,7 @@ test("account menu order, customize tabs, Memory dropdowns, and Usage controls",
   await expect(page.getByTestId("usage-conv-sort")).toBeVisible();
 
   await expect(
-    page.getByRole("switch", { name: "Hard cap paid BYOK calls at 100%" })
+    page.getByRole("switch", { name: "Stop paid models at 100% of the budget" })
   ).toBeVisible();
   await expect(
     page.getByRole("switch", { name: "Auto-downgrade paid calls at alert threshold" })

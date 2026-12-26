@@ -1,4 +1,4 @@
-import { parseMixedMarkdownList } from "./components/markdownList";
+import { BULLET_ITEM, NUMBERED_ITEM, parseMixedMarkdownList } from "./components/markdownList";
 import {
   isMarkdownFenceClose,
   isMarkdownFenceOpen,
@@ -24,8 +24,8 @@ export function startsBlock(lines: readonly string[], index: number): boolean {
     isMarkdownFenceOpen(line) ||
     /^\s*(\$\$|\\\[)/.test(line) ||
     /^#{1,6}\s/.test(line) ||
-    /^\s*[-*+]\s+/.test(line) ||
-    /^\s*\d+[.)]\s+/.test(line) ||
+    BULLET_ITEM.test(line) ||
+    NUMBERED_ITEM.test(line) ||
     isTableStart(lines, index) ||
     line.startsWith("> ")
   );
@@ -313,9 +313,9 @@ export function partitionStreamingMarkdownLines(
       continue;
     }
 
-    if (/^\s*[-*+]\s+/.test(line)) {
+    if (BULLET_ITEM.test(line)) {
       let cursor = startIndex;
-      while (cursor < lines.length && /^(\s*)[-*+]\s+(.+)$/.test(lines[cursor] ?? "")) {
+      while (cursor < lines.length && BULLET_ITEM.test(lines[cursor] ?? "")) {
         cursor += 1;
       }
       if (!hasDefinitiveLineAfter(cursor)) {
@@ -336,11 +336,11 @@ export function partitionStreamingMarkdownLines(
       continue;
     }
 
-    if (/^\s*\d+[.)]\s+/.test(line)) {
+    if (NUMBERED_ITEM.test(line)) {
       const firstOrderedIndent = line.match(/^\s*/)?.[0].length ?? 0;
       const orderedLines: string[] = [];
       let cursor = startIndex;
-      while (cursor < lines.length && /^\s*\d+[.)]\s+/.test(lines[cursor] ?? "")) {
+      while (cursor < lines.length && NUMBERED_ITEM.test(lines[cursor] ?? "")) {
         orderedLines.push(lines[cursor] ?? "");
         cursor += 1;
       }
@@ -349,7 +349,7 @@ export function partitionStreamingMarkdownLines(
       );
       if (!containsNestedOrderedItems) {
         cursor = startIndex;
-        while (cursor < lines.length && /^\s*(\d+)[.)]\s+(.+)$/.test(lines[cursor] ?? "")) {
+        while (cursor < lines.length && NUMBERED_ITEM.test(lines[cursor] ?? "")) {
           cursor += 1;
           while (cursor < lines.length && !lines[cursor]?.trim()) cursor += 1;
           if (cursor < lines.length && !startsBlock(lines, cursor)) {

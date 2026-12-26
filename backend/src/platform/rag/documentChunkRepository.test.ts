@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Database from "better-sqlite3";
+import type { DatabaseClient } from "../database/databaseClient.js";
 import { chunkDocumentContent, DocumentChunkRepository } from "./documentChunkRepository.js";
+import { chunkPageText } from "./documentText.js";
 import {
   denseCosineSimilarity,
   formatPgVectorLiteral,
   normalizeEmbeddingVector,
 } from "./embeddingClient.js";
+import { contextualizeDocumentChunks } from "./hybridReranker.js";
 
 test("chunkDocumentContent tracks nested Markdown headings and splits large sections", () => {
   const doc = [
@@ -114,4 +117,93 @@ test("embeddingClient vector normalization, cosine similarity, and pgvector lite
   assert.equal(formatPgVectorLiteral([0.6, -0.8]), "[0.6,-0.8]");
   assert.throws(() => formatPgVectorLiteral([]), /empty embedding vector/i);
   assert.throws(() => formatPgVectorLiteral([Number.NaN]), /non-finite/i);
+});
+
+/** Stores pages the way a PDF is indexed: in overlapping pieces that name their document. */
+function piecesOf(title: string, pages: readonly string[]) {
+  return contextualizeDocumentChunks(
+    title,
+    pages
+      .flatMap((text, page) =>
+        chunkPageText(text).map((content) => ({ pageNumber: page + 1, content }))
+      )
+      .map((piece, chunkIndex) => ({ ...piece, chunkIndex }))
+  );
+}
+
+test("a stored document gives back the exact text of its pages, to its owner only", async () => {
+  const repo = new DocumentChunkRepository(new Database(":memory:"), { driver: "sqlite" });
+  const pages = [
+    "Notes [draft]\n\nA short first page.",
+    Array.from({ length: 90 }, (_, i) => `Sentence ${i} is about topic ${i}.`).join(" "),
+    `def area(r):\n    return 3.14 * r ** 2\n\n${"x".repeat(5_000)}\n\nThe end.`,
+  ];
+  const input = { documentId: "a", documentTitle: "Notes [v2].pdf", chunks: piecesOf("N", pages) };
+  await repo.upsertDocumentChunks("owner", input);
+
+  const read = await repo.readStoredPages("owner", "a");
+  assert.deepEqual(
+    read.map((page) => page.text),
+    pages
+  );
+  assert.deepEqual(await repo.readStoredPages("owner", "a", { pages: { first: 2, last: 2 } }), [
+    { pageNumber: 2, text: pages[1] },
+  ]);
+  assert.deepEqual(await repo.readStoredPages("owner", "a", { maxChunks: 1 }), [
+    { pageNumber: 1, text: pages[0] },
+  ]);
+  const [stored, ...others] = await repo.listStoredDocuments("owner", ["unknown", "a"]);
+  assert.deepEqual([stored?.title, stored?.pages, others], ["Notes [v2].pdf", [1, 2, 3], []]);
+
+  assert.deepEqual(await repo.readStoredPages("stranger", "a"), []);
+  assert.deepEqual(await repo.listStoredDocuments("stranger", ["a"]), []);
+});
+
+test("storing a document again can leave the better copy alone", async () => {
+  const repo = new DocumentChunkRepository(new Database(":memory:"), { driver: "sqlite" });
+  const document = (content: string) => ({
+    documentId: "a",
+    documentTitle: "A",
+    chunks: [{ chunkIndex: 0, content }],
+  });
+  const text = async () => (await repo.readStoredPages("owner", "a"))[0]?.text;
+  await repo.upsertDocumentChunks("owner", document("With embeddings"), { keepExisting: true });
+  await repo.upsertDocumentChunks("owner", document("Text only"), { keepExisting: true });
+  assert.equal(await text(), "With embeddings");
+  await repo.upsertDocumentChunks("owner", document("Corrected"));
+  assert.equal(await text(), "Corrected");
+});
+
+test("a question finds its page in any script, and by a single digit", async () => {
+  const repo = new DocumentChunkRepository(new Database(":memory:"), { driver: "sqlite" });
+  const pages = [
+    "Chapter 2 is about supply.",
+    "Chapter 3 is about demand.",
+    "कीमत बढ़ने पर मांग घटती है।",
+  ];
+  await repo.upsertDocumentChunks("owner", {
+    documentId: "a",
+    documentTitle: "Economics",
+    chunks: piecesOf("Economics", pages),
+  });
+  const best = async (question: string) =>
+    (await repo.searchHybrid("owner", question, { documentId: "a" }))[0]?.pageNumber;
+  assert.equal(await best("Could you summarise chapter 3 for me, please?"), 2);
+  assert.equal(await best("मांग क्यों घटती है?"), 3);
+});
+
+test("Postgres is asked for pages with any word of the question, not with all of them", async () => {
+  const queries: unknown[][] = [];
+  const postgres = {
+    all: async (_sql: string, values: unknown[]) => {
+      queries.push(values);
+      return [];
+    },
+  } as unknown as DatabaseClient;
+  const repo = new DocumentChunkRepository(postgres, { driver: "postgres" });
+  const question = "Can you tell me when the exam is?";
+  await repo.searchHybrid("owner", question, { documentId: "a" });
+  await repo.searchHybrid("owner", question, { projectId: "p" });
+  assert.deepEqual(queries[0]![2], ["can", "you", "tell", "me", "when", "exam"]);
+  assert.equal(queries[1]![1], "can or you or tell or me or when or exam");
 });

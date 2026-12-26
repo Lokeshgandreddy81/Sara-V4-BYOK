@@ -7,14 +7,20 @@ import {
   type IndexChapterDocumentRequest,
   type ParsePdfChaptersRequest,
   type SaveChapterCorrectionRequest,
+  type StoreDocumentTextRequest,
 } from "@charan-interiors/contracts";
 import { parsePdfChapters } from "../application/pdf.service.js";
 import {
   getLatestChapterCorrection,
   saveChapterCorrection,
 } from "../application/chapterCorrections.service.js";
-import { indexChapterDocument } from "../application/chapterIndexing.service.js";
+import {
+  buildChapterDocumentChunks,
+  embedStoredDocument,
+  indexChapterDocument,
+} from "../application/chapterIndexing.service.js";
 import { DocumentChunkRepository } from "../../../platform/rag/documentChunkRepository.js";
+import { splitDocumentPages } from "../../../platform/rag/documentText.js";
 import { embedTextsForUser } from "../../../composition/embeddingProvider.js";
 import { extractHumanErrorMessage } from "../../../platform/errors/errors.js";
 import { ProviderImagesNeedConsentError } from "../../../platform/privacy/providerPiiBoundary.js";
@@ -207,6 +213,71 @@ export async function handleIndexChapterDocument(req: Request, res: Response): P
       errorType: error instanceof Error ? error.name : "UnknownError",
     });
     res.status(500).json({ error: "Failed to index document chapters.", requestId: req.id });
+  }
+}
+
+/** Keeps the text of a file that was attached to a chat, for the questions that follow. */
+export async function handleStoreDocumentText(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to store a document.", requestId: req.id });
+    return;
+  }
+  const documentId = parseDocumentIdParam(req, res);
+  if (!documentId) return;
+
+  try {
+    const { title, content } = req.body as StoreDocumentTextRequest;
+    await new DocumentChunkRepository().upsertDocumentChunks(
+      userId,
+      {
+        documentId,
+        documentTitle: title,
+        chunks: buildChapterDocumentChunks({
+          documentTitle: title,
+          pages: splitDocumentPages(content),
+        }),
+      },
+      // The same file may be stored already, with embeddings.
+      { keepExisting: true }
+    );
+    res.status(204).end();
+  } catch (error: unknown) {
+    logEvent("ERROR PUT /api/documents/:documentId/text", {
+      requestId: req.id,
+      userId,
+      documentId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    res.status(500).json({ error: "Failed to store the document.", requestId: req.id });
+  }
+}
+
+export async function handleEmbedStoredDocument(req: Request, res: Response): Promise<void> {
+  const userId = req.principal?.uid;
+  if (!userId) {
+    res.status(401).json({ error: "Sign in to index a document.", requestId: req.id });
+    return;
+  }
+  const documentId = parseDocumentIdParam(req, res);
+  if (!documentId) return;
+
+  try {
+    const status = await embedStoredDocument({
+      repository: new DocumentChunkRepository(),
+      userId,
+      documentId,
+      embedBatch: (texts) => embedTextsForUser(userId, texts),
+    });
+    res.status(200).json(ChapterDocumentIndexStatusSchema.parse(status));
+  } catch (error: unknown) {
+    logEvent("ERROR POST /api/documents/:documentId/embeddings", {
+      requestId: req.id,
+      userId,
+      documentId,
+      errorType: error instanceof Error ? error.name : "UnknownError",
+    });
+    res.status(500).json({ error: "Failed to index the document.", requestId: req.id });
   }
 }
 
