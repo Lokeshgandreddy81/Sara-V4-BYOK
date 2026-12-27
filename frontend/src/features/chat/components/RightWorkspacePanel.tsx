@@ -29,6 +29,10 @@ import {
   type DockedSqlSessionBinding,
 } from "./workspace-panels";
 import { pagePoint, pageSize } from "../../../app/theme/pageZoom";
+import {
+  CodingChallengeDraftContext,
+  type CodingChallengeDraftOwner,
+} from "./coding-challenges/CodingChallengeSession";
 
 export interface RightWorkspacePanelProps {
   payload: WorkspacePanelPayload;
@@ -41,6 +45,7 @@ export interface RightWorkspacePanelProps {
   isLabDocked?: boolean | undefined;
   onToggleLabDock?: (() => void) | undefined;
   codingSession?: DockedCodingSessionBinding | null | undefined;
+  codingDraftOwner?: CodingChallengeDraftOwner | null | undefined;
   debugSession?: DockedDebugSessionBinding | null | undefined;
   sqlSession?: DockedSqlSessionBinding | null | undefined;
   drawSession?: DockedDrawSessionBinding | null | undefined;
@@ -76,6 +81,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
   isLabDocked = true,
   onToggleLabDock,
   codingSession,
+  codingDraftOwner = null,
   debugSession,
   sqlSession,
   drawSession,
@@ -267,8 +273,8 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
             </div>
           </section>
         );
-      case "lab_dock":
-        return (
+      case "lab_dock": {
+        const dockedPanel = (
           <DockedLabPanel
             payload={payload}
             isDocked={isLabDocked}
@@ -280,6 +286,14 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
             draw={drawSession}
           />
         );
+        return payload.mode === "coding" ? (
+          <CodingChallengeDraftContext.Provider value={codingDraftOwner}>
+            {dockedPanel}
+          </CodingChallengeDraftContext.Provider>
+        ) : (
+          dockedPanel
+        );
+      }
       case "document":
         return (
           <DocumentPreviewPanel
@@ -364,6 +378,9 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
       {/* Mobile (< md) backdrop for full-height slide-over sheet */}
       <div
         aria-hidden="true"
+        data-coding-workspace-backdrop={
+          payload.kind === "lab_dock" && payload.mode === "coding" ? "true" : undefined
+        }
         onClick={onClose}
         className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px] md:hidden"
       />

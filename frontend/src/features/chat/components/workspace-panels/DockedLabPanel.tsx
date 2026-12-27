@@ -130,6 +130,49 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
           onSubmit={coding.onSubmit}
           onReveal={coding.onReveal}
           onGraded={coding.onGraded}
+          workspacePresentation
+          renderSections={({ problemHeader, codeHeader, problemContent, codeContent }) => (
+            <div
+              className="coding-challenge-workspace-sections"
+              data-testid="coding-workspace-sections"
+            >
+              <section
+                id="coding-workspace-problem"
+                className="coding-challenge-workspace-problem coding-workspace-focus-region"
+                aria-label="Problem"
+                tabIndex={-1}
+              >
+                <header className="coding-challenge-workspace-pane-header">{problemHeader}</header>
+                <div className="coding-challenge-workspace-pane-content">{problemContent}</div>
+              </section>
+              <section
+                id="coding-workspace-code"
+                className="coding-challenge-workspace-code coding-workspace-focus-region"
+                aria-label="Code"
+                tabIndex={-1}
+              >
+                <header className="coding-challenge-workspace-pane-header">
+                  <span className="coding-challenge-workspace-code-title">Code</span>
+                  <div className="flex items-center gap-1.5">
+                    {codeHeader}
+                    {onClose && (
+                      <button
+                        type="button"
+                        aria-label="Close coding workspace"
+                        title="Close coding workspace"
+                        data-testid="docked-lab-close-wide"
+                        onClick={onClose}
+                        className="coding-workspace-wide-close inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+                      >
+                        <X size={15} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </header>
+                <div className="coding-challenge-workspace-pane-content">{codeContent}</div>
+              </section>
+            </div>
+          )}
         />
       );
     }
@@ -228,16 +271,26 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
     <section
       data-testid="docked-lab-panel"
       data-lab-mode={payload.mode}
+      data-coding-workspace-panel={payload.mode === "coding" ? "true" : "false"}
       data-target-id={payload.targetId}
       className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
     >
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3">
+      <header
+        data-coding-lab-panel-header={payload.mode === "coding" ? "true" : undefined}
+        className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3"
+      >
         <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
+          <span
+            data-coding-lab-mode-badge={payload.mode === "coding" ? "true" : undefined}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
+          >
             {renderModeIcon(payload.mode)}
             <span>{modeLabel}</span>
           </span>
-          <h2 className="m-0 truncate font-serif text-[16px] font-medium text-[var(--text-strong,#161616)]">
+          <h2
+            data-coding-lab-title={payload.mode === "coding" ? "true" : undefined}
+            className="m-0 truncate font-serif text-[16px] font-medium text-[var(--text-strong,#161616)]"
+          >
             {heading}
           </h2>
         </div>
@@ -277,7 +330,12 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-4">{renderBody()}</div>
+      <div
+        data-coding-workspace-body={payload.mode === "coding" ? "true" : "false"}
+        className="min-h-0 flex-1 overflow-y-auto p-4"
+      >
+        {renderBody()}
+      </div>
     </section>
   );
 };

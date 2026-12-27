@@ -116,7 +116,12 @@ import { TextWithCodeBlocks } from "./TextWithCodeBlocks";
 import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
 import { FlashcardReviewSession } from "./flashcards/FlashcardReviewSession";
 import { introducesCodingChallenge } from "../state/codingChallengeMessage";
-import { CodingChallengeSession } from "./coding-challenges/CodingChallengeSession";
+import {
+  CodingChallengeDraftContext,
+  CodingChallengeSession,
+  type CodingChallengeDraftOwner,
+} from "./coding-challenges/CodingChallengeSession";
+import { shouldRenderInlineCodingChallenge } from "../state/codingChallengeDrafts";
 import { DebugLabSession } from "./debug-lab";
 import { TeachbackScorecard } from "./teachback";
 import { SqlLabSession } from "./sql-lab";
@@ -631,6 +636,12 @@ interface ChatMessagesProps {
   onRevealSqlQuery?: (challengeId: string) => Promise<SqlLabRevealResponse>;
   /** After a SQL query is graded: sends it to Sara so she responds. */
   onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
+  /** Challenge rendered in the active workspace; its inline editor is suppressed while docked. */
+  activeCodingWorkspaceChallengeId?: string | null | undefined;
+  /** Stable saved-conversation or temporary-run key for coding session remounts. */
+  codingChallengeConversationKey?: string | undefined;
+  /** Shared in-memory owner for inline and docked coding presentations. */
+  codingChallengeDraftOwner?: CodingChallengeDraftOwner | null | undefined;
   /** Opens an embeddable roadmap block or benchmark board in the right-side workspace panel. */
   onOpenWorkspacePanel?: (payload: WorkspacePanelPayload) => void;
   /** Autonomous or user-overridden task presentation (`"inline"` vs docked `"panel"`). */
@@ -802,6 +813,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSubmitSqlQuery,
     onRevealSqlQuery,
     onSqlGraded,
+    activeCodingWorkspaceChallengeId = null,
+    codingChallengeConversationKey,
+    codingChallengeDraftOwner = null,
     onOpenWorkspacePanel,
     taskPlanPresentation = "inline",
     isTaskPanelOpen = false,
@@ -1067,7 +1081,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (scrollContainer && contentColumn) {
         manualScrollAnchorRef.current = captureVisibleScrollAnchor(scrollContainer, contentColumn);
       }
-      setShowJumpToLatest(true);
+      if (!scrollContainer || scrollContainer.scrollHeight - scrollContainer.clientHeight > 1) {
+        setShowJumpToLatest(true);
+      }
     }, [clearProgrammaticScroll]);
 
     const jumpTargetId = navigationHighlightId ?? activeFindMessageId;
@@ -1153,6 +1169,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (!contentColumn || !scrollContainer || typeof ResizeObserver === "undefined") return;
 
       const resizeObserver = new ResizeObserver(() => {
+        const canScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight > 1;
+        if (!canScroll) {
+          followLatestRef.current = { ...followLatestRef.current, shouldFollow: true };
+          manualScrollAnchorRef.current = null;
+          lastScrollRef.current = readScrollMetrics(scrollContainer);
+          setShowJumpToLatest((prev) => (prev ? false : prev));
+          return;
+        }
         if (followLatestRef.current.shouldFollow) {
           scheduleFollowBottom();
           return;
@@ -1164,6 +1188,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         lastScrollRef.current = readScrollMetrics(scrollContainer);
       });
       resizeObserver.observe(contentColumn);
+      resizeObserver.observe(scrollContainer);
       return () => resizeObserver.disconnect();
     }, [scheduleFollowBottom]);
 
@@ -1185,6 +1210,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       if (isProgrammaticScrollRef.current) {
         if (isFollowing) return;
         clearProgrammaticScroll();
+      }
+      const canScroll = lastScrollRef.current.scrollHeight - lastScrollRef.current.clientHeight > 1;
+      if (!canScroll) {
+        followLatestRef.current = { ...followLatestRef.current, shouldFollow: true };
+        manualScrollAnchorRef.current = null;
+        setShowJumpToLatest((prev) => (prev ? false : prev));
+        updateSelectedResponse();
+        return;
       }
       manualScrollAnchorRef.current = isFollowing
         ? null
@@ -2135,34 +2168,53 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         onRevealCodingSolution &&
                         introducesCodingChallenge(messages, messageIndex) && (
                           <div className="mt-3" data-testid="coding-challenge-block">
-                            {onOpenWorkspacePanel && (
-                              <div className="mb-1.5 flex justify-end">
-                                <button
-                                  type="button"
-                                  data-testid="dock-coding-lab-button"
-                                  onClick={() =>
-                                    onOpenWorkspacePanel({
-                                      kind: "lab_dock",
-                                      mode: "coding",
-                                      targetId: message.coding!.challenge!.id,
-                                      title: message.coding!.challenge!.title,
-                                    })
-                                  }
-                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
-                                >
-                                  <PanelRightOpen size={12} aria-hidden="true" />
-                                  <span>Dock right</span>
-                                </button>
-                              </div>
+                            {onOpenWorkspacePanel &&
+                              shouldRenderInlineCodingChallenge(
+                                message.coding.challenge.id,
+                                activeCodingWorkspaceChallengeId
+                              ) && (
+                                <div className="mb-1.5 flex justify-end">
+                                  <button
+                                    type="button"
+                                    data-testid="dock-coding-lab-button"
+                                    data-coding-workspace-trigger={message.coding.challenge.id}
+                                    onClick={() =>
+                                      onOpenWorkspacePanel({
+                                        kind: "lab_dock",
+                                        mode: "coding",
+                                        targetId: message.coding!.challenge!.id,
+                                        title: message.coding!.challenge!.title,
+                                      })
+                                    }
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                                  >
+                                    <PanelRightOpen size={12} aria-hidden="true" />
+                                    <span>Open workspace</span>
+                                  </button>
+                                </div>
+                              )}
+                            {shouldRenderInlineCodingChallenge(
+                              message.coding.challenge.id,
+                              activeCodingWorkspaceChallengeId
+                            ) && (
+                              <CodingChallengeDraftContext.Provider
+                                value={codingChallengeDraftOwner}
+                              >
+                                <CodingChallengeSession
+                                  key={JSON.stringify([
+                                    codingChallengeConversationKey ??
+                                      interactiveUiStateConversationId ??
+                                      null,
+                                    message.coding.challenge.id,
+                                  ])}
+                                  challenge={message.coding.challenge}
+                                  grade={message.coding.lastGrade ?? null}
+                                  onSubmit={onSubmitCodingCode}
+                                  onReveal={onRevealCodingSolution}
+                                  onGraded={(challenge, code) => onCodingGraded?.(challenge, code)}
+                                />
+                              </CodingChallengeDraftContext.Provider>
                             )}
-                            <CodingChallengeSession
-                              key={message.coding.challenge.id}
-                              challenge={message.coding.challenge}
-                              grade={message.coding.lastGrade ?? null}
-                              onSubmit={onSubmitCodingCode}
-                              onReveal={onRevealCodingSolution}
-                              onGraded={(challenge, code) => onCodingGraded?.(challenge, code)}
-                            />
                           </div>
                         )}
                       {message.debug?.challenge &&

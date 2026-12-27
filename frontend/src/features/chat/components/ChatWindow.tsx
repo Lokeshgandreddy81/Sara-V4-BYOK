@@ -39,9 +39,22 @@ import { SessionReviewDrawer } from "./SessionReviewDrawer";
 import { BranchedChatSidePane } from "./BranchedChatSidePane";
 import { SourcesPanel } from "./SourcesPanel";
 import { RightWorkspacePanel } from "./RightWorkspacePanel";
+import {
+  CodingWorkspacePaneControls,
+  type CodingWorkspacePane,
+} from "./coding-challenges/CodingWorkspacePaneControls";
 import { TaskPlanSidePanel } from "./TaskPlanSidePanel";
 import { chooseTaskPresentation, type TaskPlanPresentation } from "./taskPlanLayout";
 import { planTasks } from "./thinkingProgress";
+import {
+  resolveCodingWorkspaceChallenge,
+  sameCodingWorkspaceConversation,
+  type CodingWorkspaceConversationIdentity,
+} from "../state/codingChallengeWorkspace";
+import {
+  CodingChallengeDraftStore,
+  getCodingChallengeDraftConversationKey,
+} from "../state/codingChallengeDrafts";
 import type { ChatProgressTask, WorkspacePanelPayload } from "@charan-interiors/contracts";
 import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roadmaps/publicApi";
 import {
@@ -623,6 +636,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [activeWorkspacePanel, setActiveWorkspacePanel] = useState<WorkspacePanelPayload | null>(
     null
   );
+  const [activeCodingWorkspaceOrigin, setActiveCodingWorkspaceOrigin] =
+    useState<CodingWorkspaceConversationIdentity | null>(null);
+  const [codingWorkspacePane, setCodingWorkspacePane] = useState<CodingWorkspacePane>("problem");
+  const [codingWorkspaceContainerMode, setCodingWorkspaceContainerMode] = useState<
+    "wide" | "medium" | "narrow"
+  >("wide");
+  const codingWorkspacePaneInvokerIdRef = useRef<string | null>(null);
+  const [codingChallengeDraftStore] = useState(() => new CodingChallengeDraftStore());
   const [taskPlanModeOverride, setTaskPlanModeOverride] = useState<TaskPlanPresentation | null>(
     null
   );
@@ -732,6 +753,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const attachmentPreviewCacheRef = useRef(new Map<string, string>());
   const patchDetailInFlightRef = useRef(new Set<string>());
   const chatPreviewMainRef = useRef<HTMLDivElement | null>(null);
+  const codingWorkspaceCanvasRef = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
     if (!isOpen) return;
@@ -1034,6 +1056,58 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const setTemporaryRunKey = chatConversationStore.setTemporaryRunKey;
   const temporaryRunKeyRef = useRef(temporaryRunKey);
   temporaryRunKeyRef.current = temporaryRunKey;
+  const codingWorkspaceConversation = useMemo<CodingWorkspaceConversationIdentity>(
+    () => ({
+      isTemporaryChat,
+      conversationId: activeConversationId,
+      temporaryRunKey: temporaryRunKey ?? null,
+    }),
+    [activeConversationId, isTemporaryChat, temporaryRunKey]
+  );
+  const codingDraftConversationId = getCodingChallengeDraftConversationKey(
+    codingWorkspaceConversation
+  );
+  const codingChallengeDraftOwner = useMemo(
+    () => ({ store: codingChallengeDraftStore, conversationId: codingDraftConversationId }),
+    [codingChallengeDraftStore, codingDraftConversationId]
+  );
+  const handleOpenWorkspacePanel = useCallback(
+    (payload: WorkspacePanelPayload) => {
+      setActiveWorkspacePanel(payload);
+      if (payload.kind === "lab_dock" && payload.mode === "coding") {
+        codingWorkspacePaneInvokerIdRef.current = payload.targetId;
+        setCodingWorkspacePane("problem");
+      } else {
+        codingWorkspacePaneInvokerIdRef.current = null;
+      }
+      setActiveCodingWorkspaceOrigin(
+        payload.kind === "lab_dock" && payload.mode === "coding"
+          ? codingWorkspaceConversation
+          : null
+      );
+    },
+    [codingWorkspaceConversation]
+  );
+  const handleCloseWorkspacePanel = useCallback(() => {
+    setActiveWorkspacePanel(null);
+    setActiveCodingWorkspaceOrigin(null);
+    const targetId = codingWorkspacePaneInvokerIdRef.current;
+    if (targetId) {
+      window.requestAnimationFrame(() => {
+        const trigger = Array.from(
+          document.querySelectorAll<HTMLElement>("[data-coding-workspace-trigger]")
+        ).find((element) => element.dataset.codingWorkspaceTrigger === targetId);
+        trigger?.focus();
+      });
+    }
+  }, []);
+  const visibleWorkspacePanel =
+    activeWorkspacePanel?.kind === "lab_dock" && activeWorkspacePanel.mode === "coding"
+      ? activeCodingWorkspaceOrigin &&
+        sameCodingWorkspaceConversation(activeCodingWorkspaceOrigin, codingWorkspaceConversation)
+        ? activeWorkspacePanel
+        : null
+      : activeWorkspacePanel;
   const currentRunKey = isTemporaryChat ? temporaryRunKey : activeConversationId;
   const composerSessionKey = isTemporaryChat
     ? "__temporary__"
@@ -2761,6 +2835,45 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
   );
+  const codingWorkspaceTarget =
+    visibleWorkspacePanel?.kind === "lab_dock" && visibleWorkspacePanel.mode === "coding"
+      ? resolveCodingWorkspaceChallenge(currentMessages, visibleWorkspacePanel.targetId)
+      : null;
+  const isCodingWorkspaceActive = codingWorkspaceTarget !== null;
+  useEffect(() => {
+    const canvas = codingWorkspaceCanvasRef.current;
+    if (!isCodingWorkspaceActive || !canvas) return;
+
+    const updateMode = (width: number) => {
+      const nextMode = width >= 1280 ? "wide" : width >= 900 ? "medium" : "narrow";
+      setCodingWorkspaceContainerMode((currentMode) =>
+        currentMode === nextMode ? currentMode : nextMode
+      );
+    };
+    updateMode(canvas.getBoundingClientRect().width);
+
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) updateMode(entry.contentRect.width);
+    });
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [isCodingWorkspaceActive]);
+  const effectiveCodingWorkspacePane: CodingWorkspacePane =
+    codingWorkspaceContainerMode === "medium" && codingWorkspacePane === "sara"
+      ? "problem"
+      : codingWorkspacePane;
+  useEffect(() => {
+    if (!isCodingWorkspaceActive) return;
+    const paneId =
+      effectiveCodingWorkspacePane === "sara"
+        ? "coding-workspace-sara"
+        : `coding-workspace-${effectiveCodingWorkspacePane}`;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(paneId)?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [effectiveCodingWorkspacePane, isCodingWorkspaceActive]);
   const liveTaskPlan = useMemo(() => planTasks(thinkingProgress) ?? null, [thinkingProgress]);
   const latestUserPrompt = useMemo(() => {
     for (let i = currentMessages.length - 1; i >= 0; i -= 1) {
@@ -2773,7 +2886,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setIsTaskPanelDismissed(false);
     setPinnedTaskPlan(null);
   }, [currentRunKey]);
-  const hasOtherRightPanel = Boolean(activeWorkspacePanel || activeSourcesMessage);
+  const hasOtherRightPanel = Boolean(visibleWorkspacePanel || activeSourcesMessage);
   const effectiveTaskPresentation: TaskPlanPresentation = useMemo(() => {
     if (taskPlanModeOverride) {
       return hasOtherRightPanel ? "inline" : taskPlanModeOverride;
@@ -2795,6 +2908,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     (tasks: readonly ChatProgressTask[], isArchived: boolean) => {
       setActiveSourcesMessage(null);
       setActiveWorkspacePanel(null);
+      setActiveCodingWorkspaceOrigin(null);
       if (isArchived) {
         setPinnedTaskPlan({ tasks, isArchived: true });
       } else {
@@ -2992,11 +3106,36 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       }
       return true;
     });
-    if (!latest?.workspacePanel) return;
-    if (lastAutoOpenedPanelMsgIdRef.current === latest.id) return;
-    lastAutoOpenedPanelMsgIdRef.current = latest.id;
+    if (!latest?.workspacePanel) {
+      if (
+        activeWorkspacePanel?.kind === "lab_dock" &&
+        activeWorkspacePanel.mode === "coding" &&
+        (!activeCodingWorkspaceOrigin ||
+          !sameCodingWorkspaceConversation(
+            activeCodingWorkspaceOrigin,
+            codingWorkspaceConversation
+          ))
+      ) {
+        setActiveWorkspacePanel(null);
+        setActiveCodingWorkspaceOrigin(null);
+      }
+      return;
+    }
+    const autoOpenKey = `${JSON.stringify(codingWorkspaceConversation)}:${latest.id}`;
+    if (lastAutoOpenedPanelMsgIdRef.current === autoOpenKey) return;
+    lastAutoOpenedPanelMsgIdRef.current = autoOpenKey;
     setActiveWorkspacePanel(latest.workspacePanel);
-  }, [currentMessages]);
+    setActiveCodingWorkspaceOrigin(
+      latest.workspacePanel.kind === "lab_dock" && latest.workspacePanel.mode === "coding"
+        ? codingWorkspaceConversation
+        : null
+    );
+  }, [
+    activeCodingWorkspaceOrigin,
+    activeWorkspacePanel,
+    codingWorkspaceConversation,
+    currentMessages,
+  ]);
 
   const teachingPracticeSessionKey = isTemporaryChat
     ? "__temporary__"
@@ -5736,6 +5875,90 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     </>
   );
 
+  const workspacePanelElement = visibleWorkspacePanel
+    ? (() => {
+        const latestDebugMsg = [...currentMessages].reverse().find((m) => m.debug?.challenge);
+        const latestSqlMsg = [...currentMessages].reverse().find((m) => m.sql?.challenge);
+        return (
+          <RightWorkspacePanel
+            payload={visibleWorkspacePanel}
+            onClose={handleCloseWorkspacePanel}
+            codingDraftOwner={codingChallengeDraftOwner}
+            codingSession={
+              codingWorkspaceTarget
+                ? {
+                    challenge: codingWorkspaceTarget.challenge,
+                    grade: codingWorkspaceTarget.grade,
+                    onSubmit: handleSubmitCodingCode,
+                    onReveal: handleRevealCodingSolution,
+                    onGraded: handleCodingGraded,
+                  }
+                : null
+            }
+            debugSession={
+              latestDebugMsg?.debug?.challenge
+                ? {
+                    challenge: latestDebugMsg.debug.challenge,
+                    grade: latestDebugMsg.debug.lastGrade ?? null,
+                    onSubmit: handleSubmitDebugPatch,
+                    onReveal: handleRevealDebugFix,
+                    onGraded: handleDebugGraded,
+                  }
+                : null
+            }
+            sqlSession={
+              latestSqlMsg?.sql?.challenge
+                ? {
+                    challenge: latestSqlMsg.sql.challenge,
+                    grade: latestSqlMsg.sql.lastGrade ?? null,
+                    onSubmit: handleSubmitSqlQuery,
+                    onReveal: handleRevealSqlQuery,
+                    onGraded: handleSqlGraded,
+                  }
+                : null
+            }
+            drawSession={{
+              state: currentDrawSheet,
+              onStateChange: (next) =>
+                setDrawSheets((prev) => ({
+                  ...prev,
+                  [teachingPracticeSessionKey]: next,
+                })),
+              reference: currentDrawReference,
+            }}
+            onAskAboutHighlight={(highlightText) => {
+              void handleSendMessage(
+                `Explain this passage from the document:\n\n> ${highlightText}`,
+                selectedModel,
+                selectedEffort
+              );
+            }}
+            onCopyArtifactSource={(source) => {
+              if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+                void navigator.clipboard.writeText(source);
+              }
+            }}
+            onSelectRoadmapNode={(roadmapId, nodeId, nodeTitle) => {
+              void handleSendMessage(
+                `Explain "${nodeTitle}" and how it connects to my learning path`,
+                selectedModel,
+                selectedEffort,
+                undefined,
+                [],
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                { roadmapId, nodeId }
+              );
+            }}
+            onRoadmapNodeAction={handleRoadmapNodeAction}
+          />
+        );
+      })()
+    : null;
+
   if (!isOpen) return null;
   return (
     <div
@@ -5927,9 +6150,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
       {activeView === "chat" ? (
         <main
+          ref={codingWorkspaceCanvasRef}
           aria-label="Chat canvas"
           style={
             openAgentEntries.length > 0 ||
+            isCodingWorkspaceActive ||
             (!isReviewPaneOpen &&
               Boolean(
                 (currentRunKey || activeConversationId) &&
@@ -5937,6 +6162,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 sideBranchesByParent[currentRunKey || activeConversationId]!.ids.length > 0
               ))
               ? ({
+                  containerType: isCodingWorkspaceActive ? "inline-size" : undefined,
+                  containerName: isCodingWorkspaceActive ? "coding-workspace" : undefined,
                   "--agent-preview-width": `${effectiveAgentPreviewWidth}px`,
                   ...(agentWorkspaceWidthCss
                     ? { "--agent-workspace-width": agentWorkspaceWidthCss }
@@ -6252,7 +6479,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </span>
                   </button>
                 )}
-              {activeWorkspacePanel?.kind !== "roadmap" && (
+              {visibleWorkspacePanel?.kind !== "roadmap" && (
                 <>
                   {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
                     <button
@@ -6473,6 +6700,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               )}
             </div>
           </header>
+          {isCodingWorkspaceActive && (
+            <div
+              className="coding-workspace-pane-controls-shell"
+              data-testid="coding-workspace-controls-shell"
+            >
+              <div data-coding-workspace-control-mode="medium">
+                <CodingWorkspacePaneControls
+                  activePane={effectiveCodingWorkspacePane === "code" ? "code" : "problem"}
+                  onSelectPane={setCodingWorkspacePane}
+                  showSara={false}
+                  onClose={handleCloseWorkspacePanel}
+                />
+              </div>
+              <div data-coding-workspace-control-mode="narrow">
+                <CodingWorkspacePaneControls
+                  activePane={effectiveCodingWorkspacePane}
+                  onSelectPane={setCodingWorkspacePane}
+                  onClose={handleCloseWorkspacePanel}
+                />
+              </div>
+            </div>
+          )}
           {!isEmptyChat && isFindOpen && (
             <InThreadFindBar
               query={findQuery}
@@ -6708,6 +6957,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <>
               <div
                 ref={previewSplitRef}
+                data-coding-workspace-active={isCodingWorkspaceActive ? "true" : "false"}
+                data-coding-workspace-pane={
+                  isCodingWorkspaceActive ? effectiveCodingWorkspacePane : undefined
+                }
                 className={`chat-preview-split relative flex min-h-0 flex-1 ${diagramPreviewFullscreen ? "overflow-visible" : "overflow-hidden"} ${diagramPreview ? "has-diagram-preview" : ""} ${
                   openAgentEntries.length > 0 ||
                   (!isReviewPaneOpen &&
@@ -6729,9 +6982,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   } as React.CSSProperties
                 }
               >
+                {isCodingWorkspaceActive && workspacePanelElement}
                 <div
                   ref={chatPreviewMainRef}
-                  className={`chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col ${activeWorkspacePanel ? "md:min-w-[360px]" : ""}`}
+                  id={isCodingWorkspaceActive ? "coding-workspace-sara" : undefined}
+                  role={isCodingWorkspaceActive ? "region" : undefined}
+                  aria-label={isCodingWorkspaceActive ? "Sara chat" : undefined}
+                  tabIndex={isCodingWorkspaceActive ? -1 : undefined}
+                  className={`chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col ${isCodingWorkspaceActive ? "coding-workspace-focus-region" : ""} ${visibleWorkspacePanel ? "md:min-w-[360px]" : ""}`}
                 >
                   {/* Scrollable Conversation Thread */}
                   {notesOpen && canUseNotes && activeConversation && (
@@ -6806,13 +7064,21 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onSubmitCodingCode={handleSubmitCodingCode}
                       onRevealCodingSolution={handleRevealCodingSolution}
                       onCodingGraded={handleCodingGraded}
+                      activeCodingWorkspaceChallengeId={
+                        visibleWorkspacePanel?.kind === "lab_dock" &&
+                        visibleWorkspacePanel.mode === "coding"
+                          ? visibleWorkspacePanel.targetId
+                          : null
+                      }
+                      codingChallengeConversationKey={codingDraftConversationId}
+                      codingChallengeDraftOwner={codingChallengeDraftOwner}
                       onSubmitDebugPatch={handleSubmitDebugPatch}
                       onRevealDebugFix={handleRevealDebugFix}
                       onDebugGraded={handleDebugGraded}
                       onSubmitSqlQuery={handleSubmitSqlQuery}
                       onRevealSqlQuery={handleRevealSqlQuery}
                       onSqlGraded={handleSqlGraded}
-                      onOpenWorkspacePanel={(panelPayload) => setActiveWorkspacePanel(panelPayload)}
+                      onOpenWorkspacePanel={handleOpenWorkspacePanel}
                       taskPlanPresentation={effectiveTaskPresentation}
                       isTaskPanelOpen={Boolean(sidePanelTasks && !sidePanelTasks.isArchived)}
                       onOpenTaskPanel={handleOpenTaskPanel}
@@ -7190,9 +7456,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           isSendDisabled={isSendDisabled}
                           onStopThinking={stopGeneration}
                           placeholder={
-                            isTemporaryChat
-                              ? "Message Temporary Chat…"
-                              : "Ask anything, / for commands, @ for context..."
+                            isCodingWorkspaceActive
+                              ? "Ask Sara about this problem…"
+                              : isTemporaryChat
+                                ? "Message Temporary Chat…"
+                                : "Ask anything, / for commands, @ for context..."
                           }
                           selectedModel={selectedModel}
                           onChangeModel={handleModelChange}
@@ -7302,94 +7570,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     }
                   />
                 )}
-                {activeWorkspacePanel &&
-                  (() => {
-                    const latestCodingMsg = [...currentMessages]
-                      .reverse()
-                      .find((m) => m.coding?.challenge);
-                    const latestDebugMsg = [...currentMessages]
-                      .reverse()
-                      .find((m) => m.debug?.challenge);
-                    const latestSqlMsg = [...currentMessages]
-                      .reverse()
-                      .find((m) => m.sql?.challenge);
-                    return (
-                      <RightWorkspacePanel
-                        payload={activeWorkspacePanel}
-                        onClose={() => setActiveWorkspacePanel(null)}
-                        codingSession={
-                          latestCodingMsg?.coding?.challenge
-                            ? {
-                                challenge: latestCodingMsg.coding.challenge,
-                                grade: latestCodingMsg.coding.lastGrade ?? null,
-                                onSubmit: handleSubmitCodingCode,
-                                onReveal: handleRevealCodingSolution,
-                                onGraded: handleCodingGraded,
-                              }
-                            : null
-                        }
-                        debugSession={
-                          latestDebugMsg?.debug?.challenge
-                            ? {
-                                challenge: latestDebugMsg.debug.challenge,
-                                grade: latestDebugMsg.debug.lastGrade ?? null,
-                                onSubmit: handleSubmitDebugPatch,
-                                onReveal: handleRevealDebugFix,
-                                onGraded: handleDebugGraded,
-                              }
-                            : null
-                        }
-                        sqlSession={
-                          latestSqlMsg?.sql?.challenge
-                            ? {
-                                challenge: latestSqlMsg.sql.challenge,
-                                grade: latestSqlMsg.sql.lastGrade ?? null,
-                                onSubmit: handleSubmitSqlQuery,
-                                onReveal: handleRevealSqlQuery,
-                                onGraded: handleSqlGraded,
-                              }
-                            : null
-                        }
-                        drawSession={{
-                          state: currentDrawSheet,
-                          onStateChange: (next) =>
-                            setDrawSheets((prev) => ({
-                              ...prev,
-                              [teachingPracticeSessionKey]: next,
-                            })),
-                          reference: currentDrawReference,
-                        }}
-                        onAskAboutHighlight={(highlightText) => {
-                          void handleSendMessage(
-                            `Explain this passage from the document:\n\n> ${highlightText}`,
-                            selectedModel,
-                            selectedEffort
-                          );
-                        }}
-                        onCopyArtifactSource={(source) => {
-                          if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-                            void navigator.clipboard.writeText(source);
-                          }
-                        }}
-                        onSelectRoadmapNode={(roadmapId, nodeId, nodeTitle) => {
-                          void handleSendMessage(
-                            `Explain "${nodeTitle}" and how it connects to my learning path`,
-                            selectedModel,
-                            selectedEffort,
-                            undefined,
-                            [],
-                            undefined,
-                            undefined,
-                            undefined,
-                            undefined,
-                            undefined,
-                            { roadmapId, nodeId }
-                          );
-                        }}
-                        onRoadmapNodeAction={handleRoadmapNodeAction}
-                      />
-                    );
-                  })()}
+                {!isCodingWorkspaceActive && workspacePanelElement}
                 {isReviewPaneOpen && (
                   <SessionReviewDrawer
                     items={conversationTurnDiffs}

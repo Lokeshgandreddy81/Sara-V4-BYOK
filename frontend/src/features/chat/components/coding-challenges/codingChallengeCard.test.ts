@@ -1,15 +1,22 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import React from "react";
+Object.assign(globalThis, { React });
 import { renderToStaticMarkup } from "react-dom/server";
 import type { CodingGradeResult, SanitizedCodingChallenge } from "@charan-interiors/contracts";
 import {
+  CODING_LANGUAGE_OPTIONS,
   CodingChallengeCard,
+  applyCodingEditorKey,
+  getCodingEditorKeyAction,
   canRevealReferenceSolution,
+  getCodingLanguageLabel,
   getCodingResultBadge,
   isCodingAnswerReady,
+  normalizeCodingLanguage,
   normalizeCodingLineEndings,
   resolveDisplayedSolution,
+  shouldBypassSandboxForLanguage,
 } from "./CodingChallengeCard";
 
 const BASE_CHALLENGE: SanitizedCodingChallenge = {
@@ -72,6 +79,47 @@ describe("CodingChallengeCard & LearnHarness UI invariants", () => {
     assert.ok(!html.includes('data-testid="coding-solution-body"'));
   });
 
+  it("keeps the default inline presentation order and header wrapper", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, { challenge: BASE_CHALLENGE })
+    );
+
+    assert.ok(html.indexOf("Two Sum") < html.indexOf("Return indices of two numbers"));
+    assert.ok(
+      html.indexOf("Return indices of two numbers") <
+        html.indexOf('data-testid="coding-editor-textarea"')
+    );
+    assert.equal(
+      html.split('class="flex flex-wrap items-center justify-between gap-2 border-b').length - 1,
+      1
+    );
+  });
+
+  it("provides all four presentation regions to a custom renderer", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: BASE_CHALLENGE,
+        renderSections: ({ problemHeader, codeHeader, problemContent, codeContent }) =>
+          React.createElement(
+            "div",
+            null,
+            React.createElement("header", { "data-region": "problem-header" }, problemHeader),
+            React.createElement("header", { "data-region": "code-header" }, codeHeader),
+            React.createElement("section", { "data-region": "problem-content" }, problemContent),
+            React.createElement("section", { "data-region": "code-content" }, codeContent)
+          ),
+      })
+    );
+
+    for (const region of ["problem-header", "code-header", "problem-content", "code-content"]) {
+      assert.ok(html.includes(`data-region="${region}"`));
+    }
+    assert.ok(html.includes("Two Sum"));
+    assert.ok(html.includes('data-testid="coding-card-language"'));
+    assert.ok(html.includes("Return indices of two numbers"));
+    assert.ok(html.includes('data-testid="coding-editor-textarea"'));
+  });
+
   it("renders test results, truncation notice, diagnostics, and unlocks model solution on pass", () => {
     const passedGrade: CodingGradeResult = {
       challengeId: "two-sum",
@@ -116,5 +164,113 @@ describe("CodingChallengeCard & LearnHarness UI invariants", () => {
     assert.ok(html.includes("Stdout truncated at 64 KiB."));
     assert.ok(html.includes("Model solution"));
     assert.ok(html.includes("/* map solution */"));
+  });
+
+  it("exposes sharp language dropdown options and bypasses JS sandbox for switched non-JS languages", () => {
+    assert.deepEqual(
+      CODING_LANGUAGE_OPTIONS.map((opt) => opt.id),
+      ["python", "cpp", "c", "java", "javascript", "html", "css"]
+    );
+    assert.equal(normalizeCodingLanguage("js"), "javascript");
+    assert.equal(normalizeCodingLanguage("c++"), "cpp");
+    assert.equal(normalizeCodingLanguage("py"), "python");
+    assert.equal(getCodingLanguageLabel("cpp"), "C++");
+    assert.equal(getCodingLanguageLabel("html"), "HTML");
+    assert.equal(getCodingLanguageLabel("css"), "CSS");
+
+    // Staying on JS/TS or the challenge's own native language uses the runner; switching a JS
+    // challenge to Python/C++/C/Java/HTML/CSS routes straight to Sara review instead of crashing.
+    assert.equal(shouldBypassSandboxForLanguage("javascript", "javascript"), false);
+    assert.equal(shouldBypassSandboxForLanguage("javascript", "typescript"), false);
+    assert.equal(shouldBypassSandboxForLanguage("python", "python"), false);
+    for (const lang of ["python", "cpp", "c", "java", "html", "css"]) {
+      assert.equal(shouldBypassSandboxForLanguage("javascript", lang), true);
+    }
+
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: { ...BASE_CHALLENGE, language: "javascript" },
+      })
+    );
+    assert.match(html, /data-testid="coding-card-language"[^>]*data-language="javascript"/);
+    assert.match(html, /rounded-\[4px\]/);
+    assert.match(html, /aria-haspopup="listbox"/);
+    assert.match(html, /JavaScript/);
+  });
+
+  it("supports caret indentation, block indent/outdent, and carried indentation on Enter", () => {
+    assert.deepEqual(applyCodingEditorKey("abc", 1, 1, "Tab"), {
+      value: "a  bc",
+      selectionStart: 3,
+      selectionEnd: 3,
+    });
+
+    const value = "if {\n  one();\n  two();\n}";
+    const selectionStart = value.indexOf("one();");
+    const selectionEnd = value.indexOf("\n}");
+    const indented = applyCodingEditorKey(value, selectionStart, selectionEnd, "Tab");
+    assert.deepEqual(indented, {
+      value: "if {\n    one();\n    two();\n}",
+      selectionStart: selectionStart + 2,
+      selectionEnd: selectionEnd + 4,
+    });
+
+    assert.deepEqual(
+      applyCodingEditorKey(
+        indented!.value,
+        indented!.selectionStart,
+        indented!.selectionEnd,
+        "Tab",
+        true
+      ),
+      {
+        value,
+        selectionStart,
+        selectionEnd,
+      }
+    );
+
+    assert.deepEqual(applyCodingEditorKey("  return 3;", 11, 11, "Enter"), {
+      value: "  return 3;\n  ",
+      selectionStart: 14,
+      selectionEnd: 14,
+    });
+    assert.equal(applyCodingEditorKey("abc", 1, 1, "ArrowLeft"), null);
+  });
+
+  it("renders an explicit hint for the editor's indentation shortcuts", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, { challenge: BASE_CHALLENGE })
+    );
+
+    assert.ok(html.includes("Tab indents, Shift+Tab outdents, Enter keeps indent"));
+    assert.ok(html.includes("Press Escape for focus navigation."));
+    assert.ok(html.includes('role="status" aria-live="polite" aria-atomic="true"'));
+    assert.ok(html.includes('data-testid="coding-editor-mode-toggle"'));
+    assert.ok(html.includes('aria-label="Switch to focus navigation mode"'));
+  });
+
+  it("keeps workspace helper copy compact while retaining the editor's accessible label", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: BASE_CHALLENGE,
+        workspacePresentation: true,
+      })
+    );
+
+    assert.ok(html.includes('aria-label="Select language: TypeScript"'));
+    assert.ok(html.includes("Code editor (TypeScript)"));
+    assert.ok(html.includes("Tab indents · Shift+Tab outdents"));
+    assert.ok(!html.includes("Sandboxed execution · 30s timeout"));
+    assert.ok(!html.includes("Model solution unlocks after passing all tests"));
+  });
+
+  it("preserves native Tab focus navigation when indentation mode is toggled off", () => {
+    assert.equal(getCodingEditorKeyAction("indentation", "Tab"), "indent");
+    assert.equal(getCodingEditorKeyAction("indentation", "Tab", true), "outdent");
+    assert.equal(getCodingEditorKeyAction("focus-navigation", "Tab"), "native");
+    assert.equal(getCodingEditorKeyAction("focus-navigation", "Tab", true), "native");
+    assert.equal(getCodingEditorKeyAction("focus-navigation", "Escape"), "toggle-mode");
+    assert.equal(getCodingEditorKeyAction("indentation", "Escape"), "toggle-mode");
   });
 });

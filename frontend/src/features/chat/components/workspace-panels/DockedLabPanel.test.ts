@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import React from "react";
+Object.assign(globalThis, { React });
 import { renderToStaticMarkup } from "react-dom/server";
 import type {
   SanitizedCodingChallenge,
@@ -89,6 +90,10 @@ describe("DockedLabPanel", () => {
     assert.match(codingHtml, /Coding IDE/);
     assert.match(codingHtml, /Two Sum Index Pair/);
     assert.match(codingHtml, /Pop out/);
+    assert.match(codingHtml, /data-testid="coding-workspace-sections"/);
+    assert.match(codingHtml, /aria-label="Problem"/);
+    assert.match(codingHtml, /aria-label="Code"/);
+    assert.equal(codingHtml.split('data-testid="coding-editor-textarea"').length - 1, 1);
 
     const debugHtml = renderToStaticMarkup(
       React.createElement(DockedLabPanel, {

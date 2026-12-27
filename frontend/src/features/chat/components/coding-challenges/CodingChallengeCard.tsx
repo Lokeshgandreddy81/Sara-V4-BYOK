@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -18,9 +19,131 @@ import {
   type CodingTestResult,
   type SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
+import type {
+  CodingChallengeDraft,
+  CodingChallengeDraftPatch,
+} from "../../state/codingChallengeDrafts";
 import { ExerciseText } from "../TextWithCodeBlocks";
 
 export { isCodingAnswerReady, normalizeCodingLineEndings };
+
+const CODING_EDITOR_INDENT = "  ";
+
+export interface CodingEditorKeyboardEdit {
+  value: string;
+  selectionStart: number;
+  selectionEnd: number;
+}
+
+type CodingEditorKeyboardMode = "indentation" | "focus-navigation";
+type CodingEditorKeyAction = "indent" | "outdent" | "newline" | "toggle-mode" | "native";
+
+/** Keep the Tab behavior choice explicit so native focus navigation remains testable. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function getCodingEditorKeyAction(
+  mode: CodingEditorKeyboardMode,
+  key: string,
+  shiftKey = false
+): CodingEditorKeyAction {
+  if (key === "Escape") return "toggle-mode";
+  if (key === "Tab") {
+    if (mode === "focus-navigation") return "native";
+    return shiftKey ? "outdent" : "indent";
+  }
+  if (key === "Enter") return "newline";
+  return "native";
+}
+
+function getSelectedLineStarts(
+  value: string,
+  selectionStart: number,
+  selectionEnd: number
+): number[] {
+  const firstLineStart = value.lastIndexOf("\n", selectionStart - 1) + 1;
+  const lastSelectedPosition = selectionEnd > selectionStart ? selectionEnd - 1 : selectionStart;
+  const lastLineStart = value.lastIndexOf("\n", lastSelectedPosition - 1) + 1;
+  const lineStarts = [firstLineStart];
+
+  let nextLineStart = value.indexOf("\n", firstLineStart) + 1;
+  while (nextLineStart > 0 && nextLineStart <= lastLineStart) {
+    lineStarts.push(nextLineStart);
+    nextLineStart = value.indexOf("\n", nextLineStart) + 1;
+  }
+
+  return lineStarts;
+}
+
+/** Apply basic textarea indentation while keeping the user's selection in the edited code. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function applyCodingEditorKey(
+  value: string,
+  selectionStart: number,
+  selectionEnd: number,
+  key: string,
+  shiftKey = false
+): CodingEditorKeyboardEdit | null {
+  if (key === "Enter") {
+    const lineStart = value.lastIndexOf("\n", selectionStart - 1) + 1;
+    const lineEnd = value.indexOf("\n", lineStart);
+    const currentLine = value.slice(lineStart, lineEnd === -1 ? value.length : lineEnd);
+    const leadingWhitespace = currentLine.match(/^[\t ]*/)?.[0] ?? "";
+    const insertion = `\n${leadingWhitespace}`;
+    return {
+      value: `${value.slice(0, selectionStart)}${insertion}${value.slice(selectionEnd)}`,
+      selectionStart: selectionStart + insertion.length,
+      selectionEnd: selectionStart + insertion.length,
+    };
+  }
+
+  if (key !== "Tab") return null;
+
+  if (!shiftKey && selectionStart === selectionEnd) {
+    return {
+      value: `${value.slice(0, selectionStart)}${CODING_EDITOR_INDENT}${value.slice(selectionEnd)}`,
+      selectionStart: selectionStart + CODING_EDITOR_INDENT.length,
+      selectionEnd: selectionStart + CODING_EDITOR_INDENT.length,
+    };
+  }
+
+  const lineStarts = getSelectedLineStarts(value, selectionStart, selectionEnd);
+  if (!shiftKey) {
+    let nextValue = value;
+    for (const lineStart of [...lineStarts].reverse()) {
+      nextValue = `${nextValue.slice(0, lineStart)}${CODING_EDITOR_INDENT}${nextValue.slice(lineStart)}`;
+    }
+    const startShift = lineStarts.filter((lineStart) => lineStart <= selectionStart).length;
+    const endShift = lineStarts.filter((lineStart) => lineStart < selectionEnd).length;
+    return {
+      value: nextValue,
+      selectionStart: selectionStart + startShift * CODING_EDITOR_INDENT.length,
+      selectionEnd: selectionEnd + endShift * CODING_EDITOR_INDENT.length,
+    };
+  }
+
+  const removals = lineStarts.flatMap((lineStart) => {
+    const line = value.slice(lineStart);
+    const indent = line.startsWith("\t") ? "\t" : (line.match(/^ {1,2}/)?.[0] ?? "");
+    return indent ? [{ lineStart, length: indent.length }] : [];
+  });
+  let nextValue = value;
+  for (const { lineStart, length } of [...removals].reverse()) {
+    nextValue = `${nextValue.slice(0, lineStart)}${nextValue.slice(lineStart + length)}`;
+  }
+
+  const adjustOffset = (offset: number) =>
+    offset -
+    removals.reduce(
+      (removed, { lineStart, length }) =>
+        removed + Math.min(length, Math.max(0, offset - lineStart)),
+      0
+    );
+
+  return {
+    value: nextValue,
+    selectionStart: adjustOffset(selectionStart),
+    selectionEnd: adjustOffset(selectionEnd),
+  };
+}
 
 /**
  * Badge label and tone matching LearnHarness `plugins/coding-questions/src/result-view.ts`.
@@ -62,15 +185,182 @@ export function resolveDisplayedSolution(
   return grade?.referenceSolution ?? challenge.referenceSolution;
 }
 
+export interface CodingLanguageOption {
+  id: string;
+  label: string;
+}
+
+export const CODING_LANGUAGE_OPTIONS: readonly CodingLanguageOption[] = [
+  { id: "python", label: "Python" },
+  { id: "cpp", label: "C++" },
+  { id: "c", label: "C" },
+  { id: "java", label: "Java" },
+  { id: "javascript", label: "JavaScript" },
+  { id: "html", label: "HTML" },
+  { id: "css", label: "CSS" },
+] as const;
+
+export function normalizeCodingLanguage(language: string): string {
+  const key = language.trim().toLowerCase();
+  if (key === "py" || key === "python" || key === "python3") return "python";
+  if (key === "cpp" || key === "c++" || key === "cc" || key === "cxx") return "cpp";
+  if (key === "c") return "c";
+  if (key === "java") return "java";
+  if (key === "js" || key === "javascript" || key === "node" || key === "mjs" || key === "cjs") {
+    return "javascript";
+  }
+  if (key === "html" || key === "htm") return "html";
+  if (key === "css") return "css";
+  if (key === "ts" || key === "typescript") return "typescript";
+  return key || "javascript";
+}
+
+export function getCodingLanguageLabel(language: string): string {
+  const normalized = normalizeCodingLanguage(language);
+  const match = CODING_LANGUAGE_OPTIONS.find((opt) => opt.id === normalized);
+  if (match) return match.label;
+  if (normalized === "typescript") return "TypeScript";
+  return language.trim() || "JavaScript";
+}
+
+export function isSandboxRunnableLanguage(language: string): boolean {
+  const normalized = normalizeCodingLanguage(language);
+  return normalized === "javascript" || normalized === "typescript";
+}
+
+export function shouldBypassSandboxForLanguage(
+  challengeLanguage: string,
+  selectedLanguage: string
+): boolean {
+  const base = normalizeCodingLanguage(challengeLanguage);
+  const selected = normalizeCodingLanguage(selectedLanguage);
+  return selected !== base && !isSandboxRunnableLanguage(selected);
+}
+
+const CodingLanguageDropdown: React.FC<{
+  value: string;
+  options: readonly CodingLanguageOption[];
+  onChange: (next: string) => void;
+  disabled?: boolean;
+}> = ({ value, options, onChange, disabled = false }) => {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [open]);
+
+  const activeLabel = getCodingLanguageLabel(value);
+
+  return (
+    <div ref={rootRef} className="relative shrink-0">
+      <button
+        type="button"
+        data-testid="coding-card-language"
+        data-language={value}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Select language: ${activeLabel}`}
+        disabled={disabled}
+        onClick={() => setOpen((prev) => !prev)}
+        className="inline-flex h-7 min-w-[108px] cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--text-muted,#808080)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-muted,#808080)] disabled:cursor-not-allowed disabled:opacity-55"
+      >
+        <span className="truncate">{activeLabel}</span>
+        <ChevronDown
+          size={12}
+          aria-hidden="true"
+          className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          data-testid="coding-card-language-menu"
+          aria-label="Select coding language"
+          className="absolute right-0 top-[calc(100%+4px)] z-[120] min-w-[136px] overflow-hidden rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--theme-picker-bg,var(--surface-base,#ffffff))] p-0.5 shadow-[0_10px_28px_rgba(0,0,0,0.22)]"
+        >
+          {options.map((option) => {
+            const isSelected = option.id === value;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="option"
+                data-testid={`coding-lang-option-${option.id}`}
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(option.id);
+                  setOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[2px] border-0 px-2.5 py-1.5 text-left text-[11.5px] transition-colors ${
+                  isSelected
+                    ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                    : "bg-transparent font-normal text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--theme-picker-row-hover,var(--surface-raised))] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <span>{option.label}</span>
+                {isSelected && (
+                  <Check
+                    size={12}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="shrink-0 text-[var(--text-strong,#161616)]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
 export interface CodingChallengeCardProps {
   challenge: SanitizedCodingChallenge;
   grade?: CodingGradeResult | null | undefined;
   isSubmitting?: boolean | undefined;
   initialOutputOpen?: boolean | undefined;
   initialSolutionOpen?: boolean | undefined;
-  onSubmitCode?: ((code: string) => void) | undefined;
+  draft?: CodingChallengeDraft | undefined;
+  onDraftChange?: ((patch: CodingChallengeDraftPatch) => void) | undefined;
+  workspacePresentation?: boolean | undefined;
+  renderSections?: CodingChallengeCardSectionsRenderer | undefined;
+  onSubmitCode?: ((code: string, language?: string) => void) | undefined;
   onRequestRevealSolution?: (() => void) | undefined;
 }
+
+export interface CodingChallengeCardSections {
+  problemHeader: React.ReactNode;
+  codeHeader: React.ReactNode;
+  problemContent: React.ReactNode;
+  codeContent: React.ReactNode;
+}
+
+export type CodingChallengeCardSectionsRenderer = (
+  sections: CodingChallengeCardSections
+) => React.ReactNode;
 
 export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   challenge,
@@ -78,14 +368,74 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   isSubmitting = false,
   initialOutputOpen = false,
   initialSolutionOpen = false,
+  draft,
+  onDraftChange,
+  workspacePresentation = false,
+  renderSections,
   onSubmitCode,
   onRequestRevealSolution,
 }) => {
-  const [code, setCode] = useState<string>(challenge.starterCode ?? "");
+  const initialLanguage = normalizeCodingLanguage(challenge.language);
+  const [localDraft, setLocalDraft] = useState<CodingChallengeDraft>(() => ({
+    code: challenge.starterCode ?? "",
+    language: initialLanguage,
+  }));
+  const code = draft?.code ?? localDraft.code;
+  const selectedLanguage = normalizeCodingLanguage(draft?.language ?? localDraft.language);
+  const updateDraft = (patch: CodingChallengeDraftPatch) => {
+    if (onDraftChange) {
+      onDraftChange(patch);
+      return;
+    }
+    setLocalDraft((previous) => ({ ...previous, ...patch }));
+  };
+  const [editorKeyboardMode, setEditorKeyboardMode] =
+    useState<CodingEditorKeyboardMode>("indentation");
+  const editorRef = useRef<HTMLTextAreaElement>(null);
+  const pendingEditorSelection = useRef<{
+    start: number;
+    end: number;
+    direction: "forward" | "backward" | "none";
+  } | null>(null);
   const [revealedHintCount, setRevealedHintCount] = useState<number>(0);
   const [outputOpen, setOutputOpen] = useState<boolean>(initialOutputOpen);
   const [solutionOpen, setSolutionOpen] = useState<boolean>(initialSolutionOpen);
   const [confirmingReveal, setConfirmingReveal] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (draft) return;
+    setLocalDraft((previous) => ({
+      ...previous,
+      language: normalizeCodingLanguage(challenge.language),
+    }));
+  }, [challenge.id, challenge.language, draft]);
+
+  useLayoutEffect(() => {
+    const selection = pendingEditorSelection.current;
+    const editor = editorRef.current;
+    if (!selection || !editor) return;
+    editor.setSelectionRange(selection.start, selection.end, selection.direction);
+    pendingEditorSelection.current = null;
+  }, [code]);
+
+  const languageOptions = useMemo<readonly CodingLanguageOption[]>(() => {
+    if (CODING_LANGUAGE_OPTIONS.some((opt) => opt.id === initialLanguage)) {
+      return CODING_LANGUAGE_OPTIONS;
+    }
+    return [
+      { id: initialLanguage, label: getCodingLanguageLabel(challenge.language) },
+      ...CODING_LANGUAGE_OPTIONS,
+    ];
+  }, [challenge.language, initialLanguage]);
+  const selectedLanguageLabel = getCodingLanguageLabel(selectedLanguage);
+  const bypassesSandbox = shouldBypassSandboxForLanguage(challenge.language, selectedLanguage);
+  const editorKeyboardModeHint = workspacePresentation
+    ? editorKeyboardMode === "indentation"
+      ? "Tab indents · Shift+Tab outdents · Enter keeps indent · Esc changes mode."
+      : "Tab moves between controls · Esc returns to indentation."
+    : editorKeyboardMode === "indentation"
+      ? "Indentation mode: Tab indents, Shift+Tab outdents, Enter keeps indent. Press Escape for focus navigation."
+      : "Focus navigation mode: Tab and Shift+Tab move between controls. Press Escape to return to indentation.";
 
   const ready = isCodingAnswerReady(code);
   const hints = challenge.hints ?? [];
@@ -104,45 +454,88 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
 
   const handleRunSubmit = () => {
     if (!ready || isSubmitting) return;
-    onSubmitCode?.(normalizeCodingLineEndings(code));
+    onSubmitCode?.(normalizeCodingLineEndings(code), selectedLanguage);
   };
 
-  return (
-    <section
-      data-testid="coding-challenge-card"
-      data-challenge-id={challenge.id}
-      className="my-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] p-4 text-[13px] text-[var(--text-strong,#161616)] shadow-sm"
-    >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-700">
-            <Code2 size={14} strokeWidth={2} aria-hidden="true" />
-          </span>
-          <h3 className="truncate text-[14px] font-semibold tracking-tight text-[var(--text-strong,#161616)]">
-            {challenge.title}
-          </h3>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span
-            data-testid="coding-card-language"
-            className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#525252)]"
-          >
-            {challenge.language}
-          </span>
-          {challenge.hiddenTestCount > 0 && (
-            <span
-              data-testid="coding-card-hidden-count"
-              className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-white px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]"
-            >
-              +{challenge.hiddenTestCount} hidden
-            </span>
-          )}
-        </div>
-      </div>
+  const handleEditorModeKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (
+      event.key !== "Escape" ||
+      event.nativeEvent.isComposing ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    setEditorKeyboardMode((mode) => (mode === "indentation" ? "focus-navigation" : "indentation"));
+  };
 
+  const handleEditorKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return;
+    const action = getCodingEditorKeyAction(editorKeyboardMode, event.key, event.shiftKey);
+    if (action === "native" || action === "toggle-mode") return;
+    const editor = event.currentTarget;
+    const edit = applyCodingEditorKey(
+      editor.value,
+      editor.selectionStart,
+      editor.selectionEnd,
+      action === "newline" ? "Enter" : "Tab",
+      action === "outdent"
+    );
+    if (!edit) return;
+
+    event.preventDefault();
+    if (edit.value === editor.value) {
+      editor.setSelectionRange(edit.selectionStart, edit.selectionEnd, editor.selectionDirection);
+      return;
+    }
+
+    pendingEditorSelection.current = {
+      start: edit.selectionStart,
+      end: edit.selectionEnd,
+      direction: editor.selectionDirection,
+    };
+    updateDraft({ code: edit.value });
+  };
+
+  const problemHeader = (
+    <div className="flex min-w-0 items-center gap-2.5">
+      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f1f1f1)] text-[var(--text-weak,#52525b)]">
+        <Code2 size={14} strokeWidth={2} aria-hidden="true" />
+      </span>
+      <h3
+        className={`truncate font-semibold tracking-tight text-[var(--text-strong,#161616)] ${
+          workspacePresentation ? "text-[17px] leading-snug" : "text-[14px]"
+        }`}
+      >
+        {challenge.title}
+      </h3>
+    </div>
+  );
+  const codeHeader = (
+    <div className="flex items-center gap-1.5">
+      <CodingLanguageDropdown
+        value={selectedLanguage}
+        options={languageOptions}
+        onChange={(language) => updateDraft({ language })}
+        disabled={isSubmitting}
+      />
+      {challenge.hiddenTestCount > 0 && (
+        <span
+          data-testid="coding-card-hidden-count"
+          title={`${challenge.hiddenTestCount} hidden test case${challenge.hiddenTestCount === 1 ? "" : "s"}`}
+          className="inline-flex h-7 items-center rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#52525b)]"
+        >
+          +{challenge.hiddenTestCount} hidden
+        </span>
+      )}
+    </div>
+  );
+  const problemContent = (
+    <>
       {/* Problem statement */}
-      <div className="mt-3 whitespace-pre-wrap leading-relaxed text-[var(--text-strong,#161616)]">
+      <div className="mt-4 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
         <ExerciseText text={challenge.prompt} />
       </div>
 
@@ -150,11 +543,11 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
       {totalHints > 0 && (
         <div
           data-testid="coding-hints-section"
-          className="mt-3 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2"
+          className="mt-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-weak,#525252)]">
-              <Lightbulb size={13} strokeWidth={2} aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium tabular-nums text-[var(--text-weak,#52525b)]">
+              <Lightbulb size={14} strokeWidth={1.9} aria-hidden="true" />
               <span>
                 Hints ({revealedHintCount}/{totalHints})
               </span>
@@ -164,14 +557,14 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                 type="button"
                 data-testid="coding-hint-next-button"
                 onClick={() => setRevealedHintCount((c) => Math.min(totalHints, c + 1))}
-                className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-neutral-100 cursor-pointer"
+                className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
               >
                 {revealedHintCount === 0 ? "Show hint" : "Next hint"}
               </button>
             )}
           </div>
           {revealedHintCount > 0 && (
-            <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
+            <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12.5px] text-[var(--text-weak,#52525b)]">
               {hints.slice(0, revealedHintCount).map((hint, idx) => (
                 <li key={idx}>
                   <ExerciseText text={hint} />
@@ -181,38 +574,97 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           )}
         </div>
       )}
-
+    </>
+  );
+  const codeContent = (
+    <>
       {/* Code Editor */}
-      <div className="mt-3">
+      <div className="mt-3" onKeyDownCapture={handleEditorModeKeyDown}>
         <label
           htmlFor={`coding-editor-${challenge.id}`}
-          className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted,#737373)]"
+          className={
+            workspacePresentation
+              ? "sr-only"
+              : "mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted,#737373)]"
+          }
         >
-          Your solution ({challenge.language})
+          {workspacePresentation
+            ? `Code editor (${selectedLanguageLabel})`
+            : `Your solution (${selectedLanguageLabel})`}
         </label>
         <textarea
+          ref={editorRef}
           id={`coding-editor-${challenge.id}`}
           data-testid="coding-editor-textarea"
+          aria-describedby={`coding-editor-hint-${challenge.id}`}
           value={code}
-          onChange={(e) => setCode(e.target.value)}
+          onChange={(e) => updateDraft({ code: e.target.value })}
+          onKeyDown={handleEditorKeyDown}
           spellCheck={false}
           rows={8}
-          placeholder={`Write your ${challenge.language} solution here...`}
-          className="w-full rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] p-3 font-mono text-[12px] leading-relaxed text-[var(--text-strong,#161616)] focus:border-neutral-400 focus:outline-none"
+          placeholder={
+            workspacePresentation ? "" : `Write your ${selectedLanguageLabel} solution here...`
+          }
+          className={`w-full resize-none rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--theme-code-bg,var(--surface-raised,#fafafa))] p-4 font-mono text-[13px] leading-[1.6] text-[var(--text-strong,#161616)] focus:border-[var(--theme-focus-ring,#3b5cf6)] focus:outline-none ${
+            workspacePresentation ? "coding-workspace-editor-textarea" : ""
+          }`}
         />
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-[var(--text-muted,#737373)]">
-            {grade ? `Attempt ${grade.attemptNumber}` : "Sandboxed execution · 30s timeout"}
-          </span>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p
+            id={`coding-editor-hint-${challenge.id}`}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-[11.5px] text-[var(--text-weak,#52525b)]"
+          >
+            {editorKeyboardModeHint}
+          </p>
+          <button
+            type="button"
+            data-testid="coding-editor-mode-toggle"
+            aria-controls={`coding-editor-${challenge.id}`}
+            aria-label={
+              editorKeyboardMode === "indentation"
+                ? "Switch to focus navigation mode"
+                : "Switch to indentation mode"
+            }
+            onClick={() =>
+              setEditorKeyboardMode((mode) =>
+                mode === "indentation" ? "focus-navigation" : "indentation"
+              )
+            }
+            className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+          >
+            {editorKeyboardMode === "indentation" ? "Use focus navigation" : "Use indentation"}
+          </button>
+        </div>
+        <div
+          className={`mt-2.5 flex items-center gap-2 ${workspacePresentation ? "justify-end" : "justify-between"}`}
+        >
+          {(!workspacePresentation || bypassesSandbox || grade) && (
+            <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
+              {bypassesSandbox
+                ? "Review only · JS runs in sandbox"
+                : grade
+                  ? `Attempt ${grade.attemptNumber}`
+                  : "Sandboxed execution · 30s timeout"}
+            </span>
+          )}
           <button
             type="button"
             data-testid="coding-submit-button"
             disabled={!ready || isSubmitting}
             onClick={handleRunSubmit}
-            className="inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+            className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Play size={12} strokeWidth={2.2} aria-hidden="true" />
-            <span>{isSubmitting ? "Running tests…" : "Run & Submit"}</span>
+            <span>
+              {isSubmitting
+                ? "Running tests…"
+                : bypassesSandbox
+                  ? "Submit for review"
+                  : "Run & Submit"}
+            </span>
           </button>
         </div>
       </div>
@@ -227,20 +679,32 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {resultBadge.tone === "pass" ? (
-                <CheckCircle2 size={15} className="text-emerald-700" aria-hidden="true" />
+                <CheckCircle2
+                  size={15}
+                  className="text-[var(--sara-emerald-text,#047857)]"
+                  aria-hidden="true"
+                />
               ) : resultBadge.tone === "fail" ? (
-                <XCircle size={15} className="text-rose-700" aria-hidden="true" />
+                <XCircle
+                  size={15}
+                  className="text-[var(--sara-rose-text,#be123c)]"
+                  aria-hidden="true"
+                />
               ) : (
-                <AlertTriangle size={15} className="text-amber-700" aria-hidden="true" />
+                <AlertTriangle
+                  size={15}
+                  className="text-[var(--sara-amber-text,#b45309)]"
+                  aria-hidden="true"
+                />
               )}
               <span
                 data-testid="coding-result-badge"
                 className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                   resultBadge.tone === "pass"
-                    ? "bg-emerald-100 text-emerald-800"
+                    ? "bg-[var(--sara-emerald-bg,#d1fae5)] text-[var(--sara-emerald-text,#065f46)]"
                     : resultBadge.tone === "fail"
-                      ? "bg-rose-100 text-rose-800"
-                      : "bg-amber-100 text-amber-800"
+                      ? "bg-[var(--sara-rose-bg,#ffe4e6)] text-[var(--sara-rose-text,#9f1239)]"
+                      : "bg-[var(--sara-amber-bg,#fef3c7)] text-[var(--sara-amber-text,#92400e)]"
                 }`}
               >
                 {resultBadge.label}
@@ -248,7 +712,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             </div>
             <span
               data-testid="coding-result-counts"
-              className="text-[12px] font-medium text-[var(--text-weak,#525252)]"
+              className="text-[12px] font-medium tabular-nums text-[var(--text-weak,#525252)]"
             >
               {grade.passedCount}/{grade.totalCount} passed
             </span>
@@ -261,24 +725,36 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                 <li
                   key={c.id}
                   data-testid={`coding-case-${c.id}`}
-                  className="flex flex-col gap-0.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-white px-2.5 py-1.5 text-[12px]"
+                  className="flex flex-col gap-0.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 text-[12px]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 font-medium">
                       {c.passed ? (
-                        <CheckCircle2 size={13} className="text-emerald-700" aria-hidden="true" />
+                        <CheckCircle2
+                          size={13}
+                          className="text-[var(--sara-emerald-text,#047857)]"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <XCircle size={13} className="text-rose-700" aria-hidden="true" />
+                        <XCircle
+                          size={13}
+                          className="text-[var(--sara-rose-text,#be123c)]"
+                          aria-hidden="true"
+                        />
                       )}
                       <span>{c.name}</span>
                     </span>
                     {c.hidden && (
-                      <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] text-neutral-500">
+                      <span className="rounded-full bg-[var(--surface-inset,#f1f1f1)] px-2 py-0.5 text-[10px] text-[var(--text-weak,#52525b)]">
                         Hidden
                       </span>
                     )}
                   </div>
-                  {c.error && <p className="pl-5 font-mono text-[11px] text-rose-700">{c.error}</p>}
+                  {c.error && (
+                    <p className="pl-5 font-mono text-[11px] text-[var(--sara-rose-text,#be123c)]">
+                      {c.error}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -290,7 +766,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
               {grade.diagnostics.map((d, idx) => (
                 <div
                   key={idx}
-                  className="rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-[11.5px] text-amber-900"
+                  className="rounded-lg border border-[var(--sara-amber-stroke,#fde68a)] bg-[var(--sara-amber-bg,#fffbeb)] px-2.5 py-1.5 text-[11.5px] text-[var(--sara-amber-text,#78350f)]"
                 >
                   <span className="font-semibold uppercase">{d.severity}</span>
                   {` (line ${d.line}, col ${d.column})`}: {d.message}
@@ -307,7 +783,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                 data-testid="coding-output-toggle"
                 aria-expanded={outputOpen}
                 onClick={() => setOutputOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
               >
                 {outputOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                 <Terminal size={12} aria-hidden="true" />
@@ -316,23 +792,29 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
               {outputOpen && (
                 <div data-testid="coding-output-body" className="mt-2 space-y-2">
                   {testResult.message && (
-                    <p className="text-[11.5px] text-amber-800">{testResult.message}</p>
+                    <p className="text-[11.5px] text-[var(--sara-amber-text,#92400e)]">
+                      {testResult.message}
+                    </p>
                   )}
                   {testResult.stdout && (
-                    <pre className="max-h-48 overflow-auto rounded-lg bg-neutral-900 p-2.5 font-mono text-[11px] text-neutral-100">
+                    <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
                       {testResult.stdout}
                     </pre>
                   )}
                   {testResult.stdoutTruncated && (
-                    <p className="text-[11px] text-amber-700">Stdout truncated at 64 KiB.</p>
+                    <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                      Stdout truncated at 64 KiB.
+                    </p>
                   )}
                   {testResult.stderr && (
-                    <pre className="max-h-48 overflow-auto rounded-lg bg-rose-950 p-2.5 font-mono text-[11px] text-rose-100">
+                    <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
                       {testResult.stderr}
                     </pre>
                   )}
                   {testResult.stderrTruncated && (
-                    <p className="text-[11px] text-amber-700">Stderr truncated at 64 KiB.</p>
+                    <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                      Stderr truncated at 64 KiB.
+                    </p>
                   )}
                 </div>
               )}
@@ -353,7 +835,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
               data-testid="coding-solution-toggle"
               aria-expanded={solutionOpen}
               onClick={() => setSolutionOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+              className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
             >
               {solutionOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
               <Eye size={13} aria-hidden="true" />
@@ -362,7 +844,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             {solutionOpen && (
               <pre
                 data-testid="coding-solution-body"
-                className="mt-2 overflow-auto rounded-xl bg-neutral-900 p-3 font-mono text-[12px] text-neutral-100"
+                className="mt-2 overflow-auto rounded-xl border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-3 font-mono text-[12px] text-[var(--text-strong,#161616)]"
               >
                 {displayedSolution}
               </pre>
@@ -370,9 +852,11 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11.5px] text-[var(--text-muted,#737373)]">
-              Model solution unlocks after passing all tests or explicit reveal.
-            </span>
+            {!workspacePresentation && (
+              <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
+                Model solution unlocks after passing all tests or explicit reveal.
+              </span>
+            )}
             {onRequestRevealSolution &&
               (confirmingReveal ? (
                 <div className="flex items-center gap-1.5">
@@ -383,7 +867,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                       setConfirmingReveal(false);
                       onRequestRevealSolution();
                     }}
-                    className="rounded-full bg-neutral-900 px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                    className="coding-challenge-compact-btn cursor-pointer rounded-full bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
                   >
                     Confirm reveal
                   </button>
@@ -391,7 +875,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                     type="button"
                     data-testid="coding-reveal-cancel"
                     onClick={() => setConfirmingReveal(false)}
-                    className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-2.5 py-0.5 text-[11px] text-[var(--text-weak,#525252)] hover:bg-neutral-100 cursor-pointer"
+                    className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#ededed)]"
                   >
                     Cancel
                   </button>
@@ -401,15 +885,39 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                   type="button"
                   data-testid="coding-reveal-request"
                   onClick={() => setConfirmingReveal(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#525252)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                  className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                 >
-                  <Eye size={11} aria-hidden="true" />
+                  <Eye size={12} aria-hidden="true" />
                   <span>Reveal model solution</span>
                 </button>
               ))}
           </div>
         )}
       </div>
+    </>
+  );
+  const sections: CodingChallengeCardSections = {
+    problemHeader,
+    codeHeader,
+    problemContent,
+    codeContent,
+  };
+
+  if (renderSections) return <>{renderSections(sections)}</>;
+
+  return (
+    <section
+      data-testid="coding-challenge-card"
+      data-challenge-id={challenge.id}
+      className="my-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] p-4 text-[13px] text-[var(--text-strong,#161616)] shadow-sm"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-3">
+        {problemHeader}
+        {codeHeader}
+      </div>
+      {problemContent}
+      {codeContent}
     </section>
   );
 };

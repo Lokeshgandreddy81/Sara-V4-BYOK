@@ -1,5 +1,14 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, ChevronDown, ChevronUp, Copy, MessageSquarePlus, WrapText } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Code2,
+  Copy,
+  Hash,
+  MessageSquarePlus,
+  WrapText,
+} from "lucide-react";
 import {
   CONNECTOR_CARD_LANGUAGE,
   classifyVisualFence,
@@ -1434,6 +1443,45 @@ const codeLanguageAliases: Record<string, string> = {
   golang: "go",
 };
 
+const codeLanguageLabels: Record<string, string> = {
+  javascript: "JavaScript",
+  js: "JavaScript",
+  jsx: "JSX",
+  typescript: "TypeScript",
+  ts: "TypeScript",
+  tsx: "TSX",
+  python: "Python",
+  py: "Python",
+  python3: "Python",
+  bash: "Bash",
+  sh: "Shell",
+  shell: "Shell",
+  zsh: "Zsh",
+  sql: "SQL",
+  json: "JSON",
+  html: "HTML",
+  markup: "HTML",
+  xml: "XML",
+  css: "CSS",
+  yaml: "YAML",
+  yml: "YAML",
+  java: "Java",
+  c: "C",
+  cpp: "C++",
+  "c++": "C++",
+  go: "Go",
+  golang: "Go",
+  rust: "Rust",
+  rs: "Rust",
+  markdown: "Markdown",
+  md: "Markdown",
+};
+
+function formatCodeLanguageLabel(language: string): string {
+  if (!language) return "Code";
+  return codeLanguageLabels[language] ?? language.charAt(0).toUpperCase() + language.slice(1);
+}
+
 /**
  * One line of code. Memoized, so a growing block renders its last line and not all of them. A line
  * given as text colors itself; constructs spanning lines get their color once the block is whole.
@@ -1523,6 +1571,7 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
 }) {
   const [copied, setCopied] = useState(false);
   const [wrapLines, setWrapLines] = useState(false);
+  const [showLineNumbers, setShowLineNumbers] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [selectedLines, setSelectedLines] = useState<{
     anchor: number;
@@ -1533,7 +1582,9 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
   // moment can move the reader away from the lines they were following.
   const [isExpanded, setIsExpanded] = useState(isStreaming);
   const requestedLanguage = language.trim().split(/\s+/, 1)[0]?.toLowerCase() ?? "";
+  const displayLanguage = formatCodeLanguageLabel(requestedLanguage);
   const prismLanguage = codeLanguageAliases[requestedLanguage] ?? requestedLanguage;
+  const showGutter = showLineNumbers || Boolean(lineReference) || Boolean(selectedLines);
   const codeLines = code.split("\n");
   if (code.endsWith("\n")) codeLines.pop();
   const lineCount = Math.max(1, codeLines.length);
@@ -1600,9 +1651,17 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
   };
 
   return (
-    <div className="assistant-code-block assistant-code-with-line-numbers">
+    <div className={`assistant-code-block${showGutter ? " assistant-code-with-line-numbers" : ""}`}>
       <div className="assistant-code-toolbar">
-        <span className="assistant-code-language">{requestedLanguage || "code"}</span>
+        <span className="assistant-code-language">
+          <Code2
+            size={14}
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="assistant-code-language-icon"
+          />
+          <span>{displayLanguage}</span>
+        </span>
         <div className="assistant-code-actions">
           {!isStreaming && selectedLines && onAnnotateCodeLines && (
             <button
@@ -1618,6 +1677,19 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
               </span>
             </button>
           )}
+          {!isStreaming && onAnnotateCodeLines && (
+            <button
+              type="button"
+              onClick={() => setShowLineNumbers((prev) => !prev)}
+              aria-pressed={showGutter}
+              aria-label={showGutter ? "Hide line numbers" : "Show line numbers to comment"}
+              title={showGutter ? "Hide line numbers" : "Line numbers"}
+              data-active={showGutter ? "true" : undefined}
+              className="assistant-code-icon-btn"
+            >
+              <Hash size={15} aria-hidden="true" strokeWidth={1.75} />
+            </button>
+          )}
           {!isStreaming && (
             <button
               type="button"
@@ -1625,10 +1697,10 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
               aria-pressed={wrapLines}
               aria-label={wrapLines ? "Disable line wrap" : "Wrap long lines"}
               title={wrapLines ? "Unwrap lines" : "Wrap lines"}
-              className={`assistant-code-copy assistant-code-wrap-toggle ${wrapLines ? "!text-[var(--text-strong,#161616)] !bg-[var(--surface-inset,#f2f2f2)] font-medium" : ""}`}
+              data-active={wrapLines ? "true" : undefined}
+              className="assistant-code-icon-btn assistant-code-wrap-toggle"
             >
-              <WrapText size={13} aria-hidden="true" strokeWidth={1.75} />
-              <span>{wrapLines ? "Wrapped" : "Wrap"}</span>
+              <WrapText size={15} aria-hidden="true" strokeWidth={1.75} />
             </button>
           )}
           {!isStreaming && (
@@ -1639,16 +1711,15 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
                 copied ? "Code copied to clipboard" : copyFailed ? "Copy code failed" : "Copy code"
               }
               title={copied ? "Copied!" : copyFailed ? "Copy failed" : "Copy code"}
-              className={`assistant-code-copy ${copied ? "!text-white !bg-neutral-900 !border-neutral-900 font-medium shadow-2xs" : ""}`}
+              data-copied={copied ? "true" : undefined}
+              data-failed={copyFailed ? "true" : undefined}
+              className="assistant-code-icon-btn"
             >
               {copied ? (
-                <Check size={14} aria-hidden="true" strokeWidth={2} className="text-white" />
+                <Check size={15} aria-hidden="true" strokeWidth={2} />
               ) : (
-                <Copy size={14} aria-hidden="true" strokeWidth={1.75} />
+                <Copy size={15} aria-hidden="true" strokeWidth={1.75} />
               )}
-              <span className={copied ? "text-white font-medium" : ""}>
-                {copied ? "Copied" : copyFailed ? "Try copy" : "Copy code"}
-              </span>
             </button>
           )}
         </div>
@@ -1656,7 +1727,11 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
       <pre
         tabIndex={0}
         className={wrapLines ? "whitespace-pre-wrap break-words" : undefined}
-        aria-label={`${requestedLanguage || "Code"} code with line numbers. Scroll horizontally to read long lines.`}
+        aria-label={
+          showGutter
+            ? `${displayLanguage} code with line numbers. Scroll horizontally to read long lines.`
+            : `${displayLanguage} code. Scroll horizontally to read long lines.`
+        }
       >
         <code>
           {renderedCodeLines.map((line, index) => {

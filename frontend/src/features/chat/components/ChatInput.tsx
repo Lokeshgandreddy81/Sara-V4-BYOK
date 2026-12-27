@@ -2908,7 +2908,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                 ? "pt-2.5"
                 : "pt-4"
-            } pb-2 text-[13px] font-[440] leading-[20px] tracking-normal text-[var(--text-strong,#161616)] text-left outline-none placeholder:font-[440] placeholder:text-[var(--text-muted,#8c8c8c)] placeholder:text-[13px] min-h-11 max-h-[180px] overflow-y-auto`}
+            } pb-2 text-[13px] font-[440] leading-[20px] tracking-normal text-[var(--text-strong,#161616)] text-left outline-none placeholder:truncate placeholder:font-[440] placeholder:text-[var(--text-muted,#8c8c8c)] placeholder:text-[13px] min-h-11 max-h-[180px] overflow-y-auto`}
           />
 
           {/* Bottom action row: Plus on left, Model selector + Stop/Send on right */}
@@ -4598,8 +4598,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     className={`flex h-8 w-8 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md transition-all duration-150 ${
                       (Boolean(visibleText.trim()) || visibleAttachments.length > 0) &&
                       !isImageCapabilityBlocked
-                        ? "bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95"
-                        : "bg-[#b4b4b4] text-white opacity-100"
+                        ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] hover:opacity-90 active:scale-95"
+                        : "bg-[var(--surface-inset,#e4e4e7)] text-[var(--text-muted,#a1a1aa)]"
                     }`}
                   >
                     {visibleIsReadingFiles ? (
