@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   Brain,
-  ChevronDown,
+  ChevronRight,
   Clock3,
   FileText,
   Globe,
@@ -37,46 +37,51 @@ function StepRow({
   icon,
   label,
   target,
+  monoTarget = false,
   details,
 }: {
   activity: LiveChatActivity;
   icon: React.ReactNode;
   label: string;
   target?: string | undefined;
+  monoTarget?: boolean | undefined;
   details?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const isActive = activity.status === "active";
   const row = (
     <>
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#808080)]">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#5c616a)]">
         {icon}
       </span>
       <span
-        className={`${target ? "shrink-0" : "min-w-0 truncate"} ${isActive ? "opencode-text-shimmer" : "text-[var(--text-weak,#5c5c5c)]"}`}
+        className={`${target ? "shrink-0" : "min-w-0 truncate"} ${isActive ? "opencode-text-shimmer" : "font-medium text-[color-mix(in_srgb,var(--text-strong,#161616)_72%,var(--surface-base,#ffffff))]"}`}
       >
         {label}
       </span>
       {target && (
-        <span title={target} className="min-w-0 truncate text-[var(--text-muted,#808080)]">
+        <span
+          title={target}
+          className={`min-w-0 truncate font-normal text-[var(--text-muted,#5c616a)] before:mr-1.5 before:opacity-55 before:content-['·'] ${monoTarget ? "font-mono text-[11.5px]" : ""}`}
+        >
           {target}
         </span>
       )}
       {(activity.durationMs ?? 0) >= MIN_SHOWN_DURATION_MS && (
-        <span className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted,#808080)]">
+        <span className="shrink-0 text-[11.5px] tabular-nums text-[color-mix(in_srgb,var(--text-muted,#5c616a)_88%,var(--surface-base,#ffffff))] before:mr-1.5 before:opacity-60 before:content-['·']">
           {(activity.durationMs! / 1000).toFixed(1)}s
         </span>
       )}
     </>
   );
-  const rowClass = "flex min-w-0 max-w-full items-center gap-2 py-0.5 text-left";
+  const rowClass = "-ml-1.5 flex min-w-0 max-w-full items-center gap-1.5 px-1.5 py-0 text-left";
 
   return (
     <div
       role="listitem"
       data-activity-kind={activity.kind}
       data-activity-status={activity.status ?? ""}
-      className="min-w-0 text-[13px] leading-5"
+      className="min-w-0 text-[12.5px] leading-5"
     >
       {details ? (
         <>
@@ -84,16 +89,17 @@ function StepRow({
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
-            className={`${rowClass} cursor-pointer rounded-[6px] border-0 bg-transparent transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]`}
+            className={`${rowClass} group cursor-pointer rounded-[6px] border-0 bg-transparent transition-colors hover:bg-[color-mix(in_srgb,var(--text-strong,#161616)_4.5%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]`}
           >
             {row}
-            <ChevronDown
+            <ChevronRight
               size={12}
+              strokeWidth={1.75}
               aria-hidden="true"
-              className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform duration-150 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+              className={`shrink-0 text-[var(--text-muted,#5c616a)] opacity-70 transition-[transform,opacity] duration-150 group-hover:opacity-100 motion-reduce:transition-none ${open ? "rotate-90" : ""}`}
             />
           </button>
-          {open && <div className="mb-1.5 ml-6 mt-1">{details}</div>}
+          {open && <div className="mb-1 ml-[22px] mt-1">{details}</div>}
         </>
       ) : (
         <div className={rowClass}>{row}</div>
@@ -115,12 +121,18 @@ function ToolRow({ activity }: { activity: LiveChatActivity }) {
       icon={<Icon size={13} strokeWidth={1.75} aria-hidden="true" />}
       label={label}
       target={target}
+      monoTarget={icon === "command"}
       details={
         command || output ? (
           <div
-            className={`max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 text-[12px] leading-5 text-[var(--text-weak,#5c5c5c)] ${command ? "font-mono" : ""}`}
+            className={`chat-thought-code max-h-44 overflow-y-auto whitespace-pre-wrap break-words rounded-[7px] px-3 py-2 text-[11.5px] leading-[1.6] cool-scrollbar ${command ? "font-mono" : ""}`}
           >
-            {command && <div className="text-[var(--text-strong,#161616)]">$ {command}</div>}
+            {command && (
+              <div className="text-[color-mix(in_srgb,var(--text-strong,#161616)_58%,var(--surface-base,#ffffff))]">
+                <span className="select-none opacity-45">$ </span>
+                {command}
+              </div>
+            )}
             {output}
           </div>
         ) : undefined
@@ -178,11 +190,18 @@ export function ActivityTimeline({
       role="list"
       aria-label="Steps"
       data-testid="chat-activity-timeline"
-      className="ml-[3px] space-y-1.5 border-l border-[var(--border-weak)] pl-3.5"
+      className="ml-0 space-y-1 border-l border-[color-mix(in_srgb,var(--text-muted,#5c616a)_26%,transparent)] pb-1 pt-0 pl-3.5"
     >
-      {shown.map((activity) => (
-        <ActivityRow key={activity.id} activity={activity} />
-      ))}
+      {shown.map((activity, index) => {
+        const previous = index > 0 ? shown[index - 1] : undefined;
+        const transitionBreak =
+          previous !== undefined && previous.kind !== activity.kind && activity.kind === "thought";
+        return (
+          <div key={activity.id} className={transitionBreak ? "pt-2" : undefined}>
+            <ActivityRow activity={activity} />
+          </div>
+        );
+      })}
     </div>
   );
 }

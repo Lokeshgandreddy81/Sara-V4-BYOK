@@ -67,7 +67,7 @@ const BenchmarksPage = lazyWithRetry(() =>
 );
 const loadChatPage = () => import("./features/chat/pages/ChatPage");
 const ChatPage = lazyWithRetry(() =>
-  loadChatPage().then(({ ChatPage }) => ({ default: ChatPage }))
+  loadChatPage().then((mod) => ({ default: mod.ChatPage ?? mod.default }))
 );
 // Opening /chat directly, or / as a returning user (who is sent on to /chat): fetch the chat
 // chunk alongside the session and profile checks instead of after them, so the boot screen

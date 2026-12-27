@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { ActivityTimeline } from "./ActivityTimeline";
 import { currentStep, finishedStep, formatSeconds } from "./answerTimeline";
 import type { LiveChatActivity } from "./thinkingProgress";
@@ -45,7 +45,7 @@ function Clock({ since }: { since: number }) {
   return (
     <span
       role="timer"
-      className="shrink-0 text-[12px] tabular-nums text-[var(--text-muted,#808080)]"
+      className="shrink-0 text-[12px] font-normal tabular-nums text-[var(--text-muted,#5c616a)] before:mr-1.5 before:opacity-60 before:content-['·']"
     >
       {formatSeconds(seconds)}
     </span>
@@ -125,20 +125,25 @@ export function WorkBlock({
         disabled={!hasBody}
         onClick={() => setChoice(!isOpen)}
         {...(hasBody ? { "aria-expanded": isOpen } : {})}
-        className="flex min-h-7 min-w-0 max-w-full items-center gap-2 rounded-[6px] border-0 bg-transparent p-0 text-left text-[13.5px] leading-5 text-[var(--text-muted,#808080)] transition-colors enabled:cursor-pointer enabled:hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
+        className="group -ml-1.5 inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-1.5 py-0.5 text-left text-[13px] font-medium leading-5 tracking-[-0.005em] text-[color-mix(in_srgb,var(--text-strong,#161616)_74%,var(--surface-base,#ffffff))] transition-colors enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text-strong,#161616)_4.5%,transparent)] enabled:hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
       >
         <span
           className={`${step.target ? "shrink-0" : "min-w-0 truncate"} ${isActive ? "opencode-text-shimmer" : ""}`}
         >
           {step.label}
         </span>
-        {step.target && <span className="min-w-0 truncate opacity-80">{step.target}</span>}
+        {step.target && (
+          <span className="min-w-0 truncate font-normal text-[var(--text-muted,#5c616a)] before:mr-1.5 before:opacity-60 before:content-['·']">
+            {step.target}
+          </span>
+        )}
         {isActive && startedAt !== undefined && <Clock since={startedAt} />}
         {hasBody && (
-          <ChevronDown
+          <ChevronRight
             size={13}
+            strokeWidth={1.75}
             aria-hidden="true"
-            className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? "" : "-rotate-90"}`}
+            className={`shrink-0 text-[var(--text-muted,#5c616a)] opacity-75 transition-[transform,opacity] duration-150 group-hover:opacity-100 motion-reduce:transition-none ${isOpen ? "rotate-90" : ""}`}
           />
         )}
       </button>
@@ -152,7 +157,7 @@ export function WorkBlock({
           <div>
             <div
               ref={box}
-              className={`pt-1.5 ${isPreview ? "chat-work-preview" : ""}`}
+              className={`mt-1.5 cool-scrollbar ${isPreview ? "chat-work-preview" : "chat-work-expanded"}`}
               data-testid="chat-work-body"
             >
               <ActivityTimeline activities={activities} />

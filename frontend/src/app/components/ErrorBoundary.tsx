@@ -1,5 +1,6 @@
 import React, { Component, type ReactNode } from "react";
 import { AlertCircle, RotateCcw } from "lucide-react";
+import { isRecoverableChunkError } from "./lazyWithRetry";
 
 interface Props {
   children: ReactNode;
@@ -27,12 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   private handleReset = () => {
-    const errorMsg = this.state.error?.message || "";
-    if (
-      errorMsg.includes("MIME type") ||
-      errorMsg.includes("Failed to fetch dynamically imported module") ||
-      errorMsg.includes("Importing a module script failed")
-    ) {
+    if (isRecoverableChunkError(this.state.error)) {
       window.location.reload();
       return;
     }

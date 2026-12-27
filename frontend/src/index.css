@@ -139,17 +139,76 @@
   min-height: 0;
   overflow: hidden;
 }
+/* Unified borderless Antigravity / Codex thinking & activity trace. */
 /* Thinking as it is written: a few lines high, the newest at the bottom, older ones fading out. */
 .chat-work-preview {
-  max-height: 9.5rem;
+  max-height: 10.5rem;
   overflow: hidden;
 }
 .chat-work-preview[data-overflowing="true"] {
   mask-image: linear-gradient(to bottom, transparent 0, #000 1.75rem);
 }
+/* Expanded finished thinking stays neatly bounded & scrollable instead of pushing the answer away. */
+.chat-work-expanded {
+  max-height: 28rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+/* Quiet Codex / Antigravity reasoning register — clean hierarchy, subtle chips, zero heavy slabs. */
+.chat-thought-text strong {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text-strong, #161616) 72%, var(--surface-base, #ffffff));
+}
+.assistant-markdown .chat-work-block .chat-thought-text :not(pre) > code,
+[data-color-scheme="dark"] .assistant-markdown .chat-work-block .chat-thought-text :not(pre) > code,
+.chat-thought-text code {
+  border: 0;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--text-strong, #161616) 3.5%, transparent);
+  padding: 0 0.24rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--text-muted, #5c616a) 90%, var(--text-strong, #161616));
+}
+.chat-thought-code {
+  background: color-mix(in srgb, var(--text-strong, #161616) 2%, transparent);
+  color: var(--text-muted, #5c616a);
+}
+.chat-json-key {
+  color: #0550ae;
+}
+.chat-json-str {
+  color: #9a3412;
+}
+.chat-json-num {
+  color: #0f766e;
+}
+.chat-json-punct {
+  color: #6e7781;
+}
+[data-color-scheme="dark"] .chat-json-key {
+  color: #9cdcfe;
+}
+[data-color-scheme="dark"] .chat-json-str {
+  color: #ce9178;
+}
+[data-color-scheme="dark"] .chat-json-num {
+  color: #b5cea8;
+}
+[data-color-scheme="dark"] .chat-json-punct {
+  color: #8b949e;
+}
+.chat-thought-text > .chat-thought-title + * {
+  margin-top: 0.25rem;
+}
 .chat-work-block + .assistant-answer-passage,
 .assistant-answer-passage + .chat-work-block {
   margin-top: 0.75rem;
+}
+.chat-work-block:has(.chat-activity-collapse[data-open="true"]) + .assistant-answer-passage {
+  margin-top: 1rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .tosara-constellation .constellation-core,
@@ -1926,18 +1985,16 @@ select:focus-visible,
 .opencode-text-shimmer {
   background: linear-gradient(
     90deg,
-    var(--text-muted, #808080) 0%,
-    var(--text-muted, #808080) 35%,
-    var(--text-strong, #171717) 50%,
-    var(--text-muted, #808080) 65%,
-    var(--text-muted, #808080) 100%
+    color-mix(in srgb, var(--text-muted, #5c616a) 85%, var(--surface-base, #ffffff)) 0%,
+    var(--text-strong, #161616) 50%,
+    color-mix(in srgb, var(--text-muted, #5c616a) 85%, var(--surface-base, #ffffff)) 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: opencode-shimmer 1.8s linear infinite;
+  animation: opencode-shimmer 2s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .opencode-text-shimmer {
