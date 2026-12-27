@@ -215,6 +215,19 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     available: Record<string, boolean> | null;
     error: string | null;
   }>({ loading: false, available: null, error: null });
+  const [googleModelsModalOpen, setGoogleModelsModalOpen] = useState(false);
+  const [googleModelsSearch, setGoogleModelsSearch] = useState("");
+  useEffect(() => {
+    if (!googleModelsModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setGoogleModelsModalOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [googleModelsModalOpen]);
   const [googleModelTests, setGoogleModelTests] = useState<
     Record<string, { loading: boolean; ok: boolean | null; message: string | null }>
   >({});
@@ -1697,108 +1710,193 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   </div>
                                 );
                               })()}
-                            {provider.id === "google" && (
-                              <div className="flex flex-col gap-2">
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <span className="text-[12px] font-medium text-neutral-700">
-                                    Model access for this key
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleCheckGoogleModelAccess()}
-                                    disabled={googleModelAccess.loading}
-                                    className="inline-flex h-8 items-center justify-center rounded-lg bg-neutral-100 px-3 text-[11.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-200 disabled:cursor-wait disabled:opacity-60"
-                                  >
-                                    {googleModelAccess.loading ? "Checking…" : "Check model access"}
-                                  </button>
-                                </div>
-                                <p className="m-0 text-[11.5px] leading-5 text-neutral-500">
-                                  Google access depends on the key’s project and region. Check to
-                                  see which catalog models Google lists for generation; quota and
-                                  billing limits can still apply.
-                                </p>
-                                {googleModelAccess.error && (
-                                  <p
-                                    role="status"
-                                    className="m-0 text-[11.5px] leading-5 text-rose-700"
-                                  >
-                                    {googleModelAccess.error}
-                                  </p>
-                                )}
-                                {googleModelAccess.available && (
-                                  <p
-                                    role="status"
-                                    className={`m-0 text-[11.5px] leading-5 ${
-                                      Object.values(googleModelAccess.available).some(Boolean)
-                                        ? "text-emerald-800"
-                                        : "text-amber-800"
-                                    }`}
-                                  >
-                                    {(() => {
-                                      const listedModels = models.filter(
-                                        (model) => googleModelAccess.available?.[model.id]
-                                      );
-                                      if (listedModels.length === 0) {
-                                        return "Google lists none of Sara’s catalog models for this key. Check the project and API setup.";
-                                      }
-                                      if (listedModels.length === 1) {
-                                        return `Google lists ${listedModels[0]?.name} for this key. Start with it in the chat model picker.`;
-                                      }
-                                      return `Google lists ${listedModels.length} of ${models.length} catalog models. Choose a “Listed for key” model in the chat model picker.`;
-                                    })()}
-                                  </p>
-                                )}
-                                {googleModelAccess.available && (
-                                  <div className="mt-1 flex flex-col gap-1.5">
-                                    {models.map((model) => {
-                                      const listed = googleModelAccess.available?.[model.id];
-                                      const result = googleModelTests[model.id];
-                                      return (
-                                        <div
-                                          key={model.id}
-                                          className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1"
-                                        >
-                                          <span className="min-w-0 truncate text-[11.5px] text-neutral-700">
-                                            {model.name}
-                                            <span
-                                              className={`ml-2 text-[10.5px] ${
-                                                listed ? "text-emerald-700" : "text-neutral-400"
-                                              }`}
-                                            >
-                                              {listed ? "Listed by Google" : "Not listed"}
-                                            </span>
+                            {provider.id === "google" &&
+                              (() => {
+                                const listedCount = googleModelAccess.available
+                                  ? models.filter(
+                                      (model) => googleModelAccess.available?.[model.id]
+                                    ).length
+                                  : 0;
+                                const q = googleModelsSearch.trim().toLowerCase();
+                                const modalModels = q
+                                  ? models.filter(
+                                      (m) =>
+                                        m.name.toLowerCase().includes(q) ||
+                                        m.id.toLowerCase().includes(q)
+                                    )
+                                  : models;
+                                return (
+                                  <div className="flex flex-col gap-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <div className="flex items-center gap-2">
+                                        <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
+                                          Models
+                                        </span>
+                                        {googleModelAccess.available && (
+                                          <span
+                                            role="status"
+                                            className="rounded-full bg-[var(--surface-inset)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-weak)]"
+                                          >
+                                            {listedCount} / {models.length}
                                           </span>
+                                        )}
+                                      </div>
+                                      <div className="flex items-center gap-1.5">
+                                        {googleModelAccess.available && (
                                           <button
                                             type="button"
-                                            onClick={() =>
-                                              void handleCheckGoogleModelAccess(model.id)
-                                            }
-                                            disabled={!listed || Boolean(result?.loading)}
-                                            className="shrink-0 rounded-md px-2 py-1 text-[10.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:text-neutral-400"
+                                            onClick={() => {
+                                              setGoogleModelsSearch("");
+                                              setGoogleModelsModalOpen(true);
+                                            }}
+                                            className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-[var(--text-strong)] px-3 text-[11.5px] font-medium text-[var(--surface-base)] transition-opacity hover:opacity-90 cursor-pointer"
                                           >
-                                            {result?.loading ? "Testing…" : "Test response"}
+                                            View models
                                           </button>
-                                          {result?.message && (
-                                            <p
-                                              role="status"
-                                              className={`m-0 basis-full text-[11px] leading-4 ${
-                                                result.ok ? "text-emerald-800" : "text-amber-800"
-                                              }`}
+                                        )}
+                                        <button
+                                          type="button"
+                                          onClick={() => void handleCheckGoogleModelAccess()}
+                                          disabled={googleModelAccess.loading}
+                                          className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-[var(--surface-inset)] px-3 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--border-weak)] disabled:cursor-wait disabled:opacity-60 cursor-pointer"
+                                        >
+                                          {googleModelAccess.loading
+                                            ? "Checking…"
+                                            : googleModelAccess.available
+                                              ? "Refresh"
+                                              : "Check access"}
+                                        </button>
+                                      </div>
+                                    </div>
+
+                                    {!googleModelAccess.available && !googleModelAccess.error && (
+                                      <p className="m-0 text-[12px] text-[var(--text-muted)]">
+                                        Check which models your key can access.
+                                      </p>
+                                    )}
+
+                                    {googleModelAccess.error && (
+                                      <p role="status" className="m-0 text-[12px] text-rose-600">
+                                        {googleModelAccess.error}
+                                      </p>
+                                    )}
+
+                                    {googleModelsModalOpen && googleModelAccess.available && (
+                                      <div
+                                        role="dialog"
+                                        aria-modal="true"
+                                        aria-label="Google Gemini models"
+                                        onClick={() => setGoogleModelsModalOpen(false)}
+                                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 px-4 backdrop-blur-[1px]"
+                                      >
+                                        <div
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="w-full max-w-[560px] overflow-hidden rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] text-[var(--text-strong)] shadow-[0_18px_54px_rgba(0,0,0,0.28)]"
+                                        >
+                                          <div className="flex items-center gap-2 border-b border-[var(--border-weak)] px-3.5 py-2.5">
+                                            <Search
+                                              size={14}
+                                              className="shrink-0 text-[var(--text-muted)]"
+                                            />
+                                            <input
+                                              type="text"
+                                              autoFocus
+                                              value={googleModelsSearch}
+                                              onChange={(e) =>
+                                                setGoogleModelsSearch(e.target.value)
+                                              }
+                                              placeholder="Filter Gemini models..."
+                                              aria-label="Filter Gemini models"
+                                              className="h-7 flex-1 border-0 bg-transparent text-[13.5px] text-[var(--text-strong)] placeholder:text-[var(--text-muted)] outline-none"
+                                            />
+                                            <span className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]">
+                                              {listedCount} / {models.length}
+                                            </span>
+                                            <button
+                                              type="button"
+                                              aria-label="Close models dialog"
+                                              onClick={() => setGoogleModelsModalOpen(false)}
+                                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
                                             >
-                                              {result.message}
-                                            </p>
-                                          )}
+                                              <X size={13} />
+                                            </button>
+                                          </div>
+
+                                          <div className="max-h-[400px] overflow-y-auto p-1.5 cool-scrollbar">
+                                            {modalModels.length === 0 ? (
+                                              <div className="px-3 py-8 text-center text-[12.5px] text-[var(--text-muted)]">
+                                                No matching models
+                                              </div>
+                                            ) : (
+                                              modalModels.map((model) => {
+                                                const listed =
+                                                  googleModelAccess.available?.[model.id];
+                                                const result = googleModelTests[model.id];
+                                                return (
+                                                  <div
+                                                    key={model.id}
+                                                    className="rounded-lg px-2.5 py-2 transition-colors hover:bg-[var(--theme-picker-row-hover)]"
+                                                  >
+                                                    <div className="flex min-w-0 items-center justify-between gap-3">
+                                                      <span
+                                                        className={`min-w-0 truncate text-[13px] ${
+                                                          listed
+                                                            ? "text-[var(--text-strong)]"
+                                                            : "text-[var(--text-muted)]"
+                                                        }`}
+                                                      >
+                                                        {model.name}
+                                                      </span>
+                                                      <div className="flex shrink-0 items-center gap-2">
+                                                        {!listed && (
+                                                          <span className="text-[11px] text-[var(--text-muted)]">
+                                                            Not listed
+                                                          </span>
+                                                        )}
+                                                        <button
+                                                          type="button"
+                                                          onClick={() =>
+                                                            void handleCheckGoogleModelAccess(
+                                                              model.id
+                                                            )
+                                                          }
+                                                          disabled={
+                                                            !listed || Boolean(result?.loading)
+                                                          }
+                                                          className="rounded-full border-0 bg-transparent px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                                                        >
+                                                          {result?.loading ? "Testing…" : "Test"}
+                                                        </button>
+                                                      </div>
+                                                    </div>
+                                                    {result?.message && (
+                                                      <p
+                                                        role="status"
+                                                        className={`m-0 mt-1 text-[11px] leading-4 ${
+                                                          result.ok
+                                                            ? "text-[var(--text-weak)]"
+                                                            : "text-rose-500"
+                                                        }`}
+                                                      >
+                                                        {result.message}
+                                                      </p>
+                                                    )}
+                                                  </div>
+                                                );
+                                              })
+                                            )}
+                                          </div>
+
+                                          <div className="flex items-center justify-between border-t border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2 text-[11px] text-[var(--text-muted)]">
+                                            <span>Esc to close</span>
+                                            <span>Tests use a small amount of quota</span>
+                                          </div>
                                         </div>
-                                      );
-                                    })}
-                                    <p className="m-0 text-[10.5px] leading-4 text-neutral-400">
-                                      A test sends a short prompt to that model and may use a small
-                                      amount of your Google quota.
-                                    </p>
+                                      </div>
+                                    )}
                                   </div>
-                                )}
-                              </div>
-                            )}
+                                );
+                              })()}
                             {/* Google lists and tests each model above, so it has no picker here. */}
                             {provider.id !== "custom" &&
                               provider.id !== "google" &&

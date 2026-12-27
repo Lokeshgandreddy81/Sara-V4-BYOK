@@ -375,13 +375,27 @@ export const VIDEO_MODELS_DATA: {
     metricLabel: "Higher is better",
     items: [
       {
+        name: "Kling 4.5\nPreview",
+        creator: "kuaishou",
+        value: 1269,
+        label: "1269",
+        color: "#22C55E",
+      },
+      {
         name: "Muse Video 2\n(720p)",
         creator: "meta",
-        value: 1260,
-        label: "1260",
+        value: 1262,
+        label: "1262",
         color: "#0084FF",
         ciLower: 1247,
         ciUpper: 1273,
+      },
+      {
+        name: "Dreamina\nSeedance 2.6",
+        creator: "bytedance",
+        value: 1238,
+        label: "1238",
+        color: "#3B82F6",
       },
       {
         name: "PixVerse V7",
@@ -481,6 +495,20 @@ export const VIDEO_MODELS_DATA: {
     accentColor: "#EAB308",
     metricLabel: "Higher is better",
     items: [
+      {
+        name: "Kling 4.5\nPreview",
+        creator: "kuaishou",
+        value: 1246,
+        label: "1246",
+        color: "#22C55E",
+      },
+      {
+        name: "Dreamina\nSeedance 2.6",
+        creator: "bytedance",
+        value: 1217,
+        label: "1217",
+        color: "#3B82F6",
+      },
       {
         name: "HappyWan",
         creator: "alibaba",

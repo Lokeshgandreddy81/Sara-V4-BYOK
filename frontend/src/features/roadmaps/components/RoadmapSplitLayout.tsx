@@ -5,7 +5,7 @@ import { pagePoint, pageRect } from "../../../app/theme/pageZoom";
 
 const DEFAULT_WIDTH = 440;
 const MIN_WIDTH = 340;
-const MAX_WIDTH = 680;
+const MAX_WIDTH = 920;
 
 function clampWidth(width: number): number {
   return Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(width)));
@@ -20,6 +20,8 @@ export interface RoadmapSplitLayoutProps {
     | "inspectorWidth"
     | "inspectorMinWidth"
     | "inspectorMaxWidth"
+    | "isExpanded"
+    | "onToggleExpand"
   > | null;
   positioning?: "fixed" | "relative";
   mainClassName?: string;
@@ -41,10 +43,16 @@ export const RoadmapSplitLayout: React.FC<RoadmapSplitLayoutProps> = ({
   const resolvedPositioning = positioning ?? (isEmbedded ? "relative" : "fixed");
   const containerRef = useRef<HTMLDivElement>(null);
   const [inspectorWidth, setInspectorWidth] = useState(DEFAULT_WIDTH);
+  const [isExpanded, setIsExpanded] = useState(false);
   const draggingRef = useRef(false);
+
+  const handleToggleExpand = useCallback(() => {
+    setIsExpanded((current) => !current);
+  }, []);
 
   const handleResizeStart = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
+    setIsExpanded(false);
     draggingRef.current = true;
   }, []);
 
@@ -78,6 +86,7 @@ export const RoadmapSplitLayout: React.FC<RoadmapSplitLayoutProps> = ({
     <div
       ref={containerRef}
       style={{ "--roadmap-inspector-width": `${inspectorWidth}px` } as React.CSSProperties}
+      data-inspector-expanded={isExpanded ? "true" : undefined}
       className={`roadmap-preview-split ${rootPositionClass} flex overflow-hidden bg-[var(--surface-base)] font-sans text-[var(--text-strong)] animate-in fade-in duration-150 ${
         inspector ? "has-roadmap-inspector" : ""
       } ${className}`}
@@ -95,6 +104,8 @@ export const RoadmapSplitLayout: React.FC<RoadmapSplitLayoutProps> = ({
           inspectorWidth={inspectorWidth}
           inspectorMinWidth={MIN_WIDTH}
           inspectorMaxWidth={MAX_WIDTH}
+          isExpanded={isExpanded}
+          onToggleExpand={handleToggleExpand}
         />
       )}
     </div>

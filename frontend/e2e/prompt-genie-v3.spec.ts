@@ -255,9 +255,7 @@ test.describe("Prompt Genie V3 upgrades (T15–T19)", () => {
 
     await composer.fill("Write a brief summary with exhaustive detail about our caching layer");
 
-    // Pre-flight lint indicator appears locally without calling the upgrade endpoint
-    const lintDot = page.getByTestId("prompt-genie-lint-dot");
-    await expect(lintDot).toBeVisible();
+    // Pre-flight lint runs locally without calling the upgrade endpoint
     expect(upgradeCalls).toBe(0);
 
     // Open Prompt Genie popover to inspect pre-flight lint panel and apply quick-fix
@@ -544,7 +542,6 @@ test.describe("Prompt Genie V3 upgrades (T15–T19)", () => {
       "Give a brief summary with exhaustive detail for [[lock]]const TOKEN_LIMIT = 4096;[[/lock]]"
     );
 
-    await expect(page.getByTestId("prompt-genie-lint-dot")).toBeVisible();
     await page.getByTestId("chat-prompt-genie-menu-trigger").click();
     await expect(page.getByTestId("prompt-genie-lint-panel")).toBeVisible();
     await expect(page.getByTestId("prompt-genie-locked-badge")).toBeVisible();

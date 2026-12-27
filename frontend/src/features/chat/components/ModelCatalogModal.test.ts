@@ -15,7 +15,7 @@ test("buildModelCatalogSections distinguishes Free-key-required from ready and i
   });
 
   assert.equal(withoutOpenRouter[0]?.id, "free");
-  assert.equal(withoutOpenRouter[0]?.label, "OpenRouter Free ($0/M)");
+  assert.equal(withoutOpenRouter[0]?.label, "OpenRouter Free");
   assert.equal(withoutOpenRouter[0]?.connected, false);
 
   const connectedWithoutOpenRouter = buildModelCatalogSections({
@@ -138,9 +138,9 @@ test("ModelCatalogModal renders OpenCode-style grouped catalog with Google listi
   );
 
   assert.match(markup, /Search models or providers…/);
-  assert.match(markup, /Catalog checked/);
+  assert.doesNotMatch(markup, /Catalog checked/);
   assert.match(markup, /Listed/);
-  assert.match(markup, /Not listed for this Google key/);
+  assert.match(markup, /Not listed/);
   assert.match(markup, /Key required/);
 });
 
@@ -211,7 +211,7 @@ test("ModelCatalogModal shows the custom entry and a Connect key CTA only when w
     createElement(ModelCatalogModal, { ...baseProps, onConnectProvider: () => {} })
   );
   assert.match(withCta, /deepseek\/house-tuned-r9/);
-  assert.match(withCta, /Your custom model/);
+  assert.match(withCta, /Custom/);
   assert.match(withCta, /Connect key/);
 
   const withoutCta = renderToStaticMarkup(createElement(ModelCatalogModal, baseProps));

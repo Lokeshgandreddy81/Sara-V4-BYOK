@@ -38,8 +38,10 @@ import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
   CURATED_MODEL_IDS,
   getModelMeta,
+  isProviderRetired,
   modelSupportsInput,
   PROVIDER_CATALOG,
+  PROVIDER_IDS,
   type PromptGenieClarificationChip,
   type PromptGenieMissFeedback,
   type PromptGeniePreferences,
@@ -373,8 +375,6 @@ function renderSwarmModeIcon(mode: SwarmMode, size = 13, className = "shrink-0")
 
 /** Effort levels are reviewed per curated model; models.dev snapshot models use provider defaults. */
 const CURATED_MODELS = new Set<string>(CURATED_MODEL_IDS);
-/** Snapshot models shown per connected provider in the quick picker; the catalog lists the rest. */
-const QUICK_PICK_SNAPSHOT_LIMIT = 4;
 const MODEL_MENU_WIDTH = 320;
 
 function getEffortOptions(provider: string, modelId: AiModelId): EffortOption[] {
@@ -539,22 +539,15 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     () => availableModels.filter((model) => getModelMeta(model.id).isFree),
     [availableModels]
   );
-  // Large providers (OpenRouter lists hundreds of models) keep the quick picker short: curated
-  // models, the current selection, and a few snapshot models; "More models" opens the rest.
-  const connectedProviderModels = useMemo(() => {
-    const snapshotShown = new Map<ProviderId, number>();
-    return availableModels.filter((model) => {
-      const metadata = getModelMeta(model.id);
-      if (metadata.isFree || model.id === "custom-model" || !hasKey(metadata.provider)) {
-        return false;
-      }
-      if (CURATED_MODELS.has(model.id) || model.id === selectedModel) return true;
-      const shown = snapshotShown.get(metadata.provider) ?? 0;
-      if (shown >= QUICK_PICK_SNAPSHOT_LIMIT) return false;
-      snapshotShown.set(metadata.provider, shown + 1);
-      return true;
-    });
-  }, [availableModels, hasKey, selectedModel]);
+  // Show all models available for connected providers (matching the Providers page and full catalog).
+  const connectedProviderModels = useMemo(
+    () =>
+      availableModels.filter((model) => {
+        const metadata = getModelMeta(model.id);
+        return !metadata.isFree && model.id !== "custom-model" && hasKey(metadata.provider);
+      }),
+    [availableModels, hasKey]
+  );
   const hasGoogleKey = hasKey("google");
 
   // Discovery runs on the signed-in account's vault keys.
@@ -584,9 +577,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   }, [isModelDropdownOpen, isModelCatalogOpen, userId, hasGoogleKey, verifyAndFetchModels]);
   useEffect(() => {
     if (!isModelDropdownOpen && !isModelCatalogOpen) return;
-    const otherProviders = (
-      ["anthropic", "openai", "deepseek", "kimi", "qwen", "xai", "custom"] as const
-    ).filter((provider) => hasKey(provider) && !(provider in discoveredModelsByProvider));
+    const otherProviders = PROVIDER_IDS.filter(
+      (provider) =>
+        provider !== "google" &&
+        !isProviderRetired(provider) &&
+        PROVIDER_CATALOG[provider]?.modelListKind !== "agent" &&
+        hasKey(provider) &&
+        !(provider in discoveredModelsByProvider)
+    );
     if (otherProviders.length === 0) return;
     for (const provider of otherProviders) {
       void verifyAndFetchModels(provider).catch(() => undefined);
@@ -2225,10 +2223,23 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     () => [
       ...new Set([
         ...connectedProviderModels.map((model) => getModelMeta(model.id).provider),
+        ...PROVIDER_IDS.filter(
+          (provider) =>
+            !isProviderRetired(provider) &&
+            PROVIDER_CATALOG[provider]?.modelListKind !== "agent" &&
+            hasKey(provider) &&
+            (discoveredModelsByProvider[provider]?.length ?? 0) > 0
+        ),
         ...(configuredCustomModelId ? [customModelProvider] : []),
       ]),
     ],
-    [configuredCustomModelId, connectedProviderModels, customModelProvider]
+    [
+      configuredCustomModelId,
+      connectedProviderModels,
+      customModelProvider,
+      discoveredModelsByProvider,
+      hasKey,
+    ]
   );
 
   const showEffortSubmenu = (trigger: HTMLElement) => {
@@ -3406,8 +3417,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       const headerBottom = header ? pageRect(header).bottom : 0;
                       const spaceAbove = Math.max(0, composerRect.top - headerBottom - 16);
                       const spaceBelow = Math.max(0, page.height - composerRect.bottom - 16);
-                      const estimatedHeight = supportsEffort ? 430 : 370;
-                      const isUp = spaceAbove >= estimatedHeight || spaceAbove >= spaceBelow;
+                      // Prefer opening below the composer like Claude; flip up only when docked near the bottom edge.
+                      const isUp = spaceBelow < 220 && spaceAbove > spaceBelow;
                       setModelMenuDirection(isUp ? "up" : "down");
                       const availableHeight = isPhone
                         ? Math.max(200, page.height - 112)
@@ -3633,15 +3644,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                       : "order-last mt-2 border-t border-neutral-100 pt-1"
                                   }
                                 >
-                                  <div className="flex items-center justify-between gap-2 px-2.5 pt-2 pb-2.5">
-                                    <span className="text-[13px] font-bold tracking-wide text-neutral-950">
-                                      Free
+                                  <div className="px-2.5 pt-1.5 pb-1">
+                                    <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                                      OpenRouter Free
                                     </span>
-                                    {!hasAccessToFreeModels && (
-                                      <span className="text-[10.5px] font-medium text-neutral-400">
-                                        OpenRouter key required
-                                      </span>
-                                    )}
                                   </div>
                                   <div className="space-y-1">
                                     {freeModels.map((model) => {
@@ -3704,28 +3710,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                         aria-label={`${PROVIDER_CATALOG[providerId].name} models`}
                                       >
                                         <div className="px-2.5 pt-1.5 pb-1">
-                                          <div className="flex items-center justify-between gap-2">
-                                            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                                              {PROVIDER_CATALOG[providerId].name}
-                                            </span>
-                                            {providerId === "google" && hasGoogleKey && (
-                                              <span className="text-[10px] font-medium text-neutral-500">
-                                                {isCheckingGoogleModels
-                                                  ? "Checking model listing…"
-                                                  : googleModelAvailability
-                                                    ? "Catalog checked"
-                                                    : "Check model listing in Providers"}
-                                              </span>
-                                            )}
-                                          </div>
+                                          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                                            {PROVIDER_CATALOG[providerId].name}
+                                          </span>
                                         </div>
-                                        {providerId === "google" && hasGoogleKey && (
-                                          <p className="px-2.5 pb-1.5 text-[11px] leading-4 text-neutral-500">
-                                            {googleModelAvailability
-                                              ? "Google lists different models for each key. This check confirms catalog listing, not quota or a successful response."
-                                              : "Google model listings vary by key. Check Providers to see which models Google lists for this key."}
-                                          </p>
-                                        )}
                                         <div className="space-y-1">
                                           {connectedProviderModels
                                             .filter(
@@ -3746,7 +3734,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                   disabled={googleModelNotListed}
                                                   aria-label={
                                                     googleModelNotListed
-                                                      ? `${model.name}, not listed for this Google key`
+                                                      ? `${model.name}, not listed`
                                                       : model.name
                                                   }
                                                   className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
@@ -3763,9 +3751,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
                                                       {model.name}
                                                     </span>
-                                                    <span className="mt-0.5 block truncate text-[10px] font-normal text-neutral-500">
+                                                    <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
                                                       {googleModelNotListed
-                                                        ? "Not listed for this Google key"
+                                                        ? "Not listed"
                                                         : describeModelCapabilities(
                                                             getModelMeta(model.id)
                                                           )}
@@ -3802,8 +3790,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                   <span className="block truncate font-mono text-[12.5px] font-semibold leading-snug text-neutral-950">
                                                     {configuredCustomModelId}
                                                   </span>
-                                                  <span className="mt-0.5 block truncate text-[10px] font-normal text-neutral-500">
-                                                    Your custom model
+                                                  <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                    Custom
                                                   </span>
                                                 </span>
                                                 {selectedModel === "custom-model" && (
@@ -3814,6 +3802,121 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                 )}
                                               </button>
                                             )}
+                                          {PROVIDER_CATALOG[providerId]?.modelListKind !==
+                                            "agent" &&
+                                            (() => {
+                                              const catalogUpstreamIds = new Set(
+                                                connectedProviderModels
+                                                  .filter(
+                                                    (m) =>
+                                                      getModelMeta(m.id).provider === providerId
+                                                  )
+                                                  .map((m) => getModelMeta(m.id).upstreamModelId)
+                                              );
+                                              if (
+                                                providerId === customModelProvider &&
+                                                configuredCustomModelId
+                                              ) {
+                                                catalogUpstreamIds.add(configuredCustomModelId);
+                                              }
+                                              return (discoveredModelsByProvider[providerId] ?? [])
+                                                .filter((item) => !catalogUpstreamIds.has(item.id))
+                                                .map((item) => {
+                                                  const isLiveSelected =
+                                                    selectedModel === "custom-model" &&
+                                                    customModelProvider === providerId &&
+                                                    customModelId === item.id;
+                                                  return (
+                                                    <button
+                                                      key={`live:${providerId}:${item.id}`}
+                                                      type="button"
+                                                      onClick={() => {
+                                                        setCustomProvider(providerId);
+                                                        setCustomModel(item.id);
+                                                        handleModelSelection("custom-model");
+                                                      }}
+                                                      className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                                        isLiveSelected
+                                                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                                          : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                                      }`}
+                                                    >
+                                                      <span className="min-w-0">
+                                                        <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                          {item.name}
+                                                        </span>
+                                                        <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">
+                                                          {item.id}
+                                                        </span>
+                                                      </span>
+                                                      {isLiveSelected && (
+                                                        <Check
+                                                          size={14}
+                                                          className="shrink-0 text-neutral-900"
+                                                        />
+                                                      )}
+                                                    </button>
+                                                  );
+                                                });
+                                            })()}
+                                          {PROVIDER_CATALOG[providerId]?.modelListKind !==
+                                            "agent" &&
+                                            (() => {
+                                              const catalogUpstreamIds = new Set(
+                                                connectedProviderModels
+                                                  .filter(
+                                                    (m) => getModelMeta(m.id).provider === providerId
+                                                  )
+                                                  .map((m) => getModelMeta(m.id).upstreamModelId)
+                                              );
+                                              if (
+                                                providerId === customModelProvider &&
+                                                configuredCustomModelId
+                                              ) {
+                                                catalogUpstreamIds.add(configuredCustomModelId);
+                                              }
+                                              return (
+                                                discoveredModelsByProvider[providerId] ?? []
+                                              )
+                                                .filter((item) => !catalogUpstreamIds.has(item.id))
+                                                .map((item) => {
+                                                  const isLiveSelected =
+                                                    selectedModel === "custom-model" &&
+                                                    customModelProvider === providerId &&
+                                                    customModelId === item.id;
+                                                  return (
+                                                    <button
+                                                      key={`live:${providerId}:${item.id}`}
+                                                      type="button"
+                                                      onClick={() => {
+                                                        setCustomProvider(providerId);
+                                                        setCustomModel(item.id);
+                                                        handleModelSelection("custom-model");
+                                                      }}
+                                                      className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                                        isLiveSelected
+                                                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                                          : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                                      }`}
+                                                    >
+                                                      <span className="min-w-0">
+                                                        <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                          {item.name}
+                                                        </span>
+                                                        <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">
+                                                          {item.id}
+                                                        </span>
+                                                      </span>
+                                                      {isLiveSelected && (
+                                                        <Check
+                                                          size={14}
+                                                          className="shrink-0 text-neutral-900"
+                                                        />
+                                                      )}
+                                                    </button>
+                                                  );
+                                                });
+                                            })()}
                                         </div>
                                       </section>
                                     ))}
@@ -4533,13 +4636,13 @@ function ModelDetailsCard({
         {metadata.supportsReasoning !== undefined && (
           <>
             <dt>Reasoning</dt>
-            <dd>{metadata.supportsReasoning ? "Supported" : "Not supported"}</dd>
+            <dd>{metadata.supportsReasoning ? "Yes" : "No"}</dd>
           </>
         )}
         {metadata.supportsTools !== undefined && (
           <>
             <dt>Tools</dt>
-            <dd>{metadata.supportsTools ? "Supported" : "Not supported"}</dd>
+            <dd>{metadata.supportsTools ? "Yes" : "No"}</dd>
           </>
         )}
         {metadata.contextWindowTokens && (
@@ -4554,7 +4657,7 @@ function ModelDetailsCard({
           <>
             <dt>Max output</dt>
             <dd className="tabular-nums font-mono">
-              {metadata.maxOutputTokens.toLocaleString()} tokens
+              {metadata.maxOutputTokens.toLocaleString()}
             </dd>
           </>
         )}

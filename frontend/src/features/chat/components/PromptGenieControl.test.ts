@@ -189,7 +189,6 @@ test("PromptGenieControl V3 renders pre-flight lint dot, quick-fix chips, and hi
       })
     )
   );
-  assert.match(activeHtml, /data-testid="prompt-genie-lint-dot"/);
   assert.match(activeHtml, /data-testid="prompt-genie-lint-panel"/);
   assert.match(activeHtml, /data-testid="prompt-genie-lint-fix-resolve-length-conflict"/);
   assert.match(activeHtml, /data-testid="prompt-genie-lint-dismiss"/);
@@ -206,6 +205,5 @@ test("PromptGenieControl V3 renders pre-flight lint dot, quick-fix chips, and hi
       })
     )
   );
-  assert.doesNotMatch(dismissedHtml, /data-testid="prompt-genie-lint-dot"/);
   assert.doesNotMatch(dismissedHtml, /data-testid="prompt-genie-lint-panel"/);
 });

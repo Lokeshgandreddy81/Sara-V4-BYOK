@@ -652,14 +652,18 @@ test("IMAGE_MODELS_DATA & VIDEO_MODELS_DATA include Dec 18, 2026 AA v2.1 leaders
   for (let i = 0; i < t2v.length - 1; i += 1) {
     assert.ok(t2v[i]!.value >= t2v[i + 1]!.value, "textToVideo should sort descending");
   }
-  assert.equal(t2v[0]?.value, 1260);
-  assert.ok(t2v.some((m) => m.name.includes("Muse Video 2") && m.value === 1260));
+  assert.equal(t2v[0]?.value, 1269);
+  assert.ok(t2v.some((m) => m.name.includes("Kling 4.5") && m.value === 1269));
+  assert.ok(t2v.some((m) => m.name.includes("Muse Video 2") && m.value === 1262));
+  assert.ok(t2v.some((m) => m.name.includes("Seedance 2.6") && m.value === 1238));
   assert.ok(t2v.some((m) => m.name === "PixVerse V7" && m.value === 1209));
 
   const i2v = VIDEO_MODELS_DATA.imageToVideo.items;
   for (let i = 0; i < i2v.length - 1; i += 1) {
     assert.ok(i2v[i]!.value >= i2v[i + 1]!.value, "imageToVideo should sort descending");
   }
+  assert.ok(i2v.some((m) => m.name.includes("Kling 4.5") && m.value === 1246));
+  assert.ok(i2v.some((m) => m.name.includes("Seedance 2.6") && m.value === 1217));
   assert.ok(i2v.some((m) => m.name === "PixVerse V7" && m.value === 1186));
   assert.ok(i2v.some((m) => m.name.includes("Muse Video 2") && m.value === 1185));
   assert.ok(i2v.some((m) => m.name === "Bach 1.0 Pro" && m.value === 1151));
@@ -695,9 +699,14 @@ test("BENCHMARK_MODELS includes December 2026 Artificial Analysis releases with 
 
   const gpt63 = byId.get("gpt-6-3-astra-max");
   assert.ok(gpt63, "GPT-6.3 Astra (Max) must exist");
-  assert.equal(gpt63.quality.intelligenceIndex, 64);
+  assert.equal(gpt63.quality.intelligenceIndex, 61);
   assert.equal(gpt63.releaseDate, "2026-12-11");
   assert.ok(CREATOR_METADATA[gpt63.creator]);
+
+  const ling33 = byId.get("ling-3-3-flash");
+  assert.ok(ling33, "Ling 3.3 Flash must exist");
+  assert.equal(ling33.quality.intelligenceIndex, 41);
+  assert.ok(CREATOR_METADATA[ling33.creator]);
 
   const minimaxM4 = byId.get("minimax-m4-max");
   assert.ok(minimaxM4, "MiniMax-M4 (Max) must exist");

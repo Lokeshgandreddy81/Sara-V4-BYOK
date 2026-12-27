@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowUp, RotateCcw, Square } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowUp, Check, ChevronDown, Sparkles, Square, Trash2 } from "lucide-react";
 import { getChatModels } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
@@ -16,13 +16,43 @@ export interface TopicChatMessage {
   error?: string;
 }
 
+export interface TopicChatModelOption {
+  id: string;
+  name: string;
+  badge?: string;
+}
+
+const QUICK_PROMPTS: ReadonlyArray<{ label: string; prompt: (topic: string) => string }> = [
+  {
+    label: "Explain simply",
+    prompt: (topic) => `Explain "${topic}" simply with a clear mental model and key takeaways.`,
+  },
+  {
+    label: "Real example",
+    prompt: (topic) => `Show a practical real-world example of "${topic}" with annotated steps.`,
+  },
+  {
+    label: "Quiz me",
+    prompt: (topic) => `Give me 3 concise quiz questions to test my understanding of "${topic}".`,
+  },
+  {
+    label: "Interview Qs",
+    prompt: (topic) =>
+      `What are the most common interview questions about "${topic}" and how should I answer them?`,
+  },
+];
+
 interface RoadmapTopicChatComposerProps {
   topicTitle: string;
   value: string;
   onChange: (value: string) => void;
-  onSubmit: () => void;
+  onSubmit: (overridePrompt?: string) => void;
   onStop?: () => void;
   isStreaming?: boolean;
+  showQuickPrompts?: boolean;
+  models?: readonly TopicChatModelOption[];
+  selectedModelId?: string;
+  onSelectModel?: (modelId: string) => void;
 }
 
 export const RoadmapTopicChatComposer: React.FC<RoadmapTopicChatComposerProps> = ({
@@ -32,50 +62,179 @@ export const RoadmapTopicChatComposer: React.FC<RoadmapTopicChatComposerProps> =
   onSubmit,
   onStop,
   isStreaming = false,
+  showQuickPrompts = false,
+  models = [],
+  selectedModelId,
+  onSelectModel,
 }) => {
   const canSend = value.trim().length > 0 && !isStreaming;
+  const [modelMenuOpen, setModelMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!modelMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setModelMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setModelMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [modelMenuOpen]);
+
+  const activeModel = models.find((m) => m.id === selectedModelId) ?? models[0];
+
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (canSend) onSubmit();
-      }}
-      className="flex items-end gap-2 rounded-[14px] border border-[var(--border-weak)] bg-[var(--surface-raised,#fafafa)] px-3 py-2 transition-colors focus-within:border-[var(--text-muted,#808080)]"
-    >
-      <textarea
-        rows={1}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey) {
-            e.preventDefault();
-            if (canSend) onSubmit();
-          }
-        }}
-        placeholder={`Ask about "${topicTitle}"…`}
-        aria-label={`Ask about ${topicTitle}`}
-        className="max-h-28 min-h-[24px] flex-1 resize-none bg-transparent py-0.5 text-[13px] leading-5 text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] focus:outline-none"
-      />
-      {isStreaming && onStop ? (
-        <button
-          type="button"
-          onClick={onStop}
-          aria-label="Stop generating"
-          className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-85"
-        >
-          <Square size={11} fill="currentColor" aria-hidden="true" />
-        </button>
-      ) : (
-        <button
-          type="submit"
-          disabled={!canSend}
-          aria-label="Send message"
-          className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          <ArrowUp size={14} strokeWidth={2.25} aria-hidden="true" />
-        </button>
+    <div className="space-y-2">
+      {/* Roadmap.sh-style contextual quick-prompt chips */}
+      {showQuickPrompts && (
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Suggested questions">
+          {QUICK_PROMPTS.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              disabled={isStreaming}
+              onClick={() => onSubmit(item.prompt(topicTitle))}
+              className="inline-flex h-7 cursor-pointer items-center rounded-full border border-[var(--border-weak)] bg-[var(--surface-raised)] px-2.5 text-[11px] font-medium text-[var(--text-weak)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text-strong)] disabled:opacity-40"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       )}
-    </form>
+
+      {/* Full Chat-style Composer with integrated Model Picker */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (canSend) onSubmit();
+        }}
+        className="rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-raised)] px-3 pt-2.5 pb-2 transition-colors focus-within:border-[var(--text-muted)]"
+      >
+        <textarea
+          rows={1}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              if (canSend) onSubmit();
+            }
+          }}
+          placeholder={`Ask about "${topicTitle}"…`}
+          aria-label={`Ask about ${topicTitle}`}
+          className="max-h-32 min-h-[24px] w-full resize-none border-0 bg-transparent p-0 text-[13px] leading-5 text-[var(--text-strong)] placeholder:text-[var(--text-muted)] focus:outline-none"
+        />
+
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            {models.length > 0 && activeModel && onSelectModel && (
+              <div ref={menuRef} className="relative">
+                <button
+                  type="button"
+                  data-testid="roadmap-chat-model-picker"
+                  aria-haspopup="listbox"
+                  aria-expanded={modelMenuOpen}
+                  onClick={() => setModelMenuOpen((prev) => !prev)}
+                  className="inline-flex h-6 max-w-[190px] cursor-pointer items-center gap-1 rounded-full border-0 bg-[var(--surface-inset)] px-2 text-[11px] font-medium text-[var(--text-weak)] transition-colors hover:text-[var(--text-strong)]"
+                >
+                  <span className="truncate">{activeModel.name}</span>
+                  <ChevronDown
+                    size={11}
+                    className={`shrink-0 text-[var(--text-muted)] transition-transform ${
+                      modelMenuOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {modelMenuOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Choose model"
+                    className="absolute bottom-[calc(100%+6px)] left-0 z-[90] max-h-60 w-60 overflow-y-auto rounded-xl border border-[var(--border-weak)] bg-[var(--surface-base)] p-1 shadow-[0_12px_36px_rgba(0,0,0,0.22)] cool-scrollbar"
+                  >
+                    {models.map((m) => {
+                      const isSelected = m.id === activeModel.id;
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => {
+                            onSelectModel(m.id);
+                            setModelMenuOpen(false);
+                          }}
+                          className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-0 px-2.5 py-1.5 text-left text-[12px] transition-colors ${
+                            isSelected
+                              ? "bg-[var(--surface-inset)] font-medium text-[var(--text-strong)]"
+                              : "bg-transparent font-normal text-[var(--text-weak)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)]"
+                          }`}
+                        >
+                          <span className="truncate">{m.name}</span>
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {m.badge && (
+                              <span className="text-[10px] text-[var(--text-muted)]">
+                                {m.badge}
+                              </span>
+                            )}
+                            {isSelected && (
+                              <Check
+                                size={12}
+                                strokeWidth={2}
+                                className="text-[var(--text-strong)]"
+                              />
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <span
+              title="Roadmap topic, summary, and resources are attached to this chat"
+              className="hidden items-center gap-1 rounded-full px-1.5 py-0.5 text-[10.5px] text-[var(--text-muted)] sm:inline-flex"
+            >
+              <Sparkles size={10} aria-hidden="true" />
+              <span className="truncate max-w-[90px]">Topic context</span>
+            </span>
+          </div>
+
+          {isStreaming && onStop ? (
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label="Stop generating"
+              className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--text-strong)] text-[var(--surface-base)] transition-opacity hover:opacity-85"
+            >
+              <Square size={10} fill="currentColor" aria-hidden="true" />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={!canSend}
+              aria-label="Send message"
+              className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--text-strong)] text-[var(--surface-base)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <ArrowUp size={14} strokeWidth={2.25} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </form>
+    </div>
   );
 };
 
@@ -85,6 +244,7 @@ interface RoadmapTopicChatThreadProps {
   isStreaming: boolean;
   startedAt?: number | undefined;
   onReset: () => void;
+  onBackToGuide?: () => void;
 }
 
 export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
@@ -93,6 +253,7 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
   isStreaming,
   startedAt,
   onReset,
+  onBackToGuide,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -102,51 +263,67 @@ export const RoadmapTopicChatThread: React.FC<RoadmapTopicChatThreadProps> = ({
   }, [messages]);
 
   return (
-    <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-6">
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-weak)] pb-2.5">
-        <span className="truncate text-[11.5px] font-medium text-[var(--text-muted,#808080)]">
-          Topic chat · {topicTitle}
-        </span>
-        {!isStreaming && messages.length > 0 && (
-          <button
-            type="button"
-            onClick={onReset}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)]"
-          >
-            <RotateCcw size={11} aria-hidden="true" />
-            <span>New</span>
-          </button>
+    <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-4 sm:px-6 cool-scrollbar">
+      <div className="mx-auto w-full max-w-3xl space-y-4">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-weak)] pb-2.5">
+          <div className="flex min-w-0 items-center gap-2">
+            {onBackToGuide && (
+              <button
+                type="button"
+                onClick={onBackToGuide}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
+              >
+                <ArrowLeft size={11} aria-hidden="true" />
+                <span>Guide</span>
+              </button>
+            )}
+            <span className="truncate text-[11.5px] font-medium text-[var(--text-muted)]">
+              {topicTitle}
+            </span>
+          </div>
+          {!isStreaming && messages.length > 0 && (
+            <button
+              type="button"
+              onClick={onReset}
+              aria-label="Clear chat"
+              title="Clear chat history"
+              className="inline-flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak)] bg-transparent px-2.5 text-[11px] font-medium text-[var(--text-weak)] transition-colors hover:border-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
+            >
+              <Trash2 size={11} aria-hidden="true" />
+              <span>Clear</span>
+            </button>
+          )}
+        </div>
+
+        {messages.map((msg) =>
+          msg.role === "user" ? (
+            <div key={msg.id} className="flex justify-end">
+              <div className="max-w-[85%] rounded-2xl bg-[var(--surface-inset)] px-3.5 py-2 text-[13px] leading-5 text-[var(--text-strong)]">
+                {msg.content}
+              </div>
+            </div>
+          ) : (
+            <div
+              key={msg.id}
+              className="min-w-0 space-y-2 text-[13.5px] leading-6 text-[var(--text-strong)]"
+            >
+              {msg.content || msg.isStreaming ? (
+                <AssistantResponse
+                  content={msg.content}
+                  isStreaming={Boolean(msg.isStreaming)}
+                  workLabel={`Thinking about ${topicTitle}`}
+                  runStartedAt={startedAt}
+                />
+              ) : null}
+              {msg.error ? (
+                <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-[12px] text-rose-500">
+                  {msg.error}
+                </p>
+              ) : null}
+            </div>
+          )
         )}
       </div>
-
-      {messages.map((msg) =>
-        msg.role === "user" ? (
-          <div key={msg.id} className="flex justify-end">
-            <div className="max-w-[85%] rounded-[14px] bg-[var(--surface-inset,#f2f2f2)] px-3.5 py-2 text-[13px] leading-5 text-[var(--text-strong,#161616)]">
-              {msg.content}
-            </div>
-          </div>
-        ) : (
-          <div
-            key={msg.id}
-            className="min-w-0 space-y-2 text-[13.5px] leading-6 text-[var(--text-strong,#161616)]"
-          >
-            {msg.content || msg.isStreaming ? (
-              <AssistantResponse
-                content={msg.content}
-                isStreaming={Boolean(msg.isStreaming)}
-                workLabel={`Thinking about ${topicTitle}`}
-                runStartedAt={startedAt}
-              />
-            ) : null}
-            {msg.error ? (
-              <p className="rounded-[10px] bg-red-500/10 px-3 py-2 text-[12px] text-red-500">
-                {msg.error}
-              </p>
-            ) : null}
-          </div>
-        )
-      )}
     </div>
   );
 };
@@ -207,6 +384,25 @@ export function useRoadmapTopicChat({
   const [startedAt, setStartedAt] = useState<number>();
   const abortRef = useRef<AbortController | null>(null);
 
+  const modelOptions = useMemo<TopicChatModelOption[]>(() => {
+    const all = getChatModels();
+    const uid = user?.uid ?? null;
+    return all.map((m) => {
+      const hasKey = Boolean(getKeyForModel(m.id, uid));
+      return {
+        id: m.id,
+        name: m.name,
+        badge: hasKey ? "Connected" : m.isFree ? "Free" : undefined,
+      };
+    });
+  }, [user?.uid]);
+
+  const [selectedModelId, setSelectedModelId] = useState<string>(() => {
+    const connected = modelOptions.find((m) => m.badge === "Connected");
+    const free = modelOptions.find((m) => m.badge === "Free");
+    return connected?.id ?? free?.id ?? modelOptions[0]?.id ?? "gemini-2.5-flash";
+  });
+
   useEffect(() => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -228,8 +424,8 @@ export function useRoadmapTopicChat({
     setDraft("");
   };
 
-  const send = async () => {
-    const question = draft.trim();
+  const send = async (overridePrompt?: string) => {
+    const question = (overridePrompt ?? draft).trim();
     if (!question || isStreaming) return;
 
     const userMsg: TopicChatMessage = {
@@ -247,7 +443,7 @@ export function useRoadmapTopicChat({
 
     const history = messages
       .filter((m) => !m.error && m.content.trim().length > 0)
-      .slice(-8)
+      .slice(-12)
       .map(({ role, content }) => ({ role, content }));
 
     setDraft("");
@@ -259,21 +455,19 @@ export function useRoadmapTopicChat({
     abortRef.current = controller;
 
     try {
-      const models = getChatModels();
-      const availableModel =
-        models.find((m) => Boolean(getKeyForModel(m.id, user?.uid ?? null))) ??
-        models.find((m) => m.id.includes("free") || m.isFree) ??
-        models[0];
-      const model = availableModel?.id ?? "gemini-2.5-flash";
+      const model = selectedModelId || modelOptions[0]?.id || "gemini-2.5-flash";
       const provider = getProviderChatRequestConfig(model, user?.uid ?? null);
       const resourceLines = (nodeGuide?.resources ?? [])
         .map((r) => `- ${r.title} (${r.url})`)
         .join("\n");
+      const subTopicLines = (topic.subTopics ?? []).map((s) => `- ${s.text}`).join("\n");
       const evidenceText = [
         `Roadmap: ${roadmapTitle}`,
         `Topic: ${topic.title}`,
+        topic.sectionTitle ? `Section: ${topic.sectionTitle}` : "",
         topic.groupTitle ? `Group: ${topic.groupTitle}` : "",
         nodeGuide?.description ? `Summary: ${nodeGuide.description}` : "",
+        subTopicLines ? `Subtopics:\n${subTopicLines}` : "",
         resourceLines ? `Resources:\n${resourceLines}` : "",
       ]
         .filter(Boolean)
@@ -341,5 +535,8 @@ export function useRoadmapTopicChat({
     stop,
     reset,
     hasChat: messages.length > 0,
+    modelOptions,
+    selectedModelId,
+    setSelectedModelId,
   };
 }

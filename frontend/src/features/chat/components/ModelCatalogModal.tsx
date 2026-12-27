@@ -23,9 +23,9 @@ function formatCatalogTokenLimit(tokens: number): string {
 
 export function describeModelCapabilities(metadata: ReturnType<typeof getModelMeta>): string {
   return [
-    metadata.inputModalities?.includes("image") ? "Images" : "Text only",
+    metadata.inputModalities?.includes("image") ? "Images" : "Text",
     metadata.contextWindowTokens
-      ? `${formatCatalogTokenLimit(metadata.contextWindowTokens)} context`
+      ? formatCatalogTokenLimit(metadata.contextWindowTokens)
       : undefined,
     metadata.supportsReasoning ? "Reasoning" : undefined,
     metadata.supportsTools ? "Tools" : undefined,
@@ -129,7 +129,7 @@ export function buildModelCatalogSections({
   ) {
     sections.push({
       id: "free",
-      label: freeReady ? "Free" : "OpenRouter Free ($0/M)",
+      label: "OpenRouter Free",
       connected: freeReady,
       isFree: true,
       models: freeModels,
@@ -221,7 +221,7 @@ export function ModelCatalogModal({
   hasAccessToFreeModels,
   discoveredModelsByProvider,
   googleModelAvailability,
-  isCheckingGoogleModels,
+  isCheckingGoogleModels: _isCheckingGoogleModels,
   modalRef,
   closeButtonRef,
   onSelectModel,
@@ -234,7 +234,6 @@ export function ModelCatalogModal({
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CatalogFilter>("all");
   const [expandedSections, setExpandedSections] = useState<ReadonlySet<string>>(() => new Set());
-  const hasGoogleKey = hasKey("google");
   const toggleSection = (sectionId: string) =>
     setExpandedSections((current) => {
       const next = new Set(current);
@@ -308,8 +307,8 @@ export function ModelCatalogModal({
           </div>
 
           {failed && (
-            <p role="status">
-              Showing curated models. Reopen the catalog to retry loading all models.
+            <p role="status" className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+              Curated models only.
             </p>
           )}
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -393,15 +392,7 @@ export function ModelCatalogModal({
                           {section.label}
                         </span>
                       )}
-                      {section.providerId === "google" && hasGoogleKey ? (
-                        <span className="text-[10.5px] font-medium text-neutral-500">
-                          {isCheckingGoogleModels
-                            ? "Checking model listing…"
-                            : googleModelAvailability
-                              ? "Catalog checked"
-                              : "Check model listing in Providers"}
-                        </span>
-                      ) : !section.connected && section.providerId && onConnectProvider ? (
+                      {!section.connected && section.providerId && onConnectProvider ? (
                         <button
                           type="button"
                           onClick={() => onConnectProvider(section.providerId!)}
@@ -414,17 +405,13 @@ export function ModelCatalogModal({
                         >
                           {signedIn ? "Connect key" : "Sign in to connect"}
                         </button>
+                      ) : section.connected ? (
+                        <span className="text-[10.5px] font-medium text-emerald-700">
+                          Connected
+                        </span>
                       ) : (
-                        <span
-                          className={`text-[10.5px] font-medium ${
-                            section.connected ? "text-emerald-700" : "text-neutral-400"
-                          }`}
-                        >
-                          {section.connected
-                            ? section.isFree
-                              ? "Ready"
-                              : "Connected"
-                            : "Key required"}
+                        <span className="text-[10.5px] font-medium text-neutral-400">
+                          Key required
                         </span>
                       )}
                     </div>
@@ -442,9 +429,7 @@ export function ModelCatalogModal({
                               onClick={() => onSelectModel(model.id)}
                               disabled={googleModelNotListed}
                               aria-label={
-                                googleModelNotListed
-                                  ? `${model.name}, not listed for this Google key`
-                                  : model.name
+                                googleModelNotListed ? `${model.name}, not listed` : model.name
                               }
                               className={`flex w-full items-center justify-between gap-3 rounded-[6px] border-0 px-2.5 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
                                 isSelected
@@ -462,7 +447,7 @@ export function ModelCatalogModal({
                                 </span>
                                 <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
                                   {googleModelNotListed
-                                    ? "Not listed for this Google key"
+                                    ? "Not listed"
                                     : describeModelCapabilities(getModelMeta(model.id))}
                                 </span>
                               </span>
@@ -533,9 +518,6 @@ export function ModelCatalogModal({
                             <span className="min-w-0">
                               <span className="block truncate font-mono text-[12.5px] font-medium text-neutral-900">
                                 {section.customModelId}
-                              </span>
-                              <span className="mt-0.5 block truncate text-[10.5px] text-neutral-500">
-                                Your custom model
                               </span>
                             </span>
                             <span className="flex shrink-0 items-center gap-2">

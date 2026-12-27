@@ -8,6 +8,8 @@ import {
   Circle,
   ExternalLink,
   Heart,
+  Maximize2,
+  Minimize2,
   Minus,
   X,
 } from "lucide-react";
@@ -62,6 +64,8 @@ export interface RoadmapTopicInspectorProps {
   inspectorWidth?: number;
   inspectorMinWidth?: number;
   inspectorMaxWidth?: number;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
 }
 
 const STATUS_OPTIONS: ReadonlyArray<{ id: RoadmapTopicStatus; label: string }> = [
@@ -161,7 +165,9 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
   onResizeByKeyboard,
   inspectorWidth,
   inspectorMinWidth = 340,
-  inspectorMaxWidth = 680,
+  inspectorMaxWidth = 920,
+  isExpanded = false,
+  onToggleExpand,
 }) => {
   const asideRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -209,9 +215,9 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
 
   const isChatMode = showChatView && topicChat.hasChat;
 
-  const handleSendTopicChat = () => {
+  const handleSendTopicChat = (overridePrompt?: string) => {
     setShowChatView(true);
-    void topicChat.send();
+    void topicChat.send(overridePrompt);
   };
 
   useEffect(() => {
@@ -368,7 +374,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
       data-testid="roadmap-topic-inspector"
       className="roadmap-inspector-pane fixed inset-0 z-[70] flex min-h-0 flex-col border-l border-neutral-200 bg-white text-neutral-900"
     >
-      {onResizeStart && (
+      {onResizeStart && !isExpanded && (
         <div
           role="separator"
           aria-label="Resize topic inspector"
@@ -423,19 +429,29 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
               </>
             )}
           </div>
-          {topicChat.hasChat && (
+          {topicChat.hasChat && !isChatMode && (
             <button
               type="button"
-              onClick={() => setShowChatView((v) => !v)}
+              onClick={() => setShowChatView(true)}
               className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak)] bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-raised,#fafafa)]"
             >
-              {isChatMode ? (
-                <>
-                  <ArrowLeft size={12} aria-hidden="true" />
-                  <span>Topic</span>
-                </>
+              <span>Chat ({topicChat.messages.length})</span>
+            </button>
+          )}
+          {onToggleExpand && !isMobileModal && (
+            <button
+              type="button"
+              data-testid="roadmap-inspector-expand"
+              aria-label={isExpanded ? "Collapse panel" : "Expand panel"}
+              aria-pressed={isExpanded}
+              title={isExpanded ? "Restore width" : "Expand panel"}
+              onClick={onToggleExpand}
+              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-neutral-500 transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+            >
+              {isExpanded ? (
+                <Minimize2 size={13} aria-hidden="true" />
               ) : (
-                <span>Chat ({topicChat.messages.length})</span>
+                <Maximize2 size={13} aria-hidden="true" />
               )}
             </button>
           )}
@@ -512,6 +528,7 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
           messages={topicChat.messages}
           isStreaming={topicChat.isStreaming}
           startedAt={topicChat.startedAt}
+          onBackToGuide={() => setShowChatView(false)}
           onReset={() => {
             topicChat.reset();
             setShowChatView(false);
@@ -734,28 +751,34 @@ export const RoadmapTopicInspector: React.FC<RoadmapTopicInspectorProps> = ({
       )}
 
       {/* Pinned footer — direct Topic Chat composer */}
-      <footer className="shrink-0 space-y-2 border-t border-[var(--border-weak)] bg-[var(--surface-base,#ffffff)] px-5 py-3 sm:px-6">
-        {!isChatMode && onOpenChapter && typeof topic.row === "number" && (
-          <button
-            type="button"
-            onClick={() => onOpenChapter(topic.row!)}
-            className="flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-neutral-900 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2"
-          >
-            <span>
-              Read Chapter {topic.chapterNumber || topic.row} (p. {topic.startPage || 1})
-            </span>
-            <ArrowRight size={13} aria-hidden="true" />
-          </button>
-        )}
+      <footer className="shrink-0 border-t border-[var(--border-weak)] bg-[var(--surface-base,#ffffff)] px-5 py-3 sm:px-6">
+        <div className={`space-y-2 ${isExpanded ? "mx-auto w-full max-w-3xl" : ""}`}>
+          {!isChatMode && onOpenChapter && typeof topic.row === "number" && (
+            <button
+              type="button"
+              onClick={() => onOpenChapter(topic.row!)}
+              className="flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-neutral-900 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2"
+            >
+              <span>
+                Read Chapter {topic.chapterNumber || topic.row} (p. {topic.startPage || 1})
+              </span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </button>
+          )}
 
-        <RoadmapTopicChatComposer
-          topicTitle={topic.title}
-          value={topicChat.draft}
-          onChange={topicChat.setDraft}
-          onSubmit={handleSendTopicChat}
-          onStop={topicChat.stop}
-          isStreaming={topicChat.isStreaming}
-        />
+          <RoadmapTopicChatComposer
+            topicTitle={topic.title}
+            value={topicChat.draft}
+            onChange={topicChat.setDraft}
+            onSubmit={handleSendTopicChat}
+            onStop={topicChat.stop}
+            isStreaming={topicChat.isStreaming}
+            showQuickPrompts={!isChatMode}
+            models={topicChat.modelOptions}
+            selectedModelId={topicChat.selectedModelId}
+            onSelectModel={topicChat.setSelectedModelId}
+          />
+        </div>
       </footer>
     </aside>
   );

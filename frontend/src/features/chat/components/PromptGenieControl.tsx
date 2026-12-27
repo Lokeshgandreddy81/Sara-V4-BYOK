@@ -182,13 +182,6 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
           ) : (
             <SaraLogoMark size={14} color="currentColor" aria-hidden="true" />
           )}
-          {showLintSignal && !isUpgrading && (
-            <span
-              data-testid="prompt-genie-lint-dot"
-              aria-hidden="true"
-              className="absolute top-1.5 right-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-strong,#161616)]"
-            />
-          )}
         </button>
 
         <button

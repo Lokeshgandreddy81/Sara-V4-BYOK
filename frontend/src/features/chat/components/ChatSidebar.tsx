@@ -40,8 +40,6 @@ import { ApprovalInboxPanel, type InboxPermissionDecision } from "./ApprovalInbo
 import { LoadFailed } from "./LoadFailed";
 import { SidebarAgentCount, SidebarAgentList } from "./SidebarAgentNest";
 import { groupWorkspaceSessionsByConversation } from "../state/workspaceNavigation";
-import { groupConversationsByDate } from "../state/sidebarDateGroups";
-import { WorkspaceSpendPanel } from "./WorkspaceSpendPanel";
 import type { ChatConversation } from "./chatTypes";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import type { ConversationExportFormat } from "../state/conversationExport";
@@ -277,10 +275,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onRenameConversation,
     onArchiveConversation,
     onExportConversation,
-    activeRuns = [],
-    activeRunKey,
-    onSelectRun,
-    onStopRun,
+    activeRuns: _activeRuns = [],
+    activeRunKey: _activeRunKey,
+    onSelectRun: _onSelectRun,
+    onStopRun: _onStopRun,
     onOpenScheduledTasks,
     onOpenQuickSwitcher,
     projectGroups = [],
@@ -292,8 +290,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     onApplyWorkspacePatch,
     onRejectWorkspacePatch,
     onOpenWorkspaceApproval,
-    workspaceSpend = null,
-    onOpenSpendRun,
+    workspaceSpend: _workspaceSpend = null,
+    onOpenSpendRun: _onOpenSpendRun,
     activeWorkspaceChildId,
     initialWorkspaceFilter,
     initialWorkspaceProjectId,
@@ -493,7 +491,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               : "h-10 w-full justify-start gap-2.5 rounded-[7px] px-2 text-left"
           }`}
         >
-          <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#e7e7e7)] text-[11px] font-medium tracking-wide text-[#262626] ring-1 ring-black/[0.06]">
+          <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#e7e7e7)] text-[11px] font-medium tracking-wide text-[var(--text-strong,#262626)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.08))]">
             {accountInitial}
           </span>
           {placement === "mobile" && (
@@ -515,7 +513,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
             }`}
           >
             <div className="flex items-center gap-2.5 px-2.5 py-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f2f2f2)] text-[12px] font-medium text-[var(--text-strong,#161616)] ring-1 ring-black/[0.06]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f2f2f2)] text-[12px] font-medium text-[var(--text-strong,#161616)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.08))]">
                 {accountInitial}
               </span>
               <div className="min-w-0 flex-1 leading-tight">
@@ -872,12 +870,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
 
             {/* Recents section separated cleanly by whitespace (no horizontal border rule) */}
             <div className="mt-4 flex-1 min-h-0 flex flex-col overflow-y-auto px-2 pb-3 no-native-scrollbar no-scrollbar">
-              <ActiveRunsTray
-                runs={activeRuns}
-                activeRunKey={activeRunKey}
-                onSelectRun={onSelectRun}
-                onStopRun={onStopRun}
-              />
               {!trimmedSearchQuery && (
                 <ApprovalInboxPanel
                   approvals={workspaceApprovals}
@@ -888,9 +880,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   onRejectPatch={onRejectWorkspacePatch}
                   onOpenApproval={onOpenWorkspaceApproval}
                 />
-              )}
-              {workspaceSpend && !trimmedSearchQuery && (
-                <WorkspaceSpendPanel spend={workspaceSpend} onOpenRun={onOpenSpendRun} />
               )}
               {dueFlashcardsCount > 0 && onOpenDueFlashcards && !trimmedSearchQuery && (
                 <button
@@ -905,32 +894,19 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </span>
                 </button>
               )}
-              {(() => {
-                const showTodayInRecentsHeader =
-                  !trimmedSearchQuery &&
-                  !conversations.every((conversation) => conversation.isArchived) &&
-                  groupConversationsByDate(visibleConversations.filter((c) => !c.isPinned))[0]
-                    ?.label === "Today";
-                return (
-                  <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
-                    <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
-                    {trimmedSearchQuery && isSearchingRemote ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
-                        <Loader2
-                          size={11}
-                          className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>Searching…</span>
-                      </span>
-                    ) : showTodayInRecentsHeader ? (
-                      <span className="text-[10.5px] font-medium text-[var(--text-muted,#747474)]">
-                        Today
-                      </span>
-                    ) : null}
-                  </div>
-                );
-              })()}
+              <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
+                <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
+                {trimmedSearchQuery && isSearchingRemote ? (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
+                    <Loader2
+                      size={11}
+                      className="animate-spin motion-reduce:animate-none text-neutral-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>Searching…</span>
+                  </span>
+                ) : null}
+              </div>
 
               <div className="flex flex-col gap-0.5">
                 {trimmedSearchQuery ? (
@@ -1296,27 +1272,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     const activeProjects = projectGroups.filter(
                       (group) => group.sessions.length > 0 || group.name.trim().length > 0
                     );
-                    const recentDateGroups = groupConversationsByDate(recentConvs);
-                    const showDateHeaders =
-                      recentDateGroups.length > 1 ||
-                      (recentDateGroups.length === 1 && recentDateGroups[0]!.label !== "Today");
-                    const renderGroupedRecent = () =>
-                      showDateHeaders ? (
-                        <div className="space-y-2.5">
-                          {recentDateGroups.map((group) => (
-                            <div key={group.label} className="space-y-0.5">
-                              {group.label !== "Today" && (
-                                <div className="px-2 pb-0.5 text-[10.5px] font-medium text-[var(--text-muted,#747474)] select-none">
-                                  {group.label}
-                                </div>
-                              )}
-                              {group.items.map(renderConvRow)}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        recentConvs.map(renderConvRow)
-                      );
+                    const renderGroupedRecent = () => recentConvs.map(renderConvRow);
                     if (pinnedConvs.length === 0 && activeProjects.length === 0) {
                       return renderGroupedRecent();
                     }

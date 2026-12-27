@@ -183,7 +183,7 @@ export function estimatePreSendCost(params: {
     hasPricing: true,
     estimatedUsd,
     estimatedInr,
-    formattedLabel: `${formatUsdMicro(estimatedUsd)} (${formatInrApprox(estimatedInr)})${peakTag} · ~${estimatedInputTokens.toLocaleString()} tok`,
+    formattedLabel: `${formatInrApprox(estimatedInr)}${peakTag} · ~${estimatedInputTokens.toLocaleString()} tok`,
     ...(isDeepSeekPeak ? { isDeepSeekPeakWindow: true } : {}),
     ...(geminiCacheWriteNotice ? { geminiCacheWriteNotice: true } : {}),
     ...(warnings.length > 0 ? { warning: warnings.join(" ") } : {}),
