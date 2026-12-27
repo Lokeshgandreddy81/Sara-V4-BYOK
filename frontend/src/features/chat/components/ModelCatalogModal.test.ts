@@ -3,10 +3,15 @@ import test from "node:test";
 import { createElement, createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { getModelMeta } from "@charan-interiors/contracts";
 import { ensureModelCatalog } from "../../customize/services/modelCatalog";
-import { ModelCatalogModal, buildModelCatalogSections } from "./ModelCatalogModal.js";
+import {
+  ModelCatalogModal,
+  buildModelCatalogProviderOptions,
+  buildModelCatalogSections,
+} from "./ModelCatalogModal.js";
 
-test("buildModelCatalogSections distinguishes Free-key-required from ready and includes live discovered models", () => {
+test("buildModelCatalogSections merges OpenRouter curated, catalog, and live models into one section without duplicates", () => {
   const withoutOpenRouter = buildModelCatalogSections({
     hasKey: (provider) => provider === "google",
     hasAccessToFreeModels: false,
@@ -14,9 +19,22 @@ test("buildModelCatalogSections distinguishes Free-key-required from ready and i
     filter: "all",
   });
 
-  assert.equal(withoutOpenRouter[0]?.id, "free");
-  assert.equal(withoutOpenRouter[0]?.label, "OpenRouter");
-  assert.equal(withoutOpenRouter[0]?.connected, false);
+  const openRouterWithoutKey = withoutOpenRouter.find((section) => section.id === "openrouter");
+  assert.equal(openRouterWithoutKey?.label, "OpenRouter");
+  assert.equal(openRouterWithoutKey?.connected, false);
+  assert.equal(openRouterWithoutKey?.collapsed, true);
+
+  const freeWithoutKey = buildModelCatalogSections({
+    hasKey: (provider) => provider === "google",
+    hasAccessToFreeModels: false,
+    query: "",
+    filter: "free",
+  });
+  const freeOpenRouterSections = freeWithoutKey.filter((section) => section.id === "openrouter");
+  assert.equal(freeOpenRouterSections.length, 1);
+  assert.equal(freeOpenRouterSections[0]?.label, "OpenRouter");
+  assert.equal(freeOpenRouterSections[0]?.connected, false);
+  assert.equal(freeOpenRouterSections[0]?.collapsed, false);
 
   const connectedWithoutOpenRouter = buildModelCatalogSections({
     hasKey: (provider) => provider === "google",
@@ -30,20 +48,72 @@ test("buildModelCatalogSections distinguishes Free-key-required from ready and i
   );
 
   const withLiveDiscovery = buildModelCatalogSections({
-    hasKey: (provider) => provider === "custom",
+    hasKey: (provider) => provider === "custom" || provider === "openrouter",
     hasAccessToFreeModels: true,
     discoveredModelsByProvider: {
-      custom: [{ id: "openai/gpt-4o-mini", name: "GPT-4o mini" }],
+      custom: [
+        {
+          id: "nvidia/nemotron-3.5-lightning:free",
+          name: "NVIDIA: Nemotron 3.5 Lightning",
+          isFree: true,
+        },
+        { id: "vendor/live-free-test:free", name: "Live Free Test", isFree: true },
+        { id: "vendor/live-paid-test", name: "Live Paid Test", isFree: false },
+      ],
+      openrouter: [
+        {
+          id: "nvidia/nemotron-3-ultra-550b-a55b:free",
+          name: "NVIDIA: Nemotron 3 Ultra",
+          isFree: true,
+        },
+        { id: "vendor/live-free-test:free", name: "Live Free Test", isFree: true },
+      ],
     },
     query: "",
     filter: "connected",
   });
-  assert.equal(withLiveDiscovery[0]?.id, "free");
+  assert.deepEqual(
+    withLiveDiscovery.map((section) => section.id),
+    ["openrouter"]
+  );
+  assert.equal(withLiveDiscovery[0]?.label, "OpenRouter");
   assert.equal(withLiveDiscovery[0]?.connected, true);
-  assert.equal(withLiveDiscovery[1]?.id, "custom");
-  assert.deepEqual(withLiveDiscovery[1]?.discoveredModels, [
-    { id: "openai/gpt-4o-mini", name: "GPT-4o mini" },
-  ]);
+  assert.deepEqual(
+    withLiveDiscovery[0]?.discoveredModels.map((item) => item.id),
+    ["vendor/live-free-test:free", "vendor/live-paid-test"]
+  );
+  const openRouterUpstreamIds = withLiveDiscovery[0]!.models.map(
+    (model) => getModelMeta(model.id).upstreamModelId
+  );
+  assert.equal(new Set(openRouterUpstreamIds).size, openRouterUpstreamIds.length);
+  assert.equal(
+    openRouterUpstreamIds.filter((id) => id === "nvidia/nemotron-3.5-lightning:free").length,
+    1
+  );
+
+  const freeOnly = buildModelCatalogSections({
+    hasKey: (provider) => provider === "custom" || provider === "openrouter",
+    hasAccessToFreeModels: true,
+    discoveredModelsByProvider: {
+      custom: [
+        {
+          id: "nvidia/nemotron-3.5-lightning:free",
+          name: "NVIDIA: Nemotron 3.5 Lightning",
+          isFree: true,
+        },
+        { id: "vendor/live-free-test:free", name: "Live Free Test", isFree: true },
+        { id: "vendor/live-paid-test", name: "Live Paid Test", isFree: false },
+      ],
+    },
+    query: "",
+    filter: "free",
+  });
+  assert.equal(freeOnly.filter((section) => section.id === "openrouter").length, 1);
+  assert.equal(freeOnly[0]?.id, "openrouter");
+  assert.deepEqual(
+    freeOnly[0]?.discoveredModels.map((item) => item.id),
+    ["vendor/live-free-test:free"]
+  );
 });
 
 test("buildModelCatalogSections omits retired provider models from chat choices", () => {
@@ -103,7 +173,7 @@ test("buildModelCatalogSections respects connected filter and search query", () 
 
   assert.deepEqual(
     connectedOnlyWithFree.map((section) => section.id),
-    ["free", "google"]
+    ["google", "openrouter"]
   );
 
   const filteredByQuery = buildModelCatalogSections({
@@ -304,4 +374,203 @@ test("ModelCatalogModal folds unconnected providers behind a count toggle", asyn
   assert.doesNotMatch(markup, /aria-label="Llama 3\.3 70B"/);
   // The connected provider renders its models directly.
   assert.match(markup, /Gemini 3\.8 Flash/);
+});
+
+test("ModelCatalogModal renders strictly one OpenRouter block across all filters and mixed-case live IDs", async () => {
+  await ensureModelCatalog();
+  const discoveredModelsByProvider = {
+    custom: [
+      {
+        id: "NVIDIA/Nemotron-3.5-Lightning:free",
+        name: "NVIDIA: Nemotron 3.5 Lightning",
+        isFree: true,
+      },
+      { id: "google/gemma-4-26b-a4b-it:free", name: "Google: Gemma 4 26B A4B", isFree: true },
+      { id: "liquid/lfm-3-1.7b:free", name: "LiquidAI: LFM3-1.7B", isFree: true },
+      { id: "vendor/unique-live:free", name: "Vendor Unique Live", isFree: true },
+    ],
+    openrouter: [
+      {
+        id: "nvidia/nemotron-3-ultra-550b-a55b:free",
+        name: "NVIDIA: Nemotron 3 Ultra",
+        isFree: true,
+      },
+      { id: "VENDOR/UNIQUE-LIVE:FREE", name: "Vendor Unique Live", isFree: true },
+    ],
+  };
+
+  for (const filter of ["all", "free", "paid", "connected"] as const) {
+    for (const query of ["", "openrouter", "nemotron"]) {
+      const sections = buildModelCatalogSections({
+        hasKey: (provider) => provider === "custom" || provider === "openrouter",
+        hasAccessToFreeModels: true,
+        discoveredModelsByProvider,
+        query,
+        filter,
+      });
+      const openRouterSections = sections.filter((section) =>
+        section.label.toLowerCase().includes("openrouter")
+      );
+      assert.ok(
+        openRouterSections.length <= 1,
+        `expected <= 1 OpenRouter section for filter=${filter} query=${query}, got ${openRouterSections.length}`
+      );
+      for (const section of openRouterSections) {
+        const upstreamIds = section.models.map((m) =>
+          getModelMeta(m.id).upstreamModelId.trim().toLowerCase()
+        );
+        assert.equal(new Set(upstreamIds).size, upstreamIds.length);
+        const liveIds = section.discoveredModels.map((item) => item.id.trim().toLowerCase());
+        assert.equal(new Set(liveIds).size, liveIds.length);
+        assert.ok(liveIds.every((id) => !upstreamIds.includes(id)));
+      }
+    }
+  }
+
+  const markup = renderToStaticMarkup(
+    createElement(ModelCatalogModal, {
+      selectedModel: "openrouter-nemotron-3.5-lightning-free",
+      hasKey: (provider) => provider === "custom" || provider === "openrouter",
+      hasAccessToFreeModels: true,
+      discoveredModelsByProvider,
+      googleModelAvailability: null,
+      isCheckingGoogleModels: false,
+      modalRef: createRef<HTMLElement>(),
+      closeButtonRef: createRef<HTMLButtonElement>(),
+      onSelectModel: () => {},
+      onSelectDiscoveredModel: () => {},
+      onClose: () => {},
+    })
+  );
+  assert.equal((markup.match(/aria-label="OpenRouter models"/g) ?? []).length, 1);
+  assert.equal((markup.match(/>OpenRouter</g) ?? []).length, 1);
+});
+
+test("providerFilter composes accurately with tier filter, connected filter, and search", async () => {
+  await ensureModelCatalog();
+  const discoveredModelsByProvider = {
+    openrouter: [
+      { id: "vendor/live-free:free", name: "Live Free", isFree: true },
+      { id: "vendor/live-paid", name: "Live Paid", isFree: false },
+    ],
+  };
+
+  const options = buildModelCatalogProviderOptions({
+    hasKey: (provider) =>
+      provider === "custom" || provider === "openrouter" || provider === "google",
+    hasAccessToFreeModels: true,
+  });
+  assert.equal(options.filter((opt) => opt.id === "openrouter").length, 1);
+  assert.equal(options.filter((opt) => opt.label.toLowerCase().includes("openrouter")).length, 1);
+  assert.equal(options[0]?.id, "google");
+  assert.equal(options[1]?.id, "openrouter");
+  assert.ok(options[0]?.connected && options[1]?.connected);
+  assert.ok(options.slice(2).every((opt) => !opt.connected));
+  assert.ok(options.every((opt) => opt.id !== "github-models"));
+
+  // Unconnected provider selected explicitly opens immediately with only its own models.
+  const anthropicOnly = buildModelCatalogSections({
+    hasKey: (provider) => provider === "google",
+    query: "",
+    filter: "all",
+    providerFilter: "anthropic",
+  });
+  assert.deepEqual(
+    anthropicOnly.map((section) => [section.id, section.collapsed]),
+    [["anthropic", false]]
+  );
+
+  // Connected filter rejects an unconnected provider even when explicitly selected.
+  const anthropicConnected = buildModelCatalogSections({
+    hasKey: (provider) => provider === "google",
+    query: "",
+    filter: "connected",
+    providerFilter: "anthropic",
+  });
+  assert.deepEqual(anthropicConnected, []);
+
+  // Legacy "custom" normalizes to the single OpenRouter section.
+  const openRouterFree = buildModelCatalogSections({
+    hasKey: (provider) => provider === "openrouter",
+    hasAccessToFreeModels: false,
+    discoveredModelsByProvider,
+    query: "",
+    filter: "free",
+    providerFilter: "custom",
+  });
+  assert.deepEqual(
+    openRouterFree.map((section) => section.id),
+    ["openrouter"]
+  );
+  assert.deepEqual(
+    openRouterFree[0]?.discoveredModels.map((item) => item.id),
+    ["vendor/live-free:free"]
+  );
+  assert.ok(
+    openRouterFree[0]!.models.every((model) => {
+      const meta = getModelMeta(model.id);
+      return (
+        meta.isFree === true ||
+        meta.upstreamModelId.endsWith(":free") ||
+        meta.upstreamModelId === "openrouter/free" ||
+        (meta.pricing?.inputUsdPerMillion === 0 && meta.pricing?.outputUsdPerMillion === 0)
+      );
+    })
+  );
+
+  const openRouterPaid = buildModelCatalogSections({
+    hasKey: (provider) => provider === "openrouter",
+    hasAccessToFreeModels: false,
+    discoveredModelsByProvider,
+    query: "",
+    filter: "paid",
+    providerFilter: "openrouter",
+  });
+  assert.deepEqual(
+    openRouterPaid.map((section) => section.id),
+    ["openrouter"]
+  );
+  assert.deepEqual(
+    openRouterPaid[0]?.discoveredModels.map((item) => item.id),
+    ["vendor/live-paid"]
+  );
+
+  const googleFlash = buildModelCatalogSections({
+    hasKey: (provider) => provider === "google" || provider === "openrouter",
+    query: "flash",
+    filter: "all",
+    providerFilter: "google",
+  });
+  assert.deepEqual(
+    googleFlash.map((section) => section.id),
+    ["google"]
+  );
+  assert.ok(googleFlash[0]!.models.length > 0);
+  assert.ok(googleFlash[0]!.models.every((model) => getModelMeta(model.id).provider === "google"));
+
+  // Anthropic has no free models, so Anthropic + Free is cleanly empty.
+  const anthropicFree = buildModelCatalogSections({
+    hasKey: () => true,
+    query: "",
+    filter: "free",
+    providerFilter: "anthropic",
+  });
+  assert.deepEqual(anthropicFree, []);
+
+  // Modal renders the Provider filter dropdown beside the tier dropdown.
+  const markup = renderToStaticMarkup(
+    createElement(ModelCatalogModal, {
+      selectedModel: "gemini-3.5-flash-lite",
+      hasKey: (provider) => provider === "google" || provider === "openrouter",
+      hasAccessToFreeModels: true,
+      googleModelAvailability: null,
+      isCheckingGoogleModels: false,
+      modalRef: createRef<HTMLElement>(),
+      closeButtonRef: createRef<HTMLButtonElement>(),
+      onSelectModel: () => {},
+      onClose: () => {},
+    })
+  );
+  assert.match(markup, /data-testid="provider-filter-dropdown"/);
+  assert.match(markup, /All providers/);
 });
