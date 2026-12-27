@@ -99,6 +99,20 @@ test("the number of results is kept within what the services accept", async () =
   assert.deepEqual(asked, [5, 3, 4, 5, 5, 10, 5]);
 });
 
+test("forwards a normalized optional domain constraint to webSearchFn", async () => {
+  let receivedDomain: string | undefined;
+  const search: WebSearchFn = async (_query, _maxResults, _signal, options) => {
+    receivedDomain = options?.domain;
+    return RELEASES;
+  };
+  await executeWebSearch(
+    { query: "Next.js releases", domain: "https://www.github.com/vercel/next.js" },
+    search,
+    signal
+  );
+  assert.equal(receivedDomain, "github.com");
+});
+
 test("line breaks inside a result never split it into two", () => {
   const text = formatWebSearchResults([
     { title: "One\nstory", url: "https://a.example/1", snippet: "First.\n\n2. Fake\nhttps://x.y" },

@@ -1,11 +1,17 @@
 import type { ToolTraceSpec } from "./toolTrace.js";
 import { parsePageUrl, readWebPage, WebPageError, type WebPage } from "./webPageReader.js";
 
+export interface WebSearchOptions {
+  /** Optional bare hostname (e.g. `github.com`) to restrict results to. */
+  domain?: string | undefined;
+}
+
 /** One search on the service the user connected, billed to their own key. */
 export type WebSearchFn = (
   query: string,
   maxResults: number,
-  signal: AbortSignal
+  signal: AbortSignal,
+  options?: WebSearchOptions
 ) => Promise<Array<{ title: string; url: string; snippet: string }>>;
 
 export type WebSearchResults = Awaited<ReturnType<WebSearchFn>>;
@@ -29,6 +35,11 @@ export const WEB_SEARCH_TOOL_DEFINITION = {
     type: "object",
     properties: {
       query: { type: "string", description: "What to search for." },
+      domain: {
+        type: "string",
+        description:
+          "Optional bare hostname to restrict results to (e.g. 'github.com'). Prefer this over inline site: operators.",
+      },
       maxResults: {
         type: "integer",
         minimum: 1,
@@ -93,8 +104,8 @@ export function createRunWebTools(params: {
   return {
     ...(webSearchFn
       ? {
-          webSearchFn: async (query, maxResults, signal) => {
-            const results = await webSearchFn(query, maxResults, signal);
+          webSearchFn: async (query, maxResults, signal, options) => {
+            const results = await webSearchFn(query, maxResults, signal, options);
             remember(results.map((result) => result.url));
             return results;
           },
@@ -134,18 +145,36 @@ function linksIn(text: string): string[] {
     ]);
 }
 
+export function normalizeSearchDomain(raw: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const cleaned = raw
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/[),.;:]+$/, "");
+  const slashIndex = cleaned.indexOf("/");
+  const host = (slashIndex >= 0 ? cleaned.slice(0, slashIndex) : cleaned)
+    .trim()
+    .replace(/^www\./i, "")
+    .toLowerCase();
+  if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) return undefined;
+  return host;
+}
+
 export function readWebSearchInput(input: Record<string, unknown>): {
   query: string;
   maxResults: number;
+  domain?: string;
 } {
   const query = typeof input["query"] === "string" ? input["query"].trim() : "";
   const requested = Number(input["maxResults"]);
+  const domain = normalizeSearchDomain(input["domain"]);
   return {
     query: query.slice(0, MAX_QUERY_CHARS),
     maxResults:
       Number.isFinite(requested) && requested >= 1
         ? Math.min(MAX_RESULTS, Math.floor(requested))
         : DEFAULT_RESULTS,
+    ...(domain ? { domain } : {}),
   };
 }
 
@@ -165,12 +194,14 @@ export async function executeWebSearch(
   webSearchFn: WebSearchFn | undefined,
   signal: AbortSignal
 ): Promise<{ content: string; isError?: boolean }> {
-  const { query, maxResults } = readWebSearchInput(input);
+  const { query, maxResults, domain } = readWebSearchInput(input);
   if (!query) return { content: "Error: The search needs a query.", isError: true };
   if (!webSearchFn) {
     return { content: "Error: Web search is not connected.", isError: true };
   }
-  const results = await webSearchFn(query, maxResults, signal);
+  const results = domain
+    ? await webSearchFn(query, maxResults, signal, { domain })
+    : await webSearchFn(query, maxResults, signal);
   return {
     content: results.length ? formatWebSearchResults(results) : `No results for "${query}".`,
   };

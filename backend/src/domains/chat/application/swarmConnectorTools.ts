@@ -176,7 +176,7 @@ function webSearchTool(webSearchFn: WebSearchFn): SwarmToolDefinition {
       return query ? `Searching the web for “${query.slice(0, 60)}”` : "Searching the web";
     },
     execute: async (input, ctx): Promise<SwarmToolExecutionResult> => {
-      const { query, maxResults } = readWebSearchInput(input);
+      const { query, maxResults, domain } = readWebSearchInput(input);
       if (!query) {
         return {
           status: "failed",
@@ -185,7 +185,9 @@ function webSearchTool(webSearchFn: WebSearchFn): SwarmToolDefinition {
           errorCode: "invalid_arguments",
         };
       }
-      const results = await webSearchFn(query, maxResults, ctx.signal);
+      const results = domain
+        ? await webSearchFn(query, maxResults, ctx.signal, { domain })
+        : await webSearchFn(query, maxResults, ctx.signal);
       const { excerpt, truncated } = clip(formatWebSearchResults(results), ctx.maxOutputChars);
       return {
         status: results.length ? "ok" : "empty",

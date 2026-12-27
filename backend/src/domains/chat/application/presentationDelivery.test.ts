@@ -210,6 +210,31 @@ test("keeps a Markdown comparison table when an optional structured table stays 
   assert.doesNotMatch(result, /sara-ui:table|Visual could not be rendered|rows: Too small/i);
 });
 
+test("keeps a plain Markdown comparison table with zero repair calls or visual error notice", async () => {
+  const markdownAnswer = [
+    "Here is the comparison:",
+    "",
+    "| Tool | Latest Release | Date |",
+    "| --- | --- | --- |",
+    "| Next.js | 15.3 | Apr 2025 |",
+    "| Vite | 6.3 | Apr 2025 |",
+  ].join("\n");
+
+  let repairCalls = 0;
+  const result = await finalizePresentationResponse(
+    "Summarize the comparison in a short table with source links.",
+    markdownAnswer,
+    async () => {
+      repairCalls += 1;
+      return markdownAnswer;
+    }
+  );
+
+  assert.equal(repairCalls, 0);
+  assert.equal(result, markdownAnswer);
+  assert.doesNotMatch(result, /Visual could not be rendered|No valid supported visual block/i);
+});
+
 test("[audit #3] triggers zero repair calls for valid normalized alias payloads", async () => {
   const aliases = [
     {

@@ -323,6 +323,18 @@ export async function finalizePresentationResponse(
     );
   }
 
+  // A table request already satisfied by a readable Markdown table needs no structured visual fence.
+  if (
+    initialCheck.intent === "visual" &&
+    !initialCheck.hasTruncatedFence &&
+    initialCheck.validVisualTypes.length === 0 &&
+    initialCheck.issues.every((issue) => /No valid supported visual block/i.test(issue)) &&
+    /\btable\b/i.test(request) &&
+    hasMarkdownTable(initialNormalized)
+  ) {
+    return done("prose", draft);
+  }
+
   // If the user requested a chart and the model honestly explained that no data is available
   // (without emitting a broken visual fence), preserve the honest explanation rather than forcing fabricated data.
   if (
