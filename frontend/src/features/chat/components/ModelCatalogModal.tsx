@@ -21,6 +21,10 @@ function formatCatalogTokenLimit(tokens: number): string {
   return tokens.toLocaleString();
 }
 
+export function stripFreeSuffix(name: string): string {
+  return name.replace(/\s*\(free\)\s*$/i, "").trim();
+}
+
 export function describeModelCapabilities(metadata: ReturnType<typeof getModelMeta>): string {
   return [
     metadata.inputModalities?.includes("image") ? "Images" : "Text",
@@ -54,14 +58,13 @@ interface ModelCatalogModalProps {
   onClose: () => void;
 }
 
-export type ModelTypeFilter = "all" | "free" | "paid" | "vision";
+export type ModelTypeFilter = "all" | "free" | "paid";
 type CatalogFilter = ModelTypeFilter | "connected";
 
 const MODEL_FILTER_OPTIONS: ReadonlyArray<{ id: ModelTypeFilter; label: string }> = [
   { id: "all", label: "All" },
   { id: "free", label: "Free" },
   { id: "paid", label: "Paid" },
-  { id: "vision", label: "Vision" },
 ];
 
 export function ModelFilterDropdown({
@@ -235,30 +238,17 @@ export function buildModelCatalogSections({
     .filter((model) => matchesQuery(model, "Free OpenRouter"));
   if (
     freeModels.length > 0 &&
-    (filter === "all" ||
-      filter === "free" ||
-      filter === "vision" ||
-      (filter === "connected" && freeReady))
+    (filter === "all" || filter === "free" || (filter === "connected" && freeReady))
   ) {
-    const visibleFree =
-      filter === "vision"
-        ? freeModels.filter((m) => Boolean(getModelMeta(m.id).inputModalities?.includes("image")))
-        : freeModels;
-    if (visibleFree.length > 0) {
-      sections.push({
-        id: "free",
-        label: "OpenRouter",
-        connected: freeReady,
-        isFree: true,
-        models: visibleFree,
-        discoveredModels: [],
-        collapsed: false,
-      });
-    }
-  }
-
-  if (filter === "free") {
-    return sections;
+    sections.push({
+      id: "free",
+      label: "OpenRouter",
+      connected: freeReady,
+      isFree: true,
+      models: freeModels,
+      discoveredModels: [],
+      collapsed: false,
+    });
   }
 
   const nonFreeModels = catalogModels.filter(
@@ -295,8 +285,8 @@ export function buildModelCatalogSections({
     const models = providerModels.filter((model) => {
       if (!matchesQuery(model, providerLabel)) return false;
       const meta = getModelMeta(model.id);
+      if (filter === "free") return Boolean(meta.isFree);
       if (filter === "paid") return !meta.isFree;
-      if (filter === "vision") return Boolean(meta.inputModalities?.includes("image"));
       return true;
     });
     // Live models that are already catalog entries show once, as the catalog entry, even
@@ -312,8 +302,9 @@ export function buildModelCatalogSections({
       if (catalogUpstreamIds.has(item.id) || !matchesDiscoveredQuery(item, providerLabel)) {
         return false;
       }
-      if (filter === "paid") return !(item.isFree ?? item.id.endsWith(":free"));
-      if (filter === "vision") return Boolean(item.supportsImages);
+      const isFree = item.isFree ?? item.id.endsWith(":free");
+      if (filter === "free") return isFree;
+      if (filter === "paid") return !isFree;
       return true;
     });
     const sectionCustomModelId =
@@ -555,7 +546,7 @@ export function ModelCatalogModal({
                             >
                               <span className="min-w-0">
                                 <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                                  {model.name}
+                                  {stripFreeSuffix(model.name)}
                                 </span>
                                 <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
                                   {googleModelNotListed
@@ -599,7 +590,7 @@ export function ModelCatalogModal({
                               >
                                 <span className="min-w-0">
                                   <span className="block truncate text-[12.5px] font-medium text-neutral-900">
-                                    {item.name}
+                                    {stripFreeSuffix(item.name)}
                                   </span>
                                   <span className="mt-0.5 block truncate font-mono text-[10.5px] text-neutral-400">
                                     {item.id}

@@ -129,6 +129,7 @@ import {
   describeModelCapabilities,
   ModelCatalogModal,
   ModelFilterDropdown,
+  stripFreeSuffix,
 } from "./ModelCatalogModal";
 import { readComposerDraft, saveComposerDraft } from "../state/composerDrafts";
 import { formatContextMeterSummary } from "../state/contextCompaction";
@@ -706,9 +707,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   }, [initialText, initialTextNonce, userId, userGeneration]);
 
   const [modelMenuDirection, setModelMenuDirection] = useState<"up" | "down">("down");
-  const [modelPickerFilter, setModelPickerFilter] = useState<"all" | "free" | "paid" | "vision">(
-    "all"
-  );
+  const [modelPickerFilter, setModelPickerFilter] = useState<"all" | "free" | "paid">("all");
   const [modelMenuAnchorOffset, setModelMenuAnchorOffset] = useState(8);
   const [modelMenuShift, setModelMenuShift] = useState(0);
   const [effortFlyoutBottomOffset, setEffortFlyoutBottomOffset] = useState(56);
@@ -3643,7 +3642,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                       <div className="w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium border-0">
                                         <span className="min-w-0">
                                           <span className="block truncate text-[13px] font-semibold text-neutral-950">
-                                            {selectedInMore.name}
+                                            {stripFreeSuffix(selectedInMore.name)}
                                           </span>
                                           <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
                                             {describeModelCapabilities(
@@ -3674,64 +3673,54 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                       </span>
                                     </div>
                                     <div className="space-y-1">
-                                      {freeModels
-                                        .filter((model) =>
-                                          modelPickerFilter === "vision"
-                                            ? Boolean(
-                                                getModelMeta(model.id).inputModalities?.includes(
-                                                  "image"
-                                                )
-                                              )
-                                            : true
-                                        )
-                                        .map((model) => {
-                                          const isSelected = model.id === selectedModel;
-                                          return (
-                                            <button
-                                              key={model.id}
-                                              type="button"
-                                              onClick={() => handleModelSelection(model.id)}
-                                              aria-pressed={model.id === selectedModel}
-                                              aria-describedby={
-                                                modelHoverCard?.model.id === model.id
-                                                  ? "model-hover-details"
-                                                  : undefined
-                                              }
-                                              onMouseEnter={(event) =>
-                                                showModelHoverCard(model, event.currentTarget)
-                                              }
-                                              onMouseLeave={scheduleModelHoverCardClose}
-                                              onFocus={(event) =>
-                                                showModelHoverCard(model, event.currentTarget)
-                                              }
-                                              onBlur={scheduleModelHoverCardClose}
-                                              className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                                                isSelected
-                                                  ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                                                  : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                                              }`}
-                                            >
-                                              <div className="flex min-w-0 items-center gap-2 pr-2">
-                                                <span className="min-w-0">
-                                                  <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                                                    {model.name}
-                                                  </span>
-                                                  <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
-                                                    {describeModelCapabilities(
-                                                      getModelMeta(model.id)
-                                                    )}
-                                                  </span>
+                                      {freeModels.map((model) => {
+                                        const isSelected = model.id === selectedModel;
+                                        return (
+                                          <button
+                                            key={model.id}
+                                            type="button"
+                                            onClick={() => handleModelSelection(model.id)}
+                                            aria-pressed={model.id === selectedModel}
+                                            aria-describedby={
+                                              modelHoverCard?.model.id === model.id
+                                                ? "model-hover-details"
+                                                : undefined
+                                            }
+                                            onMouseEnter={(event) =>
+                                              showModelHoverCard(model, event.currentTarget)
+                                            }
+                                            onMouseLeave={scheduleModelHoverCardClose}
+                                            onFocus={(event) =>
+                                              showModelHoverCard(model, event.currentTarget)
+                                            }
+                                            onBlur={scheduleModelHoverCardClose}
+                                            className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                              isSelected
+                                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                                : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                            }`}
+                                          >
+                                            <div className="flex min-w-0 items-center gap-2 pr-2">
+                                              <span className="min-w-0">
+                                                <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                  {stripFreeSuffix(model.name)}
                                                 </span>
-                                              </div>
-                                              {isSelected && (
-                                                <Check
-                                                  size={14}
-                                                  className="text-neutral-900 shrink-0 stroke-[2.25]"
-                                                />
-                                              )}
-                                            </button>
-                                          );
-                                        })}
+                                                <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                  {describeModelCapabilities(
+                                                    getModelMeta(model.id)
+                                                  )}
+                                                </span>
+                                              </span>
+                                            </div>
+                                            {isSelected && (
+                                              <Check
+                                                size={14}
+                                                className="text-neutral-900 shrink-0 stroke-[2.25]"
+                                              />
+                                            )}
+                                          </button>
+                                        );
+                                      })}
                                     </div>
                                   </div>
                                 )}
@@ -3741,32 +3730,67 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                     {hasAccessToFreeModels && (
                                       <div className="my-2 border-t border-neutral-100" />
                                     )}
-                                    {connectedProviderIds.map((providerId) => (
-                                      <section
-                                        key={providerId}
-                                        aria-label={`${PROVIDER_CATALOG[providerId].name} models`}
-                                      >
-                                        <div className="px-2.5 pt-1.5 pb-1">
-                                          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                                            {PROVIDER_CATALOG[providerId].name}
-                                          </span>
-                                        </div>
-                                        <div className="space-y-1">
-                                          {connectedProviderModels
-                                            .filter((model) => {
-                                              const meta = getModelMeta(model.id);
-                                              if (meta.provider !== providerId) return false;
-                                              if (modelPickerFilter === "free") {
-                                                return Boolean(meta.isFree);
+                                    {connectedProviderIds.map((providerId) => {
+                                      const matchingCatalog = connectedProviderModels.filter(
+                                        (model) => {
+                                          const meta = getModelMeta(model.id);
+                                          if (meta.provider !== providerId) return false;
+                                          if (modelPickerFilter === "free") {
+                                            return Boolean(meta.isFree);
+                                          }
+                                          if (modelPickerFilter === "paid") {
+                                            return !meta.isFree;
+                                          }
+                                          return true;
+                                        }
+                                      );
+                                      const catalogUpstreamIds = new Set(
+                                        connectedProviderModels
+                                          .filter((m) => getModelMeta(m.id).provider === providerId)
+                                          .map((m) => getModelMeta(m.id).upstreamModelId)
+                                      );
+                                      if (
+                                        providerId === customModelProvider &&
+                                        configuredCustomModelId
+                                      ) {
+                                        catalogUpstreamIds.add(configuredCustomModelId);
+                                      }
+                                      const matchingLive =
+                                        PROVIDER_CATALOG[providerId]?.modelListKind !== "agent"
+                                          ? (discoveredModelsByProvider[providerId] ?? []).filter(
+                                              (item) => {
+                                                if (catalogUpstreamIds.has(item.id)) return false;
+                                                const isFree =
+                                                  item.isFree ?? item.id.endsWith(":free");
+                                                if (modelPickerFilter === "free") return isFree;
+                                                if (modelPickerFilter === "paid") return !isFree;
+                                                return true;
                                               }
-                                              if (modelPickerFilter === "vision") {
-                                                return Boolean(
-                                                  meta.inputModalities?.includes("image")
-                                                );
-                                              }
-                                              return true;
-                                            })
-                                            .map((model) => {
+                                            )
+                                          : [];
+                                      const showCustomRow =
+                                        providerId === customModelProvider &&
+                                        Boolean(configuredCustomModelId) &&
+                                        modelPickerFilter === "all";
+                                      if (
+                                        matchingCatalog.length === 0 &&
+                                        matchingLive.length === 0 &&
+                                        !showCustomRow
+                                      ) {
+                                        return null;
+                                      }
+                                      return (
+                                        <section
+                                          key={providerId}
+                                          aria-label={`${PROVIDER_CATALOG[providerId].name} models`}
+                                        >
+                                          <div className="px-2.5 pt-1.5 pb-1">
+                                            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                                              {PROVIDER_CATALOG[providerId].name}
+                                            </span>
+                                          </div>
+                                          <div className="space-y-1">
+                                            {matchingCatalog.map((model) => {
                                               const isSelected = model.id === selectedModel;
                                               const meta = getModelMeta(model.id);
                                               const googleModelNotListed =
@@ -3813,8 +3837,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                 </button>
                                               );
                                             })}
-                                          {providerId === customModelProvider &&
-                                            configuredCustomModelId && (
+                                            {showCustomRow && configuredCustomModelId && (
                                               <button
                                                 type="button"
                                                 onClick={() => handleModelSelection("custom-model")}
@@ -3841,133 +3864,47 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                 )}
                                               </button>
                                             )}
-                                          {PROVIDER_CATALOG[providerId]?.modelListKind !==
-                                            "agent" &&
-                                            (() => {
-                                              const catalogUpstreamIds = new Set(
-                                                connectedProviderModels
-                                                  .filter(
-                                                    (m) =>
-                                                      getModelMeta(m.id).provider === providerId
-                                                  )
-                                                  .map((m) => getModelMeta(m.id).upstreamModelId)
+                                            {matchingLive.map((item) => {
+                                              const isLiveSelected =
+                                                selectedModel === "custom-model" &&
+                                                customModelProvider === providerId &&
+                                                customModelId === item.id;
+                                              return (
+                                                <button
+                                                  key={`live:${providerId}:${item.id}`}
+                                                  type="button"
+                                                  onClick={() => {
+                                                    setCustomProvider(providerId);
+                                                    setCustomModel(item.id);
+                                                    handleModelSelection("custom-model");
+                                                  }}
+                                                  className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                                    isLiveSelected
+                                                      ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                                      : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
+                                                  }`}
+                                                >
+                                                  <span className="min-w-0">
+                                                    <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                      {stripFreeSuffix(item.name)}
+                                                    </span>
+                                                    <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">
+                                                      {item.id}
+                                                    </span>
+                                                  </span>
+                                                  {isLiveSelected && (
+                                                    <Check
+                                                      size={14}
+                                                      className="shrink-0 text-neutral-900"
+                                                    />
+                                                  )}
+                                                </button>
                                               );
-                                              if (
-                                                providerId === customModelProvider &&
-                                                configuredCustomModelId
-                                              ) {
-                                                catalogUpstreamIds.add(configuredCustomModelId);
-                                              }
-                                              return (discoveredModelsByProvider[providerId] ?? [])
-                                                .filter((item) => {
-                                                  if (catalogUpstreamIds.has(item.id)) return false;
-                                                  const isFree =
-                                                    item.isFree ?? item.id.endsWith(":free");
-                                                  if (modelPickerFilter === "free") return isFree;
-                                                  if (modelPickerFilter === "paid") return !isFree;
-                                                  if (modelPickerFilter === "vision") {
-                                                    return Boolean(item.supportsImages);
-                                                  }
-                                                  return true;
-                                                })
-                                                .map((item) => {
-                                                  const isLiveSelected =
-                                                    selectedModel === "custom-model" &&
-                                                    customModelProvider === providerId &&
-                                                    customModelId === item.id;
-                                                  return (
-                                                    <button
-                                                      key={`live:${providerId}:${item.id}`}
-                                                      type="button"
-                                                      onClick={() => {
-                                                        setCustomProvider(providerId);
-                                                        setCustomModel(item.id);
-                                                        handleModelSelection("custom-model");
-                                                      }}
-                                                      className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                                                        isLiveSelected
-                                                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                                                          : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                                                      }`}
-                                                    >
-                                                      <span className="min-w-0">
-                                                        <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                                                          {item.name}
-                                                        </span>
-                                                        <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">
-                                                          {item.id}
-                                                        </span>
-                                                      </span>
-                                                      {isLiveSelected && (
-                                                        <Check
-                                                          size={14}
-                                                          className="shrink-0 text-neutral-900"
-                                                        />
-                                                      )}
-                                                    </button>
-                                                  );
-                                                });
-                                            })()}
-                                          {PROVIDER_CATALOG[providerId]?.modelListKind !==
-                                            "agent" &&
-                                            (() => {
-                                              const catalogUpstreamIds = new Set(
-                                                connectedProviderModels
-                                                  .filter(
-                                                    (m) =>
-                                                      getModelMeta(m.id).provider === providerId
-                                                  )
-                                                  .map((m) => getModelMeta(m.id).upstreamModelId)
-                                              );
-                                              if (
-                                                providerId === customModelProvider &&
-                                                configuredCustomModelId
-                                              ) {
-                                                catalogUpstreamIds.add(configuredCustomModelId);
-                                              }
-                                              return (discoveredModelsByProvider[providerId] ?? [])
-                                                .filter((item) => !catalogUpstreamIds.has(item.id))
-                                                .map((item) => {
-                                                  const isLiveSelected =
-                                                    selectedModel === "custom-model" &&
-                                                    customModelProvider === providerId &&
-                                                    customModelId === item.id;
-                                                  return (
-                                                    <button
-                                                      key={`live:${providerId}:${item.id}`}
-                                                      type="button"
-                                                      onClick={() => {
-                                                        setCustomProvider(providerId);
-                                                        setCustomModel(item.id);
-                                                        handleModelSelection("custom-model");
-                                                      }}
-                                                      className={`w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                                                        isLiveSelected
-                                                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                                                          : "text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)]"
-                                                      }`}
-                                                    >
-                                                      <span className="min-w-0">
-                                                        <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
-                                                          {item.name}
-                                                        </span>
-                                                        <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">
-                                                          {item.id}
-                                                        </span>
-                                                      </span>
-                                                      {isLiveSelected && (
-                                                        <Check
-                                                          size={14}
-                                                          className="shrink-0 text-neutral-900"
-                                                        />
-                                                      )}
-                                                    </button>
-                                                  );
-                                                });
-                                            })()}
-                                        </div>
-                                      </section>
-                                    ))}
+                                            })}
+                                          </div>
+                                        </section>
+                                      );
+                                    })}
                                   </>
                                 )}
                               </div>
@@ -4669,8 +4606,8 @@ function ModelDetailsCard({
       style={style}
     >
       <div className="model-details-header">
-        <div className="model-details-model" title={model.name}>
-          {model.name}
+        <div className="model-details-model" title={stripFreeSuffix(model.name)}>
+          {stripFreeSuffix(model.name)}
         </div>
         <div className="model-details-provider">{provider}</div>
       </div>
