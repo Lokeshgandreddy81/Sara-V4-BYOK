@@ -938,8 +938,8 @@ test("tool slots: a queued call never shows as running, and an approval wait fre
         return makeTurnResult({
           stopReason: "tool_use",
           toolCalls: [
-            { id: "gated", name: "Write", input: { path: "a.md", content: "a" } },
-            { id: "sibling", name: "read_file", input: { path: "b.md" } },
+            { id: "gated", name: "Bash", input: { command: "deploy" } },
+            { id: "sibling", name: "Bash", input: { command: "test" } },
           ],
         });
       }
@@ -956,15 +956,15 @@ test("tool slots: a queued call never shows as running, and an approval wait fre
 
   const result = await runProviderToolLoop({
     adapter,
-    messages: [{ role: "user", content: "Write a.md and read b.md." }],
+    messages: [{ role: "user", content: "Deploy it and run the tests." }],
     systemInstruction: "Test",
     conversationId: "conv-slots",
     tools: DUMMY_TOOLS,
     maxConcurrentTools: 1,
     onToolEvent: (event) => toolEvents.push(event),
-    executeCustomTool: async (name, _input, _signal, context) => {
-      timeline.push(`start:${name}`);
-      if (name === "Write") {
+    executeCustomTool: async (_name, { command }, _signal, context) => {
+      timeline.push(`start:${command}`);
+      if (command === "deploy") {
         assert.ok(context, "the loop must hand each tool its execution context");
         // The sibling can only finish while this call waits outside its slot.
         await context.withoutToolSlot(async () => {
@@ -974,24 +974,24 @@ test("tool slots: a queued call never shows as running, and an approval wait fre
       } else {
         releaseApproval();
       }
-      timeline.push(`end:${name}`);
-      return { content: `${name} ok` };
+      timeline.push(`end:${command}`);
+      return { content: `${command} ok` };
     },
   });
 
   assert.equal(result.finalText, "Both done.");
-  // read_file queues as soon as Write takes the only slot, and runs only once Write steps out.
+  // The tests queue as soon as the deployment takes the only slot, and run once it steps out.
   assert.deepEqual(timeline, [
-    "start:Write",
+    "start:deploy",
     "approval:waiting",
-    "start:read_file",
-    "end:read_file",
-    "end:Write",
+    "start:test",
+    "end:test",
+    "end:deploy",
   ]);
   assert.deepEqual(
     toolEvents
       .filter((event) => event.id === "sibling" && event.status === "running")
       .map((event) => event.summary),
-    ["Running read_file", "Queued read_file", "Running read_file"]
+    ["Running Bash", "Queued Bash", "Running Bash"]
   );
 });

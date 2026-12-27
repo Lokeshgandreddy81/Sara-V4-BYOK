@@ -119,6 +119,56 @@ test("a long thought shows its newest lines, and stays closed once the reader cl
   await expect(header).toHaveAttribute("aria-expanded", "false");
 });
 
+test("thinking that arrives with a line break after every few words reads as sentences", async ({
+  page,
+}) => {
+  const chat = await openStreamingChat(page);
+  const body = page.getByTestId("chat-work-body");
+  const pieces =
+    "The subagents| are running in| the background. I| need to wait for| their results. The| system says I| will be notified| automatically when| they finish|. Since this is| a single-turn| environment, I| might need to| check.";
+  for (const piece of pieces.split("|")) await think(chat, "thought-1", `${piece}\n`, 0);
+
+  await expect(body).toHaveText(pieces.replaceAll("|", ""));
+  await expect(body.locator("br")).toHaveCount(0);
+});
+
+test("an opened thought is neither cut off nor does it hide the answer", async ({ page }) => {
+  const chat = await openStreamingChat(page);
+  for (let line = 1; line <= 30; line += 1) {
+    await think(chat, "thought-1", `Consideration number ${line} is noted.\n\n`, 0);
+  }
+  await chat.sendText(INTRO);
+  await chat.finish(INTRO);
+  const header = workBlocks(page).getByRole("button").first();
+  await expect(header).toHaveAttribute("aria-expanded", "false");
+
+  await header.click();
+  const body = page.getByTestId("chat-work-body");
+  await expect.poll(async () => (await body.boundingBox())!.height).toBeGreaterThan(400);
+  await expect(page.getByTestId("message-collapse-toggle")).toHaveCount(0);
+  await expect(page.locator("[data-collapsed]")).toHaveCount(0);
+});
+
+test("a long answer stays folded below an opened thought", async ({ page }) => {
+  const chat = await openStreamingChat(page);
+  const answer = "The index stays fast as the table grows. ".repeat(80);
+  await think(chat, "thought-1", "One.\n\nTwo.\n\nThree.\n\nFour.\n\nFive.\n\nSix.\n\nSeven.", 0);
+  await chat.sendText(answer);
+  await chat.finish(answer);
+  const heightOf = async (selector: string) =>
+    Math.round((await page.locator(selector).boundingBox())!.height);
+  const thoughtHeight = () => heightOf(".chat-work-block > .chat-activity-collapse");
+  await expect.poll(thoughtHeight).toBe(0);
+  const folded = await heightOf("[data-collapsed]");
+
+  // A real click also focuses the button, which unfolds the whole answer in some browsers.
+  await workBlocks(page).getByRole("button").first().dispatchEvent("click");
+  await expect.poll(thoughtHeight).toBeGreaterThan(130);
+  await expect
+    .poll(async () => (await heightOf("[data-collapsed]")) - (await thoughtHeight()))
+    .toBe(folded);
+});
+
 test("the plan, the agents and the finished steps are on screen together", async ({ page }) => {
   const chat = await openStreamingChat(page);
   const swarmId = "swarm-prices";

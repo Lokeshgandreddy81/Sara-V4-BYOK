@@ -33,3 +33,5 @@ Findings are from the [audit](../../docs/audits/2026-12-25-streaming-smoothness.
 10. **A step never splits a paragraph or code block.** It moves to the start of the one it interrupted.
 11. **A tool call written as text runs only if the tool was offered and the turn made no proper call.**
 12. **Any upward movement stops following, even close to the bottom.** Being near the bottom used to count as following, so small scrolls and jumps to an earlier message were pulled back down. Returning to the bottom starts following again.
+13. **Line breaks in the middle of sentences are taken out of thoughts.** Some providers add one after every few words, seen with a free Nemotron model on 2026-12-27. The app puts the sentences back together when it shows them, so saved chats read well too. Paragraphs, titles, lists, code and breaks that look intended stay.
+14. **An opened step is shown whole and does not hide the answer.** Finished answers fold at 320 pixels, and an opened thought used to count toward that. It was cut off, and a short answer below it disappeared behind "Show more".

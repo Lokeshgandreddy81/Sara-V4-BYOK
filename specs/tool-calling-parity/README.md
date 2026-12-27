@@ -34,7 +34,7 @@ One coordinator did the tasks in order, because many of them change the workspac
 
 ## Verification
 
-Run on 2026-12-27 on the working tree, which is not committed yet.
+Run on 2026-12-27, before commit `5051d743`.
 
 | Check                                               | Result                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -44,6 +44,8 @@ Run on 2026-12-27 on the working tree, which is not committed yet.
 | Browser tests, Intelligent UI                       | All 46 pass                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Browser tests, WebKit                               | 128 of the 132 tests that run in WebKit pass. Three of the other four failed on commit `bbb04b1a` too: the stand-in server in `fakeSara.ts` gave a wrong answer after a reload. It is corrected, and the three pass four times in a row. The last one, in `connectors-panel.spec.ts`, fails now and then and passed three times on its own, see the [known issues](../orchestration-parity/README.md) of the work before |
 | Before and after                                    | Results per finding are in the [audit](../../docs/audits/2026-12-27-tool-calling-parity.md)                                                                                                                                                                                                                                                                                                                              |
+
+After the push, the test step of CI failed. Its log needs a login, so the tests were run here the way CI runs them, with Node 24. One failed: a command had missed the file written just before it. The cause and a second fault that came to light with it are fixed, see [choices 19 and 20](choices.md#within-one-step). All tests pass that way now, and four of the six new ones fail without the fixes. An answer that the user stops ends after 10 ms. Before, it went on until the running command had finished.
 
 ## Known issues
 

@@ -1,2 +1,5 @@
 # Public SHA-256 fingerprint of a retired BYOK key (not a secret)
 4459885250046230af2b21ade4c15c9dbb5862e1:backend/src/platform/config/startupCheck.ts:generic-api-key:9
+# Placeholders in tests (not secrets)
+bbb04b1a0739f2a4220514c9445b9fb94b0d4603:backend/src/domains/chat/providers/providerStreamRecovery.test.ts:generic-api-key:67
+bbb04b1a0739f2a4220514c9445b9fb94b0d4603:backend/src/domains/chat/providers/toolTurnEffort.test.ts:generic-api-key:20

@@ -165,6 +165,54 @@ test("subagent inspector opens from an agent row and closes accessibly on deskto
   await expect(desktopDrawer).toHaveCount(0);
 });
 
+test("the page behind the mobile subagent inspector cannot take the keyboard focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.evaluate(async () => {
+    const container = document.createElement("div");
+    document.getElementById("root")?.setAttribute("hidden", "");
+    document.body.append(container);
+    const fixture = await import("/e2e/agentSwarmLifecycleFixture.tsx");
+    fixture.mountAgentSwarmLifecycleFixture(container);
+  });
+  await page.getByTestId("start-agents").click();
+  const agentRow = page.getByTestId("chat-agent-row").first();
+  await agentRow.click();
+  const drawer = page.getByRole("dialog", { name: "Cache review" });
+  const back = drawer.getByRole("button", { name: "Back to chat" });
+  await expect(back).toBeFocused();
+
+  // WebKit only gives in to focus() on an inert element while a stylesheet is loading.
+  let finishStylesheet!: () => void;
+  const stylesheetGate = new Promise<void>((resolve) => {
+    finishStylesheet = resolve;
+  });
+  await page.route("**/still-loading.css", async (route) => {
+    await stylesheetGate;
+    await route.fulfill({ contentType: "text/css", body: "" });
+  });
+  const activeLabel = await page.evaluate(() => {
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = "/still-loading.css";
+    document.head.append(stylesheet);
+    document.querySelector<HTMLElement>('[data-testid="start-agents"]')?.focus();
+    return document.activeElement?.getAttribute("aria-label");
+  });
+  expect(activeLabel).toBe("Back to chat");
+  finishStylesheet();
+
+  for (const key of ["Shift+Tab", "Tab", "Tab"]) {
+    await page.keyboard.press(key);
+    await expect(drawer.locator(":focus")).toHaveCount(1);
+  }
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
+  await expect(agentRow).toBeFocused();
+});
+
 test("real ChatWindow keeps the split composer in Sara's column and resizes the agent pane", async ({
   page,
 }) => {

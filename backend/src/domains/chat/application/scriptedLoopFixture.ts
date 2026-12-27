@@ -9,7 +9,8 @@ import type {
 /** What the scripted model does in one turn. */
 interface Reply {
   text?: string;
-  calls?: number;
+  /** What it calls, or how many files it reads. */
+  calls?: number | ReadonlyArray<Pick<SwarmToolCall, "name" | "input">>;
   stopReason?: SwarmToolTurnResult["stopReason"];
 }
 
@@ -37,11 +38,14 @@ export async function runScriptedLoop(
       async streamToolTurn(params, onEvent) {
         const turn = requests.push(params);
         const { text = "", calls = 0, stopReason } = await reply(params, turn);
-        const toolCalls: SwarmToolCall[] = Array.from({ length: calls }, (_, index) => ({
-          id: `call_${turn}_${index}`,
-          name: "read_file",
-          input: { path: `file-${turn}-${index}` },
-        }));
+        const toolCalls: SwarmToolCall[] = (
+          typeof calls === "number"
+            ? Array.from({ length: calls }, (_, index) => ({
+                name: "read_file",
+                input: { path: `file-${turn}-${index}` },
+              }))
+            : calls
+        ).map((call, index) => ({ id: `call_${turn}_${index}`, ...call }));
         if (text) onEvent({ type: "text_delta", delta: text });
         for (const toolCall of toolCalls) {
           onEvent({ type: "tool_call_start", id: toolCall.id, name: toolCall.name });
@@ -50,7 +54,7 @@ export async function runScriptedLoop(
         return {
           text,
           toolCalls,
-          stopReason: stopReason ?? (calls ? "tool_use" : "end_turn"),
+          stopReason: stopReason ?? (toolCalls.length > 0 ? "tool_use" : "end_turn"),
           usage: null,
         };
       },

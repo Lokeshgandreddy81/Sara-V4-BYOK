@@ -7,7 +7,7 @@ the whole order on 2026-12-27, including that commands ask for new sites in Auto
 
 | Finding                                        | Verdict                               | Reason                                                                                                           |
 | ---------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| S-01 isolation of learner code                 | **ACT NOW (P0)**                      | The weakest wall of all.                                                                                         |
+| S-01 learner code breaks out                   | **ACT NOW (P0)**                      | Any signed-in user could reach the server's keys.                                                                |
 | S-02 open internet in the cloud                | **ACT NOW (P0)**                      | A malicious page could have files sent out without a question.                                                   |
 | S-09 sending data through package sites        | **ACT NOW (P0)**, in the cloud        | Vercel can refuse everything but reading.                                                                        |
 | S-03 no choice of sites elsewhere              | **ACT NOW (P1)**                      | The same rule has to hold wherever commands run.                                                                 |

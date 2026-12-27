@@ -60,7 +60,7 @@ O-10 to O-15 came up while the first nine were being fixed and tested.
 
 ## After the work
 
-Measured on 2026-12-27 on the working tree, which is not committed yet. A scripted model went through the real chat path. Tests without a file name are in `agentOrchestration.test.ts`. None of the 16 tests in that file passes on commit `bbb04b1a`, and all pass now.
+Measured on 2026-12-27, before commit `5051d743`. A scripted model went through the real chat path. Tests without a file name are in `agentOrchestration.test.ts`. None of the 16 tests in that file passes on commit `bbb04b1a`, and all pass now.
 
 | ID         | Now                                                                                                                      | Shown by                                                                                                                                                                                                                                                                                                |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -5,6 +5,7 @@ import { imagesMayBeSent } from "../../../platform/privacy/providerPiiBoundary.j
 import { imageBlocks } from "../../../platform/sandbox/toolImage.js";
 import { spillOversizedToolOutput } from "./toolOutputSpill.js";
 import { checkToolCall, repairToolCall } from "./toolCallRepair.js";
+import { createToolOrder, type ToolPlace } from "./toolOrder.js";
 import { previewToolInput, previewToolOutput } from "./toolPresentation.js";
 import type { RunPermissionCoordinator } from "./toolPermissionGate.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
@@ -134,6 +135,12 @@ export interface ProviderToolLoopResult {
   awaitingClarification?: boolean;
   /** Set when the run produced nothing to show: why, in `EMPTY_PROVIDER_RESPONSE` terms. */
   emptyReason?: string;
+}
+
+/** A tool that calls others: which ones it may use, and the order of its calls. */
+interface CallingTool {
+  isAllowed: (toolName: string) => boolean;
+  placeFor: (toolName: string) => ToolPlace;
 }
 
 interface SettledToolOutcome {
@@ -451,22 +458,43 @@ async function runLoopUntil(
     conversationHistory.map(({ role, content }) => ({ role, content }))
   );
 
+  const placeInRun = createToolOrder();
+
   const executeSingleToolCall = async (
     requested: SwarmToolCall,
     startedToolIds: Set<string>,
     toolSignal?: AbortSignal,
-    /** Set for a call that another tool makes: which tools it may use. */
-    isAllowedForCaller?: (toolName: string) => boolean
+    caller?: CallingTool
   ): Promise<SettledToolOutcome> => {
     // The history keeps the call as the model wrote it, which Gemini requires.
     const call = repairToolCall(requested, callableTools);
-    if (isAllowedForCaller && !isAllowedForCaller(call.name)) {
+    if (caller && !caller.isAllowed(call.name)) {
       return buildToolOutcome(call, `Error: ${call.name} has to be called directly.`, true);
     }
-    const runSignal = toolSignal ?? options.signal;
-    const effectiveSignal = runSignal ? AbortSignal.any([runSignal, deadline]) : deadline;
+    // The chat was told the name as the model wrote it, so it has to hear the right one.
+    if (call.name !== requested.name) startedToolIds.delete(call.id);
+    // Taken before anything is awaited, so that places follow the order of the calls.
+    const place = (caller?.placeFor ?? placeInRun)(call.name);
+    try {
+      return await executeInPlace(call, place, startedToolIds, toolSignal, caller);
+    } finally {
+      place.leave();
+    }
+  };
+
+  const executeInPlace = async (
+    call: SwarmToolCall,
+    place: ToolPlace,
+    startedToolIds: Set<string>,
+    toolSignal: AbortSignal | undefined,
+    caller: CallingTool | undefined
+  ): Promise<SettledToolOutcome> => {
+    // `toolSignal` ends with the model's turn, so the user's stop has to reach the tool directly.
+    const effectiveSignal = AbortSignal.any(
+      [toolSignal, options.signal, deadline].filter((signal) => signal !== undefined)
+    );
     const inputPreview = previewToolInput(call.name, call.input);
-    if (!startedToolIds.has(call.id) || call.name !== requested.name) {
+    if (!startedToolIds.has(call.id)) {
       startedToolIds.add(call.id);
       options.onToolEvent?.({
         id: call.id,
@@ -533,7 +561,7 @@ async function runLoopUntil(
     }
 
     // Take a slot before narrating execution, so a queued call never shows as executing.
-    const mustQueue = toolQueue.isQueued();
+    const mustQueue = place.isBlocked() || toolQueue.isQueued();
     if (mustQueue) {
       options.onToolEvent?.({
         id: call.id,
@@ -545,6 +573,8 @@ async function runLoopUntil(
     }
     const slot = { held: false };
     try {
+      // Before the slot: the call in front may still need one.
+      if (place.isBlocked()) await place.reached(effectiveSignal);
       await toolQueue.acquire(effectiveSignal);
       slot.held = true;
     } catch {
@@ -561,6 +591,7 @@ async function runLoopUntil(
     }
     const nested: ProviderToolTrace[] = [];
     let nestedCalls = 0;
+    const placeInCall = createToolOrder();
     const executionContext: ProviderToolExecutionContext = {
       toolCallId: call.id,
       callTool: async (inner, { signal, isAllowed }) => {
@@ -569,7 +600,7 @@ async function runLoopUntil(
           { id: `${call.id}-${nestedCalls}`, ...inner },
           startedToolIds,
           signal,
-          isAllowed
+          { isAllowed, placeFor: placeInCall }
         );
         nested.push(outcome.trace, ...(outcome.nested ?? []));
         const { output, isError } = outcome.trace;
@@ -613,7 +644,7 @@ async function runLoopUntil(
     doomLoopGuard?.recordResult(call.name, call.input, isError);
 
     let finalContent = result.content;
-    if (!isAllowedForCaller) {
+    if (!caller) {
       const { content } = await spillOversizedToolOutput({
         toolName: call.name,
         output: result.content,

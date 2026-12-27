@@ -1,5 +1,7 @@
+import { useMemo } from "react";
 import { InlineMarkdown } from "./inlineMarkdown";
 import { usePacedText } from "./pacedText";
+import { rejoinLines } from "./thoughtLines";
 
 type ThoughtBlock = { type: "title" | "prose" | "code"; text: string };
 
@@ -40,7 +42,8 @@ function thoughtBlocks(text: string): ThoughtBlock[] {
 }
 
 export function ThoughtText({ text, isActive }: { text: string; isActive: boolean }) {
-  const { text: shown } = usePacedText(text, isActive);
+  const whole = useMemo(() => rejoinLines(text), [text]);
+  const { text: shown } = usePacedText(whole, isActive);
   return (
     <div className="min-w-0 space-y-2 text-[13px] leading-[1.6] text-[var(--text-weak,#5c5c5c)]">
       {thoughtBlocks(shown).map((block, index) =>

@@ -285,26 +285,34 @@ class TestPhase7BudgetsAndPhase9Hardening(unittest.TestCase):
         asserting wall time << 10.0s (p95_born_digital_300p_no_llm_ms)
         and peak traced memory < 64.0 MB.
         """
-        doc = fitz.open()
-        toc = []
-        for p in range(300):
-            page = doc.new_page(width=595.0, height=842.0)
-            if p % 15 == 0:
-                chap_num = (p // 15) + 1
-                title = f"Chapter {chap_num}: System Architecture and Design Part {chap_num}"
-                page.insert_text((50, 80), title, fontsize=18)
-                toc.append([1, title, p + 1])
-            else:
-                page.insert_text((50, 80), f"Body paragraph on page {p+1}. " * 10, fontsize=11)
-                page.insert_text((50, 150), f"Further details and technical specifications on page {p+1}. " * 10, fontsize=11)
-        doc.set_toc(toc)
-        pdf_bytes = doc.tobytes()
-        doc.close()
+        def build_pdf(edition: str) -> bytes:
+            doc = fitz.open()
+            toc = []
+            for p in range(300):
+                page = doc.new_page(width=595.0, height=842.0)
+                if p % 15 == 0:
+                    chap_num = (p // 15) + 1
+                    title = f"Chapter {chap_num}: System Architecture and Design Part {chap_num}"
+                    page.insert_text((50, 80), title, fontsize=18)
+                    toc.append([1, title, p + 1])
+                else:
+                    page.insert_text((50, 80), f"Body paragraph on page {p+1}, {edition}. " * 10, fontsize=11)
+                    page.insert_text((50, 150), f"Further details and technical specifications on page {p+1}. " * 10, fontsize=11)
+            doc.set_toc(toc)
+            pdf_bytes = doc.tobytes()
+            doc.close()
+            return pdf_bytes
 
-        tracemalloc.start()
+        # Tracing memory makes the engine about four times slower, so time is measured without it,
+        # and with another PDF because results are cached by content.
+        timed_pdf = build_pdf("first edition")
         t0 = time.perf_counter()
-        res = extract_chapters_hardened(pdf_bytes, isolate_process=False)
+        extract_chapters_hardened(timed_pdf, isolate_process=False)
         elapsed_sec = time.perf_counter() - t0
+
+        traced_pdf = build_pdf("second edition")
+        tracemalloc.start()
+        res = extract_chapters_hardened(traced_pdf, isolate_process=False)
         _, peak_bytes = tracemalloc.get_traced_memory()
         tracemalloc.stop()
 

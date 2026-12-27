@@ -355,7 +355,16 @@ export function AgentInspectorDrawer({
       current = parent;
     }
 
+    // While any stylesheet is loading, WebKit lets focus() on an inert element blur the focused
+    // one. The chat behind this pane focuses its composer when it mounts, so take focus back.
+    const keepFocusInside = ({ target, relatedTarget }: FocusEvent) => {
+      if (!(target instanceof HTMLElement) || !(relatedTarget instanceof Element)) return;
+      if (relatedTarget.closest("[inert]")) target.focus({ preventScroll: true });
+    };
+    drawer.addEventListener("focusout", keepFocusInside);
+
     return () => {
+      drawer.removeEventListener("focusout", keepFocusInside);
       for (const [element, wasInert] of previousInert) element.inert = wasInert;
       if (triggerRef.current?.isConnected) triggerRef.current.focus();
     };

@@ -5,7 +5,7 @@ Sara's agents should remember what they read, use the web, always finish with an
 - Audit: [2026-12-26-agent-parity.md](../../docs/audits/2026-12-26-agent-parity.md)
 - Verdicts and decisions: [choices.md](choices.md)
 
-This builds on the uncommitted [streaming smoothness](../streaming-smoothness/README.md) work and changes several of the same files. One coordinator does the tasks in order, because T1 to T6 share the tool loop.
+This builds on the [streaming smoothness](../streaming-smoothness/README.md) work and changes several of the same files. One coordinator does the tasks in order, because T1 to T6 share the tool loop.
 
 ## Tasks
 
@@ -33,7 +33,7 @@ This builds on the uncommitted [streaming smoothness](../streaming-smoothness/RE
 
 ## Verification
 
-Run on 2026-12-26 on the working tree, which is not committed yet.
+Run on 2026-12-26, before commit `bbb04b1a`.
 
 | Check                                               | Result                                                                                                                                                                                                                                                                                                            |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

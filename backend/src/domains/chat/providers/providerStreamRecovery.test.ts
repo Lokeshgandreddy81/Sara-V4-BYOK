@@ -64,7 +64,7 @@ function mockProvider(t: TestContext, respond: (call: number) => Response) {
 }
 
 const credentials = {
-  injectedApiKey: "fixture-key-1234567890",
+  injectedApiKey: "fixture-only-token",
   injectedBaseUrl: "https://1.1.1.1/v1",
 };
 

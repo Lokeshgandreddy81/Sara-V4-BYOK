@@ -17,7 +17,7 @@ function captureBodies(t: TestContext): JsonRecord[] {
 async function sendTurn(params: Partial<AdapterParams>, history: "none" | "answered" = "none") {
   const adapter = createSwarmToolTurnAdapter({
     modelId: "custom-model",
-    injectedApiKey: "fixture-key-1234567890",
+    injectedApiKey: "fixture-only-token",
     injectedBaseUrl: "https://1.1.1.1/v1",
     ...params,
   });

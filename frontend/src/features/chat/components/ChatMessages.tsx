@@ -269,6 +269,14 @@ function getMessageHighlightClass(
   return "";
 }
 
+/** The height of the steps that are open in an answer. Closed ones have none. */
+const openStepsHeight = (content: HTMLElement) =>
+  [...content.querySelectorAll<HTMLElement>(".chat-work-block > .chat-activity-collapse")].reduce(
+    (sum, step) => sum + step.offsetHeight,
+    0
+  );
+
+/** Folds a long message. Steps that the reader opens neither make it long nor are cut off. */
 const CollapsibleMessageContent: React.FC<{
   children: React.ReactNode;
   enabled: boolean;
@@ -276,21 +284,24 @@ const CollapsibleMessageContent: React.FC<{
 }> = ({ children, enabled, forceExpanded = false }) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const contentId = React.useId();
-  const [isLong, setIsLong] = useState(false);
+  /** Where the message is cut off when it is folded. Null for a short one. */
+  const [foldAt, setFoldAt] = useState<number | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  const isLong = foldAt !== null;
   const isCollapsed = !forceExpanded && enabled && isLong && !isExpanded;
 
   React.useEffect(() => {
     const content = contentRef.current;
     if (!content || !enabled) {
-      setIsLong(false);
+      setFoldAt(null);
       setIsExpanded(false);
       return;
     }
 
     const measure = () => {
-      const nextIsLong = content.scrollHeight > MESSAGE_COLLAPSE_HEIGHT_PX;
-      setIsLong(nextIsLong);
+      const nextFoldAt = MESSAGE_COLLAPSE_HEIGHT_PX + openStepsHeight(content);
+      const nextIsLong = content.scrollHeight > nextFoldAt;
+      setFoldAt(nextIsLong ? nextFoldAt : null);
       if (!nextIsLong) setIsExpanded(false);
     };
 
@@ -305,16 +316,15 @@ const CollapsibleMessageContent: React.FC<{
     <div className="min-w-0 w-full">
       <div
         id={contentId}
-        ref={contentRef}
         data-collapsed={isCollapsed ? "true" : undefined}
         onFocusCapture={() => {
           if (isCollapsed) setIsExpanded(true);
         }}
-        className="min-w-0 w-full transition-[max-height] duration-200 ease-out"
+        className="min-w-0 w-full"
         style={
           isCollapsed
             ? {
-                maxHeight: MESSAGE_COLLAPSE_HEIGHT_PX,
+                maxHeight: foldAt,
                 overflow: "hidden",
                 maskImage: "linear-gradient(to bottom, #000 calc(100% - 32px), transparent)",
                 WebkitMaskImage: "linear-gradient(to bottom, #000 calc(100% - 32px), transparent)",
@@ -322,7 +332,7 @@ const CollapsibleMessageContent: React.FC<{
             : undefined
         }
       >
-        {children}
+        <div ref={contentRef}>{children}</div>
       </div>
       {isLong && enabled && (
         <button

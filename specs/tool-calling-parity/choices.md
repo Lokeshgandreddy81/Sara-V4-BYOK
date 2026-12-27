@@ -53,3 +53,8 @@ Findings are from the [audit](../../docs/audits/2026-12-27-tool-calling-parity.m
 16. **An agent keeps what it read in files, documents and web pages.** What a connected service returned, and what was sent to it, is left out. The 12 newest agents of a chat are kept, with 120,000 characters each, in a table of their own (`subagent_threads`), so that the list of agents stays quick to load. It is deleted with the chat and the account.
 17. **Ten levels of agents share the limits of one answer** on number, time and money. An agent that waits for its own agents gives up its place, so deep nesting cannot block itself.
 18. **Agents that come with skills may read, and nothing else.** The owner said yes on 2026-12-27. Writing, commands, the browser and connectors still need a decision of their own.
+
+### Within one step
+
+19. **Calls that use the same files keep the order in which the model made them.** A change waits for every earlier call that uses files, and the later ones wait for the change. Reads still run side by side, and so do commands, scripts and agents. Codex likewise [runs a patch alone](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs). Before, several edits of one file in a step could undo each other, and a command could miss the file written just before it.
+20. **The user's stop reaches a running tool directly.** A tool often starts while the model is still writing, and it used to listen only until the model was done. After that a stopped command ran to its end, which can take ten minutes.

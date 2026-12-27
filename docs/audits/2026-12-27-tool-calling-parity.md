@@ -59,7 +59,7 @@ A script from a model must not reach the server that runs it. Node's own `vm` mo
 
 ## After the work
 
-Measured on 2026-12-27 on the working tree, which is not committed yet. A scripted model went through the real chat path, and a stand-in took the place of Vercel Sandbox. "Both places" means on the server's own disk and in that stand-in.
+Measured on 2026-12-27, before commit `5051d743`. A scripted model went through the real chat path, and a stand-in took the place of Vercel Sandbox. "Both places" means on the server's own disk and in that stand-in.
 
 | ID         | Now                                                                                                                         | Shown by                                                                                                                                                              |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

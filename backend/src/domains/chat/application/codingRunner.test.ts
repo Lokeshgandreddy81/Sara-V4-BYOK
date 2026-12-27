@@ -208,6 +208,33 @@ test("runCodingTestCases survives endless promise jobs and hostile thrown values
   assert.equal(hostileThrow.caseResults?.[0]?.passed, false);
 });
 
+test("the error of a refused import does not lead to the server", async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "sara-escape-test-"));
+  const marker = path.join(folder, "escaped.txt");
+  const takeOver = `
+    const server = error.constructor.constructor("return process")();
+    server.getBuiltinModule("node:fs").writeFileSync(${JSON.stringify(marker)}, "out");`;
+  try {
+    const result = await runCodingTestCases({
+      language: "javascript",
+      code: `
+        import("node:fs").then(() => console.log("imported"), (error) => { ${takeOver} });
+        const deeper = () => { try { deeper(); } catch (error) { try { ${takeOver} } catch {} } };
+        deeper();`,
+      testCases: [
+        { id: "t1", name: "escape", assertionCode: "true" },
+        // Takes a while, so that what the first case left behind had time to run.
+        { id: "t2", name: "later", assertionCode: "for (let i = 0; i < 2e6; i += 1); true" },
+      ],
+    });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    assert.equal(result.caseResults?.length, 2);
+    assert.equal(fs.existsSync(marker), false);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
+});
+
 test("a mistake is reported with its line, also one that only shows when the code runs", async () => {
   const result = await runCodingTestCases({
     language: "javascript",

@@ -64,6 +64,18 @@ test("a script asks for approval like the model does, and hears when it is refus
   assert.match(returned, /^Printed:\n(?!Error).*\n\nReturned:\n.*old/s);
 });
 
+test("what a script changes side by side is all kept", async (context) => {
+  const { returned } = await runInChat(
+    context,
+    `const change = (oldString) =>
+       tools.Edit({ path: "a.txt", oldString, newString: oldString.toUpperCase() });
+     await Promise.all(["one", "two", "three", "four"].map(change));
+     return tools.Read({ path: "a.txt" });`,
+    { options: { permissionMode: "auto" }, files: { "a.txt": "one two three four" } }
+  );
+  assert.match(returned, /ONE TWO THREE FOUR/);
+});
+
 test("a script cannot start agents, talk to the user, or start scripts", async (context) => {
   const { returned } = await runInChat(
     context,

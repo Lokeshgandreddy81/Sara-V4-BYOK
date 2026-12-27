@@ -28,7 +28,7 @@ Owner of all tasks: the lead session. Tasks run one after the other, each checke
 
 ## Verification
 
-Run on 2026-12-27 on the working tree, which is not committed yet.
+Run on 2026-12-27, before commit `5051d743`.
 
 | Check                                               | Result                                                                                                                                                                                   |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -57,7 +57,3 @@ Limits that remain:
 - The sandboxes of macOS and Linux set no memory limit. On macOS a command cannot connect to a server that it started, and programs that insist on `/tmp` fail. A program that detaches itself outlives its command, but stays behind the walls and loses the internet.
 - Docker Desktop on macOS may not pass the socket of the proxy into a container. Commands then reach no site at all.
 - Deleting a chat does not delete its machine at Vercel. The machine expires 30 days after its last use at the latest.
-
-Older than this work:
-
-- In WebKit, opening an agent on a phone does not always move the keyboard focus to "Back to chat" (`agent-swarm-tools.spec.ts`). It fails in 6 of 20 runs on commit `bbb04b1a` too.
