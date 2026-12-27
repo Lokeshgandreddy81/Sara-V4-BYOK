@@ -316,7 +316,7 @@ export const COLOR_THEMES: readonly ColorThemeDefinition[] = [
       "--theme-picker-row-hover": "rgba(122, 162, 247, 0.08)",
       "--theme-picker-row-name": "#a9b1d6",
       "--theme-picker-row-description": "#7e89b8",
-      "--theme-picker-row-meta": "#565f89",
+      "--theme-picker-row-meta": "#737aa2",
       "--theme-picker-badge-bg": "rgba(122, 162, 247, 0.16)",
       "--theme-picker-badge-fg": "#c0caf5",
     },

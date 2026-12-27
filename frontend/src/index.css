@@ -6308,6 +6308,182 @@ select:focus-visible,
   background-color: var(--surface-base);
 }
 
+/* Global dark-scheme neutral remapping so Intelligent UI, tables, drawers,
+   popovers, Projects, Artifacts, and Customize toolbars outside
+   [data-chat-surface="opencode"] follow every dark theme cleanly. */
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .bg-neutral-50,
+    .bg-neutral-50\/30,
+    .bg-neutral-50\/40,
+    .bg-neutral-50\/50,
+    .bg-neutral-50\/60,
+    .bg-neutral-50\/70,
+    .bg-neutral-50\/80,
+    .bg-neutral-50\/95,
+    .bg-slate-50,
+    .bg-gray-50,
+    .bg-zinc-50
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  background-color: var(--surface-raised);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .bg-neutral-100,
+    .bg-neutral-100\/40,
+    .bg-neutral-100\/50,
+    .bg-neutral-100\/60,
+    .bg-neutral-100\/70,
+    .bg-neutral-100\/80,
+    .bg-neutral-100\/90,
+    .bg-neutral-200,
+    .bg-neutral-200\/40,
+    .bg-neutral-200\/50,
+    .bg-neutral-200\/60,
+    .bg-neutral-200\/70,
+    .bg-neutral-200\/80,
+    .bg-slate-100,
+    .bg-slate-200,
+    .bg-gray-100,
+    .bg-zinc-100
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  background-color: var(--surface-inset);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .text-neutral-950,
+    .text-neutral-900,
+    .text-neutral-800,
+    .text-slate-950,
+    .text-slate-900,
+    .text-slate-800,
+    .text-gray-900,
+    .text-zinc-900
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  color: var(--text-strong);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .text-neutral-700,
+    .text-neutral-600,
+    .text-slate-700,
+    .text-slate-600,
+    .text-gray-700,
+    .text-gray-600,
+    .text-zinc-600
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  color: var(--text-weak);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .text-neutral-500,
+    .text-neutral-400,
+    .text-slate-500,
+    .text-slate-400,
+    .text-gray-500,
+    .text-zinc-500
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  color: var(--text-muted);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .border-neutral-100,
+    .border-neutral-200,
+    .border-neutral-200\/40,
+    .border-neutral-200\/50,
+    .border-neutral-200\/60,
+    .border-neutral-200\/70,
+    .border-neutral-200\/80,
+    .border-neutral-200\/90,
+    .border-neutral-300,
+    .border-neutral-300\/80,
+    .border-t-neutral-100,
+    .border-t-neutral-200,
+    .border-b-neutral-100,
+    .border-b-neutral-200,
+    .border-l-neutral-200,
+    .border-r-neutral-200,
+    .border-slate-200,
+    .border-slate-200\/60,
+    .border-slate-200\/80,
+    .border-slate-300,
+    .border-gray-200,
+    .border-zinc-200
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  border-color: var(--border-weak);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(.ring-neutral-200, .ring-neutral-300):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  --tw-ring-color: var(--border-weak);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(.divide-neutral-100, .divide-neutral-200):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  )
+  > :not(:last-child) {
+  border-color: var(--border-weak);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(
+    .hover\:bg-neutral-50:hover,
+    .hover\:bg-neutral-100:hover,
+    .hover\:bg-neutral-100\/80:hover,
+    .hover\:bg-neutral-200:hover
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  background-color: var(--surface-inset);
+}
+
+:root[data-color-scheme="dark"]
+  body
+  :is(.placeholder\:text-neutral-400::placeholder, .placeholder\:text-neutral-500::placeholder):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  color: var(--text-muted);
+}
+
 :root[data-color-scheme="dark"]
   body
   :is(

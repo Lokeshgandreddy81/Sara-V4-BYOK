@@ -32,7 +32,6 @@ import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
 import { MemoryManagerPanel } from "../components/MemoryManagerPanel";
-import { PrivacyDpdpPanel } from "../components/PrivacyDpdpPanel";
 import { UsageBudgetPanel } from "../components/UsageBudgetPanel";
 import { ProviderSignInRow } from "../components/ProviderSignIn";
 import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
@@ -664,7 +663,8 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   return (
     <div className="flex-1 w-full h-full min-w-0 bg-[var(--surface-base)] text-[var(--text-strong)] flex flex-col font-sans select-none overflow-y-auto overflow-x-hidden">
       <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-2 md:pt-8 pb-12 flex flex-col min-w-0">
-        {/* Title in Editorial Serif font matching design */}
+        {/* Title in Editorial Serif font matching design (hidden for floating Themes quick-pick) */}
+        {activeCategory !== "Themes" && (
         <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-11">
           <div className="min-w-0">
             <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
@@ -673,12 +673,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 : activeCategory === "Skills"
                   ? "Skills"
                   : activeCategory === "Memory"
-                    ? "Persistent Memory"
+                    ? "Memory"
                     : activeCategory === "Usage"
-                      ? "Usage & Spend Budgets"
-                      : activeCategory === "Themes"
-                        ? "Color Themes"
-                        : activeCategory}
+                      ? "Usage"
+                      : activeCategory}
             </h1>
             <p className="mt-1 text-[13px] text-[var(--text-muted)]">
               {activeCategory === "Providers"
@@ -686,17 +684,16 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 : activeCategory === "Skills"
                   ? "Extend model capabilities with specialized tools, workflows, and domain intelligence."
                   : activeCategory === "Memory"
-                    ? "Inspect, search, edit, and delete what Sara remembers across chats and projects."
+                    ? ""
                     : activeCategory === "Usage"
-                      ? "Monitor BYOK token spend across models and scheduled runs with monthly budget alerts."
-                      : activeCategory === "Themes"
-                        ? "Switch workspace color themes and customize per-theme accessibility preferences."
-                        : activeCategory === "Plugins"
+                      ? ""
+                      : activeCategory === "Plugins"
                           ? "Executable multi-step workflows that run with connectors from your own accounts."
                           : "Bring your own web search key and MCP servers. Sara uses them with your credentials."}
             </p>
           </div>
         </div>
+        )}
 
         {/* Navigation & Controls Toolbar */}
         {activeCategory !== "Memory" &&
@@ -2115,14 +2112,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onSignIn={() => void signIn()}
           />
         ) : activeCategory === "Memory" ? (
-          <>
-            <PrivacyDpdpPanel userId={userId} />
-            <MemoryManagerPanel
-              userId={userId}
-              searchQuery={searchQuery}
-              onSignIn={() => void signIn()}
-            />
-          </>
+          <MemoryManagerPanel
+            userId={userId}
+            searchQuery={searchQuery}
+            onSignIn={() => void signIn()}
+          />
         ) : activeCategory === "Usage" ? (
           <UsageBudgetPanel
             userId={userId}
@@ -2130,8 +2124,10 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onOpenConversation={onOpenConversation}
           />
         ) : activeCategory === "Themes" ? (
-          <div className="mt-8 w-full">
-            <ColorThemePicker />
+          <div className="fixed inset-0 z-40 flex items-center justify-center px-4 pointer-events-none">
+            <div className="pointer-events-auto w-full max-w-[600px]">
+              <ColorThemePicker />
+            </div>
           </div>
         ) : (
           <CustomizeSkillsTab
