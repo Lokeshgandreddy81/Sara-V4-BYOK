@@ -11,7 +11,7 @@ import {
 import { SkillRepository } from "../repositories/skillRepository.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { seedBuiltinSkills } from "./seedBuiltinSkills.js";
-import { executeBash } from "./sandboxTools.js";
+import { executeBash, openSkills } from "./sandboxTools.js";
 import { executeRead, executeWrite, runTool } from "../../../testSupport/fileTools.js";
 
 async function createTestSandbox() {
@@ -23,7 +23,7 @@ async function createTestSandbox() {
   await seedBuiltinSkills(repo);
 
   const skills = await repo.listVisible("user-1");
-  const paths = initSandbox("conv-sandbox-1", skills);
+  const paths = initSandbox("conv-sandbox-1", await openSkills(skills, repo));
 
   return {
     paths,

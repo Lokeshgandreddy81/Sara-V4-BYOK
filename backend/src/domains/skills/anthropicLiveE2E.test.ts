@@ -8,7 +8,7 @@ import { seedBuiltinSkills } from "./application/seedBuiltinSkills.js";
 import { buildSkillsPrompt } from "./application/promptBuilder.js";
 import { SKILL_TOOL_DEFINITION } from "./application/skillToolHandler.js";
 import { SANDBOX_TOOLS } from "../../platform/sandbox/toolDefinitions.js";
-import { executeSandboxTool } from "./application/sandboxTools.js";
+import { executeSandboxTool, openSkills } from "./application/sandboxTools.js";
 import { initSandbox } from "../../platform/sandbox/sandboxManager.js";
 import { runAnthropicToolLoop } from "./application/anthropicToolLoop.js";
 
@@ -34,7 +34,7 @@ describe("Live Anthropic E2E Tool Loop", () => {
 
     // Init sandbox
     const enabledSkills = await repo.getConversationSkills(conversationId, "test-user");
-    const sandbox = initSandbox(conversationId, enabledSkills);
+    const sandbox = initSandbox(conversationId, await openSkills(enabledSkills, repo));
 
     // Put a sample CSV in workspace
     const sampleCsvContent = `name,department,salary\nAlice,Engineering,95000\nBob,Marketing,62000\nCharlie,Engineering,105000\nDiana,Design,78000\n`;

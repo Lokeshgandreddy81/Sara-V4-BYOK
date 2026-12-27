@@ -9,6 +9,12 @@ import {
   type SkillItem,
 } from "../services/skillsApi";
 import { extractPdfText } from "../../artifacts";
+import { needsReview } from "../services/skillPresentation";
+import { onSkillReviewRequested } from "../services/skillReviewRequest";
+
+const SkillDetailModal = React.lazy(() =>
+  import("./SkillDetailModal").then((module) => ({ default: module.SkillDetailModal }))
+);
 
 export interface SkillsMenuModalProps {
   isOpen: boolean;
@@ -65,6 +71,7 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [reviewedId, setReviewedId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const currentUserIdRef = useRef(userId);
   currentUserIdRef.current = userId;
@@ -108,6 +115,7 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
     setError(null);
     setUploadError(null);
     setIsUploading(false);
+    setReviewedId(null);
   }, [userId]);
 
   useEffect(() => {
@@ -133,6 +141,8 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
       cancelled = true;
     };
   }, [isOpen, userId]);
+
+  useEffect(() => onSkillReviewRequested(setReviewedId), []);
 
   const handleToggle = async (skill: SkillItem) => {
     const requestUserId = userId;
@@ -208,7 +218,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
             skillMd: `---\nname: ${cleanName}\ndescription: Used for referencing and applying knowledge from ${file.name}\n---\n# ${file.name}\n\n${content}`,
             files: [],
             scope: "user",
-            approvalStatus: "approved",
           },
           requestUserId
         );
@@ -235,7 +244,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
             skillMd,
             files: [],
             scope: "user",
-            approvalStatus: "approved",
           },
           requestUserId
         );
@@ -245,7 +253,7 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
 
       if (!isCurrentUser(requestUserId)) return;
       setSkills((prev) => [created, ...prev.filter((s) => s.id !== created.id)]);
-      await handleToggle(created);
+      setReviewedId(created.id);
     } catch (err: unknown) {
       if (isCurrentUser(requestUserId)) {
         setUploadError(err instanceof Error ? err.message : "Failed to upload skill.");
@@ -254,6 +262,13 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
       if (isCurrentUser(requestUserId)) setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
+  };
+
+  /** Whoever trusts a skill from here wants to use it in this chat. */
+  const handleReviewed = (skill: SkillItem) => {
+    if (!isCurrentUser(userId)) return;
+    setSkills((prev) => prev.map((s) => (s.id === skill.id ? { ...s, ...skill } : s)));
+    if (!enabledIds.has(skill.id)) void handleToggle(skill);
   };
 
   // Strictly user-created custom skills appear here; built-in / platform skills are active defaults
@@ -270,140 +285,158 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
   }, [userCreatedSkills, searchQuery]);
 
   const enabledUserSkillsCount = useMemo(() => {
-    return enabledSkills.filter(isUserCreatedSkill).length;
+    return enabledSkills.filter((skill) => isUserCreatedSkill(skill) && !needsReview(skill)).length;
   }, [enabledSkills]);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/40 backdrop-blur-xs animate-in fade-in duration-150 select-none"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-lg bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="px-6 py-5 flex items-center justify-between">
-          <div>
-            <h2 className="text-[17px] font-semibold text-neutral-900 tracking-tight">
-              Skills for this chat
-            </h2>
-            <p className="text-[12.5px] text-neutral-500 mt-0.5">
-              Enable custom skills to provide project guidelines, files, and sandbox tools.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-xl text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition-colors cursor-pointer"
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/40 backdrop-blur-xs animate-in fade-in duration-150 select-none"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-lg bg-white rounded-3xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Search & Actions Bar */}
-        <div className="px-6 pb-3 flex items-center gap-2.5">
-          <div className="relative flex-1">
-            <Search
-              size={13}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
-            />
-            <input
-              type="text"
-              placeholder="Search custom skills…"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-neutral-100 focus:bg-neutral-200/60 text-[11px] text-neutral-900 placeholder-neutral-400 rounded-full border-0 outline-none transition-colors"
-            />
-          </div>
-
-          <input
-            type="file"
-            ref={fileInputRef}
-            accept=".zip,.md,.markdown,.pdf,application/pdf,text/markdown,text/plain"
-            onChange={handleFileUpload}
-            className="hidden"
-          />
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={visibleIsUploading}
-            className="flex items-center gap-1.5 h-8 px-3.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full text-[11px] font-medium transition-colors shrink-0 disabled:opacity-50 cursor-pointer border-0"
-          >
-            {visibleIsUploading ? (
-              <Loader2 size={12} className="animate-spin" />
-            ) : (
-              <Upload size={12} />
-            )}
-            <span>Upload</span>
-          </button>
-        </div>
-
-        {/* Upload error banner */}
-        {visibleUploadError && (
-          <div className="mx-6 mb-3 p-3 bg-neutral-100 rounded-2xl flex items-start gap-2 text-[11px] text-neutral-800 border-0">
-            <AlertCircle size={14} className="shrink-0 mt-0.5 text-neutral-800" />
-            <div className="flex-1">{visibleUploadError}</div>
-            <button
-              type="button"
-              onClick={() => setUploadError(null)}
-              className="text-neutral-500 hover:text-neutral-900 cursor-pointer border-0"
-            >
-              <X size={13} />
-            </button>
-          </div>
-        )}
-
-        {/* Content list */}
-        <div className="flex-1 overflow-y-auto px-6 py-2 space-y-3">
-          {visibleIsLoading ? (
-            <div className="flex flex-col items-center justify-center py-12 text-neutral-400 gap-2">
-              <Loader2 size={20} className="animate-spin text-neutral-900" />
-              <span className="text-[11px]">Loading skills…</span>
+            {/* Header */}
+            <div className="px-6 py-5 flex items-center justify-between">
+              <div>
+                <h2 className="text-[17px] font-semibold text-neutral-900 tracking-tight">
+                  Skills for this chat
+                </h2>
+                <p className="text-[12.5px] text-neutral-500 mt-0.5">
+                  Enable custom skills to provide project guidelines, files, and sandbox tools.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-xl text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
             </div>
-          ) : visibleError ? (
-            <div className="py-8 text-center text-neutral-800 text-[11px]">{visibleError}</div>
-          ) : userCreatedSkills.length === 0 ? (
-            <div className="py-12 text-center text-neutral-400 text-[11px]">
-              No custom skills yet. Upload a .md, .pdf, or .zip file to get started.
-            </div>
-          ) : filteredSkills.length === 0 ? (
-            <div className="py-12 text-center text-neutral-400 text-[11px]">
-              No custom skills match &ldquo;{searchQuery}&rdquo;.
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              {filteredSkills.map((skill) => (
-                <SkillRow
-                  key={skill.id}
-                  skill={skill}
-                  isEnabled={enabledIds.has(skill.id)}
-                  onToggle={() => handleToggle(skill)}
-                  onDelete={(e) => handleDelete(e, skill.id)}
+
+            {/* Search & Actions Bar */}
+            <div className="px-6 pb-3 flex items-center gap-2.5">
+              <div className="relative flex-1">
+                <Search
+                  size={13}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
                 />
-              ))}
-            </div>
-          )}
-        </div>
+                <input
+                  type="text"
+                  placeholder="Search custom skills…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-8 pr-3 py-1.5 bg-neutral-100 focus:bg-neutral-200/60 text-[11px] text-neutral-900 placeholder-neutral-400 rounded-full border-0 outline-none transition-colors"
+                />
+              </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 flex items-center justify-between text-[11px] text-neutral-500">
-          <span>
-            {enabledUserSkillsCount} skill{enabledUserSkillsCount === 1 ? "" : "s"} enabled
-          </span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-8 px-4 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full font-medium transition-colors cursor-pointer text-[11px] border-0"
-          >
-            Done
-          </button>
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept=".zip,.md,.markdown,.pdf,application/pdf,text/markdown,text/plain"
+                onChange={handleFileUpload}
+                className="hidden"
+              />
+
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={visibleIsUploading}
+                className="flex items-center gap-1.5 h-8 px-3.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full text-[11px] font-medium transition-colors shrink-0 disabled:opacity-50 cursor-pointer border-0"
+              >
+                {visibleIsUploading ? (
+                  <Loader2 size={12} className="animate-spin" />
+                ) : (
+                  <Upload size={12} />
+                )}
+                <span>Upload</span>
+              </button>
+            </div>
+
+            {/* Upload error banner */}
+            {visibleUploadError && (
+              <div className="mx-6 mb-3 p-3 bg-neutral-100 rounded-2xl flex items-start gap-2 text-[11px] text-neutral-800 border-0">
+                <AlertCircle size={14} className="shrink-0 mt-0.5 text-neutral-800" />
+                <div className="flex-1">{visibleUploadError}</div>
+                <button
+                  type="button"
+                  onClick={() => setUploadError(null)}
+                  className="text-neutral-500 hover:text-neutral-900 cursor-pointer border-0"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            )}
+
+            {/* Content list */}
+            <div className="flex-1 overflow-y-auto px-6 py-2 space-y-3">
+              {visibleIsLoading ? (
+                <div className="flex flex-col items-center justify-center py-12 text-neutral-400 gap-2">
+                  <Loader2 size={20} className="animate-spin text-neutral-900" />
+                  <span className="text-[11px]">Loading skills…</span>
+                </div>
+              ) : visibleError ? (
+                <div className="py-8 text-center text-neutral-800 text-[11px]">{visibleError}</div>
+              ) : userCreatedSkills.length === 0 ? (
+                <div className="py-12 text-center text-neutral-400 text-[11px]">
+                  No custom skills yet. Upload a .md, .pdf, or .zip file to get started.
+                </div>
+              ) : filteredSkills.length === 0 ? (
+                <div className="py-12 text-center text-neutral-400 text-[11px]">
+                  No custom skills match &ldquo;{searchQuery}&rdquo;.
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  {filteredSkills.map((skill) => (
+                    <SkillRow
+                      key={skill.id}
+                      skill={skill}
+                      isEnabled={enabledIds.has(skill.id)}
+                      onToggle={() =>
+                        needsReview(skill) ? setReviewedId(skill.id) : void handleToggle(skill)
+                      }
+                      onDelete={(e) => handleDelete(e, skill.id)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 py-4 flex items-center justify-between text-[11px] text-neutral-500">
+              <span>
+                {enabledUserSkillsCount} skill{enabledUserSkillsCount === 1 ? "" : "s"} enabled
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="h-8 px-4 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full font-medium transition-colors cursor-pointer text-[11px] border-0"
+              >
+                Done
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+      {hasCurrentUserSkills && reviewedId && (
+        <React.Suspense fallback={null}>
+          <SkillDetailModal
+            skillId={reviewedId}
+            onClose={() => setReviewedId(null)}
+            isAlreadyAdded
+            onSkillReviewed={handleReviewed}
+            onSkillDeleted={(deletedId) => {
+              setSkills((prev) => prev.filter((s) => s.id !== deletedId));
+              onSkillsChange(enabledSkillsForUser.filter((s) => s.id !== deletedId));
+            }}
+          />
+        </React.Suspense>
+      )}
+    </>
   );
 };
 
@@ -453,18 +486,23 @@ const SkillRow: React.FC<SkillRowProps> = ({ skill, isEnabled, onToggle, onDelet
           </button>
         )}
 
-        {/* Switch Toggle */}
-        <div
-          className={`w-9 h-5 rounded-full transition-colors relative shrink-0 flex items-center p-0.5 border-0 ${
-            isEnabled ? "bg-neutral-900" : "bg-neutral-200"
-          }`}
-        >
+        {needsReview(skill) ? (
+          <span className="rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white">
+            Review
+          </span>
+        ) : (
           <div
-            className={`w-4 h-4 rounded-full bg-white shadow-xs transform transition-transform duration-150 ${
-              isEnabled ? "translate-x-4" : "translate-x-0"
+            className={`w-9 h-5 rounded-full transition-colors relative shrink-0 flex items-center p-0.5 border-0 ${
+              isEnabled ? "bg-neutral-900" : "bg-neutral-200"
             }`}
-          />
-        </div>
+          >
+            <div
+              className={`w-4 h-4 rounded-full bg-white shadow-xs transform transition-transform duration-150 ${
+                isEnabled ? "translate-x-4" : "translate-x-0"
+              }`}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

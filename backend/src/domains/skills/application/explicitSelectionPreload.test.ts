@@ -1,6 +1,6 @@
 import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { getChatDatabase } from "../../../platform/database/chatDatabase.js";
+import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { SkillRepository } from "../repositories/skillRepository.js";
 import { runAnthropicToolLoop } from "./anthropicToolLoop.js";
 import { seedBuiltinSkills } from "./seedBuiltinSkills.js";
@@ -26,8 +26,7 @@ describe("Phase 3: Force-load on Explicit Selection", () => {
   let originalFetch: typeof globalThis.fetch;
 
   beforeEach(async () => {
-    const db = getChatDatabase();
-    repo = new SkillRepository(db);
+    repo = new SkillRepository(openChatDatabase(":memory:"));
     await seedBuiltinSkills(repo);
     originalFetch = globalThis.fetch;
   });

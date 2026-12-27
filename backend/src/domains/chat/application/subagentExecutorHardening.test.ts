@@ -67,6 +67,7 @@ test("loadChatSkillsContext populates skillAgents from SkillRepository while kee
     assert.equal(ctx.conversationSkills.length, 1);
     assert.deepEqual(Object.keys(ctx.conversationSkills[0] ?? {}).sort(), [
       "description",
+      "files",
       "id",
       "name",
       "scope",
@@ -79,12 +80,14 @@ test("loadChatSkillsContext populates skillAgents from SkillRepository while kee
 
     // Legacy SkillChatPort without listSkillAgents works cleanly
     const mockPortWithoutAgents: SkillChatPort = {
+      getChosenSkills: async () => [skill],
       getConversationSkills: async () => [skill],
       listVisible: async () => [skill],
       getUnpreloadedExplicitSkills: async () => [],
       logUsage: async () => undefined,
       markSkillPreloaded: async () => undefined,
       listFiles: async () => [],
+      getApproval: async () => null,
     };
     setSkillRepository(mockPortWithoutAgents as unknown as SkillRepository);
     const legacyCtx = await loadChatSkillsContext(

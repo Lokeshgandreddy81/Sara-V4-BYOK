@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  approveSkill,
   getConversationSkills,
   getSkills,
   keepSkillsForSavedConversation,
   setConversationSkills,
   setProjectSkills,
+  trustSkill,
   uploadSkill,
+  type SkillContents,
   type SkillItem,
 } from "./skillsApi";
 
@@ -219,5 +222,30 @@ test("skills chosen before the first message stay on when the chat is saved", as
       configurable: true,
       value: originalStorage,
     });
+  }
+});
+
+test("a decision covers exactly the version that was shown", async () => {
+  const originalFetch = globalThis.fetch;
+  const requests: unknown[] = [];
+  let answer = new Response();
+  globalThis.fetch = async (url, init = {}) => {
+    requests.push([url, init.method, JSON.parse(String(init.body))]);
+    return answer;
+  };
+  const shown = { id: "a b", version: 4, digest: "abc", name: "demo" } as SkillContents;
+
+  try {
+    answer = Response.json({ skill: { id: "a b", approvalStatus: "approved" } });
+    assert.equal((await trustSkill(shown, "account-a")).approvalStatus, "approved");
+    answer = Response.json({ error: "This skill has changed." }, { status: 409 });
+    await assert.rejects(approveSkill(shown, "account-a"), { message: "This skill has changed." });
+
+    assert.deepEqual(requests, [
+      ["/api/skills/a%20b/trust", "POST", { version: 4, digest: "abc" }],
+      ["/api/skills/a%20b/approve", "POST", { version: 4, digest: "abc" }],
+    ]);
+  } finally {
+    globalThis.fetch = originalFetch;
   }
 });

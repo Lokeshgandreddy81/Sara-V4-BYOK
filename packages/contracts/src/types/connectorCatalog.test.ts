@@ -79,11 +79,25 @@ test("Google Workspace connectors use the full endpoint and narrowed scopes", ()
   }
 });
 
-test("a stored server maps to its catalog connector by id, or by the same address", () => {
+test("a stored server maps to its catalog connector by its address, whatever id it claims", () => {
   assert.equal(
-    catalogIdForServer({ catalogId: "sentry", url: "https://elsewhere.example/" }),
+    catalogIdForServer({ catalogId: "sentry", url: "https://elsewhere.example/mcp" }),
+    undefined
+  );
+  assert.equal(
+    catalogIdForServer({ catalogId: "sentry", url: "https://mcp.sentry.dev.evil.example/mcp" }),
+    undefined
+  );
+  assert.equal(
+    catalogIdForServer({ catalogId: "sentry", url: "https://mcp.linear.app/mcp" }),
+    "linear"
+  );
+  // A vendor may move its server.
+  assert.equal(
+    catalogIdForServer({ catalogId: "sentry", url: "https://mcp.sentry.dev/v0/mcp" }),
     "sentry"
   );
+  assert.equal(catalogIdForServer({ url: "https://mcp.sentry.dev/v0/mcp" }), undefined);
   assert.equal(catalogIdForServer({ url: "https://mcp.sentry.dev/mcp/" }), "sentry");
   assert.equal(catalogIdForServer({ url: "https://MCP.SENTRY.DEV/mcp" }), "sentry");
   assert.equal(

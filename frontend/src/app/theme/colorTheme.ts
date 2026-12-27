@@ -1754,7 +1754,9 @@ export function resetPerThemeSettings(
   return { ...DEFAULT_PER_THEME_SETTINGS };
 }
 
-export const PICKER_ROW_HEIGHT_PX = 48;
+/** Compact rows for a mouse; full touch targets wherever FULL_ZOOM_VIEWPORT_QUERY matches. */
+export const PICKER_ROW_HEIGHT_PX = 34;
+export const PICKER_TOUCH_ROW_HEIGHT_PX = 44;
 export const PICKER_VIRTUALIZE_THRESHOLD = 30;
 export const PICKER_VIRTUAL_VIEWPORT_PX = 384;
 export const PICKER_VIRTUAL_OVERSCAN = 6;

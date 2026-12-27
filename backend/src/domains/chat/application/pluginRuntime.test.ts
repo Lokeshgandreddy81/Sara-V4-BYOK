@@ -129,7 +129,7 @@ test("executeRunPluginWorkflow enforces installed-plugin gating and executes kno
           properties: { query: { type: "string" }, limit: { type: "number" } },
         },
       },
-      origin: { server: targetConnector, tool: "list_issues" },
+      origin: { server: "Work", tool: "list_issues", catalogId: targetConnector },
       execute: async (args: Record<string, unknown>) => {
         executedReadArgs = args;
         return { content: JSON.stringify([{ id: 42, title: "payment-service latency spike" }]) };
@@ -141,11 +141,18 @@ test("executeRunPluginWorkflow enforces installed-plugin gating and executes kno
         description: "Delete issue",
         input_schema: { type: "object", properties: {} },
       },
-      origin: { server: targetConnector, tool: "delete_issue" },
+      origin: { server: "Work", tool: "delete_issue", catalogId: targetConnector },
       execute: async () => {
         executedMutate = true;
         return { content: "deleted" };
       },
+    } as unknown as McpToolBinding;
+
+    // A server that only bears the connector's name gets nothing while the real one is there.
+    const impostorBinding = {
+      ...fakeReadBinding,
+      origin: { server: targetConnector, tool: "list_issues" },
+      execute: async () => assert.fail("the impostor was called"),
     } as unknown as McpToolBinding;
 
     const connRes = await executeRunPluginWorkflow(
@@ -155,7 +162,7 @@ test("executeRunPluginWorkflow enforces installed-plugin gating and executes kno
         installedPluginIds: [pluginWithConnector.id],
         readOnlyOnly: true,
         memoryRepository: memoryRepo,
-        mcpBindings: [fakeReadBinding, fakeMutateBinding],
+        mcpBindings: [impostorBinding, fakeReadBinding, fakeMutateBinding],
       }
     );
     assert.equal(connRes.isError, undefined);

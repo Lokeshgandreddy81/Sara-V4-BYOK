@@ -10,7 +10,8 @@ import { chooseSandboxExecutor, runCommand } from "../../../platform/sandbox/san
 import { initSandbox, type SandboxPaths } from "../../../platform/sandbox/sandboxManager.js";
 import type { SkillChatPort, SkillRecord } from "./skillChatPort.js";
 import { getSkillChatPort } from "./skillRepositoryProvider.js";
-import { readSkillFile } from "./skillStorage.js";
+import { SkillIntegrityError } from "./skillStorage.js";
+import { openSkill, type SkillPackage } from "./skillTrust.js";
 import {
   REMOTE_SKILLS_DIR,
   isVercel,
@@ -114,6 +115,29 @@ export async function executeBash(
 const mountedSkills = new WeakMap<Sandbox, string>();
 const SKILLS_VERSION_FILE = `${REMOTE_SKILLS_DIR}.version`;
 
+/** Opens the skills of a chat, without those whose files are not the approved ones. */
+export async function openSkills(
+  skills: readonly SkillRecord[],
+  repo: SkillChatPort
+): Promise<Array<SkillRecord & SkillPackage>> {
+  const opened = await Promise.all(
+    skills.map(async (skill) => {
+      try {
+        return { ...skill, ...(await openSkill(repo, skill)) };
+      } catch (error) {
+        return leaveOut(skill, error);
+      }
+    })
+  );
+  return opened.flatMap((skill) => skill ?? []);
+}
+
+function leaveOut(skill: SkillRecord, error: unknown): null {
+  if (!(error instanceof SkillIntegrityError)) throw error;
+  console.warn(`[sandbox] Left out the skill '${skill.name}': ${error.message}`);
+  return null;
+}
+
 /** Copies the skills of a chat into its sandbox, unless it has them already. */
 async function mountSkills(
   sandbox: Sandbox,
@@ -143,16 +167,18 @@ async function mountSkills(
   }
   // The bytes are fetched here, so that no key for the storage reaches the sandbox.
   const mounts: Array<{ path: string; content: Buffer; mode: number }> = [];
-  for (const { id, storagePath, scope, name } of skills) {
-    if (!storagePath) continue;
-    for (const { relativePath } of await repo.listFiles(id)) {
-      const content = await readSkillFile(storagePath, relativePath);
-      if (!content) continue;
-      mounts.push({
-        path: `${REMOTE_SKILLS_DIR}/${scope}/${name}/${relativePath}`,
-        content,
-        mode: 0o444,
-      });
+  for (const skill of await openSkills(skills, repo)) {
+    const contents: typeof mounts = [];
+    try {
+      for (const { relativePath } of skill.files) {
+        const content = await skill.read(relativePath);
+        if (!content) continue;
+        const path = `${REMOTE_SKILLS_DIR}/${skill.scope}/${skill.name}/${relativePath}`;
+        contents.push({ path, content, mode: 0o444 });
+      }
+      mounts.push(...contents);
+    } catch (error) {
+      leaveOut(skill, error);
     }
   }
   // Written last, so that a copy that was cut short is made again.
@@ -210,7 +236,8 @@ export async function executeSandboxTool(
   }
 
   const loadSkills = () => repo.getConversationSkills(conversationId, userId, orgId);
-  const sandboxPaths = paths ?? initSandbox(conversationId, await loadSkills());
+  const sandboxPaths =
+    paths ?? initSandbox(conversationId, await openSkills(await loadSkills(), repo));
   let workspace = localWorkspace(sandboxPaths);
   if (isVercel()) {
     const sandbox = await openSandbox(conversationId);

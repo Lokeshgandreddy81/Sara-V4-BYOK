@@ -312,9 +312,17 @@ test.describe("Projects and scheduled-task mobile states", () => {
       await inspectState(page, "project-edit-details", viewport);
       const updatedName = `Updated mobile project ${viewport.name}`;
       await drawer.locator('input[type="text"]').fill(updatedName);
+      // Until the server confirms an edit, the app keeps it on the device and shows it after a
+      // reload, so the next size would not find the project under its old name.
+      const saveResponse = page.waitForResponse(
+        (response) =>
+          new URL(response.url()).pathname === "/api/projects" &&
+          response.request().method() === "PUT"
+      );
       await drawer.getByRole("button", { name: "Save project" }).click();
       await expect(drawer).toHaveCount(0);
       await expect(page.getByText(updatedName).first()).toBeVisible();
+      await saveResponse;
     }
   });
 

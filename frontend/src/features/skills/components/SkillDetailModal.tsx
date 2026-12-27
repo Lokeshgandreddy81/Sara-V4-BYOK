@@ -4,7 +4,9 @@ import { useChatAuth } from "../../../app/auth/useChatAuth";
 import {
   getSkillContents,
   addDirectorySkillToLibrary,
+  approveSkill,
   deleteSkill,
+  trustSkill,
   type SkillContents,
   type SkillItem,
 } from "../services/skillsApi";
@@ -13,13 +15,19 @@ import {
   formatSkillTitle,
   getSkillIcon,
   isBuiltinSkill,
+  needsReview,
 } from "../services/skillPresentation";
+import { SkillReview } from "./SkillReview";
 
 interface SkillDetailModalProps {
   skillId: string;
   onClose: () => void;
   onSkillAdded?: (skill: SkillItem) => void;
   onSkillDeleted?: (skillId: string) => void;
+  /** Called with a skill that has just been trusted or approved. */
+  onSkillReviewed?: (skill: SkillItem) => void;
+  /** Given when an admin decides about a skill that someone else has submitted. */
+  onReject?: () => void;
   isAlreadyAdded?: boolean;
 }
 
@@ -28,13 +36,17 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
   onClose,
   onSkillAdded,
   onSkillDeleted,
+  onSkillReviewed,
+  onReject,
   isAlreadyAdded = false,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid;
   const currentUserIdRef = useRef(userId);
   currentUserIdRef.current = userId;
-  const [activeTab, setActiveTab] = useState<"overview" | "contents" | "agents">("overview");
+  const [activeTab, setActiveTab] = useState<"review" | "overview" | "contents" | "agents">(
+    "overview"
+  );
   const [skillDataState, setSkillDataState] = useState<{
     userId: string | undefined;
     skillId: string;
@@ -55,6 +67,30 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
   const visibleAdded = hasCurrentSkillData ? added : isAlreadyAdded;
   const visibleIsAdding = hasCurrentSkillData && isAdding;
   const visibleIsDeleting = hasCurrentSkillData && isDeleting;
+  const isSubmission = onReject !== undefined;
+  const canDecide = skillData !== null && (isSubmission || needsReview(skillData));
+  const [isDeciding, setIsDeciding] = useState(false);
+  const [decisionError, setDecisionError] = useState<string | null>(null);
+
+  const handleApprove = async () => {
+    if (!skillData) return;
+    const requestUserId = userId;
+    setIsDeciding(true);
+    setDecisionError(null);
+    try {
+      const approve = isSubmission ? approveSkill : trustSkill;
+      const approved = await approve(skillData, requestUserId);
+      if (currentUserIdRef.current !== requestUserId) return;
+      onSkillReviewed?.(approved);
+      onClose();
+    } catch (err) {
+      if (currentUserIdRef.current === requestUserId) {
+        setDecisionError(err instanceof Error ? err.message : "The skill could not be turned on.");
+      }
+    } finally {
+      if (currentUserIdRef.current === requestUserId) setIsDeciding(false);
+    }
+  };
 
   const handleDelete = async () => {
     const requestUserId = userId;
@@ -89,11 +125,14 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
     setAdded(isAlreadyAdded);
     setIsAdding(false);
     setIsDeleting(false);
+    setIsDeciding(false);
+    setDecisionError(null);
 
     getSkillContents(skillId, requestUserId)
       .then((data) => {
         if (!cancelled && currentUserIdRef.current === requestUserId) {
           setSkillDataState({ userId: requestUserId, skillId, skill: data });
+          setActiveTab(isSubmission || needsReview(data) ? "review" : "overview");
           if (data.files && data.files.length > 0) {
             setSelectedFilePath(data.files[0].relativePath);
           }
@@ -111,7 +150,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [isAlreadyAdded, skillId, userId]);
+  }, [isAlreadyAdded, isSubmission, skillId, userId]);
 
   const handleAdd = async () => {
     if (visibleAdded || visibleIsAdding) return;
@@ -142,7 +181,12 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/45 backdrop-blur-xs p-4 sm:p-6 lg:p-8 animate-in fade-in duration-150 select-none">
-      <div className="bg-white rounded-3xl shadow-[0_30px_90px_-20px_rgba(0,0,0,0.3)] w-full max-w-5xl h-[86vh] max-h-[860px] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 border-0">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={formatSkillTitle(skillData?.name || "") || "Skill"}
+        className="bg-white rounded-3xl shadow-[0_30px_90px_-20px_rgba(0,0,0,0.3)] w-full max-w-5xl h-[86vh] max-h-[860px] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 border-0"
+      >
         {/* Header */}
         <div className="p-6 sm:p-7 pb-4 flex items-start justify-between gap-4 border-b border-neutral-100 shrink-0">
           <div className="flex items-center gap-4 sm:gap-4.5 min-w-0">
@@ -183,27 +227,29 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={handleAdd}
-              disabled={visibleAdded || visibleIsAdding}
-              className={`h-8 px-4 rounded-full text-[11px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer border-0 shadow-none ${
-                visibleAdded
-                  ? "bg-neutral-200/60 text-neutral-500 cursor-default"
-                  : "bg-neutral-900 hover:bg-neutral-800 text-white"
-              }`}
-            >
-              {visibleAdded ? (
-                <span>Added</span>
-              ) : visibleIsAdding ? (
-                <>
-                  <Loader2 size={13} className="animate-spin" />
-                  <span>Adding...</span>
-                </>
-              ) : (
-                <span>Add to library</span>
-              )}
-            </button>
+            {!canDecide && (
+              <button
+                type="button"
+                onClick={handleAdd}
+                disabled={visibleAdded || visibleIsAdding}
+                className={`h-8 px-4 rounded-full text-[11px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer border-0 shadow-none ${
+                  visibleAdded
+                    ? "bg-neutral-200/60 text-neutral-500 cursor-default"
+                    : "bg-neutral-900 hover:bg-neutral-800 text-white"
+                }`}
+              >
+                {visibleAdded ? (
+                  <span>Added</span>
+                ) : visibleIsAdding ? (
+                  <>
+                    <Loader2 size={13} className="animate-spin" />
+                    <span>Adding...</span>
+                  </>
+                ) : (
+                  <span>Add to library</span>
+                )}
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -217,6 +263,19 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
         {/* Segmented Tab Switcher */}
         <div className="px-6 sm:px-7 py-2.5 border-b border-neutral-100 bg-neutral-50/50 shrink-0">
           <div className="bg-neutral-200/50 p-0.5 rounded-full inline-flex items-center text-[11px] border-0">
+            {canDecide && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("review")}
+                className={`px-3.5 py-1 rounded-full transition-colors cursor-pointer border-0 ${
+                  activeTab === "review"
+                    ? "bg-white text-neutral-900 font-medium shadow-xs"
+                    : "text-neutral-500 hover:text-neutral-900 font-normal"
+                }`}
+              >
+                Review
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setActiveTab("overview")}
@@ -276,6 +335,15 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                 {visibleError}
               </div>
             </div>
+          ) : activeTab === "review" && skillData ? (
+            <SkillReview
+              skill={skillData}
+              isSubmission={isSubmission}
+              onShowFile={(path) => {
+                setSelectedFilePath(path);
+                setActiveTab("contents");
+              }}
+            />
           ) : activeTab === "overview" ? (
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
               {/* Quick Summary Grid */}
@@ -284,7 +352,7 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
                     Isolation
                   </span>
-                  <span className="text-[12px] font-medium text-neutral-800">Docker Sandbox</span>
+                  <span className="text-[12px] font-medium text-neutral-800">Sara's sandbox</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-neutral-100/70 border-0">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
@@ -444,6 +512,11 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
                   <pre className="whitespace-pre font-mono text-[11px] sm:text-[12px] text-neutral-850 selection:bg-neutral-200">
                     {selectedFile?.content || "(Binary or empty file content)"}
                   </pre>
+                  {selectedFile?.isCut && (
+                    <p className="mt-4 text-[11px] text-neutral-500">
+                      Only the beginning of this file is shown.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -508,6 +581,40 @@ export const SkillDetailModal: React.FC<SkillDetailModalProps> = ({
             </div>
           )}
         </div>
+
+        {canDecide && (
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t border-neutral-100 px-6 py-3.5 sm:px-7">
+            <p
+              role={decisionError ? "alert" : undefined}
+              className={`text-[11px] ${decisionError ? "text-red-700" : "text-neutral-500"}`}
+            >
+              {decisionError ?? (
+                <>
+                  Only this version (<span className="tabular-nums">{skillData.version}</span>). A
+                  change has to be reviewed again.
+                </>
+              )}
+            </p>
+            <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onReject ?? onClose}
+                className="h-8 cursor-pointer rounded-full border-0 px-3.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-950"
+              >
+                {isSubmission ? "Reject" : "Not now"}
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleApprove()}
+                disabled={isDeciding}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-neutral-900 px-4 text-[11px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-50"
+              >
+                {isDeciding && <Loader2 size={12} className="animate-spin" />}
+                {isSubmission ? "Approve" : "Trust this skill"}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

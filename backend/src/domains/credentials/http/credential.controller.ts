@@ -578,10 +578,35 @@ async function probeProviderModels(
       return;
     }
 
-    const discoveredMap = new Map<string, string>();
+    const NON_CHAT_MODEL_RE =
+      /(?:^|\/|-|_)(?:embed|embedding|rerank|moderation|guardrail|tts|whisper|transcrib|audio-only|speech|imagen|flux|dall-e|sdxl|stable-diffusion|veo|sora|kling|hy-mt)(?:$|\/|-|_|\d)/i;
+
+    const discoveredMap = new Map<
+      string,
+      { id: string; name: string; isFree?: boolean; supportsImages?: boolean }
+    >();
     for (const entry of rawEntries) {
       if (!entry || typeof entry.id !== "string" || !entry.id.trim()) continue;
       const id = entry.id.trim();
+      const record = entry as Record<string, unknown>;
+      const arch = record.architecture as
+        { input_modalities?: unknown; output_modalities?: unknown } | undefined;
+      if (provider === "openrouter" || provider === "custom") {
+        if (NON_CHAT_MODEL_RE.test(id)) continue;
+        if (Array.isArray(arch?.output_modalities) && !arch.output_modalities.includes("text")) {
+          continue;
+        }
+      }
+      const pricing = record.pricing as { prompt?: unknown; completion?: unknown } | undefined;
+      const isFree =
+        id.endsWith(":free") ||
+        (pricing?.prompt !== undefined &&
+          pricing?.completion !== undefined &&
+          Number(pricing.prompt) === 0 &&
+          Number(pricing.completion) === 0);
+      const supportsImages = Array.isArray(arch?.input_modalities)
+        ? arch.input_modalities.includes("image")
+        : undefined;
       const displayName =
         typeof entry.display_name === "string" && entry.display_name.trim()
           ? entry.display_name.trim()
@@ -589,7 +614,12 @@ async function probeProviderModels(
             ? entry.name.trim()
             : id;
       if (!discoveredMap.has(id)) {
-        discoveredMap.set(id, displayName);
+        discoveredMap.set(id, {
+          id,
+          name: displayName,
+          ...(provider === "openrouter" || provider === "custom" ? { isFree } : {}),
+          ...(supportsImages !== undefined ? { supportsImages } : {}),
+        });
       }
     }
 
@@ -605,9 +635,12 @@ async function probeProviderModels(
               id: model.id,
               available: discoveredMap.has(model.upstreamModelId),
             }));
-    const discoveredModels = [...discoveredMap.entries()]
-      .slice(0, 250)
-      .map(([id, name]) => ({ id, name }));
+    const discoveredModels = [...discoveredMap.values()]
+      .sort(
+        (a, b) =>
+          Number(Boolean(b.isFree)) - Number(Boolean(a.isFree)) || a.name.localeCompare(b.name)
+      )
+      .slice(0, 250);
 
     res.json({ valid: true, provider, models, discoveredModels });
   } catch {

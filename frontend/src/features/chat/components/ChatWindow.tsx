@@ -974,7 +974,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [handleSelectView]);
 
   const handleOpenCustomizeTab = useCallback(
-    (category: "Skills" | "Plugins" | "Connectors" | "Memory" | "Usage" | "Themes") => {
+    (category: "Skills" | "Plugins" | "Connectors" | "Memory" | "Usage" | "Themes" | "Privacy") => {
       handleSelectView("customize");
       setCustomizeInitialCategory(category);
     },

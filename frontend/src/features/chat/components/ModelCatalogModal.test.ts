@@ -15,7 +15,7 @@ test("buildModelCatalogSections distinguishes Free-key-required from ready and i
   });
 
   assert.equal(withoutOpenRouter[0]?.id, "free");
-  assert.equal(withoutOpenRouter[0]?.label, "OpenRouter Free");
+  assert.equal(withoutOpenRouter[0]?.label, "OpenRouter");
   assert.equal(withoutOpenRouter[0]?.connected, false);
 
   const connectedWithoutOpenRouter = buildModelCatalogSections({

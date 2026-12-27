@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PROVIDER_IDS } from "../types/models.js";
-import { WEB_SEARCH_SERVICE_IDS } from "../types/connectors.js";
+import { MAX_MCP_TOOL_NAME_LENGTH, WEB_SEARCH_SERVICE_IDS } from "../types/connectors.js";
 import { MAX_INSTALLED_PLUGINS, PLUGIN_CATALOG } from "../types/pluginCatalog.js";
 import {
   CHAT_ACTIVITY_LIMITS,
@@ -1786,6 +1786,19 @@ export const McpOAuthCompleteRequestSchema = z.object({
   state: z.string().trim().min(1).max(8192),
 });
 
+const McpToolNameSchema = z.string().min(1).max(MAX_MCP_TOOL_NAME_LENGTH);
+/** More than Sara takes from any server. */
+const MAX_REVIEWED_TOOLS = 1_000;
+
+/** What the user decided about a server's tools, with the exact definitions they have seen. */
+export const McpServerReviewRequestSchema = z.object({
+  tools: z
+    .record(McpToolNameSchema, z.string().regex(/^[\w-]{43}$/))
+    .refine((tools) => Object.keys(tools).length <= MAX_REVIEWED_TOOLS, "Too many tools."),
+  off: z.array(McpToolNameSchema).max(MAX_REVIEWED_TOOLS),
+  isInScheduledTasks: z.boolean(),
+});
+
 export const InstalledPluginsRequestSchema = z.object({
   pluginIds: z
     .array(z.string().trim().min(1).max(64))
@@ -2097,6 +2110,7 @@ export type ProviderOAuthStartRequest = z.infer<typeof ProviderOAuthStartRequest
 export type ProviderOAuthCompleteRequest = z.infer<typeof ProviderOAuthCompleteRequestSchema>;
 export type WebSearchConnectorRequest = z.infer<typeof WebSearchConnectorRequestSchema>;
 export type McpServerRequest = z.infer<typeof McpServerRequestSchema>;
+export type McpServerReviewRequest = z.infer<typeof McpServerReviewRequestSchema>;
 export type McpOAuthStartRequest = z.infer<typeof McpOAuthStartRequestSchema>;
 export type McpOAuthCompleteRequest = z.infer<typeof McpOAuthCompleteRequestSchema>;
 export type InstalledPluginsRequest = z.infer<typeof InstalledPluginsRequestSchema>;

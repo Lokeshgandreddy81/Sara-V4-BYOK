@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronRight, Search, X } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Search, X } from "lucide-react";
 import {
   getChatModels,
   getModelMeta,
@@ -54,7 +54,117 @@ interface ModelCatalogModalProps {
   onClose: () => void;
 }
 
-type CatalogFilter = "all" | "connected" | "free";
+export type ModelTypeFilter = "all" | "free" | "paid" | "vision";
+type CatalogFilter = ModelTypeFilter | "connected";
+
+const MODEL_FILTER_OPTIONS: ReadonlyArray<{ id: ModelTypeFilter; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "free", label: "Free" },
+  { id: "paid", label: "Paid" },
+  { id: "vision", label: "Vision" },
+];
+
+export function ModelFilterDropdown({
+  value,
+  onChange,
+  size = "sm",
+}: {
+  value: ModelTypeFilter;
+  onChange: (next: ModelTypeFilter) => void;
+  size?: "sm" | "md";
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [open]);
+
+  const activeLabel = MODEL_FILTER_OPTIONS.find((opt) => opt.id === value)?.label ?? "All";
+
+  return (
+    <div ref={rootRef} className="relative shrink-0">
+      <button
+        type="button"
+        data-testid="model-filter-dropdown"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Filter models: ${activeLabel}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((prev) => !prev);
+        }}
+        className={`inline-flex cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--text-muted,#808080)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-muted,#808080)] ${
+          size === "md"
+            ? "h-9 min-w-[92px] px-2.5 text-[12.5px] font-medium"
+            : "h-6 min-w-[78px] px-2 text-[11px] font-medium"
+        }`}
+      >
+        <span>{activeLabel}</span>
+        <ChevronDown
+          size={size === "md" ? 13 : 11}
+          aria-hidden="true"
+          className={`shrink-0 text-[var(--text-muted,#808080)] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-label="Filter models by type"
+          onClick={(e) => e.stopPropagation()}
+          className="absolute right-0 top-[calc(100%+4px)] z-[120] min-w-[112px] overflow-hidden rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--theme-picker-bg,var(--surface-base,#ffffff))] p-0.5 shadow-[0_10px_28px_rgba(0,0,0,0.22)]"
+        >
+          {MODEL_FILTER_OPTIONS.map((opt) => {
+            const isSelected = opt.id === value;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  onChange(opt.id);
+                  setOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[2px] border-0 px-2.5 py-1.5 text-left text-[11.5px] transition-colors ${
+                  isSelected
+                    ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
+                    : "bg-transparent font-normal text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--theme-picker-row-hover,var(--surface-raised))] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <span>{opt.label}</span>
+                {isSelected && (
+                  <Check size={12} strokeWidth={2} className="shrink-0 text-[var(--text-strong)]" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface ProviderSection {
   id: string;
@@ -125,17 +235,26 @@ export function buildModelCatalogSections({
     .filter((model) => matchesQuery(model, "Free OpenRouter"));
   if (
     freeModels.length > 0 &&
-    (filter === "all" || filter === "free" || (filter === "connected" && freeReady))
+    (filter === "all" ||
+      filter === "free" ||
+      filter === "vision" ||
+      (filter === "connected" && freeReady))
   ) {
-    sections.push({
-      id: "free",
-      label: "OpenRouter Free",
-      connected: freeReady,
-      isFree: true,
-      models: freeModels,
-      discoveredModels: [],
-      collapsed: false,
-    });
+    const visibleFree =
+      filter === "vision"
+        ? freeModels.filter((m) => Boolean(getModelMeta(m.id).inputModalities?.includes("image")))
+        : freeModels;
+    if (visibleFree.length > 0) {
+      sections.push({
+        id: "free",
+        label: "OpenRouter",
+        connected: freeReady,
+        isFree: true,
+        models: visibleFree,
+        discoveredModels: [],
+        collapsed: false,
+      });
+    }
   }
 
   if (filter === "free") {
@@ -173,7 +292,13 @@ export function buildModelCatalogSections({
     const providerModels = nonFreeModels.filter(
       (model) => getModelMeta(model.id).provider === providerId
     );
-    const models = providerModels.filter((model) => matchesQuery(model, providerLabel));
+    const models = providerModels.filter((model) => {
+      if (!matchesQuery(model, providerLabel)) return false;
+      const meta = getModelMeta(model.id);
+      if (filter === "paid") return !meta.isFree;
+      if (filter === "vision") return Boolean(meta.inputModalities?.includes("image"));
+      return true;
+    });
     // Live models that are already catalog entries show once, as the catalog entry, even
     // when the search hides that entry.
     const catalogUpstreamIds = new Set(
@@ -183,9 +308,14 @@ export function buildModelCatalogSections({
       connected && PROVIDER_CATALOG[providerId]?.modelListKind !== "agent"
         ? (discoveredModelsByProvider?.[providerId] ?? [])
         : [];
-    const discoveredModels = providerDiscovered.filter(
-      (item) => !catalogUpstreamIds.has(item.id) && matchesDiscoveredQuery(item, providerLabel)
-    );
+    const discoveredModels = providerDiscovered.filter((item) => {
+      if (catalogUpstreamIds.has(item.id) || !matchesDiscoveredQuery(item, providerLabel)) {
+        return false;
+      }
+      if (filter === "paid") return !(item.isFree ?? item.id.endsWith(":free"));
+      if (filter === "vision") return Boolean(item.supportsImages);
+      return true;
+    });
     const sectionCustomModelId =
       configuredCustomModelId &&
       customModel?.provider === providerId &&
@@ -327,29 +457,11 @@ export function ModelCatalogModal({
                 className="h-9 w-full rounded-[8px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] pl-8 pr-3 text-[13px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] outline-none transition-colors focus:border-black/25 focus:bg-[var(--surface-base,#ffffff)]"
               />
             </div>
-            <div className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] p-1">
-              {(
-                [
-                  { id: "all", label: "All" },
-                  { id: "connected", label: "Connected" },
-                  { id: "free", label: "Free" },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={filter === tab.id}
-                  onClick={() => setFilter(tab.id)}
-                  className={`rounded-[6px] border-0 px-2.5 py-1 text-[11.5px] font-medium transition-colors cursor-pointer ${
-                    filter === tab.id
-                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-xs"
-                      : "bg-transparent text-neutral-500 hover:text-neutral-900"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <ModelFilterDropdown
+              value={filter === "connected" ? "all" : filter}
+              onChange={(next) => setFilter(next)}
+              size="md"
+            />
           </div>
         </header>
 

@@ -20,6 +20,7 @@ import {
   setProjectSkills,
   downloadConversationFile,
   submitForReview,
+  trustSkill,
   approveSkill,
   rejectSkill,
   getAdminQueue,
@@ -66,7 +67,8 @@ skillRouter.put(
 );
 skillRouter.delete("/skills/:id", asyncHandler(deleteSkill));
 
-// Admin & Approval workflow
+// Review by the owner, or by an admin for skills that are shared
+skillRouter.post("/skills/:id/trust", asyncHandler(trustSkill));
 skillRouter.post("/skills/:id/submit-review", asyncHandler(submitForReview));
 skillRouter.post("/skills/:id/approve", asyncHandler(approveSkill));
 skillRouter.post("/skills/:id/reject", asyncHandler(rejectSkill));

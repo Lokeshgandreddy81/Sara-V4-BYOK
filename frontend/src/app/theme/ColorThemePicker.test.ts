@@ -95,7 +95,7 @@ test("ColorThemePicker virtualizes lists exceeding 30 themes and exposes accurat
   );
   assert.equal(windowAtMid.totalHeight, 42 * PICKER_ROW_HEIGHT_PX);
   assert.equal(windowAtMid.startIndex, 11);
-  assert.equal(windowAtMid.endIndex, 27);
+  assert.equal(windowAtMid.endIndex, 31);
   assert.equal(windowAtMid.offsetTop, 11 * PICKER_ROW_HEIGHT_PX);
   assert.equal(PICKER_VIRTUALIZE_THRESHOLD, 30);
 });

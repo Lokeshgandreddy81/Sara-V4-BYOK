@@ -6,7 +6,7 @@ import { seedBuiltinSkills } from "../application/seedBuiltinSkills.js";
 import { buildSkillsPrompt } from "../application/promptBuilder.js";
 import { SKILL_TOOL_DEFINITION } from "../application/skillToolHandler.js";
 import { SANDBOX_TOOLS } from "../../../platform/sandbox/toolDefinitions.js";
-import { executeSandboxTool } from "../application/sandboxTools.js";
+import { executeSandboxTool, openSkills } from "../application/sandboxTools.js";
 import { initSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { runAnthropicToolLoop } from "../application/anthropicToolLoop.js";
 
@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   console.log(`[Setup] Enabled skill: ${csvSkill.name} (ID: ${csvSkill.id})`);
 
   // 2. Initialize sandbox & prepare workspace
-  const sandbox = initSandbox(conversationId, enabledSkills);
+  const sandbox = initSandbox(conversationId, await openSkills(enabledSkills, repo));
   const sampleCsv = `name,department,salary\nAlice,Engineering,95000\nBob,Marketing,62000\nCharlie,Engineering,105000\nDiana,Design,78000\n`;
   const csvPath = path.join(sandbox.workspaceDir, "test_data.csv");
   fs.writeFileSync(csvPath, sampleCsv, "utf8");

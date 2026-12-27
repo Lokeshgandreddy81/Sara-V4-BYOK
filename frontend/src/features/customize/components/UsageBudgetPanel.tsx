@@ -1,36 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, DollarSign, Download, KeyRound } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
-
-function ToggleSwitch({
-  checked,
-  onChange,
-  label,
-}: {
-  checked: boolean;
-  onChange: () => void;
-  label: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      onClick={onChange}
-      className={`relative inline-flex h-[22px] w-[40px] shrink-0 items-center rounded-full border-0 p-0 transition-colors cursor-pointer ${
-        checked ? "bg-[var(--text-strong)]" : "bg-[var(--border-weak)]"
-      }`}
-    >
-      <span
-        aria-hidden="true"
-        className={`inline-block h-[18px] w-[18px] rounded-full bg-[var(--surface-base)] shadow-xs transition-transform ${
-          checked ? "translate-x-[20px]" : "translate-x-[2px]"
-        }`}
-      />
-    </button>
-  );
-}
+import { InkSwitch } from "./InkSwitch";
 
 function formatUsd(value: number): string {
   if (!Number.isFinite(value) || value === 0) return "$0.00";
@@ -482,9 +453,9 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({ userId, onSi
                     Pause paid models at 100% of limit
                   </div>
                 </div>
-                <ToggleSwitch
+                <InkSwitch
                   checked={hardCapDraft}
-                  onChange={() => setHardCapDraft((prev) => !prev)}
+                  onToggle={() => setHardCapDraft((prev) => !prev)}
                   label="Stop paid models at 100% of the budget"
                 />
               </div>
@@ -496,9 +467,9 @@ export const UsageBudgetPanel: React.FC<UsageBudgetPanelProps> = ({ userId, onSi
                     Switch to economy model at {thresholdDraft}%
                   </div>
                 </div>
-                <ToggleSwitch
+                <InkSwitch
                   checked={autoDowngradeDraft}
-                  onChange={() => setAutoDowngradeDraft((prev) => !prev)}
+                  onToggle={() => setAutoDowngradeDraft((prev) => !prev)}
                   label="Auto-downgrade paid calls at alert threshold"
                 />
               </div>

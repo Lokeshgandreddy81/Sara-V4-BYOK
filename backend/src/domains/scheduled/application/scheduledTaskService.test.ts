@@ -814,17 +814,6 @@ test("ScheduledTaskService runs as autonomous unattended agent with run-to-run h
   assert.equal(capturedOptions?.pluginInstructions, "Follow deep-research protocol.");
 });
 
-test("isReadOnlyMcpToolName permits read tools and blocks mutating tools for unattended runs", async () => {
-  const { isReadOnlyMcpToolName } = await import("../../chat/application/chat.service.js");
-  assert.equal(isReadOnlyMcpToolName("github_list_issues"), true);
-  assert.equal(isReadOnlyMcpToolName("slack_search_messages"), true);
-  assert.equal(isReadOnlyMcpToolName("gmail_get_thread"), true);
-  assert.equal(isReadOnlyMcpToolName("gmail_send_message"), false);
-  assert.equal(isReadOnlyMcpToolName("github_create_issue"), false);
-  assert.equal(isReadOnlyMcpToolName("linear_delete_issue"), false);
-  assert.equal(isReadOnlyMcpToolName("slack_post_message"), false);
-});
-
 test("ScheduledTaskService executes bound custom workflow without requiring a provider API key", async () => {
   const { CustomWorkflowRepository } =
     await import("../../chat/repositories/customWorkflowRepository.js");

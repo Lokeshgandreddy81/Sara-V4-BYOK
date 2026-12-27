@@ -11,7 +11,7 @@ import { runAnthropicToolLoop } from "./application/anthropicToolLoop.js";
 import { initSandbox } from "../../platform/sandbox/sandboxManager.js";
 import { SANDBOX_TOOLS } from "../../platform/sandbox/toolDefinitions.js";
 import { executeWrite } from "../../testSupport/fileTools.js";
-import { executeSandboxTool } from "./application/sandboxTools.js";
+import { executeSandboxTool, openSkills } from "./application/sandboxTools.js";
 import { SKILL_TOOL_DEFINITION } from "./application/skillToolHandler.js";
 
 async function setupE2EEnvironment() {
@@ -70,7 +70,7 @@ test("Skills E2E Integration - Full progressive loading & multi-tool workflow", 
     assert.ok(!systemPrompt.includes("import sys")); // instructions body is NOT yet injected
 
     // 4. Initialize sandbox & prepare test CSV file in workspace
-    const sandboxPaths = initSandbox(conversationId, enabledSkills);
+    const sandboxPaths = initSandbox(conversationId, await openSkills(enabledSkills, repo));
     await executeWrite(
       "sales.csv",
       "order_id,product,amount\n101,Desk,450\n102,Chair,150\n",

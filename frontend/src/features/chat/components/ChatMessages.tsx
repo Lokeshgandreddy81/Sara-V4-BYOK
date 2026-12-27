@@ -1376,7 +1376,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 const isFindMatch = findMatchedMessageIds?.has(message.id) ?? false;
                 const isActiveFind = activeFindMessageId === message.id;
                 const isNavigationHighlight = navigationHighlightId === message.id;
-                const canVirtualize = !isEditing && !isActiveFind && !isNavigationHighlight;
+                const isUserMoreMenuOpen = openMoreMenuId === `user-more:${message.id}`;
+                const canVirtualize =
+                  !isEditing && !isActiveFind && !isNavigationHighlight && !isUserMoreMenuOpen;
                 const highlightClass = getMessageHighlightClass(
                   "rounded-2xl",
                   isActiveFind || isNavigationHighlight,
@@ -1701,7 +1703,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     <div
                                       role="menu"
                                       aria-label="Message actions"
-                                      className="absolute right-0 top-full mt-1 z-40 w-48 rounded-[10px] border border-[var(--border-weak)] bg-[var(--surface-raised)] p-1 space-y-0.5 shadow-lg text-[12px] text-[var(--text-weak)] animate-in fade-in zoom-in-95 duration-100"
+                                      className="absolute right-0 top-full mt-1 z-50 w-48 rounded-[10px] border border-[var(--border-weak)] bg-[var(--surface-base)] p-1 space-y-0.5 shadow-lg text-[12px] text-[var(--text-weak)] animate-in fade-in zoom-in-95 duration-100"
                                     >
                                       {onRevertMessage && (
                                         <button

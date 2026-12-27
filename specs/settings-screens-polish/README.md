@@ -68,3 +68,29 @@ Decisions:
    retuned; and the removed per-row gear test is replaced by one for the per-theme Appearance
    setting (Crisp borders applies to the active theme only and follows it). The settings popover
    it used to open (`ThemeSettingsPopover`) is no longer reachable from the UI.
+
+## Update 2026-12-27: simpler screens
+
+Commit `a114f223` replaced these screens with simpler ones. The owner confirmed that it dropped
+these on purpose:
+
+- **Memory:** search, source filter, tags, injection preview, trash and undo.
+- **Usage:** source and provider filters, conversation sorting and pruning.
+- **Themes:** the appearance settings (Crisp borders, text size, sidebar mode, code syntax,
+  streaming, timestamps, Zen mode, Match OS theme). Values that people saved before still apply.
+
+Theme rows are 34 px with a mouse and 44 px, a full touch target, where
+`FULL_ZOOM_VIEWPORT_QUERY` matches (narrow or touch screens). The Playwright specs check both.
+
+### Privacy has its own page
+
+`a114f223` also took the Privacy controls off the Memory page. That was not on purpose: they were
+the only way to give or withdraw DPDP consent, switch redaction, confirm being 18+, and download or
+erase one's data. The owner chose a page of its own, so **Privacy** is now in the account menu after
+Themes (`PrivacyDpdpPanel`, in the same column, rows and switches as Memory and Usage).
+
+- The controls keep their labels, test ids and requests. `frontend/e2e/privacy-controls.spec.ts`
+  uses each of them from the account menu, on desktop and on a phone.
+- After erasing, Safari could drop the "Your data is erased" message: it cancels the sign-in
+  screen's download when a page load starts, and `lazyWithRetry` answers with a reload of its own.
+  The panel now sets the address before it loads the page, so either reload shows the message.

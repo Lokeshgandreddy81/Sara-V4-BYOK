@@ -1,9 +1,5 @@
-import crypto from "node:crypto";
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import os from "node:os";
 import AdmZip from "adm-zip";
 import {
   parseSkillZip,
@@ -12,12 +8,6 @@ import {
   SkillValidationError,
   MAX_SKILL_MD_BYTES,
 } from "./skillParser.js";
-import {
-  resolveSkillVersionDir,
-  writeSkillFilesToDisk,
-  readSkillFileWithVerification,
-  SkillIntegrityError,
-} from "./skillStorage.js";
 
 describe("Phase 2: Upload & Package Security Tests", () => {
   function createZip(
@@ -151,42 +141,5 @@ describe("Phase 2: Upload & Package Security Tests", () => {
       () => parseSkillZip(zipBuffer),
       (err: unknown) => err instanceof SkillValidationError && err.message.includes("200KB")
     );
-  });
-
-  test("Storage: immutable version storage and SHA256 checksum verification", () => {
-    const tmpStorage = fs.mkdtempSync(path.join(os.tmpdir(), "skill-store-test-"));
-    process.env["SKILLS_STORAGE_DIR"] = tmpStorage;
-
-    try {
-      const v1Dir = resolveSkillVersionDir("user", "test-skill", 1);
-      const v2Dir = resolveSkillVersionDir("user", "test-skill", 2);
-
-      assert.notEqual(v1Dir, v2Dir, "Versions must be stored in distinct immutable directories");
-
-      const fileContent = Buffer.from("Hello version 1 content", "utf8");
-      const sha256 = crypto.createHash("sha256").update(fileContent).digest("hex");
-      const fileEntry = {
-        relativePath: "data.txt",
-        content: fileContent,
-        sizeBytes: fileContent.length,
-        sha256,
-      };
-
-      writeSkillFilesToDisk(v1Dir, [fileEntry]);
-
-      // Read with hash verification: succeeds on valid hash
-      const verified = readSkillFileWithVerification(v1Dir, "data.txt", sha256);
-      assert.equal(verified.toString("utf8"), "Hello version 1 content");
-
-      // Tampering detection: if file on disk is modified, readSkillFileWithVerification throws
-      fs.writeFileSync(path.join(v1Dir, "data.txt"), "Tampered content!");
-      assert.throws(
-        () => readSkillFileWithVerification(v1Dir, "data.txt", sha256),
-        (err: unknown) =>
-          err instanceof SkillIntegrityError && err.message.includes("hash mismatch")
-      );
-    } finally {
-      fs.rmSync(tmpStorage, { recursive: true, force: true });
-    }
   });
 });

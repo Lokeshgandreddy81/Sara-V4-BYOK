@@ -119,7 +119,6 @@ import {
   executeRunPluginWorkflow,
 } from "../application/pluginRuntime.js";
 import { discoverMcpToolBindings } from "../application/subagentExternalAdapters.js";
-import { isReadOnlyMcpToolName } from "../application/chat.service.js";
 import {
   buildUserMemoriesSection,
   loadUserPromptGeniePreferences,
@@ -4138,10 +4137,9 @@ export async function handleRunPluginWorkflow(req: Request, res: Response): Prom
   }
   const connectorTools = await resolveUserConnectorTools(req);
   const signal = AbortSignal.timeout(25_000);
-  const rawBindings = connectorTools.mcpServers?.length
+  const mcpBindings = connectorTools.mcpServers?.length
     ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
     : [];
-  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
   const result = await executeRunPluginWorkflow(
     {
       pluginId,
@@ -4157,7 +4155,7 @@ export async function handleRunPluginWorkflow(req: Request, res: Response): Prom
       readOnlyOnly: true,
       trigger: "manual",
       webSearchFn: connectorTools.webSearchFn,
-      mcpBindings: readOnlyBindings,
+      mcpBindings,
       signal,
     }
   );
@@ -4667,10 +4665,9 @@ export async function handleRunCustomWorkflow(req: Request, res: Response): Prom
   const trigger = body.trigger === "chat" ? "chat" : "manual";
   const connectorTools = await resolveUserConnectorTools(req);
   const signal = AbortSignal.timeout(25_000);
-  const rawBindings = connectorTools.mcpServers?.length
+  const mcpBindings = connectorTools.mcpServers?.length
     ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
     : [];
-  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
   const result = await executeRunCustomWorkflow(
     workflow,
     {
@@ -4682,7 +4679,7 @@ export async function handleRunCustomWorkflow(req: Request, res: Response): Prom
       readOnlyOnly: true,
       trigger,
       webSearchFn: connectorTools.webSearchFn,
-      mcpBindings: readOnlyBindings,
+      mcpBindings,
       signal,
     }
   );
@@ -4842,10 +4839,9 @@ export async function handleReplayWorkflowRun(req: Request, res: Response): Prom
   }
   const connectorTools = await resolveUserConnectorTools(req);
   const signal = AbortSignal.timeout(25_000);
-  const rawBindings = connectorTools.mcpServers?.length
+  const mcpBindings = connectorTools.mcpServers?.length
     ? await discoverMcpToolBindings(connectorTools.mcpServers, signal).catch(() => [])
     : [];
-  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
 
   if (prior.kind === "custom") {
     const workflow = await new CustomWorkflowRepository().get(userId, prior.workflowId);
@@ -4864,7 +4860,7 @@ export async function handleReplayWorkflowRun(req: Request, res: Response): Prom
         readOnlyOnly: true,
         trigger: "manual",
         webSearchFn: connectorTools.webSearchFn,
-        mcpBindings: readOnlyBindings,
+        mcpBindings,
         signal,
       }
     );
@@ -4888,7 +4884,7 @@ export async function handleReplayWorkflowRun(req: Request, res: Response): Prom
       readOnlyOnly: true,
       trigger: "manual",
       webSearchFn: connectorTools.webSearchFn,
-      mcpBindings: readOnlyBindings,
+      mcpBindings,
       signal,
     }
   );

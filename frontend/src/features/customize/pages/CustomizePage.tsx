@@ -32,6 +32,7 @@ import { CustomizePluginsTab } from "../../plugins";
 import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
 import { MemoryManagerPanel } from "../components/MemoryManagerPanel";
+import { PrivacyDpdpPanel } from "../components/PrivacyDpdpPanel";
 import { UsageBudgetPanel } from "../components/UsageBudgetPanel";
 import { ProviderSignInRow } from "../components/ProviderSignIn";
 import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
@@ -48,12 +49,13 @@ import {
 } from "../../chat/publicApi";
 
 export type CustomizeCategory =
-  "Skills" | "Connectors" | "Plugins" | "Providers" | "Memory" | "Usage" | "Themes";
+  "Skills" | "Connectors" | "Plugins" | "Providers" | "Memory" | "Usage" | "Themes" | "Privacy";
 export type CustomizeSubTab = "Yours" | "Discover";
 
 export interface CustomizeScreenProps {
   initialCategory?: CustomizeCategory;
   onOpenConversation?: ((conversationId: string) => void) | undefined;
+  onCloseThemes?: (() => void) | undefined;
 }
 
 const SlidersFilterIcon: React.FC<{ size?: number; className?: string }> = ({
@@ -113,6 +115,7 @@ const PROVIDER_LOGO_CREATOR: Record<ProviderId, string> = {
 export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   initialCategory = "Providers",
   onOpenConversation,
+  onCloseThemes,
 }) => {
   const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("customize");
   const { user, signIn } = useChatAuth();
@@ -215,19 +218,19 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
     available: Record<string, boolean> | null;
     error: string | null;
   }>({ loading: false, available: null, error: null });
-  const [googleModelsModalOpen, setGoogleModelsModalOpen] = useState(false);
-  const [googleModelsSearch, setGoogleModelsSearch] = useState("");
+  const [modelsModalProviderId, setModelsModalProviderId] = useState<ProviderId | null>(null);
+  const [modelsModalSearch, setModelsModalSearch] = useState("");
   useEffect(() => {
-    if (!googleModelsModalOpen) return;
+    if (!modelsModalProviderId) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        setGoogleModelsModalOpen(false);
+        setModelsModalProviderId(null);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [googleModelsModalOpen]);
+  }, [modelsModalProviderId]);
   const [googleModelTests, setGoogleModelTests] = useState<
     Record<string, { loading: boolean; ok: boolean | null; message: string | null }>
   >({});
@@ -678,39 +681,40 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
       <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-2 md:pt-8 pb-12 flex flex-col min-w-0">
         {/* Title in Editorial Serif font matching design (hidden for floating Themes quick-pick) */}
         {activeCategory !== "Themes" && (
-        <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-11">
-          <div className="min-w-0">
-            <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
-              {activeCategory === "Providers"
-                ? "AI Providers & BYOK"
-                : activeCategory === "Skills"
-                  ? "Skills"
-                  : activeCategory === "Memory"
-                    ? "Memory"
-                    : activeCategory === "Usage"
-                      ? "Usage"
-                      : activeCategory}
-            </h1>
-            <p className="mt-1 text-[13px] text-[var(--text-muted)]">
-              {activeCategory === "Providers"
-                ? "Bring your own API keys for frontier reasoning, coding, and multimodal intelligence."
-                : activeCategory === "Skills"
-                  ? "Extend model capabilities with specialized tools, workflows, and domain intelligence."
-                  : activeCategory === "Memory"
-                    ? ""
-                    : activeCategory === "Usage"
+          <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-11">
+            <div className="min-w-0">
+              <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
+                {activeCategory === "Providers"
+                  ? "AI Providers & BYOK"
+                  : activeCategory === "Skills"
+                    ? "Skills"
+                    : activeCategory === "Memory"
+                      ? "Memory"
+                      : activeCategory === "Usage"
+                        ? "Usage"
+                        : activeCategory}
+              </h1>
+              <p className="mt-1 text-[13px] text-[var(--text-muted)]">
+                {activeCategory === "Providers"
+                  ? "Bring your own API keys for frontier reasoning, coding, and multimodal intelligence."
+                  : activeCategory === "Skills"
+                    ? "Extend model capabilities with specialized tools, workflows, and domain intelligence."
+                    : activeCategory === "Memory"
                       ? ""
-                      : activeCategory === "Plugins"
+                      : activeCategory === "Usage" || activeCategory === "Privacy"
+                        ? ""
+                        : activeCategory === "Plugins"
                           ? "Executable multi-step workflows that run with connectors from your own accounts."
                           : "Bring your own web search key and MCP servers. Sara uses them with your credentials."}
-            </p>
+              </p>
+            </div>
           </div>
-        </div>
         )}
 
         {/* Navigation & Controls Toolbar */}
         {activeCategory !== "Memory" &&
           activeCategory !== "Usage" &&
+          activeCategory !== "Privacy" &&
           activeCategory !== "Themes" && (
             <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full">
               {/* Left: Category tabs & segment toggle */}
@@ -1710,14 +1714,18 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                   </div>
                                 );
                               })()}
-                            {provider.id === "google" &&
+                            {provider.id !== "custom" &&
+                              models.length > 0 &&
                               (() => {
-                                const listedCount = googleModelAccess.available
-                                  ? models.filter(
-                                      (model) => googleModelAccess.available?.[model.id]
-                                    ).length
-                                  : 0;
-                                const q = googleModelsSearch.trim().toLowerCase();
+                                const isGoogle = provider.id === "google";
+                                const availability = isGoogle
+                                  ? googleModelAccess.available
+                                  : providerAvailabilityByProvider[provider.id];
+                                const listedCount = availability
+                                  ? models.filter((model) => availability[model.id]).length
+                                  : models.length;
+                                const isModalOpen = modelsModalProviderId === provider.id;
+                                const q = modelsModalSearch.trim().toLowerCase();
                                 const modalModels = q
                                   ? models.filter(
                                       (m) =>
@@ -1725,68 +1733,87 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                         m.id.toLowerCase().includes(q)
                                     )
                                   : models;
+                                const selectedModelId = resolveLiveModelId(
+                                  selectedModelMap[provider.id] || models[0]?.id || DEFAULT_MODEL_ID
+                                );
+                                const currentModel =
+                                  models.find((m) => m.id === selectedModelId) || models[0];
+                                const canOpenModal = isGoogle
+                                  ? Boolean(googleModelAccess.available)
+                                  : true;
                                 return (
                                   <div className="flex flex-col gap-2">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
-                                      <div className="flex items-center gap-2">
+                                      <div className="flex min-w-0 items-center gap-2">
                                         <span className="text-[12.5px] font-medium text-[var(--text-strong)]">
                                           Models
                                         </span>
-                                        {googleModelAccess.available && (
+                                        {canOpenModal && (
                                           <span
                                             role="status"
                                             className="rounded-full bg-[var(--surface-inset)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-weak)]"
                                           >
-                                            {listedCount} / {models.length}
+                                            {availability
+                                              ? `${listedCount} / ${models.length}`
+                                              : models.length}
+                                          </span>
+                                        )}
+                                        {!isGoogle && currentModel && (
+                                          <span className="truncate text-[11.5px] text-[var(--text-muted)]">
+                                            {currentModel.name}
                                           </span>
                                         )}
                                       </div>
                                       <div className="flex items-center gap-1.5">
-                                        {googleModelAccess.available && (
+                                        {canOpenModal && (
                                           <button
                                             type="button"
                                             onClick={() => {
-                                              setGoogleModelsSearch("");
-                                              setGoogleModelsModalOpen(true);
+                                              setModelsModalSearch("");
+                                              setModelsModalProviderId(provider.id);
                                             }}
                                             className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-[var(--text-strong)] px-3 text-[11.5px] font-medium text-[var(--surface-base)] transition-opacity hover:opacity-90 cursor-pointer"
                                           >
                                             View models
                                           </button>
                                         )}
-                                        <button
-                                          type="button"
-                                          onClick={() => void handleCheckGoogleModelAccess()}
-                                          disabled={googleModelAccess.loading}
-                                          className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-[var(--surface-inset)] px-3 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--border-weak)] disabled:cursor-wait disabled:opacity-60 cursor-pointer"
-                                        >
-                                          {googleModelAccess.loading
-                                            ? "Checking…"
-                                            : googleModelAccess.available
-                                              ? "Refresh"
-                                              : "Check access"}
-                                        </button>
+                                        {isGoogle && (
+                                          <button
+                                            type="button"
+                                            onClick={() => void handleCheckGoogleModelAccess()}
+                                            disabled={googleModelAccess.loading}
+                                            className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-[var(--surface-inset)] px-3 text-[11.5px] font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--border-weak)] disabled:cursor-wait disabled:opacity-60 cursor-pointer"
+                                          >
+                                            {googleModelAccess.loading
+                                              ? "Checking…"
+                                              : googleModelAccess.available
+                                                ? "Refresh"
+                                                : "Check access"}
+                                          </button>
+                                        )}
                                       </div>
                                     </div>
 
-                                    {!googleModelAccess.available && !googleModelAccess.error && (
-                                      <p className="m-0 text-[12px] text-[var(--text-muted)]">
-                                        Check which models your key can access.
-                                      </p>
-                                    )}
+                                    {isGoogle &&
+                                      !googleModelAccess.available &&
+                                      !googleModelAccess.error && (
+                                        <p className="m-0 text-[12px] text-[var(--text-muted)]">
+                                          Check which models your key can access.
+                                        </p>
+                                      )}
 
-                                    {googleModelAccess.error && (
+                                    {isGoogle && googleModelAccess.error && (
                                       <p role="status" className="m-0 text-[12px] text-rose-600">
                                         {googleModelAccess.error}
                                       </p>
                                     )}
 
-                                    {googleModelsModalOpen && googleModelAccess.available && (
+                                    {isModalOpen && canOpenModal && (
                                       <div
                                         role="dialog"
                                         aria-modal="true"
-                                        aria-label="Google Gemini models"
-                                        onClick={() => setGoogleModelsModalOpen(false)}
+                                        aria-label={`${provider.name} models`}
+                                        onClick={() => setModelsModalProviderId(null)}
                                         className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 px-4 backdrop-blur-[1px]"
                                       >
                                         <div
@@ -1801,21 +1828,21 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                             <input
                                               type="text"
                                               autoFocus
-                                              value={googleModelsSearch}
-                                              onChange={(e) =>
-                                                setGoogleModelsSearch(e.target.value)
-                                              }
-                                              placeholder="Filter Gemini models..."
-                                              aria-label="Filter Gemini models"
+                                              value={modelsModalSearch}
+                                              onChange={(e) => setModelsModalSearch(e.target.value)}
+                                              placeholder={`Filter ${provider.name} models...`}
+                                              aria-label={`Filter ${provider.name} models`}
                                               className="h-7 flex-1 border-0 bg-transparent text-[13.5px] text-[var(--text-strong)] placeholder:text-[var(--text-muted)] outline-none"
                                             />
                                             <span className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted)]">
-                                              {listedCount} / {models.length}
+                                              {availability
+                                                ? `${listedCount} / ${models.length}`
+                                                : models.length}
                                             </span>
                                             <button
                                               type="button"
                                               aria-label="Close models dialog"
-                                              onClick={() => setGoogleModelsModalOpen(false)}
+                                              onClick={() => setModelsModalProviderId(null)}
                                               className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
                                             >
                                               <X size={13} />
@@ -1829,59 +1856,119 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                               </div>
                                             ) : (
                                               modalModels.map((model) => {
-                                                const listed =
-                                                  googleModelAccess.available?.[model.id];
-                                                const result = googleModelTests[model.id];
-                                                return (
-                                                  <div
-                                                    key={model.id}
-                                                    className="rounded-lg px-2.5 py-2 transition-colors hover:bg-[var(--theme-picker-row-hover)]"
-                                                  >
-                                                    <div className="flex min-w-0 items-center justify-between gap-3">
-                                                      <span
-                                                        className={`min-w-0 truncate text-[13px] ${
-                                                          listed
-                                                            ? "text-[var(--text-strong)]"
-                                                            : "text-[var(--text-muted)]"
-                                                        }`}
-                                                      >
-                                                        {model.name}
-                                                      </span>
-                                                      <div className="flex shrink-0 items-center gap-2">
-                                                        {!listed && (
-                                                          <span className="text-[11px] text-[var(--text-muted)]">
-                                                            Not listed
-                                                          </span>
-                                                        )}
-                                                        <button
-                                                          type="button"
-                                                          onClick={() =>
-                                                            void handleCheckGoogleModelAccess(
-                                                              model.id
-                                                            )
-                                                          }
-                                                          disabled={
-                                                            !listed || Boolean(result?.loading)
-                                                          }
-                                                          className="rounded-full border-0 bg-transparent px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                                                const listed = availability
+                                                  ? availability[model.id]
+                                                  : true;
+                                                const result = isGoogle
+                                                  ? googleModelTests[model.id]
+                                                  : undefined;
+                                                const isSelected =
+                                                  !isGoogle && model.id === currentModel?.id;
+                                                const ctxLabel = model.contextWindowTokens
+                                                  ? model.contextWindowTokens >= 1_000_000
+                                                    ? `${(model.contextWindowTokens / 1_000_000).toFixed(1).replace(/\.?0+$/, "")}M`
+                                                    : `${Math.round(model.contextWindowTokens / 1000)}K`
+                                                  : model.tag || "";
+
+                                                if (isGoogle) {
+                                                  return (
+                                                    <div
+                                                      key={model.id}
+                                                      className="rounded-lg px-2.5 py-2 transition-colors hover:bg-[var(--theme-picker-row-hover)]"
+                                                    >
+                                                      <div className="flex min-w-0 items-center justify-between gap-3">
+                                                        <span
+                                                          className={`min-w-0 truncate text-[13px] ${
+                                                            listed
+                                                              ? "text-[var(--text-strong)]"
+                                                              : "text-[var(--text-muted)]"
+                                                          }`}
                                                         >
-                                                          {result?.loading ? "Testing…" : "Test"}
-                                                        </button>
+                                                          {model.name}
+                                                        </span>
+                                                        <div className="flex shrink-0 items-center gap-2">
+                                                          {!listed && (
+                                                            <span className="text-[11px] text-[var(--text-muted)]">
+                                                              Not listed
+                                                            </span>
+                                                          )}
+                                                          <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                              void handleCheckGoogleModelAccess(
+                                                                model.id
+                                                              )
+                                                            }
+                                                            disabled={
+                                                              !listed || Boolean(result?.loading)
+                                                            }
+                                                            className="rounded-full border-0 bg-transparent px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                                                          >
+                                                            {result?.loading ? "Testing…" : "Test"}
+                                                          </button>
+                                                        </div>
                                                       </div>
+                                                      {result?.message && (
+                                                        <p
+                                                          role="status"
+                                                          className={`m-0 mt-1 text-[11px] leading-4 ${
+                                                            result.ok
+                                                              ? "text-[var(--text-weak)]"
+                                                              : "text-rose-500"
+                                                          }`}
+                                                        >
+                                                          {result.message}
+                                                        </p>
+                                                      )}
                                                     </div>
-                                                    {result?.message && (
-                                                      <p
-                                                        role="status"
-                                                        className={`m-0 mt-1 text-[11px] leading-4 ${
-                                                          result.ok
-                                                            ? "text-[var(--text-weak)]"
-                                                            : "text-rose-500"
-                                                        }`}
-                                                      >
-                                                        {result.message}
-                                                      </p>
-                                                    )}
-                                                  </div>
+                                                  );
+                                                }
+
+                                                return (
+                                                  <button
+                                                    key={model.id}
+                                                    type="button"
+                                                    onClick={() => {
+                                                      setSelectedModelMap((prev) => ({
+                                                        ...prev,
+                                                        [provider.id]: model.id,
+                                                      }));
+                                                      setModelsModalProviderId(null);
+                                                    }}
+                                                    className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-lg border-0 px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                                                      isSelected
+                                                        ? "bg-[var(--surface-inset)] text-[var(--text-strong)]"
+                                                        : "bg-transparent text-[var(--text-strong)] hover:bg-[var(--theme-picker-row-hover)]"
+                                                    }`}
+                                                  >
+                                                    <span
+                                                      className={`min-w-0 truncate text-[13px] ${
+                                                        listed
+                                                          ? "text-[var(--text-strong)]"
+                                                          : "text-[var(--text-muted)]"
+                                                      }`}
+                                                    >
+                                                      {model.name}
+                                                    </span>
+                                                    <div className="flex shrink-0 items-center gap-2">
+                                                      {!listed && (
+                                                        <span className="text-[11px] text-[var(--text-muted)]">
+                                                          Not listed
+                                                        </span>
+                                                      )}
+                                                      {ctxLabel && (
+                                                        <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
+                                                          {ctxLabel}
+                                                        </span>
+                                                      )}
+                                                      {isSelected && (
+                                                        <Check
+                                                          size={13}
+                                                          className="shrink-0 text-[var(--text-strong)]"
+                                                        />
+                                                      )}
+                                                    </div>
+                                                  </button>
                                                 );
                                               })
                                             )}
@@ -1889,115 +1976,15 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
                                           <div className="flex items-center justify-between border-t border-[var(--border-weak)] bg-[var(--surface-raised)] px-3.5 py-2 text-[11px] text-[var(--text-muted)]">
                                             <span>Esc to close</span>
-                                            <span>Tests use a small amount of quota</span>
+                                            <span>
+                                              {isGoogle
+                                                ? "Tests use a small amount of quota"
+                                                : `${models.length} models`}
+                                            </span>
                                           </div>
                                         </div>
                                       </div>
                                     )}
-                                  </div>
-                                );
-                              })()}
-                            {/* Google lists and tests each model above, so it has no picker here. */}
-                            {provider.id !== "custom" &&
-                              provider.id !== "google" &&
-                              models.length > 0 &&
-                              (() => {
-                                const selectedModelId = resolveLiveModelId(
-                                  selectedModelMap[provider.id] || models[0]?.id || DEFAULT_MODEL_ID
-                                );
-                                const currentModel =
-                                  models.find((m) => m.id === selectedModelId) || models[0];
-                                const isDropdownOpen = openModelDropdownId === provider.id;
-
-                                return (
-                                  <div
-                                    className="relative flex flex-col items-start gap-2"
-                                    data-model-dropdown
-                                  >
-                                    <span className="text-[12px] font-medium text-neutral-700 shrink-0 select-none">
-                                      Model
-                                    </span>
-                                    <div className="relative w-full">
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          setOpenModelDropdownId((curr) =>
-                                            curr === provider.id ? null : provider.id
-                                          )
-                                        }
-                                        className="w-full h-10 px-3 bg-neutral-100 hover:bg-neutral-150/70 text-[12.5px] text-neutral-800 rounded-xl outline-none cursor-pointer flex items-center justify-between transition-colors select-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-300"
-                                      >
-                                        <span className="truncate">
-                                          {currentModel?.name}
-                                          {currentModel?.contextWindowTokens
-                                            ? ` • ${Math.round(currentModel.contextWindowTokens / 1000)}k`
-                                            : ""}
-                                        </span>
-                                        <ChevronDown
-                                          size={13}
-                                          className={`text-neutral-400 transition-transform duration-200 shrink-0 ml-1.5 ${
-                                            isDropdownOpen ? "rotate-180" : ""
-                                          }`}
-                                        />
-                                      </button>
-
-                                      {/* Custom Neat Dropdown Menu (No OS Native Blue Popup!) */}
-                                      {isDropdownOpen && (
-                                        <div className="absolute left-0 top-full mt-1.5 w-full max-h-60 overflow-y-auto bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] p-1 z-30 animate-in fade-in duration-100 border border-neutral-100/60">
-                                          {models.map((m) => {
-                                            const isSelected = m.id === currentModel?.id;
-                                            return (
-                                              <button
-                                                key={m.id}
-                                                type="button"
-                                                onClick={() => {
-                                                  setSelectedModelMap((prev) => ({
-                                                    ...prev,
-                                                    [provider.id]: m.id,
-                                                  }));
-                                                  setOpenModelDropdownId(null);
-                                                }}
-                                                className={`w-full px-3 py-2 text-left rounded-lg flex items-center justify-between text-[12.5px] cursor-pointer transition-colors border-0 ${
-                                                  isSelected
-                                                    ? "bg-neutral-100/90 text-neutral-900 font-medium"
-                                                    : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50"
-                                                }`}
-                                              >
-                                                <span className="truncate mr-2">{m.name}</span>
-                                                <div className="flex items-center gap-2 shrink-0">
-                                                  <span className="text-[11px] font-mono text-neutral-400">
-                                                    {m.contextWindowTokens
-                                                      ? `${Math.round(m.contextWindowTokens / 1000)}k`
-                                                      : m.tag || ""}
-                                                  </span>
-                                                  {(() => {
-                                                    const avail =
-                                                      providerAvailabilityByProvider[provider.id];
-                                                    if (!avail) return null;
-                                                    return (
-                                                      <span
-                                                        className={`text-[10px] font-medium ${
-                                                          avail[m.id]
-                                                            ? "text-emerald-700"
-                                                            : "text-neutral-400"
-                                                        }`}
-                                                      >
-                                                        {avail[m.id]
-                                                          ? "Listed for key"
-                                                          : "Not listed"}
-                                                      </span>
-                                                    );
-                                                  })()}
-                                                  {isSelected && (
-                                                    <Check size={13} className="text-neutral-900" />
-                                                  )}
-                                                </div>
-                                              </button>
-                                            );
-                                          })}
-                                        </div>
-                                      )}
-                                    </div>
                                   </div>
                                 );
                               })()}
@@ -2221,10 +2208,12 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             onSignIn={() => void signIn()}
             onOpenConversation={onOpenConversation}
           />
+        ) : activeCategory === "Privacy" ? (
+          <PrivacyDpdpPanel userId={userId ?? null} />
         ) : activeCategory === "Themes" ? (
           <div className="fixed inset-0 z-40 flex items-center justify-center px-4 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-[600px]">
-              <ColorThemePicker />
+              <ColorThemePicker {...(onCloseThemes ? { onClose: onCloseThemes } : {})} />
             </div>
           </div>
         ) : (

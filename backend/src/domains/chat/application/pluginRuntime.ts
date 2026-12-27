@@ -12,6 +12,7 @@ import {
   type WorkflowRunTrigger,
 } from "../repositories/workflowRunRepository.js";
 import type { WebSearchFn } from "./webTools.js";
+import { isReadingTool } from "./mcpToolSafety.js";
 import type { McpToolBinding } from "./subagentExternalAdapters.js";
 
 export const RUN_PLUGIN_WORKFLOW_TOOL_NAME = "run_plugin_workflow";
@@ -406,6 +407,25 @@ export async function executeRunPluginWorkflow(
   };
 }
 
+/**
+ * The tools of the wanted connectors, or of all when none is named. A name that sounds alike only
+ * counts when the connector itself is not there.
+ */
+function bindingsOf(
+  bindings: readonly McpToolBinding[],
+  wanted: ReadonlySet<string>
+): readonly McpToolBinding[] {
+  if (wanted.size === 0) return bindings;
+  const genuine = bindings.filter(({ origin }) => wanted.has(origin?.catalogId ?? ""));
+  if (genuine.length > 0) return genuine;
+  return bindings.filter(({ origin, definition }) =>
+    [...wanted].some(
+      (id) =>
+        origin?.server.toLowerCase().includes(id) || definition.name.toLowerCase().includes(id)
+    )
+  );
+}
+
 async function executeWorkflowSteps(params: {
   steps: readonly PluginWorkflowStep[];
   target: string;
@@ -531,18 +551,10 @@ async function executeWorkflowSteps(params: {
       const wanted = new Set(
         (step.connectorIds ?? defaultConnectorIds).map((id) => id.toLowerCase())
       );
-      const isSafeReadOnlyTool = (name: string) =>
-        !/(^|[_\-.:\s])(create|update|delete|remove|write|edit|post|send|publish|push|merge|close|refund|charge|drop|insert|patch|put|set|revoke|trigger|deploy|archive|trash|modify|add|append|upload|cancel|pause|resume|mutate|exec|run_command)($|[_\-.:\s])/i.test(
-          name
-        );
-      const matchingBindings = (ctx.mcpBindings ?? []).filter((binding) => {
-        const server = binding.origin?.server?.toLowerCase() ?? "";
-        const name = binding.definition.name.toLowerCase();
-        const matchesConnector =
-          wanted.size === 0 || [...wanted].some((id) => server.includes(id) || name.includes(id));
-        if (!matchesConnector) return false;
-        return !ctx.readOnlyOnly || isSafeReadOnlyTool(binding.definition.name);
-      });
+      const usableBindings = (ctx.mcpBindings ?? []).filter(
+        (binding) => !ctx.readOnlyOnly || isReadingTool(binding)
+      );
+      const matchingBindings = bindingsOf(usableBindings, wanted);
       if (matchingBindings.length === 0) {
         recordStep({
           stepId: step.id,
@@ -553,9 +565,7 @@ async function executeWorkflowSteps(params: {
           summary: `No connected read-only MCP tools found for [${[...wanted].join(", ") || "any"}]. Connect in Customize → Connectors to enable live queries.`,
         });
       } else {
-        const toInvoke = matchingBindings
-          .filter((b) => isSafeReadOnlyTool(b.definition.name))
-          .slice(0, 2);
+        const toInvoke = matchingBindings.filter(isReadingTool).slice(0, 2);
         const invocations: Array<{
           toolName: string;
           server?: string | undefined;

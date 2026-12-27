@@ -22,6 +22,8 @@ export interface McpServerConfig {
   name: string;
   url: string;
   bearerToken?: string | undefined;
+  /** Its entry in the catalog, if its address is the one of the vendor. */
+  catalogId?: string | undefined;
 }
 
 export interface McpToolBinding {
@@ -33,7 +35,9 @@ export interface McpToolBinding {
   execute: (input: Record<string, unknown>, signal: AbortSignal) => Promise<ToolLoopResult>;
   close?: () => Promise<void>;
   /** The connector server and its own name for the tool, for activity traces. */
-  origin?: { server: string; tool: string };
+  origin?: { server: string; tool: string; catalogId?: string | undefined };
+  /** What the server says about the tool. Undefined when it says nothing. */
+  isReadOnly?: boolean | undefined;
   /** Not in the model's tool list, which has no room for it. The model finds it by searching. */
   isUnlisted?: boolean;
 }
@@ -856,7 +860,12 @@ async function bindServerTools(
 
   const meta = metaFor(offer.isStateless, options);
   const bind = (
-    tool: { name: string; description: string; inputSchema: Record<string, unknown> },
+    tool: {
+      name: string;
+      description: string;
+      inputSchema: Record<string, unknown>;
+      isReadOnly?: boolean | undefined;
+    },
     run: (
       client: McpHttpClient,
       input: Record<string, unknown>,
@@ -881,7 +890,8 @@ async function bindServerTools(
       }
     },
     close: connection.close,
-    origin: { server: server.name, tool: tool.name },
+    origin: { server: server.name, tool: tool.name, catalogId: server.catalogId },
+    isReadOnly: tool.isReadOnly,
   });
 
   const bindings = offer.tools.slice(0, MAX_TOOLS_PER_SERVER).flatMap((rawTool) => {
@@ -890,8 +900,11 @@ async function bindServerTools(
     const name = typeof toolObj["name"] === "string" ? toolObj["name"].trim() : "";
     if (!name) return [];
     const schema = toolObj["inputSchema"];
+    const hint = (toolObj["annotations"] as { readOnlyHint?: unknown } | null | undefined)
+      ?.readOnlyHint;
     const tool = {
       name,
+      isReadOnly: typeof hint === "boolean" ? hint : undefined,
       description:
         typeof toolObj["description"] === "string"
           ? toolObj["description"]

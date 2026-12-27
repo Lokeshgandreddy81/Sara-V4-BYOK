@@ -6,10 +6,12 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Check, Search, Trash2, Upload } from "lucide-react";
+import { Check, Search, Trash2, Upload, X } from "lucide-react";
 import {
   COLOR_THEMES,
+  FULL_ZOOM_VIEWPORT_QUERY,
   PICKER_ROW_HEIGHT_PX,
+  PICKER_TOUCH_ROW_HEIGHT_PX,
   PICKER_VIRTUALIZE_THRESHOLD,
   PICKER_VIRTUAL_VIEWPORT_PX,
   THEME_ZOOM_SCALES,
@@ -29,6 +31,12 @@ import {
 
 const TYPEAHEAD_RESET_MS = 550;
 
+function subscribeTouchLayout(onChange: () => void): () => void {
+  const query = window.matchMedia(FULL_ZOOM_VIEWPORT_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
 export interface ColorThemePickerProps {
   /** Optional custom theme list (defaults to built-in COLOR_THEMES). */
   themes?: readonly ColorThemeDefinition[];
@@ -38,6 +46,8 @@ export interface ColorThemePickerProps {
   onSelectTheme?: (themeId: ColorThemeId) => void;
   /** Optional heading text; pass empty string to hide header. */
   heading?: string;
+  /** Optional callback to close the themes quick-pick screen. */
+  onClose?: () => void;
 }
 
 export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
@@ -45,6 +55,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   selectedThemeId,
   onSelectTheme,
   heading: _heading = "Color Theme",
+  onClose,
 }) => {
   const snapshot = useSyncExternalStore(
     subscribeColorTheme,
@@ -53,6 +64,13 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   );
 
   const activeThemeId = selectedThemeId ?? snapshot.activeThemeId;
+
+  const isTouchLayout = useSyncExternalStore(
+    subscribeTouchLayout,
+    () => window.matchMedia(FULL_ZOOM_VIEWPORT_QUERY).matches,
+    () => false
+  );
+  const rowHeight = isTouchLayout ? PICKER_TOUCH_ROW_HEIGHT_PX : PICKER_ROW_HEIGHT_PX;
 
   const [query, setQuery] = useState("");
   const [scrollTop, setScrollTop] = useState(0);
@@ -122,14 +140,19 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
   const virtualWindow = useMemo(
     () =>
       isVirtualized
-        ? computeVirtualWindow(visibleThemes.length, scrollTop)
+        ? computeVirtualWindow(
+            visibleThemes.length,
+            scrollTop,
+            PICKER_VIRTUAL_VIEWPORT_PX,
+            rowHeight
+          )
         : {
             startIndex: 0,
             endIndex: visibleThemes.length,
-            totalHeight: visibleThemes.length * PICKER_ROW_HEIGHT_PX,
+            totalHeight: visibleThemes.length * rowHeight,
             offsetTop: 0,
           },
-    [isVirtualized, visibleThemes.length, scrollTop]
+    [isVirtualized, visibleThemes.length, scrollTop, rowHeight]
   );
 
   const renderedThemes = useMemo(
@@ -154,8 +177,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
       if (!target) return;
       setFocusedIndex(index);
       if (isVirtualized && listboxRef.current) {
-        const rowTop = index * PICKER_ROW_HEIGHT_PX;
-        const rowBottom = rowTop + PICKER_ROW_HEIGHT_PX;
+        const rowTop = index * rowHeight;
+        const rowBottom = rowTop + rowHeight;
         const viewTop = listboxRef.current.scrollTop;
         const viewBottom = viewTop + PICKER_VIRTUAL_VIEWPORT_PX;
         if (rowTop < viewTop) {
@@ -173,7 +196,7 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
         });
       }
     },
-    [isVirtualized, visibleThemes]
+    [isVirtualized, visibleThemes, rowHeight]
   );
 
   const handleOptionKeyDown = useCallback(
@@ -245,6 +268,18 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
           <Upload size={11.5} aria-hidden="true" />
           <span>{importError ? importError : "Import"}</span>
         </button>
+        {onClose && (
+          <button
+            type="button"
+            data-testid="theme-close"
+            aria-label="Close themes"
+            title="Close"
+            onClick={onClose}
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
+          >
+            <X size={13} aria-hidden="true" />
+          </button>
+        )}
         <input
           ref={fileInputRef}
           type="file"
@@ -329,7 +364,8 @@ export const ColorThemePicker: React.FC<ColorThemePickerProps> = ({
                       commitSelection(theme.id);
                     }}
                     onKeyDown={(event) => handleOptionKeyDown(event, absoluteIndex, theme)}
-                    className={`group flex h-[34px] w-full items-center justify-between gap-3 rounded-lg px-2.5 select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
+                    style={{ height: rowHeight }}
+                    className={`group flex w-full items-center justify-between gap-3 rounded-lg px-2.5 select-none cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--theme-focus-ring)] ${
                       isSelected
                         ? "bg-[var(--surface-inset)]"
                         : "bg-transparent hover:bg-[var(--theme-picker-row-hover)]"

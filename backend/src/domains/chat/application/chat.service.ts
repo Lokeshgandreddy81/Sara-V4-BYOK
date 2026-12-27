@@ -93,6 +93,7 @@ import {
   type McpServerConfig,
   type McpToolBinding,
 } from "./subagentExternalAdapters.js";
+import { isReadingTool } from "./mcpToolSafety.js";
 import { SPECIALIST_CONTEXT_BUDGET_TOKENS } from "./agentLoopResilience.js";
 import { runProviderToolLoop, type ProviderToolExecutionContext } from "./providerToolLoop.js";
 import { createChatProgressDeltaHandler, stripChatProgressMetadata } from "./chatProgress.js";
@@ -461,16 +462,6 @@ export function isPlanModeToolAllowed(toolName: string): boolean {
 }
 
 /**
- * Returns true when an MCP connector tool name appears read-only (safe for unattended
- * scheduled runs where no user is present to approve mutations).
- */
-export function isReadOnlyMcpToolName(toolName: string): boolean {
-  return !/(^|[_\-.:\s])(create|update|delete|remove|write|edit|post|send|publish|push|merge|close|refund|charge|drop|insert|patch|put|set|revoke|trigger|deploy|archive|trash|modify|add|append|upload|cancel|pause|resume|mutate|exec|run_command)($|[_\-.:\s])/i.test(
-    toolName
-  );
-}
-
-/**
  * One thought line per tool call: the result trace recorded live for that call id (computed
  * from the full output, before any spill), else one derived from the trace itself, else the
  * generic line for tools that have no trace spec.
@@ -776,7 +767,7 @@ async function runAnthropicSkillsToolLoop(params: {
               params.options.mcpFetch,
               connectorMemory
             )
-          ).filter((binding) => isReadOnlyMcpToolName(binding.definition.name))
+          ).filter(isReadingTool)
         : await discoverMcpToolBindings(
             params.options.mcpServers ?? [],
             params.options.signal,
@@ -3384,10 +3375,9 @@ export async function runScheduledCustomWorkflow(params: {
       error: "Bound custom workflow no longer exists.",
     };
   }
-  const rawBindings = params.mcpServers?.length
+  const mcpBindings = params.mcpServers?.length
     ? await discoverMcpToolBindings(params.mcpServers, params.signal).catch(() => [])
     : [];
-  const readOnlyBindings = rawBindings.filter((b) => isReadOnlyMcpToolName(b.definition.name));
   try {
     const result = await executeRunCustomWorkflow(
       workflow,
@@ -3400,7 +3390,7 @@ export async function runScheduledCustomWorkflow(params: {
         readOnlyOnly: true,
         trigger: "scheduled",
         webSearchFn: params.webSearchFn,
-        mcpBindings: readOnlyBindings,
+        mcpBindings,
         signal: params.signal,
       }
     );
@@ -3493,6 +3483,6 @@ export async function runScheduledCustomWorkflow(params: {
       output,
     };
   } finally {
-    await closeMcpBindings(rawBindings).catch(() => undefined);
+    await closeMcpBindings(mcpBindings).catch(() => undefined);
   }
 }

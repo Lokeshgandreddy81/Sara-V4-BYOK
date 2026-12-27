@@ -452,7 +452,14 @@ export function parseSkillZip(zipBuffer: Buffer): ParsedSkillPackage {
     if (entry.isDirectory) continue;
 
     const isSymlink = ((entry.attr >>> 16) & 0o170000) === 0o120000;
-    const content = entry.getData();
+    let content: Buffer;
+    try {
+      content = entry.getData();
+    } catch {
+      throw new SkillValidationError(
+        `${entry.entryName} cannot be unpacked. It may be damaged, or protected with a password.`
+      );
+    }
     rawFiles.push({
       relativePath: entry.entryName,
       content,

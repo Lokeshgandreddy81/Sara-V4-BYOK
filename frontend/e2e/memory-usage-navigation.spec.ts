@@ -189,9 +189,7 @@ async function openAccountMenu(page: Page) {
   return menu;
 }
 
-test("account menu order, customize tabs, Memory dropdowns, and Usage controls", async ({
-  page,
-}) => {
+test("account menu order, customize tabs, Memory list, and Usage controls", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 });
   await mockApi(page);
 
@@ -200,37 +198,48 @@ test("account menu order, customize tabs, Memory dropdowns, and Usage controls",
   // 1. Account menu renders items in exact order.
   const menu = await openAccountMenu(page);
   const items = menu.getByRole("menuitem");
-  await expect(items).toHaveText(["Archive", "Feedback", "Memory", "Usage", "Themes", "Log out"]);
+  await expect(items).toHaveText([
+    "Archive",
+    "Feedback",
+    "Memory",
+    "Usage",
+    "Themes",
+    "Privacy",
+    "Log out",
+  ]);
 
-  // 2. Navigate to Memory via account menu and verify custom dropdown + collapsed preview.
+  // 2. Navigate to Memory via account menu: the switch, the saved memories, and deleting one.
   await menu.getByRole("menuitem", { name: "Memory" }).click();
-  const sourceFilter = page.getByTestId("memory-filter-source");
-  await expect(sourceFilter).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Memory", exact: true })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Reference saved memories" })).toHaveAttribute(
+    "aria-checked",
+    "true"
+  );
+  const kept = page.getByText("Prefer concise, direct answers with bullet points.");
+  const deleted = page.getByText("Use strict TypeScript with explicit types.");
+  await expect(kept).toBeVisible();
+  await expect(deleted).toBeVisible();
 
-  await sourceFilter.click();
-  const listbox = page.getByRole("listbox", { name: "Filter memories by source" });
-  await expect(listbox).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(listbox).toBeHidden();
+  const deleteRequest = page.waitForRequest(
+    (request) =>
+      request.method() === "DELETE" &&
+      new URL(request.url()).pathname === "/api/chat/memories/mem-2"
+  );
+  await page.getByRole("button", { name: "Delete memory" }).nth(1).click();
+  await deleteRequest;
+  await expect(deleted).toHaveCount(0);
+  await expect(kept).toBeVisible();
 
-  await sourceFilter.click();
-  await expect(listbox).toBeVisible();
-  await page.getByRole("heading", { name: "Persistent Memory" }).click();
-  await expect(listbox).toBeHidden();
-
-  const previewToggle = page
-    .getByTestId("memory-injection-preview")
-    .locator("button[aria-expanded]");
-  await expect(previewToggle).toHaveAttribute("aria-expanded", "false");
-
-  // 3. Navigate to Usage via account menu and verify custom dropdowns & switches.
+  // 3. Navigate to Usage via account menu and verify the window, the budget and its switches.
   const menu2 = await openAccountMenu(page);
   await menu2.getByRole("menuitem", { name: "Usage" }).click();
 
-  await expect(page.getByTestId("usage-source-filter")).toBeVisible();
-  await expect(page.getByTestId("usage-provider-filter")).toBeVisible();
-  await expect(page.getByTestId("usage-prune-window")).toBeVisible();
-  await expect(page.getByTestId("usage-conv-sort")).toBeVisible();
+  await expect(
+    page.getByRole("group", { name: "Usage window" }).getByRole("button", { name: "30d" })
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Export CSV" })).toBeVisible();
+  await expect(page.getByText("claude-sonnet-5.5")).toBeVisible();
+  await expect(page.getByLabel("Monthly limit")).toHaveValue("25");
 
   await expect(
     page.getByRole("switch", { name: "Stop paid models at 100% of the budget" })

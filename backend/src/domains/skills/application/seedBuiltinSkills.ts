@@ -1,6 +1,8 @@
 import { SkillRepository, type SkillScope } from "../repositories/skillRepository.js";
 import { parseSkillPackage, type RawFileInput } from "./skillParser.js";
 import { createSkillStoragePath, persistSkillFiles } from "./skillStorage.js";
+import { packageDigest } from "./skillTrust.js";
+import { linkCategories, saveNextVersion } from "./skillVersions.js";
 import { randomUUID } from "node:crypto";
 
 const HELLO_FORMAT_MD = `---
@@ -115,6 +117,7 @@ Scaffold microservices using the layered domain architecture:
 - models/ for SQLAlchemy ORM
 `;
 
+/** Sets up the skills that are part of Sara's code. */
 export async function seedBuiltinSkills(repo = new SkillRepository()): Promise<void> {
   const seedItems: Array<{
     name: string;
@@ -159,11 +162,26 @@ export async function seedBuiltinSkills(repo = new SkillRepository()): Promise<v
     },
   ];
 
-  for (const item of seedItems) {
-    const existing = await repo.getByNameAndScope(item.name, item.scope);
-    if (existing) continue;
+  const seeds = await Promise.all(
+    seedItems.map(async ({ name, scope, files }) => {
+      const parsed = parseSkillPackage(files);
+      const existing = await repo.getByNameAndScope(name, scope);
+      // One that an older Sara has set up follows the code, unless an admin has changed it.
+      const isOutdated =
+        existing?.version === 1 &&
+        packageDigest(await repo.listFiles(existing.id)) !== packageDigest(parsed.files);
+      return { scope, parsed, existing, isOutdated };
+    })
+  );
 
-    const parsed = parseSkillPackage(item.files);
+  for (const { scope, parsed, existing, isOutdated } of seeds) {
+    if (existing) {
+      if (isOutdated) {
+        await saveNextVersion(repo, existing, parsed, existing.approvalStatus ?? "approved");
+      }
+      continue;
+    }
+
     const id = randomUUID();
     const versionDir = createSkillStoragePath(id, 1);
     await persistSkillFiles(versionDir, parsed.files);
@@ -172,7 +190,7 @@ export async function seedBuiltinSkills(repo = new SkillRepository()): Promise<v
       id,
       name: parsed.name,
       description: parsed.description,
-      scope: item.scope,
+      scope,
       ownerId: null,
       orgId: null,
       storagePath: versionDir,
@@ -180,7 +198,7 @@ export async function seedBuiltinSkills(repo = new SkillRepository()): Promise<v
       isActive: true,
       icon: parsed.icon,
       author: parsed.author,
-      sourceLabel: item.scope === "directory" ? "from Directory" : "Built-in",
+      sourceLabel: scope === "directory" ? "from Directory" : "Built-in",
       changelog: parsed.changelog || "Initial release",
       toolsRequired: parsed.toolsRequired || [],
       approvalStatus: "approved",
@@ -204,11 +222,6 @@ export async function seedBuiltinSkills(repo = new SkillRepository()): Promise<v
     }
 
     // Link categories
-    if (parsed.categories) {
-      for (const catName of parsed.categories) {
-        const catId = await repo.ensureCategory(catName);
-        await repo.linkSkillCategory(created.id, catId);
-      }
-    }
+    await linkCategories(repo, created.id, parsed);
   }
 }

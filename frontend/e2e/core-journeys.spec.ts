@@ -171,7 +171,10 @@ for (const [size, viewport] of [
   test(`the menu button covers no title or back button on a ${size}`, async ({ page }) => {
     test.slow();
     await page.setViewportSize(viewport);
-    await openSara(page);
+    const sara = await openSara(page);
+    // The router writes its first history entry after the page has loaded. Safari counts that as a
+    // navigation, which would interrupt the next one.
+    await expect(sara.composer).toBeVisible({ timeout: 15_000 });
     for (const view of [
       "projects",
       "artifacts",

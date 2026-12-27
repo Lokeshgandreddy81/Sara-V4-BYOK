@@ -16,6 +16,7 @@ import {
   MessageSquareQuote,
   Brain,
   Palette,
+  ShieldCheck,
   LogOut,
   Search,
   CircleStop,
@@ -171,7 +172,7 @@ interface ChatSidebarProps {
       | "archived"
       | "feedback"
   ) => void;
-  onOpenCustomizeCategory?: (category: "Memory" | "Usage" | "Themes") => void;
+  onOpenCustomizeCategory?: (category: "Memory" | "Usage" | "Themes" | "Privacy") => void;
   dueFlashcardsCount?: number;
   onOpenDueFlashcards?: () => void;
   forkLineageById?: Record<string, { parentId: string; parentTitle: string }>;
@@ -608,6 +609,22 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 className="shrink-0 text-[var(--text-muted,#808080)]"
               />
               <span className="flex-1">Themes</span>
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setAccountMenuOpen(false);
+                onOpenCustomizeCategory?.("Privacy");
+              }}
+              className="flex h-8 w-full items-center gap-2.5 rounded-[6px] border-0 bg-transparent px-2.5 text-left font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+            >
+              <ShieldCheck
+                size={14}
+                strokeWidth={1.75}
+                className="shrink-0 text-[var(--text-muted,#808080)]"
+              />
+              <span className="flex-1">Privacy</span>
             </button>
             {user && (
               <>

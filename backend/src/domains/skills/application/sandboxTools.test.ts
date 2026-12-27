@@ -46,6 +46,7 @@ async function useChat(
   const repo = {
     getConversationSkills: async () => skills,
     listFiles: async () => [],
+    getApproval: async () => null,
   } as unknown as SkillChatPort;
   const run = (tool: string, input: Record<string, unknown>, signal?: AbortSignal) =>
     executeSandboxTool(tool, input, id, paths, repo, "user-1", null, signal, {

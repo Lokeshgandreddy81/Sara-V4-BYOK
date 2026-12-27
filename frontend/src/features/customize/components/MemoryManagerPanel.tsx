@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { KeyRound, Plus, Trash2 } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
+import { InkSwitch } from "./InkSwitch";
 
 export type MemoryCategory = "preference" | "fact" | "project" | "workflow" | "general";
 
@@ -183,24 +184,12 @@ export const MemoryManagerPanel: React.FC<MemoryManagerPanelProps> = ({ userId, 
             Let Sara save and use memories when responding.
           </div>
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={autoCaptureEnabled}
-          aria-label="Reference saved memories"
+        <InkSwitch
+          checked={autoCaptureEnabled}
+          onToggle={() => void handleToggleAutoCapture(!autoCaptureEnabled)}
+          label="Reference saved memories"
           disabled={savingSettings}
-          onClick={() => void handleToggleAutoCapture(!autoCaptureEnabled)}
-          className={`relative inline-flex h-[22px] w-[40px] shrink-0 items-center rounded-full border-0 p-0 transition-colors cursor-pointer disabled:opacity-50 ${
-            autoCaptureEnabled ? "bg-[var(--text-strong)]" : "bg-[var(--border-weak)]"
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className={`inline-block h-[18px] w-[18px] rounded-full bg-[var(--surface-base)] shadow-xs transition-transform ${
-              autoCaptureEnabled ? "translate-x-[20px]" : "translate-x-[2px]"
-            }`}
-          />
-        </button>
+        />
       </div>
 
       {error && (

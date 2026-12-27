@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -141,10 +142,17 @@ describe("Milestone M5b: Edit, Glob, and Read offset/limit", () => {
   test("Edit blocks /mnt/skills modifications, path traversal, and symlink escapes", async () => {
     const skillDir = path.join(tmpRoot, "skill-src");
     fs.mkdirSync(skillDir, { recursive: true });
-    fs.writeFileSync(path.join(skillDir, "SKILL.md"), "# Original Skill\n", "utf8");
+    const skillMd = "# Original Skill\n";
+    fs.writeFileSync(path.join(skillDir, "SKILL.md"), skillMd, "utf8");
+    const sha256 = createHash("sha256").update(skillMd).digest("hex");
 
     const { paths } = withSandbox(tmpRoot, "conv-edit-sec", [
-      { name: "demo-skill", scope: "builtin", storagePath: skillDir },
+      {
+        name: "demo-skill",
+        scope: "builtin",
+        storagePath: skillDir,
+        files: [{ relativePath: "SKILL.md", sha256 }],
+      },
     ]);
 
     const mntAttempt = await executeEdit(

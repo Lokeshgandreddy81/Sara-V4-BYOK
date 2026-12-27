@@ -7,6 +7,7 @@ import {
   initSandbox,
   cleanupSandbox,
   cleanupOldSandboxes,
+  type SkillMount,
 } from "../../../platform/sandbox/sandboxManager.js";
 import { UnsafeLocalSandboxExecutor } from "../../../platform/sandbox/sandboxExecutor.js";
 import type { SkillRecord } from "../repositories/skillRepository.js";
@@ -34,7 +35,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     }
   });
 
-  const dummySkill: SkillRecord = {
+  const dummySkill: SkillRecord & SkillMount = {
     id: "skill-adv-1",
     name: "adv-skill",
     description: "adversarial test skill",
@@ -43,6 +44,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     ownerId: null,
     orgId: null,
     storagePath: "",
+    files: [],
     isActive: true,
     createdAt: Date.now(),
     updatedAt: Date.now(),

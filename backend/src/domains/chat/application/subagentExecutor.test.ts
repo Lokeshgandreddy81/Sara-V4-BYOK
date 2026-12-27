@@ -401,8 +401,10 @@ test("runAnthropicToolLoop wakes reactively when parent ends turn with active ba
         getUnpreloadedExplicitSkills: async () => [],
         logUsage: async () => {},
         markSkillPreloaded: async () => {},
+        getChosenSkills: async () => [],
         getConversationSkills: async () => [],
         listFiles: async () => [],
+        getApproval: async () => null,
       },
       consumePendingNotifications: coordinator.consumePendingNotifications,
       waitForPendingWakeup: coordinator.waitForPendingWakeup,
@@ -1300,8 +1302,10 @@ test("schedule timers, TimerCondition early cancellation, cron parser, stall mon
         getUnpreloadedExplicitSkills: async () => [],
         logUsage: async () => {},
         markSkillPreloaded: async () => {},
+        getChosenSkills: async () => [],
         getConversationSkills: async () => [],
         listFiles: async () => [],
+        getApproval: async () => null,
       },
       registerHistoryAccessor: (acc) => {
         liveHistoryAccessor = acc;

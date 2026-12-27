@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,6 +16,8 @@ export interface SkillMount {
   name: string;
   scope: "builtin" | "org" | "user" | "directory";
   storagePath: string;
+  /** What belongs to the skill. If one of them has changed since, none of it is mounted. */
+  files: ReadonlyArray<{ relativePath: string; sha256: string }>;
 }
 
 export interface BashResult {
@@ -115,7 +118,7 @@ export function initSandbox(
     fs.mkdirSync(targetMount, { recursive: true });
 
     if (skill.storagePath && fs.existsSync(skill.storagePath)) {
-      copyDirRecursiveReadOnly(skill.storagePath, targetMount);
+      mountReadOnly(skill, targetMount);
     }
   }
 
@@ -133,28 +136,34 @@ export function initSandbox(
   };
 }
 
-function copyDirRecursiveReadOnly(src: string, dest: string): void {
-  fs.mkdirSync(dest, { recursive: true });
-  const entries = fs.readdirSync(src, { withFileTypes: true });
+function mountReadOnly({ name, storagePath, files }: SkillMount, target: string): void {
+  const contents = files.map(({ relativePath, sha256 }) => {
+    const content = fs.readFileSync(path.join(storagePath, relativePath));
+    const isUnchanged = createHash("sha256").update(content).digest("hex") === sha256;
+    return { relativePath, content, isUnchanged };
+  });
+  const changed = contents.find(({ isUnchanged }) => !isUnchanged);
+  if (changed) {
+    console.warn(
+      `[sandbox] Left out the skill '${name}': ${changed.relativePath} has changed since it was saved.`
+    );
+    return;
+  }
 
-  for (const entry of entries) {
-    const srcPath = path.join(src, entry.name);
-    const destPath = path.join(dest, entry.name);
-
-    if (entry.isDirectory()) {
-      copyDirRecursiveReadOnly(srcPath, destPath);
-      try {
-        fs.chmodSync(destPath, 0o555); // Read & execute only
-      } catch {
-        // ignore chmod issues on non-posix
-      }
-    } else if (entry.isFile()) {
-      fs.copyFileSync(srcPath, destPath);
-      try {
-        fs.chmodSync(destPath, 0o444); // Read-only
-      } catch {
-        // ignore chmod issues
-      }
+  const folders = new Set<string>();
+  for (const { relativePath, content } of contents) {
+    const file = path.join(target, relativePath);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content, { mode: 0o444 });
+    for (let folder = path.dirname(file); folder !== target; folder = path.dirname(folder)) {
+      folders.add(folder);
+    }
+  }
+  for (const folder of folders) {
+    try {
+      fs.chmodSync(folder, 0o555); // Read & execute only
+    } catch {
+      // ignore chmod issues on non-posix
     }
   }
 }

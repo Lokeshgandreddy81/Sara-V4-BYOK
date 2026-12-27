@@ -9,6 +9,7 @@ import {
   createSkill,
   submitForReview,
   approveSkill,
+  getSkillContents,
   rejectSkill,
   getAdminQueue,
 } from "../http/skill.controller.js";
@@ -19,6 +20,7 @@ interface TestResponseBody {
     id: string;
     name: string;
     version: number;
+    digest: string;
     approvalStatus: string;
     rejectionReason: string;
   };
@@ -136,16 +138,18 @@ Follow best practices.`;
     await approveSkill(unauthApproveReq, unauthApproveRes);
     assert.equal(getUnauthApproveStatus(), 403);
 
-    // 5. Admin approves skill
-    const { res: approveRes, getStatus: getApproveStatus, getBody: getApproveBody } = mockRes();
-    const approveReq = {
+    // 5. Admin looks at the skill and approves what they have seen
+    const { res: contentsRes, getStatus: getContentsStatus, getBody: getContents } = mockRes();
+    const adminReq = {
       params: { id: skillId },
-      headers: {
-        "x-user-id": "admin-999",
-        "x-is-admin": "true",
-        "x-role": "admin",
-      },
-    } as unknown as Request;
+      headers: { "x-user-id": "admin-999", "x-is-admin": "true", "x-role": "admin" },
+    };
+    await getSkillContents(adminReq as unknown as Request, contentsRes);
+    assert.equal(getContentsStatus(), 200);
+
+    const { res: approveRes, getStatus: getApproveStatus, getBody: getApproveBody } = mockRes();
+    const { version, digest } = getContents().skill;
+    const approveReq = { ...adminReq, body: { version, digest } } as unknown as Request;
 
     await approveSkill(approveReq, approveRes);
     assert.equal(getApproveStatus(), 200);

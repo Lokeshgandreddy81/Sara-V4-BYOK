@@ -20,6 +20,8 @@ const SYNC_EVENT = "openedup-byok-sync";
 export interface DiscoveredProviderModel {
   id: string;
   name: string;
+  isFree?: boolean;
+  supportsImages?: boolean;
 }
 
 export interface ProviderModelsCheckResult {

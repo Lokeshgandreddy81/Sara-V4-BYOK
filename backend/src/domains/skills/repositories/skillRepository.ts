@@ -4,6 +4,7 @@ import {
   asDatabaseClient,
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
+import { createApproval, isPaused } from "../application/skillTrust.js";
 
 export type SkillScope = "builtin" | "org" | "user" | "directory";
 export type SkillApprovalStatus = "draft" | "pending_review" | "approved" | "rejected";
@@ -36,6 +37,27 @@ export interface SkillFileRecord {
   sizeBytes: number;
   sha256: string;
   createdAt: number;
+}
+
+/** The approval of one version of a skill. */
+export interface SkillApproval {
+  /** Stands for the approved files, see `packageDigest`. */
+  digest: string;
+  approvedAt: number;
+  /** Proof that this server recorded the approval. */
+  seal: string;
+}
+
+/** A new version of a skill, which replaces all of the old one. */
+export interface SkillPackageUpdate {
+  description: string;
+  storagePath: string;
+  toolsRequired: string[];
+  changelog: string | null;
+  approvalStatus: SkillApprovalStatus;
+  approval?: SkillApproval | undefined;
+  files: ReadonlyArray<Pick<SkillFileRecord, "relativePath" | "sizeBytes" | "sha256">>;
+  agents: Array<{ name: string; description: string; tools: string[]; systemPrompt: string }>;
 }
 
 export interface ConversationSkillRecord {
@@ -279,42 +301,41 @@ export class SkillRepository {
     return (await this.listVisible(userId, orgId, { skillId }))[0] ?? null;
   }
 
-  async update(
+  /**
+   * Replaces a skill with its next version in one step. Null when it is not at `version` any more,
+   * because someone else has changed it.
+   */
+  async replacePackage(
     id: string,
-    updates: Partial<{
-      description: string;
-      storagePath: string;
-      version: number;
-      isActive: boolean;
-    }>
-  ): Promise<SkillRecord | null> {
-    const existing = await this.get(id);
-    if (!existing) return null;
-
-    const sets: string[] = ["updated_at = ?"];
-    const params: unknown[] = [Date.now()];
-
-    if (updates.description !== undefined) {
-      sets.push("description = ?");
-      params.push(updates.description);
-    }
-    if (updates.storagePath !== undefined) {
-      sets.push("storage_path = ?");
-      params.push(updates.storagePath);
-    }
-    if (updates.version !== undefined) {
-      sets.push("version = ?");
-      params.push(updates.version);
-    }
-    if (updates.isActive !== undefined) {
-      sets.push("is_active = ?");
-      params.push(updates.isActive ? 1 : 0);
-    }
-
-    params.push(id);
-
-    await this.db.prepare(`UPDATE skills SET ${sets.join(", ")} WHERE id = ?`).run(...params);
-    return await this.get(id);
+    version: number,
+    update: SkillPackageUpdate
+  ): Promise<{ skill: SkillRecord; files: SkillFileRecord[] } | null> {
+    return this.db.transaction(async () => {
+      const nextVersion = version + 1;
+      const { changes } = await this.db
+        .prepare(
+          `UPDATE skills
+           SET description = ?, storage_path = ?, version = ?, tools_required = ?, changelog = ?,
+               approval_status = ?, rejection_reason = NULL, updated_at = ?
+           WHERE id = ? AND version = ?`
+        )
+        .run(
+          update.description,
+          update.storagePath,
+          nextVersion,
+          JSON.stringify(update.toolsRequired),
+          update.changelog,
+          update.approvalStatus,
+          Date.now(),
+          id,
+          version
+        );
+      if (changes === 0) return null;
+      const files = await this.replaceFiles(id, [...update.files]);
+      await this.saveSkillAgents(id, update.agents);
+      await this.recordSkillVersion(id, nextVersion, update.changelog, files, update.approval);
+      return { skill: (await this.get(id))!, files };
+    })();
   }
 
   async delete(id: string): Promise<boolean> {
@@ -377,7 +398,7 @@ export class SkillRepository {
   private async listConversationSkillLinks(conversationId: string): Promise<SkillRecord[]> {
     const rows = (await this.db
       .prepare(
-        `SELECT s.id, s.name, s.description, s.scope, s.owner_id, s.org_id, s.storage_path, s.version, s.is_active, s.created_at, s.updated_at
+        `SELECT s.*
          FROM skills s
          JOIN conversation_skills cs ON cs.skill_id = s.id
          WHERE cs.conversation_id = ? AND s.is_active = 1
@@ -392,7 +413,18 @@ export class SkillRepository {
     return new Set((await this.listVisible(userId, orgId)).map((skill) => skill.id));
   }
 
+  /** The skills that a chat may use now. Paused ones are left out. */
   async getConversationSkills(
+    conversationId: string,
+    userId?: string | null,
+    orgId?: string | null
+  ): Promise<SkillRecord[]> {
+    const chosen = await this.getChosenSkills(conversationId, userId, orgId);
+    return chosen.filter((skill) => !isPaused(skill));
+  }
+
+  /** The skills that the user has chosen for a chat, also those that are paused. */
+  async getChosenSkills(
     conversationId: string,
     userId?: string | null,
     orgId?: string | null
@@ -458,7 +490,7 @@ export class SkillRepository {
       }
     });
     await transaction();
-    return await this.getConversationSkills(conversationId, enabledBy, options?.orgId);
+    return await this.getChosenSkills(conversationId, enabledBy, options?.orgId);
   }
 
   async getConversationSkillMeta(
@@ -509,7 +541,9 @@ export class SkillRepository {
       .all(conversationId)) as Array<Record<string, unknown>>;
 
     const visibleIds = await this.visibleSkillIds(userId, orgId);
-    return rows.map((row) => this.mapSkill(row)).filter((skill) => visibleIds.has(skill.id));
+    return rows
+      .map((row) => this.mapSkill(row))
+      .filter((skill) => visibleIds.has(skill.id) && !isPaused(skill));
   }
 
   async inheritProjectSkills(
@@ -541,7 +575,7 @@ export class SkillRepository {
     });
 
     await transaction();
-    return await this.getConversationSkills(conversationId, userId, orgId);
+    return await this.getChosenSkills(conversationId, userId, orgId);
   }
 
   async removeProjectSourcedConversationSkills(conversationId: string): Promise<void> {
@@ -553,7 +587,7 @@ export class SkillRepository {
   private async listProjectSkillLinks(userId: string, projectId: string): Promise<SkillRecord[]> {
     const rows = (await this.db
       .prepare(
-        `SELECT s.id, s.name, s.description, s.scope, s.owner_id, s.org_id, s.storage_path, s.version, s.is_active, s.created_at, s.updated_at
+        `SELECT s.*
          FROM skills s
          JOIN project_skills ps ON ps.skill_id = s.id
          WHERE ps.user_id = ? AND ps.project_id = ? AND s.is_active = 1
@@ -754,16 +788,16 @@ export class SkillRepository {
     skillId: string,
     version: number,
     changelog: string | null,
-    fileManifest: SkillFileRecord[]
+    fileManifest: SkillFileRecord[],
+    approval?: SkillApproval
   ): Promise<void> {
     const id = randomUUID();
-    const manifestJson = JSON.stringify(
-      fileManifest.map((f) => ({
-        relativePath: f.relativePath,
-        sizeBytes: f.sizeBytes,
-        sha256: f.sha256,
-      }))
-    );
+    const files = fileManifest.map((f) => ({
+      relativePath: f.relativePath,
+      sizeBytes: f.sizeBytes,
+      sha256: f.sha256,
+    }));
+    const manifestJson = JSON.stringify(approval ? { files, approval } : files);
     await this.db
       .prepare(
         `INSERT INTO skill_versions (id, skill_id, version, changelog, file_manifest, created_at)
@@ -792,9 +826,45 @@ export class SkillRepository {
       id: String(r["id"]),
       version: Number(r["version"]),
       changelog: r["changelog"] ? String(r["changelog"]) : null,
-      fileManifest: r["file_manifest"] ? JSON.parse(String(r["file_manifest"])) : [],
+      fileManifest: this.parseManifest(r["file_manifest"]).files,
       createdAt: Number(r["created_at"]),
     }));
+  }
+
+  /** A list of files, or since approvals are recorded an object with the files and the approval. */
+  private parseManifest(json: unknown): { files: unknown[]; approval?: SkillApproval } {
+    const manifest: unknown = json ? JSON.parse(String(json)) : [];
+    return Array.isArray(manifest)
+      ? { files: manifest }
+      : (manifest as { files: unknown[]; approval?: SkillApproval });
+  }
+
+  async getApproval(skillId: string, version: number): Promise<SkillApproval | null> {
+    const row = await this.db
+      .prepare("SELECT file_manifest FROM skill_versions WHERE skill_id = ? AND version = ?")
+      .get(skillId, version);
+    return this.parseManifest(row?.["file_manifest"]).approval ?? null;
+  }
+
+  /** Approves one version. Null when the skill is not at that version any more. */
+  async approve(
+    id: string,
+    version: number,
+    files: SkillFileRecord[],
+    approval: SkillApproval
+  ): Promise<SkillRecord | null> {
+    return this.db.transaction(async () => {
+      const { changes } = await this.db
+        .prepare(
+          `UPDATE skills SET approval_status = 'approved', rejection_reason = NULL, updated_at = ?
+           WHERE id = ? AND version = ?`
+        )
+        .run(Date.now(), id, version);
+      if (changes === 0) return null;
+      const skill = (await this.get(id))!;
+      await this.recordSkillVersion(id, version, skill.changelog ?? null, files, approval);
+      return skill;
+    })();
   }
 
   // --- Agents Support ---
@@ -937,7 +1007,7 @@ export class SkillRepository {
     id: string,
     status: SkillApprovalStatus,
     rejectionReason: string | null = null,
-    targetScope?: SkillScope
+    target?: { scope: "org" | "directory"; orgId: string | null }
   ): Promise<SkillRecord | null> {
     const existing = await this.get(id);
     if (!existing) return null;
@@ -945,9 +1015,9 @@ export class SkillRepository {
     const sets: string[] = ["approval_status = ?", "rejection_reason = ?", "updated_at = ?"];
     const params: unknown[] = [status, rejectionReason, Date.now()];
 
-    if (targetScope) {
-      sets.push("scope = ?");
-      params.push(targetScope);
+    if (target) {
+      sets.push("scope = ?", "org_id = ?");
+      params.push(target.scope, target.orgId);
     }
 
     params.push(id);
@@ -955,10 +1025,13 @@ export class SkillRepository {
     return await this.get(id);
   }
 
+  /** Shared skills that wait for an admin. A user's own skills wait for that user instead. */
   async listPendingApproval(): Promise<SkillRecord[]> {
     const rows = (await this.db
       .prepare(
-        "SELECT * FROM skills WHERE approval_status = 'pending_review' ORDER BY updated_at DESC"
+        `SELECT * FROM skills
+         WHERE approval_status = 'pending_review' AND scope IN ('org', 'directory')
+         ORDER BY updated_at DESC`
       )
       .all()) as Array<Record<string, unknown>>;
     return rows.map((r) => this.mapSkill(r));
@@ -973,12 +1046,11 @@ export class SkillRepository {
       throw new Error("Directory skill not found.");
     }
 
-    const isBuiltin = dirSkill.scope === "builtin";
-    const isApprovedDirectory =
-      dirSkill.scope === "directory" && dirSkill.isActive && dirSkill.approvalStatus === "approved";
+    const isApproved = dirSkill.isActive && dirSkill.approvalStatus === "approved";
+    const isPublic = dirSkill.scope === "builtin" || dirSkill.scope === "directory";
     const isOwner = dirSkill.ownerId === userId;
 
-    if (!isBuiltin && !isApprovedDirectory && !isOwner) {
+    if (!(isPublic && isApproved) && !isOwner) {
       throw new Error("Directory skill not found.");
     }
 
@@ -999,18 +1071,26 @@ export class SkillRepository {
       sourceLabel: dirSkill.sourceLabel || "from Directory",
       changelog: dirSkill.changelog,
       toolsRequired: dirSkill.toolsRequired,
-      approvalStatus: "approved",
+      approvalStatus: isApproved ? "approved" : "pending_review",
     });
 
     // Copy file records
     const files = await this.listFiles(directorySkillId);
-    await this.addFiles(
+    const copiedFiles = await this.addFiles(
       userCopy.id,
       files.map((f) => ({
         relativePath: f.relativePath,
         sizeBytes: f.sizeBytes,
         sha256: f.sha256,
       }))
+    );
+
+    await this.recordSkillVersion(
+      userCopy.id,
+      userCopy.version,
+      userCopy.changelog ?? null,
+      copiedFiles,
+      isApproved ? createApproval(userCopy, copiedFiles) : undefined
     );
 
     // Copy agent records if any

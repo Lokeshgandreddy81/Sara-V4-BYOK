@@ -885,16 +885,26 @@ export function normalizeConnectorUrl(url: string): string {
   }
 }
 
+function hostOf(url: string): string | undefined {
+  try {
+    return new URL(url).host;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
- * The catalog connector a stored server stands for: its catalogId, or else the catalog entry at
- * the same URL (a server added by hand with a catalog connector's address). Shared by the
- * server and the browser so "connected" means the same thing everywhere.
+ * The catalog connector a stored server stands for. The address decides, as anyone can claim an
+ * ID: it has to be the one in the catalog, or another one at the host of the claimed entry, for a
+ * vendor that has moved its server since. Shared by the server and the browser so "connected"
+ * means the same thing everywhere.
  */
 export function catalogIdForServer(server: {
-  catalogId?: string;
+  catalogId?: string | undefined;
   url: string;
 }): string | undefined {
-  if (server.catalogId && getCatalogConnector(server.catalogId)) return server.catalogId;
+  const claimed = server.catalogId ? getCatalogConnector(server.catalogId) : undefined;
+  if (claimed && hostOf(claimed.url) === hostOf(server.url)) return claimed.id;
   const key = normalizeConnectorUrl(server.url);
   return CONNECTOR_CATALOG.find((connector) => normalizeConnectorUrl(connector.url) === key)?.id;
 }

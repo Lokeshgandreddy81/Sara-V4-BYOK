@@ -63,8 +63,9 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
       "Antigravity Default Light"
     );
 
-    // A3: Row geometry (44-52 CSS px) and a description that never wraps. The workspace zoom
-    // (85% by default) scales rendered boxes, so measure in unzoomed CSS pixels.
+    // A3: Compact rows with a mouse; the mobile test below checks touch. The description is for
+    // screen readers and takes no room. The workspace zoom (85% by default) scales rendered
+    // boxes, so measure in unzoomed CSS pixels.
     const zoom = await page.evaluate(() => Number(document.documentElement.style.zoom) || 1);
     const rowBox = await defaultRow.boundingBox();
     const descriptionBox = await page
@@ -72,8 +73,7 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
       .boundingBox();
     expect(rowBox).not.toBeNull();
     expect(descriptionBox).not.toBeNull();
-    expect(rowBox!.height / zoom).toBeGreaterThanOrEqual(44);
-    expect(rowBox!.height / zoom).toBeLessThanOrEqual(52);
+    expect(rowBox!.height / zoom).toBeCloseTo(34, 0);
     expect(descriptionBox!.height).toBeLessThan(rowBox!.height);
 
     // A2: Select Light Modern, verify instant application & reload persistence.
@@ -160,7 +160,7 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "dark-modern");
   });
 
-  test("supports full keyboard navigation and per-theme appearance settings", async ({ page }) => {
+  test("supports full keyboard navigation", async ({ page }) => {
     await seedSignedInSession(page);
     await openColorThemePicker(page);
 
@@ -170,25 +170,6 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
     await expect(page.getByTestId("color-theme-row-light-visual-studio")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-color-theme", "light-visual-studio");
-
-    // A5: Appearance settings apply to the active theme only and follow it.
-    const html = page.locator("html");
-    const crispBorders = page.getByRole("switch", { name: "Crisp borders" });
-    await expect(crispBorders).toHaveAttribute("aria-checked", "false");
-    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "false");
-
-    await crispBorders.click();
-    await expect(crispBorders).toHaveAttribute("aria-checked", "true");
-    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "true");
-
-    await page.getByTestId("color-theme-row-dark-modern").click();
-    await expect(html).toHaveAttribute("data-color-theme", "dark-modern");
-    await expect(crispBorders).toHaveAttribute("aria-checked", "false");
-    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "false");
-
-    await page.getByTestId("color-theme-row-light-visual-studio").click();
-    await expect(crispBorders).toHaveAttribute("aria-checked", "true");
-    await expect(html).toHaveAttribute("data-theme-high-contrast-borders", "true");
   });
 
   test("renders cleanly without horizontal overflow at mobile 390x844 and narrow 320px widths", async ({
@@ -200,7 +181,10 @@ test.describe("Color Theme Picker (VS Code Dark Modern)", () => {
 
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
-      await expect(page.getByTestId("color-theme-row-dark-modern")).toBeVisible();
+      const row = page.getByTestId("color-theme-row-dark-modern");
+      await expect(row).toBeVisible();
+      // A full touch target, in pixels on the screen.
+      await expect.poll(async () => (await row.boundingBox())?.height).toBeGreaterThanOrEqual(44);
       const hasOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1
       );

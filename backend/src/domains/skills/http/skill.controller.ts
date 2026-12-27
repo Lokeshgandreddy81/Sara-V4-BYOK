@@ -1,10 +1,6 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
-import {
-  type SkillScope,
-  type SkillRecord,
-  type SkillApprovalStatus,
-} from "../repositories/skillRepository.js";
+import type { SkillRecord, SkillRepository, SkillScope } from "../repositories/skillRepository.js";
 import { getSkillRepository } from "../application/skillRepositoryProvider.js";
 export { getSkillRepository, setSkillRepository } from "../application/skillRepositoryProvider.js";
 import {
@@ -19,11 +15,20 @@ import { initSandbox, cleanupSandbox } from "../../../platform/sandbox/sandboxMa
 import { executeSandboxTool } from "../application/sandboxTools.js";
 import { handleSkillToolCall } from "../application/skillToolHandler.js";
 import {
+  SkillIntegrityError,
   createSkillStoragePath,
   persistSkillFiles,
-  readSkillFile,
 } from "../application/skillStorage.js";
-import { getRequestIdentity } from "../../../platform/auth/identity.js";
+import { reviewPackage } from "../application/skillReview.js";
+import { linkCategories, saveNextVersion } from "../application/skillVersions.js";
+import {
+  createApproval,
+  openSavedFiles,
+  packageDigest,
+  statusOfNewContent,
+} from "../application/skillTrust.js";
+import { getRequestIdentity, type RequestIdentity } from "../../../platform/auth/identity.js";
+import { logEvent } from "../../../platform/observability/logger.js";
 import { checkUploadRateLimit } from "../application/rateLimits.js";
 import {
   deleteUserUploads,
@@ -55,6 +60,25 @@ function canEditSkill(skill: SkillRecord, userId: string, isAdmin: boolean): boo
   return false;
 }
 
+/** A skill that someone may look at. Admins also see what others have submitted to them. */
+async function getReadableSkill(
+  repo: SkillRepository,
+  id: string,
+  { userId, orgId, role }: RequestIdentity
+): Promise<SkillRecord | null> {
+  const visible = await repo.getVisibleSkill(id, userId, orgId);
+  if (visible || role !== "admin") return visible;
+  const skill = await repo.get(id);
+  return skill && skill.scope !== "user" && skill.approvalStatus !== "draft" ? skill : null;
+}
+
+function answerChanged(req: Request, res: Response): void {
+  res.status(409).json({
+    error: "This skill has changed in the meantime. Open it again before you decide.",
+    requestId: req.id,
+  });
+}
+
 export async function listSkills(req: Request, res: Response): Promise<void> {
   const repo = getSkillRepository();
   const identity = getRequestIdentity(req);
@@ -76,6 +100,8 @@ export async function listSkills(req: Request, res: Response): Promise<void> {
     version: s.version,
     ownerId: s.ownerId,
     orgId: s.orgId,
+    approvalStatus: s.approvalStatus,
+    rejectionReason: s.rejectionReason,
     createdAt: s.createdAt,
     updatedAt: s.updatedAt,
   }));
@@ -85,12 +111,9 @@ export async function listSkills(req: Request, res: Response): Promise<void> {
 
 export async function getSkill(req: Request, res: Response): Promise<void> {
   const repo = getSkillRepository();
-  const identity = getRequestIdentity(req);
-  const userId = identity.userId;
-  const orgId = identity.orgId;
   const id = req.params["id"]!;
 
-  const skill = await repo.getVisibleSkill(id, userId, orgId);
+  const skill = await getReadableSkill(repo, id, getRequestIdentity(req));
   if (!skill) {
     res.status(404).json({ error: "Skill not found or access denied.", requestId: req.id });
     return;
@@ -150,10 +173,9 @@ export async function addDirectorySkillToLibrary(req: Request, res: Response): P
 
 export async function getSkillVersions(req: Request, res: Response): Promise<void> {
   const repo = getSkillRepository();
-  const identity = getRequestIdentity(req);
   const id = req.params["id"]!;
 
-  const skill = await repo.getVisibleSkill(id, identity.userId, identity.orgId);
+  const skill = await getReadableSkill(repo, id, getRequestIdentity(req));
   if (!skill) {
     res.status(404).json({ error: "Skill not found or access denied.", requestId: req.id });
     return;
@@ -163,37 +185,34 @@ export async function getSkillVersions(req: Request, res: Response): Promise<voi
   res.json({ versions });
 }
 
+/** Everything that someone needs to see of a skill before they decide about it. */
 export async function getSkillContents(req: Request, res: Response): Promise<void> {
   const repo = getSkillRepository();
-  const identity = getRequestIdentity(req);
   const id = req.params["id"]!;
 
-  const skill = await repo.getVisibleSkill(id, identity.userId, identity.orgId);
+  const skill = await getReadableSkill(repo, id, getRequestIdentity(req));
   if (!skill) {
     res.status(404).json({ error: "Skill not found or access denied.", requestId: req.id });
     return;
   }
 
   const files = await repo.listFiles(id);
-  const filesWithContent = await Promise.all(
-    files.map(async (f) => {
-      let textContent: string | null = null;
-      const isText = /\.(md|py|js|ts|json|txt|yaml|yml|sh|env|csv|html|css)$/i.test(f.relativePath);
-      if (isText && skill.storagePath) {
-        const buffer = await readSkillFile(skill.storagePath, f.relativePath);
-        if (buffer) {
-          textContent = buffer.toString("utf8");
-        }
-      }
-      return {
-        relativePath: f.relativePath,
-        sizeBytes: f.sizeBytes,
-        sha256: f.sha256,
-        isText,
-        content: textContent,
-      };
-    })
-  );
+  let review: Awaited<ReturnType<typeof reviewPackage>>;
+  try {
+    review = await reviewPackage(openSavedFiles(skill, files));
+  } catch (error) {
+    if (!(error instanceof SkillIntegrityError)) throw error;
+    res.status(409).json({ error: `${error.message} Upload it again.`, requestId: req.id });
+    return;
+  }
+  const own = await repo.getByNameAndScope(skill.name, "builtin");
+  if (own && own.id !== skill.id) {
+    review.findings.unshift({
+      title: "Has the same name as one of Sara's own skills",
+      path: "SKILL.md",
+      isWarning: true,
+    });
+  }
 
   const agents = await repo.listSkillAgents(id);
   const categories = await repo.getSkillCategories(id);
@@ -203,7 +222,8 @@ export async function getSkillContents(req: Request, res: Response): Promise<voi
       ...skill,
       categories,
       agents,
-      files: filesWithContent,
+      ...review,
+      digest: packageDigest(files),
     },
   });
 }
@@ -245,8 +265,10 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
     }
 
     let parsed: ParsedSkillPackage;
+    const isWrittenHere = Boolean(req.body?.skillMd);
+    const wanted: unknown = req.body?.approvalStatus;
 
-    if (req.body?.skillMd) {
+    if (isWrittenHere) {
       const rawFiles: RawFileInput[] = [
         { relativePath: "SKILL.md", content: Buffer.from(String(req.body.skillMd), "utf8") },
         ...normalizeRawFiles(req.body.files),
@@ -312,50 +334,14 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
     if (existing) {
       // In user scope, if owned by user, smoothly update to next version instead of failing with 409
       if (existing.scope === "user" && canEditSkill(existing, userId, isAdmin)) {
-        const nextVersion = existing.version + 1;
-        const versionDir = createSkillStoragePath(existing.id, nextVersion);
-        await persistSkillFiles(versionDir, parsed.files);
-
-        const updated = await repo.update(existing.id, {
-          description: parsed.description,
-          storagePath: versionDir,
-          version: nextVersion,
-        });
-
-        const fileRecords = await repo.replaceFiles(
-          existing.id,
-          parsed.files.map((f) => ({
-            relativePath: f.relativePath,
-            sizeBytes: f.sizeBytes,
-            sha256: f.sha256,
-          }))
+        const saved = await saveNextVersion(
+          repo,
+          existing,
+          parsed,
+          statusOfNewContent({ scope: "user", isAdmin, isWrittenHere, wanted })
         );
-
-        if (parsed.categories?.length) {
-          for (const catName of parsed.categories) {
-            const catId = await repo.ensureCategory(catName);
-            await repo.linkSkillCategory(existing.id, catId);
-          }
-        }
-
-        if (parsed.agents?.length) {
-          await repo.saveSkillAgents(
-            existing.id,
-            parsed.agents.map((ag) => ({
-              name: ag.name,
-              description: ag.description,
-              tools: ag.tools,
-              systemPrompt: ag.systemPrompt,
-            }))
-          );
-        }
-
-        res.json({
-          skill: {
-            ...updated,
-            files: fileRecords,
-          },
-        });
+        if (!saved) return answerChanged(req, res);
+        res.json({ skill: { ...saved.skill, files: saved.files } });
         return;
       }
 
@@ -370,15 +356,12 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
     const versionDir = createSkillStoragePath(skillId, 1);
     await persistSkillFiles(versionDir, parsed.files);
 
-    const requestedApprovalStatus = req.body?.approvalStatus as SkillApprovalStatus | undefined;
-    const initialApprovalStatus: SkillApprovalStatus =
-      requestedApprovalStatus === "pending_review"
-        ? "pending_review"
-        : requestedApprovalStatus === "draft"
-          ? "draft"
-          : requestedScope === "user" || isAdmin
-            ? "approved"
-            : "draft";
+    const approvalStatus = statusOfNewContent({
+      scope: requestedScope,
+      isAdmin,
+      isWrittenHere,
+      wanted,
+    });
 
     const created = await repo.create({
       id: skillId,
@@ -395,7 +378,7 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
       sourceLabel: requestedScope === "directory" ? "from Directory" : undefined,
       changelog: parsed.changelog || "Initial release",
       toolsRequired: parsed.toolsRequired || [],
-      approvalStatus: initialApprovalStatus,
+      approvalStatus,
     });
 
     const fileRecords = await repo.addFiles(
@@ -407,12 +390,7 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
       }))
     );
 
-    if (parsed.categories?.length) {
-      for (const catName of parsed.categories) {
-        const catId = await repo.ensureCategory(catName);
-        await repo.linkSkillCategory(created.id, catId);
-      }
-    }
+    await linkCategories(repo, created.id, parsed);
 
     if (parsed.agents?.length) {
       await repo.saveSkillAgents(
@@ -430,7 +408,8 @@ export async function createSkill(req: Request, res: Response): Promise<void> {
       created.id,
       1,
       created.changelog || "Initial release",
-      fileRecords
+      fileRecords,
+      approvalStatus === "approved" ? createApproval(created, fileRecords) : undefined
     );
 
     res.status(201).json({
@@ -484,8 +463,9 @@ export async function updateSkill(req: Request, res: Response): Promise<void> {
   }
   try {
     let parsed: ParsedSkillPackage;
+    const isWrittenHere = Boolean(req.body?.skillMd);
 
-    if (req.body?.skillMd) {
+    if (isWrittenHere) {
       const rawFiles: RawFileInput[] = [
         { relativePath: "SKILL.md", content: Buffer.from(String(req.body.skillMd), "utf8") },
         ...normalizeRawFiles(req.body.files),
@@ -524,31 +504,22 @@ export async function updateSkill(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    const nextVersion = existing.version + 1;
-    const versionDir = createSkillStoragePath(existing.id, nextVersion);
-    await persistSkillFiles(versionDir, parsed.files);
-
-    const updated = await repo.update(id, {
-      description: parsed.description,
-      storagePath: versionDir,
-      version: nextVersion,
-    });
-
-    const fileRecords = await repo.replaceFiles(
-      id,
-      parsed.files.map((f) => ({
-        relativePath: f.relativePath,
-        sizeBytes: f.sizeBytes,
-        sha256: f.sha256,
-      }))
+    const isOwner = existing.ownerId === userId;
+    const saved = await saveNextVersion(
+      repo,
+      existing,
+      parsed,
+      statusOfNewContent({
+        scope: existing.scope,
+        isAdmin,
+        isWrittenHere,
+        // Nobody but the owner can say that a skill of their own needs no review.
+        wanted: existing.scope === "user" && !isOwner ? undefined : req.body?.approvalStatus,
+        previous: existing.approvalStatus,
+      })
     );
-
-    res.json({
-      skill: {
-        ...updated,
-        files: fileRecords,
-      },
-    });
+    if (!saved) return answerChanged(req, res);
+    res.json({ skill: { ...saved.skill, files: saved.files } });
   } catch (error: unknown) {
     if (error instanceof SkillValidationError) {
       res.status(400).json({ error: error.message, requestId: req.id });
@@ -606,7 +577,7 @@ export async function getConversationSkills(req: Request, res: Response): Promis
     return;
   }
 
-  const skills = await repo.getConversationSkills(conversationId, identity.userId, identity.orgId);
+  const skills = await repo.getChosenSkills(conversationId, identity.userId, identity.orgId);
   const metaList = await Promise.all(
     skills.map(async (s) => {
       const meta = await repo.getConversationSkillMeta(conversationId, s.id);
@@ -823,7 +794,6 @@ export async function submitForReview(req: Request, res: Response): Promise<void
   const repo = getSkillRepository();
   const identity = getRequestIdentity(req);
   const id = req.params["id"]!;
-  const targetScope = req.body?.targetScope as SkillScope | undefined;
 
   const skill = await repo.get(id);
   if (!skill) {
@@ -845,8 +815,58 @@ export async function submitForReview(req: Request, res: Response): Promise<void
     return;
   }
 
-  const updated = await repo.updateApprovalStatus(id, "pending_review", null, targetScope);
+  const scope: unknown = req.body?.targetScope ?? skill.scope;
+  if (scope !== "directory" && scope !== "org") {
+    res.status(400).json({
+      error: "Choose whether to share the skill with your organization or with everyone.",
+      requestId: req.id,
+    });
+    return;
+  }
+  const orgId = scope === "org" ? (skill.orgId ?? identity.orgId) : null;
+  if (scope === "org" && !orgId) {
+    res.status(400).json({ error: "You don't belong to an organization.", requestId: req.id });
+    return;
+  }
+
+  const updated = await repo.updateApprovalStatus(id, "pending_review", null, { scope, orgId });
   res.json({ skill: updated });
+}
+
+/**
+ * Turns on the version that somebody has looked at. The request names it, so that content which
+ * was uploaded in between is not approved along with it.
+ */
+async function approveVersion(
+  req: Request,
+  res: Response,
+  repo: SkillRepository,
+  skill: SkillRecord
+): Promise<void> {
+  const files = await repo.listFiles(skill.id);
+  if (req.body?.version !== skill.version || req.body?.digest !== packageDigest(files)) {
+    return answerChanged(req, res);
+  }
+  const approved = await repo.approve(skill.id, skill.version, files, createApproval(skill, files));
+  if (!approved) return answerChanged(req, res);
+  logEvent("INFO skill approved", {
+    requestId: req.id,
+    userId: getRequestIdentity(req).userId,
+    skillId: skill.id,
+    version: skill.version,
+  });
+  res.json({ skill: approved });
+}
+
+/** The owner of a skill has reviewed it and wants to use it. */
+export async function trustSkill(req: Request, res: Response): Promise<void> {
+  const repo = getSkillRepository();
+  const skill = await repo.get(req.params["id"]!);
+  if (skill?.scope !== "user" || skill.ownerId !== getRequestIdentity(req).userId) {
+    res.status(404).json({ error: "Skill not found.", requestId: req.id });
+    return;
+  }
+  await approveVersion(req, res, repo, skill);
 }
 
 export async function approveSkill(req: Request, res: Response): Promise<void> {
@@ -863,13 +883,12 @@ export async function approveSkill(req: Request, res: Response): Promise<void> {
   }
 
   const skill = await repo.get(id);
-  if (!skill) {
+  if (!skill || skill.scope === "user") {
     res.status(404).json({ error: "Skill not found.", requestId: req.id });
     return;
   }
 
-  const updated = await repo.updateApprovalStatus(id, "approved", null);
-  res.json({ skill: updated });
+  await approveVersion(req, res, repo, skill);
 }
 
 export async function rejectSkill(req: Request, res: Response): Promise<void> {
@@ -887,7 +906,7 @@ export async function rejectSkill(req: Request, res: Response): Promise<void> {
   }
 
   const skill = await repo.get(id);
-  if (!skill) {
+  if (!skill || skill.scope === "user") {
     res.status(404).json({ error: "Skill not found.", requestId: req.id });
     return;
   }
@@ -1012,11 +1031,12 @@ export async function testScratchSkill(req: Request, res: Response): Promise<voi
       isActive: true,
     });
     createdSkillId = created.id;
+    await scratchRepo.addFiles(created.id, parsed.files);
 
     await scratchRepo.setConversationSkills(scratchConvId, [created.id], identity.userId, {
       explicitlySelected: true,
     });
-    const sandboxPaths = initSandbox(scratchConvId, [created]);
+    const sandboxPaths = initSandbox(scratchConvId, [{ ...created, files: parsed.files }]);
 
     const traces: Array<{
       toolName: string;

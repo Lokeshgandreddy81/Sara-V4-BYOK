@@ -30,6 +30,16 @@ export function isBuiltinSkill(
   );
 }
 
+/** Whether a skill of one's own came from outside and is off until it has been looked at. */
+export function needsReview(
+  skill: { scope?: string; approvalStatus?: string } | null | undefined
+): boolean {
+  return (
+    skill?.scope === "user" &&
+    (skill.approvalStatus === "pending_review" || skill.approvalStatus === "rejected")
+  );
+}
+
 export function formatSkillDescription(desc: string): string {
   if (!desc) return "";
   return desc

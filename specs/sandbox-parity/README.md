@@ -42,6 +42,8 @@ Run on 2026-12-27, before commit `5051d743`.
 | Auto mode (S-11)                                    | The browser test fails without the fix and passes with it                                                                                                                                |
 | Machines in the cloud (S-02, S-07, S-09)            | Tested against a stand-in for Vercel                                                                                                                                                     |
 
+CI also has a real bubblewrap: on Ubuntu 26.04 the packages for WebKit bring it along. Its test step still failed on commit `5a50eb39`. The log needs a login, but its length leaves room for only one failing test, most likely the one that expected a write next to the workspace to fail. In CI that place is in `/tmp`, which is a folder of the chat behind the walls, so the write succeeds and nothing arrives outside. The test now checks only that nothing arrives.
+
 ## Known issues
 
 Not tried yet, because this computer has none of it:

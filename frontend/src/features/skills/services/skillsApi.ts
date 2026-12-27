@@ -55,8 +55,25 @@ export interface SkillContents extends SkillItem {
     sizeBytes: number;
     sha256: string;
     isText: boolean;
+    /** The text, with codes in the place of characters that nobody would see. */
     content: string | null;
+    /** Whether only the beginning is shown. */
+    isCut: boolean;
   }>;
+  /** Stands for exactly these files. Whoever trusts the skill sends it back. */
+  digest: string;
+  /** What stands out in the files. None of it proves that a skill is safe. */
+  findings: SkillFinding[];
+}
+
+export interface SkillFinding {
+  title: string;
+  path: string;
+  line?: number;
+  excerpt?: string;
+  count?: number;
+  /** False when it only explains something. */
+  isWarning: boolean;
 }
 
 export interface SkillAnalytics {
@@ -103,6 +120,11 @@ async function safeFetch(
     // Auth optional for independent feature testing
   }
   return fetch(input, { ...init, headers });
+}
+
+async function errorOf(res: Response, fallback: string): Promise<Error> {
+  const { error } = (await res.json().catch(() => ({}))) as { error?: string };
+  return new Error(error || fallback);
 }
 
 export async function getSkills(
@@ -175,7 +197,7 @@ export async function getSkillVersions(
 
 export async function getSkillContents(id: string, userId?: string | null): Promise<SkillContents> {
   const res = await safeFetch(`/api/skills/${encodeURIComponent(id)}/contents`, {}, userId);
-  if (!res.ok) throw new Error("Failed to load skill contents");
+  if (!res.ok) throw await errorOf(res, "Failed to load skill contents");
   const data = await res.json();
   return data.skill;
 }
@@ -228,23 +250,37 @@ export async function submitSkillForReview(
     },
     userId
   );
-  if (!res.ok) throw new Error("Failed to submit skill for review");
+  if (!res.ok) throw await errorOf(res, "Failed to submit skill for review");
   const data = await res.json();
   return data.skill;
 }
 
-export async function approveSkill(id: string, userId?: string | null): Promise<SkillItem> {
+/** Turns on exactly what the person has seen. The server refuses if the skill has changed since. */
+async function approveVersion(
+  action: "trust" | "approve",
+  { id, version, digest }: SkillContents,
+  userId?: string | null
+): Promise<SkillItem> {
   const res = await safeFetch(
-    `/api/skills/${encodeURIComponent(id)}/approve`,
+    `/api/skills/${encodeURIComponent(id)}/${action}`,
     {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ version, digest }),
     },
     userId
   );
-  if (!res.ok) throw new Error("Failed to approve skill");
-  const data = await res.json();
-  return data.skill;
+  if (!res.ok) throw await errorOf(res, "The skill could not be turned on.");
+  return (await res.json()).skill;
 }
+
+/** For a skill of one's own that came from outside. */
+export const trustSkill = (skill: SkillContents, userId?: string | null) =>
+  approveVersion("trust", skill, userId);
+
+/** For a skill that someone has submitted to an admin. */
+export const approveSkill = (skill: SkillContents, userId?: string | null) =>
+  approveVersion("approve", skill, userId);
 
 export async function rejectSkill(
   id: string,

@@ -7,7 +7,14 @@ import {
 } from "@charan-interiors/contracts";
 import { fetchConnectors } from "../../customize/publicApi";
 import { fetchInstalledPlugins } from "../../plugins";
-import { formatSkillTitle, getSkills, setConversationSkills, type SkillItem } from "../../skills";
+import {
+  formatSkillTitle,
+  getSkills,
+  needsReview,
+  openSkillReview,
+  setConversationSkills,
+  type SkillItem,
+} from "../../skills";
 import {
   WEB_SEARCH_OFF_KEY,
   setConnectorDisabledForChat,
@@ -34,6 +41,8 @@ interface ToolItem {
   label: string;
   hint?: string | undefined;
   on: boolean;
+  /** It is off until the user has looked at it. */
+  needsReview?: boolean;
 }
 
 function SectionHeader({
@@ -100,31 +109,37 @@ function ItemList({
           <button
             key={item.id}
             type="button"
-            role="menuitemcheckbox"
-            aria-checked={item.on}
+            role={item.needsReview ? "menuitem" : "menuitemcheckbox"}
+            aria-checked={item.needsReview ? undefined : item.on}
             title={item.hint}
             onClick={() => onToggleItem(item)}
             className={`${rowClass} bg-transparent hover:bg-[var(--surface-raised,#fafafa)]`}
           >
             <span
               className={`min-w-0 truncate text-[12px] ${
-                item.on
+                item.on || item.needsReview
                   ? "text-[var(--text-strong,#161616)]"
                   : "text-[var(--text-muted,#808080)] line-through decoration-[var(--border-weak,rgba(0,0,0,0.25))]"
               }`}
             >
               {item.label}
             </span>
-            <span
-              aria-hidden="true"
-              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                item.on
-                  ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)]"
-                  : "border border-[var(--border-weak,rgba(0,0,0,0.2))]"
-              }`}
-            >
-              {item.on && <Check size={10} strokeWidth={3} />}
-            </span>
+            {item.needsReview ? (
+              <span className="shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[11px] text-[var(--text-strong,#161616)]">
+                Review
+              </span>
+            ) : (
+              <span
+                aria-hidden="true"
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                  item.on
+                    ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)]"
+                    : "border border-[var(--border-weak,rgba(0,0,0,0.2))]"
+                }`}
+              >
+                {item.on && <Check size={10} strokeWidth={3} />}
+              </span>
+            )}
           </button>
         ))
       )}
@@ -202,7 +217,8 @@ export function ComposerToolMenus({
     id: skill.id,
     label: formatSkillTitle(skill.name),
     hint: skill.description,
-    on: enabledSkillIds.has(skill.id),
+    on: enabledSkillIds.has(skill.id) && !needsReview(skill),
+    needsReview: needsReview(skill),
   }));
   const pluginItems: ToolItem[] = (plugins ?? []).flatMap((id) => {
     const plugin = getCatalogPlugin(id);
@@ -271,7 +287,11 @@ export function ComposerToolMenus({
       items: skillItems,
       loading: skills === null && !errors.Skills,
       emptyText: "No skills yet.",
-      onToggleItem: (item) => void toggleSkill(item),
+      onToggleItem: (item) => {
+        if (!item.needsReview) return void toggleSkill(item);
+        onNavigate();
+        openSkillReview(item.id);
+      },
     },
     {
       category: "Plugins",

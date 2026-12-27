@@ -19,7 +19,6 @@ import {
   deleteSkill,
   addDirectorySkillToLibrary,
   getAdminQueue,
-  approveSkill,
   rejectSkill,
   submitSkillForReview,
   createSkillFromJson,
@@ -33,6 +32,7 @@ import {
   formatSkillTitle,
   getSkillIcon,
   isBuiltinSkill,
+  needsReview,
 } from "../services/skillPresentation";
 
 export interface CustomizeSkillsTabProps {
@@ -238,6 +238,15 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
     onSkillsCountChange,
   ]);
 
+  /** Lists a skill that was just imported, and opens it for the review. */
+  const showImported = (created: SkillItem) => {
+    setSkills((prev) => [
+      created,
+      ...prev.filter((s) => s.id !== created.id && s.name !== created.name),
+    ]);
+    setModalSkillId(created.id);
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -252,10 +261,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
       if (lowerName.endsWith(".zip")) {
         const created = await uploadSkill(file, "user", requestUserId);
         if (!isCurrentUser(requestUserId)) return;
-        setSkills((prev) => {
-          const filtered = prev.filter((s) => s.id !== created.id && s.name !== created.name);
-          return [created, ...filtered];
-        });
+        showImported(created);
       } else if (lowerName.endsWith(".pdf")) {
         // Direct PDF import
         const { content } = await extractPdfText(file);
@@ -272,15 +278,11 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             skillMd: `---\nname: ${cleanName}\ndescription: Imported PDF knowledge base from ${file.name}\n---\n# ${file.name}\n\n${content}`,
             files: [],
             scope: "user",
-            approvalStatus: "approved",
           },
           requestUserId
         );
         if (!isCurrentUser(requestUserId)) return;
-        setSkills((prev) => {
-          const filtered = prev.filter((s) => s.id !== created.id && s.name !== created.name);
-          return [created, ...filtered];
-        });
+        showImported(created);
       } else if (lowerName.endsWith(".md") || lowerName.endsWith(".txt")) {
         // Direct Markdown / text file import
         const text = await file.text();
@@ -302,15 +304,11 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             skillMd,
             files: [],
             scope: "user",
-            approvalStatus: "approved",
           },
           requestUserId
         );
         if (!isCurrentUser(requestUserId)) return;
-        setSkills((prev) => {
-          const filtered = prev.filter((s) => s.id !== created.id && s.name !== created.name);
-          return [created, ...filtered];
-        });
+        showImported(created);
       } else {
         throw new Error("Unsupported format. Please select a .zip, .md, or .pdf file.");
       }
@@ -342,19 +340,12 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
     }
   };
 
-  const handleApprove = async (skillId: string) => {
-    const requestUserId = userId;
-    try {
-      await approveSkill(skillId, requestUserId);
-      if (!isCurrentUser(requestUserId)) return;
-      setReviewQueue((prev) => prev.filter((s) => s.id !== skillId));
-      void fetchLibrary();
-      void fetchDirectory();
-    } catch (err: unknown) {
-      if (isCurrentUser(requestUserId)) {
-        alert(err instanceof Error ? err.message : "Failed to approve skill.");
-      }
-    }
+  const handleReviewed = (skill: SkillItem) => {
+    if (!isCurrentUser(userId)) return;
+    setSkills((prev) => prev.map((s) => (s.id === skill.id ? { ...s, ...skill } : s)));
+    setReviewQueue((prev) => prev.filter((s) => s.id !== skill.id));
+    void fetchLibrary();
+    void fetchDirectory();
   };
 
   const handleReject = async (skillId: string) => {
@@ -364,6 +355,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
     try {
       await rejectSkill(skillId, reason.trim(), requestUserId);
       if (!isCurrentUser(requestUserId)) return;
+      setModalSkillId(null);
       setReviewQueue((prev) => prev.filter((s) => s.id !== skillId));
       void fetchLibrary();
     } catch (err: unknown) {
@@ -574,13 +566,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setModalSkillId(item.id)}
-                  className="h-7 px-3 rounded-full text-neutral-700 hover:text-neutral-950 hover:bg-neutral-200/60 text-[11px] font-medium transition-colors cursor-pointer border-0"
-                >
-                  Inspect
-                </button>
-                <button
-                  type="button"
                   onClick={() => void handleReject(item.id)}
                   className="h-7 px-3 rounded-full text-neutral-700 hover:text-neutral-950 hover:bg-neutral-200/60 text-[11px] font-medium transition-colors cursor-pointer border-0"
                 >
@@ -588,10 +573,10 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => void handleApprove(item.id)}
+                  onClick={() => setModalSkillId(item.id)}
                   className="h-7 px-3.5 rounded-full bg-neutral-700 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0 shadow-none"
                 >
-                  Approve
+                  Review
                 </button>
               </div>
             </div>
@@ -823,11 +808,13 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                         {getScopeBadge(skill)}
                         {skill.approvalStatus && skill.approvalStatus !== "approved" && (
                           <span className="rounded-full border-0 bg-neutral-200 px-2 py-0.5 text-[10px] font-medium text-neutral-700">
-                            {skill.approvalStatus === "pending_review"
-                              ? "Pending"
-                              : skill.approvalStatus === "rejected"
-                                ? "Rejected"
-                                : "Draft"}
+                            {needsReview(skill)
+                              ? "Needs review"
+                              : skill.approvalStatus === "pending_review"
+                                ? "Pending"
+                                : skill.approvalStatus === "rejected"
+                                  ? "Rejected"
+                                  : "Draft"}
                           </span>
                         )}
                       </div>
@@ -843,7 +830,19 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                   </div>
 
                   <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
-                    {skill.approvalStatus === "draft" || skill.approvalStatus === "rejected" ? (
+                    {needsReview(skill) ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setModalSkillId(skill.id);
+                        }}
+                        className="cursor-pointer rounded-full border-0 bg-neutral-700 px-3.5 py-1 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800"
+                      >
+                        Review
+                      </button>
+                    ) : skill.scope !== "user" &&
+                      (skill.approvalStatus === "draft" || skill.approvalStatus === "rejected") ? (
                       <button
                         type="button"
                         onClick={(e) => {
@@ -856,7 +855,9 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                       </button>
                     ) : (
                       <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                        Ready
+                        {skill.approvalStatus === "pending_review"
+                          ? "Waiting for an admin"
+                          : "Ready"}
                       </span>
                     )}
                     {!isBuiltinSkill(skill) && (
@@ -894,6 +895,12 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           onSkillAdded={(copy) => {
             if (isCurrentUser(userId)) setSkills((prev) => [copy, ...prev]);
           }}
+          onSkillReviewed={handleReviewed}
+          onReject={
+            visibleReviewQueue.some((s) => s.id === modalSkillId)
+              ? () => void handleReject(modalSkillId)
+              : undefined
+          }
           onSkillDeleted={(deletedId) => {
             if (!isCurrentUser(userId)) return;
             setSkills((prev) => prev.filter((s) => s.id !== deletedId));

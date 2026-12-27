@@ -2,7 +2,8 @@ import type { ToolImage } from "../../../platform/sandbox/toolImage.js";
 import type { SkillChatPort } from "./skillChatPort.js";
 import { getSkillChatPort } from "./skillRepositoryProvider.js";
 import { parseSkillMd } from "./skillParser.js";
-import { readSkillFile } from "./skillStorage.js";
+import { SkillIntegrityError } from "./skillStorage.js";
+import { openSkill } from "./skillTrust.js";
 import { checkSkillToolRateLimit } from "./rateLimits.js";
 
 export const SKILL_TOOL_DEFINITION = {
@@ -65,10 +66,13 @@ export async function handleSkillToolCall(
     return { content: "Skill not enabled", isError: true };
   }
 
-  // Read SKILL.md body
-  let rawContent: Buffer | null = null;
-
-  rawContent = await readSkillFile(matched.storagePath, "SKILL.md");
+  let rawContent: Buffer | null;
+  try {
+    rawContent = await (await openSkill(repo, matched)).read("SKILL.md");
+  } catch (error) {
+    if (!(error instanceof SkillIntegrityError)) throw error;
+    return { content: `Error: ${error.message} It cannot be used.`, isError: true };
+  }
 
   if (!rawContent) {
     return {

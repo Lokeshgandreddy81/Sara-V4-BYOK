@@ -1,10 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowUp, Check, ChevronDown, Sparkles, Square, Trash2 } from "lucide-react";
-import { getChatModels } from "@charan-interiors/contracts";
+import {
+  getChatModels,
+  getModelMeta,
+  isProviderRetired,
+  PROVIDER_CATALOG,
+} from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { AssistantResponse } from "../../chat/publicApi";
-import { getKeyForModel, getProviderChatRequestConfig } from "../../customize/publicApi";
+import { getProviderChatRequestConfig, useProviderKeys } from "../../customize/publicApi";
 import type { RoadmapNodeGuide } from "../data/nodeGuides";
 import type { RoadmapTopicDescriptor } from "../services/roadmapProgressStore";
 
@@ -378,6 +383,7 @@ export function useRoadmapTopicChat({
   nodeGuide?: RoadmapNodeGuide | null;
 }) {
   const { user } = useChatAuth();
+  const { hasKey, hasAccessToFreeModels } = useProviderKeys();
   const [messages, setMessages] = useState<TopicChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
@@ -386,22 +392,34 @@ export function useRoadmapTopicChat({
 
   const modelOptions = useMemo<TopicChatModelOption[]>(() => {
     const all = getChatModels();
-    const uid = user?.uid ?? null;
-    return all.map((m) => {
-      const hasKey = Boolean(getKeyForModel(m.id, uid));
-      return {
-        id: m.id,
-        name: m.name,
-        badge: hasKey ? "Connected" : m.isFree ? "Free" : undefined,
-      };
-    });
-  }, [user?.uid]);
+    return all
+      .filter((m) => {
+        if (m.id === "custom-model") return false;
+        const meta = getModelMeta(m.id);
+        if (isProviderRetired(meta.provider)) return false;
+        return meta.isFree ? hasAccessToFreeModels : hasKey(meta.provider);
+      })
+      .map((m) => {
+        const meta = getModelMeta(m.id);
+        return {
+          id: m.id,
+          name: m.name,
+          badge: meta.isFree ? "Free" : PROVIDER_CATALOG[meta.provider]?.name,
+        };
+      });
+  }, [hasAccessToFreeModels, hasKey]);
 
-  const [selectedModelId, setSelectedModelId] = useState<string>(() => {
-    const connected = modelOptions.find((m) => m.badge === "Connected");
-    const free = modelOptions.find((m) => m.badge === "Free");
-    return connected?.id ?? free?.id ?? modelOptions[0]?.id ?? "gemini-2.5-flash";
-  });
+  const [selectedModelId, setSelectedModelId] = useState<string>(() => modelOptions[0]?.id ?? "");
+
+  useEffect(() => {
+    if (modelOptions.length === 0) {
+      if (selectedModelId) setSelectedModelId("");
+      return;
+    }
+    if (!modelOptions.some((m) => m.id === selectedModelId)) {
+      setSelectedModelId(modelOptions[0]!.id);
+    }
+  }, [modelOptions, selectedModelId]);
 
   useEffect(() => {
     abortRef.current?.abort();
@@ -455,7 +473,10 @@ export function useRoadmapTopicChat({
     abortRef.current = controller;
 
     try {
-      const model = selectedModelId || modelOptions[0]?.id || "gemini-2.5-flash";
+      const model = selectedModelId || modelOptions[0]?.id;
+      if (!model) {
+        throw new Error("Connect a provider key in Customize → Providers to chat.");
+      }
       const provider = getProviderChatRequestConfig(model, user?.uid ?? null);
       const resourceLines = (nodeGuide?.resources ?? [])
         .map((r) => `- ${r.title} (${r.url})`)

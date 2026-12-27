@@ -190,6 +190,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
         >
           <CustomizeScreen
             initialCategory={customizeInitialCategory}
+            onCloseThemes={() => onSelectView("chat")}
             {...(onOpenConversation ? { onOpenConversation } : {})}
           />
         </PageRoute>

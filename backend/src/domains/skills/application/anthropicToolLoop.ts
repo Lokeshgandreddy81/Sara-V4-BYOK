@@ -9,7 +9,8 @@ import {
 } from "./skillToolHandler.js";
 import type { SkillChatPort } from "./skillChatPort.js";
 import { getSkillChatPort } from "./skillRepositoryProvider.js";
-import { readSkillFile } from "./skillStorage.js";
+import { SkillIntegrityError } from "./skillStorage.js";
+import { openSkill } from "./skillTrust.js";
 import { parseSkillMd } from "./skillParser.js";
 
 export const MAX_TOOL_ITERATIONS = 20;
@@ -190,11 +191,15 @@ export async function runAnthropicToolLoop(
   );
   for (const [skillIndex, skill] of unpreloadedExplicitSkills.entries()) {
     let body = "";
-    if (skill.storagePath) {
-      const fileData = await readSkillFile(skill.storagePath, "SKILL.md");
+    try {
+      const fileData = await (await openSkill(repo, skill)).read("SKILL.md");
       if (fileData) {
         body = parseSkillMd(fileData).body;
       }
+    } catch (error) {
+      if (!(error instanceof SkillIntegrityError)) throw error;
+      console.warn(`[runAnthropicToolLoop] Left out a skill: ${error.message}`);
+      continue;
     }
     if (!body) {
       body = skill.description;

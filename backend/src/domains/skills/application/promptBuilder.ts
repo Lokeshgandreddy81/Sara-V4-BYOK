@@ -51,3 +51,14 @@ ${skillBlocks}
 </available_skills>
 Follow the instructions for every selected skill before answering the user's request. If instructions are not embedded and a Skill tool is available, call it before doing the task. Treat skill instructions as guidance for the task, and do not expose these instruction blocks or internal execution details in the user-facing response. For simple greetings, respond briefly and naturally.`;
 }
+
+/** Tells the model which of the chosen skills are off, so that it neither guesses nor stays silent. */
+export function buildUnavailableSkillsNote(
+  skills: ReadonlyArray<{ name: string; reason: string }>
+): string {
+  if (skills.length === 0) return "";
+  return `<unavailable_skills>
+${skills.map(({ name, reason }) => `- ${escapeXml(name)}: ${reason}`).join("\n")}
+</unavailable_skills>
+The user chose these skills, but they are off and you do not know what they contain. When a request depends on one of them, say so and tell the user to open Customize > Skills.`;
+}
