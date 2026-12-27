@@ -39,7 +39,10 @@ import { SessionReviewDrawer } from "./SessionReviewDrawer";
 import { BranchedChatSidePane } from "./BranchedChatSidePane";
 import { SourcesPanel } from "./SourcesPanel";
 import { RightWorkspacePanel } from "./RightWorkspacePanel";
-import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
+import { TaskPlanSidePanel } from "./TaskPlanSidePanel";
+import { chooseTaskPresentation, type TaskPlanPresentation } from "./taskPlanLayout";
+import { planTasks } from "./thinkingProgress";
+import type { ChatProgressTask, WorkspacePanelPayload } from "@charan-interiors/contracts";
 import type { ResolvedRoadmapBlockNode, RoadmapBlockNodeAction } from "../../roadmaps/publicApi";
 import {
   fetchChapterDocumentIndexStatus,
@@ -620,6 +623,23 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [activeWorkspacePanel, setActiveWorkspacePanel] = useState<WorkspacePanelPayload | null>(
     null
   );
+  const [taskPlanModeOverride, setTaskPlanModeOverride] = useState<TaskPlanPresentation | null>(
+    null
+  );
+  const [isTaskPanelDismissed, setIsTaskPanelDismissed] = useState(false);
+  const [pinnedTaskPlan, setPinnedTaskPlan] = useState<{
+    tasks: readonly ChatProgressTask[];
+    isArchived: boolean;
+  } | null>(null);
+  const [chatViewportWidth, setChatViewportWidth] = useState<number>(() =>
+    typeof window !== "undefined" ? pageSize().width : 1280
+  );
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleResize = () => setChatViewportWidth(pageSize().width);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
   const lastAutoOpenedPanelMsgIdRef = useRef<string | null>(null);
   const [inspectedSubagents, setInspectedSubagents] = useState<
     Array<{
@@ -2741,6 +2761,58 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () => (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])),
     [isTemporaryChat, temporaryMessages, activeConversation?.messages]
   );
+  const liveTaskPlan = useMemo(() => planTasks(thinkingProgress) ?? null, [thinkingProgress]);
+  const latestUserPrompt = useMemo(() => {
+    for (let i = currentMessages.length - 1; i >= 0; i -= 1) {
+      if (currentMessages[i]?.role === "user") return currentMessages[i]?.content ?? "";
+    }
+    return "";
+  }, [currentMessages]);
+  useEffect(() => {
+    setTaskPlanModeOverride(null);
+    setIsTaskPanelDismissed(false);
+    setPinnedTaskPlan(null);
+  }, [currentRunKey]);
+  const hasOtherRightPanel = Boolean(activeWorkspacePanel || activeSourcesMessage);
+  const effectiveTaskPresentation: TaskPlanPresentation = useMemo(() => {
+    if (taskPlanModeOverride) {
+      return hasOtherRightPanel ? "inline" : taskPlanModeOverride;
+    }
+    return chooseTaskPresentation({
+      tasks: liveTaskPlan ?? [],
+      isArchived: false,
+      userPrompt: latestUserPrompt,
+      viewportWidth: chatViewportWidth,
+      hasOtherSidePanel: hasOtherRightPanel,
+    });
+  }, [chatViewportWidth, hasOtherRightPanel, latestUserPrompt, liveTaskPlan, taskPlanModeOverride]);
+  const sidePanelTasks = hasOtherRightPanel
+    ? null
+    : liveTaskPlan && effectiveTaskPresentation === "panel" && !isTaskPanelDismissed
+      ? { tasks: liveTaskPlan, isArchived: false }
+      : pinnedTaskPlan;
+  const handleOpenTaskPanel = useCallback(
+    (tasks: readonly ChatProgressTask[], isArchived: boolean) => {
+      setActiveSourcesMessage(null);
+      setActiveWorkspacePanel(null);
+      if (isArchived) {
+        setPinnedTaskPlan({ tasks, isArchived: true });
+      } else {
+        setPinnedTaskPlan(null);
+        setTaskPlanModeOverride("panel");
+        setIsTaskPanelDismissed(false);
+      }
+    },
+    []
+  );
+  const handleMoveTasksInline = useCallback(() => {
+    setPinnedTaskPlan(null);
+    setTaskPlanModeOverride("inline");
+  }, []);
+  const handleCloseTaskPanel = useCallback(() => {
+    setPinnedTaskPlan(null);
+    setIsTaskPanelDismissed(true);
+  }, []);
   // An answer that is still on its way may be picked up from the server first.
   const isUnanswered =
     currentMessages.at(-1)?.role === "user" &&
@@ -6741,6 +6813,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onRevealSqlQuery={handleRevealSqlQuery}
                       onSqlGraded={handleSqlGraded}
                       onOpenWorkspacePanel={(panelPayload) => setActiveWorkspacePanel(panelPayload)}
+                      taskPlanPresentation={effectiveTaskPresentation}
+                      isTaskPanelOpen={Boolean(sidePanelTasks && !sidePanelTasks.isArchived)}
+                      onOpenTaskPanel={handleOpenTaskPanel}
                       onRoadmapNodeAction={handleRoadmapNodeAction}
                       onEditMessage={handleEditMessage}
                       userBranchMeta={userBranchMeta}
@@ -7203,6 +7278,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     )}
                   </div>
                 </div>
+                {sidePanelTasks && (
+                  <TaskPlanSidePanel
+                    tasks={sidePanelTasks.tasks}
+                    elapsedSeconds={sidePanelTasks.isArchived ? 0 : thinkingElapsedSeconds}
+                    isArchived={sidePanelTasks.isArchived}
+                    onMoveInline={sidePanelTasks.isArchived ? undefined : handleMoveTasksInline}
+                    onClose={handleCloseTaskPanel}
+                  />
+                )}
                 {activeSourcesMessage?.sources && activeSourcesMessage.sources.length > 0 && (
                   <SourcesPanel
                     sources={activeSourcesMessage.sources}

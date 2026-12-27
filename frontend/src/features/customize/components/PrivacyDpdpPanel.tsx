@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, CloudCheck, Download, Lock, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, Trash2 } from "lucide-react";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { clearBrowserData } from "../services/browserData";
@@ -16,12 +16,10 @@ import { saveAccountPiiRedaction } from "../services/privacyAccountSync";
 
 const CARD =
   "divide-y divide-[var(--border-weak)] overflow-hidden rounded-2xl border border-[var(--border-weak)] bg-[var(--surface-base)]";
-const CARD_ROW = "flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-3.5";
-const SECTION_TITLE = "m-0 text-[13.5px] font-medium text-[var(--text-strong)]";
+const CARD_ROW = "flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3";
+const SECTION_TITLE = "m-0 text-[13px] font-medium text-[var(--text-strong)]";
 const ROW_TITLE = "text-[13.5px] text-[var(--text-strong)]";
 const ROW_NOTE = "m-0 mt-0.5 text-[11.5px] leading-relaxed text-[var(--text-muted)]";
-const PILL_BADGE =
-  "inline-flex items-center gap-1 rounded-full bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-weak)]";
 const PILL =
   "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border-0 px-3.5 text-[12px] font-medium cursor-pointer disabled:cursor-wait disabled:opacity-60";
 const PILL_INK = `${PILL} bg-[var(--text-strong)] text-[var(--surface-base)] transition-opacity hover:opacity-90`;
@@ -94,25 +92,11 @@ const PURPOSE_KEYS: Array<{
   },
 ];
 
-const RULE3_NOTICES: Record<"en" | "hi", { title: string; body: string; rights: string }> = {
-  en: {
-    title: "DPDP Act 2023 (Rule 3) — Standalone Privacy Notice",
-    body: "Sara V4 processes only the account identifiers, encrypted BYOK credentials (AES-256-GCM), workspace documents, and chat turns you explicitly submit for your selected purposes. When Pre-BYOK PII Redaction is enabled, Aadhaar, PAN, phone, email, and payment cards are masked before third-party model egress.",
-    rights:
-      "You may withdraw consent, export your data in JSON, or request erasure at any time below. Statutory consent & audit proofs are retained for 1 year per DPDP Rules 2025. Sara V4 is strictly for users aged 18+ (Section 9).",
-  },
-  hi: {
-    title: "डीपीडीपी अधिनियम 2023 (नियम 3) — स्वतंत्र गोपनीयता सूचना",
-    body: "Sara V4 केवल उन्हीं खाता विवरणों, एन्क्रिप्टेड BYOK कुंजियों (AES-256-GCM), दस्तावेज़ों और चैट संदेशों को संसाधित करता है जिन्हें आप अपने चुने हुए उद्देश्यों के लिए साझा करते हैं। Pre-BYOK PII Redaction चालू होने पर आधार, पैन, फ़ोन, ईमेल और कार्ड नंबर तृतीय-पक्ष AI मॉडल पर जाने से पहले मास्क कर दिए जाते हैं।",
-    rights:
-      "आप नीचे किसी भी समय सहमति वापस ले सकते हैं, अपना डेटा JSON में डाउनलोड कर सकते हैं या डेटा मिटाने का अनुरोध कर सकते हैं। नियम 2025 के अनुसार वैधानिक ऑडिट लॉग 1 वर्ष तक सुरक्षित रहते हैं। Sara V4 केवल 18+ आयु के उपयोगकर्ताओं के लिए है (धारा 9)।",
-  },
-};
+const PRIVACY_NOTICE_TEXT =
+  "Processes only submitted chats, files, and encrypted BYOK keys (AES-256-GCM). 18+ only. Audit logs kept 1 year per DPDP Rules 2025.";
 
 export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = null }) => {
   const [prefs, setPrefs] = useState<PrivacyPreferences>(() => loadPrivacyPreferences());
-  const [syncState, setSyncState] = useState<"local" | "syncing" | "synced">("local");
-  const [noticeLang, setNoticeLang] = useState<"en" | "hi">("en");
   const [ageStatus, setAgeStatus] = useState<"unknown" | "verified" | "blocked">("unknown");
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [erasureConfirmOpen, setErasureConfirmOpen] = useState(false);
@@ -120,10 +104,7 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   const { signOut } = useChatAuth();
 
   useEffect(() => {
-    if (!userId) {
-      setSyncState("local");
-      return;
-    }
+    if (!userId) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -176,7 +157,6 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
               },
             })
           );
-          setSyncState("synced");
         }
       } catch {
         // Keep localStorage preferences if backend is unreachable.
@@ -189,7 +169,6 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
 
   const syncConsentToServer = async (next: PrivacyPreferences) => {
     if (!userId) return;
-    setSyncState("syncing");
     try {
       await Promise.all(
         PURPOSE_KEYS.map(({ key, serverPurpose }) =>
@@ -209,9 +188,8 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           )
         )
       );
-      setSyncState("synced");
     } catch {
-      setSyncState("local");
+      // Keep localStorage preferences if backend is unreachable.
     }
   };
 
@@ -336,31 +314,25 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
   };
 
   const formattedUpdatedAt = prefs.dpdpConsentUpdatedAt
-    ? new Date(prefs.dpdpConsentUpdatedAt).toLocaleString()
+    ? new Date(prefs.dpdpConsentUpdatedAt).toLocaleDateString()
     : null;
-  const notice = RULE3_NOTICES[noticeLang];
 
   return (
     <section
       aria-label="Privacy and DPDP Act 2023 controls"
-      className="mt-6 flex w-full max-w-2xl flex-col gap-6"
+      className="mt-6 flex w-full max-w-2xl flex-col gap-5"
       data-testid="privacy-dpdp-panel"
     >
       {/* Pre-BYOK PII redaction */}
-      <div className="flex items-center justify-between gap-6 border-b border-[var(--border-weak)] pb-5">
+      <div className="flex items-center justify-between gap-6 border-b border-[var(--border-weak)] pb-4">
         <div className="min-w-0">
           <div className="text-[14px] font-medium text-[var(--text-strong)]">
             Pre-BYOK PII redaction
           </div>
-          <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-            Masks email addresses, Indian phone numbers, Aadhaar, PAN, and valid payment card
-            numbers in everything Sara sends to your model provider (messages, files, saved
-            memories, and documents), then restores them in replies.
-          </p>
-          <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-weak)]">
+          <p className={ROW_NOTE}>
             {prefs.redactPiiBeforeProvider
-              ? "On for everything sent to your provider. Images can't be redacted, so Sara asks before sending them."
-              : "Off — prompts are sent as typed to your selected provider."}
+              ? "Masks emails, phones, Aadhaar, PAN, and cards. Asks before images."
+              : "Off — prompts are sent as typed."}
           </p>
         </div>
         <InkSwitch
@@ -371,68 +343,25 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
         />
       </div>
 
-      {/* Standalone Rule 3 notice (English / Hindi) */}
-      <div className="flex flex-col gap-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className={`${SECTION_TITLE} min-w-0 flex-1 basis-60`}>{notice.title}</h2>
-          <div
-            role="group"
-            aria-label="Notice language"
-            className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[var(--surface-inset)] p-0.5"
-          >
-            {(
-              [
-                ["en", "English"],
-                ["hi", "हिन्दी"],
-              ] as const
-            ).map(([lang, label]) => (
-              <button
-                key={lang}
-                type="button"
-                aria-pressed={noticeLang === lang}
-                onClick={() => setNoticeLang(lang)}
-                className={`rounded-full border-0 px-3 py-1 text-[11.5px] font-medium transition-colors cursor-pointer ${
-                  noticeLang === lang
-                    ? "bg-[var(--surface-base)] text-[var(--text-strong)] shadow-xs"
-                    : "bg-transparent text-[var(--text-weak)] hover:text-[var(--text-strong)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div lang={noticeLang} className="flex flex-col gap-1.5">
-          <p className="m-0 text-[12.5px] leading-relaxed text-[var(--text-weak)]">{notice.body}</p>
-          <p className="m-0 text-[11.5px] leading-relaxed text-[var(--text-muted)]">
-            {notice.rights}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {syncState === "synced" && (
-            <span className={PILL_BADGE}>
-              <CloudCheck className="h-3 w-3" />
-              <span>Ledger Synced</span>
-            </span>
-          )}
-          <span className={PILL_BADGE}>
-            <Lock className="h-3 w-3" />
-            <span className="tabular-nums">Policy {DPDP_POLICY_VERSION}</span>
-          </span>
-        </div>
+      {/* Standalone Rule 3 notice */}
+      <div className="flex flex-col gap-1">
+        <h2 className={SECTION_TITLE}>Privacy notice</h2>
+        <p className="m-0 text-[12px] leading-relaxed text-[var(--text-muted)]">
+          {PRIVACY_NOTICE_TEXT}
+        </p>
       </div>
 
       {/* DPDP purpose-specific consent */}
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className={SECTION_TITLE}>Purpose-specific consent</h2>
+            <h2 className={SECTION_TITLE}>Consent</h2>
             <p className={`${ROW_NOTE} tabular-nums`}>
               {prefs.dpdpConsentGranted
                 ? `Consent recorded${formattedUpdatedAt ? ` · ${formattedUpdatedAt}` : ""}`
                 : formattedUpdatedAt
                   ? `Consent withdrawn · ${formattedUpdatedAt}`
-                  : "Not yet recorded"}
+                  : "Not recorded"}
             </p>
           </div>
           {prefs.dpdpConsentGranted ? (
@@ -464,25 +393,25 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
       </div>
 
       {/* Section 9 age gate, data portability and erasure */}
-      <div className="flex flex-col gap-2.5">
-        <h2 className={SECTION_TITLE}>You and your data</h2>
+      <div className="flex flex-col gap-2">
+        <h2 className={SECTION_TITLE}>Your data</h2>
         <div className={CARD}>
           <div className={CARD_ROW}>
-            <div className="min-w-0 flex-1 basis-60">
-              <div className={ROW_TITLE}>Age (DPDP Sec. 9)</div>
+            <div className="min-w-0 flex-1 basis-52">
+              <div className={ROW_TITLE}>Age</div>
               <p className={ROW_NOTE}>
                 {ageStatus === "verified" ? (
                   <span className="inline-flex items-center gap-1 text-[var(--text-strong)]">
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                    18+ Attestation Verified (DPDP Sec. 9)
+                    18+ Attestation Verified
                   </span>
                 ) : ageStatus === "blocked" ? (
                   <span className={`inline-flex items-center gap-1 ${DANGER_TEXT}`}>
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                    Under-18 Cloud Processing Blocked (DPDP Sec. 9)
+                    Under-18 blocked
                   </span>
                 ) : (
-                  "Sara is for adults. Confirm your age before using cloud models."
+                  "Confirm 18+ to use cloud models."
                 )}
               </p>
             </div>
@@ -507,9 +436,9 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           </div>
 
           <div className={CARD_ROW}>
-            <div className="min-w-0 flex-1 basis-60">
+            <div className="min-w-0 flex-1 basis-52">
               <div className={ROW_TITLE}>Download my data</div>
-              <p className={ROW_NOTE}>Everything Sara holds about you, as one JSON file.</p>
+              <p className={ROW_NOTE}>JSON export.</p>
             </div>
             <button
               type="button"
@@ -523,22 +452,18 @@ export const PrivacyDpdpPanel: React.FC<PrivacyDpdpPanelProps> = ({ userId = nul
           </div>
 
           <div className={CARD_ROW}>
-            <div className="min-w-0 flex-1 basis-60">
+            <div className="min-w-0 flex-1 basis-52">
               <div className={ROW_TITLE}>Erase my data</div>
               {erasureConfirmOpen ? (
                 <p
                   id="erasure-warning"
-                  className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[var(--text-strong)]"
+                  className="m-0 mt-0.5 text-[12px] leading-relaxed text-[var(--text-strong)]"
                 >
-                  This erases your chats, files, notes, flashcards, memories, API keys and settings,
-                  on Sara&apos;s server and in this browser, and signs you out. You can&apos;t undo
-                  it. Sara keeps only the record of your consents and requests for a year, because
-                  the law asks for it.
+                  Erases chats, files, memories, keys, and settings. You can&apos;t undo it. Consent
+                  logs stay 1 year by law.
                 </p>
               ) : (
-                <p className={ROW_NOTE}>
-                  Deletes everything on Sara&apos;s server and in this browser.
-                </p>
+                <p className={ROW_NOTE}>Deletes server and browser data.</p>
               )}
             </div>
             {erasureConfirmOpen ? (

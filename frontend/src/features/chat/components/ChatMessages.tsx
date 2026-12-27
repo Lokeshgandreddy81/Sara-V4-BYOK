@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import {
   getModelMeta,
   type ChatPermissionRequest,
+  type ChatProgressTask,
   type ComparisonTablePayload,
   type PromptGenieMissFeedback,
   type PromptGenieMissReason,
@@ -70,6 +71,7 @@ import {
 } from "./chatScrollBehavior";
 import { ImageLightboxModal } from "./ImageLightboxModal";
 import { TaskPlanProgress } from "./TaskPlanProgress";
+import type { TaskPlanPresentation } from "./taskPlanLayout";
 import { ExecutionTraceSummary } from "./ExecutionTraceSummary";
 import { TimelineSeparator } from "./TimelineSeparator";
 import { ComparisonWorkspaceSkeleton } from "../comparison-workspace/ComparisonWorkspace";
@@ -631,6 +633,12 @@ interface ChatMessagesProps {
   onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
   /** Opens an embeddable roadmap block or benchmark board in the right-side workspace panel. */
   onOpenWorkspacePanel?: (payload: WorkspacePanelPayload) => void;
+  /** Autonomous or user-overridden task presentation (`"inline"` vs docked `"panel"`). */
+  taskPlanPresentation?: TaskPlanPresentation | undefined;
+  /** True while the docked task side panel is currently visible for the live plan. */
+  isTaskPanelOpen?: boolean | undefined;
+  /** Opens a live or archived task plan in the docked right-side panel. */
+  onOpenTaskPanel?: ((tasks: readonly ChatProgressTask[], isArchived: boolean) => void) | undefined;
   /** Handles 1-click node actions (Explain, Diagnose, Practice, Flashcards) on roadmap blocks. */
   onRoadmapNodeAction?: (action: RoadmapBlockNodeAction, node: ResolvedRoadmapBlockNode) => void;
   onSaveRecommendationAsTask?: (
@@ -795,6 +803,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onRevealSqlQuery,
     onSqlGraded,
     onOpenWorkspacePanel,
+    taskPlanPresentation = "inline",
+    isTaskPanelOpen = false,
+    onOpenTaskPanel,
     onRoadmapNodeAction,
     onSaveRecommendationAsTask,
     onContinueFromSelection,
@@ -1879,21 +1890,31 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         </div>
                       )}
                       {livePlan && (
-                        <div className="mb-4">
+                        <div className="mb-3">
                           <TaskPlanProgress
                             tasks={livePlan}
                             elapsedSeconds={thinkingElapsedSeconds}
                             collapseAfterResponse={isResponding}
+                            presentation={taskPlanPresentation}
+                            isSidePanelOpen={isTaskPanelOpen}
+                            onOpenInPanel={
+                              onOpenTaskPanel ? () => onOpenTaskPanel(livePlan, false) : undefined
+                            }
                           />
                         </div>
                       )}
                       {!livePlan && message.taskPlan && (
-                        <div className="mb-4">
+                        <div className="mb-3">
                           <TaskPlanProgress
                             tasks={message.taskPlan}
                             elapsedSeconds={0}
                             isArchived
-                            defaultExpanded={message.id === lastAssistantMessageId}
+                            defaultExpanded={false}
+                            onOpenInPanel={
+                              onOpenTaskPanel
+                                ? () => onOpenTaskPanel(message.taskPlan!, true)
+                                : undefined
+                            }
                           />
                         </div>
                       )}

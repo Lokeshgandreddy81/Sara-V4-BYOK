@@ -148,8 +148,8 @@ test("the privacy controls can be reached and fit on a phone", async ({ page }) 
   const panel = page.getByTestId("privacy-dpdp-panel");
   await panel.getByRole("button", { name: "Erase my data" }).click();
   const controls = panel.getByRole("button").or(panel.getByRole("switch"));
-  // Grant, both ages, Download, Cancel, Erase, two languages, redaction and three purposes.
-  await expect(controls).toHaveCount(12);
+  // Grant, both ages, Download, Cancel, Erase, redaction and three purposes.
+  await expect(controls).toHaveCount(10);
   for (const control of await controls.all()) {
     await control.scrollIntoViewIfNeeded();
     await expect(control).toBeInViewport({ ratio: 1 });
