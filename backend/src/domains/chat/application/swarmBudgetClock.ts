@@ -1,12 +1,18 @@
 import type { ChatRequest } from "@charan-interiors/contracts";
 
+/** Whether a model may think for minutes before its first word. */
+export function isDeepEffort(effort?: ChatRequest["effort"]): boolean {
+  return effort === "Extra" || effort === "Max";
+}
+
 /**
  * How much of a run's time is kept for writing the answer. At the two deepest effort levels a
  * model can think for minutes before its first word, so those keep more.
  */
 export function answerReserveMs(budgetMs: number, effort?: ChatRequest["effort"]): number {
-  const isDeep = effort === "Extra" || effort === "Max";
-  const reserve = isDeep ? Math.min(180_000, budgetMs * 0.3) : Math.min(90_000, budgetMs * 0.15);
+  const reserve = isDeepEffort(effort)
+    ? Math.min(180_000, budgetMs * 0.3)
+    : Math.min(90_000, budgetMs * 0.15);
   // Whole milliseconds: `AbortSignal.timeout` throws on anything else.
   return Math.ceil(Math.min(budgetMs / 2, Math.max(20_000, reserve)));
 }

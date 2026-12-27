@@ -171,7 +171,7 @@ test("planning shows one delegation placeholder before agent rows arrive", () =>
   assert.doesNotMatch(markup, /chat-agent-row/);
 });
 
-test("failed, cancelled, and timed out states stay distinguishable to assistive technology", () => {
+test("the ways an agent can end stay distinguishable to assistive technology", () => {
   const markup = renderSwarm({
     swarmId: "terminal-run",
     goal: "Compare approaches",
@@ -198,6 +198,13 @@ test("failed, cancelled, and timed out states stay distinguishable to assistive 
         objective: "Critique.",
         status: "timed_out",
       },
+      {
+        id: "cut-off",
+        name: "Cut-off writer",
+        role: "Writer",
+        objective: "Write.",
+        status: "aborted",
+      },
     ],
     messages: [],
     toolEvents: [],
@@ -206,6 +213,7 @@ test("failed, cancelled, and timed out states stay distinguishable to assistive 
   assert.match(markup, /aria-label="Open Failed reviewer preview · Failed"/);
   assert.match(markup, /aria-label="Open Stopped analyst preview · Stopped"/);
   assert.match(markup, /aria-label="Open Slow critic preview · Timed out"/);
+  assert.match(markup, /aria-label="Open Cut-off writer preview · Interrupted"/);
 });
 
 test("swarm activity and coordination history remain available without exposing message bodies", () => {
@@ -638,4 +646,31 @@ test("a subagent's pending permission shows Allow once and Deny on that agent's 
     showInlineAgentPreview: false,
   });
   assert.doesNotMatch(withInspectorOpen, /subagent-approval-bar/);
+});
+
+test("an agent that another agent started is listed under it", () => {
+  const agent = (id: string, name: string, parentAgentId?: string) => ({
+    id,
+    name,
+    role: "research",
+    objective: "",
+    status: "completed" as const,
+    ...(parentAgentId ? { parentAgentId } : {}),
+  });
+  const markup = renderSwarm({
+    swarmId: "nested-run",
+    goal: "Plan the trip",
+    phase: "completed",
+    agents: [agent("a", "Planner"), agent("b", "Writer"), agent("c", "Scout", "a")],
+    messages: [],
+    toolEvents: [],
+  });
+  const rows = [
+    ...markup.matchAll(/data-level="(\d)"|data-component="task-tool-title"[^>]*>([^<]*)</g),
+  ];
+  assert.deepEqual(
+    rows.map(([, level, name]) => level ?? name),
+    ["0", "Planner", "1", "Scout", "0", "Writer"]
+  );
+  assert.match(markup, /aria-label="Open Scout preview[^"]*Started by Planner"/);
 });

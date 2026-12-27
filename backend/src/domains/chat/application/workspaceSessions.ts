@@ -19,6 +19,16 @@ export function isFollowUpRun(run: Pick<StoredSubagentRun, "id">): boolean {
   return run.id.startsWith("followup-");
 }
 
+/** A team member that was run again has a row of its own, under the attempt that it replaces. */
+export function isRerun(run: Pick<StoredSubagentRun, "id">): boolean {
+  return run.id.startsWith("rerun-");
+}
+
+/** Whether another agent started it. */
+export function isNestedAgent(run: Pick<StoredSubagentRun, "id" | "parentAgentId">): boolean {
+  return Boolean(run.parentAgentId) && !isFollowUpRun(run) && !isRerun(run);
+}
+
 /**
  * Sorts a child into one workspace bucket. A pending permission prompt or an
  * unreviewed patch outranks the run status; an unknown status is interrupted.

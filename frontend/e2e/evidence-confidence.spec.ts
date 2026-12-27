@@ -30,7 +30,8 @@ test("comparison recommendation shows linked confidence and unsupported criteria
   await expect(bestMatch).toHaveCSS("white-space", "nowrap");
   await expect(bestMatch).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(bestMatch).toHaveCSS("border-top-width", "0px");
-  await expect(page.getByRole("table").locator("thead th").first()).toHaveCSS(
+  // The header stays in place while the rows scroll below it, so they must not show through.
+  await expect(page.getByRole("table").locator("thead th").first()).not.toHaveCSS(
     "background-color",
     "rgba(0, 0, 0, 0)"
   );

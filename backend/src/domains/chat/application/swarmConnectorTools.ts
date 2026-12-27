@@ -5,7 +5,11 @@ import {
   findConnectorTools,
 } from "./connectorToolSearch.js";
 import type { McpToolBinding } from "./subagentExternalAdapters.js";
-import type { SwarmToolDefinition, SwarmToolExecutionResult } from "./swarmWorkspaceTools.js";
+import {
+  MAX_FILE_OUTPUT_CHARS,
+  type SwarmToolDefinition,
+  type SwarmToolExecutionResult,
+} from "./swarmWorkspaceTools.js";
 import {
   executeWebFetch,
   formatWebSearchResults,
@@ -128,6 +132,7 @@ function fromMcpBinding(
     readOnly: false,
     ...(binding.isUnlisted ? { isUnlisted: true } : {}),
     timeoutMs: SWARM_MCP_TIMEOUT_MS,
+    maxOutputChars: MAX_FILE_OUTPUT_CHARS,
     description: binding.definition.description,
     inputSchema: binding.definition.input_schema,
     activityLabel: () => `Using ${connectorLabel(name)}`,
@@ -141,7 +146,10 @@ function fromMcpBinding(
         };
       }
       const result = await binding.execute(input, ctx.signal);
-      const { excerpt, truncated } = clip(result.content, ctx.maxOutputChars);
+      const text = result.images
+        ? `[Pictures are not shown here.]\n${result.content}`
+        : result.content;
+      const { excerpt, truncated } = clip(text, ctx.maxOutputChars);
       if (result.isError) {
         return { status: "failed", sourceLabel: name, excerpt, errorCode: "remote_error" };
       }

@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { workspaceAt } from "../../../platform/sandbox/workspace.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { MODEL_REGISTRY, type ProviderId } from "@charan-interiors/contracts";
 import { BUILTIN_SUBAGENT_SPECS, READING_TOOL_NAMES } from "./subagentBuiltinTypes.js";
+import { EFFORT_LEVELS, type Effort } from "./specialistBudget.js";
 import { isSpecialistReadingEnabled } from "./subagentToolPolicy.js";
 import type { SubagentPatchPreview } from "./subagentPatchPreview.js";
 import { resolveCatalogModelPricing } from "./swarmModelTier.js";
@@ -81,7 +83,7 @@ export interface SubagentWorkspaceHandle {
 
 export interface SubagentLogEntry {
   timestamp: number;
-  event: "invoked" | "messaged" | "completed" | "failed" | "killed";
+  event: "invoked" | "messaged" | "interrupted" | "completed" | "failed" | "killed";
   detail: string;
 }
 
@@ -106,6 +108,8 @@ export interface SubagentRecord {
   typeName: string;
   role: string;
   modelTier: SubagentModelTier;
+  /** Left out when no effort was chosen. */
+  effort?: Effort;
   resolvedModel: string;
   providerId?: ProviderId;
   catalogModelId?: string;
@@ -200,13 +204,24 @@ export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
       Prompt: {
         type: "string",
         description:
-          "The task, with everything the subagent has to know, since it does not see this conversation. Say what its report should contain.",
+          "The task, with everything the subagent has to know, since it does not see this conversation unless you set ShareConversation. Say what its report should contain.",
+      },
+      ShareConversation: {
+        type: "boolean",
+        description:
+          "Also show the subagent what was said in this conversation, without tool results. Use it when the task depends on more of the conversation than you can put into Prompt. Leave it off otherwise, because it costs tokens and distracts.",
       },
       Model: {
         type: "string",
         enum: [...SUBAGENT_MODEL_TIERS],
         description:
           "Model tier for the subagent: inherit, flash_lite, flash, or pro (defaults to the type's default, e.g. flash for browser).",
+      },
+      Effort: {
+        type: "string",
+        enum: [...EFFORT_LEVELS],
+        description:
+          "How deeply the subagent thinks. Leave it out for the effort that the user chose. Set it only when the user asks for more or less thinking, or lower it for a simple lookup.",
       },
       Workspace: {
         type: "string",
@@ -248,17 +263,22 @@ export const INVOKE_SUBAGENT_TOOL_DEFINITION = {
 export const SEND_MESSAGE_TOOL_DEFINITION = {
   name: "send_message",
   description:
-    "Send a follow-up message to an existing subagent by conversationId to continue its work in the same conversation context (steers active turns, or optionally switches TypeName/Model when idle).",
+    "Send a message to a subagent you started. It still knows everything it did. One that works reads the message at its next step; one that has finished starts working again.",
   input_schema: {
     type: "object",
     properties: {
       Recipient: {
         type: "string",
-        description: "Conversation ID of the target subagent.",
+        description: "Conversation ID of the subagent.",
       },
       Message: {
         type: "string",
         description: "Content of the message to deliver.",
+      },
+      Interrupt: {
+        type: "boolean",
+        description:
+          "Stop what the subagent is doing right now, so that it reads the message at once. Use it when its current work has become pointless.",
       },
       TypeName: {
         type: "string",
@@ -276,23 +296,61 @@ export const SEND_MESSAGE_TOOL_DEFINITION = {
   },
 } as const;
 
+/** `send_message` as a specialist gets it: to its lead and to the agents beside it. */
+export const SPECIALIST_SEND_MESSAGE_TOOL_DEFINITION = {
+  name: "send_message",
+  description:
+    "Tell the lead, or an agent that works beside you, something before your report: a finding that changes their work, or a problem that stops yours. Do not use it for progress or for results that can wait for your report. Go on working afterwards. An answer reaches you by itself, if there is one.",
+  input_schema: {
+    type: "object",
+    properties: {
+      Recipient: {
+        type: "string",
+        description: "'lead' for whoever started you, or the role or ID of another agent.",
+      },
+      Message: {
+        type: "string",
+        description: "What the recipient needs to know, in full. It does not see your work.",
+      },
+    },
+    required: ["Recipient", "Message"],
+  },
+} as const;
+
+/** For a specialist that may start agents of its own, which it can write to as well. */
+export const MANAGER_SEND_MESSAGE_TOOL_DEFINITION = {
+  ...SEND_MESSAGE_TOOL_DEFINITION,
+  description: `${SEND_MESSAGE_TOOL_DEFINITION.description} You can also tell the lead, or an agent that works beside you, something that cannot wait for your report.`,
+  input_schema: {
+    ...SEND_MESSAGE_TOOL_DEFINITION.input_schema,
+    properties: {
+      ...SEND_MESSAGE_TOOL_DEFINITION.input_schema.properties,
+      Recipient: {
+        type: "string",
+        description:
+          "Conversation ID of a subagent you started, 'lead' for whoever started you, or the role or ID of an agent that works beside you.",
+      },
+    },
+  },
+} as const;
+
 export const MANAGE_SUBAGENTS_TOOL_DEFINITION = {
   name: "manage_subagents",
   description:
-    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'preview' returns an implementer's diff, test command results and provenance, 'apply' requests explicit user approval to apply a reviewed previewed patch to the parent workspace, 'kill' stops specific ones, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
+    "Manage direct subagents of this conversation: 'types' lists every specialist type with the tools it would actually get, 'list' shows active subagents, 'preview' returns an implementer's diff, test command results and provenance, 'apply' requests explicit user approval to apply a reviewed previewed patch to the parent workspace, 'interrupt' ends the current work of specific ones, which keep what they know and can be messaged again, 'kill' stops specific ones for good, 'kill_all' stops all. Killing exports and removes snapshot/worktree workspaces while preserving logs.",
   input_schema: {
     type: "object",
     properties: {
       Action: {
         type: "string",
-        enum: ["types", "list", "preview", "apply", "kill", "kill_all"],
+        enum: ["types", "list", "preview", "apply", "interrupt", "kill", "kill_all"],
         description: "Management action to perform.",
       },
       ConversationIds: {
         type: "array",
         items: { type: "string" },
         description:
-          "Subagent conversation IDs (required for 'kill'; single target ID for 'apply', optional filter for 'preview').",
+          "Subagent conversation IDs (required for 'interrupt' and 'kill'; single target ID for 'apply', optional filter for 'preview').",
       },
     },
     required: ["Action"],
@@ -415,7 +473,7 @@ export async function verifyRepositoryCitations(
   text: string,
   revision?: string
 ): Promise<RepositoryCitationCheck> {
-  const root = path.resolve(workspaceDir);
+  const workspace = await workspaceAt(workspaceDir).catch(() => null);
   const lineCounts = new Map<string, number | null>();
   const verified = new Set<string>();
   const unverified = new Set<string>();
@@ -423,14 +481,14 @@ export async function verifyRepositoryCitations(
   for (const match of text.matchAll(CITATION_RE)) {
     const [citation, rawPath, start, end] = match;
     const relative = rawPath!.replace(/^\.\//, "");
-    const target = path.resolve(root, relative);
     let lines = lineCounts.get(relative);
     if (lines === undefined) {
-      lines = isInsideRoot(root, target)
-        ? await fs
-            .readFile(target, "utf8")
-            .then((content) => content.replace(/\r?\n$/, "").split(/\r?\n/).length)
-            .catch(() => null)
+      const bytes = await workspace?.read(relative).catch(() => null);
+      lines = bytes
+        ? bytes
+            .toString("utf8")
+            .replace(/\r?\n$/, "")
+            .split(/\r?\n/).length
         : null;
       lineCounts.set(relative, lines);
     }
@@ -745,7 +803,7 @@ export class SubagentTypeRegistry {
         enableWriteTools: false,
         enableMcpTools: false,
         enableSubagentTools: false,
-        builtinToolNames: [],
+        builtinToolNames: generalToolNames(),
         isBuiltin: false,
         isSkillAgent: true,
         ...(skillName ? { skillName } : {}),

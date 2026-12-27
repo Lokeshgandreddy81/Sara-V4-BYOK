@@ -612,10 +612,6 @@ test("general built-in specialists look things up, and nothing more", async () =
         browserClosed = true;
       },
     }),
-    imageGeneratorFn: async ({ prompt }) => ({
-      bytes: Buffer.from(`PNG:${prompt}`, "utf8"),
-      mimeType: "image/png",
-    }),
     executeSandboxTool: async (name) => ({ content: `sandbox:${name}` }),
     runToolLoop: async ({ model, tools, messages, systemInstruction, executeCustomTool }) => {
       const prompt = String(messages[0]?.content ?? "");
@@ -657,20 +653,6 @@ test("general built-in specialists look things up, and nothing more", async () =
         assert.match(shotRes?.content ?? "", /"path":"ui-proof\.png"/);
         const sendRes = await executeCustomTool?.("SendUserFile", { path: "ui-proof.png" });
         assert.equal(sendRes?.content, "sandbox:SendUserFile");
-      }
-
-      if (tag === "image-generator") {
-        const escapeRes = await executeCustomTool?.("generate_image", {
-          prompt: "hero banner",
-          filename: "../escape.png",
-        });
-        assert.equal(escapeRes?.isError, true);
-        const genRes = await executeCustomTool?.("generate_image", {
-          prompt: "minimalist desk lamp",
-          filename: "assets/lamp.png",
-          aspectRatio: "16:9",
-        });
-        assert.match(genRes?.content ?? "", /"path":"assets\/lamp\.png"/);
       }
 
       return { finalText: `done:${tag}` };
@@ -739,6 +721,7 @@ test("general built-in specialists look things up, and nothing more", async () =
         "read_file",
         "search_files",
         "web_search",
+        "send_message",
         "read_scratch",
         "list_scratch",
         "publish_artifact",
@@ -925,6 +908,7 @@ test("run_workflow executes Python agent/parallel/pipeline/phase/call_tool sync 
   await fs.mkdir(parentWorkspaceDir, { recursive: true });
   await fs.writeFile(path.join(parentWorkspaceDir, "notes.txt"), "module-a\nmodule-b\n", "utf8");
 
+  let workflowAgentTools: string[] = [];
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
     providerId: "anthropic",
@@ -934,8 +918,9 @@ test("run_workflow executes Python agent/parallel/pipeline/phase/call_tool sync 
     parentWorkspaceDir,
     baseSubagentTools: [{ name: "Read" }],
     executeSandboxTool: async (name) => ({ content: `sandbox:${name}` }),
-    runToolLoop: async ({ messages }) => {
+    runToolLoop: async ({ messages, tools }) => {
       const prompt = String(messages[0]?.content ?? "");
+      workflowAgentTools = (tools as Array<{ name: string }>).map(({ name }) => name);
       return { finalText: `checked:${prompt.trim()}` };
     },
   });
@@ -984,6 +969,9 @@ with phase("aggregate"):
     assert.equal(syncParsed.status, "completed");
     assert.deepEqual(syncParsed.phases, ["discover", "fan-out", "aggregate"]);
     assert.equal(syncParsed.result, "CHECKED:AUDIT:MODULE-A | CHECKED:AUDIT:MODULE-B");
+    // The workflow decides what its agents know, so they can't write to anyone.
+    assert.equal(workflowAgentTools.includes("send_message"), false);
+    assert.equal(workflowAgentTools.includes("read_file"), true);
 
     // Ensure workflow-internal agent calls didn't leak spurious wakeups to parent queue
     assert.deepEqual(coordinator.consumePendingNotifications(), []);
@@ -1031,6 +1019,7 @@ test("run_workflow call_tool routes through the permission coordinator and doom-
     },
     resolvePermissionDecision: () => "resolved" as const,
     getSessionRules: () => [],
+    hasAllowedSites: () => false,
     confirmServerAction: async () => false,
     requestServerForm: async () => ({ action: "decline" as const }),
     dispose: () => {},
@@ -1134,6 +1123,8 @@ test("UI projection bridge emits swarm_started/agent/message/phase and supports 
     assert.equal(cancelActiveSwarmAgent("user-ui-1", "conv-ui-bridge", addedId), null);
     assert.equal(cancelActiveSwarmAgent("wrong-user", swarmId, addedId), null);
     assert.equal(cancelActiveSwarmAgent("user-ui-1", swarmId, addedId), "cancelled");
+    const [heard] = (await coordinator.waitForPendingWakeup()) ?? [];
+    assert.match(heard ?? "", /slow-worker.*\nThe user stopped this agent/);
 
     const snapshot = coordinator.finalizeUiProjection("completed");
     assert.ok(snapshot);
@@ -1146,6 +1137,41 @@ test("UI projection bridge emits swarm_started/agent/message/phase and supports 
     const firstAgentIdx = progressEvents.findIndex((e) => e.type === "swarm_agent_update");
     assert.ok(startedIdx >= 0 && firstAgentIdx > startedIdx);
     assert.ok(progressEvents.some((e) => e.type === "swarm_phase" && e.phase === "completed"));
+  } finally {
+    await coordinator.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  }
+});
+
+test("the lead hears from the last helper of a team member", { timeout: 20_000 }, async () => {
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "subagent-helper-"));
+  let finishHelper = () => {};
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-sonnet-5-5",
+    providerId: "anthropic",
+    conversationId: "conv-helper",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: base,
+    baseSubagentTools: [],
+    executeSandboxTool: async (name) => ({ content: `sandbox:${name}` }),
+    runToolLoop: async ({ messages, executeCustomTool }) => {
+      if (String(messages[0]?.content).includes("Get help")) {
+        await executeCustomTool!("swarm", { action: "add", name: "helper", brief: "Look closer" });
+        return { finalText: "worker is done" };
+      }
+      await new Promise<void>((resolve) => {
+        finishHelper = resolve;
+      });
+      return { finalText: "helper is done" };
+    },
+  });
+  try {
+    await coordinator.executeTool("swarm", { action: "add", name: "worker", brief: "Get help" });
+    assert.match(String(await coordinator.waitForPendingWakeup()), /worker is done/);
+    const next = coordinator.waitForPendingWakeup();
+    finishHelper();
+    assert.match(String(await next), /helper is done/);
   } finally {
     await coordinator.dispose();
     await fs.rm(base, { recursive: true, force: true });
@@ -2554,12 +2580,15 @@ test("coordinator disposal preserves settled results and flushes delayed writes 
   });
   t.mock.method(repo, "upsertRun", async (...args: Parameters<typeof write>) => {
     await gate;
-    if (args[1].status === "cancelled")
-      await new Promise<void>((resolve) => setTimeout(resolve, 30));
+    if (args[1].status === "aborted") await new Promise<void>((resolve) => setTimeout(resolve, 30));
     return write(...args);
   });
 
   let aborted = false;
+  let markHolding!: () => void;
+  const holding = new Promise<void>((resolve) => {
+    markHolding = resolve;
+  });
   const coordinator = createSubagentToolCoordinator({
     upstreamModelId: "claude-sonnet-5-5",
     providerId: "anthropic",
@@ -2576,6 +2605,7 @@ test("coordinator disposal preserves settled results and flushes delayed writes 
       if (prompt.includes("fail-worker")) throw new Error("fixture failure");
       if (prompt.includes("hold-worker")) {
         await new Promise<void>((resolve) => {
+          markHolding();
           signal?.addEventListener(
             "abort",
             () => {
@@ -2604,13 +2634,13 @@ test("coordinator disposal preserves settled results and flushes delayed writes 
       Workspace: "branch",
     });
     assert.ok(!result.isError, result.content);
-    if (role !== "hold") await coordinator.waitForPendingWakeup();
+    await (role === "hold" ? holding : coordinator.waitForPendingWakeup());
   }
 
   const snapshot = coordinator.finalizeUiProjection("completed");
   assert.deepEqual(
     snapshot?.agents.map((a) => a.status),
-    ["completed", "failed", "cancelled"]
+    ["completed", "failed", "aborted"]
   );
   const disposing = coordinator.dispose();
   release();

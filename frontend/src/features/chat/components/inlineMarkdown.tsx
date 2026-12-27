@@ -2,6 +2,8 @@ import React from "react";
 import { renderKatex } from "./katexRender";
 import { splitUnclosedInlineMath } from "./inlineMath";
 import { completeStreamingInlineMarkdown } from "./streamingMarkdown";
+import { generatedFileOf } from "../../../app/files/generatedFiles";
+import { GeneratedFileLink, GeneratedPicture } from "./GeneratedFileLink";
 
 // Inline Markdown (bold, italic, strike, code, links, KaTeX math) shared by the
 // chat transcript renderer and intelligent-UI blocks that carry prose bodies.
@@ -111,6 +113,16 @@ function renderMarkdownSpan(
     if (link) {
       const label = renderMarkdownSpan(link[1] ?? "", { insideLink: true });
       const href = insideLink ? null : safeHref(link[2] ?? "");
+      const file = href ? generatedFileOf(href) : null;
+      if (file) {
+        return token.startsWith("!") && file.pictureType ? (
+          <GeneratedPicture key={index} file={file} alt={link[1] ?? file.name} />
+        ) : (
+          <GeneratedFileLink key={index} file={file}>
+            {label}
+          </GeneratedFileLink>
+        );
+      }
       return href ? (
         <a key={index} href={href} target="_blank" rel="noopener noreferrer">
           {label}

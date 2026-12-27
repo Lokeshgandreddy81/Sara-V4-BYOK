@@ -1,4 +1,5 @@
 import type {
+  SubagentRunMetadata,
   WorkspaceSpendBounds,
   WorkspaceSpendDashboard,
   WorkspaceSpendEntry,
@@ -9,6 +10,7 @@ import {
   DEFAULT_MAX_RUN_TOKENS,
   DEFAULT_MAX_UNPRICED_RUN_TOKENS,
 } from "./specialistBudget.js";
+import { accumulateSubagentAccounting } from "./swarmModelTier.js";
 import { buildWorkspaceDeepLink, isFollowUpRun } from "./workspaceSessions.js";
 
 const ACTIVE_STATUSES = new Set(["queued", "running", "idle"]);
@@ -49,6 +51,20 @@ function roundUsd(value: number): number {
   return Math.round(value * 1_000_000) / 1_000_000;
 }
 
+/** What an agent cost, together with a reply that it gave the user afterwards. */
+function withReply(agent: SubagentRunMetadata, reply: SubagentRunMetadata): SubagentRunMetadata {
+  const { usage, pricingStatus, estimatedCostUsd, unpricedTokens = 0 } = reply;
+  if (!usage || (pricingStatus !== "estimated" && pricingStatus !== "unpriced")) return agent;
+  const call = {
+    modelId: agent.modelId ?? "",
+    usage,
+    pricingStatus,
+    unpricedTokens,
+    ...(estimatedCostUsd !== undefined ? { estimatedCostUsd } : {}),
+  };
+  return { ...agent, ...accumulateSubagentAccounting(agent, call) };
+}
+
 export function buildWorkspaceSpendDashboard(
   rawEntries: readonly WorkspaceSubagentRunEntry[],
   options: {
@@ -60,6 +76,7 @@ export function buildWorkspaceSpendDashboard(
   const rootEntries = rawEntries
     .filter((entry) => !isFollowUpRun(entry.run))
     .sort((a, b) => b.run.updatedAt - a.run.updatedAt);
+  const replies = rawEntries.filter(({ run }) => isFollowUpRun(run)).map(({ run }) => run);
 
   let inputTokens = 0;
   let outputTokens = 0;
@@ -77,7 +94,9 @@ export function buildWorkspaceSpendDashboard(
 
   for (const entry of rootEntries) {
     const { run } = entry;
-    const meta = run.metadata;
+    const meta = replies
+      .filter((reply) => reply.parentAgentId === run.id)
+      .reduce((sum, reply) => withReply(sum, reply.metadata), run.metadata);
 
     if (ACTIVE_STATUSES.has(run.status)) {
       activeRunsCount += 1;

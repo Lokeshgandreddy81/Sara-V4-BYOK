@@ -52,9 +52,9 @@ const swarm = {
   toolsAvailable: true,
 } satisfies ChatSwarmState;
 
-async function startSwarmWithPendingApproval(page: Page) {
+async function startSwarmWithPendingApproval(page: Page, asked: Record<string, unknown> = {}) {
   await page.evaluate(
-    ({ swarm, writer }) => {
+    ({ swarm, writer, asked }) => {
       const originalFetch = window.fetch.bind(window);
       window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
         const requestUrl =
@@ -94,6 +94,7 @@ async function startSwarmWithPendingApproval(page: Page) {
               summary: "Create the sessions expiry migration",
               subagentId: writer.id,
               subagentName: writer.name,
+              ...asked,
             });
             init?.signal?.addEventListener(
               "abort",
@@ -114,7 +115,7 @@ async function startSwarmWithPendingApproval(page: Page) {
         });
       }) as typeof window.fetch;
     },
-    { swarm, writer }
+    { swarm, writer, asked }
   );
 }
 
@@ -221,4 +222,42 @@ test("a subagent's approval shows on its own row and in its full view, and sibli
   expect(decisions[0]).toEqual({ approved: true, rememberScope: "once" });
   await expect(page.getByTestId("subagent-approval-bar")).toHaveCount(0);
   await expect(page.getByTestId("session-permission-dock")).toHaveCount(0);
+});
+
+test("in Auto mode the app leaves a question about a new site to the user", async ({ page }) => {
+  await dismissIntroModals(page);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "sara.chat.sessionMeta.v1:e2e-sara-mobile-user",
+      JSON.stringify({ defaultSandboxPolicy: "auto" })
+    );
+  });
+  const decisions: Array<Record<string, unknown>> = [];
+  await mockApi(page, decisions);
+  const ask = async (asked: Record<string, unknown>) => {
+    await page.goto("/chat", { waitUntil: "domcontentloaded" });
+    await startSwarmWithPendingApproval(page, asked);
+    await page.getByTestId("chat-composer").fill("Harden session expiry");
+    await page.getByRole("button", { name: "Send message" }).click();
+  };
+
+  // Auto mode is on: the app answers an ordinary question by itself.
+  await ask({});
+  await expect.poll(() => decisions).toEqual([{ approved: true, rememberScope: "session" }]);
+
+  await ask({
+    title: "Let a command use the internet",
+    actionKind: "sandbox_exec",
+    target: "files.example.com",
+    summary: "Reach files.example.com with: curl https://files.example.com/a.csv",
+    needsUser: true,
+  });
+  const dock = page.getByTestId("session-permission-dock");
+  await expect(dock).toContainText("files.example.com");
+  // Long enough for the app to have answered, as it did above.
+  await page.waitForTimeout(1_000);
+  expect(decisions).toHaveLength(1);
+  await expect(dock).toBeVisible();
+  await dock.getByRole("button", { name: /deny|decline/i }).click();
+  await expect.poll(() => decisions[1]).toMatchObject({ approved: false });
 });

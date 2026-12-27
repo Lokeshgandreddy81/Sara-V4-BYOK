@@ -3,10 +3,7 @@ import { envConfig } from "./platform/config/index.js";
 import { logger } from "./platform/observability/logger.js";
 import { ScheduledTaskWorker } from "./domains/scheduled/application/scheduledTaskWorker.js";
 import { closePostgresPool } from "./platform/database/postgres.js";
-import {
-  startSandboxJanitor,
-  stopSandboxJanitor,
-} from "./domains/skills/application/sandboxManager.js";
+import { startSandboxJanitor, stopSandboxJanitor } from "./platform/sandbox/sandboxManager.js";
 import {
   startSubagentLeaseReaper,
   stopSubagentLeaseReaper,

@@ -8,8 +8,10 @@ import { SkillRepository } from "./repositories/skillRepository.js";
 import { seedBuiltinSkills } from "./application/seedBuiltinSkills.js";
 import { buildSkillsPrompt } from "./application/promptBuilder.js";
 import { runAnthropicToolLoop } from "./application/anthropicToolLoop.js";
-import { initSandbox, executeWrite } from "./application/sandboxManager.js";
-import { SANDBOX_TOOLS, executeSandboxTool } from "./application/sandboxTools.js";
+import { initSandbox } from "../../platform/sandbox/sandboxManager.js";
+import { SANDBOX_TOOLS } from "../../platform/sandbox/toolDefinitions.js";
+import { executeWrite } from "../../testSupport/fileTools.js";
+import { executeSandboxTool } from "./application/sandboxTools.js";
 import { SKILL_TOOL_DEFINITION } from "./application/skillToolHandler.js";
 
 async function setupE2EEnvironment() {
@@ -69,7 +71,7 @@ test("Skills E2E Integration - Full progressive loading & multi-tool workflow", 
 
     // 4. Initialize sandbox & prepare test CSV file in workspace
     const sandboxPaths = initSandbox(conversationId, enabledSkills);
-    executeWrite(
+    await executeWrite(
       "sales.csv",
       "order_id,product,amount\n101,Desk,450\n102,Chair,150\n",
       sandboxPaths
@@ -130,7 +132,7 @@ test("Skills E2E Integration - Full progressive loading & multi-tool workflow", 
         );
       } else if (apiCallCount === 3) {
         // Model sees script output, writes report and calls SendUserFile
-        executeWrite("summary_report.txt", "Summary: 2 orders totaling $600.", sandboxPaths);
+        await executeWrite("summary_report.txt", "Summary: 2 orders totaling $600.", sandboxPaths);
 
         return new Response(
           JSON.stringify({

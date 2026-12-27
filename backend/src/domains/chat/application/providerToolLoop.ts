@@ -1,6 +1,8 @@
 import type { ChatAgentToolEvent, ProviderId } from "@charan-interiors/contracts";
 import { formatSteeringNotes } from "./activeRunSteering.js";
 import { createDoomLoopGuard, type DoomLoopGuard } from "./doomLoopGuard.js";
+import { imagesMayBeSent } from "../../../platform/privacy/providerPiiBoundary.js";
+import { imageBlocks } from "../../../platform/sandbox/toolImage.js";
 import { spillOversizedToolOutput } from "./toolOutputSpill.js";
 import { checkToolCall, repairToolCall } from "./toolCallRepair.js";
 import { previewToolInput, previewToolOutput } from "./toolPresentation.js";
@@ -24,6 +26,8 @@ import {
   type SwarmToolTurnMessage,
   type SwarmToolTurnResult,
   type SwarmToolTurnUsage,
+  type ToolLoopImage,
+  type ToolLoopResult,
 } from "./swarmToolTurnAdapter.js";
 
 export interface ProviderToolTrace {
@@ -96,9 +100,7 @@ export interface ProviderToolLoopOptions {
     input: Record<string, unknown>,
     signal?: AbortSignal,
     context?: ProviderToolExecutionContext
-  ) =>
-    | Promise<{ content: string; isError?: boolean; terminatesTurn?: boolean }>
-    | { content: string; isError?: boolean; terminatesTurn?: boolean };
+  ) => Promise<ToolLoopResult> | ToolLoopResult;
 }
 
 /** Passed to `executeCustomTool` so a tool can give up its concurrency slot while it blocks. */
@@ -110,6 +112,14 @@ export interface ProviderToolExecutionContext {
    * then takes a slot again before returning. Rejects if the run aborts while re-queued.
    */
   withoutToolSlot: <T>(task: () => Promise<T>) => Promise<T>;
+  /**
+   * Runs another tool for this one, as if the model had called it: with the same checks, approvals
+   * and rows in the chat. Its result is whole, and does not go to the model.
+   */
+  callTool: (
+    call: { name: string; input: Record<string, unknown> },
+    options: { signal: AbortSignal; isAllowed: (toolName: string) => boolean }
+  ) => Promise<ToolLoopResult>;
 }
 
 export interface ProviderToolLoopResult {
@@ -129,6 +139,9 @@ export interface ProviderToolLoopResult {
 interface SettledToolOutcome {
   trace: ProviderToolTrace;
   result: Record<string, unknown>;
+  images?: readonly ToolLoopImage[] | undefined;
+  /** What the tool called in turn. */
+  nested?: ProviderToolTrace[];
 }
 
 const DEFAULT_MAX_OUTPUT_CONTINUATIONS = 2;
@@ -153,6 +166,12 @@ const WRAP_UP_PROMPTS: Record<WrapUpReason, string> = {
 };
 const WRAP_UP_RETRY_PROMPT =
   "That reply held no answer. No tool can run any more. Write your final answer now, as text only.";
+const WRAP_UP_TEXTS: ReadonlySet<unknown> = new Set([
+  ...Object.values(WRAP_UP_PROMPTS),
+  WRAP_UP_RETRY_PROMPT,
+]);
+/** Whether a message only told the model to finish. It is no longer true in a later run. */
+export const isWrapUpPrompt = (content: unknown): boolean => WRAP_UP_TEXTS.has(content);
 const WRAP_UP_ACTIVITY: Record<WrapUpReason, string> = {
   steps: "Out of steps, writing the answer",
   time: "Out of time, writing the answer",
@@ -165,6 +184,11 @@ const WRAP_UP_LIMITS: Record<WrapUpReason, string> = {
 };
 /** Text that comes with a tool call and is no longer than this leads up to the call. */
 const LONGEST_REMARK_CHARS = 300;
+/** For a model without vision, so that it does not describe a picture it never saw. */
+const CANNOT_SEE =
+  "[You cannot see pictures. Say so if the answer depends on what this one shows.]";
+const IMAGE_WITHHELD =
+  "[Not shown: the user has personal details redacted, which is not possible in a picture. Say so if the answer depends on it.]";
 /** How long a tool that was told to stop has to say how far it got. */
 const TOOL_STOP_GRACE_MS = 500;
 
@@ -430,10 +454,15 @@ async function runLoopUntil(
   const executeSingleToolCall = async (
     requested: SwarmToolCall,
     startedToolIds: Set<string>,
-    toolSignal?: AbortSignal
+    toolSignal?: AbortSignal,
+    /** Set for a call that another tool makes: which tools it may use. */
+    isAllowedForCaller?: (toolName: string) => boolean
   ): Promise<SettledToolOutcome> => {
     // The history keeps the call as the model wrote it, which Gemini requires.
     const call = repairToolCall(requested, callableTools);
+    if (isAllowedForCaller && !isAllowedForCaller(call.name)) {
+      return buildToolOutcome(call, `Error: ${call.name} has to be called directly.`, true);
+    }
     const runSignal = toolSignal ?? options.signal;
     const effectiveSignal = runSignal ? AbortSignal.any([runSignal, deadline]) : deadline;
     const inputPreview = previewToolInput(call.name, call.input);
@@ -530,8 +559,22 @@ async function runLoopUntil(
         summary: `Running ${call.name}`,
       });
     }
+    const nested: ProviderToolTrace[] = [];
+    let nestedCalls = 0;
     const executionContext: ProviderToolExecutionContext = {
       toolCallId: call.id,
+      callTool: async (inner, { signal, isAllowed }) => {
+        nestedCalls += 1;
+        const outcome = await executeSingleToolCall(
+          { id: `${call.id}-${nestedCalls}`, ...inner },
+          startedToolIds,
+          signal,
+          isAllowed
+        );
+        nested.push(outcome.trace, ...(outcome.nested ?? []));
+        const { output, isError } = outcome.trace;
+        return { content: output, ...(isError ? { isError } : {}) };
+      },
       withoutToolSlot: async (task) => {
         if (!slot.held) return task();
         slot.held = false;
@@ -544,7 +587,7 @@ async function runLoopUntil(
         }
       },
     };
-    let result: { content: string; isError?: boolean; terminatesTurn?: boolean };
+    let result: ToolLoopResult;
     try {
       result = await untilDeadline(
         Promise.resolve(
@@ -570,22 +613,31 @@ async function runLoopUntil(
     doomLoopGuard?.recordResult(call.name, call.input, isError);
 
     let finalContent = result.content;
-    if (options.workspaceDir?.trim()) {
-      const spilled = await spillOversizedToolOutput({
+    if (!isAllowedForCaller) {
+      const { content } = await spillOversizedToolOutput({
         toolName: call.name,
         output: result.content,
         workspaceDir: options.workspaceDir,
       });
-      finalContent = spilled.content;
+      finalContent = content;
     }
     if (isError && advice) finalContent = `${finalContent}\n${advice}`;
+    let images = result.images?.length ? result.images : undefined;
+    if (images && !(options.adapter.seesImages && imagesMayBeSent())) {
+      finalContent = `${finalContent}\n${options.adapter.seesImages ? IMAGE_WITHHELD : CANNOT_SEE}`;
+      images = undefined;
+    }
 
     emitTerminal(
       isError ? "failed" : "completed",
       isError ? `${call.name} failed` : `Completed ${call.name}`,
       result.content
     );
-    return buildToolOutcome(call, finalContent, isError, Boolean(result.terminatesTurn));
+    return {
+      ...buildToolOutcome(call, finalContent, isError, Boolean(result.terminatesTurn)),
+      images,
+      nested,
+    };
   };
 
   let iteration = 0;
@@ -980,8 +1032,11 @@ async function runLoopUntil(
 
     const toolResultBlocks: Array<Record<string, unknown>> = [];
     for (const entry of settledTools) {
-      toolTraces.push(entry.trace);
+      toolTraces.push(entry.trace, ...(entry.nested ?? []));
       toolResultBlocks.push(entry.result);
+    }
+    for (const { trace, images } of settledTools) {
+      toolResultBlocks.push(...imageBlocks(trace.toolName, images));
     }
     conversationHistory.push({ role: "user", content: toolResultBlocks });
 

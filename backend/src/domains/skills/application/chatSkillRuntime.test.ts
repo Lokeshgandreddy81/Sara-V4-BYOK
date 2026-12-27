@@ -34,7 +34,7 @@ test("Chat Skills runtime owns tool setup and returns the loop result", async ()
 
     assert.deepEqual(
       postedTools.map(({ name }) => name),
-      ["Skill", "Read", "Write", "Edit", "Glob", "Bash", "SendUserFile"]
+      ["Skill", "Read", "Write", "Edit", "Glob", "Grep", "Bash", "BashSession", "SendUserFile"]
     );
     assert.equal(result.finalText, "Hello back.");
     assert.equal(result.stopReason, "end_turn");

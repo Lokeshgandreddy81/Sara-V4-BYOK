@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   buildArtifactContextAttachment,
   buildMentionItems,
+  readAgentMessage,
   buildProjectContextAttachment,
   buildSlashCommands,
   detectComposerTrigger,
@@ -544,4 +545,23 @@ test("buildSlashCommands exposes all 10 Antigravity slash commands and filters t
     const matches = filterSlashCommands(commands, expected.slice(1));
     assert.equal(matches[0]?.command, expected);
   }
+});
+
+test("a message that begins with an agent's name is for that agent", () => {
+  const agents = [
+    { id: "a", name: "Raft Expert", task: "What do rafts carry?" },
+    { id: "b", name: "Planner", task: "Plan the trip." },
+  ];
+  const [raftExpert] = filterMentionItems(buildMentionItems({ agents }), "raft");
+  assert.equal(raftExpert!.category, "agent");
+  assert.equal(raftExpert!.label, "Raft Expert");
+
+  const read = (text: string) => {
+    const message = readAgentMessage(text, agents);
+    return message && [message.agent.id, message.prompt];
+  };
+  assert.deepEqual(read(`${raftExpert!.insertText}And in winter?`), ["a", "And in winter?"]);
+  assert.equal(read(raftExpert!.insertText), null);
+  assert.equal(read("Ask @[Planner] about winter."), null);
+  assert.equal(read("@[Someone] hello"), null);
 });

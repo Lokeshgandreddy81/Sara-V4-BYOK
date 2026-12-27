@@ -25,6 +25,7 @@ export const PERSONAL_TABLES: readonly PersonalTable[] = [
   { name: "chat_messages" },
   { name: "conversation_checkpoints" },
   { name: "conversation_notes" },
+  { name: "subagent_threads" },
   { name: "subagent_runs" },
   { name: "flashcards_sessions" },
   { name: "teaching_practice_sessions" },

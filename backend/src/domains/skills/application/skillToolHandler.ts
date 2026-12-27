@@ -1,3 +1,4 @@
+import type { ToolImage } from "../../../platform/sandbox/toolImage.js";
 import type { SkillChatPort } from "./skillChatPort.js";
 import { getSkillChatPort } from "./skillRepositoryProvider.js";
 import { parseSkillMd } from "./skillParser.js";
@@ -25,6 +26,7 @@ export interface SkillToolResult {
   isError?: boolean;
   /** A successful call that hands the turn to the learner/user (e.g. a posed quiz): the loop stops after this batch. */
   terminatesTurn?: boolean;
+  images?: readonly ToolImage[] | undefined;
 }
 
 /**

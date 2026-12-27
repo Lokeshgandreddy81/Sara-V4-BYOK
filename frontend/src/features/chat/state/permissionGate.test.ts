@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { ChatPermissionActionKind } from "@charan-interiors/contracts";
 import { resolveActiveRunPermission } from "../../../app/api/chatApi";
 import {
   buildPermissionDecisionPrompt,
@@ -58,9 +59,17 @@ test("parseChatPermissionRequest validates required fields and bounds optional d
 
 test("shouldAutoApprovePermission honors policy and per-thread approved action kinds", () => {
   const threadKinds = new Set(["project_mutation"] as const);
-  assert.equal(shouldAutoApprovePermission("ask", threadKinds, "project_mutation"), true);
-  assert.equal(shouldAutoApprovePermission("ask", threadKinds, "chapter_mutation"), false);
-  assert.equal(shouldAutoApprovePermission("auto", new Set(), "bulk_mutation"), true);
+  const decide = (
+    policy: "ask" | "auto",
+    actionKind: ChatPermissionActionKind,
+    needsUser = false
+  ) => shouldAutoApprovePermission(policy, threadKinds, { actionKind, needsUser });
+  assert.equal(decide("ask", "project_mutation"), true);
+  assert.equal(decide("ask", "chapter_mutation"), false);
+  assert.equal(decide("auto", "bulk_mutation"), true);
+  // Some questions are the user's alone, in every mode.
+  assert.equal(decide("ask", "project_mutation", true), false);
+  assert.equal(decide("auto", "bulk_mutation", true), false);
 });
 
 test("formatPermissionActionKindLabel and buildPermissionDecisionPrompt produce crisp labels", () => {

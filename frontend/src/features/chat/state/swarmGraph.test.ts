@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildSwarmGraph } from "./swarmGraph.js";
+import { buildSwarmGraph, nestAgents } from "./swarmGraph.js";
 
 const agent = (id: string, handoffFrom?: string[]) => ({
   id,
@@ -40,4 +40,33 @@ test("cycles, self references and duplicates still give every agent a finite lay
   assert.equal(graph.edges.length, 2);
   for (const node of graph.nodes) assert.ok(Number.isFinite(node.layer));
   assert.deepEqual(buildSwarmGraph([]), { nodes: [], edges: [], layers: 0, maxRows: 0 });
+});
+
+test("an agent is listed below the one that started it, whenever it was started", () => {
+  const started = (id: string, parentAgentId?: string) => ({
+    ...agent(id),
+    ...(parentAgentId ? { parentAgentId } : {}),
+  });
+  const order = (agents: ReturnType<typeof started>[]) =>
+    nestAgents(agents).map(({ agent: { id }, level }) => [id, level]);
+
+  assert.deepEqual(
+    order([
+      started("a"),
+      started("b"),
+      started("a1", "a"),
+      started("a1x", "a1"),
+      started("c", "?"),
+    ]),
+    [
+      ["a", 0],
+      ["a1", 1],
+      ["a1x", 2],
+      ["b", 0],
+      ["c", 0],
+    ]
+  );
+  assert.deepEqual(order([started("x", "y"), started("y", "x")]).length, 2);
+  const graph = buildSwarmGraph([started("a"), started("a1", "a")]);
+  assert.deepEqual(graph.edges, [{ from: "a", to: "a1" }]);
 });

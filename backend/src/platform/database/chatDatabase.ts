@@ -265,6 +265,18 @@ BEGIN
   DELETE FROM subagent_runs WHERE user_id = OLD.user_id AND conversation_id = OLD.id;
 END;
 
+-- What an agent read and wrote, so that a later answer can continue it. Apart from the runs,
+-- because a run is listed often and this is large.
+CREATE TABLE IF NOT EXISTS subagent_threads (
+  run_id TEXT PRIMARY KEY REFERENCES subagent_runs(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL,
+  conversation_id TEXT NOT NULL,
+  thread_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_subagent_threads_user_conv_updated
+  ON subagent_threads(user_id, conversation_id, updated_at DESC);
+
 CREATE TABLE IF NOT EXISTS chapter_corrections (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,

@@ -9,7 +9,7 @@ import type {
 
 const MAX_HANDOFF_UPSTREAMS = 8;
 /** How much a specialist gets to read of the reports it builds on. Each has an equal share. */
-const MAX_HANDOFF_CHARS = 24_000;
+export const MAX_HANDOFF_CHARS = 24_000;
 const MIN_HANDOFF_EXCERPT_CHARS = 900;
 const MAX_BRIEF_CHARS = 5_600;
 

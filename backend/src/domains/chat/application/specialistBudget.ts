@@ -1,4 +1,4 @@
-import type { ProviderId } from "@charan-interiors/contracts";
+import type { ChatRequest, ProviderId } from "@charan-interiors/contracts";
 import {
   findCatalogModel,
   resolveCatalogModelPricing,
@@ -11,11 +11,23 @@ export const DEFAULT_MAX_RUN_TOKENS = 3_000_000;
 /** The cost limit can't count tokens of unknown price, so a run gets fewer of those. */
 export const DEFAULT_MAX_UNPRICED_RUN_TOKENS = 250_000;
 
+/** Specialists write their reports once this share of the run's budget is used. */
+export const LOW_BUDGET_SHARE = 0.85;
+
+/** How deeply a model thinks, as the user chose it. */
+export type Effort = NonNullable<ChatRequest["effort"]>;
+export const EFFORT_LEVELS: readonly Effort[] = ["Low", "Medium", "High", "Extra", "Max"];
+
 /**
  * Room for a model to think before it writes. Providers count thinking as output, so a limit that
  * only fits the text can end a turn before its first word.
  */
-const THINKING_ROOM_TOKENS = 12_288;
+export function thinkingRoomTokens(effort?: Effort, provider?: ProviderId): number {
+  // OpenRouter refuses a request whose whole budget the account's credit could not cover.
+  if (provider === "openrouter" || provider === "custom") return 12_288;
+  if (effort === "Extra" || effort === "Max") return 61_440;
+  return effort === "High" ? 28_672 : 12_288;
+}
 
 export interface SpecialistUsage {
   inputTokens?: number | undefined;
@@ -30,6 +42,8 @@ export type SpecialistBudgetTarget =
       modelId: string;
       catalogModelId?: string | undefined;
       providerId?: ProviderId | undefined;
+      /** When it is not the effort of the run. */
+      effort?: Effort | undefined;
     };
 
 export interface SpecialistBudgetOptions {
@@ -43,6 +57,7 @@ export interface SpecialistBudgetOptions {
     | undefined;
   /** How many calls may run at the same time, and so have to share what is left. */
   concurrentCalls?: number | undefined;
+  effort?: Effort | undefined;
 }
 
 export interface RemainingBudget {
@@ -92,11 +107,16 @@ function normalizeTarget(target: SpecialistBudgetTarget): {
 }
 
 /** The output limit for a turn whose text should fit into `textTokens`. */
-export function withThinkingRoom(target: SpecialistBudgetTarget, textTokens: number): number {
-  const { model } = findCatalogModel(normalizeTarget(target));
+export function withThinkingRoom(
+  target: SpecialistBudgetTarget,
+  textTokens: number,
+  effort?: Effort
+): number {
+  const normalized = normalizeTarget(target);
+  const { model } = findCatalogModel(normalized);
   if (!model?.supportsReasoning) return textTokens;
-  const most = model.maxOutputTokens ?? Infinity;
-  return Math.max(textTokens, Math.min(textTokens + THINKING_ROOM_TOKENS, most));
+  const room = thinkingRoomTokens(effort, normalized.providerId ?? model.provider);
+  return Math.max(textTokens, Math.min(textTokens + room, model.maxOutputTokens ?? Infinity));
 }
 
 function isValidBound(bound: unknown): bound is ModelPricingRates {
@@ -133,6 +153,7 @@ export function createSpecialistBudget(
     ) => Promise<T>
   ): Promise<T> {
     const normalizedTarget = normalizeTarget(target);
+    const effort = (typeof target === "string" ? undefined : target.effort) ?? options?.effort;
     const resolution = resolveCatalogModelPricing(normalizedTarget);
     let pricing = resolution.pricing;
     let resolvedBound: ModelPricingRates | undefined;
@@ -171,7 +192,10 @@ export function createSpecialistBudget(
       const usd = available.usd - reservedUsd;
       // Thinking may use an equal share of what is left, so that it never costs others their turn.
       const share = affordable(tokensLeft, available.usd) / concurrentCalls;
-      const wanted = Math.max(limit, Math.min(withThinkingRoom(normalizedTarget, limit), share));
+      const wanted = Math.max(
+        limit,
+        Math.min(withThinkingRoom(normalizedTarget, limit, effort), share)
+      );
       const tokens = Math.floor(Math.min(wanted, affordable(tokensLeft - reservedTokens, usd)));
       if (usd <= 0 || !Number.isFinite(tokens) || tokens < 1)
         throw new Error("Run budget limit reached. No specialist capacity remains.");

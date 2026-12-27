@@ -1,3 +1,4 @@
+import { patchedPaths } from "../../../platform/sandbox/patchFormat.js";
 import { sanitizeTraceSegment } from "./toolTrace.js";
 
 /**
@@ -15,7 +16,10 @@ const TARGET_KEYS: Readonly<Record<string, readonly string[]>> = {
   Write: ["path"],
   Edit: ["path"],
   Glob: ["pattern"],
+  Grep: ["pattern"],
   Bash: ["command"],
+  run_script: [],
+  BashSession: ["id"],
   SendUserFile: ["title", "path"],
   Skill: ["skill"],
   read_skill: ["name", "skill"],
@@ -46,6 +50,15 @@ export function previewToolInput(
   toolName: string,
   input: Record<string, unknown>
 ): ToolInputPreview {
+  if (toolName === "run_script") {
+    const code = typeof input["code"] === "string" ? input["code"].trim() : "";
+    return code ? { input: cutAtLine(code, MAX_COMMAND_CHARS) } : {};
+  }
+  if (toolName === "ApplyPatch") {
+    const files = typeof input["patch"] === "string" ? patchedPaths(input["patch"]) : [];
+    const target = sanitizeTraceSegment(files.join(", "), { trusted: true, maxLength: 120 });
+    return target ? { target } : {};
+  }
   for (const key of TARGET_KEYS[toolName] ?? []) {
     const value = input[key];
     const target = sanitizeTraceSegment(value, { trusted: true, maxLength: 120 });
@@ -125,7 +138,7 @@ export function previewToolOutput(
 ): string | undefined {
   const text = output.trim();
   if (!text || !(toolName in TARGET_KEYS)) return undefined;
-  if (toolName === "Bash") return cutAtLine(text, MAX_OUTPUT_CHARS);
+  if (toolName === "Bash" || toolName === "BashSession") return cutAtLine(text, MAX_OUTPUT_CHARS);
   if (isError) return errorMessage(text);
   if (toolName === "web_search") return searchResults(text);
   return toolName === "web_fetch" ? openedPage(text) : undefined;

@@ -40,7 +40,7 @@ const [
   import("../../../app.js"),
   import("../../../platform/database/chatDatabase.js"),
   import("../../../platform/auth/supabaseAuth.js"),
-  import("../../skills/application/sandboxManager.js"),
+  import("../../../platform/sandbox/sandboxManager.js"),
   import("../../skills/application/skillRepositoryProvider.js"),
   import("../../skills/repositories/skillRepository.js"),
 ]);

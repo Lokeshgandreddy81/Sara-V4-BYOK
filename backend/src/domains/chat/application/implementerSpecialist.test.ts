@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import type { ChatPermissionRequest } from "@charan-interiors/contracts";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
-import { initSandbox } from "../../skills/application/sandboxManager.js";
+import { initSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { executeSandboxTool } from "../../skills/application/sandboxTools.js";
 import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
 import { SkillRepository } from "../../skills/repositories/skillRepository.js";

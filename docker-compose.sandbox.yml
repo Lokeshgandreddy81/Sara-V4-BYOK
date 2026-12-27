@@ -1,0 +1,55 @@
+# Lets commands run on a self-hosted server. Goes on top of the main file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d
+#
+# Commands run in a second Docker, not in the host's: whoever reaches the host's Docker owns the
+# host. This one runs without root and holds none of Sara's keys. Its own container still has to be
+# privileged, so use it only where that is acceptable. See DEPLOY.md, "Commands when self-hosted".
+services:
+  backend:
+    environment:
+      - DOCKER_HOST=tcp://docker:2376
+      - DOCKER_TLS_VERIFY=1
+      - DOCKER_CERT_PATH=/certs/client
+    volumes:
+      - sandbox-keys:/certs/client:ro
+    networks:
+      - sandbox-network
+
+  sandbox:
+    # 29.0 to 29.2 refuse the older Docker client in Sara's image.
+    image: docker:29.10-dind-rootless
+    restart: unless-stopped
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=/certs
+    volumes:
+      - sandbox-keys:/certs/client
+      - sandbox-images:/home/rootless/.local/share/docker
+      # The files of the chats, at the same place as in the backend. Nothing else of it.
+      - type: volume
+        source: openedup-data
+        target: /var/lib/openedup/sandboxes
+        volume:
+          subpath: sandboxes
+    depends_on:
+      # Makes the folder of the chats when it starts for the first time.
+      - backend
+    # Limits for all commands together. A rootless Docker may not be able to limit each one.
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 2000
+    networks:
+      sandbox-network:
+        # The name in the certificate.
+        aliases:
+          - docker
+
+networks:
+  # Only for the backend to reach this Docker. Commands themselves get no network.
+  sandbox-network:
+    driver: bridge
+
+volumes:
+  sandbox-keys:
+  sandbox-images:

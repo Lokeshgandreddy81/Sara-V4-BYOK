@@ -123,6 +123,10 @@ export async function openSara(
       const path = new URL(route.request().url()).pathname.slice("/api/".length);
       const [area, ...rest] = path.split("/");
       if (area === "chat" && rest[0] === "stream") return answer(route);
+      // Asked after a reload, when Safari still remembers an answer that has just ended.
+      if (area === "chat" && rest[0] === "runs") {
+        return route.fulfill({ status: 404, json: { error: "Not found" } });
+      }
       if (area === "conversations") return serveConversations(route, rest);
       if (area === "credentials") return route.fulfill({ json: { providers } });
       if (area === "uploads" && rest[0] === "signed") {

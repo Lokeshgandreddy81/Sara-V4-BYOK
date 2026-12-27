@@ -4,7 +4,11 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createSubagentToolCoordinator } from "./subagentExecutor.js";
-import { createSpecialistBudget, withThinkingRoom } from "./specialistBudget.js";
+import {
+  createSpecialistBudget,
+  thinkingRoomTokens,
+  withThinkingRoom,
+} from "./specialistBudget.js";
 import { runProviderToolLoop } from "./providerToolLoop.js";
 
 test("one slot and ten tokens admit only A across queued, new and legacy calls", async () => {
@@ -67,6 +71,17 @@ test("one slot and ten tokens admit only A across queued, new and legacy calls",
     await coordinator.dispose();
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("a model gets more room the deeper the user wants it to think", () => {
+  const claude = { modelId: "claude-sonnet-5.5", providerId: "anthropic" as const };
+  const rooms = ([undefined, "Medium", "High", "Max"] as const).map(
+    (effort) => withThinkingRoom(claude, 4_000, effort) - 4_000
+  );
+  assert.equal(rooms[0], rooms[1]);
+  assert.ok(rooms[1]! < rooms[2]! && rooms[2]! < rooms[3]!);
+  // OpenRouter refuses a request that the account's credit could not cover.
+  assert.equal(thinkingRoomTokens("Max", "openrouter"), thinkingRoomTokens(undefined));
 });
 
 test("in-flight reservations share capacity and release it on failure", async () => {

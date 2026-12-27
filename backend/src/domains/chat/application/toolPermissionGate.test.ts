@@ -814,6 +814,7 @@ test("in Auto mode Sara's tools need no prompt, but a connector's own question s
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(toUser.length, 1);
     assert.equal(toUser[0]!.oneTime, true);
+    assert.equal(toUser[0]!.needsUser, true);
     coordinator.resolvePermissionDecision({ permissionId: toUser[0]!.id, approved: true });
     assert.equal(await confirmed, true);
   } finally {
@@ -872,5 +873,86 @@ test("knowledge grounding lookup tools are classified as read_only and auto-allo
     });
   } finally {
     coordinator.dispose();
+  }
+});
+
+for (const mode of ["ask", "auto"] as const) {
+  test(`in ${mode} mode a command asks about each site that the user has not allowed yet`, async () => {
+    const runId = `sites-${mode}`;
+    const asked: ChatPermissionRequest[] = [];
+    const answers: Array<{ approved: boolean; rememberScope?: "session" }> = [];
+    const onAsk = (request: ChatPermissionRequest) => {
+      asked.push(request);
+      const answer = answers.shift()!;
+      queueMicrotask(() =>
+        resolveRunPermission({ runId, ownerId: "user-a", permissionId: request.id, ...answer })
+      );
+    };
+    const coordinator = createRunPermissionCoordinator({
+      runId,
+      ownerId: "user-a",
+      onAskServer: onAsk,
+      ...(mode === "ask" ? { onAskPermission: onAsk } : { rules: AUTO_PERMISSION_RULES }),
+    });
+    const run = async (command: string, sites?: string[]) =>
+      (await coordinator.evaluateToolCall("Bash", { command, ...(sites ? { sites } : {}) }))
+        .decision;
+    try {
+      answers.push({ approved: false });
+      assert.equal(await run("git clone x", ["https://GitHub.com/a"]), "deny");
+      assert.equal(asked[0]!.target, "github.com");
+      assert.equal(asked[0]!.summary, "Reach github.com with: git clone x");
+      assert.equal(asked[0]!.sandboxScope, "external");
+      assert.equal(asked[0]!.needsUser, true);
+      assert.equal(coordinator.hasAllowedSites(["github.com"]), false);
+
+      // Once means once.
+      answers.push({ approved: true }, { approved: true, rememberScope: "session" });
+      assert.equal(await run("git clone x", ["github.com"]), "allow");
+      assert.equal(coordinator.hasAllowedSites(["github.com"]), true);
+      assert.equal(await run("git clone x", ["github.com"]), "allow");
+      assert.equal(asked.length, 3);
+
+      // From now on neither the command nor its site needs a question, but a second site does.
+      assert.equal(await run("git clone x", ["github.com"]), "allow");
+      assert.equal(asked.length, 3);
+      answers.push({ approved: false });
+      assert.equal(await run("git clone x", ["github.com", "example.com"]), "deny");
+      assert.equal(asked.length, 4);
+      assert.equal(coordinator.hasAllowedSites(["github.com", "example.com"]), false);
+
+      // Packages come without one, as far as the command itself does.
+      if (mode === "auto") assert.equal(await run("npm install", ["registry.npmjs.org"]), "allow");
+      assert.equal(await run("curl x", ["127.0.0.1"]), "deny");
+      assert.equal(asked.length, 4);
+    } finally {
+      coordinator.dispose();
+    }
+  });
+}
+
+test("a command cannot reach a site when nobody can be asked, or when a rule forbids it", async () => {
+  const input = { command: "curl https://example.com", sites: ["example.com"] };
+  const alone = createRunPermissionCoordinator({
+    runId: "sites-alone",
+    ownerId: "user-a",
+    rules: AUTO_PERMISSION_RULES,
+  });
+  const forbidden = createRunPermissionCoordinator({
+    runId: "sites-forbidden",
+    ownerId: "user-a",
+    rules: AUTO_PERMISSION_RULES,
+    denyRules: [{ action: "sandbox_network", resource: "example.com", effect: "deny" }],
+    onAskPermission: () => assert.fail("Nothing to ask"),
+  });
+  try {
+    assert.equal((await alone.evaluateToolCall("Bash", input)).decision, "deny");
+    assert.deepEqual(await forbidden.evaluateToolCall("Bash", input), {
+      decision: "deny",
+      reason: "Commands may not reach example.com.",
+    });
+  } finally {
+    alone.dispose();
+    forbidden.dispose();
   }
 });

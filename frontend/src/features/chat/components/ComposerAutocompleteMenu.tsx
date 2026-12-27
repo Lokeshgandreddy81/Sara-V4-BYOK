@@ -3,6 +3,7 @@ import {
   BarChart3,
   BookOpen,
   Bookmark,
+  Bot,
   Boxes,
   CalendarClock,
   Code2,
@@ -58,6 +59,7 @@ export interface ComposerAutocompleteMenuProps {
 }
 
 const MENTION_CATEGORY_LABELS: Record<ComposerMentionCategory, string> = {
+  agent: "Agent",
   file: "File",
   skill: "Skill",
   project: "Project",
@@ -154,6 +156,8 @@ function renderMentionIcon(item: ComposerMentionItem) {
   };
 
   switch (item.category) {
+    case "agent":
+      return <Bot {...props} />;
     case "file":
       return <FileText {...props} />;
     case "skill":

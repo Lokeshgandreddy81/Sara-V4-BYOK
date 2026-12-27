@@ -444,7 +444,7 @@ test("recent activity deduplicates events, caps at 12, and uses a compact status
   assert.match(markup, /tabular-nums/);
 });
 
-test("follow-up composer shows sending indicator and disables submit while isSendingFollowUp is true", () => {
+test("a message the agent has not answered yet is shown, and no second one can be sent", () => {
   const swarm: ChatSwarmState = {
     swarmId: "swarm-sending-1",
     goal: "Follow up test",
@@ -468,11 +468,12 @@ test("follow-up composer shows sending indicator and disables submit while isSen
       agent: swarm.agents[0]!,
       onClose: () => {},
       onMessageAgent: () => {},
-      isSendingFollowUp: true,
+      pendingFollowUp: "And what about empty input?",
     })
   );
 
-  assert.match(markup, /Sending…/);
+  assert.match(markup, /And what about empty input\?/);
+  assert.match(markup, /Spec Reviewer is working on a reply…/);
   assert.match(markup, /Sending to Spec Reviewer…/);
   assert.match(markup, /aria-busy="true"/);
   assert.match(markup, /<button[^>]*type="submit"[^>]*disabled=""/);

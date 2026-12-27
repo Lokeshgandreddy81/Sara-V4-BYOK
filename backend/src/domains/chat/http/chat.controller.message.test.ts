@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import type { SubagentRunMetadata } from "@charan-interiors/contracts";
 import type { Request, Response } from "express";
 
 const dir = mkdtempSync(join(tmpdir(), "subagent-message-route-"));
@@ -11,6 +12,7 @@ process.env["CHAT_DB_PATH"] = join(dir, "chat.sqlite");
 const { handleMessageSubagentRun } = await import("./chat.controller.js");
 const { registerActiveSwarm } = await import("../application/activeSwarmRegistry.js");
 const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
+const { UsageBudgetRepository } = await import("../repositories/usageBudgetRepository.js");
 const { getChatDatabase } = await import("../../../platform/database/chatDatabase.js");
 
 getChatDatabase()
@@ -23,14 +25,22 @@ getChatDatabase()
 let providerCalls = 0;
 // Set by a test that expects one continuation reply from the provider.
 let providerReply: string | null = null;
+/** A tool that the provider calls before its reply. */
+let providerToolCall: { name: string; input: Record<string, unknown> } | null = null;
+let lastRequest = "";
 const realFetch = globalThis.fetch;
-globalThis.fetch = (async () => {
+globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
   providerCalls += 1;
   if (providerReply === null) throw new Error("Unexpected provider call");
+  lastRequest = String(init?.body);
+  const call = providerToolCall;
+  providerToolCall = null;
   return new Response(
     JSON.stringify({
-      content: [{ type: "text", text: providerReply }],
-      stop_reason: "end_turn",
+      content: call
+        ? [{ type: "tool_use", id: `call_${providerCalls}`, ...call }]
+        : [{ type: "text", text: providerReply }],
+      stop_reason: call ? "tool_use" : "end_turn",
       usage: { input_tokens: 5, output_tokens: 5 },
     }),
     { status: 200, headers: { "content-type": "application/json" } }
@@ -44,6 +54,7 @@ test.after(() => {
 test.beforeEach(() => {
   providerCalls = 0;
   providerReply = null;
+  providerToolCall = null;
 });
 
 async function send(
@@ -206,4 +217,106 @@ test("a continuation reply records its model, carries the child's context and an
     run.metadata.steeringReceipts?.map((receipt) => [receipt.message, receipt.status]),
     [["Which is cheapest?", "applied"]]
   );
+});
+
+test("a specialist still has what it read, also what it looked up for a reply", async (t) => {
+  const sandboxDir = process.env["SANDBOX_BASE_DIR"];
+  process.env["SANDBOX_BASE_DIR"] = dir;
+  t.after(() => {
+    if (sandboxDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
+    else process.env["SANDBOX_BASE_DIR"] = sandboxDir;
+  });
+  const workspace = join(dir, "conv-1", "workspace");
+  mkdirSync(workspace, { recursive: true });
+  writeFileSync(join(workspace, "winter.md"), "In winter 300 kg.");
+  const repo = new SubagentRunRepository();
+  await repo.upsertRun("owner", {
+    id: "reader",
+    conversationId: "conv-1",
+    role: "Reader",
+    typeName: "research",
+    objective: "Read the raft file.",
+    status: "completed",
+    summary: "Read.",
+    updatedAt: 1_000,
+  });
+  await repo.saveThread(
+    "owner",
+    { conversationId: "conv-1", runId: "reader", keep: 12 },
+    {
+      savedAt: 1_000,
+      messages: [
+        { role: "user", content: "Read the raft file." },
+        {
+          role: "assistant",
+          content: [{ type: "tool_use", id: "a", name: "read_file", input: { path: "rafts.md" } }],
+        },
+        {
+          role: "user",
+          content: [{ type: "tool_result", tool_use_id: "a", content: "Rafts carry 400 kg." }],
+        },
+        { role: "assistant", content: "Read." },
+      ],
+    }
+  );
+  const ask = (message: string) =>
+    send(
+      "reader",
+      { message, mode: "continue", model: "claude-sonnet-5.5" },
+      { "x-provider-key": "sk-ant-fixture-key-0000000000" }
+    );
+  providerReply = "300 kg.";
+  providerToolCall = { name: "read_file", input: { path: "winter.md" } };
+  assert.equal((await ask("And in winter?")).statusCode, 200);
+  assert.match(lastRequest, /Rafts carry 400 kg.*And in winter\?.*In winter 300 kg/);
+  assert.equal((await ask("Sure?")).statusCode, 200);
+  assert.match(lastRequest, /Rafts carry 400 kg.*In winter 300 kg.*300 kg\..*Sure\?/);
+  assert.equal(lastRequest.split("And in winter?").length, 2);
+});
+
+test("a reply counts as spending, and stops at the user's own monthly limit", async () => {
+  await new SubagentRunRepository().upsertRun("owner", {
+    id: "settled-cost",
+    conversationId: "conv-1",
+    role: "Researcher",
+    typeName: "research",
+    status: "completed",
+    summary: "Found three vendors.",
+  });
+  const ask = () =>
+    send(
+      "settled-cost",
+      { message: "Which is cheapest?", mode: "continue", model: "claude-sonnet-5.5" },
+      { "x-provider-key": "sk-ant-fixture-key-0000000000" }
+    );
+  const usage = new UsageBudgetRepository();
+  const countRuns = async () => (await usage.getUsageSummary("owner")).totalRuns;
+  const before = await countRuns();
+  providerReply = "Vendor B.";
+  const { body } = await ask();
+  const { metadata } = body?.["run"] as { metadata: SubagentRunMetadata };
+  assert.deepEqual(metadata.usage, { inputTokens: 5, outputTokens: 5, totalTokens: 10 });
+  assert.equal(await countRuns(), before + 1);
+  providerReply = " ";
+  assert.equal((await ask()).statusCode, 502);
+  assert.equal(await countRuns(), before + 2, "It was paid for, although no answer came");
+
+  const calls = providerCalls;
+  await usage.recordUsageEvent("owner", {
+    source: "chat",
+    modelId: "claude-sonnet-5.5",
+    providerId: "anthropic",
+    inputTokens: 1,
+    outputTokens: 1,
+    estimatedCostUsd: 2,
+  });
+  await usage.setBudget("owner", {
+    monthlyBudgetUsd: 1,
+    alertThresholdPct: 80,
+    hardCapEnabled: true,
+  });
+  const refused = await ask();
+  assert.equal(refused.statusCode, 402);
+  assert.match(String(refused.body?.["error"]), /monthly budget that you set/);
+  assert.equal(providerCalls, calls);
 });

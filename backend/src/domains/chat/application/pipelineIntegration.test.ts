@@ -10,7 +10,7 @@ import type {
 } from "@charan-interiors/contracts";
 import type { Request, Response } from "express";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
-import { initSandbox } from "../../skills/application/sandboxManager.js";
+import { initSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { setSkillRepository } from "../../skills/application/skillRepositoryProvider.js";
 import { SkillRepository } from "../../skills/repositories/skillRepository.js";
 import { handleResolvePermission } from "../http/chat.controller.js";
@@ -1011,7 +1011,7 @@ test("subagentExecutor forwards subagentPersistence and runToolLoop tool events 
       if (
         stored?.status === "completed" &&
         stored.toolEvents.length === 1 &&
-        stored.messages.length === 1
+        stored.messages.length === 2
       ) {
         break;
       }
@@ -1030,9 +1030,13 @@ test("subagentExecutor forwards subagentPersistence and runToolLoop tool events 
     assert.equal(stored.toolEvents[0]?.agentId, subagentRunId);
     assert.equal(stored.toolEvents[0]?.status, "completed");
     assert.equal(stored.toolEvents[0]?.durationMs, 18);
-    assert.equal(stored.messages.length, 1);
-    assert.equal(stored.messages[0]?.role, "assistant");
-    assert.equal(stored.messages[0]?.content, "Persisted subagent report.");
+    assert.deepEqual(
+      stored.messages.map(({ role, content }) => [role, content]),
+      [
+        ["user", "Audit subagent persistence"],
+        ["assistant", "Persisted subagent report."],
+      ]
+    );
     assert.deepEqual(await repo.listByConversation("other-user", "conv-m6a-persist"), []);
     assert.ok(progressEvents.some((ev) => ev.type === "swarm_tool_update"));
   } finally {

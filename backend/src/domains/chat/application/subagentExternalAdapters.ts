@@ -3,6 +3,17 @@ import type { ChatElicitationField, ChatElicitationValue } from "@charan-interio
 import { parseElicitationSchema } from "./elicitationForm.js";
 import { fetchPublicHttpsOnce } from "../providers/llm.service.js";
 import { toPortableToolSchema } from "../providers/toolSchema.js";
+import {
+  forgetOffer,
+  listResources,
+  offerKey,
+  recallOffer,
+  rememberOffer,
+  resourceTools,
+  type ServerOffer,
+} from "./mcpServerOffer.js";
+import { formatMcpToolResult } from "./mcpToolResult.js";
+import type { ToolLoopResult } from "./swarmToolTurnAdapter.js";
 
 export { fetchPublicHttpsOnce };
 
@@ -19,10 +30,7 @@ export interface McpToolBinding {
     description: string;
     input_schema: Record<string, unknown>;
   };
-  execute: (
-    input: Record<string, unknown>,
-    signal: AbortSignal
-  ) => Promise<{ content: string; isError?: boolean }>;
+  execute: (input: Record<string, unknown>, signal: AbortSignal) => Promise<ToolLoopResult>;
   close?: () => Promise<void>;
   /** The connector server and its own name for the tool, for activity traces. */
   origin?: { server: string; tool: string };
@@ -56,6 +64,8 @@ export type McpRequestForm = (request: {
 
 const DISCOVERY_TIMEOUT_MS = 8_000;
 const TOOL_CALL_TIMEOUT_MS = 60_000;
+/** What a service has to read is not worth a long wait before the answer begins. */
+const RESOURCES_TIMEOUT_MS = 3_000;
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 /** How many tools Sara keeps in memory for a turn, per server and in all. */
 const MAX_TOOLS_PER_SERVER = 500;
@@ -619,6 +629,16 @@ export async function answerElicitation(
 /** Google Workspace returns a confirmation request as a result and expects the call again. */
 const MAX_CONFIRMATION_ROUNDS = 3;
 
+interface McpConnection {
+  client: McpHttpClient;
+  /** What the server said it can do. */
+  capabilities: Record<string, unknown>;
+}
+
+const capabilitiesOf = (hello: Record<string, unknown>): Record<string, unknown> => ({
+  ...(hello["capabilities"] as Record<string, unknown> | undefined),
+});
+
 /**
  * Connects with Streamable HTTP and, if the server only speaks the older HTTP+SSE transport,
  * reconnects with that. Returns the initialized client.
@@ -629,10 +649,11 @@ async function connectMcpClient(
   signal: AbortSignal,
   lifetimeSignal: AbortSignal,
   canConfirm: boolean
-): Promise<McpHttpClient> {
+): Promise<McpConnection> {
   const client = createMcpHttpClient(server, fetchImpl);
+  let hello: Record<string, unknown>;
   try {
-    await client.request(
+    hello = await client.request(
       "initialize",
       { protocolVersion: MCP_PROTOCOL_VERSION, ...initializeParams(canConfirm) },
       signal
@@ -642,7 +663,7 @@ async function connectMcpClient(
     if (!suggestsLegacySse(error)) throw error;
     const legacy = await createMcpLegacySseClient(server, fetchImpl, signal, lifetimeSignal);
     try {
-      await legacy.request(
+      hello = await legacy.request(
         "initialize",
         { protocolVersion: MCP_LEGACY_PROTOCOL_VERSION, ...initializeParams(canConfirm) },
         signal
@@ -652,17 +673,17 @@ async function connectMcpClient(
       throw legacyError;
     }
     await legacy.notify("notifications/initialized", signal);
-    return legacy;
+    return { client: legacy, capabilities: capabilitiesOf(hello) };
   }
   await client.notify("notifications/initialized", signal);
-  return client;
+  return { client, capabilities: capabilitiesOf(hello) };
 }
 
 /** Reads `tools/list`, following `nextCursor` until the per-server cap is reached. */
 async function listMcpTools(
   client: McpHttpClient,
   signal: AbortSignal,
-  meta: Record<string, unknown> | undefined
+  meta: object
 ): Promise<unknown[]> {
   const tools: unknown[] = [];
   let cursor: string | undefined;
@@ -671,7 +692,7 @@ async function listMcpTools(
     try {
       listed = await client.request(
         "tools/list",
-        { ...(cursor ? { cursor } : {}), ...(meta ? { _meta: meta } : {}) },
+        { ...(cursor ? { cursor } : {}), ...meta },
         signal
       );
     } catch (error) {
@@ -687,206 +708,238 @@ async function listMcpTools(
   return tools;
 }
 
-const MAX_TOOL_RESULT_CHARS = 12_000;
-
-function approxBytes(base64: unknown): string {
-  const length = typeof base64 === "string" ? base64.length : 0;
-  const kb = Math.max(1, Math.round((length * 3) / 4 / 1024));
-  return `${kb} KB`;
+/** Connects when first needed, so that a service whose tools are remembered costs no request. */
+function connectOnDemand(connect: () => Promise<McpConnection>) {
+  let connecting: Promise<McpConnection> | undefined;
+  return {
+    open: () =>
+      (connecting ??= connect().catch((error: unknown) => {
+        connecting = undefined;
+        throw error;
+      })),
+    close: async () => {
+      const connection = await connecting?.catch(() => undefined);
+      await connection?.client.close();
+    },
+  };
 }
 
-/** One MCP content block as text the model can read; binary data is described, not dumped. */
-function describeMcpContentBlock(block: unknown): string {
-  if (!block || typeof block !== "object") return String(block);
-  const b = block as Record<string, unknown>;
-  const mime = typeof b["mimeType"] === "string" ? b["mimeType"] : "unknown type";
-  switch (b["type"]) {
-    case "text":
-      return typeof b["text"] === "string" ? b["text"] : "";
-    case "image":
-      return `[Image (${mime}, ${approxBytes(b["data"])}) returned by the tool; not shown]`;
-    case "audio":
-      return `[Audio (${mime}, ${approxBytes(b["data"])}) returned by the tool; not shown]`;
-    case "resource_link": {
-      const name = typeof b["name"] === "string" ? b["name"] : "resource";
-      return `[Link: ${name} ${typeof b["uri"] === "string" ? b["uri"] : ""}]`.trim();
-    }
-    case "resource": {
-      const resource =
-        b["resource"] && typeof b["resource"] === "object"
-          ? (b["resource"] as Record<string, unknown>)
+interface DiscoveryOptions {
+  confirm?: McpConfirm | undefined;
+  requestForm?: McpRequestForm | undefined;
+  /** Whose services these are. Their tools are then remembered for some minutes. */
+  rememberFor?: string | undefined;
+  /** Also offers tools that read what a service has to read (MCP resources). */
+  withResources?: boolean | undefined;
+}
+
+/** Runs one tool of a service, and answers what the service asks the user in between. */
+async function callRemoteTool(
+  client: McpHttpClient,
+  tool: { server: string; name: string; input: Record<string, unknown>; meta: object },
+  signal: AbortSignal,
+  { confirm, requestForm }: DiscoveryOptions
+): Promise<ToolLoopResult> {
+  const about = { server: tool.server, tool: tool.name, signal };
+  const handlers = {
+    ask: confirm ? (message: string) => confirm({ ...about, message }) : undefined,
+    requestForm: requestForm
+      ? (message: string, fields: ChatElicitationField[]) =>
+          requestForm({ ...about, message, fields })
+      : undefined,
+  };
+  // The user's answer can take minutes, so the timeout bounds each request, not the wait for a
+  // confirmation.
+  const onServerRequest: ServerRequestHandler = async (method, requestParams) =>
+    method === "elicitation/create" ? answerElicitation(requestParams, handlers) : null;
+  const call = { name: tool.name, arguments: tool.input, ...tool.meta };
+  let callParams: Record<string, unknown> = call;
+  for (let round = 0; round <= MAX_CONFIRMATION_ROUNDS; round += 1) {
+    const callRes = await client.request(
+      "tools/call",
+      callParams,
+      AbortSignal.any([signal, AbortSignal.timeout(TOOL_CALL_TIMEOUT_MS)]),
+      onServerRequest
+    );
+    if (callRes["resultType"] !== "input_required") return formatMcpToolResult(callRes);
+    const requests =
+      callRes["inputRequests"] && typeof callRes["inputRequests"] === "object"
+        ? Object.entries(callRes["inputRequests"] as Record<string, unknown>)
+        : [];
+    const inputResponses: Record<string, ElicitationAnswer> = {};
+    for (const [key, request] of requests) {
+      const r =
+        request && typeof request === "object"
+          ? (request as { method?: unknown; params?: unknown })
           : {};
-      const uri = typeof resource["uri"] === "string" ? resource["uri"] : "resource";
-      if (typeof resource["text"] === "string") return `[${uri}]\n${resource["text"]}`;
-      const rmime = typeof resource["mimeType"] === "string" ? resource["mimeType"] : "binary";
-      return `[Resource ${uri} (${rmime}, ${approxBytes(resource["blob"])}); not shown]`;
+      inputResponses[key] =
+        r.method === "elicitation/create" && r.params && typeof r.params === "object"
+          ? await answerElicitation(r.params as Record<string, unknown>, handlers)
+          : { action: "decline" };
     }
-    default:
-      return JSON.stringify(block);
+    callParams = { ...call, requestState: callRes["requestState"], inputResponses };
   }
+  return {
+    content: `Error: ${tool.server} kept asking for confirmation; the call was stopped.`,
+    isError: true,
+  };
+}
+
+const metaFor = (isStateless: boolean, options: DiscoveryOptions) =>
+  options.confirm && isStateless ? { _meta: ELICITATION_META } : {};
+
+/** Asks a service what it can do, and what it has to read. */
+async function askForOffer(
+  { client, capabilities }: McpConnection,
+  signal: AbortSignal,
+  options: DiscoveryOptions
+): Promise<ServerOffer> {
+  const isStateless = client.stateless();
+  const meta = metaFor(isStateless, options);
+  const canRead = options.withResources && Boolean(capabilities["resources"]);
+  const [tools, resources] = await Promise.all([
+    listMcpTools(client, signal, meta),
+    canRead
+      ? listResources((method, params) =>
+          client.request(
+            method,
+            { ...params, ...meta },
+            AbortSignal.any([signal, AbortSignal.timeout(RESOURCES_TIMEOUT_MS)])
+          )
+        ).then(
+          (page) => page.resources,
+          () => []
+        )
+      : [],
+  ]);
+  return { tools, isStateless, resources };
+}
+
+/** Binds the tools of one service. None when it cannot be reached. */
+async function bindServerTools(
+  server: McpServerConfig,
+  signal: AbortSignal,
+  fetchImpl: McpFetch,
+  options: DiscoveryOptions
+): Promise<McpToolBinding[]> {
+  const connection = connectOnDemand(() =>
+    connectMcpClient(
+      server,
+      fetchImpl,
+      AbortSignal.any([signal, AbortSignal.timeout(DISCOVERY_TIMEOUT_MS)]),
+      signal,
+      Boolean(options.confirm)
+    )
+  );
+  const key = options.rememberFor
+    ? offerKey(
+        options.rememberFor,
+        server.url,
+        server.bearerToken,
+        Boolean(options.confirm),
+        Boolean(options.withResources)
+      )
+    : undefined;
+  let offer = recallOffer(key);
+  if (offer === undefined) {
+    const discoverySignal = AbortSignal.any([signal, AbortSignal.timeout(DISCOVERY_TIMEOUT_MS)]);
+    offer = await connection
+      .open()
+      .then((opened) => askForOffer(opened, discoverySignal, options))
+      .catch(() => null);
+    if (!signal.aborted) rememberOffer(key, offer);
+  }
+  if (!offer) {
+    await connection.close().catch(() => undefined);
+    return [];
+  }
+
+  const meta = metaFor(offer.isStateless, options);
+  const bind = (
+    tool: { name: string; description: string; inputSchema: Record<string, unknown> },
+    run: (
+      client: McpHttpClient,
+      input: Record<string, unknown>,
+      signal: AbortSignal
+    ) => Promise<ToolLoopResult>
+  ): McpToolBinding => ({
+    definition: {
+      name: "",
+      description: tool.description.slice(0, MAX_TOOL_DESCRIPTION_CHARS),
+      input_schema: toPortableToolSchema(tool.inputSchema),
+    },
+    execute: async (input, callSignal) => {
+      try {
+        const { client } = await connection.open();
+        return await run(client, input, callSignal);
+      } catch (err) {
+        if (!callSignal.aborted) forgetOffer(key);
+        return {
+          content: `Error: ${err instanceof Error ? err.message : "MCP tool call failed."}`,
+          isError: true,
+        };
+      }
+    },
+    close: connection.close,
+    origin: { server: server.name, tool: tool.name },
+  });
+
+  const bindings = offer.tools.slice(0, MAX_TOOLS_PER_SERVER).flatMap((rawTool) => {
+    if (!rawTool || typeof rawTool !== "object") return [];
+    const toolObj = rawTool as Record<string, unknown>;
+    const name = typeof toolObj["name"] === "string" ? toolObj["name"].trim() : "";
+    if (!name) return [];
+    const schema = toolObj["inputSchema"];
+    const tool = {
+      name,
+      description:
+        typeof toolObj["description"] === "string"
+          ? toolObj["description"]
+          : `MCP tool ${name} from ${server.name}`,
+      inputSchema:
+        schema && typeof schema === "object" && !Array.isArray(schema)
+          ? (schema as Record<string, unknown>)
+          : { type: "object", properties: {} },
+    };
+    return [
+      bind(tool, (client, input, callSignal) =>
+        callRemoteTool(client, { server: server.name, name, input, meta }, callSignal, options)
+      ),
+    ];
+  });
+  for (const tool of resourceTools(server.name, offer.resources)) {
+    bindings.push(
+      bind(tool, async (client, input, callSignal) => {
+        const requestSignal = AbortSignal.any([
+          callSignal,
+          AbortSignal.timeout(TOOL_CALL_TIMEOUT_MS),
+        ]);
+        const send = (method: string, requestParams: Record<string, unknown>) =>
+          client.request(method, { ...requestParams, ...meta }, requestSignal);
+        return formatMcpToolResult(await tool.call(send, input));
+      })
+    );
+  }
+  if (bindings.length === 0) await connection.close().catch(() => undefined);
+  return bindings;
 }
 
 /**
- * Turns an MCP `tools/call` result into tool-result text: text blocks verbatim, binary blocks
- * described, `structuredContent` when there is no other content, and a marker when the result
- * is cut to fit.
- */
-export function formatMcpToolResult(callRes: Record<string, unknown>): {
-  content: string;
-  isError?: boolean;
-} {
-  const isError = callRes["isError"] === true;
-  const blocks = Array.isArray(callRes["content"]) ? callRes["content"] : [];
-  let text = blocks.map(describeMcpContentBlock).filter(Boolean).join("\n");
-  if (!text.trim() && callRes["structuredContent"] !== undefined) {
-    text = JSON.stringify(callRes["structuredContent"]);
-  }
-  if (!text.trim()) text = isError ? "The tool reported an error without details." : "(no output)";
-  if (text.length > MAX_TOOL_RESULT_CHARS) {
-    const omitted = text.length - MAX_TOOL_RESULT_CHARS;
-    text = `${text.slice(0, MAX_TOOL_RESULT_CHARS)}\n[Result truncated: ${omitted} more characters]`;
-  }
-  return { content: text, ...(isError ? { isError: true } : {}) };
-}
-
-/**
- * Connects to the user's MCP servers (initialize, then `tools/list`) and binds each tool as
- * `mcp_<server>_<tool>`, calling it with `tools/call`. Requests go through the SSRF-guarded
- * HTTPS fetch: a server must be a public HTTPS endpoint. A server that cannot be reached is
- * skipped, so one broken connector never blocks a chat turn.
+ * Binds each tool of the user's MCP servers as `mcp_<server>_<tool>`. Requests go through the
+ * SSRF-guarded HTTPS fetch: a server must be a public HTTPS endpoint. A server that cannot be
+ * reached is skipped, so one broken connector never blocks a chat turn.
  */
 export async function discoverMcpToolBindings(
   servers: readonly McpServerConfig[],
   signal: AbortSignal = new AbortController().signal,
   fetchImpl: McpFetch = fetchPublicHttpsOnce,
-  options: { confirm?: McpConfirm | undefined; requestForm?: McpRequestForm | undefined } = {}
+  options: DiscoveryOptions = {}
 ): Promise<McpToolBinding[]> {
-  const { confirm, requestForm } = options;
+  const perServer = await Promise.all(
+    servers.map((server) => bindServerTools(server, signal, fetchImpl, options))
+  );
   // Names are assigned once every server has answered, in server order, so they are unique
   // across servers and stable from turn to turn.
-  const origins = new Map<McpToolBinding, { server: string; tool: string }>();
-  const perServer = await Promise.all(
-    servers.map(async (server): Promise<McpToolBinding[]> => {
-      const discoverySignal = AbortSignal.any([signal, AbortSignal.timeout(DISCOVERY_TIMEOUT_MS)]);
-      let client: McpHttpClient | undefined;
-      try {
-        client = await connectMcpClient(
-          server,
-          fetchImpl,
-          discoverySignal,
-          signal,
-          Boolean(confirm)
-        );
-        const connected = client;
-        const meta = confirm && client.stateless() ? ELICITATION_META : undefined;
-        const tools = await listMcpTools(client, discoverySignal, meta);
-        const close = () => connected.close();
-        const bindings: McpToolBinding[] = [];
-        for (const rawTool of tools.slice(0, MAX_TOOLS_PER_SERVER)) {
-          if (!rawTool || typeof rawTool !== "object") continue;
-          const toolObj = rawTool as Record<string, unknown>;
-          const remoteName = typeof toolObj["name"] === "string" ? toolObj["name"].trim() : "";
-          if (!remoteName) continue;
-          const inputSchema =
-            toolObj["inputSchema"] &&
-            typeof toolObj["inputSchema"] === "object" &&
-            !Array.isArray(toolObj["inputSchema"])
-              ? (toolObj["inputSchema"] as Record<string, unknown>)
-              : { type: "object", properties: {} };
-          const binding: McpToolBinding = {
-            definition: {
-              name: "",
-              description:
-                typeof toolObj["description"] === "string"
-                  ? toolObj["description"].slice(0, MAX_TOOL_DESCRIPTION_CHARS)
-                  : `MCP tool ${remoteName} from ${server.name}`,
-              input_schema: toPortableToolSchema(inputSchema),
-            },
-            execute: async (input, callSignal) => {
-              const ask = confirm
-                ? (message: string) =>
-                    confirm({ server: server.name, tool: remoteName, message, signal: callSignal })
-                : undefined;
-              const handlers = {
-                ask,
-                requestForm: requestForm
-                  ? (message: string, fields: ChatElicitationField[]) =>
-                      requestForm({
-                        server: server.name,
-                        tool: remoteName,
-                        message,
-                        fields,
-                        signal: callSignal,
-                      })
-                  : undefined,
-              };
-              // The user's answer can take minutes, so the timeout bounds each request, not
-              // the wait for a confirmation.
-              const onServerRequest: ServerRequestHandler = async (method, requestParams) =>
-                method === "elicitation/create" ? answerElicitation(requestParams, handlers) : null;
-              try {
-                let callParams: Record<string, unknown> = {
-                  name: remoteName,
-                  arguments: input,
-                  ...(meta ? { _meta: meta } : {}),
-                };
-                for (let round = 0; round <= MAX_CONFIRMATION_ROUNDS; round += 1) {
-                  const callRes = await connected.request(
-                    "tools/call",
-                    callParams,
-                    AbortSignal.any([callSignal, AbortSignal.timeout(TOOL_CALL_TIMEOUT_MS)]),
-                    onServerRequest
-                  );
-                  if (callRes["resultType"] !== "input_required")
-                    return formatMcpToolResult(callRes);
-                  const requests =
-                    callRes["inputRequests"] && typeof callRes["inputRequests"] === "object"
-                      ? Object.entries(callRes["inputRequests"] as Record<string, unknown>)
-                      : [];
-                  const inputResponses: Record<string, ElicitationAnswer> = {};
-                  for (const [key, request] of requests) {
-                    const r =
-                      request && typeof request === "object"
-                        ? (request as { method?: unknown; params?: unknown })
-                        : {};
-                    inputResponses[key] =
-                      r.method === "elicitation/create" && r.params && typeof r.params === "object"
-                        ? await answerElicitation(r.params as Record<string, unknown>, handlers)
-                        : { action: "decline" };
-                  }
-                  callParams = {
-                    name: remoteName,
-                    arguments: input,
-                    ...(meta ? { _meta: meta } : {}),
-                    requestState: callRes["requestState"],
-                    inputResponses,
-                  };
-                }
-                return {
-                  content: `Error: ${server.name} kept asking for confirmation; the call was stopped.`,
-                  isError: true,
-                };
-              } catch (err) {
-                return {
-                  content: `Error: ${err instanceof Error ? err.message : "MCP tool call failed."}`,
-                  isError: true,
-                };
-              }
-            },
-            close,
-            origin: { server: server.name, tool: remoteName },
-          };
-          origins.set(binding, { server: server.name, tool: remoteName });
-          bindings.push(binding);
-        }
-        if (bindings.length === 0) await close();
-        return bindings;
-      } catch {
-        await client?.close().catch(() => undefined);
-        return [];
-      }
-    })
-  );
   const all = perServer.flat();
   const kept = all.slice(0, MAX_TOTAL_TOOLS);
   if (all.length > MAX_TOTAL_TOOLS) {
@@ -899,8 +952,8 @@ export async function discoverMcpToolBindings(
   }
   const taken = new Set<string>();
   for (const binding of kept) {
-    const origin = origins.get(binding);
-    if (origin) binding.definition.name = mcpToolName(origin.server, origin.tool, taken);
+    const { server, tool } = binding.origin!;
+    binding.definition.name = mcpToolName(server, tool, taken);
   }
   markUnlisted(perServer);
   fitDescriptionBudget(kept.filter((binding) => !binding.isUnlisted));

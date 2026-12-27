@@ -61,8 +61,12 @@ export function createSwarmToolTurnAdapter(params: AdapterParams): SwarmToolTurn
     createOpenAiResponsesSwarmToolTurnAdapter(params) ??
     createOpenAiCompatibleSwarmToolTurnAdapter(params);
   if (!adapter) return null;
-  const { contextWindowTokens } = getModelMeta(resolveLiveModelId(params.modelId));
-  return { ...withProviderPiiRestore(withoutLeakedMarkup(adapter)), contextWindowTokens };
+  const { contextWindowTokens, inputModalities } = getModelMeta(resolveLiveModelId(params.modelId));
+  return {
+    ...withProviderPiiRestore(withoutLeakedMarkup(adapter)),
+    contextWindowTokens,
+    seesImages: Boolean(inputModalities?.includes("image")),
+  };
 }
 
 /**

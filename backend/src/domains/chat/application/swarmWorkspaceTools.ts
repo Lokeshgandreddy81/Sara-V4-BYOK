@@ -2,9 +2,23 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type { CapabilityId } from "@charan-interiors/contracts";
-import { getSandboxBaseDir, type SandboxPaths } from "../../skills/application/sandboxManager.js";
-import { VercelSandboxExecutor } from "../../skills/application/sandboxExecutor.js";
-import type { Sandbox } from "@vercel/sandbox";
+import {
+  SandboxSecurityError,
+  getSandboxBaseDir,
+  type SandboxPaths,
+} from "../../../platform/sandbox/sandboxManager.js";
+import { formatMatches, readPdfLines } from "../../../platform/sandbox/fileTools.js";
+import { canShowImage, type ToolImage } from "../../../platform/sandbox/toolImage.js";
+import {
+  localWorkspace,
+  workspaceAt,
+  type Workspace,
+} from "../../../platform/sandbox/workspace.js";
+import {
+  inspect,
+  searchText,
+  type InspectProblem,
+} from "../../../platform/sandbox/workspaceInspector.js";
 
 export type SwarmToolStatus = "ok" | "empty" | "failed" | "aborted";
 export type SafeToolErrorCode =
@@ -24,6 +38,8 @@ export interface SwarmToolContext {
   runId: string;
   slotIndex: number;
   maxOutputChars: number;
+  /** Shows the model a picture along with the result. Absent where nothing can. */
+  showImage?: ((image: ToolImage) => void) | undefined;
 }
 
 export interface SwarmToolExecutionResult {
@@ -77,29 +93,16 @@ export function isWorkspaceToolsFeatureEnabled(
   return setting?.trim().toLowerCase() === "true";
 }
 
-interface FsEntry {
-  name: string;
-  isFile(): boolean;
-  isDirectory(): boolean;
-  isSymbolicLink(): boolean;
-}
-
-interface WorkspaceFs {
-  root: string;
-  readdir: (target: string, signal?: AbortSignal) => Promise<FsEntry[]>;
-  stat: (
-    target: string,
-    signal?: AbortSignal
-  ) => Promise<{ size: number; isFile(): boolean; isDirectory(): boolean }>;
-  realpath: (target: string, signal?: AbortSignal) => Promise<string>;
-  readFile: (target: string, signal: AbortSignal) => Promise<Buffer>;
-}
-
-const MAX_READ_BYTES = 2 * 1024 * 1024;
-const MAX_SEARCH_FILE_BYTES = 1024 * 1024;
-const MAX_FILE_OUTPUT_CHARS = 6_000;
-const MAX_SEARCH_MATCHES = 30;
-const MAX_SEARCH_TOTAL_BYTES = 5 * 1024 * 1024;
+const MAX_READ_BYTES = 5 * 1024 * 1024;
+/** How much of the files one call returns. A longer text is read in parts. */
+export const MAX_FILE_OUTPUT_CHARS = 24_000;
+const MAX_READ_LINES = 1_000;
+const DEFAULT_READ_LINES = 400;
+const MAX_LIST_DEPTH = 8;
+const MAX_LIST_ENTRIES = 500;
+const MAX_SEARCH_MATCHES = 200;
+const DEFAULT_SEARCH_MATCHES = 50;
+const MAX_CONTEXT_LINES = 5;
 const IGNORED_NAMES = new Set([".git", "node_modules", ".next", "dist"]);
 
 function isAbortError(error: unknown): boolean {
@@ -114,11 +117,10 @@ function getFsErrorCode(error: unknown): string | undefined {
 function errorCode(error: unknown): SafeToolErrorCode {
   if (isAbortError(error)) return "tool_aborted";
   if (getFsErrorCode(error) === "ENOENT" || getFsErrorCode(error) === "ENOTDIR") return "not_found";
+  if (error instanceof SandboxSecurityError) return "path_outside_sandbox";
   if (error instanceof Error && error.message === "path_outside_sandbox")
     return "path_outside_sandbox";
   if (error instanceof Error && error.message === "not_found") return "not_found";
-  if (error instanceof Error && error.message === "binary_file") return "binary_file";
-  if (error instanceof Error && error.message === "file_too_large") return "file_too_large";
   return "io_error";
 }
 
@@ -174,86 +176,6 @@ function isIgnoredName(name: string): boolean {
   );
 }
 
-async function assertInside(
-  fsApi: WorkspaceFs,
-  relative: string,
-  signal: AbortSignal
-): Promise<string> {
-  if (signal.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-  const candidate = path.resolve(fsApi.root, relative);
-  const rootReal = await fsApi.realpath(fsApi.root, signal);
-  let check = candidate;
-  while (true) {
-    try {
-      const real = await fsApi.realpath(check, signal);
-      const rel = path.relative(rootReal, real);
-      if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
-        throw new Error("path_outside_sandbox");
-      }
-      return candidate;
-    } catch (error) {
-      if (signal.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-      if (error instanceof Error && error.message === "path_outside_sandbox") throw error;
-      if (getFsErrorCode(error) !== "ENOENT") throw error;
-      const parent = path.dirname(check);
-      if (parent === check) throw new Error("not_found");
-      check = parent;
-    }
-  }
-}
-
-function createFsApi(root: string): WorkspaceFs {
-  return {
-    root,
-    readdir: async (target) =>
-      (await fs.readdir(target, { withFileTypes: true })) as unknown as FsEntry[],
-    stat: async (target, signal) => {
-      if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-      const value = await fs.stat(target);
-      if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-      return value;
-    },
-    realpath: async (target) => fs.realpath(target),
-    readFile: async (target, signal) => fs.readFile(target, { signal }),
-  };
-}
-
-function createRemoteFsApi(sandbox: Sandbox): WorkspaceFs {
-  return {
-    root: "/vercel/sandbox/workspace",
-    readdir: async (target, signal) =>
-      (await sandbox.fs.readdir(
-        target,
-        signal ? { withFileTypes: true, signal } : { withFileTypes: true }
-      )) as unknown as FsEntry[],
-    stat: async (target, signal) => {
-      if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-      const value = await sandbox.fs.stat(target, signal ? { signal } : undefined);
-      if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-      return value;
-    },
-    realpath: async (target, signal) =>
-      sandbox.fs.realpath(target, signal ? { signal } : undefined),
-    readFile: async (target, signal) => sandbox.fs.readFile(target, { signal }),
-  };
-}
-
-async function withWorkspaceFs<T>(
-  conversationId: string,
-  localPaths: SandboxPaths,
-  signal: AbortSignal,
-  callback: (fsApi: WorkspaceFs) => Promise<T>
-): Promise<T> {
-  if (process.env["VERCEL"] === "1") {
-    const executor = new VercelSandboxExecutor();
-    return executor.withConversation(conversationId, (sandbox) =>
-      callback(createRemoteFsApi(sandbox))
-    );
-  }
-  await fs.mkdir(localPaths.workspaceDir, { recursive: true });
-  return callback(createFsApi(localPaths.workspaceDir));
-}
-
 function boundedText(text: string, cap: number): string {
   const safeCap = Number.isFinite(cap) ? Math.max(0, Math.floor(cap)) : 0;
   if (text.length <= safeCap) return text;
@@ -261,168 +183,178 @@ function boundedText(text: string, cap: number): string {
   return `${text.slice(0, safeCap - 1)}…`;
 }
 
-async function listFiles(
-  fsApi: WorkspaceFs,
+/** A path from a model. The inspector finds out whether it leads out of the workspace. */
+function requestedPath(raw: unknown): string {
+  if (raw === undefined || raw === "") return ".";
+  // eslint-disable-next-line no-control-regex -- Reject ASCII control bytes in untrusted paths.
+  if (typeof raw !== "string" || /[\x00-\x1f]/.test(raw)) throw new Error("path_outside_sandbox");
+  return path.posix.normalize(raw.replace(/\\/g, "/"));
+}
+
+function countIn(raw: unknown, fallback: number, max: number, min = 1): number {
+  const value = typeof raw === "number" && Number.isFinite(raw) ? Math.floor(raw) : fallback;
+  return Math.min(max, Math.max(min, value));
+}
+
+const PROBLEM_CODES: Record<InspectProblem | "bad_pattern", SafeToolErrorCode> = {
+  missing: "not_found",
+  outside: "path_outside_sandbox",
+  not_a_file: "not_found",
+  too_large: "file_too_large",
+  bad_pattern: "invalid_arguments",
+};
+
+type WorkspaceReader = (
+  workspace: Workspace,
   input: Record<string, unknown>,
   ctx: SwarmToolContext
-): Promise<SwarmToolExecutionResult> {
-  const relative = cleanRelative(input.path);
-  const target = await assertInside(fsApi, relative, ctx.signal);
-  const depthCap = Math.min(
-    3,
-    Math.max(0, Number.isFinite(input.maxDepth) ? Number(input.maxDepth) : 2)
-  );
-  const limit = Math.min(
-    100,
-    Math.max(1, Number.isFinite(input.limit) ? Number(input.limit) : 100)
-  );
-  const entries: WorkspaceManifestEntry[] = [];
-  let truncated = false;
-  const outputCap = Math.min(ctx.maxOutputChars, MAX_FILE_OUTPUT_CHARS);
+) => Promise<SwarmToolExecutionResult>;
 
-  const walk = async (dir: string, prefix: string, depth: number): Promise<void> => {
-    if (ctx.signal.aborted) throw ctx.signal.reason ?? new DOMException("Aborted", "AbortError");
-    const children = await fsApi.readdir(dir, ctx.signal);
-    for (const child of children) {
-      if (ctx.signal.aborted) throw ctx.signal.reason ?? new DOMException("Aborted", "AbortError");
-      if (isIgnoredName(child.name) || child.isSymbolicLink()) continue;
-      const childPath = path.join(dir, child.name);
-      const rel = prefix ? `${prefix}/${child.name}` : child.name;
-      await assertInside(fsApi, rel, ctx.signal);
-      const stat = await fsApi.stat(childPath, ctx.signal);
-      if (entries.length >= limit) {
-        truncated = true;
-        return;
-      }
-      if (child.isFile()) entries.push({ path: rel, type: "file", bytes: stat.size });
-      else if (child.isDirectory()) {
-        entries.push({ path: rel, type: "dir", bytes: 0 });
-        if (depth < depthCap) await walk(childPath, rel, depth + 1);
-        else truncated = true;
-      }
+const failure = (sourceLabel: string, errorCode: SafeToolErrorCode): SwarmToolExecutionResult => ({
+  status: "failed",
+  sourceLabel,
+  excerpt: "",
+  errorCode,
+});
+
+const outputCapOf = (ctx: SwarmToolContext) => Math.min(ctx.maxOutputChars, MAX_FILE_OUTPUT_CHARS);
+
+const listFiles: WorkspaceReader = async (workspace, input, ctx) => {
+  const target = requestedPath(input.path);
+  const depth = countIn(input.maxDepth, 2, MAX_LIST_DEPTH, 0);
+  const limit = countIn(input.limit, 100, MAX_LIST_ENTRIES);
+  const found = await inspect(
+    workspace,
+    { op: "list", path: target, depth, limit, skipHidden: true },
+    { signal: ctx.signal }
+  );
+  if ("problem" in found) return failure(target, PROBLEM_CODES[found.problem]);
+  const isDeeper = found.entries.some(
+    ({ path: entry, type }) =>
+      type === "folder" && path.posix.relative(target, entry).split("/").length > depth
+  );
+  const rows = found.entries.map(({ path: entry, type, bytes }) =>
+    type === "folder" ? `dir\t0\t${entry}` : `file\t${bytes}\t${entry}`
+  );
+  const isTruncated = found.isCut || isDeeper;
+  const body = rows.join("\n") + (isTruncated ? "\n[truncated]" : "");
+  const cap = outputCapOf(ctx);
+  return {
+    status: rows.length ? "ok" : "empty",
+    sourceLabel: target,
+    excerpt: boundedText(body, cap),
+    truncated: isTruncated || body.length > cap,
+  };
+};
+
+const readFileLines: WorkspaceReader = async (workspace, input, ctx) => {
+  const target = requestedPath(input.path);
+  const startLine = countIn(input.startLine, 1, Number.MAX_SAFE_INTEGER);
+  const limit = countIn(input.maxLines, DEFAULT_READ_LINES, MAX_READ_LINES);
+  const cap = outputCapOf(ctx);
+  const found = await inspect(
+    workspace,
+    {
+      op: "read",
+      path: target,
+      offset: startLine,
+      limit,
+      // Leaves room for the numbers.
+      maxChars: Math.max(2_000, Math.floor(cap * 0.8)),
+      maxBytes: MAX_READ_BYTES,
+      skipHidden: true,
+    },
+    { signal: ctx.signal }
+  );
+  if ("problem" in found) return failure(target, PROBLEM_CODES[found.problem]);
+  if (found.kind === "folder") return failure(target, "not_found");
+  if (found.kind === "binary") return failure(target, "binary_file");
+  let text = found.kind === "text" ? found : undefined;
+  if (found.kind === "media") {
+    const bytes = await workspace.read(target);
+    if (!bytes) return failure(target, "not_found");
+    if (found.type !== "application/pdf") {
+      const image = { mimeType: found.type, base64Data: bytes.toString("base64") };
+      if (!ctx.showImage) return failure(target, "binary_file");
+      if (!canShowImage(image)) return failure(target, "file_too_large");
+      ctx.showImage(image);
+      return { status: "ok", sourceLabel: target, excerpt: "[Picture]" };
     }
-  };
-
-  await walk(target, relative === "." ? "" : relative, 0);
-  const body = `${entries.map((entry) => `${entry.type}\t${entry.bytes}\t${entry.path}`).join("\n")}${truncated ? "\n[truncated]" : ""}`;
-  const outputTruncated = body.length > outputCap;
+    const pdf = await readPdfLines(bytes, ctx.signal);
+    // A scan has no text to read.
+    if (pdf.length === 0) return failure(target, "binary_file");
+    const lines = pdf.slice(startLine - 1, startLine - 1 + limit);
+    text = { kind: "text", lines, totalLines: pdf.length, isCut: false };
+  }
+  const { lines, totalLines, isCut } = text!;
+  const numbered: string[] = [];
+  // Leaves room for the note that there is more.
+  let room = cap - 100;
+  for (const [index, line] of lines.entries()) {
+    const row = `L${startLine + index}: ${line}`;
+    room -= row.length + 1;
+    if (room < 0 && index > 0) break;
+    numbered.push(row);
+  }
+  const nextLine = startLine + numbered.length;
+  const isMore = numbered.length > 0 && nextLine <= totalLines;
+  const body = [
+    ...numbered,
+    ...(isMore ? [`[${totalLines} lines in all. Read on with startLine ${nextLine}.]`] : []),
+  ].join("\n");
   return {
-    status: entries.length ? "ok" : "empty",
-    sourceLabel: relative,
-    excerpt: boundedText(body, outputCap),
-    truncated: truncated || outputTruncated,
+    status: body ? "ok" : "empty",
+    sourceLabel: target,
+    excerpt: boundedText(body, cap),
+    truncated: isMore || isCut || body.length > cap,
   };
-}
+};
 
-async function readFileTool(
-  fsApi: WorkspaceFs,
-  input: Record<string, unknown>,
-  ctx: SwarmToolContext
-): Promise<SwarmToolExecutionResult> {
-  const relative = cleanRelative(input.path);
-  const target = await assertInside(fsApi, relative, ctx.signal);
-  const stat = await fsApi.stat(target, ctx.signal);
-  if (!stat.isFile()) throw new Error("not_found");
-  if (stat.size > MAX_READ_BYTES) throw new Error("file_too_large");
-  const bytes = await fsApi.readFile(target, ctx.signal);
-  if (bytes.subarray(0, 4096).includes(0)) throw new Error("binary_file");
-  const text = bytes.toString("utf8");
-  const lines = text.split(/\r?\n/);
-  const startLine = Math.max(1, Math.floor(Number(input.startLine) || 1));
-  const maxLines = Math.min(200, Math.max(1, Math.floor(Number(input.maxLines) || 200)));
-  const excerpt = lines
-    .slice(startLine - 1, startLine - 1 + maxLines)
-    .map((line, index) => `L${startLine + index}: ${line}`)
-    .join("\n");
-  const outputCap = Math.min(ctx.maxOutputChars, MAX_FILE_OUTPUT_CHARS);
-  return {
-    status: excerpt ? "ok" : "empty",
-    sourceLabel: relative,
-    excerpt: boundedText(excerpt, outputCap),
-    truncated: excerpt.length > outputCap,
-  };
-}
-
-async function searchFiles(
-  fsApi: WorkspaceFs,
-  input: Record<string, unknown>,
-  ctx: SwarmToolContext
-): Promise<SwarmToolExecutionResult> {
+const searchFiles: WorkspaceReader = async (workspace, input, ctx) => {
+  const target = requestedPath(input.path);
   const query = typeof input.query === "string" ? input.query : "";
-  if (!query.trim()) throw new Error("not_found");
-  const relative = cleanRelative(input.path);
-  const target = await assertInside(fsApi, relative, ctx.signal);
-  const caseSensitive = input.caseSensitive === true;
-  const needle = caseSensitive ? query : query.toLocaleLowerCase();
-  const maxMatches = Math.min(
-    MAX_SEARCH_MATCHES,
-    Math.max(1, Number(input.maxMatches) || MAX_SEARCH_MATCHES)
+  if (!query.trim()) return failure(target, "invalid_arguments");
+  const limit = countIn(input.maxMatches, DEFAULT_SEARCH_MATCHES, MAX_SEARCH_MATCHES);
+  const context = countIn(input.context, 0, MAX_CONTEXT_LINES, 0);
+  const found = await searchText(
+    workspace,
+    {
+      op: "grep",
+      path: target,
+      pattern: query,
+      ignoreCase: input.caseSensitive !== true,
+      include: typeof input.include === "string" && input.include ? input.include : undefined,
+      context,
+      limit,
+      skipHidden: true,
+    },
+    { signal: ctx.signal }
   );
-  const matches: string[] = [];
-
-  let filesVisited = 0;
-  let bytesScanned = 0;
-  let scanTruncated = false;
-  const walk = async (dir: string, prefix: string, depth: number): Promise<void> => {
-    if (ctx.signal.aborted) throw ctx.signal.reason ?? new DOMException("Aborted", "AbortError");
-    if (depth > 3) {
-      scanTruncated = true;
-      return;
-    }
-    if (matches.length >= maxMatches) return;
-    if (filesVisited >= 500) {
-      scanTruncated = true;
-      return;
-    }
-    for (const child of await fsApi.readdir(dir, ctx.signal)) {
-      if (ctx.signal.aborted) throw ctx.signal.reason ?? new DOMException("Aborted", "AbortError");
-      if (matches.length >= maxMatches) return;
-      if (filesVisited >= 500) {
-        scanTruncated = true;
-        return;
-      }
-      if (isIgnoredName(child.name) || child.isSymbolicLink()) continue;
-      const childPath = path.join(dir, child.name);
-      const rel = prefix ? `${prefix}/${child.name}` : child.name;
-      await assertInside(fsApi, rel, ctx.signal);
-      const stat = await fsApi.stat(childPath, ctx.signal);
-      if (child.isDirectory()) {
-        await walk(childPath, rel, depth + 1);
-      } else if (child.isFile()) {
-        filesVisited += 1;
-        if (stat.size > MAX_SEARCH_FILE_BYTES) {
-          scanTruncated = true;
-          continue;
-        }
-        if (bytesScanned + stat.size > MAX_SEARCH_TOTAL_BYTES) {
-          scanTruncated = true;
-          return;
-        }
-        bytesScanned += stat.size;
-        const bytes = await fsApi.readFile(childPath, ctx.signal);
-        if (bytes.subarray(0, 4096).includes(0)) continue;
-        const lines = bytes.toString("utf8").split(/\r?\n/);
-        lines.forEach((line, index) => {
-          if (matches.length >= maxMatches) return;
-          const haystack = caseSensitive ? line : line.toLocaleLowerCase();
-          if (haystack.includes(needle)) {
-            const snippet = line.trim().slice(0, 180);
-            matches.push(`${rel}:${index + 1}: ${snippet}`);
-          }
-        });
-      }
-    }
-  };
-
-  await walk(target, relative === "." ? "" : relative, 0);
-  const body = matches.join("\n");
-  const outputCap = Math.min(ctx.maxOutputChars, MAX_FILE_OUTPUT_CHARS);
+  if ("problem" in found) return failure(target, PROBLEM_CODES[found.problem]);
+  const body = formatMatches(found, context > 0);
+  const cap = outputCapOf(ctx);
   return {
-    status: matches.length ? "ok" : "empty",
-    sourceLabel: relative,
-    excerpt: boundedText(body, outputCap),
-    truncated: scanTruncated || matches.length >= maxMatches || body.length > outputCap,
+    status: found.matches ? "ok" : "empty",
+    sourceLabel: target,
+    excerpt: boundedText(body, cap),
+    truncated: found.isCut || body.length > cap,
   };
+};
+
+/** Whether a workspace has any file that a specialist may read. */
+export async function hasReadableFile(workspaceDir: string): Promise<boolean> {
+  const workspace = await workspaceAt(workspaceDir);
+  if (!workspace) return false;
+  const found = await inspect(workspace, {
+    op: "list",
+    path: ".",
+    depth: MAX_LIST_DEPTH,
+    limit: 2_000,
+    skipHidden: true,
+  }).catch(() => undefined);
+  return Boolean(
+    found && !("problem" in found) && found.entries.some(({ type }) => type === "file")
+  );
 }
 
 export function createWorkspaceFileTools(
@@ -440,17 +372,18 @@ export function createWorkspaceFileTools(
     skillsMountDir: overridePaths?.skillsMountDir ?? path.join(baseDir, "mnt", "skills"),
     attachmentsDir: overridePaths?.attachmentsDir ?? path.join(baseDir, "attachments"),
   };
-  const execute = (
-    name: "list_files" | "read_file" | "search_files",
-    input: Record<string, unknown>,
-    ctx: SwarmToolContext
-  ) =>
-    withWorkspaceFs(conversationId, paths, ctx.signal, (fsApi) => {
-      const ops = { list_files: listFiles, read_file: readFileTool, search_files: searchFiles };
-      return ops[name](fsApi, input, ctx).catch((error: unknown) =>
-        resultForError(error, String(input.path ?? name))
-      );
-    });
+  const using =
+    (reader: WorkspaceReader): SwarmToolDefinition["execute"] =>
+    async (input, ctx) => {
+      const label = typeof input.path === "string" && input.path ? input.path : ".";
+      try {
+        ctx.signal.throwIfAborted();
+        const workspace = await workspaceAt(paths.workspaceDir);
+        return workspace ? await reader(workspace, input, ctx) : failure(label, "not_found");
+      } catch (error) {
+        return resultForError(ctx.signal.aborted ? ctx.signal.reason : error, label);
+      }
+    };
 
   const tools: SwarmToolDefinition[] = [
     {
@@ -463,44 +396,50 @@ export function createWorkspaceFileTools(
         type: "object",
         properties: {
           path: { type: "string" },
-          maxDepth: { type: "integer", maximum: 3 },
-          limit: { type: "integer", maximum: 100 },
+          maxDepth: { type: "integer", minimum: 0, maximum: MAX_LIST_DEPTH },
+          limit: { type: "integer", minimum: 1, maximum: MAX_LIST_ENTRIES },
         },
       },
-      execute: (input, ctx) => execute("list_files", input, ctx),
+      execute: using(listFiles),
     },
     {
       name: "read_file",
       capabilityId: "workspace_files",
       readOnly: true,
-      description: "Read a bounded line range from a readable workspace file.",
+      description: `Read a workspace file with line numbers, up to ${MAX_READ_LINES} lines at a time. Go on with startLine. Also reads the text of PDFs and shows pictures.`,
       inputSchema: {
         type: "object",
         properties: {
           path: { type: "string" },
           startLine: { type: "integer", minimum: 1 },
-          maxLines: { type: "integer", maximum: 200 },
+          maxLines: { type: "integer", minimum: 1, maximum: MAX_READ_LINES },
         },
         required: ["path"],
       },
-      execute: (input, ctx) => execute("read_file", input, ctx),
+      execute: using(readFileLines),
     },
     {
       name: "search_files",
       capabilityId: "workspace_files",
       readOnly: true,
-      description: "Search workspace files for a literal text substring.",
+      description:
+        "Search the text of workspace files line by line with a JavaScript regular expression, or for the text as it is.",
       inputSchema: {
         type: "object",
         properties: {
           query: { type: "string" },
           path: { type: "string" },
           caseSensitive: { type: "boolean" },
-          maxMatches: { type: "integer", maximum: 30 },
+          include: {
+            type: "string",
+            description: "Glob for the files to search, such as '*.ts' or 'src/**'.",
+          },
+          context: { type: "integer", minimum: 0, maximum: MAX_CONTEXT_LINES },
+          maxMatches: { type: "integer", minimum: 1, maximum: MAX_SEARCH_MATCHES },
         },
         required: ["query"],
       },
-      execute: (input, ctx) => execute("search_files", input, ctx),
+      execute: using(searchFiles),
     },
   ];
 
@@ -508,41 +447,24 @@ export function createWorkspaceFileTools(
     paths,
     tools,
     preflight: async (signal = new AbortController().signal) => {
-      const manifest: WorkspaceManifestEntry[] = [];
-      let fileCount = 0;
-      let truncated = false;
-      await withWorkspaceFs(conversationId, paths, signal, async (fsApi) => {
-        const visit = async (dir: string, prefix: string, depth: number): Promise<void> => {
-          if (signal.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-          for (const entry of await fsApi.readdir(dir, signal)) {
-            if (signal.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
-            if (fileCount >= 31) {
-              truncated = true;
-              return;
-            }
-            if (isIgnoredName(entry.name) || entry.isSymbolicLink()) continue;
-            const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-            const full = path.join(dir, entry.name);
-            await assertInside(fsApi, rel, signal);
-            const stat = await fsApi.stat(full, signal);
-            if (entry.isDirectory()) {
-              if (manifest.length < 30) manifest.push({ path: rel, type: "dir", bytes: 0 });
-              else truncated = true;
-              if (depth < 1) await visit(full, rel, depth + 1);
-            } else if (entry.isFile()) {
-              fileCount += 1;
-              if (manifest.length < 30)
-                manifest.push({ path: rel, type: "file", bytes: stat.size });
-              else truncated = true;
-            }
-          }
-        };
-        await visit(fsApi.root, "", 0);
-      });
+      const workspace = await workspaceAt(paths.workspaceDir);
+      const found = workspace
+        ? await inspect(
+            workspace,
+            { op: "list", path: ".", depth: 1, limit: 200, skipHidden: true },
+            { signal }
+          )
+        : { problem: "missing" as const };
+      const entries = "problem" in found ? [] : found.entries;
+      const manifest = entries.slice(0, 30).map(({ path: entry, type, bytes }) => ({
+        path: entry,
+        type: type === "file" ? ("file" as const) : ("dir" as const),
+        bytes,
+      }));
+      const fileCount = entries.filter(({ type }) => type === "file").length;
+      const truncated = entries.length > manifest.length || (!("problem" in found) && found.isCut);
       return {
-        availableCapabilities: manifest.some((entry) => entry.type === "file")
-          ? ["workspace_files"]
-          : [],
+        availableCapabilities: fileCount > 0 ? ["workspace_files"] : [],
         manifest,
         fileCountBucket:
           fileCount === 0 ? "0" : fileCount <= 5 ? "1-5" : fileCount <= 30 ? "6-30" : "31+",
@@ -706,6 +628,15 @@ export interface AgentScratchToolDefinition {
   ) => Promise<Record<string, unknown>>;
 }
 
+/** An agent's own notes, which are always on this server. */
+const scratchFolder = (root: string): Workspace =>
+  localWorkspace({
+    baseDir: root,
+    workspaceDir: root,
+    skillsMountDir: path.join(root, "mnt", "skills"),
+    attachmentsDir: root,
+  });
+
 export function createAgentScratchTools(params: {
   conversationId: string;
   agentId: string;
@@ -798,26 +729,14 @@ export function createAgentScratchTools(params: {
             }
             const ownerRoot = path.join(swarmAgentsRoot, ownerSeg);
             await fs.mkdir(ownerRoot, { recursive: true });
-            const fsApi = createFsApi(ownerRoot);
-            const target = await assertInside(fsApi, relative, ctx.signal);
-            let exists = false;
-            try {
-              const existing = await fs.lstat(target);
-              if (existing.isSymbolicLink())
-                return { status: "failed", errorCode: "path_outside_sandbox" };
-              exists = existing.isFile();
-            } catch (err) {
-              if (getFsErrorCode(err) !== "ENOENT") throw err;
-            }
-            if (!exists) {
+            const scratch = scratchFolder(ownerRoot);
+            if ((await scratch.read(relative)) === null) {
               const totalFiles = await countFiles(ownerRoot, ctx.signal);
               if (totalFiles >= MAX_SCRATCH_FILES_PER_AGENT) {
                 return { status: "failed", errorCode: "file_limit_reached" };
               }
             }
-            await fs.mkdir(path.dirname(target), { recursive: true });
-            await assertInside(fsApi, relative, ctx.signal);
-            await fs.writeFile(target, input.content, { encoding: "utf8", signal: ctx.signal });
+            await scratch.write(relative, input.content);
             return { status: "ok", agentId: ownerSeg, path: relative, bytes };
           } catch (error) {
             return { ...resultForError(error, String(input.path ?? "write_scratch")) };
@@ -841,7 +760,7 @@ export function createAgentScratchTools(params: {
           path: { type: "string" },
           fromAgentId: { type: "string" },
           startLine: { type: "integer", minimum: 1 },
-          maxLines: { type: "integer", maximum: 200 },
+          maxLines: { type: "integer", minimum: 1, maximum: MAX_READ_LINES },
         },
         required: ["path"],
       },
@@ -854,12 +773,12 @@ export function createAgentScratchTools(params: {
           return { status: "rejected", reason: "handoff_access_denied" };
         }
         try {
-          await fs.stat(targetRoot);
-          const fsApi = createFsApi(targetRoot);
-          return (await readFileTool(fsApi, input, {
-            ...ctx,
-            maxOutputChars: MAX_FILE_OUTPUT_CHARS,
-          })) as unknown as Record<string, unknown>;
+          return {
+            ...(await readFileLines(scratchFolder(targetRoot), input, {
+              ...ctx,
+              maxOutputChars: MAX_FILE_OUTPUT_CHARS,
+            })),
+          };
         } catch (error) {
           return { ...resultForError(error, String(input.path ?? "read_scratch")) };
         }
@@ -884,19 +803,18 @@ export function createAgentScratchTools(params: {
           return { status: "rejected", reason: "handoff_access_denied" };
         }
         try {
-          try {
-            await fs.stat(targetRoot);
-          } catch (err) {
-            if (getFsErrorCode(err) === "ENOENT") {
-              return { status: "empty", sourceLabel: ".", excerpt: "" };
+          const found = await listFiles(
+            scratchFolder(targetRoot),
+            {},
+            {
+              ...ctx,
+              maxOutputChars: MAX_FILE_OUTPUT_CHARS,
             }
-            throw err;
-          }
-          const fsApi = createFsApi(targetRoot);
-          return (await listFiles(fsApi, input, {
-            ...ctx,
-            maxOutputChars: MAX_FILE_OUTPUT_CHARS,
-          })) as unknown as Record<string, unknown>;
+          );
+          // An agent without files has no folder yet.
+          return found.errorCode === "not_found"
+            ? { status: "empty", sourceLabel: ".", excerpt: "" }
+            : { ...found };
         } catch (error) {
           return { ...resultForError(error, "list_scratch") };
         }

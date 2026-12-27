@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import type test from "node:test";
 import type { ChatPermissionRequest, ChatRequest } from "@charan-interiors/contracts";
-import { openChatDatabase } from "../platform/database/chatDatabase.js";
+import { closeChatDatabase, openChatDatabase } from "../platform/database/chatDatabase.js";
 import { setSkillRepository } from "../domains/skills/application/skillRepositoryProvider.js";
 import { SkillRepository } from "../domains/skills/repositories/skillRepository.js";
 import { processChat, processChatStream } from "../domains/chat/application/chat.service.js";
@@ -129,6 +129,15 @@ export function scriptedClaudeResponse(
   return stream ? asEventStream(message) : Response.json(message);
 }
 
+/** As `fetch` does, gives up on a reply once the request is aborted. */
+function untilAborted<T>(reply: T | Promise<T>, signal?: AbortSignal | null): Promise<T> {
+  return new Promise((resolve, reject) => {
+    signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+    if (signal?.aborted) reject(signal.reason);
+    Promise.resolve(reply).then(resolve, reject);
+  });
+}
+
 /** Test support: a database and sandbox folder of the test's own, until `dispose`. */
 export async function openTestWorkspace(): Promise<{
   sandboxDir: string;
@@ -139,9 +148,19 @@ export async function openTestWorkspace(): Promise<{
   const previousBaseDir = process.env["SANDBOX_BASE_DIR"];
   const sandboxDir = await fs.mkdtemp(path.join(os.tmpdir(), "scripted-chat-"));
   process.env["SANDBOX_BASE_DIR"] = sandboxDir;
+  // What a run costs is saved too. Without a path, that goes to the real chats on this computer.
+  const needsDatabase = !process.env["CHAT_DB_PATH"];
+  if (needsDatabase) {
+    closeChatDatabase();
+    process.env["CHAT_DB_PATH"] = ":memory:";
+  }
   return {
     sandboxDir,
     dispose: async () => {
+      if (needsDatabase) {
+        closeChatDatabase();
+        delete process.env["CHAT_DB_PATH"];
+      }
       setSkillRepository(null);
       db.close();
       await fs.rm(sandboxDir, { recursive: true, force: true });
@@ -193,7 +212,7 @@ export async function runScriptedChat(
     /** Streams the answer, as the app's chat does. Messages sent meanwhile need it. */
     stream?: boolean;
     /** Fills the chat's sandbox workspace before the turn. */
-    files?: Record<string, string>;
+    files?: Record<string, string | Buffer>;
   }
 ): Promise<ScriptedChat> {
   const conversationId = params.payload?.conversationId ?? "conv-scripted";
@@ -213,7 +232,8 @@ export async function runScriptedChat(
         toolResults: toolResultsIn(body),
       };
       requests.push(request);
-      return scriptedClaudeResponse(request.turn, await params.reply(request), {
+      const reply = await untilAborted(params.reply(request), init?.signal);
+      return scriptedClaudeResponse(request.turn, reply, {
         stream: Boolean(body["stream"]),
       });
     }

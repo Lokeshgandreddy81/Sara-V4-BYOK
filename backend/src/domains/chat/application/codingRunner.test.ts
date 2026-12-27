@@ -157,6 +157,8 @@ test("runCodingTestCases gives learner code no path to the host realm", async ()
     `assertEqual.constructor("return process")()`,
     `globalThis.constructor.constructor("return process")()`,
     `(() => {}).constructor("return process")()`,
+    `eval("process")`,
+    `new Function("return process")()`,
     `(() => { Error.prepareStackTrace = (_e, frames) => frames.map((f) => f.getThis()); return new Error().stack; })()`,
   ];
   for (const attempt of attempts) {
@@ -204,4 +206,15 @@ test("runCodingTestCases survives endless promise jobs and hostile thrown values
   });
   assert.equal(hostileThrow.status, "failed");
   assert.equal(hostileThrow.caseResults?.[0]?.passed, false);
+});
+
+test("a mistake is reported with its line, also one that only shows when the code runs", async () => {
+  const result = await runCodingTestCases({
+    language: "javascript",
+    code: "console.warn('careful');\nfunction total(list) {\n  return list.reduce((sum, n) => sum + n);\n}\ntotal(null);",
+    testCases: [{ id: "t1", name: "runs", assertionCode: "true" }],
+  });
+  assert.equal(result.status, "failed");
+  assert.equal(result.diagnostics?.[0]?.line, 3);
+  assert.match(result.stderr, /^careful\n/);
 });

@@ -169,12 +169,11 @@ test("SubagentTypeRegistry normalizes skill agents, protects built-ins, enforces
   assert.equal(specialist.isSkillAgent, true);
   assert.equal(specialist.skillName, "web-research-analyst");
   assert.equal(specialist.enableWriteTools, false);
-  assert.deepEqual(specialist.builtinToolNames, []);
-  assert.deepEqual(specialist.builtinToolNames, []);
+  assert.deepEqual(specialist.builtinToolNames, registry.get("research")?.builtinToolNames);
 
   const alpha = registry.get("alpha-searcher");
   assert.ok(alpha);
-  assert.deepEqual(alpha.builtinToolNames, []);
+  assert.deepEqual(alpha.builtinToolNames, specialist.builtinToolNames);
 
   // Sorted by name, and only the types that the filter lets through
   assert.equal(
@@ -218,7 +217,7 @@ test("coordinator registers skillAgents, updates dynamic invoke_subagent definit
 
   let observedToolNames: string[] = [];
   let deniedWriteError = false;
-  let readWasDenied = false;
+  let readContent = "";
   let observedMaxIterations = 0;
 
   const coordinator = createSubagentToolCoordinator({
@@ -245,7 +244,7 @@ test("coordinator registers skillAgents, updates dynamic invoke_subagent definit
       observedMaxIterations = maxIterations ?? 0;
       observedToolNames = (tools as Array<{ name: string }>).map((t) => t.name);
       const readRes = await executeCustomTool?.("read_file", { path: "notes.txt" });
-      readWasDenied = Boolean(readRes?.isError);
+      readContent = readRes?.content ?? "";
       const writeRes = await executeCustomTool?.("Write", { path: "x.txt", content: "blocked" });
       deniedWriteError = Boolean(writeRes?.isError);
       return { finalText: "Skill agent audit done." };
@@ -287,12 +286,16 @@ test("coordinator registers skillAgents, updates dynamic invoke_subagent definit
 
     assert.equal(observedMaxIterations, 8);
     assert.deepEqual(observedToolNames, [
+      "list_files",
+      "read_file",
+      "search_files",
+      "send_message",
       "read_scratch",
       "list_scratch",
       "publish_artifact",
       "read_artifact",
     ]);
-    assert.equal(readWasDenied, true);
+    assert.match(readContent, /hello skill/);
     assert.equal(deniedWriteError, true);
   } finally {
     await coordinator.dispose();
@@ -334,6 +337,7 @@ test("removed general tools are blocked across child and swarm workers", async (
     assert.equal(invoke.isError, undefined);
     await coordinator.waitForPendingWakeup();
     assert.deepEqual(observations[0]?.names, [
+      "send_message",
       "read_scratch",
       "list_scratch",
       "publish_artifact",
@@ -500,6 +504,7 @@ test("send_message supports mid-turn steering without losing boundary notes and 
     const switchedTurn = observedTurns[1]!;
     assert.equal(switchedTurn.model, "claude-haiku-5-5");
     assert.deepEqual(switchedTurn.toolNames, [
+      "send_message",
       "read_scratch",
       "list_scratch",
       "publish_artifact",
@@ -733,6 +738,39 @@ test("a follow-up that comes too late fails once, and is not started again and a
   }
 });
 
+test("an agent that thinks deeply gets twice the time, and more of it to write", async (context) => {
+  context.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "sara-subagent-effort-"));
+  const secondsToWork: Record<string, number> = {};
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-opus-5.5",
+    providerId: "anthropic",
+    conversationId: "conv-effort",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: base,
+    baseSubagentTools: [],
+    effort: "Medium",
+    timeoutMs: 300_000,
+    executeSandboxTool: async () => ({ content: "ok" }),
+    runToolLoop: async ({ effort, stopWorkAt }) => {
+      secondsToWork[effort!] = stopWorkAt! / 1_000;
+      return { finalText: "Done." };
+    },
+  });
+  try {
+    for (const effort of [{}, { Effort: "Max" }]) {
+      const task = { TypeName: "self", Role: "Thinker", Prompt: "Think about it.", ...effort };
+      await coordinator.executeTool("invoke_subagent", task);
+      await coordinator.waitForPendingWakeup();
+    }
+    assert.deepEqual(secondsToWork, { Medium: 300 - 45, Max: 600 - 180 });
+  } finally {
+    await coordinator.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  }
+});
+
 test("subagentSwarmTool retries transient worker errors and clears error on recovery", async () => {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "sara-swarm-retry-"));
   const parentWorkspaceDir = path.join(base, "workspace");
@@ -816,6 +854,7 @@ test("subagent tool calls check permission once with subagentId and skipLoopPerm
     },
     resolvePermissionDecision: () => "resolved",
     getSessionRules: () => [],
+    hasAllowedSites: () => false,
     confirmServerAction: async () => false,
     requestServerForm: async () => ({ action: "decline" as const }),
     dispose: () => {},

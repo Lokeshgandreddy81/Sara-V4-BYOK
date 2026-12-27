@@ -24,7 +24,12 @@ test("a chat that reads ten files still has all ten, whole, when it answers", as
   });
   assert.deepEqual(
     requests.at(-1)!.toolResults,
-    FILES.map((file) => file.content)
+    FILES.map(({ content }) =>
+      content
+        .split("\n")
+        .map((line, index) => `${index + 1}\t${line}`)
+        .join("\n")
+    )
   );
 });
 

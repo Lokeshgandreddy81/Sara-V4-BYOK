@@ -5,6 +5,8 @@ import type {
   ChatPermissionActionKind,
   ChatPermissionRequest,
 } from "@charan-interiors/contracts";
+import { sitesOf } from "../../../platform/sandbox/networkAccess.js";
+import { patchedPaths } from "../../../platform/sandbox/patchFormat.js";
 import { safeSecretEquals } from "./activeRunSteering.js";
 import { isCodingProcessRunnerEnabled } from "./codingChallengesTools.js";
 import { validateElicitationValues } from "./elicitationForm.js";
@@ -157,6 +159,8 @@ export interface RunPermissionCoordinator {
   >;
   resolvePermissionDecision: (params: CoordinatorResolveParams) => ResolvePermissionStatus;
   getSessionRules: () => readonly PermissionRule[];
+  /** Whether the user has allowed a command of this run to reach each of these sites. */
+  hasAllowedSites: (sites: readonly string[]) => boolean;
   dispose: () => void;
 }
 
@@ -227,6 +231,8 @@ const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new
   ["memory_delete", "orchestration_control"],
   ["publish_artifact", "orchestration_control"],
   ["suggest_connector", "orchestration_control"],
+  // Can do nothing but call other tools, each of which asks as it always does
+  ["run_script", "orchestration_control"],
   // Study tools: they change nothing but the learner's own lesson, cards and exercises in Sara
   ["probe", "orchestration_control"],
   ["recall", "orchestration_control"],
@@ -253,11 +259,13 @@ const CANONICAL_TOOL_REGISTRY: ReadonlyMap<string, RegisteredToolCategory> = new
   // Workspace write tools
   ["write", "workspace_write"],
   ["edit", "workspace_write"],
+  ["applypatch", "workspace_write"],
   ["multiedit", "workspace_write"],
   ["write_scratch", "workspace_write"],
   ["senduserfile", "workspace_write"],
   // Sandbox execution tools
   ["bash", "sandbox_exec"],
+  ["bashsession", "sandbox_exec"],
   // External network / browser / media tools
   ["browser_navigate", "external_call"],
   ["browser_click", "external_call"],
@@ -647,6 +655,39 @@ export function classifyToolAction(
   const lower = toolName.trim().toLowerCase();
   const registeredCategory = lookupRegisteredToolCategory(lower);
 
+  if (lower === "bashsession") {
+    const id = firstString(input, ["id"]) ?? "command";
+    const typed = firstString(input, ["input"]);
+    // Whoever types into a command can make it do anything. Looking at one that was approved, or
+    // stopping it, needs no second approval.
+    return typed
+      ? {
+          action: "sandbox_exec",
+          resource: `${id}: ${typed}`,
+          actionKind: "sandbox_exec",
+          sandboxScope: "workspace",
+          summary: `Type into ${normalizeSingleLine(id, 40)}: ${normalizeSingleLine(typed, 160)}`,
+        }
+      : {
+          action: "read_only",
+          resource: id,
+          actionKind: "sandbox_exec",
+          sandboxScope: "read_only",
+          summary: `Follow ${normalizeSingleLine(id, 40)}.`,
+        };
+  }
+
+  if (lower === "applypatch") {
+    const files = patchedPaths(firstString(input, ["patch", "input"]) ?? "").join(", ");
+    return {
+      action: "workspace_write",
+      resource: files || toolName,
+      actionKind: "workspace_write",
+      sandboxScope: "workspace",
+      summary: `Change workspace files: ${normalizeSingleLine(files || "none named", 200)}`,
+    };
+  }
+
   if (registeredCategory === "read_only") {
     const resource = classifyReadOnlyResource(toolName, input);
     const actionKind: ChatPermissionActionKind =
@@ -764,7 +805,10 @@ export function classifyToolAction(
   }
 
   if (registeredCategory === "sandbox_exec") {
-    const resource = firstString(input, ["command", "cmd"]) ?? "bash";
+    const command = firstString(input, ["command", "cmd"]) ?? "bash";
+    // The same command can do something else in another folder.
+    const folder = firstString(input, ["workdir"]);
+    const resource = folder ? `${command} (in ${folder})` : command;
     return {
       action: "sandbox_exec",
       resource,
@@ -860,7 +904,7 @@ function titleForAction(classified: ClassifiedToolAction, toolName: string): str
       if (toolName === "apply_subagent_patch") return "Apply previewed patch";
       return toolName === "SendUserFile" ? "Send workspace file" : "Write workspace file";
     case "sandbox_exec":
-      return "Run sandbox command";
+      return toolName === "BashSession" ? "Type into a running command" : "Run sandbox command";
     case "project_mutation":
       return "Update project";
     case "chapter_mutation":
@@ -932,11 +976,34 @@ function buildServerRequest(
     ],
     sandboxScope: "external",
     oneTime: true,
+    needsUser: true,
+  };
+}
+
+/** The action of a command that reaches a site. No mode allows it by itself, not even Auto. */
+const REACH_SITE = "sandbox_network";
+
+/** The question about a command that wants to reach sites. They come first, so none is cut off. */
+function withSites(
+  request: ChatPermissionRequest,
+  command: string,
+  sites: readonly string[],
+  isNewSite: boolean
+): ChatPermissionRequest {
+  return {
+    ...request,
+    title: "Let a command use the internet",
+    target: normalizeSingleLine(sites.join(", "), 120),
+    summary: normalizeSingleLine(`Reach ${sites.join(", ")} with: ${command}`, 240),
+    sandboxScope: "external",
+    ...(isNewSite ? { needsUser: true } : {}),
   };
 }
 
 interface PendingPermissionEntry {
   request: ChatPermissionRequest;
+  /** The sites that the user allows along with the action. */
+  sites?: readonly string[] | undefined;
   form?: readonly ChatElicitationField[] | undefined;
   action: string;
   resource: string;
@@ -1032,6 +1099,7 @@ export function createRunPermissionCoordinator(
       : DEFAULT_APPROVAL_TIMEOUT_MS;
 
   const sessionApprovals: PermissionRule[] = [];
+  const allowedSites = new Set<string>();
   const pending = new Map<string, PendingPermissionEntry>();
   let disposed = false;
 
@@ -1072,7 +1140,16 @@ export function createRunPermissionCoordinator(
           effect: "allow",
           exact: true,
         });
+        for (const site of entry.sites ?? []) {
+          sessionApprovals.push({
+            action: REACH_SITE,
+            resource: site,
+            effect: "allow",
+            exact: true,
+          });
+        }
       }
+      for (const site of entry.sites ?? []) allowedSites.add(site);
       entry.settle({ decision: "allow" });
     } else {
       entry.settle({
@@ -1110,6 +1187,7 @@ export function createRunPermissionCoordinator(
       signal?: AbortSignal | undefined;
       onApprovalStateChange?: ((state: "waiting_approval" | "running") => void) | undefined;
       form?: readonly ChatElicitationField[] | undefined;
+      sites?: readonly string[] | undefined;
     },
     ask: ((req: ChatPermissionRequest) => void) | undefined = params.onAskPermission
   ): Promise<ToolPermissionDecision> => {
@@ -1155,6 +1233,7 @@ export function createRunPermissionCoordinator(
       pending.set(request.id, {
         request,
         ...(options?.form ? { form: options.form } : {}),
+        sites: options?.sites,
         action: action,
         resource: resource,
         target: request.target,
@@ -1237,6 +1316,17 @@ export function createRunPermissionCoordinator(
       const classified = classifyToolAction(toolName, input);
       const matched = evaluatePolicy(currentPolicy(), classified.action, classified.resource);
 
+      let sites: string[] = [];
+      if (toolName.trim().toLowerCase() === "bash") {
+        try {
+          sites = sitesOf(input);
+        } catch (error) {
+          return { decision: "deny", reason: (error as Error).message };
+        }
+      }
+      const siteRules = evaluatePolicyAll(currentPolicy(), REACH_SITE, sites);
+      const isNewSite = siteRules !== "allow";
+
       if (options?.alwaysAsk && matched.effect !== "deny") {
         const remembered = evaluatePolicyRule(
           createPolicyFromRules(sessionApprovals),
@@ -1244,7 +1334,7 @@ export function createRunPermissionCoordinator(
           classified.resource
         );
         if (remembered?.effect === "allow") return { decision: "allow" };
-      } else if (matched.effect === "allow") {
+      } else if (matched.effect === "allow" && !isNewSite) {
         return { decision: "allow" };
       } else if (
         matched.effect === "ask" &&
@@ -1261,7 +1351,15 @@ export function createRunPermissionCoordinator(
         };
       }
 
-      if (!params.onAskPermission) {
+      if (siteRules === "deny") {
+        return {
+          decision: "deny",
+          reason: `Commands may not reach ${normalizeSingleLine(sites.join(", "), 120)}.`,
+        };
+      }
+
+      const ask = params.onAskPermission ?? (isNewSite ? params.onAskServer : undefined);
+      if (!ask) {
         return {
           decision: "deny",
           reason: `Permission required for ${classified.action} (${normalizeSingleLine(classified.resource, 120)}), but no interactive approval handler is available.`,
@@ -1273,7 +1371,13 @@ export function createRunPermissionCoordinator(
         subagentName: options?.subagentName,
       });
 
-      return waitForUser(request, classified.action, classified.resource, options);
+      return waitForUser(
+        sites.length > 0 ? withSites(request, classified.resource, sites, isNewSite) : request,
+        classified.action,
+        classified.resource,
+        { ...options, sites },
+        ask
+      );
     },
 
     async confirmServerAction(confirmation): Promise<boolean> {
@@ -1324,6 +1428,13 @@ export function createRunPermissionCoordinator(
         resolveParams.formValues
       );
     },
+
+    hasAllowedSites: (sites) =>
+      sites.every(
+        (site) =>
+          allowedSites.has(site) ||
+          evaluatePolicy(currentPolicy(), REACH_SITE, site).effect === "allow"
+      ),
 
     getSessionRules(): readonly PermissionRule[] {
       return [...sessionApprovals];

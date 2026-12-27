@@ -44,15 +44,21 @@ import { formatSubagentDuration } from "./subagentDuration";
 import { CHILD_RETRY_PROMPT, isLiveSubagentStatus } from "../state/workspaceNavigation";
 import { useSwarmHistory } from "./useSwarmHistory";
 
+/** The space above a question that was scrolled into view. */
+const QUESTION_MARGIN_PX = 16;
+
 interface AgentInspectorDrawerProps {
   swarm: ChatSwarmState;
   agent: ChatSubagentNode;
   onClose: () => void;
   onSelectAgent?: (agentId: string) => void;
   onMessageAgent?: (agent: ChatSubagentNode, prompt: string) => void;
+  /** The whole report, where the agent itself only carries the beginning. */
+  report?: string | undefined;
   childFollowUps?: ReadonlyArray<{ id: string; role: "user" | "assistant"; content: string }>;
   toolEvents?: readonly ChatAgentToolEvent[];
-  isSendingFollowUp?: boolean;
+  /** The user's message that the agent has not answered yet. */
+  pendingFollowUp?: string | null;
   followUpError?: string | null;
   onCancelAgent?: (swarmId: string, agentId: string) => Promise<boolean>;
   onResizeStart?: (event: React.PointerEvent<HTMLDivElement>) => void;
@@ -163,6 +169,7 @@ function statusLabel(agent: ChatSubagentNode) {
   if (agent.status === "idle") return "Ready for follow-up";
   if (agent.status === "cancelled") return "Stopped";
   if (agent.status === "timed_out") return "Timed out";
+  if (agent.status === "aborted") return "Interrupted";
   if (agent.status === "failed") return "Failed";
   if (agent.status === "completed") return "Complete";
   if (agent.status === "unknown") return "Status unavailable";
@@ -192,9 +199,10 @@ export function AgentInspectorDrawer({
   onClose,
   onSelectAgent,
   onMessageAgent,
+  report,
   childFollowUps = [],
   toolEvents,
-  isSendingFollowUp = false,
+  pendingFollowUp = null,
   followUpError = null,
   onCancelAgent,
   onResizeStart,
@@ -232,6 +240,7 @@ export function AgentInspectorDrawer({
   const [childPrompt, setChildPrompt] = useState("");
   const [now, setNow] = useState(() => Date.now());
   const result = agent.specialistResult;
+  const answer = report ?? agent.summary;
   const hasStructuredResult = result && result.parseStatus !== "prose_fallback";
   const displayedToolEvents = mergeAgentToolEvents(swarm.toolEvents, agent.id, toolEvents);
   const scope = JSON.stringify([swarm.swarmId, agent.id]);
@@ -423,6 +432,22 @@ export function AgentInspectorDrawer({
     return () => window.clearInterval(timer);
   }, [agent.id, agent.startedAt, agent.status]);
 
+  const isSendingFollowUp = pendingFollowUp !== null;
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const newestQuestionRef = useRef<HTMLDivElement>(null);
+  const wasSendingRef = useRef(false);
+  // A report can be long, so what the user just asked, and then its answer, come into view.
+  useEffect(() => {
+    const area = scrollAreaRef.current;
+    const question = newestQuestionRef.current;
+    if (area && question && (isSendingFollowUp || wasSendingRef.current)) {
+      // scrollIntoView would also move the page around the panel.
+      const distance = question.getBoundingClientRect().top - area.getBoundingClientRect().top;
+      area.scrollTop += distance - QUESTION_MARGIN_PX;
+    }
+    wasSendingRef.current = isSendingFollowUp;
+  }, [isSendingFollowUp, childFollowUps.length]);
+
   const canCancel = isLiveSubagentStatus(agent.status);
   const hasChildPrompt = childPrompt.trim().length > 0;
   const submitChildMessage = () => {
@@ -503,6 +528,12 @@ export function AgentInspectorDrawer({
   );
   const lineageSection = (
     <>
+      {agent.parentAgentId ? (
+        <section aria-label="Started by">
+          <h3 className="font-medium text-neutral-950">Started by</h3>
+          <p className="mt-1">{resolveAgentDisplayName(agent.parentAgentId)}</p>
+        </section>
+      ) : null}
       {agent.handoffFrom?.length ? (
         <section aria-label="Handoff lineage">
           <h3 className="font-medium text-neutral-950">Handoff lineage</h3>
@@ -581,13 +612,13 @@ export function AgentInspectorDrawer({
           <p className="text-sm text-neutral-500">
             The agent&apos;s answer could not be formatted.
           </p>
-        ) : agent.summary ? (
+        ) : answer ? (
           <div
             data-testid={agent.status === "running" ? "agent-live-stream" : undefined}
             className="assistant-markdown min-w-0"
           >
             <AssistantResponse
-              content={agent.summary}
+              content={answer}
               isStreaming={agent.status === "running"}
               showSpeechPlayback={false}
             />
@@ -873,9 +904,12 @@ export function AgentInspectorDrawer({
       )}
     </>
   );
+  const newestQuestion = pendingFollowUp
+    ? null
+    : [...followUps.items].reverse().find((item) => item.role === "user");
   const followUpsSection = (
     <>
-      {childFollowUps.length > 0 && (
+      {(childFollowUps.length > 0 || pendingFollowUp) && (
         <section
           aria-label="Child session follow-ups"
           className="space-y-2.5 pt-2 border-t border-neutral-100"
@@ -883,6 +917,7 @@ export function AgentInspectorDrawer({
           {followUps.items.map((item) => (
             <div
               key={item.id}
+              ref={item === newestQuestion ? newestQuestionRef : undefined}
               className={
                 item.role === "user"
                   ? "flex justify-end"
@@ -905,6 +940,19 @@ export function AgentInspectorDrawer({
             </div>
           ))}
           {followUps.controls}
+          {pendingFollowUp && (
+            <>
+              <div ref={newestQuestionRef} className="flex justify-end">
+                <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-neutral-900">
+                  {pendingFollowUp}
+                </div>
+              </div>
+              <p className="flex items-center gap-2 text-[13px] text-neutral-600" role="status">
+                <SubagentProgressIndicator />
+                {agent.name} is working on a reply…
+              </p>
+            </>
+          )}
         </section>
       )}
     </>
@@ -1104,7 +1152,10 @@ export function AgentInspectorDrawer({
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-8">
+      <div
+        ref={scrollAreaRef}
+        className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-8"
+      >
         {isFocus ? (
           <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_300px]">
             <div data-testid="agent-focus-main" className="min-w-0 space-y-4">
@@ -1209,14 +1260,6 @@ export function AgentInspectorDrawer({
                         {agent.name}
                       </span>
                     </span>
-                    {isSendingFollowUp ? (
-                      <span
-                        role="status"
-                        className="shrink-0 text-[11px] font-[440] text-[var(--text-weak,#5c5c5c)]"
-                      >
-                        Sending…
-                      </span>
-                    ) : null}
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
                     {isFailed(agent) && onMessageAgent ? (

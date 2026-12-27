@@ -6,11 +6,15 @@ import path from "node:path";
 import {
   createAgentScratchTools,
   createWorkspaceFileTools,
+  hasReadableFile,
   SwarmToolCoalescer,
   isWorkspaceToolsFeatureEnabled,
   workspaceToolActivityLabel,
   type SwarmToolDefinition,
 } from "./swarmWorkspaceTools.js";
+import { verifyRepositoryCitations } from "./subagentPrimitives.js";
+import { spillOversizedToolOutput } from "./toolOutputSpill.js";
+import { withFakeVercelSandboxes } from "../../../testSupport/fakeVercelSandbox.js";
 
 let fixtureIndex = 0;
 
@@ -175,7 +179,7 @@ test("read_file returns bounded numbered lines and rejects large or binary files
   try {
     await fs.writeFile(
       path.join(workspace.paths.workspaceDir, "large.txt"),
-      Buffer.alloc(2 * 1024 * 1024 + 1, 65)
+      Buffer.alloc(5 * 1024 * 1024 + 1, 65)
     );
     await fs.writeFile(
       path.join(workspace.paths.workspaceDir, "image.bin"),
@@ -404,5 +408,104 @@ test("agent scratch tools isolate per-agent writes, enforce bounds, and scope ha
     await fs.rm(base, { recursive: true, force: true });
     if (previousBaseDir === undefined) delete process.env["SANDBOX_BASE_DIR"];
     else process.env["SANDBOX_BASE_DIR"] = previousBaseDir;
+  }
+});
+
+test("specialists search by pattern, read on, and open a saved result by its name", async () => {
+  const workspace = await fixture();
+  const run = (name: string, input: Record<string, unknown>) =>
+    tool(workspace.tools, name).execute(input, { ...context(), maxOutputChars: 24_000 });
+  const write = async (file: string, text: string) => {
+    const target = path.join(workspace.paths.workspaceDir, file);
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    await fs.writeFile(target, text);
+  };
+  try {
+    await write("a/b/c/d/deep.ts", "const total = sum(items[0]);\n");
+    await write("a/b/c/d/deep.md", "total\n");
+    await write(".sara-tool-outputs/tool_x.txt", "needle\n");
+    await write("long.txt", Array.from({ length: 900 }, (_, i) => `row ${i + 1}`).join("\n"));
+
+    const pattern = await run("search_files", { query: "t\\w+l = ", include: "*.ts" });
+    assert.equal(pattern.excerpt, "a/b/c/d/deep.ts:1: const total = sum(items[0]);");
+    const plain = await run("search_files", { query: "items[0]" });
+    assert.equal(plain.excerpt, "a/b/c/d/deep.ts:1: const total = sum(items[0]);");
+
+    const first = await run("read_file", { path: "long.txt" });
+    assert.match(
+      first.excerpt,
+      /L400: row 400\n\[900 lines in all\. Read on with startLine 401\.\]$/
+    );
+    assert.equal(first.truncated, true);
+    const last = await run("read_file", { path: "long.txt", startLine: 401, maxLines: 1_000 });
+    assert.match(last.excerpt, /L900: row 900$/);
+    assert.equal(last.truncated, false);
+
+    const saved = await run("read_file", { path: ".sara-tool-outputs/tool_x.txt" });
+    assert.equal(saved.excerpt, "L1: needle");
+    assert.equal((await run("search_files", { query: "needle" })).status, "empty");
+  } finally {
+    await workspace.cleanup();
+  }
+});
+
+test("at Vercel, specialists see the chat's files and long results are saved there", async (t) => {
+  const workspace = await fixture();
+  t.after(() => workspace.cleanup());
+  const { workspaceDir } = workspace.paths;
+  const vercel = await withFakeVercelSandboxes(t);
+  assert.equal(await hasReadableFile(workspaceDir), false);
+  assert.deepEqual(vercel.chats, [], "looking for files makes no sandbox");
+
+  const output = Array.from({ length: 3_000 }, (_, i) => `row ${i + 1}`).join("\n");
+  const spilled = await spillOversizedToolOutput({ toolName: "Bash", output, workspaceDir });
+  const chatId = path.basename(path.dirname(workspaceDir));
+  assert.deepEqual(vercel.chats, [`openedup-${chatId}`]);
+  const read = await tool(workspace.tools, "read_file").execute(
+    { path: spilled.relativePath, startLine: 2_999 },
+    context()
+  );
+  assert.equal(read.excerpt, "L2999: row 2999\nL3000: row 3000");
+
+  const files = path.join(vercel.root, `openedup-${chatId}`, "workspace");
+  await fs.writeFile(path.join(files, "app.ts"), "one\ntwo\n");
+  // An agent's copy is a folder of its own on this server, and has the same files at Vercel.
+  const copy = path.join(path.dirname(workspaceDir), "subagents", "sub-1", "workspace");
+  assert.equal(await hasReadableFile(copy), true);
+  const check = await verifyRepositoryCitations(copy, "See app.ts:2 and app.ts:3.");
+  assert.deepEqual([check.verified, check.unverified], [["app.ts:2"], ["app.ts:3"]]);
+});
+
+test("read_file gives the text of a PDF, and a picture only where one can be shown", async () => {
+  const workspace = await fixture();
+  try {
+    const objects = [
+      "<</Type/Catalog/Pages 2 0 R>>",
+      "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+      "<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+      "<</Length 40>>stream\nBT /F1 12 Tf 20 100 Td (Hello PDF) Tj ET\nendstream",
+      "<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+    ];
+    const body = objects.map((object, index) => `${index + 1} 0 obj${object}endobj`).join("\n");
+    const folder = workspace.paths.workspaceDir;
+    await fs.writeFile(
+      path.join(folder, "a.pdf"),
+      `%PDF-1.4\n${body}\ntrailer<</Root 1 0 R/Size 6>>\n%%EOF`
+    );
+    const picture = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 1]);
+    await fs.writeFile(path.join(folder, "a.png"), picture);
+    const read = tool(workspace.tools, "read_file");
+
+    const pdf = await read.execute({ path: "a.pdf" }, context());
+    assert.equal(pdf.excerpt, "L1: --- Page 1 of 1 ---\nL2: Hello PDF");
+    assert.equal((await read.execute({ path: "a.png" }, context())).errorCode, "binary_file");
+    const shown: unknown[] = [];
+    await read.execute(
+      { path: "a.png" },
+      { ...context(), showImage: (image) => shown.push(image) }
+    );
+    assert.deepEqual(shown, [{ mimeType: "image/png", base64Data: picture.toString("base64") }]);
+  } finally {
+    await workspace.cleanup();
   }
 });

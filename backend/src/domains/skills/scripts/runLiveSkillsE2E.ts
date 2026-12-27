@@ -5,8 +5,9 @@ import { SkillRepository } from "../repositories/skillRepository.js";
 import { seedBuiltinSkills } from "../application/seedBuiltinSkills.js";
 import { buildSkillsPrompt } from "../application/promptBuilder.js";
 import { SKILL_TOOL_DEFINITION } from "../application/skillToolHandler.js";
-import { SANDBOX_TOOLS, executeSandboxTool } from "../application/sandboxTools.js";
-import { initSandbox } from "../application/sandboxManager.js";
+import { SANDBOX_TOOLS } from "../../../platform/sandbox/toolDefinitions.js";
+import { executeSandboxTool } from "../application/sandboxTools.js";
+import { initSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { runAnthropicToolLoop } from "../application/anthropicToolLoop.js";
 
 async function main(): Promise<void> {

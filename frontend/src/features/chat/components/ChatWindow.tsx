@@ -85,6 +85,9 @@ import {
   latestSwarmSnapshot,
   reconcileSubagentSnapshotStatus,
 } from "../state/subagentStatusReconciliation";
+import { readAgentTranscript } from "../state/agentTranscript";
+import { listChatAgents } from "../state/chatAgents";
+import { chatToolSelectionRequestFields } from "../state/chatToolSelection";
 import {
   getUserBranchMetaMap,
   recordUserEditBranch,
@@ -448,68 +451,6 @@ function applySubagentFollowUpOutcome(
   };
 }
 
-function mergePersistedSubagentFollowUps(
-  agent: ChatSubagentNode,
-  persistedRun: PersistedSubagentRun | undefined,
-  currentMessages: readonly ChatMessage[]
-): Array<{ id: string; role: "user" | "assistant"; content: string }> {
-  const legacyItems: Array<{ id: string; role: "user" | "assistant"; content: string }> = [];
-  for (let i = 0; i < currentMessages.length; i += 1) {
-    const msg = currentMessages[i];
-    if (
-      msg?.role === "user" &&
-      (msg.quotes?.some((q) => q.sourceLabel === agent.name) ||
-        msg.content.startsWith(`@[${agent.name}]`))
-    ) {
-      legacyItems.push({ id: msg.id, role: "user", content: msg.content });
-      const next = currentMessages[i + 1];
-      if (next?.role === "assistant" && next.content.trim()) {
-        legacyItems.push({ id: next.id, role: "assistant", content: next.content });
-      }
-    }
-  }
-
-  if (!persistedRun?.messages.length) {
-    return legacyItems;
-  }
-
-  const normalizeContent = (role: "user" | "assistant", content: string): string => {
-    const trimmed = content.trim();
-    if (role === "user") {
-      const mentionPrefix = `@[${agent.name}]`;
-      if (trimmed.startsWith(mentionPrefix)) {
-        return trimmed.slice(mentionPrefix.length).trim();
-      }
-    }
-    return trimmed;
-  };
-
-  const merged: Array<{ id: string; role: "user" | "assistant"; content: string }> = [];
-  const seenIds = new Set<string>();
-  const seenRoleContent = new Set<string>();
-
-  for (let idx = 0; idx < persistedRun.messages.length; idx += 1) {
-    const msg = persistedRun.messages[idx];
-    if (!msg || !msg.content.trim()) continue;
-    const id = msg.id ?? `persisted-${persistedRun.id}-${idx}-${msg.createdAt}`;
-    if (seenIds.has(id)) continue;
-    seenIds.add(id);
-    seenRoleContent.add(`${msg.role}\u0000${normalizeContent(msg.role, msg.content)}`);
-    merged.push({ id, role: msg.role, content: msg.content });
-  }
-
-  for (const item of legacyItems) {
-    if (!item.content.trim() || seenIds.has(item.id)) continue;
-    const contentKey = `${item.role}\u0000${normalizeContent(item.role, item.content)}`;
-    if (seenRoleContent.has(contentKey)) continue;
-    seenIds.add(item.id);
-    seenRoleContent.add(contentKey);
-    merged.push(item);
-  }
-
-  return merged;
-}
-
 async function readSettledJsonArray<T>(
   result: PromiseSettledResult<Response>,
   extract: (payload: Record<string, unknown>) => unknown
@@ -748,7 +689,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [patchActionStates, setPatchActionStates] = useState<
     Record<string, PatchReviewActionState>
   >({});
-  const [sendingSubagentKey, setSendingSubagentKey] = useState<string | null>(null);
+  const [sendingFollowUp, setSendingFollowUp] = useState<{ key: string; message: string } | null>(
+    null
+  );
   const [branchingSubagentKey, setBranchingSubagentKey] = useState<string | null>(null);
   // Attempt history per `${conversationId}:${agentId}`, hydrated from the child detail endpoint.
   const [childAttemptsByKey, setChildAttemptsByKey] = useState<
@@ -1650,7 +1593,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   useEffect(() => {
     setEnabledSkills([]);
     setPersistedSubagentsByConversation({});
-    setSendingSubagentKey(null);
+    setSendingFollowUp(null);
     setSubagentFollowUpErrors({});
   }, [currentUserId]);
 
@@ -3334,7 +3277,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         snapshotUpdatedAt,
         Boolean(liveSwarm)
       );
-      return [{ swarm: effectiveSwarm, agent, persistedRun }];
+      const transcript = readAgentTranscript(agent, persistedRun, currentMessages);
+      return [{ swarm: effectiveSwarm, agent, persistedRun, transcript }];
     });
   }, [
     activeConversationId,
@@ -4278,7 +4222,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const handleMessageInspectedAgent = useCallback(
-    (agent: ChatSubagentNode, prompt: string) => {
+    (agent: ChatSubagentNode, prompt: string, swarmId = inspectedSwarm?.swarmId) => {
       const conversationId = activeConversationId;
       const userId = user?.uid;
       if (isTemporaryChat || !conversationId || isDraftConversationId(conversationId) || !userId) {
@@ -4287,8 +4231,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       }
 
       const followUpKey = `${conversationId}:${agent.id}`;
-      if (sendingSubagentKey === followUpKey) return;
-      setSendingSubagentKey(followUpKey);
+      if (sendingFollowUp?.key === followUpKey) return;
+      setSendingFollowUp({ key: followUpKey, message: prompt });
       setSubagentFollowUpErrors((prev) => {
         if (!(followUpKey in prev)) return prev;
         const next = { ...prev };
@@ -4314,8 +4258,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         subagentId: agent.id,
         message: prompt,
         mode: isLive ? "steer" : "continue",
-        ...(inspectedSwarm?.swarmId ? { runId: inspectedSwarm.swarmId } : {}),
+        ...(swarmId ? { runId: swarmId } : {}),
         model: selectedModel,
+        effort: selectedEffort,
+        toolSwitches: chatToolSelectionRequestFields(conversationId),
         ...(customModel ? { customModel } : {}),
         ...(customProvider ? { customProvider } : {}),
         extraHeaders: providerConfig.headers,
@@ -4336,7 +4282,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               const updatedRun = applySubagentFollowUpOutcome(
                 existing,
                 conversationId,
-                inspectedSwarm?.swarmId ?? null,
+                swarmId ?? null,
                 agent,
                 prompt,
                 res
@@ -4375,7 +4321,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         })
         .finally(() => {
           if (isMountedRef.current) {
-            setSendingSubagentKey((current) => (current === followUpKey ? null : current));
+            setSendingFollowUp((current) => (current?.key === followUpKey ? null : current));
           }
         });
     },
@@ -4387,9 +4333,38 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       inspectedSwarm?.swarmId,
       isTemporaryChat,
       persistedSubagentsByConversation,
+      selectedEffort,
       selectedModel,
-      sendingSubagentKey,
+      sendingFollowUp?.key,
       user?.uid,
+    ]
+  );
+  const chatAgents = useMemo(
+    () =>
+      listChatAgents(
+        currentMessages,
+        thinkingProgress?.mode === "swarm" ? thinkingProgress.swarm : null
+      ),
+    [currentMessages, thinkingProgress]
+  );
+  const composerAgents = useMemo(
+    () => chatAgents.map(({ agent: { id, name, objective } }) => ({ id, name, task: objective })),
+    [chatAgents]
+  );
+  const handleMessageAgentByName = useCallback(
+    (agentId: string, prompt: string) => {
+      const target = chatAgents.find(({ agent }) => agent.id === agentId);
+      if (!target || sendingFollowUp?.key === `${activeConversationId}:${agentId}`) return false;
+      handleInspectAgent(target.swarmId, agentId);
+      handleMessageInspectedAgent(target.agent, prompt, target.swarmId);
+      return true;
+    },
+    [
+      activeConversationId,
+      chatAgents,
+      handleInspectAgent,
+      handleMessageInspectedAgent,
+      sendingFollowUp?.key,
     ]
   );
   const handleRequestPatchRevision = useCallback(
@@ -5149,7 +5124,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (!streamPermission || !currentRunKey) return;
       // A bar answers the request it showed; if another agent's request replaced it, do nothing.
       if (permissionId && permissionId !== streamPermission.id) return;
-      if (decision === "approve_thread") {
+      // A yes to one site or one connector's question is none to every action of that kind.
+      if (decision === "approve_thread" && !streamPermission.needsUser) {
         grantThreadPermissionKind(streamPermission.actionKind);
       }
       resolveStreamPermission(streamPermission, decision, formValues);
@@ -5166,7 +5142,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   useEffect(() => {
     const req = currentRun?.permissionRequest;
     if (!req || localPermissionPrompt) return;
-    if (!shouldAutoApprovePermission(sandboxPolicy, threadApprovedKinds, req.actionKind)) {
+    if (!shouldAutoApprovePermission(sandboxPolicy, threadApprovedKinds, req)) {
       return;
     }
     resolveStreamPermission(req, "approve_thread");
@@ -5180,7 +5156,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   const requestLocalPermission = useCallback(
     (request: ChatPermissionRequest): Promise<boolean> => {
-      if (shouldAutoApprovePermission(sandboxPolicy, threadApprovedKinds, request.actionKind)) {
+      if (shouldAutoApprovePermission(sandboxPolicy, threadApprovedKinds, request)) {
         return Promise.resolve(true);
       }
       return new Promise<boolean>((resolve) => {
@@ -7188,6 +7164,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenCustomizeTab={handleOpenCustomizeTab}
                           projects={mentionProjects}
                           artifacts={mentionArtifacts}
+                          agents={composerAgents}
+                          onMessageAgent={handleMessageAgentByName}
                         />
                         {(() => {
                           const showContextMeter = Boolean(
@@ -7557,11 +7535,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               onRollbackPatch={handleRollbackPatch}
               onCommentPatch={handleCommentPatch}
               onRequestPatchRevision={handleRequestPatchRevision}
-              childFollowUps={mergePersistedSubagentFollowUps(
-                openAgentEntries[0]!.agent,
-                openAgentEntries[0]!.persistedRun,
-                currentMessages
-              )}
+              report={openAgentEntries[0]!.transcript.report}
+              childFollowUps={openAgentEntries[0]!.transcript.followUps}
               toolEvents={openAgentEntries[0]!.persistedRun?.toolEvents}
               attempts={
                 childAttemptsByKey[`${activeConversationId}:${openAgentEntries[0]!.agent.id}`]
@@ -7576,11 +7551,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   : 0
               }
               onReturnToOpenBranches={() => setInspectedSubagents([])}
-              isSendingFollowUp={Boolean(
+              pendingFollowUp={
                 !isTemporaryChat &&
-                activeConversationId &&
-                sendingSubagentKey === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
-              )}
+                sendingFollowUp?.key === `${activeConversationId}:${openAgentEntries[0]!.agent.id}`
+                  ? sendingFollowUp.message
+                  : null
+              }
               followUpError={
                 activeConversationId
                   ? (subagentFollowUpErrors[
@@ -7916,22 +7892,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onRollbackPatch={handleRollbackPatch}
                         onCommentPatch={handleCommentPatch}
                         onRequestPatchRevision={handleRequestPatchRevision}
-                        childFollowUps={mergePersistedSubagentFollowUps(
-                          entry.agent,
-                          entry.persistedRun,
-                          currentMessages
-                        )}
+                        report={entry.transcript.report}
+                        childFollowUps={entry.transcript.followUps}
                         toolEvents={entry.persistedRun?.toolEvents}
                         attempts={childAttemptsByKey[`${activeConversationId}:${entry.agent.id}`]}
                         onBranchAgent={handleBranchInspectedAgent}
                         isBranching={
                           branchingSubagentKey === `${activeConversationId}:${entry.agent.id}`
                         }
-                        isSendingFollowUp={Boolean(
+                        pendingFollowUp={
                           !isTemporaryChat &&
-                          activeConversationId &&
-                          sendingSubagentKey === `${activeConversationId}:${entry.agent.id}`
-                        )}
+                          sendingFollowUp?.key === `${activeConversationId}:${entry.agent.id}`
+                            ? sendingFollowUp.message
+                            : null
+                        }
                         followUpError={
                           activeConversationId
                             ? (subagentFollowUpErrors[

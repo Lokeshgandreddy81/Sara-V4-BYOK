@@ -120,7 +120,9 @@ function tracker(count: number) {
     };
     return Response.json({ jsonrpc: "2.0", id, result: results[method] });
   };
-  return { calls, mcpFetch, mcpServers: [{ name: "Tracker", url: "https://tracker.example/mcp" }] };
+  // Sara remembers what a server offers by its address.
+  const url = `https://tracker.example/${count}/mcp`;
+  return { calls, mcpFetch, mcpServers: [{ name: "Tracker", url }] };
 }
 
 const FIND = { name: "find_connector_tools", input: { query: "tracker create issue" } };

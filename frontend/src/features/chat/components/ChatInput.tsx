@@ -107,6 +107,8 @@ import {
   filterMentionItems,
   filterSlashCommands,
   replaceTriggerToken,
+  readAgentMessage,
+  type ComposerAgent,
   type ComposerMentionItem,
   type ComposerSlashCommand,
 } from "./composerAutocomplete";
@@ -233,6 +235,10 @@ interface ChatInputProps {
   onOpenCustomizeTab?: ((category: ComposerToolCategory) => void) | undefined;
   projects?: readonly ProjectItem[];
   artifacts?: readonly ArtifactItem[];
+  /** The agents of this chat, newest first. */
+  agents?: readonly ComposerAgent[];
+  /** Sends a message to one of them. Returns false when it can't take one right now. */
+  onMessageAgent?: (agentId: string, prompt: string) => boolean;
   quotes?: readonly ChatQuote[];
   onRemoveQuote?: (quoteId: string) => void;
   onUpdateQuoteNote?: (quoteId: string, note: string) => void;
@@ -331,6 +337,7 @@ const OPENROUTER_NEMOTRON_ULTRA_OPTIONS = EFFORT_OPTIONS.filter((option) =>
   ["Medium", "High"].includes(option.level)
 );
 const NO_EFFORT_OPTIONS: EffortOption[] = [];
+const NO_AGENTS: readonly ComposerAgent[] = [];
 
 const SWARM_MODE_OPTIONS: ReadonlyArray<{
   mode: SwarmMode;
@@ -440,6 +447,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenCustomizeTab,
   projects,
   artifacts,
+  agents = NO_AGENTS,
+  onMessageAgent,
   quotes = [],
   onRemoveQuote,
   onUpdateQuoteNote,
@@ -1489,8 +1498,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         enabledSkills,
         projects,
         artifacts,
+        ...(onMessageAgent ? { agents } : {}),
       }),
-    [visibleAttachments, enabledSkills, projects, artifacts]
+    [visibleAttachments, enabledSkills, projects, artifacts, agents, onMessageAgent]
   );
 
   const slashCommands = useMemo(() => {
@@ -1923,6 +1933,16 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const checkingAccountRef = useRef(false);
   const submitAfterAccountCheckRef = useRef<() => void>(() => undefined);
+  const emptyComposer = () => {
+    clearText();
+    setCursorPosition(0);
+    setDismissedTriggerKey(null);
+    setMenuActiveIndex(0);
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+    }
+  };
+
   const handleSubmit = (options: { accountChecked?: boolean } = {}) => {
     if (checkingAccountRef.current) return;
     const queueing = isThinking && Boolean(onQueueMessage);
@@ -1939,13 +1959,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (btwMatch) {
       if (!onOpenBtwSideQuestion) return;
       const sideQuestion = btwMatch[1]?.trim() || undefined;
-      clearText();
-      setCursorPosition(0);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      if (textareaRef.current) {
-        textareaRef.current.style.height = "auto";
-      }
+      emptyComposer();
       onOpenBtwSideQuestion(sideQuestion);
       return;
     }
@@ -1953,14 +1967,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (scheduleMatch) {
       if (!onOpenSchedulePrompt) return;
       const initialSchedulePrompt = scheduleMatch[1]?.trim() ?? "";
-      clearText();
-      setCursorPosition(0);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      if (textareaRef.current) {
-        textareaRef.current.style.height = "auto";
-      }
+      emptyComposer();
       onOpenSchedulePrompt(initialSchedulePrompt);
+      return;
+    }
+    // An agent gets text only. With files or quotes the message goes to Sara, who can pass it on.
+    const agentMessage =
+      onMessageAgent && attachments.length === 0 && quotes.length === 0 && !isReadingFiles
+        ? readAgentMessage(trimmed, agents)
+        : null;
+    if (agentMessage) {
+      if (onMessageAgent!(agentMessage.agent.id, agentMessage.prompt)) emptyComposer();
       return;
     }
     const directSlashActions: Record<string, (() => void) | undefined> = {
@@ -1993,13 +2010,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (Object.prototype.hasOwnProperty.call(directSlashActions, directActionKey)) {
       const directAction = directSlashActions[directActionKey];
       if (!directAction) return;
-      clearText();
-      setCursorPosition(0);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      if (textareaRef.current) {
-        textareaRef.current.style.height = "auto";
-      }
+      emptyComposer();
       directAction();
       return;
     }

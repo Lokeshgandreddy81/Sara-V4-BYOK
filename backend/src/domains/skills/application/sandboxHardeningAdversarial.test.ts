@@ -5,14 +5,13 @@ import path from "node:path";
 import os from "node:os";
 import {
   initSandbox,
-  executeBash,
-  executeWrite,
-  executeRead,
   cleanupSandbox,
   cleanupOldSandboxes,
-} from "./sandboxManager.js";
-import { UnsafeLocalSandboxExecutor } from "./sandboxExecutor.js";
+} from "../../../platform/sandbox/sandboxManager.js";
+import { UnsafeLocalSandboxExecutor } from "../../../platform/sandbox/sandboxExecutor.js";
 import type { SkillRecord } from "../repositories/skillRepository.js";
+import { executeBash } from "./sandboxTools.js";
+import { executeRead, executeWrite } from "../../../testSupport/fileTools.js";
 
 describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
   const testBaseDir = path.join(os.tmpdir(), `sandbox-adv-test-${Date.now()}`);
@@ -49,7 +48,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     updatedAt: Date.now(),
   };
 
-  test("UnsafeLocalSandboxExecutor strictly throws when SANDBOX_MODE !== 'unsafe-local'", () => {
+  test("UnsafeLocalSandboxExecutor strictly throws when SANDBOX_MODE !== 'unsafe-local'", async () => {
     const prevMode = process.env["SANDBOX_MODE"];
     try {
       process.env["SANDBOX_MODE"] = "normal";
@@ -62,7 +61,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     }
   });
 
-  test("UnsafeLocalSandboxExecutor rejects unset NODE_ENV even with SANDBOX_MODE=unsafe-local", () => {
+  test("UnsafeLocalSandboxExecutor rejects unset NODE_ENV even with SANDBOX_MODE=unsafe-local", async () => {
     const prevMode = process.env["SANDBOX_MODE"];
     const prevNodeEnv = process.env["NODE_ENV"];
     try {
@@ -140,7 +139,11 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     const sandbox = initSandbox(convId, [dummySkill]);
 
     // via Write tool
-    const writeRes = executeWrite("/mnt/skills/builtin/adv-skill/hacked.txt", "evil", sandbox);
+    const writeRes = await executeWrite(
+      "/mnt/skills/builtin/adv-skill/hacked.txt",
+      "evil",
+      sandbox
+    );
     assert.equal(writeRes.isError, true);
     assert.match(writeRes.content, /read-only/i);
 
@@ -183,12 +186,12 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     const attackerConvId = "conv-attacker";
 
     const victimSandbox = initSandbox(victimConvId, [dummySkill]);
-    executeWrite("secret_journal.txt", "confidential user journal entries", victimSandbox);
+    await executeWrite("secret_journal.txt", "confidential user journal entries", victimSandbox);
 
     const attackerSandbox = initSandbox(attackerConvId, [dummySkill]);
 
     // Attempt 1: Path traversal via Read tool
-    const readAttempt = executeRead(
+    const readAttempt = await executeRead(
       `../../${victimConvId}/workspace/secret_journal.txt`,
       attackerSandbox
     );
@@ -220,7 +223,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     }
 
     if (fs.existsSync(symlinkPath)) {
-      const readRes = executeRead("etc_link/passwd", sandbox);
+      const readRes = await executeRead("etc_link/passwd", sandbox);
       // Must either fail, be blocked, or be rejected by policy
       if (!readRes.isError) {
         assert.doesNotMatch(readRes.content, /root:.*:0:0:/);
@@ -230,7 +233,7 @@ describe("Phase 1: Sandbox Hardening & Adversarial Testing", () => {
     cleanupSandbox(convId);
   });
 
-  test("Cleanup: cleanupSandbox and cleanupOldSandboxes TTL janitor removes expired directories", () => {
+  test("Cleanup: cleanupSandbox and cleanupOldSandboxes TTL janitor removes expired directories", async () => {
     const convId1 = "conv-ttl-old";
     const convId2 = "conv-ttl-new";
 

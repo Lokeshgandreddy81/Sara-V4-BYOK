@@ -2212,6 +2212,31 @@ select:focus-visible,
   outline-offset: 2px;
   text-decoration: underline;
 }
+.generated-picture {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.5rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: zoom-in;
+}
+.generated-picture img {
+  display: block;
+  max-width: 100%;
+  max-height: 28rem;
+  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.08));
+  border-radius: 12px;
+}
+.generated-picture:focus-visible {
+  outline: 2px solid var(--theme-focus-ring, #7698fd);
+  outline-offset: 2px;
+}
+.generated-picture-note {
+  color: var(--text-muted, #808080);
+}
 .assistant-markdown :not(pre) > code,
 .exercise-text code:not(pre code) {
   padding: 1px 3.5px;

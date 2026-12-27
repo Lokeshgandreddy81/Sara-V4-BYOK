@@ -102,11 +102,6 @@
     },
     {
       "source": "backend/src/domains/chat/application/chat.service.ts",
-      "target": "backend/src/domains/skills/application/sandboxManager.ts",
-      "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
-    },
-    {
-      "source": "backend/src/domains/chat/application/chat.service.ts",
       "target": "backend/src/domains/skills/application/sandboxTools.ts",
       "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
     },
@@ -128,16 +123,6 @@
     {
       "source": "backend/src/domains/chat/application/intelligentUiFullTraceFixture.ts",
       "target": "backend/src/domains/conversations/repositories/conversationRepository.ts",
-      "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
-    },
-    {
-      "source": "backend/src/domains/chat/application/swarmWorkspaceTools.ts",
-      "target": "backend/src/domains/skills/application/sandboxManager.ts",
-      "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
-    },
-    {
-      "source": "backend/src/domains/chat/application/swarmWorkspaceTools.ts",
-      "target": "backend/src/domains/skills/application/sandboxExecutor.ts",
       "reason": "Pre-existing cross-domain dependency; replace with an owned application contract in the relevant migration slice."
     },
     {

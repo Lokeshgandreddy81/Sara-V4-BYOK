@@ -1,5 +1,7 @@
 import { fetchProvider } from "../../chat/providers/llm.service.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
+import { imagesMayBeSent } from "../../../platform/privacy/providerPiiBoundary.js";
+import { imageBlocks } from "../../../platform/sandbox/toolImage.js";
 import {
   SKILL_TOOL_DEFINITION,
   handleSkillToolCall,
@@ -38,6 +40,12 @@ const ACTIVITY_BY_TOOL: Record<string, string> = {
   schedule: "Scheduling a timer or cron",
   manage_schedules: "Managing active schedules",
 };
+
+interface SettledTool {
+  trace: ToolCallTrace;
+  result: { type: "tool_result"; tool_use_id: string; content: string; is_error?: boolean };
+  images: Array<Record<string, unknown>>;
+}
 
 export interface ToolCallTrace {
   toolName: string;
@@ -393,15 +401,8 @@ export async function runAnthropicToolLoop(
     });
 
     // Execute all requested tools
-    const toolResults: Array<{
-      type: "tool_result";
-      tool_use_id: string;
-      content: string;
-      is_error?: boolean;
-    }> = [];
-
     const settledTools = await Promise.all(
-      toolUseBlocks.map(async (block) => {
+      toolUseBlocks.map(async (block): Promise<SettledTool> => {
         const toolUseId = block.id || "toolu_unknown";
         const toolName = block.name || "";
         const toolInput = block.input || {};
@@ -419,6 +420,7 @@ export async function runAnthropicToolLoop(
               content: "Error: Tool execution was cancelled.",
               is_error: true,
             },
+            images: [],
           };
         }
 
@@ -483,19 +485,20 @@ export async function runAnthropicToolLoop(
             content: result.content,
             ...(result.isError ? { is_error: true } : {}),
           },
+          images: imagesMayBeSent() ? imageBlocks(toolName, result.images) : [],
         };
       })
     );
 
-    for (const entry of settledTools) {
-      toolTraces.push(entry.trace);
-      toolResults.push(entry.result);
-    }
+    toolTraces.push(...settledTools.map(({ trace }) => trace));
 
     // Append user turn containing tool results
     conversationHistory.push({
       role: "user",
-      content: toolResults,
+      content: [
+        ...settledTools.map(({ result }) => result),
+        ...settledTools.flatMap(({ images }) => images),
+      ],
     });
 
     // A posed question (quiz/explain/probe/problem...) hands the turn to the learner.

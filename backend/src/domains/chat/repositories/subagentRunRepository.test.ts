@@ -400,6 +400,41 @@ test("deleting an active conversation removes children and rejects late writes a
   assert.equal(db.prepare("SELECT 1 FROM subagent_runs").get(), undefined);
 });
 
+test("what an agent read belongs to its run, and a chat keeps it for the newest agents", async (t) => {
+  const db = openChatDatabase(":memory:");
+  t.after(() => db.close());
+  parent(db, "chat");
+  const repo = new SubagentRunRepository(db);
+  const save = async (runId: string, savedAt: number, user = "user-a") => {
+    const messages = [{ role: "user" as const, content: [{ type: "text", text: runId }] }];
+    await repo.saveThread(user, { conversationId: "chat", runId, keep: 2 }, { messages, savedAt });
+    return { messages, savedAt };
+  };
+  for (const id of ["a", "b", "c"]) {
+    await repo.upsertRun("user-a", {
+      id,
+      conversationId: "chat",
+      role: "Reader",
+      status: "completed",
+    });
+  }
+  await save("a", 1);
+  await save("b", 2);
+  const again = await save("a", 3);
+  assert.deepEqual(await repo.loadThread("user-a", "chat", "a"), again);
+  const newest = await save("c", 4);
+  assert.equal(await repo.loadThread("user-a", "chat", "b"), null);
+
+  await save("c", 5, "user-b");
+  await save("not-a-run", 6);
+  assert.deepEqual(await repo.loadThread("user-a", "chat", "c"), newest);
+  assert.equal(await repo.loadThread("user-b", "chat", "c"), null);
+  assert.equal(await repo.loadThread("user-a", "chat", "not-a-run"), null);
+
+  db.exec("DELETE FROM conversations");
+  assert.equal(db.prepare("SELECT 1 FROM subagent_threads").get(), undefined);
+});
+
 test("legacy orphans survive schema upgrade but remain invisible to child operations", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "subagent-orphan-"));
   const filename = join(dir, "chat.sqlite");
@@ -668,10 +703,32 @@ test("metadata merges across status updates, appendSteeringReceipt updates statu
     finishedAt: 3500,
   });
 
+  // A member of a team that was run again.
+  await repo.upsertRun("user-a", {
+    id: "rerun-1",
+    conversationId: "conv-meta",
+    parentRunId: "swarm-meta",
+    parentAgentId: "sub-root",
+    role: "Repo Reader",
+    status: "completed",
+    startedAt: 4000,
+    updatedAt: 4500,
+  });
+
+  // An agent that sub-root started is work of its own, not another attempt.
+  await repo.upsertRun("user-a", {
+    id: "sub-helper",
+    conversationId: "conv-meta",
+    parentRunId: "swarm-meta",
+    parentAgentId: "sub-root",
+    role: "Helper",
+    status: "completed",
+  });
+
   const attempts = await repo.listAttempts("user-a", "conv-meta", "sub-root");
   assert.deepEqual(
     attempts.map((a) => a.id),
-    ["sub-root", "followup-1"]
+    ["sub-root", "followup-1", "rerun-1"]
   );
   assert.equal(attempts[0]?.metadata.steeringReceipts?.length, 1);
   assert.equal(attempts[0]?.metadata.steeringReceipts?.[0]?.status, "applied");

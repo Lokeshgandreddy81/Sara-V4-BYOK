@@ -88,8 +88,8 @@ test("spills oversized output to .sara-tool-outputs with clean head/tail preview
     assert.ok(result.content.includes(row(firstMissing - 1)));
     assert.ok(!result.content.includes(row(firstMissing)));
     assert.ok(result.content.includes(result.relativePath!));
-    assert.match(result.content, /Read\/read_file/);
-    assert.match(result.content, /search_files/);
+    assert.match(result.content, /Read "\.sara-tool-outputs\/[^"]+" from line \d+/);
+    assert.match(result.content, /or search in it/);
     assert.match(result.content, /\d+ lines \/ \d+ bytes omitted/);
     assert.ok(result.content.length < DEFAULT_SPILL_MAX_CHARS + NOTE_CHARS);
     assert.ok(result.content.length > DEFAULT_SPILL_MAX_CHARS * 0.9, "the preview uses the room");

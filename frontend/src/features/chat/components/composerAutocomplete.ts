@@ -88,7 +88,8 @@ export interface BuildSlashCommandsOptions {
   hasDraftContent: boolean;
 }
 
-export type ComposerMentionCategory = "file" | "skill" | "project" | "artifact" | "action";
+export type ComposerMentionCategory =
+  "agent" | "file" | "skill" | "project" | "artifact" | "action";
 
 export type ComposerMentionAction = "attach_file" | "open_skills";
 
@@ -102,7 +103,15 @@ export interface ComposerMentionItem {
   action?: ComposerMentionAction;
 }
 
+/** An agent of this chat, which the user can write to by name. */
+export interface ComposerAgent {
+  id: string;
+  name: string;
+  task: string;
+}
+
 export interface BuildMentionItemsSources {
+  agents?: readonly ComposerAgent[];
   attachments?: readonly ChatAttachmentFile[];
   enabledSkills?: readonly SkillItem[];
   projects?: readonly ProjectItem[];
@@ -753,12 +762,35 @@ function formatProjectSubtitle(project: ProjectItem): string {
   return "Project";
 }
 
+const agentMention = (name: string) => `@[${name}]`;
+
+/** The agent a message is for: one that begins with the agent's name goes to that agent. */
+export function readAgentMessage(
+  text: string,
+  agents: readonly ComposerAgent[]
+): { agent: ComposerAgent; prompt: string } | null {
+  const message = text.trim();
+  const agent = agents.find(({ name }) => message.startsWith(agentMention(name)));
+  const prompt = agent && message.slice(agentMention(agent.name).length).trim();
+  return agent && prompt ? { agent, prompt } : null;
+}
+
 /**
- * Aggregates attached files, active skills, projects, saved artifacts, and
- * quick actions into `@` mention candidates.
+ * Aggregates the chat's agents, attached files, active skills, projects, saved
+ * artifacts, and quick actions into `@` mention candidates.
  */
 export function buildMentionItems(sources: BuildMentionItemsSources): ComposerMentionItem[] {
   const items: ComposerMentionItem[] = [];
+
+  for (const { id, name, task } of sources.agents ?? []) {
+    items.push({
+      id: `agent:${id}`,
+      category: "agent",
+      label: name,
+      subtitle: task,
+      insertText: `${agentMention(name)} `,
+    });
+  }
 
   for (const file of sources.attachments ?? []) {
     items.push({

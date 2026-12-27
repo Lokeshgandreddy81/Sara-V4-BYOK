@@ -1,8 +1,24 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import net from "node:net";
-import { PROVIDER_CATALOG } from "@charan-interiors/contracts";
-import { createWorkspaceFileTools } from "./swarmWorkspaceTools.js";
+import {
+  BASH_TOOL_DEFINITION,
+  EDIT_TOOL_DEFINITION,
+  WRITE_TOOL_DEFINITION,
+} from "../../../platform/sandbox/toolDefinitions.js";
+import type { ToolImage } from "../../../platform/sandbox/toolImage.js";
+import type { ToolLoopResult } from "./swarmToolTurnAdapter.js";
+import {
+  GENERATE_IMAGE_TOOL_DEFINITION,
+  GENERATE_IMAGE_TOOL_NAME,
+  executeGenerateImage,
+  type ImageCredential,
+} from "./imageGeneration.js";
+import {
+  MAX_FILE_OUTPUT_CHARS,
+  createWorkspaceFileTools,
+  type SwarmToolDefinition,
+} from "./swarmWorkspaceTools.js";
 import { createDocumentTools, type ChatDocument } from "./documentTools.js";
 import { READ_ONLY_DOCUMENT_TOOL_NAMES } from "./subagentToolPolicy.js";
 import {
@@ -15,8 +31,6 @@ import {
   type WebFetchFn,
   type WebSearchFn,
 } from "./webTools.js";
-import { fetchProvider } from "../providers/llm.service.js";
-import { isValidApiKey, normalizeBaseUrl } from "../../../platform/config/index.js";
 
 export type BuiltinSubagentTypeName =
   | "self"
@@ -251,66 +265,21 @@ export const BROWSER_UPLOAD_TOOL_DEFINITION = {
   },
 } as const;
 
-export const GENERATE_IMAGE_TOOL_DEFINITION = {
-  name: "generate_image",
-  description: "Generate a PNG image from a text brief and save it inside the sandbox workspace.",
-  input_schema: {
-    type: "object",
-    properties: {
-      prompt: { type: "string", description: "Detailed image generation brief." },
-      filename: {
-        type: "string",
-        description: "Relative .png filename inside workspace (default: generated-image.png).",
-      },
-      aspectRatio: {
-        type: "string",
-        enum: ["1:1", "16:9", "9:16", "4:3", "3:4"],
-      },
-    },
-    required: ["prompt"],
-  },
-} as const;
-
-export const IMPLEMENTER_WRITE_TOOL_DEFINITION = {
-  name: "Write",
-  description: "Write text content to a file inside the isolated sandbox workspace.",
-  input_schema: {
-    type: "object",
-    properties: {
-      path: { type: "string", description: "Path relative to the workspace." },
-      content: { type: "string", description: "Text content to write." },
-    },
-    required: ["path", "content"],
-  },
-} as const;
-
-export const IMPLEMENTER_EDIT_TOOL_DEFINITION = {
-  name: "Edit",
-  description:
-    "Perform an exact string replacement in an existing file inside the isolated sandbox workspace.",
-  input_schema: {
-    type: "object",
-    properties: {
-      path: { type: "string", description: "Path relative to the workspace." },
-      oldString: { type: "string", description: "Exact non-empty text to replace." },
-      newString: { type: "string", description: "Replacement text." },
-      replaceAll: {
-        type: "boolean",
-        description: "If true, replace all occurrences instead of requiring a unique match.",
-      },
-    },
-    required: ["path", "oldString", "newString"],
-  },
-} as const;
-
-export const IMPLEMENTER_BASH_TOOL_DEFINITION = {
+const { background: _background, ...BASH_PROPERTIES } =
+  BASH_TOOL_DEFINITION.input_schema.properties;
+/** The lead's tool, without commands that go on in the background. */
+const IMPLEMENTER_BASH_TOOL_DEFINITION = {
   name: "Bash",
   description:
-    "Execute a shell command inside the isolated sandbox workspace. Commands are capped at 60s timeout.",
+    "Run a shell command in the isolated sandbox workspace and wait for its end. It reaches no site on the internet but those that npm and pip get packages from, unless you name it in sites.",
   input_schema: {
     type: "object",
     properties: {
-      command: { type: "string", description: "The shell command line string to run." },
+      ...BASH_PROPERTIES,
+      timeoutSeconds: {
+        ...BASH_PROPERTIES.timeoutSeconds,
+        description: "Optional time after which the command is stopped (default 120).",
+      },
     },
     required: ["command"],
   },
@@ -329,8 +298,8 @@ export const BUILTIN_TOOL_DEFINITIONS_BY_NAME: Record<
   browser_snapshot: BROWSER_SNAPSHOT_TOOL_DEFINITION,
   browser_screenshot: BROWSER_SCREENSHOT_TOOL_DEFINITION,
   generate_image: GENERATE_IMAGE_TOOL_DEFINITION,
-  Write: IMPLEMENTER_WRITE_TOOL_DEFINITION,
-  Edit: IMPLEMENTER_EDIT_TOOL_DEFINITION,
+  Write: WRITE_TOOL_DEFINITION,
+  Edit: EDIT_TOOL_DEFINITION,
   Bash: IMPLEMENTER_BASH_TOOL_DEFINITION,
 };
 
@@ -401,12 +370,6 @@ export interface BrowserSubagentDriver {
   ) => Promise<{ path: string; bytes: number }>;
   close: () => Promise<void>;
 }
-
-export type ImageGeneratorFn = (params: {
-  prompt: string;
-  aspectRatio?: string;
-  signal: AbortSignal;
-}) => Promise<{ bytes: Uint8Array; mimeType: string }>;
 
 function isPrivateOrBlockedHost(hostname: string, allowLocalhost: boolean): boolean {
   const lower = hostname.toLowerCase().replace(/^\[|\]$/g, "");
@@ -488,7 +451,7 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
   // Dynamic import so Playwright remains an optional runtime dependency in backend builds
   const pwModule = (await import("playwright" as string).catch(() => null)) as {
     chromium?: {
-      launch: (opts: { headless: boolean }) => Promise<{
+      launch: (opts: { headless: boolean; chromiumSandbox: boolean }) => Promise<{
         newPage: () => Promise<{
           on: (event: string, listener: (arg: { dismiss: () => Promise<void> }) => void) => void;
           goto: (u: string, opts: { waitUntil: string; timeout: number }) => Promise<unknown>;
@@ -513,7 +476,11 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
     throw new Error("Playwright runtime is not installed in this backend environment.");
   }
 
-  const browser = await pwModule.chromium.launch({ headless: true });
+  const browser = await pwModule.chromium.launch({
+    headless: true,
+    // The pages are anybody's. Hosts that forbid Chromium its own sandbox have to say so.
+    chromiumSandbox: process.env["SUBAGENT_BROWSER_NO_SANDBOX"]?.trim().toLowerCase() !== "true",
+  });
   const page = await browser.newPage();
   // Auto-dismiss unexpected JS alert/confirm/prompt dialogs so websites cannot deadlock CDP.
   page.on("dialog", (dialog) => {
@@ -605,67 +572,6 @@ async function createPlaywrightBrowserDriver(): Promise<BrowserSubagentDriver> {
   };
 }
 
-/** The run's Google BYOK credential used for image generation; never a host-owned key. */
-export interface GoogleImageCredential {
-  apiKey: string;
-  baseUrl?: string | undefined;
-}
-
-type ImagenPredictResponse = {
-  predictions?: Array<{ bytesBase64Encoded?: unknown; mimeType?: unknown }>;
-};
-
-/**
- * Generates one image with Imagen through the caller's Google BYOK credential. Requests go
- * through `fetchProvider` so the validated endpoint keeps SSRF and DNS-pinning protection.
- */
-export async function generateImageWithGemini(params: {
-  prompt: string;
-  aspectRatio?: string;
-  signal: AbortSignal;
-  apiKey?: string | undefined;
-  baseUrl?: string | undefined;
-}): Promise<{ bytes: Uint8Array; mimeType: string }> {
-  const apiKey = params.apiKey?.trim();
-  if (!isValidApiKey(apiKey)) {
-    throw new Error(
-      "Image generation requires your Google Gemini API key. Connect it in Customize → Providers."
-    );
-  }
-  const baseUrl = normalizeBaseUrl(
-    params.baseUrl?.trim() || PROVIDER_CATALOG.google.defaultBaseUrl
-  );
-  const model = process.env["SUBAGENT_IMAGE_MODEL"]?.trim() || "imagen-3.0-generate-002";
-  const response = await fetchProvider(`${baseUrl}/models/${encodeURIComponent(model)}:predict`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-    body: JSON.stringify({
-      instances: [{ prompt: params.prompt }],
-      parameters: {
-        sampleCount: 1,
-        outputOptions: { mimeType: "image/png" },
-        ...(params.aspectRatio ? { aspectRatio: params.aspectRatio } : {}),
-      },
-    }),
-    signal: params.signal,
-  });
-  if (!response.ok) {
-    // Never reflect the upstream body: it can echo request details.
-    throw new Error(`Google image generation failed (${response.status}).`);
-  }
-  const payload = (await response.json()) as ImagenPredictResponse;
-  const prediction = payload.predictions?.[0];
-  const b64 =
-    typeof prediction?.bytesBase64Encoded === "string" ? prediction.bytesBase64Encoded : "";
-  if (!b64) {
-    throw new Error("Image generation returned no image bytes.");
-  }
-  return {
-    bytes: Buffer.from(b64, "base64"),
-    mimeType: typeof prediction?.mimeType === "string" ? prediction.mimeType : "image/png",
-  };
-}
-
 export type BrowserOriginApprover = (
   request: { origin: string; url: string },
   signal: AbortSignal
@@ -700,7 +606,7 @@ export interface BuiltinSubagentToolkit {
     toolName: string,
     input: Record<string, unknown>,
     signal: AbortSignal
-  ) => Promise<{ content: string; isError?: boolean } | null>;
+  ) => Promise<ToolLoopResult | null>;
   getBrowserHostFacts: () => BrowserHostFacts | null;
   dispose: () => Promise<void>;
 }
@@ -739,6 +645,27 @@ function resolveStagedUploadPath(uploadsDir: string, rawFilename: unknown): stri
   return fullPath;
 }
 
+/** Runs a tool for files, along with the pictures that it shows. */
+async function readWithPictures(
+  tool: Pick<SwarmToolDefinition, "execute">,
+  input: Record<string, unknown>,
+  signal: AbortSignal
+): Promise<ToolLoopResult> {
+  const images: ToolImage[] = [];
+  const result = await tool.execute(input, {
+    signal,
+    runId: "",
+    slotIndex: 0,
+    maxOutputChars: MAX_FILE_OUTPUT_CHARS,
+    showImage: (image) => images.push(image),
+  });
+  return {
+    content: JSON.stringify(result),
+    ...(images.length > 0 ? { images } : {}),
+    ...(result.status === "failed" || result.status === "aborted" ? { isError: true } : {}),
+  };
+}
+
 /**
  * Builds runtime tools and isolated executors authorized for a built-in subagent type.
  */
@@ -749,8 +676,7 @@ export function createBuiltinSubagentToolkit(params: {
   webSearchFn?: WebSearchFn | undefined;
   webFetchFn?: WebFetchFn | undefined;
   browserDriverFactory?: (() => Promise<BrowserSubagentDriver>) | undefined;
-  imageGeneratorFn?: ImageGeneratorFn | undefined;
-  googleImageCredential?: GoogleImageCredential | undefined;
+  imageCredential?: ImageCredential | undefined;
   documents?: readonly ChatDocument[] | undefined;
   /**
    * Asks the user before the browser opens or reads a new origin. Without it,
@@ -889,16 +815,7 @@ export function createBuiltinSubagentToolkit(params: {
       try {
         const wsTool = workspaceByName.get(toolName as "list_files" | "read_file" | "search_files");
         if (wsTool) {
-          const res = await wsTool.execute(input, {
-            signal,
-            runId: params.conversationId,
-            slotIndex: 0,
-            maxOutputChars: 6_000,
-          });
-          return {
-            content: JSON.stringify(res),
-            ...(res.status === "failed" || res.status === "aborted" ? { isError: true } : {}),
-          };
+          return await readWithPictures(wsTool, input, signal);
         }
 
         if (toolName === WEB_SEARCH_TOOL_NAME) {
@@ -1057,42 +974,17 @@ export function createBuiltinSubagentToolkit(params: {
           };
         }
 
-        if (toolName === "generate_image") {
-          const prompt =
-            typeof input["prompt"] === "string" ? input["prompt"].trim().slice(0, 2_000) : "";
-          if (!prompt) {
-            return { content: "Error: prompt cannot be empty.", isError: true };
-          }
-          const aspectRatio =
-            typeof input["aspectRatio"] === "string" ? input["aspectRatio"] : undefined;
-          const { fullPath, relativePath } = resolveSafeWorkspaceArtifactPath(
-            params.workspaceDir,
-            input["filename"],
-            "generated-image.png"
-          );
-          const generated = params.imageGeneratorFn
-            ? await params.imageGeneratorFn({
-                prompt,
-                ...(aspectRatio ? { aspectRatio } : {}),
-                signal,
-              })
-            : await generateImageWithGemini({
-                prompt,
-                ...(aspectRatio ? { aspectRatio } : {}),
-                signal,
-                apiKey: params.googleImageCredential?.apiKey,
-                baseUrl: params.googleImageCredential?.baseUrl,
-              });
-          await fs.mkdir(path.dirname(fullPath), { recursive: true });
-          await fs.writeFile(fullPath, generated.bytes);
-          return {
-            content: JSON.stringify({
-              status: "ok",
-              path: relativePath,
-              mimeType: generated.mimeType,
-              bytes: generated.bytes.byteLength,
-            }),
-          };
+        if (toolName === GENERATE_IMAGE_TOOL_NAME) {
+          const workspaceTools = createWorkspaceFileTools(params.conversationId, {
+            workspaceDir: params.workspaceDir,
+          });
+          const reader = workspaceTools.tools.find(({ name }) => name === "read_file")!;
+          return await executeGenerateImage(input, {
+            credential: params.imageCredential,
+            workspaceDir: params.workspaceDir,
+            readFile: (filePath) => readWithPictures(reader, { path: filePath }, signal),
+            signal,
+          });
         }
 
         return null;

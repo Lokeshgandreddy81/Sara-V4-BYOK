@@ -5,16 +5,14 @@ import os from "node:os";
 import path from "node:path";
 import {
   initSandbox,
-  executeRead,
-  executeWrite,
-  executeBash,
-  executeSendUserFile,
   resolveSandboxPath,
   SandboxSecurityError,
-} from "./sandboxManager.js";
+} from "../../../platform/sandbox/sandboxManager.js";
 import { SkillRepository } from "../repositories/skillRepository.js";
 import { openChatDatabase } from "../../../platform/database/chatDatabase.js";
 import { seedBuiltinSkills } from "./seedBuiltinSkills.js";
+import { executeBash } from "./sandboxTools.js";
+import { executeRead, executeWrite, runTool } from "../../../testSupport/fileTools.js";
 
 async function createTestSandbox() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sandbox-test-"));
@@ -73,17 +71,17 @@ test("Sandbox - Write & Read tools in workspace", async () => {
   const { paths, cleanup } = await createTestSandbox();
   try {
     // Write
-    const writeRes = executeWrite("notes/todo.txt", "1. Test sandbox\n2. Ship skills", paths);
+    const writeRes = await executeWrite("notes/todo.txt", "1. Test sandbox\n2. Ship skills", paths);
     assert.ok(!writeRes.isError);
     assert.ok(writeRes.content.includes("Successfully wrote"));
 
     // Read from workspace
-    const readRes = executeRead("notes/todo.txt", paths);
+    const readRes = await executeRead("notes/todo.txt", paths);
     assert.ok(!readRes.isError);
-    assert.equal(readRes.content, "1. Test sandbox\n2. Ship skills");
+    assert.equal(readRes.content, "1\t1. Test sandbox\n2\t2. Ship skills");
 
     // Read from /mnt/skills/
-    const readSkill = executeRead("/mnt/skills/builtin/csv-summary/SKILL.md", paths);
+    const readSkill = await executeRead("/mnt/skills/builtin/csv-summary/SKILL.md", paths);
     assert.ok(!readSkill.isError);
     assert.ok(readSkill.content.includes("CSV Summary Instructions"));
   } finally {
@@ -94,7 +92,7 @@ test("Sandbox - Write & Read tools in workspace", async () => {
 test("Sandbox - Write tool rejects modifications to /mnt/skills (read-only mount)", async () => {
   const { paths, cleanup } = await createTestSandbox();
   try {
-    const writeAttempt = executeWrite(
+    const writeAttempt = await executeWrite(
       "/mnt/skills/builtin/csv-summary/SKILL.md",
       "malicious edit",
       paths
@@ -114,7 +112,7 @@ test("Sandbox - Path traversal attempts are blocked", async () => {
       (err: Error) => err instanceof SandboxSecurityError
     );
 
-    const readEscape = executeRead("../../secret.txt", paths);
+    const readEscape = await executeRead("../../secret.txt", paths);
     assert.equal(readEscape.isError, true);
     assert.ok(readEscape.content.includes("Error"));
   } finally {
@@ -131,7 +129,7 @@ test("Sandbox - Bash tool executes commands inside workspace and runs python scr
     assert.equal(echoRes.content, "hello from sandbox");
 
     // 2. Create sample data and run csv-summary python script
-    executeWrite("data.csv", "name,role,salary\nAlice,Eng,120\nBob,Design,110\n", paths);
+    await executeWrite("data.csv", "name,role,salary\nAlice,Eng,120\nBob,Design,110\n", paths);
 
     const scriptPath = path.join(
       paths.skillsMountDir,
@@ -163,15 +161,11 @@ test("Sandbox - Bash tool enforces timeout limit", async () => {
 test("Sandbox - SendUserFile creates downloadable attachment", async () => {
   const { paths, cleanup } = await createTestSandbox();
   try {
-    executeWrite("report.pdf", "%PDF-fake-content", paths);
-    const sendRes = executeSendUserFile("report.pdf", "conv-sandbox-1", paths);
+    await executeWrite("report.pdf", "%PDF-fake-content", paths);
+    const sendRes = await runTool("SendUserFile", { path: "report.pdf" }, paths);
 
     assert.ok(!sendRes.isError);
-    assert.ok(sendRes.attachment);
-    assert.equal(sendRes.attachment?.fileName, "report.pdf");
-    assert.ok(
-      sendRes.attachment?.downloadUrl.includes("/api/conversations/conv-sandbox-1/files/report.pdf")
-    );
+    assert.ok(sendRes.content.includes("/api/conversations/conv-sandbox-1/files/report.pdf"));
 
     // Verify file copied to attachments directory
     const attachmentPath = path.join(paths.attachmentsDir, "report.pdf");

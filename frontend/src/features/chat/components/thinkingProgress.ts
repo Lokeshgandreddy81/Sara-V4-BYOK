@@ -428,6 +428,9 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
               .map((item) => item.slice(0, 160)),
           }
         : {}),
+      ...(typeof agent.parentAgentId === "string" && agent.parentAgentId.trim()
+        ? { parentAgentId: agent.parentAgentId.trim().slice(0, 96) }
+        : {}),
       ...(Array.isArray(agent.handoffFrom)
         ? {
             handoffFrom: agent.handoffFrom

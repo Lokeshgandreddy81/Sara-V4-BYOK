@@ -102,6 +102,7 @@ test("with reading switched off, specialists work from what the lead passes on",
     /- research: .* Sees only what you pass on to it\./
   );
   assert.deepEqual(specialist[0]!.tools, [
+    "send_message",
     "read_scratch",
     "list_scratch",
     "publish_artifact",
@@ -127,6 +128,7 @@ test("a specialist looks things up, and the lead gets its whole report", async (
     "search_files",
     "web_search",
     "web_fetch",
+    "send_message",
     "read_scratch",
     "list_scratch",
     "publish_artifact",

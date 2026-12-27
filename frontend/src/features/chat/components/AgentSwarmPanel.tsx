@@ -27,7 +27,7 @@ import {
   isLiveSubagentStatus,
   type WorkspaceStatusBucket,
 } from "../state/workspaceNavigation";
-import type { SwarmView } from "../state/swarmGraph";
+import { hasSwarmGraph, nestAgents, type SwarmView } from "../state/swarmGraph";
 import { moveFocusInContainer } from "../state/workspaceKeyboard";
 import { SwarmDependencyGraph } from "./SwarmDependencyGraph";
 
@@ -135,7 +135,7 @@ function statusLabel(status: ChatSubagentStatus, reviewStatus?: ChatSubagentRevi
   if (status === "running") return "Thinking";
   if (status === "idle") return "Ready for follow-up";
   if (status === "closed") return "Closed";
-  if (status === "aborted") return "Aborted";
+  if (status === "aborted") return "Interrupted";
   if (status === "completed") return "Complete";
   if (status === "released") return "Released";
   if (status === "failed") return "Failed";
@@ -175,6 +175,13 @@ function coordinationReplyLabel(
   if (status === "sent") return swarmIsLive ? "Awaiting reply" : "No reply";
   return null;
 }
+
+/** A line from an agent to the ones it started, one step further in for each level. */
+const NESTED_AGENT_CLASSES = [
+  "",
+  "ml-3 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] pl-2.5",
+  "ml-6 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] pl-2.5",
+] as const;
 
 /** What an agent is doing. On a phone it has a line of its own, below the name. */
 const AGENT_ACTION_CLASS =
@@ -283,7 +290,7 @@ export function AgentSwarmPanel({
   const [localInspectorAgentId, setLocalInspectorAgentId] = useState<string | null>(null);
   // The compact list stays the default; the graph is an optional view of the same agents.
   const [view, setView] = useState<SwarmView>("list");
-  const hasDependencyGraph = swarm.agents.some((agent) => (agent.handoffFrom?.length ?? 0) > 0);
+  const hasDependencyGraph = hasSwarmGraph(swarm.agents);
   const activeView: SwarmView = hasDependencyGraph ? view : "list";
   const inspectorTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [rerunOpen, setRerunOpen] = useState(false);
@@ -402,7 +409,13 @@ export function AgentSwarmPanel({
       ].includes(message.kind ?? "")
   );
 
-  const roster = useSwarmHistory(swarm.swarmId, "Subagent pages", swarm.agents, 12, false);
+  const roster = useSwarmHistory(
+    swarm.swarmId,
+    "Subagent pages",
+    nestAgents(swarm.agents),
+    12,
+    false
+  );
   const coordination = useSwarmHistory(
     swarm.swarmId,
     "Coordination history pages",
@@ -431,7 +444,7 @@ export function AgentSwarmPanel({
           failedCount > 0 ? `${failedCount} failed` : "",
           idleCount > 0 ? `${idleCount} ready for follow-up` : "",
           timedOutCount > 0 ? `${timedOutCount} timed out` : "",
-          abortedCount > 0 ? `${abortedCount} aborted` : "",
+          abortedCount > 0 ? `${abortedCount} interrupted` : "",
           closedCount > 0 ? `${closedCount} closed` : "",
           releasedCount > 0 ? `${releasedCount} released` : "",
           cancelledCount > 0 ? `${cancelledCount} stopped` : "",
@@ -593,7 +606,7 @@ export function AgentSwarmPanel({
                       )
                     }
                   >
-                    {roster.items.map((agent) => {
+                    {roster.items.map(({ agent, level }) => {
                       const stateLabel = statusLabel(agent.status, agent.reviewStatus);
                       const runningToolEvents = swarm.toolEvents.filter(
                         (event) => event.agentId === agent.id && event.status === "running"
@@ -616,11 +629,19 @@ export function AgentSwarmPanel({
                           ? pendingPermission
                           : null;
                       return (
-                        <li key={agent.id} className="min-w-0 space-y-1">
+                        <li
+                          key={agent.id}
+                          data-level={level}
+                          className={`min-w-0 space-y-1 ${NESTED_AGENT_CLASSES[Math.min(level, 2)]}`}
+                        >
                           <div className="flex min-w-0 items-center gap-1">
                             <button
                               type="button"
-                              aria-label={`Open ${agent.name} preview · ${stateLabel}`}
+                              aria-label={`Open ${agent.name} preview · ${stateLabel}${
+                                level > 0
+                                  ? ` · Started by ${coordinationAgentName(agent.parentAgentId!, swarm.agents)}`
+                                  : ""
+                              }`}
                               onClick={(event) => {
                                 inspectorTriggerRef.current = event.currentTarget;
                                 setLocalInspectorAgentId(agent.id);

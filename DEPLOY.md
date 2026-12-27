@@ -285,6 +285,31 @@ litestream restore -config /etc/litestream.yml -o /var/data/journal/chat.sqlite 
 
 ---
 
+## Appendix: Commands When Self-Hosted
+
+On Vercel, commands run in Vercel Sandbox and need no setup. A server of your own needs Docker for them, and `docker-compose.yml` alone gives it none: Sara then says that commands cannot run. Nothing ever runs without a sandbox.
+
+**With Docker Compose**, add the second file:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.sandbox.yml exec sandbox docker pull python:3.11-slim
+```
+
+It starts a second, rootless Docker that sees the chats' files and nothing else of Sara. Its container is privileged, which [Docker's own image requires](https://github.com/docker-library/docs/tree/master/docker#dockerversion-rootless). Do not mount the host's `docker.sock` into the backend instead: that hands the whole host to anyone who gets into the backend.
+
+**Without Compose**, install Docker next to the server, or set `SANDBOX_MODE=os` to use bubblewrap on Linux. Bubblewrap needs no Docker but sets no limit on memory and processors, so choose it only for a server whose users you trust.
+
+| Variable                | Meaning                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SANDBOX_MODE`          | `docker` or `os` (Seatbelt on macOS, bubblewrap on Linux and WSL2). Empty means Docker in production, and in development the operating system's sandbox, then Docker. `unsafe-local` has no walls and only works in tests and development. |
+| `SANDBOX_DOCKER_IMAGE`  | The image for commands, `python:3.11-slim` by default. It needs `python3` for commands to reach any site.                                                                                                                                  |
+| `SANDBOX_NETWORK_ALLOW` | Puts commands into a Docker network of yours. That network then decides what they reach, not Sara's list of sites.                                                                                                                         |
+
+**What commands reach on the internet**, on Vercel and here: the package sites of npm and Python, and any site that the user has allowed for that command.
+
+---
+
 ## Related Documentation
 
 - [Autonomous Multi-Agent Guidelines (AGENTS.md)](AGENTS.md)

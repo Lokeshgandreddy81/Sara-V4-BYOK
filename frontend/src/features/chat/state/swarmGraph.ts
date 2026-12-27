@@ -24,13 +24,48 @@ export interface SwarmGraph {
   maxRows: number;
 }
 
+/** Whether some agents build on others, so that a graph says more than a list. */
+export const hasSwarmGraph = (
+  agents: ReadonlyArray<Pick<ChatSubagentNode, "handoffFrom" | "parentAgentId">>
+): boolean => agents.some((agent) => agent.parentAgentId || agent.handoffFrom?.length);
+
 /**
- * Lays out a swarm as a layered dependency graph. An edge runs from each agent named in
- * `handoffFrom` to the agent that received the handoff. References to unknown agents (such as
- * the coordinator) are ignored, and cycles are broken so every agent gets a finite layer.
+ * Puts every agent right after the one that started it, with its level below the lead. Agents
+ * whose starter is not in the list count as the lead's own.
+ */
+export function nestAgents<T extends Pick<ChatSubagentNode, "id" | "parentAgentId">>(
+  agents: readonly T[]
+): Array<{ agent: T; level: number }> {
+  const ids = new Set(agents.map((agent) => agent.id));
+  const startedBy = new Map<string | undefined, T[]>();
+  for (const agent of agents) {
+    const parent = ids.has(agent.parentAgentId ?? "") ? agent.parentAgentId : undefined;
+    startedBy.set(parent, [...(startedBy.get(parent) ?? []), agent]);
+  }
+  const placed = new Map<T, number>();
+  const place = (parent: string | undefined, level: number) => {
+    for (const agent of startedBy.get(parent) ?? []) {
+      if (placed.has(agent)) continue;
+      placed.set(agent, level);
+      place(agent.id, level + 1);
+    }
+  };
+  place(undefined, 0);
+  // Agents that name each other as their starter would otherwise be missing.
+  for (const agent of agents) if (!placed.has(agent)) placed.set(agent, 0);
+  return [...placed].map(([agent, level]) => ({ agent, level }));
+}
+
+/**
+ * Lays out a swarm as a layered dependency graph. An edge runs from the agent that started
+ * another one, and from each agent named in `handoffFrom`, to the agent that got the work.
+ * References to unknown agents (such as the coordinator) are ignored, and cycles are broken so
+ * every agent gets a finite layer.
  */
 export function buildSwarmGraph(
-  agents: ReadonlyArray<Pick<ChatSubagentNode, "id" | "name" | "status" | "handoffFrom">>
+  agents: ReadonlyArray<
+    Pick<ChatSubagentNode, "id" | "name" | "status" | "handoffFrom" | "parentAgentId">
+  >
 ): SwarmGraph {
   const byId = new Map(agents.map((agent) => [agent.id, agent]));
   const byName = new Map(agents.map((agent) => [agent.name, agent]));
@@ -38,7 +73,11 @@ export function buildSwarmGraph(
   const edges: SwarmGraphEdge[] = [];
   for (const agent of agents) {
     const sources: string[] = [];
-    for (const ref of agent.handoffFrom ?? []) {
+    const refs = [
+      ...(agent.parentAgentId ? [agent.parentAgentId] : []),
+      ...(agent.handoffFrom ?? []),
+    ];
+    for (const ref of refs) {
       const source = byId.get(ref) ?? byName.get(ref);
       if (!source || source.id === agent.id || sources.includes(source.id)) continue;
       sources.push(source.id);

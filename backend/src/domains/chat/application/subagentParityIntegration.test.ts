@@ -45,7 +45,7 @@ const [
   import("../../../platform/database/chatDatabase.js"),
   import("../../../platform/auth/supabaseAuth.js"),
   import("../../conversations/repositories/conversationRepository.js"),
-  import("../../skills/application/sandboxManager.js"),
+  import("../../../platform/sandbox/sandboxManager.js"),
   import("../../skills/application/skillRepositoryProvider.js"),
   import("../../skills/repositories/skillRepository.js"),
   import("../http/chat.controller.js"),
@@ -522,7 +522,7 @@ test("todowrite inside processChatStream emits plan/task progress events without
   assert.doesNotMatch(result.content, /<sara_plan>|<sara_task>/);
 });
 
-test("skill specialists stay context-only and receive live steering via send_message", async (t) => {
+test("an agent of a skill reads files, changes nothing, and can be written to while it works", async (t) => {
   const db = getChatDatabase();
   const skillRepo = new SkillRepository(db);
   setSkillRepository(skillRepo);
@@ -542,10 +542,9 @@ test("skill specialists stay context-only and receive live steering via send_mes
   await skillRepo.saveSkillAgents(skill.id, [
     {
       name: "Auth Auditor",
-      description: "Reviews supplied auth context in context-only mode",
-      tools: ["Read"],
-      systemPrompt:
-        "SKILL_AGENT_AUDIT_PROMPT: Review supplied context and state when files are unavailable.",
+      description: "Reviews how users sign in",
+      tools: ["Read", "Write"],
+      systemPrompt: "SKILL_AGENT_AUDIT_PROMPT: Review how users sign in.",
     },
   ]);
   await skillRepo.setConversationSkills(conv.id, [skill.id], userId);
@@ -569,7 +568,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
 
   t.mock.method(globalThis, "fetch", async (_input: RequestInfo | URL, init?: RequestInit) => {
     const body = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
-    const systemText = String(body["system"] ?? "");
+    const systemText = JSON.stringify(body["system"] ?? "");
     const msgs = Array.isArray(body["messages"])
       ? (body["messages"] as Array<{ role: string; content: unknown }>)
       : [];
@@ -585,12 +584,15 @@ test("skill specialists stay context-only and receive live steering via send_mes
             name: "read_file",
             input: { path: "auth.ts" },
           },
+          {
+            id: "child_write_1",
+            name: "Write",
+            input: { path: "auth.ts", content: "changed" },
+          },
         ]);
       }
       childTurn2MessagesText = JSON.stringify(msgs);
-      return anthropicSseTextTurn(
-        "I could not inspect auth.ts because workspace access is unavailable. I recorded the follow-up and reviewed only supplied context."
-      );
+      return anthropicSseTextTurn("auth.ts checks the JWT, but not when it expires.");
     }
 
     leadTurn += 1;
@@ -607,7 +609,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
           input: {
             TypeName: "auth-auditor",
             Role: "Auth Reviewer",
-            Prompt: "Check whether auth.ts contents are supplied; otherwise state that limitation.",
+            Prompt: "Check how auth.ts checks the JWT.",
           },
         },
       ]);
@@ -643,9 +645,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
       return anthropicSseTextTurn("Waiting for Auth Reviewer...");
     }
 
-    return anthropicSseTextTurn(
-      "Completed the context-only skill agent follow-up; code inspection was unavailable."
-    );
+    return anthropicSseTextTurn("The JWT is checked, but not when it expires.");
   });
 
   const result = await processChatStream(
@@ -653,7 +653,7 @@ test("skill specialists stay context-only and receive live steering via send_mes
       model: "claude-sonnet-5.5",
       conversationId: conv.id,
       swarmMode: "auto",
-      messages: [{ role: "user", content: "Review auth.ts using the context-only skill agent." }],
+      messages: [{ role: "user", content: "Review auth.ts with the skill's agent." }],
     },
     {
       userId,
@@ -663,18 +663,19 @@ test("skill specialists stay context-only and receive live steering via send_mes
     () => undefined
   );
 
-  assert.match(
-    invokeDescription,
-    /auth-auditor: Reviews supplied auth context in context-only mode/
-  );
+  assert.match(invokeDescription, /auth-auditor: Reviews how users sign in/);
   assert.equal(sendMessageResult.delivered, true);
   assert.equal(sendMessageResult.status, "steered");
   assert.equal(sendMessageResult.typeName, "auth-auditor");
   assert.match(childTurn2MessagesText, /\[Mid-turn steering from user\]:/);
   assert.match(childTurn2MessagesText, /Also verify JWT expiry window\./);
-  assert.match(childTurn2MessagesText, /read_file.*unavailable to specialists/s);
-  assert.doesNotMatch(childTurn2MessagesText, /checkJwt = true/);
-  assert.match(result.content, /code inspection was unavailable/);
+  assert.match(childTurn2MessagesText, /checkJwt = true/);
+  assert.match(childTurn2MessagesText, /'Write' is unavailable to specialists/);
+  assert.equal(
+    await fsp.readFile(path.join(sandboxPaths.workspaceDir, "auth.ts"), "utf8"),
+    "export const checkJwt = true;\n"
+  );
+  assert.match(result.content, /not when it expires/);
 });
 
 test("missing approval channels deny writes in non-streaming and background chat", async (t) => {

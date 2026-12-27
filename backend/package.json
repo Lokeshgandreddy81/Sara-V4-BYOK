@@ -24,6 +24,7 @@
   "dependencies": {
     "@charan-interiors/contracts": "*",
     "@google/genai": "^2.4.0",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
     "@supabase/supabase-js": "^2.118.0",
     "@vercel/sandbox": "^3.9.1",
     "adm-zip": "^0.6.1",
@@ -34,6 +35,7 @@
     "pdf-lib": "^1.17.1",
     "pg": "^8.23.1",
     "pino": "^9.6.0",
+    "quickjs-emscripten-core": "^0.32.0",
     "undici": "^7.30.1",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"

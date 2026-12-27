@@ -4,9 +4,9 @@ import {
   answerElicitation,
   closeMcpBindings,
   discoverMcpToolBindings,
-  formatMcpToolResult,
   mcpToolName,
 } from "./subagentExternalAdapters.js";
+import { formatMcpToolResult } from "./mcpToolResult.js";
 import type { ChatElicitationField } from "@charan-interiors/contracts";
 import { validateElicitationValues } from "./elicitationForm.js";
 
@@ -246,7 +246,7 @@ test("tool descriptions are kept whole up to 4,000 characters, within a turn-wid
   }
 });
 
-test("tool results describe binary content and say when they were truncated", () => {
+test("results of connectors keep their text whole, show pictures and describe other files", () => {
   const result = formatMcpToolResult({
     content: [
       { type: "text", text: "Found 2 files." },
@@ -265,14 +265,18 @@ test("tool results describe binary content and say when they were truncated", ()
     result.content,
     [
       "Found 2 files.",
-      "[Image (image/png, 3 KB) returned by the tool; not shown]",
-      "[Audio (audio/wav, 1 KB) returned by the tool; not shown]",
+      "[Image (image/png, 3 KB)]",
+      "[Audio (audio/wav, 1 KB); not shown]",
       "[file:///notes.md]\n# Notes",
-      "[Resource file:///logo.png (image/png, 1 KB); not shown]",
+      "[Resource file:///logo.png (image/png, 1 KB)]",
       "[Link: Spec https://example.com/spec]",
     ].join("\n")
   );
   assert.doesNotMatch(result.content, /AAAA/);
+  assert.deepEqual(result.images, [
+    { mimeType: "image/png", base64Data: "A".repeat(4096) },
+    { mimeType: "image/png", base64Data: "AA" },
+  ]);
 
   assert.equal(
     formatMcpToolResult({ content: [], structuredContent: { count: 2 } }).content,
@@ -284,8 +288,8 @@ test("tool results describe binary content and say when they were truncated", ()
   });
   assert.equal(formatMcpToolResult({ content: [] }).content, "(no output)");
 
-  const long = formatMcpToolResult({ content: [{ type: "text", text: "x".repeat(12_500) }] });
-  assert.ok(long.content.endsWith("\n[Result truncated: 500 more characters]"));
+  const long = formatMcpToolResult({ content: [{ type: "text", text: "x".repeat(300_000) }] });
+  assert.equal(long.content.length, 300_000);
 });
 
 const GOOGLE_APPROVAL = {
@@ -880,4 +884,106 @@ test("the MCP reference server's sample form is shown in full and the answers go
   } finally {
     await closeMcpBindings(bindings);
   }
+});
+
+/** A service with one tool and two things to read. Counts what it is asked. */
+function serviceWithResources() {
+  const asked: string[] = [];
+  let isDown = false;
+  const fetchImpl = async (_url: string, init: RequestInit): Promise<Response> => {
+    if (init.method === "DELETE") return new Response(null, { status: 200 });
+    const { id, method, params } = JSON.parse(String(init.body)) as {
+      id?: number;
+      method: string;
+      params?: Record<string, unknown>;
+    };
+    asked.push(method);
+    if (isDown) return new Response("down", { status: 503 });
+    if (id === undefined) return new Response(null, { status: 202 });
+    const results: Record<string, unknown> = {
+      initialize: { protocolVersion: "2025-06-18", capabilities: { tools: {}, resources: {} } },
+      "tools/list": { tools: [{ name: "search", inputSchema: { type: "object" } }] },
+      "resources/list": {
+        resources: [{ uri: "file:///plan.md", name: "Plan", mimeType: "text/markdown" }],
+      },
+      "resources/templates/list": {
+        resourceTemplates: [{ uriTemplate: "file:///{path}", name: "Any file" }],
+      },
+      "resources/read": { contents: [{ uri: params?.["uri"], text: "Ship on Friday." }] },
+      "tools/call": { content: [{ type: "text", text: "found" }] },
+    };
+    return Response.json({ jsonrpc: "2.0", id, result: results[method] });
+  };
+  return { asked, fetchImpl, goDown: (down: boolean) => (isDown = down) };
+}
+
+const signalForTest = () => new AbortController().signal;
+
+test("what a connector has to read can be listed and read", async () => {
+  const service = serviceWithResources();
+  const bindings = await discoverMcpToolBindings(
+    [{ name: "Files", url: "https://files.example.com/mcp" }],
+    signalForTest(),
+    service.fetchImpl,
+    { withResources: true }
+  );
+  assert.deepEqual(
+    bindings.map(({ definition }) => definition.name),
+    ["mcp_files_search", "mcp_files_list_resources", "mcp_files_read_resource"]
+  );
+  const [, list, read] = bindings;
+  assert.match(read!.definition.description, /file:\/\/\/plan\.md \(Plan, text\/markdown\)/);
+  assert.match(read!.definition.description, /file:\/\/\/\{path\} \(Any file\)/);
+  assert.match((await list!.execute({}, signalForTest())).content, /plan\.md[\s\S]*\{path\}/);
+  assert.deepEqual(await read!.execute({ uri: "file:///plan.md" }, signalForTest()), {
+    content: "[file:///plan.md]\nShip on Friday.",
+  });
+  assert.equal((await read!.execute({}, signalForTest())).isError, true);
+  await closeMcpBindings(bindings);
+});
+
+test("the tools of a connector are remembered for the same user and the same access only", async () => {
+  const service = serviceWithResources();
+  const find = (rememberFor: string, bearerToken: string) =>
+    discoverMcpToolBindings(
+      [{ name: "Files", url: "https://remembered.example.com/mcp", bearerToken }],
+      signalForTest(),
+      service.fetchImpl,
+      { rememberFor }
+    );
+  await closeMcpBindings(await find("ann", "one"));
+  assert.ok(service.asked.includes("tools/list"));
+
+  service.asked.length = 0;
+  const again = await find("ann", "one");
+  assert.equal(again.length, 1);
+  assert.deepEqual(service.asked, [], "a remembered list costs no request");
+  assert.equal((await again[0]!.execute({}, signalForTest())).content, "found");
+  assert.deepEqual(service.asked, ["initialize", "notifications/initialized", "tools/call"]);
+
+  service.asked.length = 0;
+  await find("ann", "two");
+  await find("ben", "one");
+  assert.equal(service.asked.filter((method) => method === "tools/list").length, 2);
+});
+
+test("a failed call makes Sara ask a connector again, and one that is down is left alone", async () => {
+  const service = serviceWithResources();
+  const find = () =>
+    discoverMcpToolBindings(
+      [{ name: "Files", url: "https://flaky.example.com/mcp" }],
+      signalForTest(),
+      service.fetchImpl,
+      { rememberFor: "ann" }
+    );
+  const bindings = await find();
+  service.goDown(true);
+  assert.equal((await bindings[0]!.execute({}, signalForTest())).isError, true);
+
+  service.asked.length = 0;
+  assert.deepEqual(await find(), []);
+  assert.ok(service.asked.length > 0, "the list was forgotten after the failed call");
+  service.asked.length = 0;
+  assert.deepEqual(await find(), []);
+  assert.deepEqual(service.asked, [], "it is not tried again for each message");
 });

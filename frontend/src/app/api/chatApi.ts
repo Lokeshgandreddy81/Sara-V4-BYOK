@@ -640,6 +640,9 @@ export async function sendSubagentFollowUp(
     model?: string;
     customModel?: string;
     customProvider?: string;
+    effort?: string;
+    /** What the user switched off for this chat, such as web search. */
+    toolSwitches?: { disabledPluginIds?: string[]; disabledConnectors?: string[] };
     extraHeaders?: Record<string, string>;
     expectedUserId?: string;
     agentContext?: SubagentFollowUpContext;
@@ -677,6 +680,8 @@ export async function sendSubagentFollowUp(
           ...(params.model ? { model: params.model } : {}),
           ...(params.customModel ? { customModel: params.customModel } : {}),
           ...(params.customProvider ? { customProvider: params.customProvider } : {}),
+          ...(params.effort ? { effort: params.effort } : {}),
+          ...params.toolSwitches,
           ...(params.agentContext ? { agentContext: params.agentContext } : {}),
         }),
       },

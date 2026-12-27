@@ -152,6 +152,32 @@ test("buildWorkspaceSpendDashboard aggregates recorded usage, estimated, billed,
   assert.equal(dashboard.entries[0]?.deepLink, "/chat?conversation=conv-1&run=run-1&child=sub-1");
 });
 
+test("what an agent answers the user afterwards is part of its cost", () => {
+  const cost = {
+    usage: { inputTokens: 1_000, outputTokens: 500, totalTokens: 1_500 },
+    pricingStatus: "estimated" as const,
+    estimatedCostUsd: 0.01,
+  };
+  const { totals, entries } = buildWorkspaceSpendDashboard(
+    [
+      makeEntry({ metadata: { ...cost, providerId: "openai", modelId: "gpt-5" } }),
+      makeEntry({
+        id: "followup-1",
+        parentAgentId: "sub-1",
+        metadata: { ...cost, providerId: "anthropic", modelId: "claude-sonnet-5.5" },
+      }),
+    ],
+    { ownerId: "user-1", env: {} }
+  );
+  assert.equal(totals.runsCount, 1);
+  assert.equal(totals.totalTokens, 3_000);
+  assert.equal(totals.estimatedCostUsd, 0.02);
+  assert.deepEqual(
+    entries.map(({ id, modelId, estimatedCostUsd }) => [id, modelId, estimatedCostUsd]),
+    [["sub-1", "gpt-5", 0.02]]
+  );
+});
+
 test("buildWorkspaceSpendDashboard omits estimatedCostUsd and billedCostUsd when none are recorded", () => {
   const dashboard = buildWorkspaceSpendDashboard(
     [

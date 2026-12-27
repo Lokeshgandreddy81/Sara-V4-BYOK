@@ -11,7 +11,11 @@ import {
   type SwarmToolTurnMessage,
   type SwarmToolTurnUsage,
 } from "./swarmToolTurnAdapter.js";
-import { pruneStaleToolResults, type PruneStaleToolResultsOptions } from "./toolOutputSpill.js";
+import {
+  limitToolImages,
+  pruneStaleToolResults,
+  type PruneStaleToolResultsOptions,
+} from "./toolOutputSpill.js";
 
 const DEFAULT_MAX_TRANSIENT_RETRIES = 2;
 const DEFAULT_BASE_DELAY_MS = 400;
@@ -337,12 +341,15 @@ export function clearOldToolResults(params: {
   tools: readonly SwarmToolTurnDefinition[];
   budgetTokens: number;
 }): { history: SwarmToolTurnMessage[]; changed: boolean } {
-  const usedTokens = estimateRequestTokens(params);
-  if (usedTokens <= params.budgetTokens) return { history: params.history, changed: false };
-  return applyHistoryToolPruning(params.history, {
+  const history = limitToolImages(params.history) as SwarmToolTurnMessage[];
+  const changed = history !== params.history;
+  const usedTokens = estimateRequestTokens({ ...params, history });
+  if (usedTokens <= params.budgetTokens) return { history, changed };
+  const pruned = applyHistoryToolPruning(history, {
     keepRecentTurns: TURNS_NEVER_CLEARED,
     charsToFree: (usedTokens - params.budgetTokens * CLEAR_DOWN_TO_SHARE) * BYTES_PER_TOKEN,
   });
+  return { history: pruned.history, changed: changed || pruned.changed };
 }
 
 /**

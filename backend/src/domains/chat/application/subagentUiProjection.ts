@@ -23,7 +23,11 @@ import type {
   SubagentRunMetadata,
   SubagentSteeringReceipt,
 } from "@charan-interiors/contracts";
-import { SubagentRunRepository } from "../repositories/subagentRunRepository.js";
+import {
+  SubagentRunRepository,
+  type SubagentRunTranscriptMessage,
+} from "../repositories/subagentRunRepository.js";
+import { MAX_EARLIER_AGENTS, threadToSave, type AgentThreadMessage } from "./agentThread.js";
 import { SUBAGENT_WORKER_ID, subagentLeaseExpiry } from "./subagentWorkerLease.js";
 
 const MAX_NODE_STEERING_RECEIPTS = 50;
@@ -120,11 +124,17 @@ export interface SubagentUiProjector {
         role: string;
         objective: string;
         status: ChatSubagentStatus;
+        /** The agent that started this one. Left out for the agents of the lead. */
+        parentAgentId?: string;
         handoffFrom?: string[];
         startedAt?: number;
         durationMs?: number;
         summary?: string;
         currentAction?: string;
+        /** The whole conversation of the agent so far, to be saved with it. */
+        transcript?: readonly SubagentRunTranscriptMessage[];
+        /** Saved with the agent, so that later answers still know its type. */
+        customType?: SubagentRunMetadata["customType"];
         skipPersistence?: boolean;
       }
   ) => void;
@@ -141,6 +151,8 @@ export interface SubagentUiProjector {
     handoffContracts?: ChatAgentMessage["handoffContracts"];
   }) => void;
   recordToolEvent: (event: ChatAgentToolEvent) => void;
+  /** Saves what an agent read and wrote, once its run is saved. */
+  saveThread: (agentId: string, thread: AgentThreadMessage[]) => void;
   finalize: (outcome?: "completed" | "failed" | "cancelled") => ChatSwarmState | undefined;
   flushPersistence: () => Promise<void>;
   getSnapshot: () => ChatSwarmState | undefined;
@@ -186,7 +198,14 @@ export function createSubagentUiProjector(params: {
     state.agents.find((agent) => agent.id === identifier) ??
     state.agents.find((agent) => agent.name === identifier);
 
-  const persistAgentNode = (node: ChatSubagentNode): void => {
+  /** Agents whose conversation is saved whole. What is said about them is not added to it. */
+  const agentsWithTranscript = new Set<string>();
+
+  const persistAgentNode = (
+    node: ChatSubagentNode,
+    transcript?: readonly SubagentRunTranscriptMessage[],
+    customType?: SubagentRunMetadata["customType"]
+  ): void => {
     const now = Date.now();
     const isTerminal = TERMINAL_SUBAGENT_STATUSES.has(node.status);
     const finishedAt = isTerminal
@@ -200,6 +219,7 @@ export function createSubagentUiProjector(params: {
         id: node.id,
         conversationId: persistence.conversationId,
         parentRunId: state.swarmId,
+        ...(node.parentAgentId ? { parentAgentId: node.parentAgentId } : {}),
         role: node.name,
         typeName: node.role,
         objective: node.objective,
@@ -218,7 +238,8 @@ export function createSubagentUiProjector(params: {
             ? { summary: null }
             : {}),
         ...(node.status === "failed" && node.summary !== undefined ? { error: node.summary } : {}),
-        metadata: nodeRunMetadata(node),
+        ...(transcript ? { messages: [...transcript] } : {}),
+        metadata: { ...nodeRunMetadata(node), ...(customType ? { customType } : {}) },
       });
     });
   };
@@ -279,6 +300,7 @@ export function createSubagentUiProjector(params: {
       role: input.role.slice(0, 100),
       objective: input.objective.slice(0, 320),
       status: input.status,
+      ...(input.parentAgentId ? { parentAgentId: input.parentAgentId.slice(0, 96) } : {}),
       ...(input.handoffFrom?.length
         ? { handoffFrom: input.handoffFrom.slice(0, CHAT_SWARM_LIMITS.handoffFrom) }
         : {}),
@@ -317,8 +339,17 @@ export function createSubagentUiProjector(params: {
       agent: savedAgent,
     });
     if (!input.skipPersistence) {
-      persistAgentNode(savedAgent);
+      if (input.transcript) agentsWithTranscript.add(savedAgent.id);
+      // The agent goes on writing to its transcript, and saving waits its turn.
+      persistAgentNode(savedAgent, input.transcript && [...input.transcript], input.customType);
     }
+  };
+
+  const saveThread: SubagentUiProjector["saveThread"] = (runId, thread) => {
+    const saved = { messages: threadToSave(thread), savedAt: Date.now() };
+    enqueuePersistence((repo, { userId, conversationId }) =>
+      repo.saveThread(userId, { conversationId, runId, keep: MAX_EARLIER_AGENTS }, saved)
+    );
   };
 
   const recordSteeringReceipt: SubagentUiProjector["recordSteeringReceipt"] = (
@@ -382,7 +413,7 @@ export function createSubagentUiProjector(params: {
     const fromAgent = resolveAgentByIdentifier(message.from);
     const toAgent = resolveAgentByIdentifier(message.to);
     const createdAt = Date.now();
-    if (fromAgent) {
+    if (fromAgent && !agentsWithTranscript.has(fromAgent.id)) {
       enqueuePersistence((repo, persistence) =>
         repo.appendTranscriptMessage(persistence.userId, fromAgent.id, {
           role: "assistant",
@@ -391,7 +422,7 @@ export function createSubagentUiProjector(params: {
         })
       );
     }
-    if (toAgent && toAgent.id !== fromAgent?.id) {
+    if (toAgent && toAgent.id !== fromAgent?.id && !agentsWithTranscript.has(toAgent.id)) {
       enqueuePersistence((repo, persistence) =>
         repo.appendTranscriptMessage(persistence.userId, toAgent.id, {
           role: "user",
@@ -506,6 +537,7 @@ export function createSubagentUiProjector(params: {
     recordSteeringReceipt,
     appendMessage,
     recordToolEvent,
+    saveThread,
     finalize,
     flushPersistence: () => persistenceChain,
     getSnapshot: () =>

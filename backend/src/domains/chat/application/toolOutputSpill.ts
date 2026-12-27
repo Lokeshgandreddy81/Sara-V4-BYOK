@@ -1,6 +1,6 @@
-import { createHash, randomBytes } from "node:crypto";
-import fs from "node:fs/promises";
-import path from "node:path";
+import { randomBytes } from "node:crypto";
+import { workspaceAt } from "../../../platform/sandbox/workspace.js";
+import { holdsToolResults, readImageBlock } from "./swarmToolTurnAdapter.js";
 
 /** A longer result is saved to a file, and the model gets its beginning and end, up to this size. */
 export const DEFAULT_SPILL_MAX_LINES = 2_000;
@@ -12,6 +12,15 @@ const MIN_NEWLINE_SPLIT_RATIO = 0.3;
 const DEFAULT_KEEP_RECENT_TURNS = 2;
 const DEFAULT_MIN_PRUNE_CHARS = 900;
 const PRUNED_MARKER = "[Pruned tool output";
+/** About as much of the context as a picture takes, in characters of text. */
+const CHARS_PER_IMAGE = 6_400;
+/** Google takes requests of up to 20 MB, and Anthropic takes only small pictures past 20 of them. */
+const MAX_TOOL_IMAGES = 16;
+const MAX_TOOL_IMAGE_CHARS = 14_000_000;
+const CLEARED_IMAGE = {
+  type: "text",
+  text: "[Picture removed to make room; call the tool again if you need it.]",
+};
 
 export interface SpillToolOutputParams {
   toolName: string;
@@ -205,60 +214,19 @@ function sanitizeToolNameForFile(toolName: string): string {
   return cleaned || "output";
 }
 
-function isPathStrictlyInside(parentReal: string, childReal: string): boolean {
-  const rel = path.relative(parentReal, childReal);
-  return rel !== "" && rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
-}
-
 async function trySpillToWorkspace(
   workspaceDir: string | undefined,
   toolName: string,
   output: string
 ): Promise<string | null> {
-  const trimmed = workspaceDir?.trim();
-  if (!trimmed) return null;
-
+  if (!workspaceDir?.trim()) return null;
+  const id = randomBytes(4).toString("hex");
+  const fileName = `tool_${sanitizeToolNameForFile(toolName)}_${Date.now().toString(36)}_${id}.txt`;
+  const relativePath = `${SPILL_DIR_NAME}/${fileName}`;
   try {
-    const resolvedWorkspace = path.resolve(trimmed);
-    const existingWs = await fs.lstat(resolvedWorkspace).catch(() => null);
-    if (existingWs) {
-      if (existingWs.isSymbolicLink() || !existingWs.isDirectory()) return null;
-    } else {
-      await fs.mkdir(resolvedWorkspace, { recursive: true });
-    }
-
-    const rootReal = await fs.realpath(resolvedWorkspace);
-    const spillDirCandidate = path.join(rootReal, SPILL_DIR_NAME);
-    const existingSpillDir = await fs.lstat(spillDirCandidate).catch(() => null);
-    if (existingSpillDir) {
-      if (existingSpillDir.isSymbolicLink() || !existingSpillDir.isDirectory()) return null;
-    } else {
-      await fs.mkdir(spillDirCandidate, { recursive: true });
-    }
-
-    const spillDirReal = await fs.realpath(spillDirCandidate);
-    if (!isPathStrictlyInside(rootReal, spillDirReal)) return null;
-
-    const safeTool = sanitizeToolNameForFile(toolName);
-    const shortHash = createHash("sha256")
-      .update(output)
-      .update("\0")
-      .update(randomBytes(8))
-      .digest("hex")
-      .slice(0, 8);
-    const fileName = `tool_${safeTool}_${Date.now().toString(36)}_${shortHash}.txt`;
-    if (!/^[a-zA-Z0-9._-]+$/.test(fileName) || fileName.includes("..")) return null;
-
-    const targetPath = path.resolve(spillDirReal, fileName);
-    if (
-      path.dirname(targetPath) !== spillDirReal ||
-      !isPathStrictlyInside(spillDirReal, targetPath)
-    ) {
-      return null;
-    }
-
-    await fs.writeFile(targetPath, output, { encoding: "utf8", flag: "wx" });
-    return `${SPILL_DIR_NAME}/${fileName}`;
+    const workspace = await workspaceAt(workspaceDir.trim(), { create: true });
+    await workspace?.write(relativePath, output);
+    return workspace ? relativePath : null;
   } catch {
     return null;
   }
@@ -312,7 +280,7 @@ export async function spillOversizedToolOutput(
     params.output
   );
   if (relativePath) {
-    const footer = `[Full output (${totalLines} lines, ${totalChars} chars; ${omittedLines} lines / ${omittedBytes} bytes omitted) saved to "${relativePath}". Use Read/read_file on "${relativePath}" from line ${countLines(head) + 1}, or search_files, to inspect the omitted section.]`;
+    const footer = `[Full output (${totalLines} lines, ${totalChars} chars; ${omittedLines} lines / ${omittedBytes} bytes omitted) saved to "${relativePath}". Read "${relativePath}" from line ${countLines(head) + 1}, or search in it, to see the omitted section.]`;
     return {
       content: formatBoundedPreview(head, tail, omittedLines, omittedBytes, footer),
       spilled: true,
@@ -346,6 +314,33 @@ function formatPrunedReceipt(rawContent: string): string {
   const spillPathMatch = rawContent.match(/\.sara-tool-outputs\/[a-zA-Z0-9._-]+/);
   const spillNote = spillPathMatch ? `; saved: ${spillPathMatch[0]}` : "";
   return `${PRUNED_MARKER}: ${origChars} chars, ${origLines} lines${spillNote}; preview: ${JSON.stringify(preview)}. Removed to make room; call the tool again if you need it.]`;
+}
+
+/**
+ * Removes the oldest pictures that tools showed once a request would hold more than providers take.
+ * It then keeps half of what fits, so that the cached part of a request does not change every time.
+ */
+export function limitToolImages(messages: PruneToolResultMessage[]): PruneToolResultMessage[] {
+  const shown = messages
+    .filter((message) => holdsToolResults(message))
+    .flatMap(({ content }) => (content as Record<string, unknown>[]).filter(readImageBlock))
+    .reverse();
+  const isWithin = (count: number, share: number) =>
+    count <= MAX_TOOL_IMAGES * share &&
+    shown.slice(0, count).reduce((sum, block) => sum + readImageBlock(block)!.data.length, 0) <=
+      MAX_TOOL_IMAGE_CHARS * share;
+  if (isWithin(shown.length, 1)) return messages;
+  let kept = 1;
+  while (isWithin(kept + 1, 0.5)) kept += 1;
+  const removed = new Set<unknown>(shown.slice(kept));
+  return messages.map((message) =>
+    Array.isArray(message.content) && message.content.some((block) => removed.has(block))
+      ? {
+          ...message,
+          content: message.content.map((block) => (removed.has(block) ? CLEARED_IMAGE : block)),
+        }
+      : message
+  );
 }
 
 /**
@@ -388,8 +383,15 @@ export function pruneStaleToolResults(
     }
 
     let messageChanged = false;
+    const isAnswerToTools = holdsToolResults(msg);
     const nextBlocks = msg.content.map((block) => {
       if (!isPlainRecord(block)) return block;
+      if (isAnswerToTools && readImageBlock(block) && charsSaved < charsToFree) {
+        messageChanged = true;
+        prunedCount += 1;
+        charsSaved += CHARS_PER_IMAGE;
+        return CLEARED_IMAGE;
+      }
       if (block["type"] !== "tool_result") return block;
       const rawContent = block["content"];
       if (typeof rawContent !== "string") return block;

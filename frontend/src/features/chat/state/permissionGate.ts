@@ -82,6 +82,7 @@ export function parseChatPermissionRequest(
     ...(subagentId ? { subagentId } : {}),
     ...(subagentName ? { subagentName } : {}),
     ...(raw.oneTime === true ? { oneTime: true } : {}),
+    ...(raw.needsUser === true ? { needsUser: true } : {}),
     ...(form ? { form: { fields: form } } : {}),
   };
 }
@@ -195,9 +196,9 @@ export function formatPermissionActionKindLabel(kind: ChatPermissionActionKind):
 export function shouldAutoApprovePermission(
   policy: SandboxPolicyMode,
   threadApprovedKinds: ReadonlySet<ChatPermissionActionKind>,
-  actionKind: ChatPermissionActionKind
+  { actionKind, needsUser }: Pick<ChatPermissionRequest, "actionKind" | "needsUser">
 ): boolean {
-  return policy === "auto" || threadApprovedKinds.has(actionKind);
+  return !needsUser && (policy === "auto" || threadApprovedKinds.has(actionKind));
 }
 
 /** Formats an explicit follow-up prompt recording the user's approval or decline decision. */

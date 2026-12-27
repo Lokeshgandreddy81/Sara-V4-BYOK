@@ -15,7 +15,7 @@ import {
   type ParsedSkillPackage,
 } from "../application/skillParser.js";
 import { validateSkillDraft } from "../application/skillValidator.js";
-import { initSandbox, cleanupSandbox } from "../application/sandboxManager.js";
+import { initSandbox, cleanupSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { executeSandboxTool } from "../application/sandboxTools.js";
 import { handleSkillToolCall } from "../application/skillToolHandler.js";
 import {
@@ -729,7 +729,7 @@ export async function getProjectSkills(req: Request, res: Response): Promise<voi
 
 import path from "node:path";
 import fs from "node:fs";
-import { getSandboxBaseDir } from "../application/sandboxManager.js";
+import { getSandboxBaseDir } from "../../../platform/sandbox/sandboxManager.js";
 
 export async function setProjectSkills(req: Request, res: Response): Promise<void> {
   const repo = getSkillRepository();
@@ -786,7 +786,9 @@ export async function downloadConversationFile(req: Request, res: Response): Pro
       res.status(404).json({ error: "File not found.", requestId: req.id });
       return;
     }
-    res.redirect(302, stored.signedUrl);
+    // A page that asks with a token cannot follow a redirect to another site, so it gets the link.
+    if (req.query["link"] === "1") res.json({ url: stored.signedUrl });
+    else res.redirect(302, stored.signedUrl);
     return;
   }
 

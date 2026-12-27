@@ -75,6 +75,12 @@ export interface StoredSubagentRun {
   finishedAt: number | null;
 }
 
+/** An agent's conversation with its tool calls and what they returned. */
+export interface SavedAgentThread {
+  messages: Array<{ role: "user" | "assistant"; content: unknown }>;
+  savedAt: number;
+}
+
 export interface WorkspaceSubagentRunEntry {
   run: StoredSubagentRun;
   conversationTitle: string;
@@ -326,6 +332,7 @@ export function mergeSubagentMetadata(
     incoming.steeringReceipts
   );
   const effectiveAccess = incoming.effectiveAccess ?? existing.effectiveAccess;
+  const customType = incoming.customType ?? existing.customType;
   const merged: SubagentRunMetadata = {
     ...(existing.modelId !== undefined ? { modelId: existing.modelId } : {}),
     ...(incoming.modelId !== undefined ? { modelId: incoming.modelId } : {}),
@@ -357,6 +364,7 @@ export function mergeSubagentMetadata(
     ...(incoming.billedCostUsd !== undefined ? { billedCostUsd: incoming.billedCostUsd } : {}),
     ...(contextManifest ? { contextManifest } : {}),
     ...(effectiveAccess ? { effectiveAccess } : {}),
+    ...(customType ? { customType } : {}),
     ...(steeringReceipts ? { steeringReceipts } : {}),
   };
   const parsed = SubagentRunMetadataSchema.safeParse(merged);
@@ -728,6 +736,56 @@ export class SubagentRunRepository {
     return result.changes;
   }
 
+  /**
+   * Saves what an agent knows, so that a later answer can continue it. A chat keeps this for the
+   * agents that worked last.
+   */
+  async saveThread(
+    userId: string,
+    { conversationId, runId, keep }: { conversationId: string; runId: string; keep: number },
+    { messages, savedAt }: SavedAgentThread
+  ): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      const run = await tx.get(
+        `SELECT 1 AS found FROM subagent_runs
+         WHERE id = ? AND user_id = ? AND conversation_id = ? AND ${HAS_OWNED_PARENT}`,
+        [runId, userId, conversationId]
+      );
+      if (!run) return;
+      await tx.run(
+        `INSERT INTO subagent_threads (run_id, user_id, conversation_id, thread_json, updated_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(run_id) DO UPDATE SET
+           thread_json = excluded.thread_json, updated_at = excluded.updated_at`,
+        [runId, userId, conversationId, JSON.stringify(messages), savedAt]
+      );
+      await tx.run(
+        `DELETE FROM subagent_threads
+         WHERE user_id = ? AND conversation_id = ? AND run_id NOT IN (
+           SELECT run_id FROM subagent_threads
+           WHERE user_id = ? AND conversation_id = ?
+           ORDER BY updated_at DESC, run_id LIMIT ?
+         )`,
+        [userId, conversationId, userId, conversationId, keep]
+      );
+    })();
+  }
+
+  async loadThread(
+    userId: string,
+    conversationId: string,
+    runId: string
+  ): Promise<SavedAgentThread | null> {
+    const row = await this.db.get<{ thread_json: string; updated_at: number | string }>(
+      `SELECT thread_json, updated_at FROM subagent_threads
+       WHERE run_id = ? AND user_id = ? AND conversation_id = ?`,
+      [runId, userId, conversationId]
+    );
+    if (!row) return null;
+    const messages = JSON.parse(row.thread_json) as SavedAgentThread["messages"];
+    return { messages, savedAt: Number(row.updated_at) };
+  }
+
   async listByConversation(
     userId: string,
     conversationId: string,
@@ -783,7 +841,7 @@ export class SubagentRunRepository {
     })();
   }
 
-  /** Returns the chronological attempt chain (root run + follow-ups linked by parentAgentId). */
+  /** An agent's run, its follow-ups and its reruns, oldest first. Agents it started are left out. */
   async listAttempts(
     userId: string,
     conversationId: string,
@@ -792,7 +850,8 @@ export class SubagentRunRepository {
     const rows = await this.db.all<SubagentRunRow>(
       `SELECT ${SUBAGENT_RUN_COLUMNS}
        FROM subagent_runs
-       WHERE user_id = ? AND conversation_id = ? AND (id = ? OR parent_agent_id = ?)
+       WHERE user_id = ? AND conversation_id = ? AND (id = ?
+         OR (parent_agent_id = ? AND (id LIKE 'followup-%' OR id LIKE 'rerun-%')))
          AND ${HAS_OWNED_PARENT}
        ORDER BY started_at ASC, updated_at ASC, id ASC
        LIMIT ?`,

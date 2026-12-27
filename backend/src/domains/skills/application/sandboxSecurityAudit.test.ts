@@ -6,12 +6,12 @@ import test from "node:test";
 import {
   initSandbox,
   cleanupSandbox,
-  executeWrite,
   resolveSandboxPath,
   SandboxSecurityError,
-} from "./sandboxManager.js";
+} from "../../../platform/sandbox/sandboxManager.js";
+import { executeWrite } from "../../../testSupport/fileTools.js";
 
-test("SECURITY AUDIT: Symlink traversal via non-existent nested target is strictly blocked", () => {
+test("SECURITY AUDIT: Symlink traversal via non-existent nested target is strictly blocked", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "sec-audit-symlink-"));
   const outsideDir = fs.mkdtempSync(path.join(os.tmpdir(), "sec-audit-outside-"));
   process.env["SANDBOX_BASE_DIR"] = tmpDir;
@@ -38,7 +38,7 @@ test("SECURITY AUDIT: Symlink traversal via non-existent nested target is strict
     );
 
     // Attempting executeWrite to that path must fail safely
-    const writeRes = executeWrite("escape_link/pwned.txt", "malicious payload", paths);
+    const writeRes = await executeWrite("escape_link/pwned.txt", "malicious payload", paths);
     assert.equal(writeRes.isError, true);
     assert.ok(writeRes.content.includes("Symlink escape from workspace detected"));
     assert.equal(

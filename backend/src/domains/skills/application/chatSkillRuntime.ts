@@ -5,8 +5,9 @@ import {
 } from "./anthropicToolLoop.js";
 import { getSkillChatPort } from "./skillRepositoryProvider.js";
 import type { ChatSkill } from "./chatSkillContext.js";
-import { initSandbox } from "./sandboxManager.js";
-import { SANDBOX_TOOLS, executeSandboxTool } from "./sandboxTools.js";
+import { initSandbox } from "../../../platform/sandbox/sandboxManager.js";
+import { SANDBOX_TOOLS } from "../../../platform/sandbox/toolDefinitions.js";
+import { executeSandboxTool } from "./sandboxTools.js";
 import { SKILL_TOOL_DEFINITION } from "./skillToolHandler.js";
 
 export interface ChatSkillRuntimeRequest {

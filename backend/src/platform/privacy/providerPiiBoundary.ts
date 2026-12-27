@@ -42,6 +42,11 @@ export function unredactedImagesAllowed(): boolean {
   return vaultScope.getStore()?.allowUnredactedImages === true;
 }
 
+/** False while personal details are redacted and the user did not agree to send images as they are. */
+export function imagesMayBeSent(): boolean {
+  return !activeProviderPiiVault() || unredactedImagesAllowed();
+}
+
 /** Request header the client sends while "Redact PII before provider" is on. */
 export const PII_REDACTION_HEADER = "x-sara-redact-pii";
 /** Request header the client sends after the user agreed to send images that cannot be redacted. */

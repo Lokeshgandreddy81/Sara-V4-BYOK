@@ -786,6 +786,14 @@ export const SubagentRunMetadataSchema = z.object({
   contextManifest: SubagentContextManifestSchema.optional(),
   effectiveAccess: SubagentEffectiveAccessSchema.optional(),
   steeringReceipts: z.array(SubagentSteeringReceiptSchema).max(50).optional(),
+  /** The agent's type, when the lead defined it in this chat. All others are found by name. */
+  customType: z
+    .object({
+      description: z.string().trim().min(1).max(2_000),
+      systemPrompt: z.string().trim().min(1).max(12_000),
+      canStartAgents: z.boolean(),
+    })
+    .optional(),
 });
 
 export const WorkspaceSessionFilterSchema = z.enum([
@@ -1273,6 +1281,7 @@ const ChatSwarmStateSchema = z.object({
         role: z.string().max(120),
         objective: z.string().max(2_000),
         doNotCover: z.array(z.string().max(200)).max(6).optional(),
+        parentAgentId: z.string().min(1).max(120).optional(),
         handoffFrom: z.array(z.string().max(120)).max(CHAT_SWARM_LIMITS.handoffFrom).optional(),
         scratchFiles: z.array(z.string().max(160)).max(8).optional(),
         archetype: z.enum(CHAT_AGENT_ARCHETYPES).optional(),

@@ -28,6 +28,11 @@ export interface DoomLoopGuard {
   reset: () => void;
 }
 
+/** After one of these the same call can have another result, such as tests after a fix. */
+const CHANGES_FILES: ReadonlySet<string> = new Set(["Write", "Edit", "ApplyPatch"]);
+/** Asked again and again on purpose, to see how something is getting on. */
+const FOLLOWS_WORK: ReadonlySet<string> = new Set(["BashSession"]);
+
 const DEFAULT_MAX_IDENTICAL_CALLS = 3;
 const DEFAULT_MAX_CONSECUTIVE_ERRORS = 2;
 
@@ -142,6 +147,7 @@ export function createDoomLoopGuard(options?: DoomLoopGuardOptions): DoomLoopGua
   );
 
   const statsBySignature = new Map<string, DoomLoopSignatureStats>();
+  const changeSignatures = new Set<string>();
   let lastSignature: string | null = null;
   let consecutiveStreak = 0;
 
@@ -162,6 +168,8 @@ export function createDoomLoopGuard(options?: DoomLoopGuardOptions): DoomLoopGua
         };
       }
 
+      if (FOLLOWS_WORK.has(toolName)) return { blocked: false };
+
       const activeStreak = lastSignature === signature ? consecutiveStreak : 0;
       if (stats.count >= maxIdenticalCalls || activeStreak >= maxIdenticalCalls) {
         const streakNote = activeStreak > 1 ? ` (${activeStreak} consecutive)` : "";
@@ -178,6 +186,13 @@ export function createDoomLoopGuard(options?: DoomLoopGuardOptions): DoomLoopGua
 
     recordResult(toolName: string, input: Record<string, unknown>, isError: boolean): void {
       const signature = computeToolCallSignature(toolName, input);
+      if (CHANGES_FILES.has(toolName) && !isError) {
+        // Changes that are made again and again still count.
+        for (const other of statsBySignature.keys()) {
+          if (!changeSignatures.has(other)) statsBySignature.delete(other);
+        }
+        changeSignatures.add(signature);
+      }
       const existing = statsBySignature.get(signature);
       if (existing) {
         existing.count += 1;
@@ -209,6 +224,7 @@ export function createDoomLoopGuard(options?: DoomLoopGuardOptions): DoomLoopGua
 
     reset(): void {
       statsBySignature.clear();
+      changeSignatures.clear();
       lastSignature = null;
       consecutiveStreak = 0;
     },

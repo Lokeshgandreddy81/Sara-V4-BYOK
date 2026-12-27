@@ -15,6 +15,7 @@ import {
   supportsSwarmTools,
   supportsSwarmToolsForModel,
 } from "./swarmToolAdapters.js";
+import { imageBlocks } from "../../../platform/sandbox/toolImage.js";
 import type { SwarmToolDefinition } from "../application/swarmWorkspaceTools.js";
 import {
   attachImagesToLastUserMessage,
@@ -647,6 +648,70 @@ test("every tool adapter sends attached images in its provider's own format", as
   assert.equal((gemini?.["tools"] as unknown[]).length, 1);
 });
 
+test("a picture that a tool showed goes to every provider after the results of the tools", async (context) => {
+  const bodies: Array<Record<string, unknown>> = [];
+  context.mock.method(globalThis, "fetch", async (_url: string | URL, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)) as Record<string, unknown>);
+    return new Response(JSON.stringify({ error: { message: "enough" } }), { status: 400 });
+  });
+  const turn = {
+    messages: [
+      { role: "user" as const, content: "What does the chart show?" },
+      {
+        role: "assistant" as const,
+        content: [{ type: "tool_use", id: "call-1", name: "Read", input: { path: "chart.png" } }],
+      },
+      {
+        role: "user" as const,
+        content: [
+          { type: "tool_result", tool_use_id: "call-1", content: "[Picture chart.png]" },
+          ...imageBlocks("Read", [{ mimeType: "image/png", base64Data: "iVBORw0KGgo=" }]),
+        ],
+      },
+    ],
+    systemPrompt: "Use tools.",
+    tools: [tool],
+    signal: new AbortController().signal,
+  };
+  const adapters = [
+    createAnthropicSwarmToolTurnAdapter({
+      modelId: "claude-sonnet-5.5",
+      injectedApiKey: "fixture-anthropic-key",
+      injectedBaseUrl: "https://1.1.1.1/v1",
+    }),
+    createOpenAiCompatibleSwarmToolTurnAdapter({
+      modelId: "gpt-6-luna",
+      injectedApiKey: "fixture-openai-key",
+      injectedBaseUrl: "https://1.1.1.1/v1",
+    }),
+    createGeminiSwarmToolTurnAdapter({
+      modelId: "gemini-3.8-flash",
+      injectedApiKey: "fixture-google-key",
+      injectedBaseUrl: "https://1.1.1.1/v1beta",
+    }),
+  ];
+  for (const adapter of adapters) await adapter!.runToolTurn(turn).catch(() => undefined);
+  const [anthropic, openAi, gemini] = bodies;
+
+  const kinds = (blocks: unknown) => (blocks as Array<{ type: string }>).map(({ type }) => type);
+  const last = (list: unknown) => (list as Array<Record<string, unknown>>).at(-1)!;
+  assert.deepEqual(kinds(last(anthropic!["messages"])["content"]), [
+    "tool_result",
+    "text",
+    "image",
+  ]);
+  const openAiMessages = openAi!["messages"] as Array<Record<string, unknown>>;
+  assert.deepEqual(
+    openAiMessages.slice(-2).map(({ role }) => role),
+    ["tool", "user"]
+  );
+  assert.deepEqual(kinds(last(openAiMessages)["content"]), ["text", "image_url"]);
+  assert.deepEqual(
+    (last(gemini!["contents"])["parts"] as object[]).map((part) => Object.keys(part)[0]),
+    ["functionResponse", "text", "inlineData"]
+  );
+});
+
 test("sub-agents get a note in place of image data", () => {
   const history = attachImagesToLastUserMessage(
     [{ role: "user" as const, content: "What is in this?" }],
@@ -655,6 +720,14 @@ test("sub-agents get a note in place of image data", () => {
   const forked = withoutImageData(history);
   assert.doesNotMatch(JSON.stringify(forked), /AAAA/);
   assert.match(JSON.stringify(forked), /An image the user attached/);
+  const answers = [
+    { type: "tool_result", tool_use_id: "call-1", content: "[Picture]" },
+    ...imageBlocks("Read", [{ mimeType: "image/png", base64Data: "AAAA" }]),
+  ];
+  assert.match(
+    JSON.stringify(withoutImageData([{ role: "user" as const, content: answers }])),
+    /A picture that a tool showed/
+  );
   // Text-only history is returned unchanged.
   const plain = [{ role: "user" as const, content: "Hi" }];
   assert.deepEqual(withoutImageData(plain), plain);

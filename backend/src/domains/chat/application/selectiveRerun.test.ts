@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import type { Request, Response } from "express";
 import type { SelectiveRerunResponse, TeamPreset } from "@charan-interiors/contracts";
+import { alsoServingResponsesApi } from "../providers/openAiResponsesMock.js";
 import type { StoredSubagentRun } from "../repositories/subagentRunRepository.js";
+import { scriptedClaudeResponse, type ScriptedReply } from "../../../testSupport/scriptedChat.js";
+import { findEarlierAgents } from "./agentThread.js";
+import { conversationSandboxDirs } from "./chat.service.js";
 import { computeSelectiveRerunPlan, executeSelectiveRerun } from "./selectiveRerun.js";
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "sara-selective-rerun-"));
@@ -20,6 +25,7 @@ const { ConversationRepository } =
   await import("../../conversations/repositories/conversationRepository.js");
 const { SubagentRunRepository } = await import("../repositories/subagentRunRepository.js");
 const { TeamPresetRepository } = await import("../repositories/teamPresetRepository.js");
+const { UsageBudgetRepository } = await import("../repositories/usageBudgetRepository.js");
 const { saveProviderCredential, deleteProviderCredential } =
   await import("../../credentials/application/credentialVault.js");
 const { handleSelectiveRerunTeam } = await import("../http/chat.controller.js");
@@ -361,7 +367,7 @@ test("handleSelectiveRerunTeam re-runs disputed member + downstream + verifier w
   }> = [];
 
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = alsoServingResponsesApi(async (input, init) => {
     const url =
       typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     const headers = new Headers(init?.headers);
@@ -408,7 +414,7 @@ test("handleSelectiveRerunTeam re-runs disputed member + downstream + verifier w
       }),
       { status: 200, headers: { "content-type": "application/json" } }
     );
-  }) as typeof fetch;
+  });
 
   try {
     // 1. Cross-owner re-run must be refused (404) with zero provider calls.
@@ -616,7 +622,7 @@ test("selective re-run is refused while a team member's latest run is still queu
   }
 });
 
-test("selective re-run refuses tool/workspace specialists with 400 and zero provider calls, while allowing settled tool siblings", async () => {
+test("selective re-run refuses specialists that need an approval with 400 and zero provider calls, while allowing settled ones", async () => {
   const ownerId = "owner-selective-tools";
   await saveProviderCredential(ownerId, "openai", {
     apiKey: "sk-openai-tools-key-123456",
@@ -643,11 +649,11 @@ test("selective re-run refuses tool/workspace specialists with 400 and zero prov
         modelId: "gpt-6.2-sol",
       },
       {
-        id: "reader-worker",
-        name: "Repo Reader",
-        role: "Repo Reader",
-        typeName: "repo-reader",
-        objective: "Inspect workspace files",
+        id: "browser-worker",
+        name: "Page Tester",
+        role: "Page Tester",
+        typeName: "browser",
+        objective: "Click through the page",
         providerId: "openai",
         modelId: "gpt-6.2-sol",
       },
@@ -668,7 +674,7 @@ test("selective re-run refuses tool/workspace specialists with 400 and zero prov
   const repo = new SubagentRunRepository();
   for (const [id, memberId, role, typeName] of [
     ["sub-impl-1", "impl-worker", "Implementer", "implementer"],
-    ["sub-reader-1", "reader-worker", "Repo Reader", "repo-reader"],
+    ["sub-browser-1", "browser-worker", "Page Tester", "browser"],
     ["sub-res-1", "research-worker", "Context Analyst", "research"],
   ] as const) {
     await repo.upsertRun(ownerId, {
@@ -689,7 +695,7 @@ test("selective re-run refuses tool/workspace specialists with 400 and zero prov
 
   const prevFetch = globalThis.fetch;
   let fetchCalls = 0;
-  globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = alsoServingResponsesApi(async (_input, init) => {
     fetchCalls += 1;
     const parsed = typeof init?.body === "string" ? JSON.parse(init.body) : {};
     return new Response(
@@ -708,32 +714,30 @@ test("selective re-run refuses tool/workspace specialists with 400 and zero prov
       }),
       { status: 200, headers: { "content-type": "application/json" } }
     );
-  }) as typeof fetch;
+  });
 
   try {
-    // 1. Disputing implementer + repo-reader must return 400 naming both and make 0 provider calls.
+    // 1. Disputing implementer + browser must return 400 naming both and make 0 provider calls.
     const refused = await invokeHandler(handleSelectiveRerunTeam, {
       uid: ownerId,
       params: { conversationId: conversation.id },
       body: {
         teamPresetId: team.id,
         parentRunId,
-        disputedMemberIds: ["impl-worker", "reader-worker"],
+        disputedMemberIds: ["impl-worker", "browser-worker"],
       },
     });
     assert.equal(refused.status, 400);
     const errMsg = String(refused.body["error"] ?? "");
-    assert.match(errMsg, /Code Implementer/);
-    assert.match(errMsg, /Repo Reader/);
-    assert.match(errMsg, /implementer/);
-    assert.match(errMsg, /repo-reader/);
+    assert.match(errMsg, /"Code Implementer" \(impl-worker, type: implementer\)/);
+    assert.match(errMsg, /"Page Tester" \(browser-worker, type: browser\)/);
     assert.equal(
       fetchCalls,
       0,
-      "Tool/workspace specialists must be refused before any provider call"
+      "Specialists that need an approval must be refused before any provider call"
     );
 
-    // 2. Disputing only the text-only research sibling succeeds while settled tool siblings are preserved.
+    // 2. Disputing only the research sibling succeeds while the settled others are preserved.
     const allowed = await invokeHandler(handleSelectiveRerunTeam, {
       uid: ownerId,
       params: { conversationId: conversation.id },
@@ -829,7 +833,7 @@ test("selective re-run enforces hard-dollar mode pre-flight (0 calls on unpriced
   const prevMaxCost = process.env["SWARM_MAX_RUN_COST_USD"];
 
   let fetchCalls = 0;
-  globalThis.fetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = alsoServingResponsesApi(async (_input, init) => {
     fetchCalls += 1;
     const parsed = typeof init?.body === "string" ? JSON.parse(init.body) : {};
     return new Response(
@@ -848,7 +852,7 @@ test("selective re-run enforces hard-dollar mode pre-flight (0 calls on unpriced
       }),
       { status: 200, headers: { "content-type": "application/json" } }
     );
-  }) as typeof fetch;
+  });
 
   try {
     // 1. Hard-dollar mode refuses unpriced downstream member BEFORE the first provider call (0 calls).
@@ -920,6 +924,9 @@ test("selective re-run enforces hard-dollar mode pre-flight (0 calls on unpriced
         apiKey: "sk-openai-budget-key-123456",
         baseUrl: "https://93.184.216.34/v1",
       },
+      loadAccess: async () => ({ userId: ownerId, workspaceDir: tempDir, userTexts: [] }),
+      finishBy: Date.now() + 60_000,
+      signal: AbortSignal.timeout(60_000),
       subagentRunRepository: repo,
       budget: {
         hardDollarMode: true,
@@ -983,4 +990,247 @@ test("selective re-run enforces hard-dollar mode pre-flight (0 calls on unpriced
     if (prevMaxCost === undefined) delete process.env["SWARM_MAX_RUN_COST_USD"];
     else process.env["SWARM_MAX_RUN_COST_USD"] = prevMaxCost;
   }
+});
+
+test("a helper of a member, or a reply to the user, is never taken for a team member", () => {
+  const preset = makePreset([
+    { id: "auditor", name: "Auditor", role: "Auditor", typeName: "research", objective: "Audit" },
+  ]);
+  const { rerunOrder } = computeSelectiveRerunPlan(preset, [
+    makePriorRun({ id: "sub-1", role: "Auditor", status: "failed", updatedAt: 1 }),
+    makePriorRun({
+      id: "sub-2",
+      role: "Auditor",
+      status: "completed",
+      parentAgentId: "sub-1",
+      updatedAt: 2,
+    }),
+    makePriorRun({
+      id: "followup-1",
+      role: "Auditor",
+      status: "completed",
+      parentAgentId: "sub-1",
+      updatedAt: 3,
+    }),
+  ]);
+  assert.deepEqual(
+    rerunOrder.map(({ previousRun, reason }) => [previousRun?.id, reason]),
+    [["sub-1", "failed"]]
+  );
+});
+
+/** A saved chat with a team, whose models say `replies`, one a turn. */
+async function openTeamChat(
+  context: TestContext,
+  members: TeamPreset["members"],
+  replies: ScriptedReply[]
+) {
+  const owner = `owner-${randomUUID()}`;
+  await saveProviderCredential(owner, "anthropic", {
+    apiKey: "sk-ant-fixture-only-token",
+    baseUrl: "https://93.184.216.35/v1",
+  });
+  const { id: conversationId } = await new ConversationRepository().create(
+    owner,
+    "Team",
+    "claude-sonnet-5.5"
+  );
+  const { id: teamPresetId } = await new TeamPresetRepository().create(owner, {
+    name: "Team",
+    description: "",
+    projectId: null,
+    members,
+  });
+  const requests: string[] = [];
+  context.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    requests.push(String(init?.body));
+    const reply = replies[requests.length - 1]!;
+    return scriptedClaudeResponse(requests.length, reply, { stream: false });
+  });
+  const rerun = (disputed: string) =>
+    invokeHandler(handleSelectiveRerunTeam, {
+      uid: owner,
+      params: { conversationId },
+      body: {
+        teamPresetId,
+        parentRunId: "run-1",
+        disputedMemberIds: [disputed],
+        model: "claude-sonnet-5.5",
+      },
+    });
+  return { owner, conversationId, requests, rerun };
+}
+
+test("a member that runs again reads for itself, and is the one to continue afterwards", async (context) => {
+  const { owner, conversationId, requests, rerun } = await openTeamChat(
+    context,
+    [
+      {
+        id: "reader",
+        name: "Reader",
+        role: "Reader",
+        typeName: "repo-reader",
+        objective: "How long is the notice?",
+      },
+    ],
+    [
+      { calls: [{ name: "read_file", input: { path: "terms.md" } }] },
+      { text: "Two weeks (terms.md:1)." },
+      { text: "The notice is two weeks." },
+    ]
+  );
+  const { workspaceDir } = conversationSandboxDirs(conversationId);
+  fs.mkdirSync(workspaceDir, { recursive: true });
+  fs.writeFileSync(path.join(workspaceDir, "terms.md"), "Cancel within two weeks.\n");
+  const runs = new SubagentRunRepository();
+  await runs.upsertRun(owner, {
+    id: `sub-${owner}`,
+    conversationId,
+    parentRunId: "run-1",
+    role: "Reader",
+    typeName: "repo-reader",
+    status: "completed",
+    summary: "One month.",
+  });
+
+  const { status, body } = await rerun("reader");
+  assert.equal(status, 200, JSON.stringify(body));
+  const { rerunMembers, verifierConclusion } = body as unknown as SelectiveRerunResponse;
+  assert.match(requests[1]!, /Cancel within two weeks/);
+  assert.equal(
+    rerunMembers[0]!.summary,
+    "Two weeks (terms.md:1).\n\n[Citation check: 1/1 citations verified.]"
+  );
+  assert.equal(verifierConclusion, "The notice is two weeks.");
+
+  const rerunId = rerunMembers[0]!.subagentId!;
+  const attempts = await runs.listAttempts(owner, conversationId, `sub-${owner}`);
+  assert.deepEqual(
+    attempts.map(({ id, toolEvents }) => [id, toolEvents.map(({ toolName }) => toolName)]),
+    [
+      [`sub-${owner}`, []],
+      [rerunId, ["read_file"]],
+    ]
+  );
+  const earlier = findEarlierAgents(await runs.listByConversation(owner, conversationId));
+  assert.deepEqual(
+    earlier.map(({ run }) => run.id),
+    [rerunId]
+  );
+
+  // What it used counts, so a monthly limit that is reached stops the next one.
+  const usage = new UsageBudgetRepository();
+  const { totalRuns, totalOutputTokens } = await usage.getUsageSummary(owner);
+  assert.deepEqual([totalRuns, totalOutputTokens], [1, requests.length]);
+  await usage.recordUsageEvent(owner, {
+    source: "chat",
+    modelId: "claude-sonnet-5.5",
+    providerId: "anthropic",
+    inputTokens: 1,
+    outputTokens: 1,
+    estimatedCostUsd: 2,
+  });
+  await usage.setBudget(owner, {
+    monthlyBudgetUsd: 1,
+    alertThresholdPct: 80,
+    hardCapEnabled: true,
+  });
+  const refused = await rerun("reader");
+  assert.equal(refused.status, 402);
+  assert.match(String(refused.body["error"]), /monthly budget that you set/);
+  assert.equal(requests.length, 3);
+});
+
+test("a member that runs again gets the whole reports it builds on", async (context) => {
+  const member = (id: string, handoffFrom: string[] = []): TeamPreset["members"][number] => ({
+    id,
+    name: id,
+    role: id,
+    typeName: "research",
+    objective: `Task of ${id}`,
+    handoffFrom,
+  });
+  const { owner, conversationId, requests, rerun } = await openTeamChat(
+    context,
+    [member("facts"), member("writer", ["facts"])],
+    [{ text: "Rewritten." }, { text: "Conclusion." }]
+  );
+  // The summary of a run holds the first 2,000 characters.
+  const report = `Facts. ${"More. ".repeat(500)}The last fact.`;
+  await new SubagentRunRepository().upsertRun(owner, {
+    id: `facts-${owner}`,
+    conversationId,
+    parentRunId: "run-1",
+    role: "facts",
+    typeName: "research",
+    status: "completed",
+    summary: report.slice(0, 2_000),
+    messages: [
+      { role: "user", content: "Task of facts" },
+      { role: "assistant", content: report },
+    ],
+  });
+  const { status, body } = await rerun("writer");
+  assert.equal(status, 200, JSON.stringify(body));
+  assert.equal(requests.length, 2);
+  for (const request of requests) assert.match(request, /Facts\..*The last fact\./);
+});
+
+test("a member that went on in a later answer keeps what it reported in this one", async (context) => {
+  const member = (id: string): TeamPreset["members"][number] => ({
+    id,
+    name: id,
+    role: id,
+    typeName: "research",
+    objective: `Task of ${id}`,
+  });
+  const { owner, conversationId, requests, rerun } = await openTeamChat(
+    context,
+    [member("pricing"), member("limits")],
+    [{ text: "10 euros." }, { text: "10 euros, at most 5 users." }]
+  );
+  const agent = (id: string, summary: string) => ({
+    id: `${id}-${owner}`,
+    name: id,
+    role: "research",
+    objective: `Task of ${id}`,
+    status: "completed",
+    summary,
+  });
+  const agents = [agent("pricing", "9 euros."), agent("limits", "At most 5 users.")];
+  await new ConversationRepository().appendMessage(owner, conversationId, {
+    role: "assistant",
+    content: "Answer",
+    status: "complete",
+    metadata: { swarmState: { swarmId: "run-1", agents, messages: [], toolEvents: [] } },
+  });
+  const runs = new SubagentRunRepository();
+  for (const { id, name, summary } of agents) {
+    const isContinued = name === "limits";
+    await runs.upsertRun(owner, {
+      id,
+      conversationId,
+      parentRunId: isContinued ? "run-2" : "run-1",
+      role: name,
+      typeName: "research",
+      status: "completed",
+      summary: isContinued ? "The limit was raised in May." : summary,
+    });
+  }
+
+  const { status, body } = await rerun("pricing");
+  assert.equal(status, 200, JSON.stringify(body));
+  const { rerunMembers, reusedMembers } = body as unknown as SelectiveRerunResponse;
+  assert.deepEqual(
+    [...rerunMembers, ...reusedMembers].map(({ memberId, action, summary }) => [
+      memberId,
+      action,
+      summary,
+    ]),
+    [
+      ["pricing", "rerun", "10 euros."],
+      ["limits", "reused", "At most 5 users."],
+    ]
+  );
+  assert.equal(requests.length, 2);
 });

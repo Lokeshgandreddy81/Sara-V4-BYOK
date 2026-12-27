@@ -424,13 +424,9 @@ export async function runCodingTests({
 }
 
 /**
- * Learner code runs in a fresh V8 context that holds no object from the host
- * realm: a host function or builtin would hand back the host `Function`
- * constructor (`console.log.constructor("return process")()`) and with it the
- * whole server. Console, assertions and the output buffers are therefore built
- * inside the context by a bootstrap script; the host only ever receives
- * primitive strings from it, and any context value the host must inspect (a
- * thrown error) is described inside the context under the same timeout.
+ * Defines what an exercise can use inside the engine, and returns the two functions with which the
+ * outside reads what was printed and what was thrown. Everything they need is taken before learner
+ * code can replace it.
  */
 const SANDBOX_BOOTSTRAP = `"use strict";
 (() => {
@@ -442,7 +438,6 @@ const SANDBOX_BOOTSTRAP = `"use strict";
   const apply = Reflect.apply;
   const is = Object.is;
   const freeze = Object.freeze;
-  const defineProperty = Object.defineProperty;
   const BaseError = Error;
   let out = "";
   let err = "";
@@ -482,7 +477,6 @@ const SANDBOX_BOOTSTRAP = `"use strict";
       throw assertionError(message ?? "Expected " + format(expected) + ", received " + format(actual));
     }
   };
-  defineProperty(BaseError, "prepareStackTrace", { value: undefined, writable: false, configurable: false });
   globalThis.console = freeze({
     log: (...args) => { out += line(args); },
     info: (...args) => { out += line(args); },
@@ -494,99 +488,88 @@ const SANDBOX_BOOTSTRAP = `"use strict";
   };
   globalThis.assertEqual = assertEqual;
   globalThis.assertDeepEqual = assertEqual;
-  const drain = () => {
-    const result = out + "\\u0000" + err;
-    out = "";
-    err = "";
-    return result;
-  };
+  const drain = () => ({ first: out, second: err });
   const describe = (error) => {
     if (error === null || (typeof error !== "object" && typeof error !== "function")) {
-      return toStr(error) + "\\u0000";
+      return { first: toStr(error), second: "" };
     }
     let message = "";
     let stack = "";
     try { const m = error.message; message = typeof m === "string" ? m : toStr(error); } catch {}
     try { const s = error.stack; stack = typeof s === "string" ? s : ""; } catch {}
-    return message + "\\u0000" + stack;
+    return { first: message, second: stack };
   };
-  return [drain, describe];
+  return { drain, describe };
 })()`;
 
 /**
- * Worker-thread body. Each case gets a fresh context built by the bootstrap; the
- * worker only posts plain strings and booleans back. The main thread enforces a
- * wall-clock deadline and terminates the worker, which also stops promise jobs
- * that loop forever after a case, and the worker gets no environment variables
- * and a capped heap.
+ * Learner code runs in QuickJS, a JavaScript engine compiled to WebAssembly. `node:vm` is no
+ * security boundary: an error of the server that reaches the code hands over the server with it.
+ * Here there is no object of the server to reach. Each case gets an engine of its own.
  */
 const SANDBOX_WORKER_SOURCE = `"use strict";
 const { parentPort, workerData } = require("node:worker_threads");
-const vm = require("node:vm");
-const { code, testCases, timeoutMs, bootstrap } = workerData;
-const split = (value) => {
-  if (typeof value !== "string") return ["", ""];
-  const index = value.indexOf("\\u0000");
-  return index === -1 ? [value, ""] : [value.slice(0, index), value.slice(index + 1)];
-};
-const { types } = require("node:util");
-const isTimeout = (error) => {
-  if (!types.isNativeError(error) || types.isProxy(error)) return false;
-  const descriptor = Object.getOwnPropertyDescriptor(error, "code");
-  return descriptor !== undefined && "value" in descriptor && descriptor.value === "ERR_SCRIPT_EXECUTION_TIMEOUT";
-};
-const userScript = new vm.Script(code, { filename: "answer.js" });
-const cases = [];
-for (const tc of testCases) {
-  const started = Date.now();
-  const context = vm.createContext(Object.create(null), { codeGeneration: { strings: false, wasm: false } });
-  const [drain, describe] = new vm.Script(bootstrap, { filename: "sandbox-bootstrap.js" }).runInContext(context);
-  const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0 };
-  const flush = () => {
-    const [out, err] = split(drain());
-    result.out += out;
-    result.err += err;
-  };
-  try {
-    userScript.runInContext(context, { timeout: timeoutMs, displayErrors: false });
-    if (typeof tc.assertionCode === "string" && tc.assertionCode.trim().length > 0) {
-      const value = new vm.Script(tc.assertionCode, { filename: "test-" + tc.id + ".js" })
-        .runInContext(context, { timeout: timeoutMs, displayErrors: false });
-      flush();
-      if (value === false) {
-        result.error = 'Test case "' + tc.name + '" returned false.';
-      } else {
-        result.passed = true;
-      }
-    } else {
-      flush();
-      result.passed = true;
-    }
-  } catch (error) {
-    flush();
-    if (isTimeout(error)) {
-      result.timedOut = true;
-    } else {
+const { code, testCases, timeoutMs, bootstrap, memoryBytes, modules } = workerData;
+(async () => {
+  const { newQuickJSWASMModuleFromVariant } = await import(modules.core);
+  const { default: variant } = await import(modules.engine);
+  const cases = [];
+  for (const tc of testCases) {
+    const runtime = (await newQuickJSWASMModuleFromVariant(variant)).newRuntime();
+    runtime.setMemoryLimit(memoryBytes);
+    runtime.setMaxStackSize(512 * 1024);
+    let until = Infinity;
+    let wasStopped = false;
+    runtime.setInterruptHandler(() => (wasStopped ||= performance.now() > until));
+    const context = runtime.newContext();
+    /** Calls into the engine, where learner code may run, for a limited time. */
+    const within = (limitMs, work) => {
+      wasStopped = false;
+      until = performance.now() + limitMs;
       try {
-        context.__saraDescribe = describe;
-        context.__saraError = error;
-        const [message, stack] = split(
-          new vm.Script("globalThis.__saraDescribe(globalThis.__saraError)").runInContext(context, {
-            timeout: 1000,
-            displayErrors: false,
-          })
-        );
+        return work();
+      } finally {
+        until = Infinity;
+      }
+    };
+    const helpers = context.unwrapResult(context.evalCode(bootstrap, "sandbox-bootstrap.js"));
+    const drain = context.getProp(helpers, "drain");
+    const describe = context.getProp(helpers, "describe");
+    const ask = (helper, ...args) => {
+      const answer = within(1000, () => context.callFunction(helper, context.undefined, ...args));
+      if (answer.error) return ["", ""];
+      return ["first", "second"].map((key) => context.getString(context.getProp(answer.value, key)));
+    };
+
+    const started = performance.now();
+    const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0 };
+    const evaluate = (source, name) => {
+      const answer = within(timeoutMs, () => context.evalCode(source, name));
+      if (!answer.error) return answer.value;
+      result.timedOut = wasStopped;
+      if (!wasStopped) {
+        const [message, stack] = ask(describe, answer.error);
         result.error = message || "Execution error";
-        result.stack = stack;
-      } catch {
-        result.error = "Execution error";
+        // The engine leaves out where a syntax error is unless asked for the stack.
+        result.stack = stack && message + "\\n" + stack;
+      }
+      return undefined;
+    };
+    let value = evaluate(code, "answer.js");
+    if (value && typeof tc.assertionCode === "string" && tc.assertionCode.trim()) {
+      value = evaluate(tc.assertionCode, "test-" + tc.id + ".js");
+      if (value && context.typeof(value) === "boolean" && context.dump(value) === false) {
+        result.error = 'Test case "' + tc.name + '" returned false.';
+        value = undefined;
       }
     }
+    result.passed = value !== undefined;
+    [result.out, result.err] = ask(drain);
+    result.durationMs = Math.round(performance.now() - started);
+    cases.push(result);
   }
-  result.durationMs = Date.now() - started;
-  cases.push(result);
-}
-parentPort.postMessage(cases);
+  parentPort.postMessage(cases);
+})();
 `;
 
 interface SandboxCaseResult {
@@ -599,7 +582,7 @@ interface SandboxCaseResult {
   durationMs: number;
 }
 
-const SANDBOX_HEAP_LIMIT_MB = 64;
+const SANDBOX_MEMORY_BYTES = 64 * 1024 * 1024;
 const SANDBOX_DEADLINE_SLACK_MS = 2_000;
 
 function runCasesInWorker(
@@ -620,12 +603,14 @@ function runCasesInWorker(
         })),
         timeoutMs,
         bootstrap: SANDBOX_BOOTSTRAP,
+        memoryBytes: SANDBOX_MEMORY_BYTES,
+        modules: {
+          core: import.meta.resolve("quickjs-emscripten-core"),
+          engine: import.meta.resolve("@jitl/quickjs-wasmfile-release-sync"),
+        },
       },
-      resourceLimits: {
-        maxOldGenerationSizeMb: SANDBOX_HEAP_LIMIT_MB,
-        maxYoungGenerationSizeMb: 16,
-        stackSizeMb: 4,
-      },
+      execArgv: [],
+      resourceLimits: { maxOldGenerationSizeMb: 128 },
       stdout: true,
       stderr: true,
     });
@@ -649,7 +634,7 @@ function runCasesInWorker(
 
 /**
  * Strips common TypeScript type annotations so learners can write light TS
- * directly inside the isolated VM sandbox without needing external compilers.
+ * directly inside the sandbox without needing external compilers.
  */
 function stripLightweightTypeScript(code: string): string {
   // Note: for full TS/other languages, use `runCodingTests` with a process recipe.
@@ -671,8 +656,8 @@ export interface RunCodingTestCasesOptions {
 
 /**
  * Executes JS/TS learner code against structured `CodingTestCase[]` in a worker
- * thread, each case in a fresh `node:vm` context holding no host object, with
- * per-case and wall-clock timeouts, and captures stdout/stderr + diagnostics.
+ * thread, each case in a QuickJS engine of its own, with per-case and wall-clock
+ * timeouts, and captures stdout/stderr + diagnostics.
  */
 export async function runCodingTestCases({
   code,
@@ -693,7 +678,7 @@ export async function runCodingTestCases({
   const diagnostics: CodingDiagnostic[] = [];
   const caseResults: CodingTestCaseResult[] = [];
 
-  // Compile user code once first to catch syntax errors with exact line/column diagnostics.
+  // Compiled here but never run: V8 says best where a syntax error is.
   try {
     void new vm.Script(executableCode, { filename: "answer.js" });
   } catch (error) {

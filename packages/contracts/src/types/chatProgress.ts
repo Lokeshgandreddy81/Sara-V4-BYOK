@@ -126,6 +126,8 @@ export interface ChatSubagentNode extends ChatSubagentAccounting {
   role: string;
   objective: string;
   doNotCover?: string[];
+  /** The agent that started this one. Left out for the agents of the lead. */
+  parentAgentId?: string;
   handoffFrom?: string[];
   scratchFiles?: string[];
   archetype?: ChatAgentArchetype;
@@ -306,6 +308,11 @@ export interface ChatPermissionRequest {
    * prompt offers no "always" choice.
    */
   oneTime?: boolean;
+  /**
+   * Only the user may answer this. The app must not do it for them, whatever the mode or their
+   * earlier answers.
+   */
+  needsUser?: boolean;
   /** Present when the connector asks for information: approving submits these fields. */
   form?: { fields: ChatElicitationField[] };
 }

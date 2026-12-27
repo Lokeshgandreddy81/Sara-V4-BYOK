@@ -1,5 +1,6 @@
 import type { ProviderId } from "@charan-interiors/contracts";
 import { logEvent } from "../../../platform/observability/logger.js";
+import type { ToolImage } from "../../../platform/sandbox/toolImage.js";
 import { classifyProviderFailure, ProviderStalledError } from "../providers/providerErrors.js";
 
 export interface SwarmToolTurnDefinition {
@@ -63,6 +64,8 @@ export interface SwarmToolTurnAdapter {
   readonly modelUsed: string;
   /** Unknown for a model the user typed in. */
   readonly contextWindowTokens?: number | undefined;
+  /** Whether the model can see pictures. Not known for a model the user typed in. */
+  readonly seesImages?: boolean | undefined;
   runToolTurn(params: SwarmToolTurnParams): Promise<SwarmToolTurnResult>;
   streamToolTurn?(
     params: SwarmToolTurnParams,
@@ -79,10 +82,15 @@ export function isPlainRecord(value: unknown): value is Record<string, unknown> 
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-/** An image the user attached to the turn, as base64. */
-export interface ToolLoopImage {
-  mimeType: string;
-  base64Data: string;
+/** An image that the user attached or a tool showed, as base64. */
+export type ToolLoopImage = ToolImage;
+
+/** What a tool returns to the loop that called it. */
+export interface ToolLoopResult {
+  content: string;
+  isError?: boolean;
+  terminatesTurn?: boolean;
+  images?: readonly ToolLoopImage[] | undefined;
 }
 
 /**
@@ -100,6 +108,11 @@ export function readImageBlock(
   if (typeof mimeType !== "string" || typeof data !== "string" || !data) return null;
   return { mimeType, data };
 }
+
+/** Whether a message answers tool calls. The pictures in it are what those tools showed. */
+export const holdsToolResults = ({ content }: { content: unknown }): boolean =>
+  Array.isArray(content) &&
+  content.some((block) => isPlainRecord(block) && block["type"] === "tool_result");
 
 /** Puts the turn's images on the latest user message, after its text. */
 export function attachImagesToLastUserMessage<T extends { role: string; content: unknown }>(
@@ -138,10 +151,13 @@ export function withoutImageData<T extends { role: string; content: unknown }>(
   return messages.map((message) => {
     if (!Array.isArray(message.content)) return message;
     let changed = false;
+    const from = holdsToolResults(message)
+      ? "A picture that a tool showed"
+      : "An image the user attached";
     const content = (message.content as unknown[]).map((block) => {
       if (isPlainRecord(block) && readImageBlock(block)) {
         changed = true;
-        return { type: "text", text: "[An image the user attached; ask the lead to describe it.]" };
+        return { type: "text", text: `[${from}; ask the lead to describe it.]` };
       }
       return block;
     });

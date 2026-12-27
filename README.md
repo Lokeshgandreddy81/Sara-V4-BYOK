@@ -114,7 +114,7 @@ The root [`package.json`](package.json) owns the workspace commands, and [CI](.g
 
 ## Security
 
-Production must use authenticated identity and an isolated execution runtime (Vercel Sandbox on Vercel, Docker for the standalone server). Keep `SANDBOX_MODE=unsafe-local` limited to development and tests. Report vulnerabilities through GitHub Private Vulnerability Reporting.
+Production must use authenticated identity and an isolated execution runtime (Vercel Sandbox on Vercel, Docker for the standalone server). In development, commands run behind the sandbox of macOS or Linux. `SANDBOX_MODE=unsafe-local` has no walls and is meant for tests. Commands reach only package sites and what the user allows; see [DEPLOY.md](DEPLOY.md). Report vulnerabilities through GitHub Private Vulnerability Reporting.
 
 ## License
 
