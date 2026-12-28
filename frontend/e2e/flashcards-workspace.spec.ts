@@ -248,7 +248,7 @@ async function runFlow(
   let rateCalled = false;
   const sara = await openSara(page, {
     providers: ["anthropic"],
-    done: () => ({ flashcards: flashcardsPayload }),
+    done: () => ({ content: "", flashcards: flashcardsPayload }),
   });
 
   await page.route("**/api/chat/flashcards/*/reveal", async (route) => {
