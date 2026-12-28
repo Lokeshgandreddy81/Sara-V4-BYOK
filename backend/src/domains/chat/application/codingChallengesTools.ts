@@ -307,7 +307,16 @@ export async function executeCodingChallengeTool(
           (acc, [langKey, code]) => {
             const trimmed = code.trim();
             if (!trimmed) return acc;
-            acc[normalizeSolutionLanguageKey(langKey)] = code;
+            const normalized = normalizeSolutionLanguageKey(langKey);
+            if (
+              !normalized ||
+              normalized === "__proto__" ||
+              normalized === "constructor" ||
+              normalized === "prototype"
+            ) {
+              return acc;
+            }
+            acc[normalized] = code;
             return acc;
           },
           {}
@@ -429,7 +438,10 @@ export async function executeCodingChallengeTool(
       testCases: pythonCases,
       timeoutMs: input.timeoutMs ?? 5_000,
     });
-    const hiddenById = new Map(challenge.testCases.map((tc) => [tc.id, Boolean(tc.hidden)]));
+    const hiddenById = new Map<string, boolean>();
+    for (const tc of challenge.testCases) {
+      hiddenById.set(tc.id, (hiddenById.get(tc.id) ?? false) || Boolean(tc.hidden));
+    }
     caseResults = (testResult.caseResults ?? []).map((res) => ({
       ...res,
       ...(hiddenById.get(res.id) ? { hidden: true } : {}),
@@ -455,7 +467,10 @@ export async function executeCodingChallengeTool(
 
   const solutionRevealed = record.solutionRevealed || passed || input.revealSolution === true;
 
-  // Mask hidden test case actual/expected details when not revealed
+  // Mask hidden test case details everywhere (caseResults, testResult, stdout/stderr, diagnostics)
+  // when hidden tests exist and the solution has not yet been revealed.
+  const hasHiddenCases = caseResults.some((res) => Boolean(res.hidden));
+  const shouldScrubHidden = hasHiddenCases && !solutionRevealed;
   const safeCaseResults: CodingTestCaseResult[] = caseResults.map((res) => {
     if (!res.hidden || solutionRevealed) return res;
     return {
@@ -467,15 +482,32 @@ export async function executeCodingChallengeTool(
       ...(res.durationMs !== undefined ? { durationMs: res.durationMs } : {}),
     };
   });
+  const safeDiagnostics = shouldScrubHidden
+    ? (testResult.diagnostics ?? []).filter((d) => !/expected|received|assert/i.test(d.message))
+    : (testResult.diagnostics ?? []);
+  const safeTestResult: CodingTestResult = shouldScrubHidden
+    ? {
+        ...testResult,
+        stdout: "",
+        stderr: "",
+        stdoutTruncated: false,
+        stderrTruncated: false,
+        caseResults: safeCaseResults,
+        diagnostics: safeDiagnostics,
+      }
+    : {
+        ...testResult,
+        caseResults: safeCaseResults,
+      };
 
   const grade: CodingGradeResult = {
     challengeId: challenge.id,
     passed,
     passedCount,
     totalCount,
-    testResult,
+    testResult: safeTestResult,
     caseResults: safeCaseResults,
-    diagnostics: testResult.diagnostics ?? [],
+    diagnostics: safeDiagnostics,
     solutionRevealed,
     ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
     ...(solutionRevealed && challenge.referenceSolutions !== undefined

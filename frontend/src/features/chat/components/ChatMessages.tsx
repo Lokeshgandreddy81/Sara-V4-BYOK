@@ -3097,7 +3097,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           <button
             type="button"
             onClick={jumpToLatest}
-            className={`chat-jump-to-latest group absolute bottom-4 z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] focus-visible:ring-offset-2 ${isGeneratingLatest ? "is-generating" : ""}`}
+            className={`chat-jump-to-latest group absolute z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] focus-visible:ring-offset-2 ${isGeneratingLatest ? "is-generating" : ""}`}
             aria-label={
               isGeneratingLatest
                 ? "Generating response. Jump to latest message"
@@ -3120,7 +3120,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
             {isGeneratingLatest && (
               <span
                 aria-hidden="true"
-                className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-[#3b5cf6]"
+                className="absolute -top-[1px] -right-[1px] box-content size-[7px] rounded-full border-[1.5px] border-[var(--surface-base,#ffffff)] bg-[#3b5cf6]"
               />
             )}
           </button>

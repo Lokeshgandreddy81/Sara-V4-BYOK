@@ -20,7 +20,6 @@ import {
   Copy,
   Eye,
   FileText,
-  FlaskConical,
   History,
   Lightbulb,
   Loader2,
@@ -353,10 +352,24 @@ function parseProseCallExample(
   code: string,
   starterCode?: string
 ): { input: string; output: string; explanation?: string } | null {
-  const trimmed = code.trim();
-  if (!trimmed || trimmed.includes("\n")) return null;
+  const collapsed = code
+    .trim()
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (collapsed.length === 0 || collapsed.length > 2) return null;
+  const trimmed =
+    collapsed.length === 2 && collapsed[1]!.startsWith("//")
+      ? `${collapsed[0]} ${collapsed[1]}`
+      : collapsed.length === 1
+        ? collapsed[0]!
+        : "";
+  if (!trimmed) return null;
   const match =
-    /^[A-Za-z_$][\w$]*\s*\(([\s\S]+?)\)\s*;?\s*\/\/\s*(?:returns?|output:?)\s*(.+)$/i.exec(trimmed);
+    /^[A-Za-z_$][\w$]*\s*\(([\s\S]+?)\)\s*(?:;\s*)?\/\/\s*(?:returns?|output:?)\s*(.+)$/i.exec(
+      trimmed
+    );
   if (!match) return null;
   const rawArgs = (match[1] ?? "").trim();
   let output = (match[2] ?? "").trim();
@@ -429,6 +442,7 @@ function renderRichCodingMarkdown(markdown: string, starterCode?: string): React
         blocks.push(
           <pre
             key={`pre-${key++}`}
+            data-keep-theme="true"
             data-testid="coding-markdown-code-block"
             className="coding-slim-scroll my-2.5 overflow-hidden whitespace-pre-wrap break-words rounded-lg border-0 px-3 py-2.5 font-mono text-[12px] leading-[1.6] text-[var(--text-strong,#161616)]"
           >
@@ -1165,7 +1179,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   };
   const handleCopyText = (id: string, text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(text);
+      void navigator.clipboard.writeText(text).catch(() => {});
     }
     setCopiedExampleId(id);
     window.setTimeout(() => {
@@ -1368,6 +1382,18 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                   className="h-3.5 w-3.5 accent-[var(--text-strong,#161616)]"
                 />
               </label>
+              <label className="flex cursor-pointer items-center justify-between gap-2">
+                <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+                  Autocomplete
+                </span>
+                <input
+                  type="checkbox"
+                  data-testid="coding-setting-autocomplete"
+                  checked={editorSettings.autocomplete}
+                  onChange={(e) => updateEditorSettings({ autocomplete: e.target.checked })}
+                  className="h-3.5 w-3.5 accent-[var(--text-strong,#161616)]"
+                />
+              </label>
             </div>
           )}
         </div>
@@ -1416,14 +1442,21 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   const renderSolutionView = () => {
     const codeByLanguage = parsedSolutions?.codeByLanguage ?? {};
     const activeLangKey = normalizeSolutionLanguageKey(solutionLang);
-    const exactCode = codeByLanguage[activeLangKey];
+    const exactCode = Object.hasOwn(codeByLanguage, activeLangKey)
+      ? codeByLanguage[activeLangKey]
+      : undefined;
+    const challengeLangKey = normalizeSolutionLanguageKey(challenge.language);
     const fallbackLang =
       exactCode !== undefined
         ? activeLangKey
-        : codeByLanguage[normalizeSolutionLanguageKey(challenge.language)] !== undefined
-          ? normalizeSolutionLanguageKey(challenge.language)
-          : (Object.keys(codeByLanguage)[0] ?? normalizeSolutionLanguageKey(challenge.language));
-    const activeCode = exactCode ?? codeByLanguage[fallbackLang] ?? displayedSolution ?? "";
+        : Object.hasOwn(codeByLanguage, challengeLangKey)
+          ? challengeLangKey
+          : (Object.keys(codeByLanguage)[0] ?? challengeLangKey);
+    const activeCode =
+      exactCode ??
+      (Object.hasOwn(codeByLanguage, fallbackLang) ? codeByLanguage[fallbackLang] : undefined) ??
+      displayedSolution ??
+      "";
     const isFallback = exactCode === undefined && Object.keys(codeByLanguage).length > 0;
     const displayedLangLabel = getCodingLanguageLabel(fallbackLang);
     const requestedLangLabel = getCodingLanguageLabel(activeLangKey);
@@ -1510,6 +1543,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
               )}
 
               <pre
+                data-keep-theme="true"
                 data-testid="coding-solution-code"
                 className="coding-slim-scroll m-0 overflow-x-auto whitespace-pre-wrap break-words px-3.5 pt-3 pb-4 font-mono text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)]"
               >
@@ -1687,7 +1721,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                         <div key={tc.id} className="group space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold tracking-[-0.005em] text-[var(--text-strong,#161616)]">
-                              <span>
+                              <span className="shrink-0 whitespace-nowrap">
                                 {sampleHeadingPrefix} {index + 1}:
                               </span>
                               {tc.name ? (
@@ -1737,7 +1771,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                               </div>
                             ) : (
                               tc.assertionCode && (
-                                <pre className="coding-slim-scroll m-0 overflow-hidden whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[var(--text-strong,#161616)]">
+                                <pre
+                                  data-keep-theme="true"
+                                  className="coding-slim-scroll m-0 overflow-hidden whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[var(--text-strong,#161616)]"
+                                >
                                   {tc.assertionCode}
                                 </pre>
                               )
@@ -1838,9 +1875,24 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                 className="h-3 w-[1px] shrink-0 bg-[var(--border-weak,rgba(0,0,0,0.12))]"
                 aria-hidden="true"
               />
-              <span className="shrink-0 whitespace-nowrap text-[11.5px] font-medium text-[var(--text-muted,#737373)]">
-                {editorSettings.tabSize === "auto" ? "Auto" : `${editorSettings.tabSize} spaces`}
-              </span>
+              <button
+                type="button"
+                data-testid="coding-auto-toggle"
+                aria-pressed={editorSettings.autocomplete}
+                title={
+                  editorSettings.autocomplete
+                    ? "Autocomplete: On — click to disable (interview mode)"
+                    : "Autocomplete: Off (interview mode) — click to enable"
+                }
+                onClick={() => updateEditorSettings({ autocomplete: !editorSettings.autocomplete })}
+                className={`coding-challenge-compact-btn inline-flex h-6 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[5px] border-0 bg-transparent px-1.5 text-[11.5px] font-medium transition-colors hover:bg-[var(--surface-inset,#ededed)] ${
+                  editorSettings.autocomplete
+                    ? "text-[var(--text-strong,#161616)]"
+                    : "text-[var(--text-muted,#737373)] line-through opacity-65 hover:opacity-100"
+                }`}
+              >
+                <span>Auto</span>
+              </button>
             </div>
             <div
               className="flex shrink-0 items-center gap-0.5"
@@ -2071,11 +2123,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
               )}
             </button>
             <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-              {bypassesSandbox && !canRunPreview ? (
-                <span className="hidden truncate text-[11px] text-[var(--text-muted,#737373)] sm:inline">
-                  Review only · JS runs in sandbox
-                </span>
-              ) : grade ? (
+              {grade ? (
                 <span className="truncate text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
                   Attempt {grade.attemptNumber}
                 </span>
@@ -2156,10 +2204,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             </div>
             <div className="mt-2.5 flex items-center justify-between gap-2">
               <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
-                {bypassesSandbox
-                  ? "Review only · JS runs in sandbox"
-                  : grade
-                    ? `Attempt ${grade.attemptNumber}`
+                {grade
+                  ? `Attempt ${grade.attemptNumber}`
+                  : bypassesSandbox
+                    ? ""
                     : "Sandboxed execution · 30s timeout"}
               </span>
               <button
@@ -2306,7 +2354,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
           </div>
 
           {trayOpen && (
-            <div className="min-h-0 flex-1 overflow-y-auto px-3.5 py-2.5 text-[12px]">
+            <div className="min-h-0 flex-1 overflow-y-auto px-3.5 pt-2.5 pb-4 text-[12px]">
               {bottomTab === "testcase" && (
                 <div>
                   {(() => {
@@ -2482,51 +2530,55 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                                 .map((arg) => (arg.name ? `${arg.name} = ${arg.value}` : arg.value))
                                 .join(", ")
                             : null;
-                          return (
-                            <div
-                              data-testid="coding-testcase-card"
-                              className="coding-workspace-example-card rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-2"
-                            >
-                              <div className="mb-1 flex items-center justify-between gap-2">
-                                {selectedCase.name ? (
-                                  <p className="m-0 text-[11px] font-medium text-[var(--text-muted,#737373)]">
-                                    {selectedCase.name}
-                                  </p>
-                                ) : (
-                                  <span />
-                                )}
-                                {!parsedCase && isTranslatedPythonCase ? (
-                                  <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#52525b)]">
-                                    Python
-                                  </span>
-                                ) : !parsedCase && bypassesSandbox ? (
-                                  <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted,#737373)]">
-                                    {getCodingLanguageLabel(challenge.language) === "JavaScript"
-                                      ? "JS"
-                                      : getCodingLanguageLabel(challenge.language)}
-                                  </span>
-                                ) : null}
-                              </div>
-                              {parsedCase ? (
-                                <div className="coding-code-io space-y-0.5 text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
-                                  <div className="overflow-x-auto whitespace-pre-wrap break-words">
-                                    <span className="font-semibold text-[var(--text-weak,#52525b)]">
-                                      Input:{" "}
-                                    </span>
-                                    <span>{caseInputSummary}</span>
+                          return parsedCase ? (
+                            <div data-testid="coding-testcase-card" className="space-y-3 pt-0.5">
+                              {parsedCase.args.map((arg, argIdx) => (
+                                <div key={argIdx} className="space-y-1">
+                                  <div className="text-[11.5px] font-medium text-[var(--text-muted,#737373)]">
+                                    {arg.name || `arg${argIdx + 1}`} =
                                   </div>
-                                  <div className="overflow-x-auto whitespace-pre-wrap break-words">
-                                    <span className="font-semibold text-[var(--text-weak,#52525b)]">
-                                      Output:{" "}
-                                    </span>
-                                    <span>{parsedCase.expected}</span>
+                                  <div className="coding-lc-testcase-field overflow-x-auto whitespace-pre-wrap break-words rounded-lg px-3 py-2 font-mono text-[12.5px] leading-[1.5]">
+                                    {arg.value}
                                   </div>
                                 </div>
-                              ) : (
-                                <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
-                                  {selectedCase.assertionCode ?? "Evaluated on submit."}
-                                </pre>
+                              ))}
+                              <span className="sr-only">
+                                Input: {caseInputSummary} Output: {parsedCase.expected}
+                              </span>
+                            </div>
+                          ) : (
+                            <div
+                              data-testid="coding-testcase-card"
+                              className="coding-lc-testcase-field rounded-lg px-3 py-2.5"
+                            >
+                              {(selectedCase.name || isTranslatedPythonCase || bypassesSandbox) && (
+                                <div className="mb-1.5 flex items-center justify-between gap-2">
+                                  {selectedCase.name ? (
+                                    <p className="m-0 text-[11px] font-medium text-[var(--text-muted,#737373)]">
+                                      {selectedCase.name}
+                                    </p>
+                                  ) : (
+                                    <span />
+                                  )}
+                                  {isTranslatedPythonCase ? (
+                                    <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#52525b)]">
+                                      Python
+                                    </span>
+                                  ) : bypassesSandbox ? (
+                                    <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted,#737373)]">
+                                      {getCodingLanguageLabel(challenge.language) === "JavaScript"
+                                        ? "JS"
+                                        : getCodingLanguageLabel(challenge.language)}
+                                    </span>
+                                  ) : null}
+                                </div>
                               )}
+                              <pre
+                                data-keep-theme="true"
+                                className="coding-slim-scroll m-0 overflow-x-auto whitespace-pre-wrap break-words bg-transparent p-0 font-mono text-[11.5px] leading-[1.6] text-[var(--text-strong,#161616)]"
+                              >
+                                {selectedCase.assertionCode ?? "Evaluated on submit."}
+                              </pre>
                             </div>
                           );
                         })()}
@@ -2732,7 +2784,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                                         <p className="m-0 mb-1 text-[10.5px] font-medium text-[var(--text-muted,#737373)]">
                                           {selected.passed ? "Passed assertion" : "Assertion"}
                                         </p>
-                                        <pre className="coding-code-io m-0 overflow-x-auto whitespace-pre-wrap break-words bg-transparent p-0 text-[11.5px] text-[var(--text-strong,#161616)]">
+                                        <pre
+                                          data-keep-theme="true"
+                                          className="coding-code-io m-0 overflow-x-auto whitespace-pre-wrap break-words bg-transparent p-0 text-[11.5px] text-[var(--text-strong,#161616)]"
+                                        >
                                           {matchedCase.assertionCode}
                                         </pre>
                                       </>
@@ -2779,7 +2834,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                                   </div>
                                 )}
                                 {selected.error && (
-                                  <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] px-3 py-2 font-mono text-[11.5px] text-[var(--sara-rose-text,#be123c)]">
+                                  <pre
+                                    data-keep-theme="true"
+                                    className="m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] px-3 py-2 font-mono text-[11.5px] text-[var(--sara-rose-text,#be123c)]"
+                                  >
                                     {selected.error}
                                   </pre>
                                 )}
@@ -2826,7 +2884,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                                 </p>
                               )}
                               {activeWorkspaceResult.testResult.stdout && (
-                                <pre className="max-h-40 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
+                                <pre
+                                  data-keep-theme="true"
+                                  className="max-h-40 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]"
+                                >
                                   {activeWorkspaceResult.testResult.stdout}
                                 </pre>
                               )}
@@ -2836,7 +2897,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                                 </p>
                               )}
                               {activeWorkspaceResult.testResult.stderr && (
-                                <pre className="max-h-40 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
+                                <pre
+                                  data-keep-theme="true"
+                                  className="max-h-40 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]"
+                                >
                                   {activeWorkspaceResult.testResult.stderr}
                                 </pre>
                               )}
@@ -2987,7 +3051,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                         </p>
                       )}
                       {testResult.stdout && (
-                        <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
+                        <pre
+                          data-keep-theme="true"
+                          className="max-h-48 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]"
+                        >
                           {testResult.stdout}
                         </pre>
                       )}
@@ -2997,7 +3064,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
                         </p>
                       )}
                       {testResult.stderr && (
-                        <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
+                        <pre
+                          data-keep-theme="true"
+                          className="max-h-48 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]"
+                        >
                           {testResult.stderr}
                         </pre>
                       )}
@@ -3018,7 +3088,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             data-testid="coding-solution-panel"
             className="mt-3 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2.5"
           >
-            {solutionAllowed && displayedSolution ? (
+            {solutionAllowed && (displayedSolution || displayedSolutions) ? (
               <div>
                 <button
                   type="button"

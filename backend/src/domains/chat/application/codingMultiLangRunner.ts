@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -109,17 +110,21 @@ def assertTrue(cond, message="Assertion failed"):
         raise AssertionError(message)
 `;
 
-function buildPythonDriver(cases: readonly CodingTestCase[]): string {
+function buildPythonDriver(cases: readonly CodingTestCase[], markerNonce: string): string {
   const serialized = JSON.stringify(
     cases.map((tc) => ({
       id: tc.id,
       name: tc.name,
+      hidden: Boolean(tc.hidden),
       assertionCode: tc.assertionCode ?? "",
       expectedOutput: tc.expectedOutput,
     }))
   );
   return `${PYTHON_ASSERT_PREAMBLE}
 import contextlib as _ctx, io as _io, time as _time, traceback as _tb
+_sara_assert_eq = assertEqual
+_sara_assert_deep_eq = assertDeepEqual
+_sara_assert_true = assertTrue
 _sara_cases = _sara_json.loads(${JSON.stringify(serialized)})
 _sara_results = []
 for _tc in _sara_cases:
@@ -134,13 +139,17 @@ for _tc in _sara_cases:
     _sara_last["actual"] = None
     _sara_last["expected"] = None
     try:
-        _ns = {"assertEqual": assertEqual, "assertDeepEqual": assertDeepEqual, "assertTrue": assertTrue}
+        _user_ns = {}
         with _ctx.redirect_stdout(_out), _ctx.redirect_stderr(_err):
             with open("answer.py", "r", encoding="utf-8") as _f:
                 _src = _f.read()
-            exec(compile(_src, "answer.py", "exec"), _ns)
+            exec(compile(_src, "answer.py", "exec"), _user_ns)
             if _tc["assertionCode"].strip():
-                exec(compile(_tc["assertionCode"], f"test-{_tc['id']}.py", "exec"), _ns)
+                _assert_ns = dict(_user_ns)
+                _assert_ns["assertEqual"] = _sara_assert_eq
+                _assert_ns["assertDeepEqual"] = _sara_assert_deep_eq
+                _assert_ns["assertTrue"] = _sara_assert_true
+                exec(compile(_tc["assertionCode"], f"test-{_tc['id']}.py", "exec"), _assert_ns)
         if _sara_last["has"]:
             _actual = _sara_last["actual"]
             _expected = _sara_last["expected"]
@@ -162,6 +171,7 @@ for _tc in _sara_cases:
     _entry = {
         "id": _tc["id"],
         "name": _tc["name"],
+        "hidden": bool(_tc.get("hidden")),
         "passed": _passed,
         "durationMs": _ms,
         "stdout": _out.getvalue(),
@@ -174,7 +184,7 @@ for _tc in _sara_cases:
     if _expected is not None:
         _entry["expected"] = str(_expected)
     _sara_results.append(_entry)
-print("__SARA_RESULTS__" + _sara_json.dumps(_sara_results))
+print("__SARA_RESULTS_${markerNonce}__" + _sara_json.dumps(_sara_results))
 `;
 }
 
@@ -282,12 +292,19 @@ export async function runOsSandboxedPreview({
         };
       }
 
-      const driverPath = path.join(paths.workspaceDir, "_sara_driver.py");
-      await fs.writeFile(driverPath, buildPythonDriver(testCases), "utf8");
-      const res = await runCommand(executor, "python3 _sara_driver.py", paths, {
-        timeoutMs,
-        sites: [],
-      });
+      const markerNonce = randomBytes(16).toString("hex");
+      const resultMarker = `__SARA_RESULTS_${markerNonce}__`;
+      const driverPath = path.join(paths.workspaceDir, `_sara_driver_${markerNonce}.py`);
+      await fs.writeFile(driverPath, buildPythonDriver(testCases, markerNonce), "utf8");
+      const res = await runCommand(
+        executor,
+        `python3 -c 'import os,sys;p=sys.argv[1];s=open(p,"r",encoding="utf-8").read();os.unlink(p);exec(compile(s,p,"exec"),{"__name__":"__main__"})' _sara_driver_${markerNonce}.py`,
+        paths,
+        {
+          timeoutMs,
+          sites: [],
+        }
+      );
       if (res.timedOut) {
         const err = capOutput(res.stderr);
         return {
@@ -309,7 +326,7 @@ export async function runOsSandboxedPreview({
           })),
         };
       }
-      const markerIdx = res.stdout.lastIndexOf("__SARA_RESULTS__");
+      const markerIdx = res.stdout.lastIndexOf(resultMarker);
       if (markerIdx === -1) {
         const out = capOutput(res.stdout);
         const err = capOutput(res.stderr);
@@ -333,9 +350,9 @@ export async function runOsSandboxedPreview({
         };
       }
 
-      const rawResults = JSON.parse(
-        res.stdout.slice(markerIdx + "__SARA_RESULTS__".length)
-      ) as Array<CodingTestCaseResult & { stdout?: string; stderr?: string }>;
+      const rawResults = JSON.parse(res.stdout.slice(markerIdx + resultMarker.length)) as Array<
+        CodingTestCaseResult & { stdout?: string; stderr?: string }
+      >;
       const combinedOut = capOutput(rawResults.map((r) => r.stdout ?? "").join(""));
       const combinedErr = capOutput(
         [res.stderr, ...rawResults.map((r) => r.stderr ?? "")].filter(Boolean).join("\n")
@@ -344,7 +361,7 @@ export async function runOsSandboxedPreview({
         id: r.id,
         name: r.name,
         passed: Boolean(r.passed),
-        hidden: false,
+        hidden: Boolean(r.hidden),
         ...(r.durationMs !== undefined ? { durationMs: r.durationMs } : {}),
         ...(r.actual !== undefined ? { actual: r.actual } : {}),
         ...(r.expected !== undefined ? { expected: r.expected } : {}),

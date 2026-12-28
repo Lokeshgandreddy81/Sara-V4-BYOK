@@ -10,6 +10,7 @@ export interface CodingEditorSettings {
   tabSize: CodingEditorTabSizePref;
   wordWrap: boolean;
   lineNumbers: boolean;
+  autocomplete: boolean;
 }
 
 export const DEFAULT_CODING_EDITOR_SETTINGS: CodingEditorSettings = {
@@ -17,6 +18,7 @@ export const DEFAULT_CODING_EDITOR_SETTINGS: CodingEditorSettings = {
   tabSize: "auto",
   wordWrap: false,
   lineNumbers: true,
+  autocomplete: true,
 };
 
 export interface CodingWorkspaceLayoutPrefs {
@@ -31,7 +33,7 @@ export interface CodingWorkspaceLayoutPrefs {
 export const DEFAULT_CODING_WORKSPACE_LAYOUT: CodingWorkspaceLayoutPrefs = {
   problemPct: 32,
   saraPct: 27,
-  trayHeightPx: 228,
+  trayHeightPx: 244,
 };
 
 const SETTINGS_STORAGE_KEY = "sara_coding_editor_settings_v1";
@@ -57,6 +59,7 @@ function normalizeSettings(raw: unknown): CodingEditorSettings {
     tabSize,
     wordWrap: typeof obj.wordWrap === "boolean" ? obj.wordWrap : false,
     lineNumbers: typeof obj.lineNumbers === "boolean" ? obj.lineNumbers : true,
+    autocomplete: typeof obj.autocomplete === "boolean" ? obj.autocomplete : true,
   };
 }
 

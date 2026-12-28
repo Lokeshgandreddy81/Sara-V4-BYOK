@@ -490,11 +490,23 @@ const SANDBOX_BOOTSTRAP = `"use strict";
     warn: (...args) => { err += line(args); },
     error: (...args) => { err += line(args); },
   });
-  globalThis.assert = (condition, message = "Assertion failed") => {
-    if (!condition) throw assertionError(message);
-  };
-  globalThis.assertEqual = assertEqual;
-  globalThis.assertDeepEqual = assertEqual;
+  Object.defineProperty(globalThis, "assert", {
+    value: (condition, message = "Assertion failed") => {
+      if (!condition) throw assertionError(message);
+    },
+    writable: false,
+    configurable: false,
+  });
+  Object.defineProperty(globalThis, "assertEqual", {
+    value: assertEqual,
+    writable: false,
+    configurable: false,
+  });
+  Object.defineProperty(globalThis, "assertDeepEqual", {
+    value: assertEqual,
+    writable: false,
+    configurable: false,
+  });
   const drain = () => ({ first: out, second: err });
   const readAssertion = () => ({
     first: hasAssertion ? lastActual : "__SARA_NO_ASSERT__",

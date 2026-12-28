@@ -263,7 +263,21 @@ export const PoseCodingChallengeInputSchema = z
   .refine((input) => input.testCases.length > 0 || input.tests !== undefined, {
     message: "Provide at least one testCase or a tests process recipe.",
     path: ["testCases"],
-  });
+  })
+  .refine(
+    (input) => {
+      const seen = new Set<string>();
+      for (const tc of input.testCases) {
+        if (seen.has(tc.id)) return false;
+        seen.add(tc.id);
+      }
+      return true;
+    },
+    {
+      message: "Each testCase must have a unique id.",
+      path: ["testCases"],
+    }
+  );
 
 export const GradeCodingSubmissionInputSchema = z
   .object({

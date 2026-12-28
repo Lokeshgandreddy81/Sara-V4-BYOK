@@ -180,10 +180,54 @@ describe("codingEditorLanguages", () => {
       parsed.explanationMarkdown,
       "### Solution Explanation\n\nUse **two pointers** for $O(n)$."
     );
-    assert.deepEqual(parsed.codeByLanguage, {
-      javascript: "function f() { return 1; }",
-      python: "def f():\n    return 1",
-      cpp: "int f() { return 1; }",
+    assert.deepEqual(
+      { ...parsed.codeByLanguage },
+      {
+        javascript: "function f() { return 1; }",
+        python: "def f():\n    return 1",
+        cpp: "int f() { return 1; }",
+      }
+    );
+  });
+
+  it("parses multi-line assertDeepEqual and assert Expected harness assertions", () => {
+    const threeSum = parseAssertionExample(
+      "const res = threeSum([-1, 0, 1, 2, -1, -4]);\nconst normalized = res.map(t => t.sort((a,b)=>a-b));\nassertDeepEqual(normalized, [[-1, -1, 2], [-1, 0, 1]].map(t => t.sort((a,b)=>a-b)));",
+      "def threeSum(nums):"
+    );
+    assert.deepEqual(threeSum, {
+      fnName: "threeSum",
+      args: [{ name: "nums", value: "[-1, 0, 1, 2, -1, -4]" }],
+      expected: "[[-1, -1, 2], [-1, 0, 1]]",
     });
+
+    const twoSum = parseAssertionExample(
+      'const result = twoSum([2, 7, 11, 15], 9);\nassert(Array.isArray(result) && result[0] === 1 && result[1] === 2, "Expected [1, 2]");',
+      "function twoSum(nums, target) {}"
+    );
+    assert.deepEqual(twoSum, {
+      fnName: "twoSum",
+      args: [
+        { name: "nums", value: "[2, 7, 11, 15]" },
+        { name: "target", value: "9" },
+      ],
+      expected: "[1, 2]",
+    });
+  });
+
+  it("handles ReDoS, deeply nested arrays, and __proto__ keys safely", () => {
+    const start = Date.now();
+    const redos = parseCodingReferenceSolutions(
+      `# ${" ".repeat(50_000)}x`,
+      { __proto__: "evil", constructor: "evil", python: "return 1" },
+      "__proto__"
+    );
+    assert.ok(Date.now() - start < 250);
+    assert.equal(Object.hasOwn(redos.codeByLanguage, "__proto__"), false);
+    assert.equal(Object.hasOwn(redos.codeByLanguage, "constructor"), false);
+    assert.equal(redos.codeByLanguage.python, "return 1");
+
+    const deeplyNested = `assertEqual(f(${"[".repeat(1000)}1${"]".repeat(1000)}), 1);`;
+    assert.equal(transpileSimpleAssertionToPython(deeplyNested, "def f(x):"), null);
   });
 });

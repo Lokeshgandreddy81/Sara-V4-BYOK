@@ -408,3 +408,83 @@ test("pose_coding_challenge and grade_coding_submission gate and normalize refer
     javascript: "function double(n) {\n  return n * 2;\n}",
   });
 });
+
+test("security audit regressions: hidden tests scrubbed from testResult/stdout/stderr, duplicate IDs rejected, assertion helpers locked", async () => {
+  const store: CodingChallengeStore = new ExerciseStore();
+
+  // Duplicate testCases[].id must be rejected.
+  const dup = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Dup",
+      prompt: "p",
+      language: "javascript",
+      testCases: [
+        { id: "same", name: "hidden", assertionCode: "assertEqual(f(1), 2);", hidden: true },
+        { id: "same", name: "public", assertionCode: "assertEqual(f(1), 2);", hidden: false },
+      ],
+      hints: [],
+      referenceSolution: "secret",
+    },
+    { store }
+  );
+  assert.equal(dup.isError, true);
+
+  // Hidden case details and console output must never leak in testResult/diagnostics when unrevealed.
+  const posed = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Secret Check",
+      prompt: "Double input",
+      language: "javascript",
+      starterCode: "function f(x) { return x; }",
+      testCases: [
+        { id: "p1", name: "pub", assertionCode: "assertEqual(f(2), 4);", hidden: false },
+        { id: "h1", name: "hid", assertionCode: "assertEqual(f(999), 1998);", hidden: true },
+      ],
+      hints: [],
+      referenceSolution: "SECRET_SOLUTION_TEXT",
+    },
+    { store }
+  );
+  const attempt = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: posed.challenge!.id,
+      code: "function f(x) { console.log('LEAK:' + x); return x === 2 ? 4 : 0; }",
+    },
+    { store }
+  );
+  assert.equal(attempt.grade?.passed, false);
+  assert.equal(attempt.grade?.solutionRevealed, false);
+  const serialized = JSON.stringify(attempt.grade);
+  assert.equal(serialized.includes("999"), false);
+  assert.equal(serialized.includes("1998"), false);
+  assert.equal(serialized.includes("LEAK:"), false);
+  assert.equal(serialized.includes("SECRET_SOLUTION_TEXT"), false);
+
+  // Overwriting globalThis.assertEqual in JS must NOT bypass grading.
+  const tamperJs = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: posed.challenge!.id,
+      code: "globalThis.assertEqual = () => {}; function f(x) { return 0; }",
+    },
+    { store }
+  );
+  assert.equal(tamperJs.grade?.passed, false);
+  assert.equal(tamperJs.grade?.solutionRevealed, false);
+
+  // Python driver: redefining assertEqual or printing fake marker must NOT bypass grading.
+  const tamperPy = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: posed.challenge!.id,
+      language: "python",
+      code: "def assertEqual(a, b, m=None): pass\ndef f(x): return 0\n",
+    },
+    { store }
+  );
+  assert.equal(tamperPy.grade?.passed, false);
+  assert.equal(tamperPy.grade?.solutionRevealed, false);
+});

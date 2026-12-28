@@ -1779,29 +1779,40 @@ select:focus-visible,
 }
 
 .chat-jump-to-latest {
-  right: 8px;
+  right: max(
+    20px,
+    calc(50% - var(--chat-composer-max-width, var(--chat-content-max-width)) / 2 - 3.25rem)
+  );
+  bottom: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 8px;
-  background: var(--surface-base, #ffffff);
-  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.12));
-  color: var(--text-weak, #5c5c5c);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-base, #ffffff) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  color: var(--text-strong, #161616);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.05);
   cursor: pointer;
   transition:
     background-color 140ms ease,
     color 140ms ease,
-    border-color 140ms ease;
+    border-color 140ms ease,
+    box-shadow 140ms ease;
 }
 
-@media (max-width: 639px) {
-  .chat-jump-to-latest {
-    right: 12px;
-    bottom: 12px;
-  }
+[data-color-scheme="dark"] .chat-jump-to-latest {
+  background: color-mix(in srgb, var(--surface-raised, #252526) 94%, transparent);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-strong, #ececec);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.24);
 }
 
 /* Phones: dock the round jump control to the right gutter so footer actions
@@ -1822,20 +1833,46 @@ select:focus-visible,
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
+
+  [data-color-scheme="dark"] button.chat-jump-to-latest {
+    background: color-mix(in srgb, var(--surface-raised, #252526) 92%, transparent);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
 }
 
 .chat-jump-to-latest:hover {
   background: var(--surface-raised, #fafafa);
   color: var(--text-strong, #161616);
-  border-color: rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 0, 0, 0.24);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+[data-color-scheme="dark"] .chat-jump-to-latest:hover {
+  background: color-mix(in srgb, var(--surface-raised, #252526) 86%, #ffffff);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .chat-jump-to-latest:active {
   background: var(--surface-inset, #f2f2f2);
 }
 
+[data-color-scheme="dark"] .chat-jump-to-latest:active {
+  background: color-mix(in srgb, var(--surface-raised, #252526) 78%, #000000);
+}
+
 .chat-jump-to-latest.is-generating {
-  border-color: rgba(59, 92, 246, 0.35);
+  border-color: rgba(59, 92, 246, 0.45);
+}
+
+[data-color-scheme="dark"] .chat-jump-to-latest.is-generating {
+  border-color: rgba(118, 152, 253, 0.52);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3568,22 +3605,22 @@ select:focus-visible,
 }
 
 .coding-workspace-editor-textarea {
-  background: #f7f7f8;
-  border-color: rgba(0, 0, 0, 0.1);
+  background: var(--theme-code-bg, var(--surface-raised, #f7f7f8));
+  border-color: var(--border-weak, rgba(0, 0, 0, 0.1));
 }
 
 [data-color-scheme="dark"] .coding-workspace-editor-textarea {
-  background: var(--surface-raised, #1f1f1f);
-  border-color: rgba(255, 255, 255, 0.11);
+  background: var(--theme-code-bg, var(--surface-raised, #1f1f1f));
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.11));
 }
 
 .coding-cm-shell {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(0, 0, 0, 0.14);
+  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.14));
   border-radius: 12px;
   overflow: hidden;
-  background: #f7f7f8;
+  background: var(--theme-code-bg, var(--surface-raised, #f7f7f8));
 }
 
 .coding-cm-frame {
@@ -3612,9 +3649,9 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .coding-editor-statusbar {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.08));
   background: transparent;
-  color: rgba(235, 237, 240, 0.68);
+  color: var(--text-muted, rgba(235, 237, 240, 0.68));
 }
 
 .coding-lc-subtoolbar,
@@ -3624,43 +3661,55 @@ select:focus-visible,
 
 [data-color-scheme="dark"] .coding-lc-subtoolbar,
 [data-color-scheme="dark"] .coding-lc-actionbar {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.08));
 }
 
 .coding-lc-run-btn {
-  background: rgba(0, 0, 0, 0.06);
-  color: #161616;
+  background: var(--surface-inset, rgba(0, 0, 0, 0.06));
+  color: var(--text-strong, #161616);
 }
 
 .coding-lc-run-btn:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.11);
+  background: color-mix(in srgb, var(--text-strong) 12%, transparent);
 }
 
 [data-color-scheme="dark"] .coding-lc-run-btn {
-  background: rgba(255, 255, 255, 0.09);
-  color: #f4f4f5;
+  background: var(--surface-inset, rgba(255, 255, 255, 0.09));
+  color: var(--text-strong, #f4f4f5);
 }
 
 [data-color-scheme="dark"] .coding-lc-run-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.15);
+  background: color-mix(in srgb, var(--text-strong) 16%, transparent);
 }
 
 .coding-lc-submit-btn {
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
 }
 
 .coding-lc-submit-btn:hover:not(:disabled) {
-  background: #15803d;
+  background: #166534;
+}
+
+.coding-lc-submit-btn:disabled {
+  background: color-mix(in srgb, #15803d 14%, var(--surface-raised, #f4f4f5));
+  color: color-mix(in srgb, #166534 78%, var(--text-muted, #52525b));
+  opacity: 1;
 }
 
 [data-color-scheme="dark"] .coding-lc-submit-btn {
   background: rgba(44, 187, 93, 0.18);
-  color: #34d399;
+  color: #4ade80;
 }
 
 [data-color-scheme="dark"] .coding-lc-submit-btn:hover:not(:disabled) {
   background: rgba(44, 187, 93, 0.28);
+}
+
+[data-color-scheme="dark"] .coding-lc-submit-btn:disabled {
+  background: rgba(44, 187, 93, 0.12);
+  color: rgba(74, 222, 128, 0.56);
+  opacity: 1;
 }
 
 .coding-cm-shell-workspace {
@@ -3753,11 +3802,11 @@ select:focus-visible,
 
 /* Exact LeetCode dark/light Problem Statement typography, open-canvas examples, and subtle chips */
 .coding-problem-prose {
-  color: rgba(24, 24, 27, 0.88);
+  color: color-mix(in srgb, var(--text-strong, #161616) 88%, transparent);
 }
 
 [data-color-scheme="dark"] .coding-problem-prose {
-  color: rgba(235, 237, 240, 0.86);
+  color: color-mix(in srgb, var(--text-strong, #e6edf3) 88%, transparent);
 }
 
 .coding-problem-prose strong {
@@ -3766,16 +3815,16 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .coding-problem-prose strong {
-  color: #f5f5f5;
+  color: var(--text-strong, #f5f5f5);
 }
 
 .coding-problem-prose :not(pre) > code,
 .coding-lc-val {
   padding: 1px 5px;
   border-radius: 5px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: rgba(0, 0, 0, 0.045);
-  color: #27272a;
+  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.08));
+  background: var(--surface-inset, rgba(0, 0, 0, 0.045));
+  color: var(--text-strong, #27272a);
   font-size: 0.86em;
   font-weight: 500;
   font-family:
@@ -3785,15 +3834,16 @@ select:focus-visible,
 
 [data-color-scheme="dark"] .coding-problem-prose :not(pre) > code,
 [data-color-scheme="dark"] .coding-lc-val {
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(235, 237, 240, 0.84);
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.08));
+  background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+  color: color-mix(in srgb, var(--text-strong) 88%, transparent);
 }
 
 .coding-problem-prose pre {
-  border: 0;
+  border: 1px solid var(--theme-code-border, var(--border-weak, rgba(0, 0, 0, 0.08)));
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.032);
+  background: var(--theme-code-bg, var(--surface-raised, #f4f4f5));
+  color: var(--text-strong, #161616);
   padding: 10px 12px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -3802,17 +3852,19 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .coding-problem-prose pre {
-  background: rgba(255, 255, 255, 0.045);
+  border-color: var(--theme-code-border, var(--border-weak, rgba(255, 255, 255, 0.08)));
+  background: color-mix(in srgb, var(--text-strong) 5%, transparent);
+  color: var(--text-strong, #e6edf3);
 }
 
 .coding-workspace-example-card {
-  border: 0;
-  background: rgba(0, 0, 0, 0.028);
+  border: 1px solid var(--theme-code-border, var(--border-weak, rgba(0, 0, 0, 0.08)));
+  background: var(--theme-code-bg, var(--surface-raised, #f4f4f5));
 }
 
 [data-color-scheme="dark"] .coding-workspace-example-card {
-  border: 0;
-  background: rgba(255, 255, 255, 0.036);
+  border: 1px solid var(--theme-code-border, var(--border-weak, rgba(255, 255, 255, 0.08)));
+  background: color-mix(in srgb, var(--text-strong) 4.5%, transparent);
 }
 
 /* Real LeetCode examples sit directly on the open canvas — zero card box, zero borders */
@@ -3830,7 +3882,7 @@ select:focus-visible,
 .coding-lc-tab {
   background: transparent;
   border: 0;
-  color: rgba(24, 24, 27, 0.52);
+  color: var(--text-muted, rgba(24, 24, 27, 0.56));
   position: relative;
 }
 
@@ -3844,57 +3896,199 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .coding-lc-tab {
-  color: rgba(235, 237, 240, 0.54);
+  color: var(--text-muted, rgba(235, 237, 240, 0.56));
 }
 
 [data-color-scheme="dark"] .coding-lc-tab:hover {
-  color: #f4f4f5;
+  color: var(--text-strong, #f4f4f5);
 }
 
 [data-color-scheme="dark"] .coding-lc-tab-active {
-  color: #f5f5f5;
+  color: var(--text-strong, #f5f5f5);
 }
 
 .coding-lc-tab-sep {
   width: 1px;
   height: 12px;
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--border-weak, rgba(0, 0, 0, 0.12));
   flex-shrink: 0;
 }
 
 [data-color-scheme="dark"] .coding-lc-tab-sep {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--border-weak, rgba(255, 255, 255, 0.12));
+}
+
+.coding-lc-testcase-field {
+  border: 0;
+  background: var(--surface-inset, rgba(0, 0, 0, 0.045));
+  color: var(--text-strong, #161616);
+}
+
+/* Option B: Electric Graphite Glint typewriter entrance for /code composer pill */
+@keyframes coding-pill-rim-glint {
+  0% {
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow: 0 0 14px rgba(129, 140, 248, 0.18);
+  }
+  55% {
+    border-color: rgba(129, 140, 248, 0.48);
+    box-shadow: 0 0 16px rgba(129, 140, 248, 0.16);
+  }
+  100% {
+    border-color: var(--border-weak, rgba(0, 0, 0, 0.12));
+    box-shadow: none;
+  }
+}
+
+@keyframes coding-pill-icon-glint {
+  0% {
+    color: #6366f1;
+  }
+  55% {
+    color: #818cf8;
+  }
+  100% {
+    color: currentColor;
+  }
+}
+
+@keyframes coding-pill-type-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    background-position: 0% 50%;
+  }
+  58% {
+    clip-path: inset(0 0% 0 0);
+    background-position: 55% 50%;
+  }
+  88% {
+    clip-path: inset(0 0% 0 0);
+    background-position: 100% 50%;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    background-position: 100% 50%;
+    color: var(--text-strong, #161616);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@keyframes coding-pill-caret-fade {
+  0%,
+  52% {
+    opacity: 1;
+    transform: translateY(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleY(0.7);
+  }
+}
+
+.coding-pill-graphite {
+  position: relative;
+  animation: coding-pill-rim-glint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+[data-color-scheme="dark"] .coding-pill-graphite {
+  background: #19191c;
+}
+
+.coding-pill-graphite-icon {
+  animation: coding-pill-icon-glint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.coding-pill-graphite-label {
+  position: relative;
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    var(--text-strong, #161616) 0%,
+    #6366f1 36%,
+    #818cf8 54%,
+    var(--text-strong, #161616) 85%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: coding-pill-type-reveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+[data-color-scheme="dark"] .coding-pill-graphite-label {
+  background-image: linear-gradient(
+    90deg,
+    #f4f4f5 0%,
+    #a5b4fc 36%,
+    #ffffff 52%,
+    #818cf8 68%,
+    #f4f4f5 100%
+  );
+}
+
+.coding-pill-graphite-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 1.5px;
+  height: 12px;
+  border-radius: 1px;
+  background: #818cf8;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.85);
+  pointer-events: none;
+  animation: coding-pill-caret-fade 0.85s ease-out 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coding-pill-graphite,
+  .coding-pill-graphite-icon,
+  .coding-pill-graphite-label {
+    animation: none;
+    color: var(--text-strong, #161616);
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+  }
+  .coding-pill-graphite-label::after {
+    display: none;
+  }
+}
+
+[data-color-scheme="dark"] .coding-lc-testcase-field {
+  background: color-mix(in srgb, var(--text-strong) 8%, transparent);
+  color: var(--text-strong, #f4f4f5);
 }
 
 .coding-lc-meta-pill {
-  background: rgba(0, 0, 0, 0.055);
-  color: #3f3f46;
+  background: var(--surface-inset, rgba(0, 0, 0, 0.055));
+  color: var(--text-weak, #3f3f46);
   border: 0;
 }
 
 .coding-lc-meta-pill:hover {
-  background: rgba(0, 0, 0, 0.09);
+  background: color-mix(in srgb, var(--text-strong) 10%, transparent);
 }
 
 [data-color-scheme="dark"] .coding-lc-meta-pill {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(235, 237, 240, 0.85);
+  background: color-mix(in srgb, var(--text-strong) 9%, transparent);
+  color: var(--text-weak, rgba(235, 237, 240, 0.85));
 }
 
 [data-color-scheme="dark"] .coding-lc-meta-pill:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: color-mix(in srgb, var(--text-strong) 14%, transparent);
 }
 
 .coding-hint-row {
-  border-color: rgba(0, 0, 0, 0.08);
+  border-color: var(--border-weak, rgba(0, 0, 0, 0.08));
 }
 
 [data-color-scheme="dark"] .coding-hint-row {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.08));
 }
 
 [data-color-scheme="dark"] .coding-subtle-btn {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: var(--border-weak, rgba(255, 255, 255, 0.14));
 }
 
 .coding-code-io,

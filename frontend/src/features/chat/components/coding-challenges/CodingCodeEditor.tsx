@@ -43,7 +43,6 @@ import {
   indentOnInput,
   indentUnit,
   syntaxHighlighting,
-  syntaxTree,
 } from "@codemirror/language";
 import {
   SearchQuery,
@@ -126,33 +125,6 @@ export interface CodingCodeEditorProps {
   onRunShortcut?: (() => void) | undefined;
 }
 
-const syntaxErrorMark = Decoration.mark({ class: "cm-coding-syntax-error" });
-
-function collectSyntaxErrorDecorations(view: EditorView): DecorationSet {
-  const builder = new RangeSetBuilder<Decoration>();
-  const docLen = view.state.doc.length;
-  if (docLen === 0) return Decoration.none;
-  const cursor = syntaxTree(view.state).cursor();
-  let count = 0;
-  let lastTo = -1;
-  do {
-    if (cursor.type.isError) {
-      const from = Math.max(0, Math.min(cursor.from, docLen - 1));
-      const to = Math.max(
-        from + 1,
-        Math.min(cursor.to > cursor.from ? cursor.to : from + 1, docLen)
-      );
-      if (from >= lastTo) {
-        builder.add(from, to, syntaxErrorMark);
-        lastTo = to;
-        count += 1;
-        if (count >= 12) break;
-      }
-    }
-  } while (cursor.next());
-  return builder.finish();
-}
-
 /** Pure 1px vertical indent guide lines (Monaco/LeetCode feel, zero extra DOM nodes). */
 function buildIndentGuideDecorations(view: EditorView): DecorationSet {
   const builder = new RangeSetBuilder<Decoration>();
@@ -164,7 +136,7 @@ function buildIndentGuideDecorations(view: EditorView): DecorationSet {
       if (leading.length > 0) {
         let cols = 0;
         for (const ch of leading) cols += ch === "\t" ? tabSize : 1;
-        const levels = Math.floor(cols / tabSize);
+        const levels = Math.min(Math.floor(cols / tabSize), 40);
         if (levels > 0) {
           const stops = Array.from({ length: levels }, (_, idx) => {
             const x = `calc(8px + ${idx * tabSize}ch)`;
@@ -196,22 +168,6 @@ const indentGuidesPlugin = ViewPlugin.fromClass(
         update.startState.tabSize !== update.state.tabSize
       ) {
         this.decorations = buildIndentGuideDecorations(update.view);
-      }
-    }
-  },
-  { decorations: (plugin) => plugin.decorations }
-);
-
-/** Real-time Lezer AST syntax squiggles while typing (zero server cost, zero extra packages). */
-const syntaxErrorSquigglesPlugin = ViewPlugin.fromClass(
-  class {
-    decorations: DecorationSet;
-    constructor(view: EditorView) {
-      this.decorations = collectSyntaxErrorDecorations(view);
-    }
-    update(update: ViewUpdate) {
-      if (update.docChanged || syntaxTree(update.startState) !== syntaxTree(update.state)) {
-        this.decorations = collectSyntaxErrorDecorations(update.view);
       }
     }
   },
@@ -343,21 +299,26 @@ function buildEditorTheme(
 ): Extension {
   const baseBg = workspacePresentation
     ? "var(--surface-base, #141414)"
-    : isDark
-      ? "var(--surface-raised, #1f1f1f)"
-      : "#f7f7f8";
-  const fg = isDark ? "#d4d4d4" : "#1f2328";
-  const gutterFg = isDark ? "rgba(235, 237, 240, 0.50)" : "rgba(31, 35, 40, 0.46)";
-  const activeGutterFg = isDark ? "rgba(235, 237, 240, 0.92)" : "rgba(31, 35, 40, 0.92)";
-  const activeLineBg = isDark ? "rgba(255, 255, 255, 0.035)" : "rgba(0, 0, 0, 0.03)";
-  const selectionBg = isDark ? "rgba(38, 79, 120, 0.72)" : "rgba(59, 92, 246, 0.16)";
-  const bracketBg = isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(59, 92, 246, 0.14)";
-  const bracketOutline = isDark ? "rgba(255, 255, 255, 0.28)" : "rgba(59, 92, 246, 0.36)";
-  const indentGuide = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.075)";
-  const tooltipBg = isDark ? "#252528" : "#ffffff";
-  const tooltipBorder = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.12)";
-  const tooltipSelectedBg = isDark ? "rgba(4, 57, 94, 0.9)" : "rgba(0, 0, 0, 0.06)";
-  const tooltipMuted = isDark ? "rgba(235, 237, 240, 0.82)" : "rgba(31, 35, 40, 0.76)";
+    : "var(--theme-code-bg, var(--surface-raised, #f7f7f8))";
+  const fg = "var(--text-strong, " + (isDark ? "#d4d4d4" : "#1f2328") + ")";
+  const gutterFg =
+    "var(--text-muted, " + (isDark ? "rgba(235, 237, 240, 0.50)" : "rgba(31, 35, 40, 0.46)") + ")";
+  const activeGutterFg = fg;
+  const activeLineBg = "color-mix(in srgb, var(--text-strong) 4.2%, transparent)";
+  const selectionBg = isDark
+    ? "color-mix(in srgb, var(--accent-brand, #3794ff) 32%, transparent)"
+    : "color-mix(in srgb, var(--accent-brand, #3b5cf6) 18%, transparent)";
+  const bracketBg = "color-mix(in srgb, var(--accent-brand, #3b5cf6) 16%, transparent)";
+  const bracketOutline = "color-mix(in srgb, var(--accent-brand, #3b5cf6) 42%, transparent)";
+  const indentGuide = "color-mix(in srgb, var(--text-strong) 9%, transparent)";
+  const tooltipBg = "var(--surface-raised, " + (isDark ? "#252528" : "#ffffff") + ")";
+  const tooltipBorder =
+    "var(--border-weak, " + (isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.12)") + ")";
+  const tooltipSelectedBg = isDark
+    ? "color-mix(in srgb, var(--accent-brand, #3794ff) 24%, var(--surface-inset, #2b2b2b))"
+    : "color-mix(in srgb, var(--text-strong) 7%, transparent)";
+  const tooltipMuted =
+    "var(--text-weak, " + (isDark ? "rgba(235, 237, 240, 0.82)" : "rgba(31, 35, 40, 0.76)") + ")";
 
   return [
     EditorView.theme(
@@ -388,7 +349,7 @@ function buildEditorTheme(
         ".cm-content": {
           padding: "10px 0 18px",
           minHeight: workspacePresentation ? "100%" : "180px",
-          caretColor: isDark ? "#aeafad" : fg,
+          caretColor: "transparent",
         },
         ".cm-line": {
           padding: "0 16px 0 8px",
@@ -417,8 +378,12 @@ function buildEditorTheme(
         "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": {
           backgroundColor: selectionBg,
         },
+        ".cm-cursorLayer": {
+          animation: "none !important",
+        },
         "&.cm-focused .cm-cursor": {
           borderLeftColor: fg,
+          borderLeftWidth: "1.5px",
         },
         "&.cm-focused": {
           outline: "none",
@@ -529,10 +494,6 @@ function buildEditorTheme(
           backgroundColor: isDark ? "rgba(168, 199, 250, 0.16)" : "rgba(59, 92, 246, 0.12)",
           borderRadius: "2px",
         },
-        ".cm-coding-syntax-error": {
-          textDecoration: isDark ? "underline wavy #f87171 1.5px" : "underline wavy #dc2626 1.5px",
-          textUnderlineOffset: "3px",
-        },
         ".cm-coding-diag-error": {
           backgroundColor: isDark ? "rgba(248, 113, 113, 0.14)" : "rgba(225, 29, 72, 0.09)",
           boxShadow: isDark ? "inset 2px 0 #f87171" : "inset 2px 0 #e11d48",
@@ -542,12 +503,12 @@ function buildEditorTheme(
           boxShadow: isDark ? "inset 2px 0 #fbbf24" : "inset 2px 0 #d97706",
         },
         ".cm-panels": {
-          backgroundColor: isDark ? "#1c1c1e" : "#f4f4f5",
+          backgroundColor: "var(--surface-raised, " + (isDark ? "#1c1c1e" : "#f4f4f5") + ")",
           color: fg,
-          borderBottom: `1px solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)"}`,
+          borderBottom: "1px solid var(--border-weak)",
         },
         ".cm-panels.cm-panels-top": {
-          borderBottom: `1px solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)"}`,
+          borderBottom: "1px solid var(--border-weak)",
         },
         ".cm-panel.cm-search": {
           fontFamily: 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -599,13 +560,16 @@ function buildEditorTheme(
           height: "28px",
           padding: "0 4px 0 10px",
           borderRadius: "6px",
-          backgroundColor: isDark ? "rgba(255, 255, 255, 0.065)" : "rgba(0, 0, 0, 0.045)",
+          backgroundColor:
+            "var(--surface-inset, " +
+            (isDark ? "rgba(255, 255, 255, 0.065)" : "rgba(0, 0, 0, 0.045)") +
+            ")",
           border: "1px solid transparent",
           transition: "border-color 120ms ease, background-color 120ms ease",
         },
         ".cm-sara-search-field:focus-within": {
-          backgroundColor: isDark ? "rgba(255, 255, 255, 0.085)" : "#ffffff",
-          borderColor: isDark ? "rgba(168, 199, 250, 0.48)" : "rgba(59, 92, 246, 0.45)",
+          backgroundColor: "var(--surface-base)",
+          borderColor: "var(--theme-focus-ring, #3b5cf6)",
         },
         ".cm-sara-search-field input": {
           flex: "1 1 auto",
@@ -1183,6 +1147,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
     const fontSizeRef = useRef(settings.fontSize);
     const languageRef = useRef(language);
     const tabSizePrefRef = useRef(settings.tabSize);
+    const autocompleteRef = useRef(settings.autocomplete);
     const lastValueRef = useRef(value);
     const compartmentsRef = useRef<{
       language: Compartment;
@@ -1204,6 +1169,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
     fontSizeRef.current = settings.fontSize;
     languageRef.current = language;
     tabSizePrefRef.current = settings.tabSize;
+    autocompleteRef.current = settings.autocomplete;
 
     const applyFormat = (view: EditorView): "formatted" | "unchanged" => {
       const current = view.state.doc.toString();
@@ -1307,7 +1273,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
           },
           {
             key: "Ctrl-Space",
-            run: startCompletion,
+            run: (view) => (autocompleteRef.current ? startCompletion(view) : false),
           },
           {
             key: "Shift-Alt-f",
@@ -1328,7 +1294,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
           compartments.wrap.of(settings.wordWrap ? EditorView.lineWrapping : []),
           highlightSpecialChars(),
           history(),
-          drawSelection(),
+          drawSelection({ cursorBlinkRate: 0 }),
           EditorState.allowMultipleSelections.of(false),
           indentOnInput(),
           bracketMatching(),
@@ -1336,7 +1302,6 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
           highlightActiveLine(),
           highlightSelectionMatches(),
           search({ top: true, createPanel: createSaraSearchPanel }),
-          syntaxErrorSquigglesPlugin,
           indentGuidesPlugin,
           diagnosticsField,
           compartments.language.of(getLanguageExtension(language)),
@@ -1344,7 +1309,9 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
             indentUnit.of(" ".repeat(effectiveTabSize)),
             EditorState.tabSize.of(effectiveTabSize),
           ]),
-          compartments.completion.of(createAutocompleteExtension(language)),
+          compartments.completion.of(
+            settings.autocomplete ? createAutocompleteExtension(language) : []
+          ),
           compartments.theme.of(
             buildEditorTheme(readIsDarkScheme(), workspacePresentation, settings.fontSize)
           ),
@@ -1441,6 +1408,9 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
       const c = compartmentsRef.current;
       if (!view || !c) return;
       const effectiveTabSize = resolveEffectiveTabSize(language, settings.tabSize);
+      if (!settings.autocomplete && completionStatus(view.state) === "active") {
+        closeCompletion(view);
+      }
       view.dispatch({
         effects: [
           c.language.reconfigure(getLanguageExtension(language)),
@@ -1448,10 +1418,12 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
             indentUnit.of(" ".repeat(effectiveTabSize)),
             EditorState.tabSize.of(effectiveTabSize),
           ]),
-          c.completion.reconfigure(createAutocompleteExtension(language)),
+          c.completion.reconfigure(
+            settings.autocomplete ? createAutocompleteExtension(language) : []
+          ),
         ],
       });
-    }, [language, settings.tabSize]);
+    }, [language, settings.tabSize, settings.autocomplete]);
 
     useEffect(() => {
       const view = viewRef.current;

@@ -263,6 +263,10 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
   await sara.ask("Give me a coding challenge.");
   await expect(sara.log.getByTestId("coding-challenge-session")).toBeVisible();
   await sara.log.getByTestId("dock-coding-lab-button").click();
+  await expect(page.locator(".chat-preview-split")).toHaveAttribute(
+    "data-coding-workspace-active",
+    "true"
+  );
 
   const split = page.locator(".chat-preview-split");
   await expect(split).toHaveAttribute("data-coding-workspace-active", "true");
@@ -512,6 +516,10 @@ test("adapts pane controls to the measured canvas at phone, tablet, and desktop 
         await expect(page.getByTestId("docked-lab-panel")).toBeHidden();
         await expect(sara.log.getByTestId("dock-coding-lab-button")).toBeFocused();
         await sara.log.getByTestId("dock-coding-lab-button").click();
+        await expect(page.locator(".chat-preview-split")).toHaveAttribute(
+          "data-coding-workspace-active",
+          "true"
+        );
       }
 
       if (viewportWidth === 375) {
@@ -538,6 +546,10 @@ test("renders dark-mode coding workspace cleanly across wide, medium, and narrow
   await sara.ask("Give me a coding challenge.");
   await expect(sara.log.getByTestId("coding-challenge-session")).toBeVisible();
   await sara.log.getByTestId("dock-coding-lab-button").click();
+  await expect(page.locator(".chat-preview-split")).toHaveAttribute(
+    "data-coding-workspace-active",
+    "true"
+  );
 
   const split = page.locator(".chat-preview-split");
   await expect(page.locator("html")).toHaveAttribute("data-color-theme", "gemini-dark");
@@ -662,6 +674,10 @@ test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autoco
   await sara.ask("Give me a coding challenge.");
   await expect(sara.log.getByTestId("coding-challenge-session")).toBeVisible();
   await sara.log.getByTestId("dock-coding-lab-button").click();
+  await expect(page.locator(".chat-preview-split")).toHaveAttribute(
+    "data-coding-workspace-active",
+    "true"
+  );
 
   const editorShell = page.locator('[data-coding-editor-engine="codemirror6"]');
   const editor = page.getByTestId("coding-editor-textarea");
@@ -752,6 +768,25 @@ test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autoco
   });
 
   // First Escape closes autocomplete WITHOUT leaving indentation mode.
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toBeHidden();
+
+  // LeetCode Auto toggle turns autocomplete off (interview mode) and syncs with Settings.
+  const autoToggle = page.getByTestId("coding-auto-toggle");
+  await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
+  await autoToggle.click();
+  await expect(autoToggle).toHaveAttribute("aria-pressed", "false");
+  await editor.click();
+  await page.keyboard.press("Control+Space");
+  await expect(tooltip).toBeHidden();
+  await page.getByTestId("coding-settings-button").click();
+  await expect(page.getByTestId("coding-setting-autocomplete")).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await autoToggle.click();
+  await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
+  await editor.click();
+  await page.keyboard.press("Control+Space");
+  await expect(tooltip).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(tooltip).toBeHidden();
   await expect(page.locator(`#coding-editor-hint-${challenge.id}`)).toContainText("Tab indents");
