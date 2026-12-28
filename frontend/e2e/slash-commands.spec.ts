@@ -143,7 +143,65 @@ test.describe("Slash Commands Popover & Execution", () => {
     const option = menu.getByRole("option");
     await expect(option).toHaveCount(1);
     await expect(option).toContainText("Grill me");
-    await expect(option).toContainText("Ask one focused question at a time before planning.");
+    await expect(option).toContainText("Align one question at a time before planning");
+  });
+
+  test("selecting /grill-me or typing '/grill-me ' activates the inline prefix without boilerplate", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    await composer.click();
+    await composer.fill("design auth flow /grill-me");
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").first().click();
+
+    await expect(page.getByTestId("grill-me-drafting-pill")).toBeVisible();
+    await expect(composer).toHaveValue("design auth flow");
+
+    // Clearing and pressing Backspace exits inline grill-me mode cleanly
+    await composer.click();
+    await composer.fill("");
+    await expect(composer).toHaveValue("");
+    await page.keyboard.press("Backspace");
+    await expect(page.getByTestId("grill-me-drafting-pill")).toHaveCount(0);
+
+    // Typing "/grill-me " manually lifts directly into the inline prefix
+    await composer.fill("/grill-me ");
+    await expect(page.getByTestId("grill-me-drafting-pill")).toBeVisible();
+    await expect(composer).toHaveValue("");
+  });
+
+  test("selecting /learn or typing '/learn ' activates the inline prefix without boilerplate", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    await composer.click();
+    await composer.fill("always run typecheck /learn");
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").first().click();
+
+    await expect(page.getByTestId("learn-drafting-pill")).toBeVisible();
+    await expect(composer).toHaveValue("always run typecheck");
+
+    await composer.click();
+    await composer.fill("");
+    await expect(composer).toHaveValue("");
+    await page.keyboard.press("Backspace");
+    await expect(page.getByTestId("learn-drafting-pill")).toHaveCount(0);
+
+    await composer.fill("/learn ");
+    await expect(page.getByTestId("learn-drafting-pill")).toBeVisible();
+    await expect(composer).toHaveValue("");
   });
 
   test("opens on '/', filters all expected commands, and supports ArrowDown + Escape keyboard navigation", async ({
@@ -198,63 +256,31 @@ test.describe("Slash Commands Popover & Execution", () => {
     await expect(composer).toBeVisible();
     await composer.click();
 
-    const directiveCases: Array<{
-      command: string;
-      input: string;
-      cursorAt?: number;
-      expectedPrefix: string;
-      expectedPreserved?: string;
-    }> = [
-      {
-        command: "/browser",
-        input: "/browser verify staging login",
-        cursorAt: "/browser".length,
-        expectedPrefix: "Use web/browser tools to complete this task:\n",
-        expectedPreserved: "verify staging login",
-      },
-      {
-        command: "/grill-me",
-        input: "design auth flow /grill-me",
-        expectedPrefix:
-          "Interview me with focused questions to align on requirements and edge cases before planning:\n",
-        expectedPreserved: "design auth flow",
-      },
-      {
-        command: "/learn",
-        input: "always run typecheck /learn",
-        expectedPrefix: "Save this correction or setup as reusable guidance for future tasks:\n",
-        expectedPreserved: "always run typecheck",
-      },
-      {
-        command: "/boost",
-        input: "/boost",
-        expectedPrefix:
-          "Think deeply, plan strategically, and rigorously verify every step before concluding:\n",
-      },
-    ];
+    // /browser shows an inline prefix while preserving surrounding draft text.
+    const browserPrefix = page.getByTestId("browser-drafting-pill");
+    await composer.fill("/browser verify staging login");
+    await composer.evaluate((el: HTMLTextAreaElement, pos: number) => {
+      el.setSelectionRange(pos, pos);
+    }, "/browser".length);
+    await composer.dispatchEvent("keyup");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/browser" }).first().click();
+    await expect(menu).toHaveCount(0);
+    await expect(browserPrefix).toBeVisible();
+    await expect(composer).toHaveValue("verify staging login");
+    await browserPrefix.click();
+    await expect(browserPrefix).toHaveCount(0);
 
-    for (const entry of directiveCases) {
-      await composer.fill(entry.input);
-      if (entry.cursorAt !== undefined) {
-        const cursorPos = entry.cursorAt;
-        await composer.evaluate((el: HTMLTextAreaElement, pos: number) => {
-          el.setSelectionRange(pos, pos);
-        }, cursorPos);
-        await composer.dispatchEvent("keyup");
-      }
-
-      await expect(menu).toBeVisible();
-      const option = menu.getByRole("option").filter({ hasText: entry.command }).first();
-      await expect(option).toBeVisible();
-      await option.click();
-      await expect(menu).toHaveCount(0);
-
-      const value = await composer.inputValue();
-      expect(value.slice(0, entry.expectedPrefix.length)).toBe(entry.expectedPrefix);
-      if (entry.expectedPreserved) {
-        expect(value).toContain(entry.expectedPreserved);
-      }
-    }
+    // /boost shows an inline prefix and never writes instructions into the draft.
+    const boostPrefix = page.getByTestId("boost-drafting-pill");
+    await composer.fill("/boost");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/boost" }).first().click();
+    await expect(menu).toHaveCount(0);
+    await expect(boostPrefix).toBeVisible();
+    await expect(composer).toHaveValue("");
+    await boostPrefix.click();
+    await expect(boostPrefix).toHaveCount(0);
 
     // /goal shows an inline prefix and never writes instructions into the draft.
     const goalPrefix = page.getByTestId("goal-drafting-pill");

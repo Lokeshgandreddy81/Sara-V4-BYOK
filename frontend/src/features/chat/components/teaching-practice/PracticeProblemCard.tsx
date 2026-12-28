@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Target } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { ProblemCardPayload, PracticeDemandMode } from "@charan-interiors/contracts";
 import { ExerciseText } from "../TextWithCodeBlocks";
 
@@ -17,14 +17,9 @@ const DEMAND_MODE_LABELS: Record<PracticeDemandMode, string> = {
 };
 
 /**
- * Learner-facing `/practice` problem card.
- *
- * Displays the standalone problem statement, demand mode badge, and optional
- * target tags. Strictly omits `modelSolution` — the committed solution is only
- * revealed by `ConcludeSolutionCard` after `conclude` runs.
- *
- * Historical cards (`initialSubmitted = true`) remain locked, while the active
- * card stays open for follow-up attempts after hints or interrupted turns.
+ * Calm, editorial `/practice` problem card.
+ * Uses a soft borderless writing surface (no resize-handle box), toned inline code,
+ * and keeps `modelSolution` strictly isolated until `ConcludeSolutionCard` renders.
  */
 export const PracticeProblemCard: React.FC<PracticeProblemCardProps> = ({
   card,
@@ -58,80 +53,102 @@ export const PracticeProblemCard: React.FC<PracticeProblemCardProps> = ({
       data-testid="practice-problem-card"
       data-problem-id={card.id}
       data-mode={card.mode}
-      className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#ffffff)] p-4 space-y-3"
+      className="mt-2.5 rounded-[16px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[color-mix(in_srgb,var(--surface-raised,#f7f8fa)_52%,var(--theme-bg-canvas,#fbfcfe))] p-5 sm:p-6"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)]">
-          <Target size={13.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
-          <span>Practice Problem</span>
+      {/* Quiet top meta row */}
+      <header className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted,#666c75)]">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-weak,#52525b)]">
+            <span
+              className="size-1.5 rounded-full bg-[var(--text-strong,#161616)] opacity-55"
+              aria-hidden="true"
+            />
+            Practice
+          </span>
+          {card.target && card.target.length > 0 && (
+            <>
+              <span aria-hidden="true" className="opacity-35">
+                ·
+              </span>
+              <span aria-label="Target skills" className="truncate">
+                {card.target.join(" · ")}
+              </span>
+            </>
+          )}
         </div>
         <span
           data-testid="practice-demand-mode-badge"
-          className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
+          className="shrink-0 font-medium text-[var(--text-muted,#666c75)]"
         >
           {DEMAND_MODE_LABELS[card.mode]}
         </span>
       </header>
 
-      <div className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-[var(--text-strong,#161616)]">
+      {/* Problem prompt with softer inline code weight */}
+      <div className="whitespace-pre-wrap text-[14.5px] leading-[1.6] text-[var(--text-strong,#161616)] [&_code]:rounded-[5px] [&_code]:px-1.5 [&_code]:py-[1px] [&_code]:font-mono [&_code]:text-[13px] [&_code]:font-normal">
         <ExerciseText text={card.statement} />
       </div>
 
-      {card.target && card.target.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 pt-1" aria-label="Target skills">
-          {card.target.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#fafafa)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted,#737373)]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
+      {/* Soft borderless writing surface */}
       {onSubmitAttempt && !isLocked && (
-        <div className="space-y-2.5 pt-1">
+        <div className="mt-4 space-y-3">
           <textarea
             data-testid="practice-attempt-input"
             value={attemptText}
             disabled={isSubmitting}
             onChange={(event) => setAttemptText(event.target.value)}
+            onKeyDown={(event) => {
+              if ((event.metaKey || event.ctrlKey) && event.key === "Enter" && canSubmit) {
+                event.preventDefault();
+                handleSubmit();
+              }
+            }}
             placeholder={
               submittedCount > 0
                 ? "Write your next attempt or reasoning…"
                 : "Write your attempt or reasoning…"
             }
             rows={3}
-            className="w-full resize-y rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#fafafa)] px-3 py-2 text-[13px] leading-relaxed text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--text-strong,#161616)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[84px] w-full resize-none rounded-[11px] border border-transparent bg-[color-mix(in_srgb,var(--text-strong,#161616)_3.8%,transparent)] px-3.5 py-3 text-[13.5px] leading-[1.58] text-[var(--text-strong,#161616)] outline-none transition-all placeholder:text-[var(--text-muted,#808080)] focus:border-[color-mix(in_srgb,var(--text-strong,#161616)_16%,transparent)] focus:bg-[var(--surface-base,#ffffff)] disabled:cursor-not-allowed disabled:opacity-60"
           />
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              data-testid="practice-submit-attempt-button"
-              disabled={!canSubmit}
-              onClick={handleSubmit}
-              className="inline-flex items-center rounded-full bg-[var(--text-strong,#161616)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer border-0"
-            >
-              {isSubmitting ? "Sending…" : "Submit attempt"}
-            </button>
-            <button
-              type="button"
-              data-testid="practice-dont-know-button"
-              disabled={isSubmitting}
-              onClick={handleDontKnow}
-              className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-transparent px-3 py-1.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-            >
-              I&apos;m stuck
-            </button>
-            {submittedCount > 0 && !isSubmitting && (
-              <span
-                data-testid="practice-attempt-followup-hint"
-                className="text-[11.5px] text-[var(--text-muted,#737373)]"
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-3 text-[12px]">
+              <button
+                type="button"
+                data-testid="practice-dont-know-button"
+                disabled={isSubmitting}
+                onClick={handleDontKnow}
+                className="cursor-pointer border-0 bg-transparent p-0 text-[var(--text-muted,#666c75)] transition-colors hover:text-[var(--text-strong,#161616)] disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Ready for your next attempt
-              </span>
-            )}
+                I&apos;m stuck
+              </button>
+              {submittedCount > 0 && !isSubmitting && (
+                <span
+                  data-testid="practice-attempt-followup-hint"
+                  className="text-[11.5px] text-[var(--text-muted,#737373)]"
+                >
+                  Ready for your next attempt
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              {canSubmit && (
+                <span className="hidden font-mono text-[10.5px] text-[var(--text-muted,#666c75)] opacity-65 sm:inline">
+                  ⌘↵
+                </span>
+              )}
+              <button
+                type="button"
+                data-testid="practice-submit-attempt-button"
+                disabled={!canSubmit}
+                onClick={handleSubmit}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-88 disabled:cursor-not-allowed disabled:opacity-38"
+              >
+                <span>{isSubmitting ? "Sending…" : "Submit attempt"}</span>
+                {!isSubmitting && <ArrowRight size={12.5} strokeWidth={2.2} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -139,9 +156,10 @@ export const PracticeProblemCard: React.FC<PracticeProblemCardProps> = ({
       {onSubmitAttempt && isLocked && (
         <p
           data-testid="practice-attempt-submitted"
-          className="text-[12px] font-medium text-[var(--text-muted,#737373)] pt-0.5"
+          className="m-0 mt-3.5 inline-flex items-center gap-1.5 text-[12px] text-[var(--text-muted,#737373)]"
         >
-          Attempt submitted.
+          <Check size={12} strokeWidth={2.2} className="opacity-70" aria-hidden="true" />
+          <span>Attempt submitted.</span>
         </p>
       )}
     </section>

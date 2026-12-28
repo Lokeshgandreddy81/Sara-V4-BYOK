@@ -60,7 +60,7 @@ export const DebugLabSession: React.FC<DebugLabSessionProps> = ({
         }}
       />
       {error && (
-        <p role="alert" className="m-0 mt-1.5 text-[12px] text-red-700">
+        <p role="alert" className="m-0 mt-1.5 text-[12px] text-[var(--sara-rose-text,#be123c)]">
           {error}
         </p>
       )}

@@ -1,42 +1,66 @@
-# `/grill-me` command UI refinement
+# `/grill-me` UI Upgrade
+
+Audit: [2026-12-28-grill-me-workspace.md](../../docs/audits/2026-12-28-grill-me-workspace.md)  
+Choices: [choices.md](choices.md)  
+Resolves: `G1`, `G2`, `G3`, `G4`, `G5`, `G6`.
 
 ## Goal
 
-Make the existing `/grill-me` command easier to recognize in the composer without changing its interview behavior.
+Upgrade every `/grill-me` surface — picker, inline composer prefix, user message, active interview question card, persistent above-composer status bar, and completion `Alignment Brief` handoff into `/plan` — matching Sara V4’s shipped `/plan`, `/goal`, and `/flashcards` patterns in both light and dark themes.
 
-## Scope and policy
+## Atomic Tasks
 
-- Source audit: [2026-12-20 Sara V4 brutal audit](../../docs/audits/2026-12-20-sara-v4-brutal-audit.md); this is an existing core-chat command, with no new command or capability.
-- Fast path: scoped copy/UI polish inside the existing slash-command row pattern. No new dependencies, backend behavior, or command aliases.
-- Preserve the `/grill-me` syntax, prompt-prefill behavior, plan-mode switch, keyboard navigation, and read-only interview prompt.
+| ID | Write Scope | Depends On | Status |
+|---|---|---|---|
+| **T1** (prior) | Picker copy refinement (`fad5c441`, integrated) | — | done |
+| **T2** — Contracts & backend | `packages/contracts/src/schemas/index.ts`, `backend/src/domains/chat/application/chat.service.ts` (+ focused test) | — | done |
+| **T3** — Composer, picker & shortcuts parity | `frontend/src/features/chat/components/composerAutocomplete.ts`, `composerAutocomplete.test.ts`, `KeyboardShortcutsModal.tsx`, `ChatInput.tsx`, `frontend/src/features/chat/state/chatRunExecutor.ts`, `frontend/src/features/chat/components/chatTypes.ts` | T2 | done |
+| **T4** — Grill-me cards & status bar | `frontend/src/features/chat/components/grillMe/grillMeParser.ts`, `grillMeParser.test.ts`, `GrillMeQuestionCard.tsx`, `GrillMeBriefCard.tsx`, `GrillMeStatusBar.tsx` | T2 | done |
+| **T5** — Wiring, E2E & visual verification | `frontend/src/features/chat/components/ChatMessages.tsx`, `ChatWindow.tsx`, `frontend/e2e/slash-commands.spec.ts`, `frontend/e2e/grill-me-ui.spec.ts` | T3, T4 | done |
 
-## Task Assignment: T1 — Clarify the command-picker entry
+## Verification
 
-- **Owner:** `grill_me_picker_polish` (subagent)
-- **Branch / Worktree:** `agent/grill-me-picker-polish` (isolated worktree, based on current `main`)
-- **Status:** `done`
-- **Objective:** Replace the implementation-oriented label and broad subtitle with concise user-facing copy that explains the one-question-at-a-time interview.
-- **Allowed write scope:**
-  - `frontend/src/features/chat/components/composerAutocomplete.ts`
-  - `frontend/src/features/chat/components/composerAutocomplete.test.ts`
-  - `frontend/src/features/chat/components/KeyboardShortcutsModal.tsx`
-  - `frontend/e2e/slash-commands.spec.ts`
-- **Definition of done:**
-  - [x] The picker labels the action `Grill me` and describes the focused, sequential interview clearly.
-  - [x] The shortcuts reference uses matching user-facing wording.
-  - [x] Existing `/grill-me` syntax and select/send behavior remain unchanged.
-  - [x] Focused unit/E2E checks, targeted Prettier, and `git diff --check` pass.
-- **Escalate if:** A change to backend mode behavior or a new interview UI is required.
+- `npm run typecheck` — PASS (0 errors across `contracts`, `backend`, `frontend`).
+- `npm run build` — PASS (contracts, backend, frontend Vite production build in 4.05s).
+- Focused unit tests (`grillMeParser.test.ts`, `composerAutocomplete.test.ts`, `slashCommandDirectives.test.ts`) — PASS (31/31).
+- Playwright E2E (`slash-commands.spec.ts`, `grill-me-ui.spec.ts`, Chromium) — PASS (9/9).
+- `npm run check:feature-boundaries` — PASS.
+- `npm run check:backend-domain-boundaries` — PASS.
+- `npm run audit:secrets` — PASS (0 leaks).
+- Visual verification (`dark-modern` & `total-default`) — verified inline prefix, clean user pill, embedded `GrillMeQuestionCard`, `GrillMeBriefCard`, and persistent `GrillMeStatusBar` with zero clipping or overlap.
 
-## Known issues
+## Iteration 2 — Editorial monochrome UI refinement
 
-- **N1 (low):** In the 382px picker, the clearer subtitle takes more horizontal space than the previous copy. It fits on one line with no clipping; the fresh visual critique found the row a little denser.
+- Flattened `GrillMeQuestionCard`, `GrillMeBriefCard`, and `GrillMeStatusBar` to eliminate nested boxes, loud green borders, and repeated `Plan` chrome.
+- Option rows now use hairline dividers with a `2px` monochrome left accent bar, inverted active keycap, quiet `• Recommended` indicator, and Newsreader serif `21px` prompts.
+- `GrillMeBriefCard` hides `Edit` until hover/focus and flattens `Assumptions & deferred` into a hairline-divided left-indented disclosure.
+- `GrillMeStatusBar` renders as an integrated top band inside the composer shell, hides `Draft /plan` once complete (leaving `Proceed to /plan →` as the single primary CTA), and `ChatInput` suppresses the duplicate `Plan ×` chip while `activeGrillMe` is visible.
+- `Grill me` user badge switched to a borderless soft tint pill.
+- Re-verified: `npm run typecheck` PASS (0 errors); Playwright E2E (`grill-me-ui.spec.ts` + `slash-commands.spec.ts`, Chromium) PASS (9/9).
 
-## T1 handoff and verification
+## Iteration 3 — Micro-craft & thread-title cleanup
 
-- **Branch / commit:** `codex/grill-me-command-picker-polish` @ `fad5c441`; clean worktree.
-- **Files changed:** `composerAutocomplete.ts`, its unit test, `KeyboardShortcutsModal.tsx`, and `slash-commands.spec.ts`.
-- **Worker checks:** Focused unit test PASS (15/15); slash-command E2E PASS (6/6 Chromium); targeted Prettier and `git diff --check` PASS.
-- **Independent review:** `PASS`; no blocking or non-blocking findings. `/grill-me` syntax, keywords, directive prefill, and plan-mode behavior are unchanged.
-- **Coordinator checks:** Root typecheck PASS; focused unit test PASS (15/15); full slash-command E2E PASS (12/12 across Chromium/WebKit); production build PASS; targeted ESLint PASS.
-- **Fresh screenshot critique:** The updated human-facing label is easy to spot, the `/grill-me` syntax remains visible, and the row has no collision or clipping. N1 records the slightly denser subtitle.
+- Stripped leading `/grill-me ` when deriving initial conversation titles in `chatRunExecutor.ts` (resolves `N1` across both sidebar Recents and top header).
+- `GrillMeQuestionCard`: replaced full-height left border with a vertically inset `2.5px` rounded accent pill, added optical `↵` (`CornerDownLeft`) cue on the active row (`Check` only once submitted), tightened eyebrow/serif rhythm (`21.5px` Newsreader), and refined the `2.5px` rounded progress rail.
+- `GrillMeBriefCard`: tightened the area column (`w-[96px]`), removed the mid-card tint on expanded `Assumptions & deferred` so the brief reads as one unified editorial sheet, bumped title to `22px` serif, and tinted `Copied` feedback softly emerald.
+- `GrillMeStatusBar` & user bubble: made `Draft /plan →` a quiet ghost action and softened the `Grill me` eyebrow pill inside the user bubble.
+- Verified: `npm run typecheck` PASS (0 errors); frontend Vite build PASS (`1.90s`); Playwright E2E (`grill-me-ui.spec.ts` + `slash-commands.spec.ts`, Chromium) PASS (9/9).
+
+## Iteration 4 — Open-canvas redesign (removing grid/slab look)
+
+- Rebuilt `GrillMeQuestionCard` and `GrillMeBriefCard` to drop full-width section dividers, table gridlines, the edge-glued white accent bar, boxed `1–4` squares, monospace key hints, and the gray footer strip.
+- Replaced with generous `p-5/p-6` breathing room, tiny inline step dots (`• ━ • •`), clean radio circles with a single soft rounded active row, inline `Recommended` text, and a quiet open action row (`Write own answer · Compare · Skip` + rounded-full `Use recommended →` / `Proceed to /plan →`).
+- Verified: `npm run typecheck` PASS (0 errors); frontend Vite build PASS (`1.97s`); Playwright E2E (`grill-me-ui.spec.ts` + `slash-commands.spec.ts`, Chromium) PASS (9/9).
+
+## Known Issues (Non-Blocking)
+
+- **N1 (resolved in Iteration 3):** Initial thread titles now strip the leading `/grill-me ` prefix.
+- **N2 (low):** Deferred items `G7` (right-side live Brief dock) and `G8` (DB-persisted presets/briefs) remain parked per [choices.md](choices.md).
+
+## Invariants
+
+1. Selecting or typing `/grill-me ` never injects raw English system-prompt boilerplate into the textarea or user chat bubble.
+2. Legacy `/grill-me` text and the old boilerplate string remain recognized server-side for backward compatibility.
+3. Structured `sara-grill-question` and `sara-grill-brief` blocks validate safely with bounded text and fall back gracefully to ordinary markdown when absent or malformed.
+4. Interview turns remain strictly read-only (`swarmMode: "plan"`) until the user explicitly moves to `/plan` or exits.
+5. Both dark (`dark-modern`) and light (`total-default`) themes use existing Sara CSS tokens with zero new npm dependencies or DB migrations.

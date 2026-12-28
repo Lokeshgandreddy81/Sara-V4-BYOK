@@ -118,6 +118,22 @@ import {
   type UserEditBranchGroup,
 } from "../state/userEditBranches";
 import { ChatInput, type ChatInputContextUsage } from "./ChatInput";
+import {
+  formatGrillMeBriefMarkdown,
+  parseGrillMeContent,
+  type GrillMeBriefPayload,
+  type GrillMeDecision,
+  type GrillMeOption,
+  type GrillMeQuestionPayload,
+} from "./grillMe/grillMeParser";
+import {
+  formatLearnSkillMarkdown,
+  toSkillSlug,
+  type LearnDraftPayload,
+  type LearnTarget,
+} from "./learn/learnParser";
+import { fetchChatPreferences, saveChatPreferences } from "../services/chatPreferencesApi";
+import { createSkillFromJson } from "../../skills/publicApi";
 import { InThreadFindBar } from "./InThreadFindBar";
 import { ContextCompactionControls } from "./ContextCompactionControls";
 import { ChatClarificationPanel } from "./ChatClarificationPanel";
@@ -2127,6 +2143,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   >({});
   const pendingGoalBySessionRef = useRef<Record<string, GoalState | null>>({});
   const [isDraftingGoal, setIsDraftingGoal] = useState(false);
+  const [grillMeDismissedSessions, setGrillMeDismissedSessions] = useState<ReadonlySet<string>>(
+    () => new Set()
+  );
+  const [focusComposerNonce, setFocusComposerNonce] = useState(0);
+  const [enterPlanModeNonce, setEnterPlanModeNonce] = useState(0);
   const [goalNotice, setGoalNotice] = useState<string | null>(null);
   const goalNoticeTimerRef = useRef<number | null>(null);
 
@@ -2142,6 +2163,77 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const currentGoalSessionKey = isTemporaryChat
     ? "__temporary__"
     : activeConversation?.id || "__temporary__";
+
+  const activeGrillMe = useMemo<{
+    topic: string;
+    decidedCount: number;
+    currentQuestion?: number;
+    estimatedTotal?: number;
+    isComplete?: boolean;
+  } | null>(() => {
+    if (grillMeDismissedSessions.has(currentGoalSessionKey)) return null;
+    const msgs = isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []);
+    if (msgs.length === 0) return null;
+
+    let started = false;
+    let topic = "";
+    let decidedCount = 0;
+    let currentQuestion: number | undefined;
+    let estimatedTotal: number | undefined;
+    let isComplete = false;
+    let briefTitle: string | undefined;
+    let briefDecisionCount = 0;
+
+    for (const msg of msgs) {
+      if (msg.role === "user") {
+        const slashMatch = msg.content.match(/^\/grill-me(?:\s+([\s\S]*))?$/i);
+        const legacyPrefix =
+          "Interview me with focused questions to align on requirements and edge cases before planning:";
+        if (slashMatch) {
+          started = true;
+          const nextTopic = (slashMatch[1] ?? "").trim();
+          if (nextTopic && !topic) topic = nextTopic.slice(0, 72);
+        } else if (msg.content.startsWith(legacyPrefix)) {
+          started = true;
+          const nextTopic = msg.content.slice(legacyPrefix.length).trim();
+          if (nextTopic && !topic) topic = nextTopic.slice(0, 72);
+        }
+      } else if (msg.role === "assistant") {
+        const parsed = parseGrillMeContent(msg.content);
+        if (parsed.question) {
+          started = true;
+          isComplete = false;
+          currentQuestion = parsed.question.questionNumber;
+          estimatedTotal = parsed.question.estimatedTotal ?? estimatedTotal;
+          decidedCount = Math.max(decidedCount, parsed.question.questionNumber - 1);
+          if (!topic && parsed.question.topic) topic = parsed.question.topic;
+        }
+        if (parsed.brief) {
+          started = true;
+          isComplete = true;
+          briefTitle = parsed.brief.title;
+          briefDecisionCount = parsed.brief.decisions.length;
+        }
+      }
+    }
+
+    if (!started) return null;
+    return {
+      topic: briefTitle || topic || "Alignment interview",
+      decidedCount: isComplete ? briefDecisionCount : decidedCount,
+      currentQuestion,
+      estimatedTotal,
+      isComplete,
+    };
+  }, [activeConversation?.messages, currentGoalSessionKey, grillMeDismissedSessions, isTemporaryChat, temporaryMessages]);
+
+  const dismissGrillMeForSession = useCallback(() => {
+    setGrillMeDismissedSessions((prev) => {
+      const next = new Set(prev);
+      next.add(currentGoalSessionKey);
+      return next;
+    });
+  }, [currentGoalSessionKey]);
 
   const latestMessageGoal = useMemo<GoalState | null>(() => {
     const msgs = isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []);
@@ -7293,6 +7385,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onEnterGoalDraft={() => setIsDraftingGoal(true)}
                         onCancelGoalDraft={() => setIsDraftingGoal(false)}
                         onGoalAction={handleGoalAction}
+                        activeGrillMe={activeGrillMe}
+                        focusComposerNonce={focusComposerNonce}
+                        enterPlanModeNonce={enterPlanModeNonce}
+                        onGrillMeDraftPlan={() => {
+                          dismissGrillMeForSession();
+                          setEnterPlanModeNonce((n) => n + 1);
+                        }}
+                        onGrillMeEnd={dismissGrillMeForSession}
                         promptGeniePrefs={promptGeniePrefs}
                         onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                         onComparePromptOutputs={handleComparePromptOutputs}
@@ -7484,6 +7584,112 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onAnnotateCodeLines={handleAnnotateCodeLines}
                       onSaveArtifact={handleSaveAssistantArtifact}
                       onSelectActionChip={handleSelectActionChip}
+                      onGrillMeSelectOption={(option: GrillMeOption, payload: GrillMeQuestionPayload) => {
+                        void handleSendMessage(
+                          `/grill-me Q${payload.questionNumber}: ${option.label}`,
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onGrillMeSkipQuestion={(payload: GrillMeQuestionPayload) => {
+                        void handleSendMessage(
+                          `/grill-me Skip Q${payload.questionNumber}`,
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onGrillMeExplainTradeoff={(payload: GrillMeQuestionPayload) => {
+                        void handleSendMessage(
+                          `/grill-me Explain the trade-offs for Q${payload.questionNumber}`,
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onGrillMeProceedToPlan={(brief: GrillMeBriefPayload) => {
+                        dismissGrillMeForSession();
+                        setEnterPlanModeNonce((n) => n + 1);
+                        void handleSendMessage(
+                          `Create a step-by-step plan based on this locked Alignment Brief:\n\n${formatGrillMeBriefMarkdown(brief)}`,
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onGrillMeReopenDecision={(decision: GrillMeDecision) => {
+                        setGrillMeDismissedSessions((prev) => {
+                          if (!prev.has(currentGoalSessionKey)) return prev;
+                          const next = new Set(prev);
+                          next.delete(currentGoalSessionKey);
+                          return next;
+                        });
+                        void handleSendMessage(
+                          `/grill-me Re-open ${decision.id} (${decision.area}): currently "${decision.choice}". Ask me about this decision again with options.`,
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onGrillMeAskOneMore={() => {
+                        void handleSendMessage(
+                          "/grill-me Ask one more important edge-case question before we draft the plan.",
+                          selectedModel,
+                          selectedEffort,
+                          undefined,
+                          [],
+                          "plan"
+                        );
+                      }}
+                      onSaveLearnDraft={async (
+                        target: LearnTarget,
+                        draft: LearnDraftPayload,
+                        ruleText: string
+                      ) => {
+                        if (!user?.uid) {
+                          throw new Error("Sign in to save reusable guidance.");
+                        }
+                        if (target === "instructions") {
+                          const current = await fetchChatPreferences(user.uid);
+                          const existing = current.customInstructions.trim();
+                          const next = existing ? `${existing}\n\n${ruleText}` : ruleText;
+                          if (next.length > 4_000) {
+                            throw new Error(
+                              "Custom instructions limit (4,000 chars) exceeded. Shorten the rule or save as a skill."
+                            );
+                          }
+                          await saveChatPreferences(next, user.uid);
+                          return;
+                        }
+                        await createSkillFromJson(
+                          {
+                            name: toSkillSlug(draft.title),
+                            description: (draft.summary || draft.title).slice(0, 200),
+                            skillMd: formatLearnSkillMarkdown(draft, ruleText),
+                            scope: "user",
+                          },
+                          user.uid
+                        );
+                      }}
+                      onOpenLearnTarget={(target: LearnTarget) => {
+                        if (target === "instructions") {
+                          setIsCustomInstructionsOpen(true);
+                        } else {
+                          setIsSkillsModalOpen(true);
+                        }
+                      }}
+                      onFocusComposer={() => setFocusComposerNonce((n) => n + 1)}
                       onSubmitQuestionAnswer={handleSubmitQuestionAnswer}
                       onSubmitPracticeAttempt={handleSubmitPracticeAttempt}
                       onRevealFlashcard={handleRevealFlashcard}
@@ -7874,6 +8080,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onEnterGoalDraft={() => setIsDraftingGoal(true)}
                           onCancelGoalDraft={() => setIsDraftingGoal(false)}
                           onGoalAction={handleGoalAction}
+                          activeGrillMe={activeGrillMe}
+                          focusComposerNonce={focusComposerNonce}
+                          enterPlanModeNonce={enterPlanModeNonce}
+                          onGrillMeDraftPlan={() => {
+                            dismissGrillMeForSession();
+                            setEnterPlanModeNonce((n) => n + 1);
+                          }}
+                          onGrillMeEnd={dismissGrillMeForSession}
                           onContinueGoal={() => {
                             if (!activeGoal) return;
                             const resumed: GoalState = {

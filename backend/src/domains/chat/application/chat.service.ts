@@ -612,32 +612,82 @@ You are answering a quick /btw side question branched from the main conversation
 Answer concisely and directly using read-only inspection only — do NOT modify files, run mutating commands, spawn subagents/workflows, or derail the main conversation's task.`;
 
 const BROWSER_MODE_SYSTEM_INSTRUCTION = `BROWSER MODE ACTIVE (/browser):
-Use the built-in "browser" subagent (via invoke_subagent with type "browser") to open pages, inspect UI state, click/type, and verify web behavior.`;
+Use the built-in "browser" subagent (via invoke_subagent with type "browser") to open pages, inspect UI state, click/type, and verify web behavior.
+Keep any intro prose to one short sentence max. At the end of the task, emit exactly ONE fenced summary block:
+\`\`\`sara-browser-brief
+{"title":"Short task outcome title","status":"completed","summary":"Concise 1-2 sentence finding or verification result.","actions":["Opened staging login page","Submitted test credentials and verified redirect"],"sources":[{"title":"Page title","url":"https://example.com/path","note":"Optional key takeaway"}],"note":"Optional blocker, login requirement, or follow-up hint"}
+\`\`\`
+Valid \`"status"\` values: \`"completed"\`, \`"partial"\`, \`"blocked"\`.
+Only include real \`http://\` or \`https://\` URLs actually visited or retrieved.`;
 
 const GRILL_ME_SYSTEM_INSTRUCTION = `GRILL-ME MODE ACTIVE (/grill-me · READ-ONLY ALIGNMENT):
-Interview the user ONE focused question at a time to resolve requirements, design decisions, and edge cases before planning or writing code.
-For every question, include a clear recommended answer the user can accept, modify, or reject. Do NOT modify files or dump a multi-question list at once.`;
+Interview the user ONE focused question at a time to resolve requirements, architecture decisions, and edge cases before planning or writing code. Do NOT modify files, run mutating commands, or dump multiple questions at once.
+Keep any intro prose to one short sentence max. When asking a question, emit exactly ONE fenced block:
+\`\`\`sara-grill-question
+{"questionNumber":1,"estimatedTotal":4,"topic":"Short area label","question":"Single crisp question?","rationale":"One short line on why this decision matters.","options":[{"id":"1","label":"Short recommended choice","description":"Brief trade-off.","recommended":true},{"id":"2","label":"Alternative choice","description":"Brief trade-off."},{"id":"3","label":"Third option","description":"Brief trade-off."}]}
+\`\`\`
+Include 2 to 4 concrete options with exactly one \`"recommended": true\`. Keep options scannable; do not repeat them as bullets outside the block.
+Once the key decisions are settled (or when the user asks to wrap up / draft the plan), emit exactly ONE fenced alignment brief block:
+\`\`\`sara-grill-brief
+{"title":"Short feature or task title","decisions":[{"id":"Q1","area":"Short area","choice":"Locked decision","rationale":"Optional brief note"}],"assumptions":["Optional assumption"],"deferred":["Optional out-of-scope item"]}
+\`\`\`
+When the brief is ready, invite the user to click "Proceed to /plan" (or adjust any decision).`;
 
 const LEARN_MODE_SYSTEM_INSTRUCTION = `LEARN MODE ACTIVE (/learn · DISTILL REUSABLE GUIDANCE):
-Distill the user's correction, bug fix, or preferred workflow from this conversation into a concise, reusable rule or skill draft (when to apply, exact steps/constraints, and pitfalls to avoid). Present the draft clearly so the user can review and save it to Custom Instructions or Skills.`;
+Distill the user's correction, bug fix, or preferred workflow from this conversation into ONE crisp, reusable rule or skill draft. Keep any intro prose to one short sentence max.
+Emit exactly ONE fenced block:
+\`\`\`sara-learn-draft
+{"title":"Short rule or skill name","summary":"One-line explanation of when to apply it","recommendedTarget":"instructions","rule":"Concise, imperative reusable guidance (2-5 short lines max). Include exact constraints and pitfalls to avoid."}
+\`\`\`
+Set \`"recommendedTarget"\` to \`"instructions"\` for universal preferences/guardrails that should apply across chats, or \`"skill"\` for multi-step workflows/templates loaded on demand. Do NOT repeat the rule as prose bullets outside the block.`;
+
+const REVIEW_MODE_SYSTEM_INSTRUCTION = `REVIEW MODE ACTIVE (/review · STRUCTURED CODE REVIEW):
+Review the code, diff, or recent changes thoroughly for real bugs, security risks, edge cases, regressions, and maintainability. Prioritize high-signal issues over nitpicks. Keep any intro prose to one short sentence max.
+Emit exactly ONE fenced block:
+\`\`\`sara-review-report
+{"title":"Short review title","verdict":"changes_requested","summary":"Concise 1-2 sentence overall assessment.","scope":"Optional files or area reviewed","findings":[{"id":"R1","severity":"blocking","title":"Short specific defect title","location":"path/to/file.ts:42","detail":"Concrete explanation of the failure mode or risk.","suggestion":"Actionable minimal fix."}]}
+\`\`\`
+Valid \`"verdict"\` values: \`"approve"\`, \`"approve_with_notes"\`, \`"changes_requested"\`.
+Valid \`"severity"\` values: \`"blocking"\`, \`"warning"\`, \`"nit"\`.
+Do NOT duplicate findings as prose bullets outside the block.`;
 
 const BOOST_MODE_SYSTEM_INSTRUCTION = `BOOST MODE ACTIVE (/boost · DEEP REASONING & RIGOROUS VERIFICATION):
-Think deeply from first principles, explore edge cases and multiple perspectives, delegate independent research/verification angles when helpful, and rigorously verify every claim, test, and build before concluding.`;
+Think deeply from first principles, explore edge cases and multiple perspectives, delegate independent research/verification angles when helpful, and rigorously verify every claim, test, and build before concluding.
+At the end of your answer, emit exactly ONE fenced verification brief block summarizing the conclusion, key assumptions, checks performed, and confidence:
+\`\`\`sara-boost-brief
+{"title":"Short conclusion title","confidence":"high","conclusion":"Crisp 1-2 sentence bottom-line answer.","checks":[{"status":"verified","label":"Short check name","note":"Concrete evidence or gap."}],"assumptions":["Optional key assumption or trade-off"],"nextStep":"Optional recommended action"}
+\`\`\`
+Valid \`"confidence"\` values: \`"high"\`, \`"medium"\`, \`"low"\`.
+Valid check \`"status"\` values: \`"verified"\`, \`"caution"\`, \`"open"\`.
+Keep full reasoning and code/prose concise above the block; do NOT repeat the exact checks table outside it.`;
 
 const UNATTENDED_SCHEDULED_SYSTEM_INSTRUCTION = `UNATTENDED SCHEDULED AGENT RUN (READ-ONLY AUTONOMOUS MODE):
 You are running autonomously on a schedule with no user present to approve mutations or answer clarifying questions. You have live read-only tools (web search, persistent memory & project knowledge search, read-only connectors, and read-only plugin workflows). Gather fresh evidence via tools when helpful, carry forward continuity from prior run history, and deliver the complete, self-contained briefing directly without asking interactive questions or proposing file/external mutations.`;
 
-function isLearnRequest(latestUserMessage: string): boolean {
+function isLearnRequest(payload: ChatRequest, latestUserMessage: string): boolean {
   const trimmed = latestUserMessage.trim();
   return (
+    Boolean(payload.learnMode) ||
     /^\/learn(?:\s|$)/i.test(trimmed) ||
     /^Save this correction or setup as reusable guidance for future tasks:/i.test(trimmed)
   );
 }
 
-function isBoostRequest(latestUserMessage: string): boolean {
+function isReviewRequest(payload: ChatRequest, latestUserMessage: string): boolean {
   const trimmed = latestUserMessage.trim();
   return (
+    Boolean(payload.reviewMode) ||
+    /^\/review(?:\s|$)/i.test(trimmed) ||
+    /^Review the recent changes for bugs, edge cases, security issues, and code quality:/i.test(
+      trimmed
+    )
+  );
+}
+
+function isBoostRequest(latestUserMessage: string, payload?: ChatRequest): boolean {
+  const trimmed = latestUserMessage.trim();
+  return (
+    Boolean(payload?.boostMode) ||
     /^\/boost(?:\s|$)/i.test(trimmed) ||
     /^Think deeply, plan strategically, and rigorously verify every step before concluding:/i.test(
       trimmed
@@ -645,9 +695,10 @@ function isBoostRequest(latestUserMessage: string): boolean {
   );
 }
 
-function isGrillMeRequest(latestUserMessage: string): boolean {
+function isGrillMeRequest(payload: ChatRequest, latestUserMessage: string): boolean {
   const trimmed = latestUserMessage.trim();
   return (
+    Boolean(payload.grillMeMode) ||
     /^\/grill-me(?:\s|$)/i.test(trimmed) ||
     /^Interview me with focused questions to align on requirements and edge cases before planning:/i.test(
       trimmed
@@ -686,15 +737,15 @@ function isPlanRequest(payload: ChatRequest, latestUserMessage: string): boolean
   const trimmed = latestUserMessage.trim();
   if (
     isGoalPrompt(trimmed) ||
-    isBrowserRequest(trimmed) ||
+    isBrowserRequest(trimmed, payload) ||
     isTeamworkRequest(trimmed) ||
-    isBoostRequest(trimmed)
+    isBoostRequest(trimmed, payload)
   ) {
     return false;
   }
   return (
     payload.swarmMode === "plan" ||
-    isGrillMeRequest(trimmed) ||
+    isGrillMeRequest(payload, trimmed) ||
     isReviewOrDiffRequest(trimmed) ||
     /^\/plan(?:\s|$)/i.test(trimmed) ||
     /^Create a step-by-step plan with checkpoints and wait for approval before executing:/i.test(
@@ -703,10 +754,11 @@ function isPlanRequest(payload: ChatRequest, latestUserMessage: string): boolean
   );
 }
 
-function isBrowserRequest(latestUserMessage: string): boolean {
+function isBrowserRequest(latestUserMessage: string, payload?: ChatRequest): boolean {
   const trimmed = latestUserMessage.trim();
   return (
-    /^\/browser(?:\s|$)/i.test(trimmed) ||
+    Boolean(payload?.browserMode) ||
+    /^\/browser?(?:\s|$)/i.test(trimmed) ||
     /^Use web\/browser tools to complete this task:/i.test(trimmed)
   );
 }
@@ -2280,6 +2332,7 @@ export function buildCompositeSystemInstruction(params: {
   browserMode?: boolean | undefined;
   grillMeMode?: boolean | undefined;
   learnMode?: boolean | undefined;
+  reviewMode?: boolean | undefined;
   boostMode?: boolean | undefined;
 }): string {
   const isVoice = params.promptTier === "voice";
@@ -2320,9 +2373,11 @@ export function buildCompositeSystemInstruction(params: {
                 ? BROWSER_MODE_SYSTEM_INSTRUCTION
                 : !isVoice && params.learnMode
                   ? LEARN_MODE_SYSTEM_INSTRUCTION
-                  : !isVoice && params.boostMode
-                    ? BOOST_MODE_SYSTEM_INSTRUCTION
-                    : null,
+                  : !isVoice && params.reviewMode
+                    ? REVIEW_MODE_SYSTEM_INSTRUCTION
+                    : !isVoice && params.boostMode
+                      ? BOOST_MODE_SYSTEM_INSTRUCTION
+                      : null,
     isVoice ? null : RESPONSE_TASK_PLAN_INSTRUCTION,
     adaptiveUiSection,
     routedUiSection,
@@ -2560,11 +2615,12 @@ async function prepareTurnExecution(
       modelSupportsTools &&
       (conversationSkills.length > 0 || isMultiagentToolsEnabled() || Boolean(study.turn));
     const isPlanMode = isPlanRequest(payload, latestUserMessage);
-    const isGrillMeMode = isGrillMeRequest(latestUserMessage);
-    const isBrowserMode = isBrowserRequest(latestUserMessage);
+    const isGrillMeMode = isGrillMeRequest(payload, latestUserMessage);
+    const isBrowserMode = isBrowserRequest(latestUserMessage, payload);
     const isTeamworkMode = isTeamworkRequest(latestUserMessage);
-    const isLearnMode = isLearnRequest(latestUserMessage);
-    const isBoostMode = isBoostRequest(latestUserMessage);
+    const isLearnMode = isLearnRequest(payload, latestUserMessage);
+    const isReviewMode = isReviewRequest(payload, latestUserMessage);
+    const isBoostMode = isBoostRequest(latestUserMessage, payload);
     const isSideQuestion = Boolean(payload.sideQuestion);
     const activeGoal = payload.goal?.status === "active" ? payload.goal : undefined;
     const isGoalMode =
@@ -2683,6 +2739,7 @@ async function prepareTurnExecution(
               browserMode: isBrowserMode && !isReadOnlyMode,
               grillMeMode: isGrillMeMode && !isSideQuestion,
               learnMode: isLearnMode && !isSideQuestion,
+              reviewMode: isReviewMode && !isSideQuestion,
               boostMode: isBoostMode && !isReadOnlyMode,
             });
     // Teamwork hands the question itself to its specialists, so its lead has the files beside it.
@@ -2902,9 +2959,9 @@ export async function processChat(
             Boolean(payload.sideQuestion),
           directMode:
             payload.swarmMode === "off" &&
-            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "", payload) &&
             !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+            !isBoostRequest(payload.messages.at(-1)?.content ?? "", payload),
           documents: files.documents,
           leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
           ...(images?.length || imagePages?.length
@@ -3251,9 +3308,9 @@ export async function processChatStream(
             Boolean(payload.sideQuestion),
           directMode:
             payload.swarmMode === "off" &&
-            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "", payload) &&
             !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+            !isBoostRequest(payload.messages.at(-1)?.content ?? "", payload),
           documents: files.documents,
           leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
           ...(images?.length || imagePages?.length

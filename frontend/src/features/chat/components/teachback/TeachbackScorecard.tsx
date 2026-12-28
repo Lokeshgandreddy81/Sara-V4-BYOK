@@ -1,13 +1,5 @@
 import React from "react";
-import {
-  AlertCircle,
-  Award,
-  CheckCircle2,
-  Compass,
-  MessageSquareText,
-  Sparkles,
-  XCircle,
-} from "lucide-react";
+import { AlertCircle, Check, Compass, Minus, X } from "lucide-react";
 import type {
   LearnerTeachbackState,
   TeachbackInvariantStatus,
@@ -82,167 +74,234 @@ export interface TeachbackScorecardProps {
   verdict?: TeachbackVerdict | null | undefined;
 }
 
+/**
+ * Editorial, theme-safe `/teachback` session header and mastery verdict card.
+ * Anchors the verdict with a serene Newsreader score numeral + thin meter,
+ * keeps color restraint high, and lays rubric/strengths/gaps directly on the canvas.
+ */
 export const TeachbackScorecard: React.FC<TeachbackScorecardProps> = ({ session, verdict }) => {
   const vm = buildTeachbackScorecardViewModel({ session, verdict });
   if (!vm) return null;
 
   if (vm.kind === "active" && session) {
+    const totalDots = Math.min(Math.max(session.maxTurns, session.turnCount, 1), 6);
     return (
       <section
         data-testid="teachback-active-card"
         data-session-id={session.sessionId}
-        className="my-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] p-3.5 text-[13px] text-[var(--text-strong,#161616)] shadow-sm"
+        className="mt-2.5 rounded-[16px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[color-mix(in_srgb,var(--surface-raised,#f7f8fa)_52%,var(--theme-bg-canvas,#fbfcfe))] px-5 py-3.5 sm:px-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-1.5 flex items-center justify-between gap-3 text-[11.5px] text-[var(--text-muted,#666c75)]">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-800">
-              <MessageSquareText size={14} strokeWidth={2} aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-weak,#52525b)]">
+              <span
+                className="size-1.5 rounded-full bg-[var(--text-strong,#161616)] opacity-55"
+                aria-hidden="true"
+              />
+              Teach-back
             </span>
-            <div className="min-w-0">
-              <h3 className="truncate font-serif text-[14.5px] font-semibold tracking-tight text-[var(--text-strong,#161616)]">
-                Teach-Back · {vm.topic}
-              </h3>
-              <p className="text-[11.5px] text-[var(--text-muted,#737373)]">
-                Explain clearly to the junior engineer and watch for subtle misconceptions.
-              </p>
-            </div>
+            <span aria-hidden="true" className="opacity-35">
+              ·
+            </span>
+            <span data-testid="teachback-invariants-pill" className="tabular-nums">
+              {vm.invariantCount} {vm.invariantCount === 1 ? "check" : "checks"}
+            </span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span
-              data-testid="teachback-turn-pill"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#525252)]"
-            >
+          <div className="flex shrink-0 items-center gap-2">
+            <span data-testid="teachback-turn-pill" className="tabular-nums text-[11px]">
               {vm.turnLabel}
             </span>
-            <span
-              data-testid="teachback-invariants-pill"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] tabular-nums text-[var(--text-muted,#737373)]"
-            >
-              {vm.invariantCount} mastery checks
+            <span className="flex items-center gap-1" aria-hidden="true">
+              {Array.from({ length: totalDots }).map((_, idx) => {
+                const step = idx + 1;
+                const isActive = step === session.turnCount;
+                const isDone = step < session.turnCount;
+                return (
+                  <span
+                    key={step}
+                    className={`rounded-full transition-all ${
+                      isActive
+                        ? "h-[5px] w-3 bg-[var(--text-strong,#161616)] opacity-80"
+                        : isDone
+                          ? "size-[5px] bg-[var(--text-strong,#161616)] opacity-40"
+                          : "size-[5px] bg-[var(--text-strong,#161616)] opacity-15"
+                    }`}
+                  />
+                );
+              })}
             </span>
           </div>
         </div>
+
+        <h3 className="m-0 font-serif text-[19px] font-medium leading-[1.28] tracking-[-0.015em] text-[var(--text-strong,#161616)]">
+          {vm.topic}
+        </h3>
+        <p className="m-0 mt-0.5 text-[12.5px] leading-[1.48] text-[var(--text-muted,#666c75)]">
+          Explain it simply to the junior engineer and watch for subtle misconceptions.
+        </p>
       </section>
     );
   }
 
   if (!verdict) return null;
 
-  const badgeToneClass =
+  const clampedScore = Math.max(0, Math.min(100, Math.round(verdict.score)));
+
+  const toneText =
     verdict.level === "mastered"
-      ? "bg-emerald-100 text-emerald-800"
+      ? "text-[var(--sara-emerald-text,#047857)]"
       : verdict.level === "developing"
-        ? "bg-amber-100 text-amber-800"
-        : "bg-rose-100 text-rose-800";
+        ? "text-[var(--sara-amber-text,#b45309)]"
+        : "text-[var(--sara-rose-text,#be123c)]";
+
+  const toneBg =
+    verdict.level === "mastered"
+      ? "bg-[var(--sara-emerald-text,#059669)]"
+      : verdict.level === "developing"
+        ? "bg-[var(--sara-amber-text,#d97706)]"
+        : "bg-[var(--sara-rose-text,#e11d48)]";
+
+  const statusTextClass = (status: TeachbackInvariantStatus) =>
+    status === "covered"
+      ? "text-[var(--sara-emerald-text,#047857)]"
+      : status === "partial"
+        ? "text-[var(--sara-amber-text,#b45309)]"
+        : "text-[var(--sara-rose-text,#be123c)]";
 
   return (
     <section
       data-testid="teachback-verdict-card"
       data-session-id={verdict.sessionId}
       data-level={verdict.level}
-      className="my-2 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] p-4 text-[13px] text-[var(--text-strong,#161616)] shadow-sm"
+      className="mt-2.5 rounded-[16px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[color-mix(in_srgb,var(--surface-raised,#f7f8fa)_52%,var(--theme-bg-canvas,#fbfcfe))] p-5 sm:p-6"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-800">
-            <Award size={14} strokeWidth={2} aria-hidden="true" />
-          </span>
-          <h3 className="truncate font-serif text-[15px] font-semibold tracking-tight text-[var(--text-strong,#161616)]">
-            Mastery Verdict · {vm.topic}
+      {/* Editorial hero header: title + meta left, serif score numeral + thin meter right */}
+      <div className="flex items-start justify-between gap-5">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--text-muted,#666c75)]">
+            <span
+              data-testid="teachback-verdict-level"
+              className={`inline-flex items-center gap-1.5 font-medium ${toneText}`}
+            >
+              <span className={`size-1.5 rounded-full ${toneBg}`} aria-hidden="true" />
+              {vm.levelLabel}
+            </span>
+            <span aria-hidden="true" className="opacity-35">
+              ·
+            </span>
+            <span className="tabular-nums">{vm.turnLabel}</span>
+          </div>
+          <h3 className="m-0 font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--text-strong,#161616)]">
+            {vm.topic}
           </h3>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span
-            data-testid="teachback-verdict-level"
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${badgeToneClass}`}
+
+        <div className="flex shrink-0 flex-col items-end pt-0.5">
+          <div data-testid="teachback-verdict-score" className="flex items-baseline gap-0.5">
+            <span className="font-serif text-[30px] font-medium leading-none tracking-[-0.03em] tabular-nums text-[var(--text-strong,#161616)]">
+              {clampedScore}
+            </span>
+            <span className="text-[11.5px] tabular-nums text-[var(--text-muted,#666c75)]">
+              /100
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="mt-2 h-[3px] w-16 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--text-strong,#161616)_10%,transparent)]"
           >
-            {vm.levelLabel}
-          </span>
-          <span
-            data-testid="teachback-verdict-score"
-            className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--text-strong,#161616)]"
-          >
-            {vm.scoreLabel}
-          </span>
-          <span className="inline-flex items-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
-            {vm.turnLabel}
-          </span>
+            <div
+              className={`h-full rounded-full transition-all ${toneBg}`}
+              style={{ width: `${clampedScore}%` }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Planted Misconception Check */}
+      {/* Misconception insight — calm quote rail directly below hero */}
       <div
         data-testid="teachback-misconception-panel"
-        className={`mt-3 rounded-xl border px-3 py-2.5 text-[12.5px] ${
+        className={`mt-4 border-l-2 py-0.5 pl-3.5 ${
           verdict.misconceptionCaught
-            ? "border-emerald-200 bg-emerald-50/60 text-emerald-950"
-            : "border-amber-200 bg-amber-50/60 text-amber-950"
+            ? "border-[var(--sara-emerald-stroke,rgba(5,150,105,0.45))]"
+            : "border-[var(--sara-amber-stroke,rgba(217,119,6,0.45))]"
         }`}
       >
-        <div className="flex items-center gap-1.5 text-[11.5px] font-semibold">
-          {verdict.misconceptionCaught ? (
-            <CheckCircle2 size={13.5} className="text-emerald-700" aria-hidden="true" />
-          ) : (
-            <AlertCircle size={13.5} className="text-amber-700" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-strong,#161616)]">
+          {!verdict.misconceptionCaught && (
+            <AlertCircle
+              size={12.5}
+              strokeWidth={2.1}
+              className="text-[var(--sara-amber-text,#b45309)]"
+              aria-hidden="true"
+            />
           )}
           <span>{vm.misconceptionLabel}</span>
         </div>
-        <p className="mt-1 leading-relaxed">{verdict.misconceptionSummary}</p>
+        <p className="m-0 mt-0.5 text-[12.5px] leading-[1.52] text-[var(--text-muted,#666c75)]">
+          {verdict.misconceptionSummary}
+        </p>
       </div>
 
-      {/* Invariants Breakdown */}
-      <div className="mt-3">
-        <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted,#737373)]">
-          <span>Rubric Invariants</span>
-          <span className="tabular-nums">
-            {vm.coveredCount}/{vm.invariantCount} covered
-          </span>
-        </div>
-        <ul className="space-y-1.5">
-          {verdict.invariants.map((inv) => (
-            <li
-              key={inv.id}
-              data-testid={`teachback-invariant-${inv.id}`}
-              className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px]"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <span className="flex items-center gap-1.5 font-medium text-[var(--text-strong,#161616)]">
+      {/* Rubric checks — quiet, open rows with aligned colored status text */}
+      {verdict.invariants.length > 0 && (
+        <div className="mt-5 border-t border-[var(--border-weak,rgba(0,0,0,0.065))] pt-4">
+          <div className="mb-2.5 flex items-center justify-between text-[11px] font-medium text-[var(--text-muted,#666c75)]">
+            <span>Rubric checks</span>
+            <span className="tabular-nums">
+              {vm.coveredCount}/{vm.invariantCount} covered
+            </span>
+          </div>
+          <ul className="m-0 list-none space-y-3 p-0">
+            {verdict.invariants.map((inv) => (
+              <li
+                key={inv.id}
+                data-testid={`teachback-invariant-${inv.id}`}
+                className="flex items-start gap-2.5 text-[12.5px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`mt-[2px] flex size-[16px] shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text-strong,#161616)_5.5%,transparent)] ${statusTextClass(inv.status)}`}
+                >
                   {inv.status === "covered" ? (
-                    <CheckCircle2
-                      size={13}
-                      className="shrink-0 text-emerald-700"
-                      aria-hidden="true"
-                    />
+                    <Check size={10} strokeWidth={2.6} />
                   ) : inv.status === "partial" ? (
-                    <AlertCircle size={13} className="shrink-0 text-amber-700" aria-hidden="true" />
+                    <Minus size={10} strokeWidth={2.6} />
                   ) : (
-                    <XCircle size={13} className="shrink-0 text-rose-700" aria-hidden="true" />
+                    <X size={10} strokeWidth={2.6} />
                   )}
-                  <span>{inv.statement}</span>
                 </span>
-                <span className="shrink-0 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-weak,#525252)]">
-                  {INVARIANT_LABELS[inv.status]}
-                </span>
-              </div>
-              <p className="mt-1 pl-5 text-[11.5px] leading-relaxed text-[var(--text-weak,#525252)]">
-                {inv.evidence}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-medium leading-[1.35] text-[var(--text-strong,#161616)]">
+                      {inv.statement}
+                    </span>
+                    <span className={`shrink-0 text-[11px] font-medium ${statusTextClass(inv.status)}`}>
+                      {INVARIANT_LABELS[inv.status]}
+                    </span>
+                  </div>
+                  <p className="m-0 mt-0.5 text-[12px] leading-[1.45] text-[var(--text-muted,#666c75)]">
+                    {inv.evidence}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-      {/* Strengths & Gaps */}
+      {/* Strengths & Gaps — monochrome-led headings with quiet dots */}
       {(verdict.strengths.length > 0 || verdict.gaps.length > 0) && (
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        <div className="mt-5 grid gap-5 border-t border-[var(--border-weak,rgba(0,0,0,0.065))] pt-4 sm:grid-cols-2">
           {verdict.strengths.length > 0 && (
-            <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-2.5">
-              <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
-                <Sparkles size={11.5} aria-hidden="true" />
+            <div>
+              <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-weak,#52525b)]">
+                <span
+                  className="size-1.5 rounded-full bg-[var(--sara-emerald-text,#059669)] opacity-80"
+                  aria-hidden="true"
+                />
                 <span>Strengths</span>
               </div>
-              <ul className="list-disc space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
+              <ul className="m-0 list-none space-y-1 p-0 text-[12px] leading-[1.5] text-[var(--text-muted,#666c75)]">
                 {verdict.strengths.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -250,12 +309,15 @@ export const TeachbackScorecard: React.FC<TeachbackScorecardProps> = ({ session,
             </div>
           )}
           {verdict.gaps.length > 0 && (
-            <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-2.5">
-              <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700">
-                <AlertCircle size={11.5} aria-hidden="true" />
+            <div>
+              <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-weak,#52525b)]">
+                <span
+                  className="size-1.5 rounded-full bg-[var(--sara-amber-text,#d97706)] opacity-80"
+                  aria-hidden="true"
+                />
                 <span>Gaps to tighten</span>
               </div>
-              <ul className="list-disc space-y-1 pl-4 text-[12px] text-[var(--text-weak,#404040)]">
+              <ul className="m-0 list-none space-y-1 p-0 text-[12px] leading-[1.5] text-[var(--text-muted,#666c75)]">
                 {verdict.gaps.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -265,16 +327,17 @@ export const TeachbackScorecard: React.FC<TeachbackScorecardProps> = ({ session,
         </div>
       )}
 
-      {/* Next Step */}
-      <div className="mt-3 flex items-start gap-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-inset,#f5f5f5)] px-3 py-2 text-[12px] text-[var(--text-strong,#161616)]">
+      {/* Next step — quiet inline cue */}
+      <div className="mt-4 flex items-start gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.065))] pt-3.5 text-[12.5px] leading-[1.5]">
         <Compass
-          size={14}
-          className="mt-0.5 shrink-0 text-[var(--text-weak,#525252)]"
+          size={13.5}
+          strokeWidth={1.85}
+          className="mt-[3px] shrink-0 text-[var(--text-muted,#666c75)]"
           aria-hidden="true"
         />
         <div>
-          <span className="font-semibold">Next step: </span>
-          <span>{verdict.nextStep}</span>
+          <span className="font-medium text-[var(--text-strong,#161616)]">Next step: </span>
+          <span className="text-[var(--text-muted,#666c75)]">{verdict.nextStep}</span>
         </div>
       </div>
     </section>

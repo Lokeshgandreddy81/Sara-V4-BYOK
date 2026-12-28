@@ -255,11 +255,11 @@ test("buildSlashCommands includes /auto, /swarm, and /direct when hasSwarmMode i
 test("filterSlashCommands prioritizes command prefix matches and matches keywords", () => {
   const commands = buildSlashCommands(makeSlashOptions());
 
-  // "p" matches /projects, /providers, /plugins by command prefix ahead of description/keyword matches
+  // "p" matches /practice, /projects, /plugins by command prefix ahead of description/keyword matches
   const pMatches = filterSlashCommands(commands, "p");
   assert.deepEqual(
     pMatches.slice(0, 3).map((cmd) => cmd.id),
-    ["projects", "providers", "plugins"]
+    ["practice", "projects", "plugins"]
   );
 
   // Prefix on command beats substring/keyword matches
@@ -504,10 +504,10 @@ test("buildSlashCommands exposes /plan and /schedule workflow shortcuts when ena
   const scheduleCmd = withWorkflows.find((cmd) => cmd.id === "schedule");
   assert.ok(planCmd);
   assert.equal(planCmd.command, "/plan");
-  assert.equal(planCmd.label, "plan");
+  assert.equal(planCmd.label, "Plan");
   assert.ok(scheduleCmd);
   assert.equal(scheduleCmd.command, "/schedule");
-  assert.equal(scheduleCmd.label, "schedule");
+  assert.equal(scheduleCmd.label, "Schedule");
 
   const scheduleMatches = filterSlashCommands(withWorkflows, "sched");
   assert.equal(scheduleMatches[0]?.id, "schedule");
@@ -549,7 +549,35 @@ test("buildSlashCommands exposes all 10 Antigravity slash commands and filters t
   const grillMeCommand = commands.find((cmd) => cmd.command === "/grill-me");
   assert.ok(grillMeCommand);
   assert.equal(grillMeCommand.label, "Grill me");
-  assert.equal(grillMeCommand.description, "Ask one focused question at a time before planning.");
+  assert.equal(grillMeCommand.description, "Align one question at a time before planning");
+
+  // Categories appear in clean, contiguous order and disabled actions sit at the end.
+  const seenCategories: string[] = [];
+  for (const cmd of commands) {
+    assert.ok(cmd.category, `Expected category on ${cmd.command}`);
+    if (seenCategories.at(-1) !== cmd.category) {
+      assert.equal(
+        seenCategories.includes(cmd.category),
+        false,
+        `Category "${cmd.category}" should be contiguous`
+      );
+      seenCategories.push(cmd.category);
+    }
+  }
+  assert.deepEqual(seenCategories, [
+    "Plan & Think",
+    "Code & Review",
+    "Study & Practice",
+    "Agents & Tools",
+    "Workspace & Chat",
+  ]);
+  const firstDisabledIndex = commands.findIndex((cmd) => cmd.disabled);
+  if (firstDisabledIndex !== -1) {
+    assert.ok(
+      commands.slice(firstDisabledIndex).every((cmd) => cmd.disabled),
+      "Disabled commands must sit at the bottom of the menu"
+    );
+  }
 });
 
 test("a message that begins with an agent's name is for that agent", () => {

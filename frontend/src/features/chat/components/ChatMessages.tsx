@@ -15,6 +15,7 @@ import {
   ArrowDown,
   BookmarkPlus,
   Brain,
+  Bug,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -23,17 +24,24 @@ import {
   Check,
   Copy,
   Cpu,
+  FileCheck2,
   FileText,
+  Zap,
   GitBranch,
+  Globe,
+  GraduationCap,
   ImageIcon,
   KeyRound,
   Loader2,
+  MessageSquareQuote,
+  MessageSquareText,
   MoreHorizontal,
   PanelRightOpen,
   Pencil,
   PenLine,
   RotateCcw,
   Square,
+  Target,
   ThumbsDown,
   ThumbsUp,
   Undo2,
@@ -113,6 +121,23 @@ import {
 import { textBesideCard } from "../state/modeMetadata";
 import { introducesFlashcardsDeck, showsFlashcardReview } from "../state/flashcardsMessage";
 import { TextWithCodeBlocks } from "./TextWithCodeBlocks";
+import { parseGrillMeContent } from "./grillMe/grillMeParser";
+import { GrillMeQuestionCard } from "./grillMe/GrillMeQuestionCard";
+import { GrillMeBriefCard } from "./grillMe/GrillMeBriefCard";
+import type {
+  GrillMeBriefPayload,
+  GrillMeDecision,
+  GrillMeOption,
+  GrillMeQuestionPayload,
+} from "./grillMe/grillMeParser";
+import { parseLearnContent, type LearnDraftPayload, type LearnTarget } from "./learn/learnParser";
+import { LearnDraftCard } from "./learn/LearnDraftCard";
+import { parseReviewContent } from "./review/reviewParser";
+import { ReviewReportCard } from "./review/ReviewReportCard";
+import { parseBoostContent } from "./boost/boostParser";
+import { BoostBriefCard } from "./boost/BoostBriefCard";
+import { parseBrowserContent } from "./browser/browserParser";
+import { BrowserBriefCard } from "./browser/BrowserBriefCard";
 import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
 import { FlashcardReviewSession } from "./flashcards/FlashcardReviewSession";
 import { introducesCodingChallenge } from "../state/codingChallengeMessage";
@@ -261,6 +286,78 @@ const CheckpointDivider: React.FC<{
     </div>
   );
 };
+
+function stripSlashModePromptPrefix(text: string): {
+  kind:
+    | "grill-me"
+    | "learn"
+    | "teachback"
+    | "practice"
+    | "debug"
+    | "review"
+    | "boost"
+    | "browser"
+    | null;
+  label: string;
+  body: string;
+} {
+  const grillMatch = text.match(/^\/grill-me(?:\s+([\s\S]*))?$/i);
+  if (grillMatch) {
+    return { kind: "grill-me", label: "Grill me", body: (grillMatch[1] ?? "").trim() };
+  }
+  const legacyGrill =
+    "Interview me with focused questions to align on requirements and edge cases before planning:";
+  if (text.startsWith(legacyGrill)) {
+    return { kind: "grill-me", label: "Grill me", body: text.slice(legacyGrill.length).trim() };
+  }
+  const learnMatch = text.match(/^\/learn(?:\s+([\s\S]*))?$/i);
+  if (learnMatch) {
+    return { kind: "learn", label: "Learn", body: (learnMatch[1] ?? "").trim() };
+  }
+  const legacyLearn = "Save this correction or setup as reusable guidance for future tasks:";
+  if (text.startsWith(legacyLearn)) {
+    return { kind: "learn", label: "Learn", body: text.slice(legacyLearn.length).trim() };
+  }
+  const reviewMatch = text.match(/^\/review(?:\s+([\s\S]*))?$/i);
+  if (reviewMatch) {
+    return { kind: "review", label: "Review", body: (reviewMatch[1] ?? "").trim() };
+  }
+  const legacyReview =
+    "Review the recent changes for bugs, edge cases, security issues, and code quality:";
+  if (text.startsWith(legacyReview)) {
+    return { kind: "review", label: "Review", body: text.slice(legacyReview.length).trim() };
+  }
+  const boostMatch = text.match(/^\/boost(?:\s+([\s\S]*))?$/i);
+  if (boostMatch) {
+    return { kind: "boost", label: "Boost", body: (boostMatch[1] ?? "").trim() };
+  }
+  const legacyBoost =
+    "Think deeply, plan strategically, and rigorously verify every step before concluding:";
+  if (text.startsWith(legacyBoost)) {
+    return { kind: "boost", label: "Boost", body: text.slice(legacyBoost.length).trim() };
+  }
+  const browserMatch = text.match(/^\/browser?(?:\s+([\s\S]*))?$/i);
+  if (browserMatch) {
+    return { kind: "browser", label: "Browser", body: (browserMatch[1] ?? "").trim() };
+  }
+  const legacyBrowser = "Use web/browser tools to complete this task:";
+  if (text.startsWith(legacyBrowser)) {
+    return { kind: "browser", label: "Browser", body: text.slice(legacyBrowser.length).trim() };
+  }
+  const teachbackMatch = text.match(/^\/teachback(?:\s+([\s\S]*))?$/i);
+  if (teachbackMatch) {
+    return { kind: "teachback", label: "Teach-back", body: (teachbackMatch[1] ?? "").trim() };
+  }
+  const practiceMatch = text.match(/^\/practice(?:\s+([\s\S]*))?$/i);
+  if (practiceMatch) {
+    return { kind: "practice", label: "Practice", body: (practiceMatch[1] ?? "").trim() };
+  }
+  const debugMatch = text.match(/^\/debug(?:\s+([\s\S]*))?$/i);
+  if (debugMatch) {
+    return { kind: "debug", label: "Debug", body: (debugMatch[1] ?? "").trim() };
+  }
+  return { kind: null, label: "", body: text };
+}
 
 function getMessageHighlightClass(
   activeRoundedClass: "rounded-2xl" | "rounded-xl",
@@ -603,6 +700,19 @@ interface ChatMessagesProps {
   onSelectActionChip?: (chipText: string, messageId: string) => void;
   /** Sends the learner's answer to a /teaching question card. */
   onSubmitQuestionAnswer?: (text: string, answer: QuestionAnswerSubmission) => void;
+  onGrillMeSelectOption?: (option: GrillMeOption, payload: GrillMeQuestionPayload) => void;
+  onGrillMeSkipQuestion?: (payload: GrillMeQuestionPayload) => void;
+  onGrillMeExplainTradeoff?: (payload: GrillMeQuestionPayload) => void;
+  onGrillMeProceedToPlan?: (brief: GrillMeBriefPayload) => void;
+  onGrillMeReopenDecision?: (decision: GrillMeDecision, brief: GrillMeBriefPayload) => void;
+  onGrillMeAskOneMore?: (brief: GrillMeBriefPayload) => void;
+  onSaveLearnDraft?: (
+    target: LearnTarget,
+    draft: LearnDraftPayload,
+    ruleText: string
+  ) => Promise<void>;
+  onOpenLearnTarget?: (target: LearnTarget) => void;
+  onFocusComposer?: () => void;
   /** Sends the learner's attempt on an active /practice problem card. */
   onSubmitPracticeAttempt?: (text: string, attempt: PracticeAttemptSubmission) => void;
   /** The cards of this chat as they are now. */
@@ -801,6 +911,15 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     thinkingLabel = "Thinking",
     imageUploadProgress,
     onSelectActionChip,
+    onGrillMeSelectOption,
+    onGrillMeSkipQuestion,
+    onGrillMeExplainTradeoff,
+    onGrillMeProceedToPlan,
+    onGrillMeReopenDecision,
+    onGrillMeAskOneMore,
+    onSaveLearnDraft,
+    onOpenLearnTarget,
+    onFocusComposer,
     onSubmitQuestionAnswer,
     onSubmitPracticeAttempt,
     flashcardDeck,
@@ -1608,7 +1727,62 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     })}
                                   </div>
                                 )}
-                                <TextWithCodeBlocks text={message.content} />
+                                {(() => {
+                                  const modeUser = stripSlashModePromptPrefix(message.content);
+                                  if (!modeUser.kind) {
+                                    return <TextWithCodeBlocks text={message.content} />;
+                                  }
+                                  return (
+                                    <div className="flex flex-col gap-1">
+                                      <span
+                                        data-testid={`${modeUser.kind}-user-badge`}
+                                        className="inline-flex w-fit items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--text-strong,#161616)_4.5%,transparent)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--text-muted,#666c75)]"
+                                      >
+                                        {modeUser.kind === "grill-me" ? (
+                                          <MessageSquareQuote
+                                            size={10}
+                                            strokeWidth={1.85}
+                                            aria-hidden="true"
+                                          />
+                                        ) : modeUser.kind === "learn" ? (
+                                          <GraduationCap
+                                            size={10}
+                                            strokeWidth={1.85}
+                                            aria-hidden="true"
+                                          />
+                                        ) : modeUser.kind === "teachback" ? (
+                                          <MessageSquareText
+                                            size={10}
+                                            strokeWidth={1.85}
+                                            aria-hidden="true"
+                                          />
+                                        ) : modeUser.kind === "practice" ? (
+                                          <Target
+                                            size={10}
+                                            strokeWidth={1.85}
+                                            aria-hidden="true"
+                                          />
+                                        ) : modeUser.kind === "review" ? (
+                                          <FileCheck2
+                                            size={10}
+                                            strokeWidth={1.85}
+                                            aria-hidden="true"
+                                          />
+                                        ) : modeUser.kind === "boost" ? (
+                                          <Zap size={10} strokeWidth={1.85} aria-hidden="true" />
+                                        ) : modeUser.kind === "browser" ? (
+                                          <Globe size={10} strokeWidth={1.85} aria-hidden="true" />
+                                        ) : (
+                                          <Bug size={10} strokeWidth={1.85} aria-hidden="true" />
+                                        )}
+                                        <span>{modeUser.label}</span>
+                                      </span>
+                                      {modeUser.body && (
+                                        <TextWithCodeBlocks text={modeUser.body} />
+                                      )}
+                                    </div>
+                                  );
+                                })()}
                               </div>
                             </CollapsibleMessageContent>
                             {/* Action buttons below the user prompt: edit, copy, and labelled overflow */}
@@ -2003,35 +2177,156 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                       )}
                       {isComparisonWorkspaceLoading && <ComparisonWorkspaceSkeleton />}
                       {/* Assistant prose and structured Markdown */}
-                      <div
-                        className={`w-full select-text ${isError ? "rounded-xl border-0 bg-neutral-100 px-4 py-3 text-xs font-medium text-neutral-900" : ""}`}
-                      >
-                        <CollapsibleMessageContent
-                          enabled={!message.isStreaming && !hasStructuredMarkdown(message.content)}
-                          forceExpanded={isActiveFind}
-                        >
-                          <MemoizedAssistantMessageBody
-                            messageId={message.id}
-                            content={textBesideCard(message)}
-                            activeRunKey={
-                              message.id === lastAssistantMessageId ? activeRunKey : undefined
-                            }
-                            isStreaming={Boolean(message.isStreaming)}
-                            isLatestResponse={message.id === lastAssistantMessageId}
-                            isComplete={!isStopped && !isError}
-                            repairStatus={
-                              message.id === lastAssistantMessageId ? visualRepairStatus : null
-                            }
-                            activities={message.activities}
-                            workLabel={workLabel}
-                            onSelectActionChip={onSelectActionChip}
-                            onSaveRecommendationAsTask={onSaveRecommendationAsTask}
-                            onAnnotateCodeLines={onAnnotateCodeLines}
-                            interactiveUiStateUserId={interactiveUiStateUserId}
-                            interactiveUiStateConversationId={interactiveUiStateConversationId}
-                          />
-                        </CollapsibleMessageContent>
-                      </div>
+                      {(() => {
+                        const rawAssistantText = textBesideCard(message);
+                        const parsedGrillMe = parseGrillMeContent(rawAssistantText);
+                        const parsedLearn = parseLearnContent(
+                          parsedGrillMe.question ||
+                            parsedGrillMe.brief ||
+                            parsedGrillMe.isPartialFence
+                            ? parsedGrillMe.prose
+                            : rawAssistantText
+                        );
+                        const parsedReview = parseReviewContent(
+                          parsedLearn.draft || parsedLearn.isPartialFence
+                            ? parsedLearn.prose
+                            : parsedGrillMe.question ||
+                                parsedGrillMe.brief ||
+                                parsedGrillMe.isPartialFence
+                              ? parsedGrillMe.prose
+                              : rawAssistantText
+                        );
+                        const parsedBoost = parseBoostContent(
+                          parsedReview.report || parsedReview.isPartialFence
+                            ? parsedReview.prose
+                            : parsedLearn.draft || parsedLearn.isPartialFence
+                              ? parsedLearn.prose
+                              : parsedGrillMe.question ||
+                                  parsedGrillMe.brief ||
+                                  parsedGrillMe.isPartialFence
+                                ? parsedGrillMe.prose
+                                : rawAssistantText
+                        );
+                        const parsedBrowser = parseBrowserContent(
+                          parsedBoost.brief || parsedBoost.isPartialFence
+                            ? parsedBoost.prose
+                            : parsedReview.report || parsedReview.isPartialFence
+                              ? parsedReview.prose
+                              : parsedLearn.draft || parsedLearn.isPartialFence
+                                ? parsedLearn.prose
+                                : parsedGrillMe.question ||
+                                    parsedGrillMe.brief ||
+                                    parsedGrillMe.isPartialFence
+                                  ? parsedGrillMe.prose
+                                  : rawAssistantText
+                        );
+                        const displayAssistantText =
+                          parsedBrowser.brief || parsedBrowser.isPartialFence
+                            ? parsedBrowser.prose
+                            : parsedBoost.brief || parsedBoost.isPartialFence
+                              ? parsedBoost.prose
+                              : parsedReview.report || parsedReview.isPartialFence
+                                ? parsedReview.prose
+                                : parsedLearn.draft || parsedLearn.isPartialFence
+                                  ? parsedLearn.prose
+                                  : parsedGrillMe.question ||
+                                      parsedGrillMe.brief ||
+                                      parsedGrillMe.isPartialFence
+                                    ? parsedGrillMe.prose
+                                    : rawAssistantText;
+                        return (
+                          <>
+                            <div
+                              className={`w-full select-text ${isError ? "rounded-xl border-0 bg-neutral-100 px-4 py-3 text-xs font-medium text-neutral-900" : ""}`}
+                            >
+                              <CollapsibleMessageContent
+                                enabled={
+                                  !message.isStreaming && !hasStructuredMarkdown(displayAssistantText)
+                                }
+                                forceExpanded={isActiveFind}
+                              >
+                                <MemoizedAssistantMessageBody
+                                  messageId={message.id}
+                                  content={displayAssistantText}
+                                  activeRunKey={
+                                    message.id === lastAssistantMessageId ? activeRunKey : undefined
+                                  }
+                                  isStreaming={Boolean(message.isStreaming)}
+                                  isLatestResponse={message.id === lastAssistantMessageId}
+                                  isComplete={!isStopped && !isError}
+                                  repairStatus={
+                                    message.id === lastAssistantMessageId ? visualRepairStatus : null
+                                  }
+                                  activities={message.activities}
+                                  workLabel={workLabel}
+                                  onSelectActionChip={onSelectActionChip}
+                                  onSaveRecommendationAsTask={onSaveRecommendationAsTask}
+                                  onAnnotateCodeLines={onAnnotateCodeLines}
+                                  interactiveUiStateUserId={interactiveUiStateUserId}
+                                  interactiveUiStateConversationId={interactiveUiStateConversationId}
+                                />
+                              </CollapsibleMessageContent>
+                            </div>
+                            {parsedGrillMe.question && !message.isStreaming && (
+                              <GrillMeQuestionCard
+                                payload={parsedGrillMe.question}
+                                isInteractive={message.id === lastAssistantMessageId}
+                                disabled={isThinking}
+                                onSelectOption={onGrillMeSelectOption}
+                                onSkip={onGrillMeSkipQuestion}
+                                onExplainTradeoff={onGrillMeExplainTradeoff}
+                                onFocusCustomAnswer={onFocusComposer}
+                              />
+                            )}
+                            {parsedGrillMe.brief && !message.isStreaming && (
+                              <GrillMeBriefCard
+                                brief={parsedGrillMe.brief}
+                                disabled={isThinking}
+                                onProceedToPlan={onGrillMeProceedToPlan}
+                                onReopenDecision={onGrillMeReopenDecision}
+                                onAskOneMore={onGrillMeAskOneMore}
+                              />
+                            )}
+                            {parsedLearn.draft && !message.isStreaming && (
+                              <LearnDraftCard
+                                draft={parsedLearn.draft}
+                                onSave={onSaveLearnDraft}
+                                onOpenTarget={onOpenLearnTarget}
+                              />
+                            )}
+                            {parsedReview.report && !message.isStreaming && (
+                              <ReviewReportCard
+                                report={parsedReview.report}
+                                onAskFollowUp={
+                                  onSelectActionChip
+                                    ? (prompt) => onSelectActionChip(prompt, message.id)
+                                    : undefined
+                                }
+                              />
+                            )}
+                            {parsedBoost.brief && !message.isStreaming && (
+                              <BoostBriefCard
+                                brief={parsedBoost.brief}
+                                onAskFollowUp={
+                                  onSelectActionChip
+                                    ? (prompt) => onSelectActionChip(prompt, message.id)
+                                    : undefined
+                                }
+                              />
+                            )}
+                            {parsedBrowser.brief && !message.isStreaming && (
+                              <BrowserBriefCard
+                                brief={parsedBrowser.brief}
+                                onAskFollowUp={
+                                  onSelectActionChip
+                                    ? (prompt) => onSelectActionChip(prompt, message.id)
+                                    : undefined
+                                }
+                              />
+                            )}
+                          </>
+                        );
+                      })()}
                       {message.teachingPractice?.diagnostic?.verdict &&
                         !message.isStreaming &&
                         introducesReadinessVerdict(messages, messageIndex) && (

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { DebugLabGradeResult, SanitizedDebugLabChallenge } from "@charan-interiors/contracts";
-import { buildDebugLabCardViewModel, canRevealDebugFix, canSubmitDebugPatch } from "./DebugLabCard";
+import {
+  buildDebugLabCardViewModel,
+  canRevealDebugFix,
+  canSubmitDebugPatch,
+  computeLineDiff,
+} from "./DebugLabCard";
 
 describe("DebugLabCard view model & isolation", () => {
   const challenge: SanitizedDebugLabChallenge = {
@@ -65,5 +70,18 @@ describe("DebugLabCard view model & isolation", () => {
     assert.equal(canSubmitDebugPatch("   \n  "), false);
     assert.equal(canSubmitDebugPatch("return 1;", true), false);
     assert.equal(canSubmitDebugPatch("return 1;", false), true);
+  });
+
+  it("computes minimal line-level diffs between buggy code and reference fix", () => {
+    const diff = computeLineDiff(
+      "function ok(x) {\n  return x <= 3;\n}",
+      "function ok(x) {\n  return x < 3;\n}"
+    );
+    assert.deepEqual(diff, [
+      { kind: "same", text: "function ok(x) {" },
+      { kind: "remove", text: "  return x <= 3;" },
+      { kind: "add", text: "  return x < 3;" },
+      { kind: "same", text: "}" },
+    ]);
   });
 });

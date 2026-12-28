@@ -23,6 +23,7 @@ import {
   Mic,
   X,
   BookOpenText,
+  Bug,
   Puzzle,
   CornerDownRight,
   Trash2,
@@ -33,10 +34,17 @@ import {
   Users,
   Timer,
   ListChecks,
+  MessageSquareQuote,
   Layers,
   ArrowLeft,
   ArrowRight,
   Code2,
+  FileCheck2,
+  Globe,
+  GraduationCap,
+  Zap,
+  MessageSquareText,
+  Target,
 } from "lucide-react";
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
@@ -122,6 +130,7 @@ import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
 import { parseGoalCommand, type GoalCommand, type GoalState } from "@charan-interiors/contracts";
 import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
 import { GoalStatusBar } from "./GoalStatusBar";
+import { GrillMeStatusBar } from "./grillMe/GrillMeStatusBar";
 import { shouldShowNextPracticeProblemMorph } from "../state/teachingPracticeMessage";
 import {
   SLASH_DIRECTIVE_IDS,
@@ -290,6 +299,20 @@ interface ChatInputProps {
   onCancelGoalDraft?: (() => void) | undefined;
   onGoalAction?: ((command: GoalCommand) => void) | undefined;
   onContinueGoal?: (() => void) | undefined;
+  activeGrillMe?:
+    | {
+        topic: string;
+        decidedCount: number;
+        currentQuestion?: number | undefined;
+        estimatedTotal?: number | undefined;
+        isComplete?: boolean | undefined;
+      }
+    | null
+    | undefined;
+  onGrillMeDraftPlan?: (() => void) | undefined;
+  onGrillMeEnd?: (() => void) | undefined;
+  focusComposerNonce?: number | undefined;
+  enterPlanModeNonce?: number | undefined;
   debugMetadata?: DebugLabMetadata | undefined;
   teachbackMetadata?: TeachbackMetadata | undefined;
   sqlMetadata?: SqlLabMetadata | undefined;
@@ -543,6 +566,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onCancelGoalDraft,
   onGoalAction,
   onContinueGoal,
+  activeGrillMe = null,
+  onGrillMeDraftPlan,
+  onGrillMeEnd,
+  focusComposerNonce,
+  enterPlanModeNonce,
   debugMetadata,
   teachbackMetadata,
   sqlMetadata,
@@ -576,6 +604,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   }, [userId]);
   const [text, setText] = useState(() => initialText || readComposerDraft(userId, draftScopeId));
   const [isDraftingPlan, setIsDraftingPlan] = useState(false);
+  const [isDraftingGrillMe, setIsDraftingGrillMe] = useState(false);
+  const [isDraftingLearn, setIsDraftingLearn] = useState(false);
+  const [isDraftingTeachback, setIsDraftingTeachback] = useState(false);
+  const [isDraftingPractice, setIsDraftingPractice] = useState(false);
+  const [isDraftingDebug, setIsDraftingDebug] = useState(false);
+  const [isDraftingReview, setIsDraftingReview] = useState(false);
+  const [isDraftingBoost, setIsDraftingBoost] = useState(false);
+  const [isDraftingBrowser, setIsDraftingBrowser] = useState(false);
   const [isDraftingFlashcards, setIsDraftingFlashcards] = useState(false);
   const [isDraftingCoding, setIsDraftingCoding] = useState(false);
   const [isCodingLangMenuOpen, setIsCodingLangMenuOpen] = useState(false);
@@ -583,6 +619,32 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const codingLangDropdownRef = useRef<HTMLDivElement | null>(null);
   const [selectedCodingLanguage, setSelectedCodingLanguage] =
     useState<CodingComposerLanguageId | null>(() => loadPreferredCodingLanguage());
+  useEffect(() => {
+    if (!focusComposerNonce) return;
+    requestAnimationFrame(() => {
+      textareaRef.current?.focus();
+    });
+  }, [focusComposerNonce]);
+  useEffect(() => {
+    if (!enterPlanModeNonce) return;
+    setIsDraftingGrillMe(false);
+    setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+    setIsDraftingTeachback(false);
+    setIsDraftingPractice(false);
+    setIsDraftingDebug(false);
+    setIsDraftingReview(false);
+    setIsDraftingBoost(false);
+    setIsDraftingBrowser(false);
+    setIsDraftingFlashcards(false);
+    setIsDraftingCoding(false);
+    setIsCodingLangMenuOpen(false);
+    setIsDraftingPlan(true);
+    onChangeSwarmMode?.("plan");
+    requestAnimationFrame(() => {
+      textareaRef.current?.focus();
+    });
+  }, [enterPlanModeNonce, onChangeSwarmMode]);
   useEffect(() => {
     if (!isCodingLangMenuOpen) return;
     const handleOutside = (event: MouseEvent) => {
@@ -1708,6 +1770,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (command.id === "clear") {
       clearText();
       setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
@@ -1745,6 +1808,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (command.id === "goal" && onEnterGoalDraft) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
       setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
@@ -1757,10 +1823,120 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "grill-me") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      onChangeSwarmMode?.("plan");
+      setIsDraftingPlan(false);
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingGrillMe(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "learn") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingReview(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingLearn(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "review") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      onChangeSwarmMode?.("plan");
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+      setIsDraftingTeachback(false);
+      setIsDraftingPractice(false);
+      setIsDraftingDebug(false);
+      setIsDraftingBoost(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingReview(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "boost") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      onChangeSwarmMode?.("auto");
+      onChangeEffort?.("High");
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+      setIsDraftingTeachback(false);
+      setIsDraftingPractice(false);
+      setIsDraftingDebug(false);
+      setIsDraftingReview(false);
+      setIsDraftingBrowser(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingBoost(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "browser") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      onChangeSwarmMode?.("auto");
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+      setIsDraftingTeachback(false);
+      setIsDraftingPractice(false);
+      setIsDraftingDebug(false);
+      setIsDraftingReview(false);
+      setIsDraftingBoost(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingBrowser(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
       setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
       applySlashDirectiveSideEffects(directive);
@@ -1776,6 +1952,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trimStart();
       onCancelGoalDraft?.();
       setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
       setIsDraftingFlashcards(true);
@@ -1792,6 +1969,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trimStart();
       onCancelGoalDraft?.();
       setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(true);
       setIsCodingLangMenuOpen(false);
@@ -1804,12 +1982,72 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "teachback") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingTeachback(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.("teachback");
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "practice") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+      setIsDraftingTeachback(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingPractice(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.("practice");
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
+    if (command.id === "debug") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingGrillMe(false);
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+      setIsDraftingTeachback(false);
+      setIsDraftingPractice(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingDebug(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.("debug");
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
     if (
       command.id === "teaching" ||
-      command.id === "practice" ||
       command.id === "diagnose" ||
-      command.id === "debug" ||
-      command.id === "teachback" ||
       command.id === "sql" ||
       command.id === "notes" ||
       command.id === "draw"
@@ -1831,6 +2069,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (command.id === "plan") {
       onChangeSwarmMode?.("plan");
       onCancelGoalDraft?.();
+      setIsDraftingGrillMe(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
@@ -2098,6 +2337,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         onChangeSwarmMode("auto");
       } else {
         onCancelGoalDraft?.();
+        setIsDraftingGrillMe(false);
         setIsDraftingFlashcards(false);
         setIsDraftingCoding(false);
         setIsCodingLangMenuOpen(false);
@@ -2118,6 +2358,112 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       e.preventDefault();
       setIsDraftingPlan(false);
       onChangeSwarmMode?.("auto");
+      return;
+    }
+
+    if (
+      isDraftingGrillMe &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingGrillMe(false);
+      onChangeSwarmMode?.("auto");
+      return;
+    }
+
+    if (
+      isDraftingLearn &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+      return;
+    }
+
+    if (
+      isDraftingTeachback &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingTeachback(false);
+      return;
+    }
+
+    if (
+      isDraftingPractice &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingPractice(false);
+      return;
+    }
+
+    if (
+      isDraftingDebug &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingDebug(false);
+      return;
+    }
+
+    if (
+      isDraftingReview &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingReview(false);
+      return;
+    }
+
+    if (
+      isDraftingBoost &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingBoost(false);
+      return;
+    }
+
+    if (
+      isDraftingBrowser &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingBrowser(false);
       return;
     }
 
@@ -2172,6 +2518,15 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const emptyComposer = () => {
     clearText();
     setIsDraftingPlan(false);
+    setIsDraftingGrillMe(false);
+    setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+    setIsDraftingTeachback(false);
+    setIsDraftingPractice(false);
+    setIsDraftingDebug(false);
+    setIsDraftingReview(false);
+    setIsDraftingBoost(false);
+    setIsDraftingBrowser(false);
     setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
     setIsCodingLangMenuOpen(false);
@@ -2329,9 +2684,109 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       applySlashDirectiveSideEffects(directSlashCommand);
       if (directSlashCommand.id === "plan" && directSlashCommand.action === "prefill") {
         onCancelGoalDraft?.();
+        setIsDraftingGrillMe(false);
         setIsDraftingCoding(false);
         setIsCodingLangMenuOpen(false);
         setIsDraftingPlan(true);
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
+      if (directSlashCommand.id === "grill-me" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        setIsDraftingPlan(false);
+        setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingGrillMe(true);
+        onChangeSwarmMode?.("plan");
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
+      if (directSlashCommand.id === "learn" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        setIsDraftingPlan(false);
+        setIsDraftingGrillMe(false);
+        setIsDraftingReview(false);
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingLearn(true);
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
+      if (directSlashCommand.id === "review" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        onChangeSwarmMode?.("plan");
+        setIsDraftingPlan(false);
+        setIsDraftingGrillMe(false);
+        setIsDraftingLearn(false);
+        setIsDraftingTeachback(false);
+        setIsDraftingPractice(false);
+        setIsDraftingDebug(false);
+        setIsDraftingBoost(false);
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingReview(true);
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
+      if (directSlashCommand.id === "boost" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        onChangeSwarmMode?.("auto");
+        onChangeEffort?.("High");
+        setIsDraftingPlan(false);
+        setIsDraftingGrillMe(false);
+        setIsDraftingLearn(false);
+        setIsDraftingTeachback(false);
+        setIsDraftingPractice(false);
+        setIsDraftingDebug(false);
+        setIsDraftingReview(false);
+        setIsDraftingBrowser(false);
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingBoost(true);
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
+      if (directSlashCommand.id === "browser" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        onChangeSwarmMode?.("auto");
+        setIsDraftingPlan(false);
+        setIsDraftingGrillMe(false);
+        setIsDraftingLearn(false);
+        setIsDraftingTeachback(false);
+        setIsDraftingPractice(false);
+        setIsDraftingDebug(false);
+        setIsDraftingReview(false);
+        setIsDraftingBoost(false);
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingBrowser(true);
         clearText();
         setCursorPosition(0);
         setDismissedTriggerKey(null);
@@ -2362,13 +2817,72 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         transferredPreviewUrlsRef.current.add(attachment.previewUrl);
       }
     }
-    const rawSubmissionText = directSlashCommand?.text ?? trimmed;
+    const rawSubmissionText =
+      directSlashCommand?.id === "grill-me" && directSlashCommand.action === "send"
+        ? `/grill-me ${trimmed.replace(/^\/grill-me\b\s*/i, "")}`
+        : directSlashCommand?.id === "learn" && directSlashCommand.action === "send"
+          ? `/learn ${trimmed.replace(/^\/learn\b\s*/i, "")}`
+          : directSlashCommand?.id === "review" && directSlashCommand.action === "send"
+            ? `/review ${trimmed.replace(/^\/review\b\s*/i, "")}`
+            : directSlashCommand?.id === "boost" && directSlashCommand.action === "send"
+              ? `/boost ${trimmed.replace(/^\/boost\b\s*/i, "")}`
+              : directSlashCommand?.id === "browser" && directSlashCommand.action === "send"
+                ? `/browser ${trimmed.replace(/^\/browser?\b\s*/i, "")}`
+                : (directSlashCommand?.text ?? trimmed);
+    const grillMeDraftText =
+      !directSlashCommand && isDraftingGrillMe
+        ? rawSubmissionText
+          ? `/grill-me ${rawSubmissionText.replace(/^\/grill-me\b\s*/i, "")}`
+          : "/grill-me"
+        : rawSubmissionText;
+    const learnDraftText =
+      !directSlashCommand && isDraftingLearn
+        ? grillMeDraftText
+          ? `/learn ${grillMeDraftText.replace(/^\/learn\b\s*/i, "")}`
+          : "/learn"
+        : grillMeDraftText;
+    const teachbackDraftText =
+      !directSlashCommand && isDraftingTeachback
+        ? learnDraftText
+          ? `/teachback ${learnDraftText.replace(/^\/teachback\b\s*/i, "")}`
+          : "/teachback"
+        : learnDraftText;
+    const practiceDraftText =
+      !directSlashCommand && isDraftingPractice
+        ? teachbackDraftText
+          ? `/practice ${teachbackDraftText.replace(/^\/practice\b\s*/i, "")}`
+          : "/practice"
+        : teachbackDraftText;
+    const debugDraftText =
+      !directSlashCommand && isDraftingDebug
+        ? practiceDraftText
+          ? `/debug ${practiceDraftText.replace(/^\/debug\b\s*/i, "")}`
+          : "/debug"
+        : practiceDraftText;
+    const reviewDraftText =
+      !directSlashCommand && isDraftingReview
+        ? debugDraftText
+          ? `/review ${debugDraftText.replace(/^\/review\b\s*/i, "")}`
+          : "/review"
+        : debugDraftText;
+    const boostDraftText =
+      !directSlashCommand && isDraftingBoost
+        ? reviewDraftText
+          ? `/boost ${reviewDraftText.replace(/^\/boost\b\s*/i, "")}`
+          : "/boost"
+        : reviewDraftText;
+    const browserDraftText =
+      !directSlashCommand && isDraftingBrowser
+        ? boostDraftText
+          ? `/browser ${boostDraftText.replace(/^\/browser?\b\s*/i, "")}`
+          : "/browser"
+        : boostDraftText;
     const flashcardsDraftText =
       !directSlashCommand && isDraftingFlashcards
-        ? rawSubmissionText
-          ? `/flashcards ${rawSubmissionText.replace(/^\/flashcards\b\s*/i, "")}`
+        ? browserDraftText
+          ? `/flashcards ${browserDraftText.replace(/^\/flashcards\b\s*/i, "")}`
           : "/flashcards"
-        : rawSubmissionText;
+        : browserDraftText;
     const codingDraftText =
       !directSlashCommand && isDraftingCoding
         ? flashcardsDraftText
@@ -2433,6 +2947,15 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     promptHistoryNavRef.current = { index: -1, draft: "" };
     clearText();
     setIsDraftingPlan(false);
+    setIsDraftingGrillMe(false);
+    setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+    setIsDraftingTeachback(false);
+    setIsDraftingPractice(false);
+    setIsDraftingDebug(false);
+    setIsDraftingReview(false);
+    setIsDraftingBoost(false);
+    setIsDraftingBrowser(false);
     setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
     setIsCodingLangMenuOpen(false);
@@ -3136,6 +3659,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             />
           )}
 
+          {!chapterContextLabel && !activeGoal && activeGrillMe && (
+            <GrillMeStatusBar
+              topic={activeGrillMe.topic}
+              decidedCount={activeGrillMe.decidedCount}
+              currentQuestion={activeGrillMe.currentQuestion}
+              estimatedTotal={activeGrillMe.estimatedTotal}
+              isComplete={activeGrillMe.isComplete}
+              disabled={isThinking}
+              onDraftPlan={onGrillMeDraftPlan}
+              onEnd={onGrillMeEnd}
+            />
+          )}
+
           {!chapterContextLabel &&
             (isDraftingCoding || CODING_DRAFT_PATTERN.test(visibleText.trimStart())) && (
               <div
@@ -3338,7 +3874,249 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 />
               </button>
             )}
-            {isDraftingFlashcards && !isDraftingGoal && !isDraftingPlan && !chapterContextLabel && (
+            {isDraftingGrillMe && !isDraftingGoal && !isDraftingPlan && !chapterContextLabel && (
+              <button
+                type="button"
+                data-testid="grill-me-drafting-pill"
+                onClick={() => {
+                  setIsDraftingGrillMe(false);
+                  onChangeSwarmMode?.("auto");
+                }}
+                title="Click or press Backspace to exit grill-me mode"
+                aria-label="Exit grill-me mode"
+                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                    ? "pt-2.5"
+                    : "pt-4"
+                } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+              >
+                <MessageSquareQuote
+                  size={14}
+                  strokeWidth={1.75}
+                  className="shrink-0"
+                  aria-hidden="true"
+                />
+                <span>grill-me</span>
+                <span
+                  className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+            {isDraftingLearn && !isDraftingGoal && !isDraftingPlan && !isDraftingGrillMe && !chapterContextLabel && (
+              <button
+                type="button"
+                data-testid="learn-drafting-pill"
+                onClick={() => setIsDraftingLearn(false)}
+                title="Click or press Backspace to exit learn mode"
+                aria-label="Exit learn mode"
+                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                    ? "pt-2.5"
+                    : "pt-4"
+                } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+              >
+                <GraduationCap
+                  size={14}
+                  strokeWidth={1.75}
+                  className="shrink-0"
+                  aria-hidden="true"
+                />
+                <span>learn</span>
+                <span
+                  className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+            {isDraftingTeachback &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="teachback-drafting-pill"
+                  onClick={() => setIsDraftingTeachback(false)}
+                  title="Click or press Backspace to exit teach-back mode"
+                  aria-label="Exit teach-back mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <MessageSquareText
+                    size={14}
+                    strokeWidth={1.75}
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>teachback</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingPractice &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="practice-drafting-pill"
+                  onClick={() => setIsDraftingPractice(false)}
+                  title="Click or press Backspace to exit practice mode"
+                  aria-label="Exit practice mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <Target size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>practice</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingDebug &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !isDraftingPractice &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="debug-drafting-pill"
+                  onClick={() => setIsDraftingDebug(false)}
+                  title="Click or press Backspace to exit debug mode"
+                  aria-label="Exit debug mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <Bug size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>debug</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingReview &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !isDraftingPractice &&
+              !isDraftingDebug &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="review-drafting-pill"
+                  onClick={() => setIsDraftingReview(false)}
+                  title="Click or press Backspace to exit review mode"
+                  aria-label="Exit review mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <FileCheck2 size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>review</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingBoost &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !isDraftingPractice &&
+              !isDraftingDebug &&
+              !isDraftingReview &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="boost-drafting-pill"
+                  onClick={() => setIsDraftingBoost(false)}
+                  title="Click or press Backspace to exit boost mode"
+                  aria-label="Exit boost mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <Zap size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>boost</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingBrowser &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !isDraftingPractice &&
+              !isDraftingDebug &&
+              !isDraftingReview &&
+              !isDraftingBoost &&
+              !chapterContextLabel && (
+                <button
+                  type="button"
+                  data-testid="browser-drafting-pill"
+                  onClick={() => setIsDraftingBrowser(false)}
+                  title="Click or press Backspace to exit browser mode"
+                  aria-label="Exit browser mode"
+                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                      ? "pt-2.5"
+                      : "pt-4"
+                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+                >
+                  <Globe size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>browser</span>
+                  <span
+                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            {isDraftingFlashcards &&
+              !isDraftingGoal &&
+              !isDraftingPlan &&
+              !isDraftingGrillMe &&
+              !isDraftingLearn &&
+              !isDraftingTeachback &&
+              !isDraftingPractice &&
+              !isDraftingDebug &&
+              !isDraftingReview &&
+              !isDraftingBoost &&
+              !isDraftingBrowser &&
+              !chapterContextLabel && (
               <button
                 type="button"
                 data-testid="flashcards-drafting-pill"
@@ -3418,8 +4196,152 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   setMenuActiveIndex(0);
                   return;
                 }
+                if (!isDraftingDebug && /^\/debug\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+                  setIsDraftingTeachback(false);
+                  setIsDraftingPractice(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingDebug(true);
+                  onSelectTeachingPracticeMode?.("debug");
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingPractice && /^\/practice\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+                  setIsDraftingTeachback(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingPractice(true);
+                  onSelectTeachingPracticeMode?.("practice");
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingTeachback && /^\/teachback\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+    setIsDraftingReview(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingTeachback(true);
+                  onSelectTeachingPracticeMode?.("teachback");
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingBrowser && /^\/browser?\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  onChangeSwarmMode?.("auto");
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+                  setIsDraftingTeachback(false);
+                  setIsDraftingPractice(false);
+                  setIsDraftingDebug(false);
+                  setIsDraftingReview(false);
+                  setIsDraftingBoost(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingBrowser(true);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingBoost && /^\/boost\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  onChangeSwarmMode?.("auto");
+                  onChangeEffort?.("High");
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+                  setIsDraftingTeachback(false);
+                  setIsDraftingPractice(false);
+                  setIsDraftingDebug(false);
+                  setIsDraftingReview(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingBoost(true);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingReview && /^\/review\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  onChangeSwarmMode?.("plan");
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingLearn(false);
+                  setIsDraftingTeachback(false);
+                  setIsDraftingPractice(false);
+                  setIsDraftingDebug(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingReview(true);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingLearn && /^\/learn\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingGrillMe(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingLearn(true);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingGrillMe && /^\/grill-me\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingFlashcards(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingGrillMe(true);
+                  onChangeSwarmMode?.("plan");
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
                 if (!isDraftingPlan && /^\/plan\s+$/i.test(nextValue)) {
                   onCancelGoalDraft?.();
+                  setIsDraftingGrillMe(false);
                   setIsDraftingCoding(false);
                   setIsCodingLangMenuOpen(false);
                   setIsDraftingPlan(true);
@@ -3445,7 +4367,23 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     ? "Describe your goal…"
                     : isDraftingPlan
                       ? "Describe what to plan…"
-                      : isDraftingFlashcards
+                      : isDraftingGrillMe
+                        ? "What are we aligning on before planning?"
+                        : isDraftingLearn
+                          ? "What rule or workflow should Sara remember?"
+                          : isDraftingTeachback
+                            ? "Which concept do you want to teach back?"
+                            : isDraftingPractice
+                              ? "What skill or topic do you want to practice?"
+                              : isDraftingDebug
+                                ? "Describe the bug or paste a snippet to debug…"
+                                : isDraftingReview
+                                  ? "Paste code, a diff, or describe what to review…"
+                                  : isDraftingBoost
+                                    ? "Ask a hard question for deep reasoning & verification…"
+                                    : isDraftingBrowser
+                                      ? "Describe a website, flow, or research task to run…"
+                                      : isDraftingFlashcards
                         ? "Enter a topic or attach notes…"
                         : isDraftingCoding
                           ? "Describe a coding problem (e.g. Two Sum)…"
@@ -3455,7 +4393,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               }
               rows={1}
               className={`chat-composer-input min-w-0 flex-1 resize-none select-text bg-transparent ${
-                (isDraftingGoal || isDraftingPlan || isDraftingFlashcards) && !chapterContextLabel
+                (isDraftingGoal ||
+                  isDraftingPlan ||
+                  isDraftingGrillMe ||
+                  isDraftingLearn ||
+                  isDraftingTeachback ||
+                  isDraftingPractice ||
+                  isDraftingDebug ||
+                  isDraftingReview ||
+                  isDraftingBoost ||
+                  isDraftingBrowser ||
+                  isDraftingFlashcards) &&
+                !chapterContextLabel
                   ? "ps-1"
                   : "ps-4"
               } pe-[12px] ${
@@ -3945,7 +4894,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             <div className="-ms-1.5 flex min-w-0 flex-1 items-center gap-1 sm:ms-0 sm:gap-1.5">
               {showSwarmSelector &&
                 (swarmMode !== "auto" || isSwarmMenuOpen) &&
-                !(isDraftingPlan && swarmMode === "plan" && !isSwarmMenuOpen) && (
+                !((isDraftingPlan || isDraftingGrillMe || activeGrillMe) && swarmMode === "plan" && !isSwarmMenuOpen) && (
                   <div className="relative shrink-0" ref={swarmMenuRef}>
                     <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
                       <button

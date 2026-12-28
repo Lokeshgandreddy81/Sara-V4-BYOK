@@ -54,11 +54,27 @@ export type ComposerSlashCommandId =
   | "side"
   | "clear";
 
+export type ComposerSlashCommandCategory =
+  | "Plan & Think"
+  | "Code & Review"
+  | "Study & Practice"
+  | "Agents & Tools"
+  | "Workspace & Chat";
+
+export const SLASH_COMMAND_CATEGORY_ORDER: readonly ComposerSlashCommandCategory[] = [
+  "Plan & Think",
+  "Code & Review",
+  "Study & Practice",
+  "Agents & Tools",
+  "Workspace & Chat",
+] as const;
+
 export interface ComposerSlashCommand {
   id: ComposerSlashCommandId;
   command: string;
   label: string;
   description: string;
+  category?: ComposerSlashCommandCategory;
   keywords?: string[];
   disabled?: boolean;
   disabledReason?: string;
@@ -195,229 +211,24 @@ export function detectComposerTrigger(
 }
 
 /**
- * Builds the list of available `/` slash commands from composer capabilities.
+ * Builds the list of available `/` slash commands from composer capabilities,
+ * ordered cleanly by category with Sentence case labels and disabled items last.
  */
 export function buildSlashCommands(options: BuildSlashCommandsOptions): ComposerSlashCommand[] {
   const commands: ComposerSlashCommand[] = [];
 
-  commands.push(
-    {
-      id: "btw",
-      command: "/btw",
-      label: "btw",
-      description: "Ask a quick question without interrupting the main conversation.",
-      keywords: ["quick", "question", "side", "aside", "ephemeral"],
-    },
-    {
-      id: "goal",
-      command: "/goal",
-      label: "goal",
-      description: "Run until the specified goal is completely finished.",
-      keywords: ["autonomous", "complete", "finish", "objective", "loop"],
-    }
-  );
-
-  if (options.hasNewChat) {
-    commands.push({
-      id: "new",
-      command: "/new",
-      label: "New chat",
-      description: "Start a fresh conversation",
-      keywords: ["reset", "fresh", "conversation"],
-    });
-  }
-
-  if (options.hasToggleTemp) {
-    commands.push({
-      id: "temp",
-      command: "/temp",
-      label: options.isTemporaryChat ? "Exit temporary chat" : "Temporary chat",
-      description: options.isTemporaryChat
-        ? "Switch back to a saved conversation"
-        : "Start an ephemeral chat that will not be saved",
-      keywords: ["ephemeral", "incognito", "private", "temporary"],
-    });
-  }
-
-  if (options.hasCompact) {
-    commands.push({
-      id: "compact",
-      command: "/compact",
-      label: "compact",
-      description:
-        "Compact the conversation now (summarize history to free up the context window).",
-      keywords: ["summarize", "compress", "memory", "context"],
-      disabled: !options.canCompact,
-      disabledReason: !options.canCompact
-        ? options.compactDisabledReason || "Context compaction is unavailable"
-        : undefined,
-    });
-  }
-
-  if (options.hasSwarmMode) {
-    commands.push(
-      {
-        id: "auto",
-        command: "/auto",
-        label: "Auto routing",
-        description:
-          options.swarmMode === "auto"
-            ? "Active · Sara decides direct vs swarm"
-            : "Let Sara decide direct vs swarm",
-        keywords: ["routing", "default", "agent"],
-      },
-      {
-        id: "swarm",
-        command: "/swarm",
-        label: "Swarm mode",
-        description:
-          options.swarmMode === "swarm"
-            ? "Active · Parallel specialist agents"
-            : "Decompose with parallel specialists",
-        keywords: ["agents", "parallel", "orchestrate"],
-      },
-      {
-        id: "teamwork",
-        command: "/teamwork",
-        label: "teamwork",
-        description: "Invoke a team of agents to autonomously tackle large projects.",
-        keywords: ["team", "agents", "swarm", "parallel", "orchestrate"],
-      },
-      {
-        id: "direct",
-        command: "/direct",
-        label: "Direct mode",
-        description:
-          options.swarmMode === "off"
-            ? "Active · Single direct response"
-            : "Answer directly without spawning a swarm",
-        keywords: ["off", "single", "fast"],
-      },
-      ...(options.hasPlan
-        ? []
-        : [
-            {
-              id: "plan" as const,
-              command: "/plan",
-              label: "plan",
-              description:
-                options.swarmMode === "plan"
-                  ? "Active · Plan carefully before executing a task."
-                  : "Plan carefully before executing a task.",
-              keywords: ["steps", "roadmap", "checklist", "blueprint", "readonly"],
-            },
-          ])
-    );
-  }
-
-  commands.push({
-    id: "browser",
-    command: "/browser",
-    label: "browser",
-    description: "Invoke a browser agent for web tasks.",
-    keywords: ["web", "browse", "url", "scrape", "navigate"],
-  });
-
-  if (options.hasOpenFiles) {
-    commands.push({
-      id: "files",
-      command: "/files",
-      label: "Files",
-      description: "Attach or browse uploaded files",
-      keywords: ["attach", "upload", "documents", "attachments"],
-    });
-  }
-
-  if (options.hasOpenSkills) {
-    commands.push({
-      id: "skills",
-      command: "/skills",
-      label: "Skills",
-      description: "Browse and toggle skills for this chat",
-      keywords: ["tools", "prompts", "capabilities"],
-    });
-  }
-
-  if (options.hasOpenProjects) {
-    commands.push({
-      id: "projects",
-      command: "/projects",
-      label: "Projects",
-      description: "Open projects workspace",
-      keywords: ["workspace", "folders", "context"],
-    });
-  }
-
-  if (options.hasOpenProviders) {
-    commands.push({
-      id: "providers",
-      command: "/providers",
-      label: "Providers",
-      description: "Configure AI model providers and API keys",
-      keywords: ["models", "api", "keys", "settings"],
-    });
-  }
-
-  if (options.hasOpenPlugins) {
-    commands.push({
-      id: "plugins",
-      command: "/plugins",
-      label: "Plugins",
-      description: "Manage installed plugins and integrations",
-      keywords: ["extensions", "mcp", "integrations"],
-    });
-  }
-
-  if (options.hasOpenBenchmarks) {
-    commands.push({
-      id: "benchmarks",
-      command: "/benchmarks",
-      label: "Benchmarks",
-      description: "Open model benchmarks and evaluations",
-      keywords: ["evals", "scores", "performance"],
-    });
-  }
-
-  if (options.hasExport) {
-    commands.push({
-      id: "export",
-      command: "/export",
-      label: "Export chat",
-      description: "Download this conversation as Markdown",
-      keywords: ["download", "markdown", "save", "transcript"],
-    });
-  }
-
-  if (options.hasFind) {
-    commands.push({
-      id: "find",
-      command: "/find",
-      label: "Find in chat",
-      description: "Search messages in this conversation (⌘F)",
-      keywords: ["search", "grep", "ctrl+f", "cmd+f"],
-    });
-  }
-
-  if (options.hasOpenCustomInstructions) {
-    commands.push({
-      id: "instructions",
-      command: "/instructions",
-      label: "Custom instructions",
-      description: "Set how Sara should respond across chats",
-      keywords: ["preferences", "tone", "behavior", "learning"],
-    });
-  }
-
-  if (options.hasPlan) {
+  // 1. Plan & Think
+  if (options.hasPlan || options.hasSwarmMode) {
     commands.push({
       id: "plan",
       command: "/plan",
-      label: "plan",
+      label: "Plan",
+      category: "Plan & Think",
       description:
         options.swarmMode === "plan"
           ? "Active · Plan carefully before executing a task."
           : "Plan carefully before executing a task.",
-      keywords: ["steps", "roadmap", "checklist", "blueprint"],
+      keywords: ["steps", "roadmap", "checklist", "blueprint", "readonly"],
     });
   }
 
@@ -425,59 +236,208 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
     id: "grill-me",
     command: "/grill-me",
     label: "Grill me",
-    description: "Ask one focused question at a time before planning.",
+    category: "Plan & Think",
+    description: "Align one question at a time before planning",
     keywords: ["interview", "clarify", "questions", "align", "spec"],
-  });
-
-  if (!options.hasSwarmMode) {
-    commands.push({
-      id: "teamwork",
-      command: "/teamwork",
-      label: "teamwork",
-      description: "Invoke a team of agents to autonomously tackle large projects.",
-      keywords: ["team", "agents", "swarm", "parallel", "orchestrate"],
-    });
-  }
-
-  commands.push({
-    id: "learn",
-    command: "/learn",
-    label: "learn",
-    description: "Persist a correction or reusable setup for future tasks.",
-    keywords: ["memory", "rule", "preference", "instructions", "persist"],
   });
 
   if (options.hasBoost !== false) {
     commands.push({
       id: "boost",
       command: "/boost",
-      label: "boost",
-      description: "Engage deep thinking, strategic planning, and rigorous verification.",
+      label: "Boost",
+      category: "Plan & Think",
+      description: "Deep reasoning with a verified brief",
       keywords: ["deep", "thinking", "reasoning", "verify", "rigorous"],
     });
   }
 
   commands.push(
     {
-      id: "model",
-      command: "/model",
-      label: "model",
-      description: "Switch the active AI model or reasoning effort mid-session.",
-      keywords: ["llm", "provider", "switch", "catalog", "reasoning"],
+      id: "goal",
+      command: "/goal",
+      label: "Goal",
+      category: "Plan & Think",
+      description: "Run autonomously until the goal is done",
+      keywords: ["autonomous", "complete", "finish", "objective", "loop"],
     },
+    {
+      id: "learn",
+      command: "/learn",
+      label: "Learn",
+      category: "Plan & Think",
+      description: "Save a correction as a rule or skill",
+      keywords: ["memory", "rule", "preference", "instructions", "persist"],
+    },
+    {
+      id: "btw",
+      command: "/btw",
+      label: "Quick aside",
+      category: "Plan & Think",
+      description: "Ask without interrupting this thread",
+      keywords: ["quick", "question", "side", "aside", "ephemeral"],
+    }
+  );
+
+  // 2. Code & Review
+  commands.push(
     {
       id: "review",
       command: "/review",
-      label: "review",
-      description: "Review recent changes for bugs, edge cases, and code quality.",
+      label: "Review",
+      category: "Code & Review",
+      description: "Audit changes with severity triage",
       keywords: ["audit", "bugs", "quality", "inspect", "code"],
     },
     {
       id: "diff",
       command: "/diff",
-      label: "diff",
-      description: "Inspect recent file changes and patches.",
+      label: "Diff",
+      category: "Code & Review",
+      description: "Inspect recent file changes and patches",
       keywords: ["patch", "changes", "git", "modified"],
+    },
+    {
+      id: "debug",
+      command: "/debug",
+      label: "Debug",
+      category: "Code & Review",
+      description: "Patch a bug against hidden regression tests",
+      keywords: ["bug", "debug", "fix", "patch", "regression", "troubleshoot"],
+    },
+    {
+      id: "coding",
+      command: "/coding",
+      label: "Coding",
+      category: "Code & Review",
+      description: "Solve a coding challenge with live tests",
+      keywords: ["code", "challenge", "algorithm", "kata", "sandbox", "tests"],
+    },
+    {
+      id: "sql",
+      command: "/sql",
+      label: "SQL",
+      category: "Code & Review",
+      description: "Practice queries against a live database",
+      keywords: ["sql", "query", "database", "sqlite", "select", "data"],
+    }
+  );
+
+  // 3. Study & Practice
+  commands.push(
+    {
+      id: "teaching",
+      command: "/teaching",
+      label: "Teaching",
+      category: "Study & Practice",
+      description: "Diagnostic and guided teaching session",
+      keywords: ["teach", "tutor", "probe", "quiz", "learn", "lesson"],
+    },
+    {
+      id: "diagnose",
+      command: "/diagnose",
+      label: "Diagnose",
+      category: "Study & Practice",
+      description: "Check readiness and find topic gaps",
+      keywords: ["readiness", "ready", "roadmap", "prerequisite", "gap", "skip", "assess"],
+    },
+    {
+      id: "practice",
+      command: "/practice",
+      label: "Practice",
+      category: "Study & Practice",
+      description: "Deliberate practice with committed solutions",
+      keywords: ["drill", "problem", "exercise", "retrieval", "test"],
+    },
+    {
+      id: "teachback",
+      command: "/teachback",
+      label: "Teach-back",
+      category: "Study & Practice",
+      description: "Teach a concept back for a mastery verdict",
+      keywords: ["feynman", "explain", "teach", "mastery", "rubric", "misconception"],
+    },
+    {
+      id: "flashcards",
+      command: "/flashcards",
+      label: "Flashcards",
+      category: "Study & Practice",
+      description: "Review spaced-repetition cards with FSRS",
+      keywords: ["cards", "deck", "fsrs", "spaced", "repetition", "anki", "memorize"],
+    },
+    {
+      id: "notes",
+      command: "/notes",
+      label: "Notes",
+      category: "Study & Practice",
+      description: "Capture structured session notes",
+      keywords: ["note", "notes", "summary", "takeaways", "highlights", "markdown"],
+    },
+    {
+      id: "draw",
+      command: "/draw",
+      label: "Draw",
+      category: "Study & Practice",
+      description: "Sketch or diagram on a canvas pad",
+      keywords: ["drawing", "sketch", "diagram", "canvas", "whiteboard", "draw"],
+    }
+  );
+
+  // 4. Agents & Tools
+  if (options.hasSwarmMode) {
+    commands.push(
+      {
+        id: "auto",
+        command: "/auto",
+        label: "Auto routing",
+        category: "Agents & Tools",
+        description:
+          options.swarmMode === "auto"
+            ? "Active · Sara decides direct vs swarm"
+            : "Let Sara decide direct vs swarm",
+        keywords: ["routing", "default", "agent"],
+      },
+      {
+        id: "direct",
+        command: "/direct",
+        label: "Direct mode",
+        category: "Agents & Tools",
+        description:
+          options.swarmMode === "off"
+            ? "Active · Single direct response"
+            : "Answer directly without spawning a swarm",
+        keywords: ["off", "single", "fast"],
+      },
+      {
+        id: "swarm",
+        command: "/swarm",
+        label: "Swarm mode",
+        category: "Agents & Tools",
+        description:
+          options.swarmMode === "swarm"
+            ? "Active · Parallel specialist agents"
+            : "Decompose with parallel specialists",
+        keywords: ["agents", "parallel", "orchestrate"],
+      }
+    );
+  }
+
+  commands.push(
+    {
+      id: "teamwork",
+      command: "/teamwork",
+      label: "Teamwork",
+      category: "Agents & Tools",
+      description: "Coordinate parallel specialist agents",
+      keywords: ["team", "agents", "swarm", "parallel", "orchestrate"],
+    },
+    {
+      id: "browser",
+      command: "/browser",
+      label: "Browser",
+      category: "Agents & Tools",
+      description: "Use a browser agent for web tasks",
+      keywords: ["web", "browse", "url", "scrape", "navigate"],
     }
   );
 
@@ -485,101 +445,175 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
     commands.push({
       id: "schedule",
       command: "/schedule",
-      label: "schedule",
-      description: "Run an instruction on a recurring schedule or as a one-time timer.",
+      label: "Schedule",
+      category: "Agents & Tools",
+      description: "Run on a recurring timer or once",
       keywords: ["cron", "automation", "timer", "recurring", "one-time"],
     });
   }
 
-  commands.push(
-    {
-      id: "teaching",
-      command: "/teaching",
-      label: "teaching",
-      description: "Start a two-phase diagnostic + guided teaching session.",
-      keywords: ["teach", "tutor", "probe", "quiz", "learn", "lesson"],
-    },
-    {
-      id: "practice",
-      command: "/practice",
-      label: "practice",
-      description: "Start a deliberate practice session with committed solutions.",
-      keywords: ["drill", "problem", "exercise", "retrieval", "test"],
-    },
-    {
-      id: "diagnose",
-      command: "/diagnose",
-      label: "diagnose",
-      description: "Check your readiness for a roadmap topic, then learn from the exact gap.",
-      keywords: ["readiness", "ready", "roadmap", "prerequisite", "gap", "skip", "assess"],
-    },
-    {
-      id: "flashcards",
-      command: "/flashcards",
-      label: "flashcards",
-      description: "Generate and review spaced-repetition flashcards with FSRS.",
-      keywords: ["cards", "deck", "fsrs", "spaced", "repetition", "anki", "memorize"],
-    },
-    {
-      id: "coding",
-      command: "/coding",
-      label: "coding",
-      description: "Start an interactive coding challenge with sandboxed tests.",
-      keywords: ["code", "challenge", "algorithm", "kata", "sandbox", "tests"],
-    },
-    {
-      id: "debug",
-      command: "/debug",
-      label: "debug",
-      description: "Hunt down and patch a realistic bug against hidden regression tests.",
-      keywords: ["bug", "debug", "fix", "patch", "regression", "troubleshoot"],
-    },
-    {
-      id: "teachback",
-      command: "/teachback",
-      label: "teachback",
-      description: "Teach a concept to a curious junior engineer and earn a mastery verdict.",
-      keywords: ["feynman", "explain", "teach", "mastery", "rubric", "misconception"],
-    },
-    {
-      id: "sql",
-      command: "/sql",
-      label: "sql",
-      description: "Solve an interactive SQL query challenge against a sandboxed database.",
-      keywords: ["sql", "query", "database", "sqlite", "select", "data"],
-    },
-    {
-      id: "notes",
-      command: "/notes",
-      label: "notes",
-      description: "Capture and edit structured session notes with highlights.",
-      keywords: ["note", "notes", "summary", "takeaways", "highlights", "markdown"],
-    },
-    {
-      id: "draw",
-      command: "/draw",
-      label: "draw",
-      description: "Open an interactive drawing pad exercise for sketching and diagramming.",
-      keywords: ["drawing", "sketch", "diagram", "canvas", "whiteboard", "draw"],
-    },
-    {
-      id: "side",
-      command: "/side",
-      label: "side",
-      description: "Ask an isolated side question without mutating your active session.",
-      keywords: ["side", "aside", "clarify", "question", "thread", "quick"],
-    }
-  );
-
   commands.push({
+    id: "side",
+    command: "/side",
+    label: "Side thread",
+    category: "Agents & Tools",
+    description: "Ask an isolated follow-up question",
+    keywords: ["side", "aside", "clarify", "question", "thread", "quick"],
+  });
+
+  // 5. Workspace & Chat (enabled items first, disabled actions last)
+  const workspaceCommands: ComposerSlashCommand[] = [
+    {
+      id: "model",
+      command: "/model",
+      label: "Model",
+      category: "Workspace & Chat",
+      description: "Switch model or reasoning effort",
+      keywords: ["llm", "provider", "switch", "catalog", "reasoning"],
+    },
+  ];
+
+  if (options.hasOpenFiles) {
+    workspaceCommands.push({
+      id: "files",
+      command: "/files",
+      label: "Files",
+      category: "Workspace & Chat",
+      description: "Attach or browse uploaded files",
+      keywords: ["attach", "upload", "documents", "attachments"],
+    });
+  }
+  if (options.hasOpenProjects) {
+    workspaceCommands.push({
+      id: "projects",
+      command: "/projects",
+      label: "Projects",
+      category: "Workspace & Chat",
+      description: "Open projects workspace",
+      keywords: ["workspace", "folders", "context"],
+    });
+  }
+  if (options.hasOpenSkills) {
+    workspaceCommands.push({
+      id: "skills",
+      command: "/skills",
+      label: "Skills",
+      category: "Workspace & Chat",
+      description: "Browse and toggle chat skills",
+      keywords: ["tools", "prompts", "capabilities"],
+    });
+  }
+  if (options.hasOpenPlugins) {
+    workspaceCommands.push({
+      id: "plugins",
+      command: "/plugins",
+      label: "Plugins",
+      category: "Workspace & Chat",
+      description: "Manage plugins and integrations",
+      keywords: ["extensions", "mcp", "integrations"],
+    });
+  }
+  if (options.hasOpenProviders) {
+    workspaceCommands.push({
+      id: "providers",
+      command: "/providers",
+      label: "Providers",
+      category: "Workspace & Chat",
+      description: "Configure providers and API keys",
+      keywords: ["models", "api", "keys", "settings"],
+    });
+  }
+  if (options.hasOpenBenchmarks) {
+    workspaceCommands.push({
+      id: "benchmarks",
+      command: "/benchmarks",
+      label: "Benchmarks",
+      category: "Workspace & Chat",
+      description: "View model benchmarks and evals",
+      keywords: ["evals", "scores", "performance"],
+    });
+  }
+  if (options.hasOpenCustomInstructions) {
+    workspaceCommands.push({
+      id: "instructions",
+      command: "/instructions",
+      label: "Custom instructions",
+      category: "Workspace & Chat",
+      description: "Set how Sara responds across chats",
+      keywords: ["preferences", "tone", "behavior", "learning"],
+    });
+  }
+  if (options.hasFind) {
+    workspaceCommands.push({
+      id: "find",
+      command: "/find",
+      label: "Find in chat",
+      category: "Workspace & Chat",
+      description: "Search messages in this conversation (⌘F)",
+      keywords: ["search", "grep", "ctrl+f", "cmd+f"],
+    });
+  }
+  if (options.hasExport) {
+    workspaceCommands.push({
+      id: "export",
+      command: "/export",
+      label: "Export chat",
+      category: "Workspace & Chat",
+      description: "Download this chat as Markdown",
+      keywords: ["download", "markdown", "save", "transcript"],
+    });
+  }
+  if (options.hasNewChat) {
+    workspaceCommands.push({
+      id: "new",
+      command: "/new",
+      label: "New chat",
+      category: "Workspace & Chat",
+      description: "Start a fresh conversation",
+      keywords: ["reset", "fresh", "conversation"],
+    });
+  }
+  if (options.hasToggleTemp) {
+    workspaceCommands.push({
+      id: "temp",
+      command: "/temp",
+      label: options.isTemporaryChat ? "Exit temporary chat" : "Temporary chat",
+      category: "Workspace & Chat",
+      description: options.isTemporaryChat
+        ? "Switch back to a saved chat"
+        : "Start a chat that is not saved",
+      keywords: ["ephemeral", "incognito", "private", "temporary"],
+    });
+  }
+  if (options.hasCompact) {
+    workspaceCommands.push({
+      id: "compact",
+      command: "/compact",
+      label: "Compact chat",
+      category: "Workspace & Chat",
+      description: "Summarize history to free context",
+      keywords: ["summarize", "compress", "memory", "context"],
+      disabled: !options.canCompact,
+      disabledReason: !options.canCompact
+        ? options.compactDisabledReason || "Context compaction is unavailable"
+        : undefined,
+    });
+  }
+  workspaceCommands.push({
     id: "clear",
     command: "/clear",
     label: "Clear draft",
-    description: "Clear the composer text and pending attachments",
+    category: "Workspace & Chat",
+    description: "Clear composer text and attachments",
     keywords: ["empty", "discard", "reset"],
     disabled: !options.hasDraftContent,
     disabledReason: !options.hasDraftContent ? "Composer draft is already empty" : undefined,
   });
+
+  // Push enabled workspace actions before disabled ones so unavailable actions never clutter the top.
+  const enabledWorkspace = workspaceCommands.filter((c) => !c.disabled);
+  const disabledWorkspace = workspaceCommands.filter((c) => c.disabled);
+  commands.push(...enabledWorkspace, ...disabledWorkspace);
 
   return commands;
 }

@@ -241,6 +241,11 @@ export const ChatRequestSchema = z.object({
   /** Structured attempt on the active /practice problem; formatted server-side without revealing modelSolution. */
   practiceAttempt: PracticeAttemptSubmissionSchema.optional(),
   goalMode: z.boolean().optional(),
+  grillMeMode: z.boolean().optional(),
+  learnMode: z.boolean().optional(),
+  reviewMode: z.boolean().optional(),
+  boostMode: z.boolean().optional(),
+  browserMode: z.boolean().optional(),
   goal: GoalStateSchema.optional(),
   compactFocus: z.string().trim().min(1).max(1_000).optional(),
   teamPresetId: z.string().uuid().optional(),

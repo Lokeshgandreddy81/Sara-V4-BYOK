@@ -1,4 +1,5 @@
 export {
+  createSkillFromJson,
   getConversationSkills,
   getSkills,
   keepSkillsForSavedConversation,

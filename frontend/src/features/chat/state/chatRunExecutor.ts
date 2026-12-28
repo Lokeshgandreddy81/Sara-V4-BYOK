@@ -92,6 +92,18 @@ import {
   type ChatModeMetadata,
 } from "./modeMetadata";
 
+function deriveInitialConversationTitle(rawText: string, maxLength: number): string {
+  const cleaned =
+    rawText
+      .replace(/^\/(?:grill-me|learn|teachback|practice|debug|review|boost|browser?)\b\s*/i, "")
+      .trim() || rawText.trim();
+  if (!cleaned) return "New chat";
+  if (maxLength <= 24) {
+    return cleaned.slice(0, maxLength) + (cleaned.length > maxLength ? "..." : "");
+  }
+  return cleaned.slice(0, maxLength);
+}
+
 function parseExecutionTrace(raw: unknown): ChatExecutionTrace | undefined {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
   const r = raw as Record<string, unknown>;
@@ -140,6 +152,13 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   chatMode?: ChatRequest["chatMode"];
   /** Active Codex-style persistent thread goal carried across turns. */
   goal?: GoalState;
+  /** Structured `/grill-me` read-only alignment interview flag. */
+  grillMeMode?: boolean;
+  /** Structured `/learn` rule/skill draft capture flag. */
+  learnMode?: boolean;
+  reviewMode?: boolean;
+  boostMode?: boolean;
+  browserMode?: boolean;
   teamPresetId?: string;
   priorMessagesOverride?: ChatMessage[];
   priorVersions?: ResponseVersion[];
@@ -986,7 +1005,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       const inheritedProjectId = activeConversation?.projectId ?? null;
       const newConv: ChatConversation = {
         id: tempId,
-        title: text.slice(0, 24) + (text.length > 24 ? "..." : ""),
+        title: deriveInitialConversationTitle(text, 24),
         model,
         ...(inheritedProjectId ? { projectId: inheritedProjectId } : {}),
         messages: [...(priorMessagesOverride ?? []), userMessage, optimisticAssistantMessage],
@@ -1011,7 +1030,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                title: text.slice(0, 200) || "New chat",
+                title: deriveInitialConversationTitle(text, 200),
                 model,
                 ...(inheritedProjectId ? { projectId: inheritedProjectId } : {}),
               }),
@@ -1080,7 +1099,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             return {
               ...conv,
               model,
-              title: isFirst ? text.slice(0, 24) + (text.length > 24 ? "..." : "") : conv.title,
+              title: isFirst ? deriveInitialConversationTitle(text, 24) : conv.title,
               messages: reusingLastUserMessage
                 ? [...baseMessages, optimisticAssistantMessage]
                 : [...baseMessages, userMessage, optimisticAssistantMessage],
@@ -1127,7 +1146,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
               {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ title: text.slice(0, 200) || "New chat" }),
+                body: JSON.stringify({ title: deriveInitialConversationTitle(text, 200) }),
                 signal: titleSignal.signal,
               },
               user.uid
@@ -1408,22 +1427,40 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
     const isTeamworkDirective = text.startsWith(
       "Coordinate a multi-agent team to divide and verify this task in parallel:"
     );
+    const isGrillMeDirective =
+      Boolean(request.grillMeMode) ||
+      /^\/grill-me(?:\s|$)/i.test(text.trim()) ||
+      text.startsWith(
+        "Interview me with focused questions to align on requirements and edge cases before planning:"
+      );
+    const isLearnDirective =
+      Boolean(request.learnMode) ||
+      /^\/learn(?:\s|$)/i.test(text.trim()) ||
+      text.startsWith("Save this correction or setup as reusable guidance for future tasks:");
+    const isReviewDirective =
+      Boolean(request.reviewMode) ||
+      /^\/review(?:\s|$)/i.test(text.trim()) ||
+      text.startsWith(
+        "Review the recent changes for bugs, edge cases, security issues, and code quality:"
+      );
     const isPlanDirective =
       text.startsWith(
         "Create a step-by-step plan with checkpoints and wait for approval before executing:"
       ) ||
-      text.startsWith(
-        "Interview me with focused questions to align on requirements and edge cases before planning:"
-      ) ||
-      text.startsWith(
-        "Review the recent changes for bugs, edge cases, security issues, and code quality:"
-      ) ||
+      isGrillMeDirective ||
+      isReviewDirective ||
       text.startsWith("Summarize and inspect all recent file changes and patches:");
-    const isBrowserOrBoostDirective =
-      text.startsWith("Use web/browser tools to complete this task:") ||
+    const isBoostDirective =
+      Boolean(request.boostMode) ||
+      /^\/boost(?:\s|$)/i.test(text.trim()) ||
       text.startsWith(
         "Think deeply, plan strategically, and rigorously verify every step before concluding:"
       );
+    const isBrowserDirective =
+      Boolean(request.browserMode) ||
+      /^\/browser?(?:\s|$)/i.test(text.trim()) ||
+      text.startsWith("Use web/browser tools to complete this task:");
+    const isBrowserOrBoostDirective = isBrowserDirective || isBoostDirective;
     const effectiveSwarmMode = isTeamworkDirective
       ? "swarm"
       : isPlanDirective
@@ -1434,10 +1471,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
             : swarmMode
           : swarmMode;
     const effectiveEffort =
-      (isGoalDirective ||
-        text.startsWith(
-          "Think deeply, plan strategically, and rigorously verify every step before concluding:"
-        )) &&
+      (isGoalDirective || isBoostDirective) &&
       (effort === "Low" || effort === "Medium" || !effort)
         ? "High"
         : effort;
@@ -1489,6 +1523,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(request.roadmapAnchor ? { roadmapAnchor: request.roadmapAnchor } : {}),
       ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
+      ...(isGrillMeDirective ? { grillMeMode: true } : {}),
+      ...(isLearnDirective ? { learnMode: true } : {}),
+      ...(isReviewDirective ? { reviewMode: true } : {}),
+      ...(isBoostDirective ? { boostMode: true } : {}),
+      ...(isBrowserDirective ? { browserMode: true } : {}),
       ...(request.goal?.status === "active" ? { goal: request.goal } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),

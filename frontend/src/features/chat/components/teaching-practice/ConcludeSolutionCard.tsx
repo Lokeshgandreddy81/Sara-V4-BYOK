@@ -1,6 +1,7 @@
-import React from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowRight, Check, Copy } from "lucide-react";
 import type { ConcludeCardPayload } from "@charan-interiors/contracts";
+import { ExerciseText } from "../TextWithCodeBlocks";
 
 export interface ConcludeSolutionCardProps {
   card: ConcludeCardPayload;
@@ -16,89 +17,139 @@ const OUTCOME_LABELS: Record<ConcludeCardPayload["outcome"], string> = {
 };
 
 /**
- * Post-conclude `/practice` card.
- *
- * Displays the diagnostic verdict, outcome/rung/missClass/retest badges,
- * reveals the committed `modelSolution` verbatim, and presents an explicit
- * "Next Problem" CTA enforcing the post-conclude pause.
+ * Calm, editorial post-conclude `/practice` card.
+ * Softens inline code styling, adds 1-click Copy on the committed solution,
+ * and uses theme-safe semantic accents with a crisp `Next Problem →` pill.
  */
 export const ConcludeSolutionCard: React.FC<ConcludeSolutionCardProps> = ({
   card,
   onNextProblem,
 }) => {
+  const [copied, setCopied] = useState(false);
+
+  const isPositive = card.outcome === "solved";
+  const isPartial = card.outcome === "solvedWithHints";
+
+  const toneText = isPositive
+    ? "text-[var(--sara-emerald-text,#047857)]"
+    : isPartial
+      ? "text-[var(--sara-amber-text,#b45309)]"
+      : "text-[var(--text-weak,#52525b)]";
+
+  const toneDot = isPositive
+    ? "bg-[var(--sara-emerald-text,#059669)]"
+    : isPartial
+      ? "bg-[var(--sara-amber-text,#d97706)]"
+      : "bg-[var(--text-muted,#737373)]";
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(card.modelSolution);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts.
+    }
+  };
+
   return (
     <section
       data-testid="practice-conclude-card"
       data-problem-id={card.id}
       data-outcome={card.outcome}
-      className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#ffffff)] p-4 space-y-3"
+      className="mt-2.5 rounded-[16px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[color-mix(in_srgb,var(--surface-raised,#f7f8fa)_52%,var(--theme-bg-canvas,#fbfcfe))] p-5 sm:p-6"
     >
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--text-strong,#161616)]">
-          <CheckCircle2 size={14} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
-          <span>Problem Concluded</span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
+      {/* Quiet dot-separated meta row */}
+      <header className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[var(--text-muted,#666c75)]">
+        <div className="flex flex-wrap items-center gap-2">
           <span
             data-testid="conclude-outcome-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
+            className={`inline-flex items-center gap-1.5 font-medium ${toneText}`}
           >
+            <span className={`size-1.5 rounded-full ${toneDot}`} aria-hidden="true" />
             {OUTCOME_LABELS[card.outcome]}
           </span>
           {card.rung && (
-            <span
-              data-testid="conclude-rung-badge"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[var(--text-strong,#161616)] tabular-nums"
-            >
-              {card.rung}
-            </span>
+            <>
+              <span aria-hidden="true" className="opacity-35">
+                ·
+              </span>
+              <span data-testid="conclude-rung-badge" className="font-medium tabular-nums">
+                {card.rung}
+              </span>
+            </>
           )}
           {card.missClass && (
-            <span
-              data-testid="conclude-miss-class-badge"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted,#5c5c5c)]"
-            >
-              Miss: {card.missClass}
-            </span>
-          )}
-          {card.retest && (
-            <span
-              data-testid="conclude-retest-badge"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#f5f5f5)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-strong,#161616)]"
-            >
-              Retest queued
-            </span>
+            <>
+              <span aria-hidden="true" className="opacity-35">
+                ·
+              </span>
+              <span data-testid="conclude-miss-class-badge">Miss: {card.missClass}</span>
+            </>
           )}
         </div>
+        {card.retest && (
+          <span
+            data-testid="conclude-retest-badge"
+            className="text-[11px] font-medium text-[var(--text-muted,#666c75)]"
+          >
+            Retest queued
+          </span>
+        )}
       </header>
 
-      <p className="text-[13px] leading-relaxed text-[var(--text-strong,#161616)]">
-        {card.verdict}
-      </p>
+      {/* Diagnostic verdict with toned inline code */}
+      <div className="m-0 text-[14.5px] font-medium leading-[1.6] text-[var(--text-strong,#161616)] [&_code]:rounded-[5px] [&_code]:px-1.5 [&_code]:py-[1px] [&_code]:font-mono [&_code]:text-[12.5px] [&_code]:font-normal">
+        <ExerciseText text={card.verdict} />
+      </div>
 
+      {/* Committed model solution — quote rail + 1-click copy */}
       <div
         data-testid="conclude-model-solution"
-        className="rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-inset,#f5f5f5)] p-3 space-y-1.5"
+        className="mt-4 border-l-2 border-[color-mix(in_srgb,var(--text-strong,#161616)_20%,transparent)] py-0.5 pl-4"
       >
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
-          Committed Model Solution
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-medium text-[var(--text-muted,#666c75)]">
+            Committed model solution
+          </span>
+          <button
+            type="button"
+            onClick={() => void handleCopy()}
+            className={`inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-1.5 py-0.5 text-[11px] font-medium transition-colors hover:bg-[color-mix(in_srgb,var(--text-strong,#161616)_6%,transparent)] ${
+              copied
+                ? "text-[var(--sara-emerald-text,#047857)]"
+                : "text-[var(--text-muted,#666c75)] hover:text-[var(--text-strong,#161616)]"
+            }`}
+          >
+            {copied ? (
+              <>
+                <Check size={11} strokeWidth={2.3} aria-hidden="true" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy size={11} strokeWidth={1.85} aria-hidden="true" />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
         </div>
-        <div className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-[var(--text-strong,#161616)]">
-          {card.modelSolution}
+        <div className="whitespace-pre-wrap text-[12.5px] leading-[1.68] text-[var(--text-weak,#52525b)] [&_code]:rounded-[4px] [&_code]:px-1 [&_code]:py-[1px] [&_code]:font-mono [&_code]:text-[11.5px] [&_code]:font-normal [&_code]:text-[var(--text-strong,#161616)]">
+          <ExerciseText text={card.modelSolution} />
         </div>
       </div>
 
+      {/* Explicit post-conclude pause CTA */}
       {card.paused && (
-        <div className="flex items-center justify-end pt-1">
+        <div className="mt-5 flex items-center justify-end">
           <button
             type="button"
             data-testid="practice-next-problem-cta"
             onClick={onNextProblem}
-            className="inline-flex items-center gap-1.5 rounded-full border-0 bg-neutral-900 px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-neutral-800 cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-88"
           >
             <span>Next Problem</span>
-            <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+            <ArrowRight size={12.5} strokeWidth={2.2} aria-hidden="true" />
           </button>
         </div>
       )}
