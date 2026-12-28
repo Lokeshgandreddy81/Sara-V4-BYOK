@@ -89,6 +89,10 @@ export const CodingTestResultSchema = z
     }
   });
 
+const ReferenceSolutionsMapSchema = z
+  .record(z.string().trim().min(1).max(40), NonWhitespaceStringSchema.max(50_000))
+  .optional();
+
 export const CodingChallengeSchema = z
   .object({
     id: z.string().trim().min(1).max(120),
@@ -100,6 +104,7 @@ export const CodingChallengeSchema = z
     tests: CodingTestsSchema.optional(),
     hints: z.array(z.string().trim().min(1).max(2_000)).max(20),
     referenceSolution: NonWhitespaceStringSchema.max(100_000),
+    referenceSolutions: ReferenceSolutionsMapSchema,
     topic: z.string().trim().min(1).max(300).optional(),
     createdAt: z.number().int().nonnegative(),
   })
@@ -123,6 +128,7 @@ export const SanitizedCodingChallengeSchema = z
     solutionRevealed: z.boolean(),
     pythonAutoGradeable: z.boolean().optional(),
     referenceSolution: NonWhitespaceStringSchema.max(100_000).optional(),
+    referenceSolutions: ReferenceSolutionsMapSchema,
     createdAt: z.number().int().nonnegative(),
   })
   .strict();
@@ -148,6 +154,7 @@ export const CodingGradeResultSchema = z
     diagnostics: z.array(CodingDiagnosticSchema).max(200),
     solutionRevealed: z.boolean(),
     referenceSolution: NonWhitespaceStringSchema.max(100_000).optional(),
+    referenceSolutions: ReferenceSolutionsMapSchema,
     attemptNumber: z.number().int().min(1),
   })
   .strict();
@@ -249,6 +256,7 @@ export const PoseCodingChallengeInputSchema = z
     tests: CodingTestsSchema.optional(),
     hints: z.array(z.string().trim().min(1).max(2_000)).max(20).default([]),
     referenceSolution: NonWhitespaceStringSchema.max(100_000),
+    referenceSolutions: ReferenceSolutionsMapSchema,
     topic: z.string().trim().min(1).max(300).optional(),
   })
   .strict()

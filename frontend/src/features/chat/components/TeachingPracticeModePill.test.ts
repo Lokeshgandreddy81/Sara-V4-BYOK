@@ -110,7 +110,7 @@ describe("TeachingPracticeModePill & slash command autocomplete", () => {
     assert.ok(flashcardsHtml.includes('data-testid="teaching-practice-mode-exit"'));
   });
 
-  it("renders Coding pill with language, test status badges, and exit control", () => {
+  it("renders Coding pill without dead language pill and with inline test status metadata", () => {
     const codingHtml = renderToStaticMarkup(
       React.createElement(TeachingPracticeModePill, {
         metadata: {
@@ -125,8 +125,8 @@ describe("TeachingPracticeModePill & slash command autocomplete", () => {
     );
     assert.ok(codingHtml.includes("Coding"));
     assert.ok(codingHtml.includes('data-mode="coding"'));
-    assert.ok(codingHtml.includes('data-testid="coding-language-badge"'));
-    assert.ok(codingHtml.includes("typescript"));
+    assert.ok(!codingHtml.includes('data-testid="coding-language-badge"'));
+    assert.ok(!codingHtml.includes("typescript"));
     assert.ok(codingHtml.includes('data-testid="coding-progress-badge"'));
     assert.ok(codingHtml.includes("2/3 tests"));
     assert.ok(codingHtml.includes('data-testid="teaching-practice-mode-exit"'));

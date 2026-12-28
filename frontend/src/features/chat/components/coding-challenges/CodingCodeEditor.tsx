@@ -1,11 +1,13 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import {
   Compartment,
+  EditorSelection,
   EditorState,
   Prec,
   RangeSetBuilder,
   StateEffect,
   StateField,
+  countColumn,
   type Extension,
 } from "@codemirror/state";
 import {
@@ -19,13 +21,15 @@ import {
   keymap,
   lineNumbers,
   type DecorationSet,
+  type Panel,
   type ViewUpdate,
 } from "@codemirror/view";
 import {
   defaultKeymap,
   history,
   historyKeymap,
-  indentWithTab,
+  indentLess,
+  indentMore,
   redo,
   redoDepth,
   undo,
@@ -42,12 +46,20 @@ import {
   syntaxTree,
 } from "@codemirror/language";
 import {
+  SearchQuery,
   closeSearchPanel,
+  findNext,
+  findPrevious,
+  getSearchQuery,
   highlightSelectionMatches,
   openSearchPanel,
+  replaceAll,
+  replaceNext,
   search,
   searchKeymap,
   searchPanelOpen,
+  selectMatches,
+  setSearchQuery,
 } from "@codemirror/search";
 import {
   acceptCompletion,
@@ -92,7 +104,7 @@ export interface CodingCodeEditorHandle {
   undo: () => void;
   redo: () => void;
   openSearch: () => void;
-  format: () => void;
+  format: () => "formatted" | "unchanged";
   focus: () => void;
 }
 
@@ -140,6 +152,55 @@ function collectSyntaxErrorDecorations(view: EditorView): DecorationSet {
   } while (cursor.next());
   return builder.finish();
 }
+
+/** Pure 1px vertical indent guide lines (Monaco/LeetCode feel, zero extra DOM nodes). */
+function buildIndentGuideDecorations(view: EditorView): DecorationSet {
+  const builder = new RangeSetBuilder<Decoration>();
+  const tabSize = Math.max(2, view.state.tabSize);
+  for (const { from, to } of view.visibleRanges) {
+    for (let pos = from; pos <= to;) {
+      const line = view.state.doc.lineAt(pos);
+      const leading = /^([ \t]+)/.exec(line.text)?.[1] ?? "";
+      if (leading.length > 0) {
+        let cols = 0;
+        for (const ch of leading) cols += ch === "\t" ? tabSize : 1;
+        const levels = Math.floor(cols / tabSize);
+        if (levels > 0) {
+          const stops = Array.from({ length: levels }, (_, idx) => {
+            const x = `calc(8px + ${idx * tabSize}ch)`;
+            return `linear-gradient(to right, transparent ${x}, var(--cm-indent-guide) ${x}, var(--cm-indent-guide) calc(${x} + 1px), transparent calc(${x} + 1px))`;
+          }).join(", ");
+          builder.add(
+            line.from,
+            line.from,
+            Decoration.line({ attributes: { style: `background-image: ${stops};` } })
+          );
+        }
+      }
+      pos = line.to + 1;
+    }
+  }
+  return builder.finish();
+}
+
+const indentGuidesPlugin = ViewPlugin.fromClass(
+  class {
+    decorations: DecorationSet;
+    constructor(view: EditorView) {
+      this.decorations = buildIndentGuideDecorations(view);
+    }
+    update(update: ViewUpdate) {
+      if (
+        update.docChanged ||
+        update.viewportChanged ||
+        update.startState.tabSize !== update.state.tabSize
+      ) {
+        this.decorations = buildIndentGuideDecorations(update.view);
+      }
+    }
+  },
+  { decorations: (plugin) => plugin.decorations }
+);
 
 /** Real-time Lezer AST syntax squiggles while typing (zero server cost, zero extra packages). */
 const syntaxErrorSquigglesPlugin = ViewPlugin.fromClass(
@@ -193,10 +254,20 @@ const diagnosticsField = StateField.define<DecorationSet>({
   provide: (field) => EditorView.decorations.from(field),
 });
 
+// VS Code / LeetCode Dark+ syntax palette
 const DARK_HIGHLIGHT_STYLE = HighlightStyle.define([
+  { tag: [t.controlKeyword], color: "#c586c0" },
   {
-    tag: [t.keyword, t.controlKeyword, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword],
-    color: "#e87ea1",
+    tag: [
+      t.keyword,
+      t.operatorKeyword,
+      t.definitionKeyword,
+      t.moduleKeyword,
+      t.bool,
+      t.null,
+      t.atom,
+    ],
+    color: "#569cd6",
   },
   {
     tag: [
@@ -204,28 +275,40 @@ const DARK_HIGHLIGHT_STYLE = HighlightStyle.define([
       t.function(t.propertyName),
       t.definition(t.function(t.variableName)),
     ],
-    color: "#c4a7f5",
+    color: "#dcdcaa",
   },
-  { tag: [t.className, t.typeName, t.namespace, t.standard(t.typeName)], color: "#8ad2e0" },
-  { tag: [t.number, t.integer, t.float, t.bool, t.null, t.atom], color: "#f2a272" },
-  { tag: [t.string, t.special(t.string), t.regexp], color: "#98d0a0" },
+  { tag: [t.className, t.typeName, t.namespace, t.standard(t.typeName)], color: "#4ec9b0" },
+  { tag: [t.number, t.integer, t.float], color: "#b5cea8" },
+  { tag: [t.string, t.special(t.string), t.regexp], color: "#ce9178" },
   {
     tag: [t.comment, t.lineComment, t.blockComment, t.docComment],
-    color: "#8b9099",
+    color: "#6a9955",
     fontStyle: "italic",
   },
-  { tag: [t.propertyName, t.attributeName], color: "#e8d089" },
-  { tag: [t.variableName], color: "#e6e7ec" },
-  { tag: [t.definition(t.variableName), t.local(t.variableName)], color: "#cab8f4" },
-  { tag: [t.tagName], color: "#f08080" },
-  { tag: [t.operator, t.punctuation, t.bracket, t.separator], color: "#d8dae0" },
-  { tag: [t.meta, t.annotation], color: "#e8d089" },
+  { tag: [t.propertyName, t.attributeName], color: "#9cdcfe" },
+  {
+    tag: [t.variableName, t.definition(t.variableName), t.local(t.variableName)],
+    color: "#9cdcfe",
+  },
+  { tag: [t.tagName], color: "#569cd6" },
+  { tag: [t.operator, t.punctuation, t.bracket, t.separator], color: "#d4d4d4" },
+  { tag: [t.meta, t.annotation], color: "#dcdcaa" },
 ]);
 
+// VS Code / LeetCode Light+ syntax palette
 const LIGHT_HIGHLIGHT_STYLE = HighlightStyle.define([
+  { tag: [t.controlKeyword], color: "#af00db" },
   {
-    tag: [t.keyword, t.controlKeyword, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword],
-    color: "#a126c4",
+    tag: [
+      t.keyword,
+      t.operatorKeyword,
+      t.definitionKeyword,
+      t.moduleKeyword,
+      t.bool,
+      t.null,
+      t.atom,
+    ],
+    color: "#0000ff",
   },
   {
     tag: [
@@ -233,22 +316,24 @@ const LIGHT_HIGHLIGHT_STYLE = HighlightStyle.define([
       t.function(t.propertyName),
       t.definition(t.function(t.variableName)),
     ],
-    color: "#2864d7",
+    color: "#795e26",
   },
-  { tag: [t.className, t.typeName, t.namespace, t.standard(t.typeName)], color: "#087c87" },
-  { tag: [t.number, t.integer, t.float, t.bool, t.null, t.atom], color: "#07858b" },
-  { tag: [t.string, t.special(t.string), t.regexp], color: "#25813f" },
+  { tag: [t.className, t.typeName, t.namespace, t.standard(t.typeName)], color: "#267f99" },
+  { tag: [t.number, t.integer, t.float], color: "#098658" },
+  { tag: [t.string, t.special(t.string), t.regexp], color: "#a31515" },
   {
     tag: [t.comment, t.lineComment, t.blockComment, t.docComment],
-    color: "#6b7280",
+    color: "#008000",
     fontStyle: "italic",
   },
-  { tag: [t.propertyName, t.attributeName], color: "#46546a" },
-  { tag: [t.variableName], color: "#1f2328" },
-  { tag: [t.definition(t.variableName), t.local(t.variableName)], color: "#2b394e" },
-  { tag: [t.tagName], color: "#c13e66" },
-  { tag: [t.operator, t.punctuation, t.bracket, t.separator], color: "#5f6877" },
-  { tag: [t.meta, t.annotation], color: "#78618c" },
+  { tag: [t.propertyName, t.attributeName], color: "#001080" },
+  {
+    tag: [t.variableName, t.definition(t.variableName), t.local(t.variableName)],
+    color: "#001080",
+  },
+  { tag: [t.tagName], color: "#800000" },
+  { tag: [t.operator, t.punctuation, t.bracket, t.separator], color: "#1f2328" },
+  { tag: [t.meta, t.annotation], color: "#795e26" },
 ]);
 
 function buildEditorTheme(
@@ -256,57 +341,71 @@ function buildEditorTheme(
   workspacePresentation: boolean,
   fontSize: number
 ): Extension {
-  const baseBg = isDark ? "var(--surface-raised, #1f1f1f)" : "#f7f7f8";
-  const fg = isDark ? "#e6e7ec" : "#1f2328";
-  const gutterFg = isDark ? "rgba(235, 237, 240, 0.52)" : "rgba(31, 35, 40, 0.54)";
-  const activeGutterFg = isDark ? "rgba(235, 237, 240, 0.94)" : "rgba(31, 35, 40, 0.9)";
-  const activeLineBg = isDark ? "rgba(255, 255, 255, 0.045)" : "rgba(59, 92, 246, 0.05)";
-  const selectionBg = isDark ? "rgba(168, 199, 250, 0.24)" : "rgba(59, 92, 246, 0.16)";
-  const bracketBg = isDark ? "rgba(196, 167, 245, 0.22)" : "rgba(59, 92, 246, 0.14)";
-  const bracketOutline = isDark ? "rgba(196, 167, 245, 0.48)" : "rgba(59, 92, 246, 0.36)";
+  const baseBg = workspacePresentation
+    ? "var(--surface-base, #141414)"
+    : isDark
+      ? "var(--surface-raised, #1f1f1f)"
+      : "#f7f7f8";
+  const fg = isDark ? "#d4d4d4" : "#1f2328";
+  const gutterFg = isDark ? "rgba(235, 237, 240, 0.50)" : "rgba(31, 35, 40, 0.46)";
+  const activeGutterFg = isDark ? "rgba(235, 237, 240, 0.92)" : "rgba(31, 35, 40, 0.92)";
+  const activeLineBg = isDark ? "rgba(255, 255, 255, 0.035)" : "rgba(0, 0, 0, 0.03)";
+  const selectionBg = isDark ? "rgba(38, 79, 120, 0.72)" : "rgba(59, 92, 246, 0.16)";
+  const bracketBg = isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(59, 92, 246, 0.14)";
+  const bracketOutline = isDark ? "rgba(255, 255, 255, 0.28)" : "rgba(59, 92, 246, 0.36)";
+  const indentGuide = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.075)";
   const tooltipBg = isDark ? "#252528" : "#ffffff";
   const tooltipBorder = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(0, 0, 0, 0.12)";
-  const tooltipSelectedBg = isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.06)";
-  const tooltipMuted = isDark ? "rgba(235, 237, 240, 0.88)" : "rgba(31, 35, 40, 0.78)";
+  const tooltipSelectedBg = isDark ? "rgba(4, 57, 94, 0.9)" : "rgba(0, 0, 0, 0.06)";
+  const tooltipMuted = isDark ? "rgba(235, 237, 240, 0.82)" : "rgba(31, 35, 40, 0.76)";
 
   return [
     EditorView.theme(
       {
         "&": {
+          "--cm-indent-guide": indentGuide,
           color: fg,
           backgroundColor: baseBg,
           fontSize: `${fontSize}px`,
           fontFamily:
-            'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+            '"JetBrains Mono", "Geist Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+          fontFeatureSettings: '"liga" 0',
           height: "100%",
           minHeight: workspacePresentation ? "220px" : "200px",
           maxHeight: workspacePresentation ? "none" : "420px",
           borderRadius: workspacePresentation ? "0" : "12px",
+          WebkitFontSmoothing: "antialiased",
         },
         ".cm-scroller": {
           overflow: "auto",
           fontFamily: "inherit",
-          lineHeight: "1.65",
+          lineHeight: "1.52",
+          scrollbarWidth: "thin",
+          scrollbarColor: isDark
+            ? "rgba(255,255,255,0.16) transparent"
+            : "rgba(0,0,0,0.16) transparent",
         },
         ".cm-content": {
-          padding: "12px 0",
+          padding: "10px 0 18px",
           minHeight: workspacePresentation ? "100%" : "180px",
-          caretColor: fg,
+          caretColor: isDark ? "#aeafad" : fg,
         },
         ".cm-line": {
-          padding: "0 14px 0 8px",
+          padding: "0 16px 0 8px",
         },
         ".cm-gutters": {
           backgroundColor: "transparent",
           borderRight: "none",
           color: gutterFg,
-          paddingLeft: "6px",
-          minWidth: "2.4rem",
+          paddingLeft: "4px",
+          minWidth: "3.1rem",
           fontVariantNumeric: "tabular-nums",
           userSelect: "none",
         },
         ".cm-lineNumbers .cm-gutterElement": {
-          padding: "0 8px 0 4px",
+          padding: "0 8px 0 10px",
+          textAlign: "right",
+          minWidth: "2.1rem",
         },
         ".cm-activeLine": {
           backgroundColor: activeLineBg,
@@ -404,18 +503,25 @@ function buildEditorTheme(
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "0 4px 0 2px",
-          color: isDark ? "rgba(235, 237, 240, 0.72)" : "rgba(31, 35, 40, 0.68)",
+          padding: "0 2px",
+          width: "14px",
+          color: isDark ? "rgba(235, 237, 240, 0.52)" : "rgba(31, 35, 40, 0.52)",
           cursor: "pointer",
         },
         ".cm-foldGutter .cm-gutterElement span": {
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: "12px",
+          fontSize: "11px",
           lineHeight: "1",
-          transform: "translateY(-2px)",
+          opacity: "0",
+          transition: "opacity 120ms ease",
+          transform: "translateY(-1px)",
         },
+        ".cm-gutters:hover .cm-foldGutter .cm-gutterElement span, .cm-foldGutter .cm-gutterElement:focus span":
+          {
+            opacity: "1",
+          },
         ".cm-foldGutter .cm-gutterElement:hover": {
           color: activeGutterFg,
         },
@@ -436,39 +542,169 @@ function buildEditorTheme(
           boxShadow: isDark ? "inset 2px 0 #fbbf24" : "inset 2px 0 #d97706",
         },
         ".cm-panels": {
-          backgroundColor: isDark ? "#232326" : "#f1f2f4",
+          backgroundColor: isDark ? "#1c1c1e" : "#f4f4f5",
           color: fg,
-          borderBottom: `1px solid ${tooltipBorder}`,
+          borderBottom: `1px solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)"}`,
         },
         ".cm-panels.cm-panels-top": {
-          borderBottom: `1px solid ${tooltipBorder}`,
+          borderBottom: `1px solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)"}`,
         },
-        ".cm-search": {
+        ".cm-panel.cm-search": {
           fontFamily: 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           fontSize: "12px",
-          padding: "6px 10px",
+          padding: "8px 12px",
           display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
+          flexDirection: "column",
           gap: "6px",
         },
-        ".cm-search input, .cm-search button": {
+        ".cm-panel.cm-search input, .cm-panel.cm-search button, .cm-panel.cm-search label": {
+          margin: "0",
+        },
+        ".cm-panel.cm-search [name=close]": {
+          position: "static",
+          top: "auto",
+          right: "auto",
+          margin: "0",
+          padding: "0",
+          width: "26px",
+          height: "26px",
+          backgroundColor: "transparent",
+        },
+        ".cm-panel.cm-search [name=close]:hover": {
+          backgroundColor: isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(0, 0, 0, 0.065)",
+          color: isDark ? "#ffffff" : "#111827",
+        },
+        ".cm-searchMatch": {
+          backgroundColor: isDark ? "rgba(251, 191, 36, 0.24)" : "rgba(250, 204, 21, 0.35)",
+          borderRadius: "2px",
+        },
+        ".cm-searchMatch.cm-searchMatch-selected": {
+          backgroundColor: isDark ? "rgba(245, 158, 11, 0.44)" : "rgba(249, 115, 22, 0.35)",
+          outline: isDark
+            ? "1px solid rgba(251, 191, 36, 0.7)"
+            : "1px solid rgba(234, 88, 12, 0.6)",
+        },
+        ".cm-sara-search-row": {
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          minWidth: "0",
+        },
+        ".cm-sara-search-field": {
+          display: "flex",
+          alignItems: "center",
+          gap: "4px",
+          flex: "1 1 auto",
+          minWidth: "0",
+          height: "28px",
+          padding: "0 4px 0 10px",
           borderRadius: "6px",
-          border: `1px solid ${tooltipBorder}`,
-          backgroundColor: isDark ? "#1a1a1d" : "#ffffff",
+          backgroundColor: isDark ? "rgba(255, 255, 255, 0.065)" : "rgba(0, 0, 0, 0.045)",
+          border: "1px solid transparent",
+          transition: "border-color 120ms ease, background-color 120ms ease",
+        },
+        ".cm-sara-search-field:focus-within": {
+          backgroundColor: isDark ? "rgba(255, 255, 255, 0.085)" : "#ffffff",
+          borderColor: isDark ? "rgba(168, 199, 250, 0.48)" : "rgba(59, 92, 246, 0.45)",
+        },
+        ".cm-sara-search-field input": {
+          flex: "1 1 auto",
+          minWidth: "0",
+          height: "100%",
+          padding: "0",
+          margin: "0",
+          border: "0",
+          backgroundColor: "transparent",
           color: fg,
           fontSize: "12px",
-          padding: "2px 8px",
+          lineHeight: "1.4",
+          outline: "none",
+          boxShadow: "none",
         },
-        ".cm-search button": {
-          cursor: "pointer",
-          backgroundImage: "none",
+        ".cm-sara-search-field input::placeholder": {
+          color: isDark ? "rgba(235, 237, 240, 0.42)" : "rgba(31, 35, 40, 0.45)",
         },
-        ".cm-search button[name=close]": {
-          border: "none",
+        ".cm-sara-search-count": {
+          flex: "0 0 auto",
+          fontSize: "11px",
+          fontVariantNumeric: "tabular-nums",
+          padding: "0 4px",
+          color: isDark ? "rgba(235, 237, 240, 0.56)" : "rgba(31, 35, 40, 0.54)",
+          userSelect: "none",
+        },
+        ".cm-sara-search-count[data-error='true']": {
+          color: isDark ? "#f87171" : "#dc2626",
+        },
+        ".cm-sara-search-toggles": {
+          display: "flex",
+          alignItems: "center",
+          gap: "2px",
+          flex: "0 0 auto",
+        },
+        ".cm-sara-search-toggle": {
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "20px",
+          minWidth: "22px",
+          padding: "0 4px",
+          border: "0",
+          borderRadius: "4px",
           backgroundColor: "transparent",
-          marginLeft: "auto",
-          color: tooltipMuted,
+          backgroundImage: "none",
+          color: isDark ? "rgba(235, 237, 240, 0.58)" : "rgba(31, 35, 40, 0.56)",
+          fontFamily:
+            'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+          fontSize: "10.5px",
+          fontWeight: "600",
+          cursor: "pointer",
+          transition: "background-color 120ms ease, color 120ms ease",
+        },
+        ".cm-sara-search-toggle:hover": {
+          backgroundColor: isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.06)",
+          color: fg,
+        },
+        ".cm-sara-search-toggle[aria-pressed='true']": {
+          backgroundColor: isDark ? "rgba(168, 199, 250, 0.22)" : "rgba(59, 92, 246, 0.14)",
+          color: isDark ? "#bfdbfe" : "#1d4ed8",
+        },
+        ".cm-sara-search-actions": {
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          gap: "2px",
+          flex: "0 0 116px",
+          width: "116px",
+        },
+        ".cm-sara-search-btn": {
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "26px",
+          minWidth: "26px",
+          padding: "0 7px",
+          border: "0",
+          borderRadius: "5px",
+          backgroundColor: "transparent",
+          backgroundImage: "none",
+          color: isDark ? "rgba(235, 237, 240, 0.78)" : "rgba(31, 35, 40, 0.74)",
+          fontSize: "11.5px",
+          fontWeight: "500",
+          whiteSpace: "nowrap",
+          cursor: "pointer",
+          transition: "background-color 120ms ease, color 120ms ease",
+        },
+        ".cm-sara-search-btn-icon": {
+          padding: "0",
+          width: "26px",
+        },
+        ".cm-sara-search-btn:hover": {
+          backgroundColor: isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(0, 0, 0, 0.065)",
+          color: isDark ? "#ffffff" : "#111827",
+        },
+        ".cm-sara-search-btn:focus-visible, .cm-sara-search-toggle:focus-visible": {
+          outline: `1.5px solid ${isDark ? "rgba(168, 199, 250, 0.65)" : "rgba(59, 92, 246, 0.6)"}`,
+          outlineOffset: "-1px",
         },
       },
       { dark: isDark }
@@ -597,6 +833,315 @@ function createAutocompleteExtension(language: string): Extension {
   });
 }
 
+function makeSearchIcon(pathD: string): SVGSVGElement {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "13");
+  svg.setAttribute("height", "13");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", pathD);
+  svg.appendChild(path);
+  return svg;
+}
+
+/** Custom borderless Find & Replace panel wired directly to CodeMirror's native SearchQuery state. */
+function createSaraSearchPanel(view: EditorView): Panel {
+  let stateQuery = getSearchQuery(view.state);
+  let caseSensitive = stateQuery.caseSensitive;
+  let wholeWord = stateQuery.wholeWord;
+  let regexp = stateQuery.regexp;
+
+  const dom = document.createElement("div");
+  dom.className = "cm-search";
+  dom.setAttribute("role", "search");
+  dom.setAttribute("aria-label", "Find and replace");
+
+  const findRow = document.createElement("div");
+  findRow.className = "cm-sara-search-row";
+  const findField = document.createElement("div");
+  findField.className = "cm-sara-search-field";
+  const searchInput = document.createElement("input");
+  searchInput.type = "text";
+  searchInput.name = "search";
+  searchInput.value = stateQuery.search;
+  searchInput.placeholder = "Find";
+  searchInput.setAttribute("aria-label", "Find");
+  searchInput.setAttribute("main-field", "true");
+  searchInput.setAttribute("spellcheck", "false");
+  searchInput.autocomplete = "off";
+
+  const countLabel = document.createElement("span");
+  countLabel.className = "cm-sara-search-count";
+  countLabel.setAttribute("aria-live", "polite");
+
+  const togglesWrap = document.createElement("div");
+  togglesWrap.className = "cm-sara-search-toggles";
+  const makeToggle = (label: string, title: string, initial: boolean, onToggle: () => void) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cm-sara-search-toggle";
+    btn.textContent = label;
+    btn.title = title;
+    btn.setAttribute("aria-label", title);
+    btn.setAttribute("aria-pressed", initial ? "true" : "false");
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", onToggle);
+    return btn;
+  };
+
+  let replaceInput: HTMLInputElement | null = null;
+
+  const updateCount = () => {
+    const q = getSearchQuery(view.state);
+    if (!q.search) {
+      countLabel.textContent = "";
+      delete countLabel.dataset.error;
+      return;
+    }
+    if (!q.valid) {
+      countLabel.textContent = "Invalid";
+      countLabel.dataset.error = "true";
+      return;
+    }
+    delete countLabel.dataset.error;
+    const sel = view.state.selection.main;
+    const cursor = q.getCursor(view.state.doc);
+    let total = 0;
+    let current = 0;
+    let step = cursor.next();
+    while (!step.done && total < 999) {
+      total += 1;
+      if (current === 0 && step.value.from === sel.from && step.value.to === sel.to) {
+        current = total;
+      }
+      step = cursor.next();
+    }
+    if (total === 0) {
+      countLabel.textContent = "No results";
+    } else if (!step.done) {
+      countLabel.textContent = current > 0 ? `${current}/999+` : "999+";
+    } else {
+      countLabel.textContent = current > 0 ? `${current}/${total}` : `${total}`;
+    }
+  };
+
+  const commit = () => {
+    const next = new SearchQuery({
+      search: searchInput.value,
+      replace: replaceInput?.value ?? stateQuery.replace,
+      caseSensitive,
+      wholeWord,
+      regexp,
+    });
+    if (!next.eq(stateQuery)) {
+      stateQuery = next;
+      view.dispatch({ effects: setSearchQuery.of(next) });
+    }
+    updateCount();
+  };
+
+  const caseBtn = makeToggle("Aa", "Match case", caseSensitive, () => {
+    caseSensitive = !caseSensitive;
+    caseBtn.setAttribute("aria-pressed", caseSensitive ? "true" : "false");
+    commit();
+  });
+  const wordBtn = makeToggle("ab", "Whole word", wholeWord, () => {
+    wholeWord = !wholeWord;
+    wordBtn.setAttribute("aria-pressed", wholeWord ? "true" : "false");
+    commit();
+  });
+  const regexBtn = makeToggle(".*", "Regular expression", regexp, () => {
+    regexp = !regexp;
+    regexBtn.setAttribute("aria-pressed", regexp ? "true" : "false");
+    commit();
+  });
+
+  togglesWrap.append(caseBtn, wordBtn, regexBtn);
+  findField.append(searchInput, countLabel, togglesWrap);
+
+  const makeActionBtn = (
+    name: string,
+    ariaLabel: string,
+    title: string,
+    content: string | SVGSVGElement,
+    onClick: () => void,
+    iconOnly = false
+  ) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.name = name;
+    btn.className = iconOnly ? "cm-sara-search-btn cm-sara-search-btn-icon" : "cm-sara-search-btn";
+    btn.setAttribute("aria-label", ariaLabel);
+    btn.title = title;
+    if (typeof content === "string") btn.textContent = content;
+    else btn.appendChild(content);
+    btn.addEventListener("click", onClick);
+    return btn;
+  };
+
+  const findActions = document.createElement("div");
+  findActions.className = "cm-sara-search-actions";
+  findActions.append(
+    makeActionBtn(
+      "prev",
+      "Previous match",
+      "Previous match (Shift+Enter)",
+      makeSearchIcon("m18 15-6-6-6 6"),
+      () => findPrevious(view),
+      true
+    ),
+    makeActionBtn(
+      "next",
+      "Next match",
+      "Next match (Enter)",
+      makeSearchIcon("m6 9 6 6 6-6"),
+      () => findNext(view),
+      true
+    ),
+    makeActionBtn("select", "Select all matches", "Select all matches", "All", () =>
+      selectMatches(view)
+    ),
+    makeActionBtn(
+      "close",
+      "Close find",
+      "Close (Esc)",
+      makeSearchIcon("M18 6 6 18M6 6l12 12"),
+      () => {
+        closeSearchPanel(view);
+        view.focus();
+      },
+      true
+    )
+  );
+  findRow.append(findField, findActions);
+  dom.appendChild(findRow);
+
+  if (!view.state.readOnly) {
+    const replaceRow = document.createElement("div");
+    replaceRow.className = "cm-sara-search-row";
+    const replaceField = document.createElement("div");
+    replaceField.className = "cm-sara-search-field";
+    replaceInput = document.createElement("input");
+    replaceInput.type = "text";
+    replaceInput.name = "replace";
+    replaceInput.value = stateQuery.replace;
+    replaceInput.placeholder = "Replace";
+    replaceInput.setAttribute("aria-label", "Replace");
+    replaceInput.setAttribute("spellcheck", "false");
+    replaceInput.autocomplete = "off";
+    replaceField.appendChild(replaceInput);
+
+    const replaceActions = document.createElement("div");
+    replaceActions.className = "cm-sara-search-actions";
+    replaceActions.append(
+      makeActionBtn("replace", "Replace next", "Replace next (Enter)", "Replace", () =>
+        replaceNext(view)
+      ),
+      makeActionBtn("replaceAll", "Replace all", "Replace all", "All", () => replaceAll(view))
+    );
+    replaceRow.append(replaceField, replaceActions);
+    dom.appendChild(replaceRow);
+
+    replaceInput.addEventListener("input", commit);
+    replaceInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (e.shiftKey || e.metaKey || e.ctrlKey) replaceAll(view);
+        else replaceNext(view);
+      }
+    });
+  }
+
+  searchInput.addEventListener("input", commit);
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (e.shiftKey) findPrevious(view);
+      else findNext(view);
+    }
+  });
+
+  dom.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeSearchPanel(view);
+      view.focus();
+    }
+  });
+
+  updateCount();
+
+  return {
+    dom,
+    top: true,
+    mount() {
+      searchInput.focus();
+      searchInput.select();
+      updateCount();
+    },
+    update(update) {
+      const latest = getSearchQuery(update.state);
+      if (!latest.eq(stateQuery)) {
+        stateQuery = latest;
+        if (searchInput.value !== latest.search) searchInput.value = latest.search;
+        if (replaceInput && replaceInput.value !== latest.replace) {
+          replaceInput.value = latest.replace;
+        }
+        caseSensitive = latest.caseSensitive;
+        wholeWord = latest.wholeWord;
+        regexp = latest.regexp;
+        caseBtn.setAttribute("aria-pressed", caseSensitive ? "true" : "false");
+        wordBtn.setAttribute("aria-pressed", wholeWord ? "true" : "false");
+        regexBtn.setAttribute("aria-pressed", regexp ? "true" : "false");
+      }
+      if (update.docChanged || update.selectionSet || !latest.eq(stateQuery)) {
+        updateCount();
+      }
+    },
+  };
+}
+
+/**
+ * VS Code / LeetCode Tab behavior:
+ * - Non-empty selection: indent selected lines by one `indentUnit` (`indentMore`).
+ * - Collapsed caret: insert spaces to the next `tabSize` stop right at the cursor (never column 0).
+ * - Shift+Tab: outdent current/selected lines to the previous `tabSize` stop (`indentLess`).
+ */
+const SMART_TAB_BINDING = {
+  key: "Tab",
+  run: (view: EditorView): boolean => {
+    const { state } = view;
+    if (state.readOnly) return false;
+    if (state.selection.ranges.some((range) => !range.empty)) {
+      return indentMore(view);
+    }
+    const tabSize = state.tabSize;
+    view.dispatch(
+      state.changeByRange((range) => {
+        const line = state.doc.lineAt(range.from);
+        const col = countColumn(line.text.slice(0, range.from - line.from), tabSize);
+        const spaces = tabSize - (col % tabSize);
+        const insert = " ".repeat(spaces);
+        return {
+          changes: { from: range.from, to: range.to, insert },
+          range: EditorSelection.cursor(range.from + spaces),
+        };
+      }),
+      { scrollIntoView: true, userEvent: "input.indent" }
+    );
+    return true;
+  },
+  shift: indentLess,
+};
+
 function readIsDarkScheme(): boolean {
   if (typeof document === "undefined") return false;
   return document.documentElement.getAttribute("data-color-scheme") === "dark";
@@ -637,6 +1182,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
     });
     const fontSizeRef = useRef(settings.fontSize);
     const languageRef = useRef(language);
+    const tabSizePrefRef = useRef(settings.tabSize);
     const lastValueRef = useRef(value);
     const compartmentsRef = useRef<{
       language: Compartment;
@@ -657,14 +1203,18 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
     onRunShortcutRef.current = onRunShortcut;
     fontSizeRef.current = settings.fontSize;
     languageRef.current = language;
+    tabSizePrefRef.current = settings.tabSize;
 
-    const applyFormat = (view: EditorView) => {
+    const applyFormat = (view: EditorView): "formatted" | "unchanged" => {
       const current = view.state.doc.toString();
-      const formatted = autoIndentCode(current, languageRef.current);
-      if (formatted === current) return;
+      const activeTabSize = resolveEffectiveTabSize(languageRef.current, tabSizePrefRef.current);
+      const formatted = autoIndentCode(current, languageRef.current, activeTabSize);
+      if (formatted === current) return "unchanged";
       view.dispatch({
         changes: { from: 0, to: current.length, insert: formatted },
+        userEvent: "input.format",
       });
+      return "formatted";
     };
 
     useImperativeHandle(
@@ -690,10 +1240,10 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
         },
         format: () => {
           const view = viewRef.current;
-          if (view) {
-            applyFormat(view);
-            view.focus();
-          }
+          if (!view) return "unchanged";
+          const outcome = applyFormat(view);
+          view.focus();
+          return outcome;
         },
         focus: () => {
           viewRef.current?.focus();
@@ -785,8 +1335,9 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
           closeBrackets(),
           highlightActiveLine(),
           highlightSelectionMatches(),
-          search({ top: true }),
+          search({ top: true, createPanel: createSaraSearchPanel }),
           syntaxErrorSquigglesPlugin,
+          indentGuidesPlugin,
           diagnosticsField,
           compartments.language.of(getLanguageExtension(language)),
           compartments.indent.of([
@@ -810,7 +1361,9 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
             })
           ),
           keyPriority,
-          compartments.tabMode.of(keyboardMode === "indentation" ? keymap.of([indentWithTab]) : []),
+          compartments.tabMode.of(
+            keyboardMode === "indentation" ? keymap.of([SMART_TAB_BINDING]) : []
+          ),
           keymap.of([
             ...closeBracketsKeymap,
             ...completionKeymap,
@@ -923,7 +1476,7 @@ export const CodingCodeEditor = forwardRef<CodingCodeEditorHandle, CodingCodeEdi
       if (!view || !c) return;
       view.dispatch({
         effects: c.tabMode.reconfigure(
-          keyboardMode === "indentation" ? keymap.of([indentWithTab]) : []
+          keyboardMode === "indentation" ? keymap.of([SMART_TAB_BINDING]) : []
         ),
       });
     }, [keyboardMode]);

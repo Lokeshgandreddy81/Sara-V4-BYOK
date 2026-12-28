@@ -54,6 +54,8 @@ export interface CodingChallengeSessionProps {
   onReveal: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
   /** After grading: tell Sara about the submission so she can respond. */
   onGraded: (challenge: SanitizedCodingChallenge, code: string) => void;
+  onRequestLanguageSolution?:
+    ((challenge: SanitizedCodingChallenge, languageLabel: string) => void) | undefined;
   workspacePresentation?: boolean | undefined;
   renderSections?: CodingChallengeCardSectionsRenderer | undefined;
   isCodeMaximized?: boolean | undefined;
@@ -69,6 +71,7 @@ export const CodingChallengeSession: React.FC<CodingChallengeSessionProps> = ({
   onSubmit,
   onReveal,
   onGraded,
+  onRequestLanguageSolution,
   workspacePresentation = false,
   renderSections,
   isCodeMaximized = false,
@@ -160,6 +163,11 @@ export const CodingChallengeSession: React.FC<CodingChallengeSessionProps> = ({
         onToggleCodeMaximized={onToggleCodeMaximized}
         isRunning={running}
         isSubmitting={submitting || revealing}
+        onRequestLanguageSolution={
+          onRequestLanguageSolution
+            ? (languageLabel) => onRequestLanguageSolution(challenge, languageLabel)
+            : undefined
+        }
         onRunCode={
           onRun
             ? (code, language, customCases) => {

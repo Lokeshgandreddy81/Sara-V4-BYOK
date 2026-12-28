@@ -12,6 +12,7 @@ import {
   parseAssertionExample,
   transpileSimpleAssertionToPython,
 } from "./codingEditorLanguages";
+import { parseCodingReferenceSolutions } from "@charan-interiors/contracts";
 
 describe("codingEditorLanguages", () => {
   it("uses LeetCode-standard indentation widths per language", () => {
@@ -140,18 +141,49 @@ describe("codingEditorLanguages", () => {
     );
   });
 
-  it("auto-indents brace languages cleanly and normalizes Python tabs", () => {
+  it("auto-indents brace, Python, and HTML code respecting explicit Tab size", () => {
     assert.equal(
       autoIndentCode("function f() {\nreturn [1,\n2];\n}", "javascript"),
-      "function f() {\n  return [\n    1,\n    2\n  ];\n}".replace(
-        "return [\n    1,\n    2\n  ];",
-        "return [1,\n    2];"
-      )
+      "function f() {\n  return [1,\n    2];\n}"
+    );
+    assert.equal(
+      autoIndentCode("function f(){return 1;}", "javascript", 4),
+      "function f() {\n    return 1;\n}"
+    );
+    assert.equal(
+      autoIndentCode("def f():\n  if True:\n    return 1\n\n\n  return 0", "python", 4),
+      "def f():\n    if True:\n        return 1\n\n    return 0"
+    );
+    assert.equal(autoIndentCode("def f():\n    return 1", "python", 2), "def f():\n  return 1");
+    assert.equal(
+      autoIndentCode("<div>\n<p>hi</p>\n<br>\n</div>", "html", 2),
+      "<div>\n  <p>hi</p>\n  <br>\n</div>"
     );
     assert.equal(
       autoIndentCode("class Solution {\npublic:\nvoid f() {\nreturn;\n}\n};", "cpp"),
       "class Solution {\npublic:\n    void f() {\n        return;\n    }\n};"
     );
     assert.equal(autoIndentCode("def f():\n\treturn 1  ", "python"), "def f():\n    return 1");
+  });
+
+  it("extracts explanation markdown and per-language solution snippets cleanly", () => {
+    const parsed = parseCodingReferenceSolutions(
+      "### Solution Explanation\n\nUse **two pointers** for $O(n)$.\n\n### JavaScript Solution:\n\n```js\nfunction f() { return 1; }\n```",
+      {
+        py: "def f():\n    return 1",
+        "c++": "int f() { return 1; }",
+      },
+      "javascript"
+    );
+
+    assert.equal(
+      parsed.explanationMarkdown,
+      "### Solution Explanation\n\nUse **two pointers** for $O(n)$."
+    );
+    assert.deepEqual(parsed.codeByLanguage, {
+      javascript: "function f() { return 1; }",
+      python: "def f():\n    return 1",
+      cpp: "int f() { return 1; }",
+    });
   });
 });

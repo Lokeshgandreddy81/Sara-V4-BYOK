@@ -43,6 +43,8 @@ export interface DockedCodingSessionBinding {
   ) => Promise<CodingChallengeSubmitResponse>;
   onReveal: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
   onGraded: (challenge: SanitizedCodingChallenge, code: string) => void;
+  onRequestLanguageSolution?:
+    ((challenge: SanitizedCodingChallenge, languageLabel: string) => void) | undefined;
   onOpenSidebar?: (() => void) | undefined;
   isCodeMaximized?: boolean | undefined;
   onToggleCodeMaximized?: (() => void) | undefined;
@@ -153,6 +155,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
           onSubmit={coding.onSubmit}
           onReveal={coding.onReveal}
           onGraded={coding.onGraded}
+          onRequestLanguageSolution={coding.onRequestLanguageSolution}
           workspacePresentation
           isCodeMaximized={coding.isCodeMaximized}
           onToggleCodeMaximized={coding.onToggleCodeMaximized}
@@ -207,7 +210,15 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
                 tabIndex={-1}
               >
                 <header className="coding-challenge-workspace-pane-header">
-                  <span className="coding-challenge-workspace-code-title">Code</span>
+                  <span className="coding-challenge-workspace-code-title inline-flex items-center gap-1.5">
+                    <Code2
+                      size={14}
+                      strokeWidth={2.1}
+                      className="text-emerald-500"
+                      aria-hidden="true"
+                    />
+                    <span>Code</span>
+                  </span>
                   <div className="coding-challenge-workspace-code-header-actions flex items-center gap-1">
                     {codeHeader}
                     {onClose && (

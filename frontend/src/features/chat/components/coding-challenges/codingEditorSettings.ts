@@ -13,7 +13,7 @@ export interface CodingEditorSettings {
 }
 
 export const DEFAULT_CODING_EDITOR_SETTINGS: CodingEditorSettings = {
-  fontSize: 13,
+  fontSize: 14,
   tabSize: "auto",
   wordWrap: false,
   lineNumbers: true,

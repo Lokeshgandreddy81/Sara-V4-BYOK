@@ -760,10 +760,161 @@ function countBraceDelta(line: string): { leadingCloses: number; netDelta: numbe
   return { leadingCloses, netDelta };
 }
 
-/** Deterministic auto-indentation formatter for LeetCode's Format button (`Shift+Alt+F`). */
-export function autoIndentCode(code: string, language: string): string {
-  const indentUnit = getEditorIndentUnit(language);
-  const lines = code.replace(/\r\n?/g, "\n").split("\n");
+function expandCompactBraceLines(lines: string[]): string[] {
+  const expanded: string[] = [];
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (
+      !trimmed ||
+      trimmed.startsWith("//") ||
+      trimmed.startsWith("/*") ||
+      trimmed.startsWith("*")
+    ) {
+      expanded.push(rawLine);
+      continue;
+    }
+    let out = "";
+    let quote: string | null = null;
+    let escaped = false;
+    for (let i = 0; i < trimmed.length; i += 1) {
+      const ch = trimmed[i]!;
+      const next = trimmed[i + 1];
+      if (quote) {
+        out += ch;
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (ch === "\\") {
+          escaped = true;
+          continue;
+        }
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === "/" && next === "/") {
+        out += trimmed.slice(i);
+        break;
+      }
+      if (ch === '"' || ch === "'" || ch === "`") {
+        quote = ch;
+        out += ch;
+        continue;
+      }
+      if (ch === "{") {
+        // Keep empty `{}` / object-literal returns compact; expand statement blocks like `f(){return 1;}`.
+        const rest = trimmed.slice(i + 1);
+        const closeIdx = rest.indexOf("}");
+        const hasSemicolonInside = closeIdx !== -1 && rest.slice(0, closeIdx).includes(";");
+        if (hasSemicolonInside || rest.trim() === "") {
+          if (out.length > 0 && !/\s$/.test(out) && /[)A-Za-z0-9_]$/.test(out)) out += " ";
+          out += "{";
+          if (rest.trim() !== "") {
+            expanded.push(out);
+            out = "";
+          }
+          continue;
+        }
+      }
+      if (ch === "}" && out.trim().length > 0 && out.includes(";")) {
+        expanded.push(out.trim());
+        out = "}";
+        continue;
+      }
+      out += ch;
+    }
+    expanded.push(out);
+  }
+  return expanded;
+}
+
+function collapseBlankLines(lines: string[]): string[] {
+  const result: string[] = [];
+  let blankRun = 0;
+  for (const line of lines) {
+    if (line.trim() === "") {
+      blankRun += 1;
+      if (blankRun <= 1) result.push("");
+    } else {
+      blankRun = 0;
+      result.push(line);
+    }
+  }
+  return result;
+}
+
+function formatPythonIndentation(lines: string[], indentUnit: string): string[] {
+  const indentStack: number[] = [0];
+  return lines.map((rawLine) => {
+    const expanded = rawLine.replace(/\t/g, indentUnit).replace(/[ \t]+$/, "");
+    const trimmed = expanded.trim();
+    if (!trimmed) return "";
+    const leading = expanded.length - expanded.trimStart().length;
+    while (indentStack.length > 1 && leading < indentStack[indentStack.length - 1]!) {
+      indentStack.pop();
+    }
+    if (leading > indentStack[indentStack.length - 1]!) {
+      indentStack.push(leading);
+    }
+    const level = Math.max(0, indentStack.length - 1);
+    return `${indentUnit.repeat(level)}${trimmed}`;
+  });
+}
+
+const HTML_VOID_TAGS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+]);
+
+function formatHtmlIndentation(lines: string[], indentUnit: string): string[] {
+  let depth = 0;
+  return lines.map((rawLine) => {
+    const trimmed = rawLine.trim();
+    if (!trimmed) return "";
+    const isClosing = /^<\//.test(trimmed);
+    if (isClosing) depth = Math.max(0, depth - 1);
+    const out = `${indentUnit.repeat(depth)}${trimmed}`;
+    if (!isClosing && !/^<!/.test(trimmed) && !/^<!--/.test(trimmed)) {
+      const openMatch = /^<([A-Za-z][\w-]*)\b/.exec(trimmed);
+      if (openMatch) {
+        const tag = openMatch[1]!.toLowerCase();
+        const selfClosing = trimmed.endsWith("/>") || HTML_VOID_TAGS.has(tag);
+        const closedOnSameLine = new RegExp(`</${tag}\\s*>$`, "i").test(trimmed);
+        if (!selfClosing && !closedOnSameLine) depth += 1;
+      }
+    }
+    return out;
+  });
+}
+
+/** Deterministic formatter for LeetCode's Format button (`Shift+Alt+F`), honoring active Tab size. */
+export function autoIndentCode(code: string, language: string, indentSize?: number): string {
+  const safeSize =
+    indentSize !== undefined && Number.isInteger(indentSize) && indentSize > 0
+      ? indentSize
+      : getEditorIndentSize(language);
+  const indentUnit = " ".repeat(safeSize);
+  const rawLines = code.replace(/\r\n?/g, "\n").split("\n");
+
+  if (language === "python") {
+    return collapseBlankLines(formatPythonIndentation(rawLines, indentUnit)).join("\n");
+  }
+  if (language === "html") {
+    return collapseBlankLines(formatHtmlIndentation(rawLines, indentUnit)).join("\n");
+  }
+
   const isBraceLang =
     language === "javascript" ||
     language === "typescript" ||
@@ -773,9 +924,12 @@ export function autoIndentCode(code: string, language: string): string {
     language === "css";
 
   if (!isBraceLang) {
-    return lines.map((line) => line.replace(/\t/g, indentUnit).replace(/[ \t]+$/, "")).join("\n");
+    return collapseBlankLines(
+      rawLines.map((line) => line.replace(/\t/g, indentUnit).replace(/[ \t]+$/, ""))
+    ).join("\n");
   }
 
+  const lines = collapseBlankLines(expandCompactBraceLines(rawLines));
   let depth = 0;
   let inBlockComment = false;
   return lines
@@ -794,7 +948,8 @@ export function autoIndentCode(code: string, language: string): string {
       const lineDepth = Math.max(0, depth - leadingCloses);
       const isCppAccess =
         (language === "cpp" || language === "c") && /^(public|private|protected):$/.test(trimmed);
-      const effectiveDepth = isCppAccess ? Math.max(0, lineDepth - 1) : lineDepth;
+      const isSwitchLabel = /^(?:case\b.*|default):$/.test(trimmed);
+      const effectiveDepth = isCppAccess || isSwitchLabel ? Math.max(0, lineDepth - 1) : lineDepth;
       depth = Math.max(0, depth + netDelta);
       return `${indentUnit.repeat(effectiveDepth)}${trimmed}`;
     })

@@ -344,3 +344,67 @@ test("captures actual/expected on passing JS and grades compatible Python submis
   );
   assert.equal(pyRejected.isError, true);
 });
+
+test("pose_coding_challenge and grade_coding_submission gate and normalize referenceSolutions", async () => {
+  const store: CodingChallengeStore = new ExerciseStore();
+  const posed = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Double",
+      prompt: "Return n * 2",
+      language: "javascript",
+      starterCode: "function double(n) {\n  return 0;\n}",
+      testCases: [
+        {
+          id: "t1",
+          name: "two",
+          assertionCode: "assertEqual(double(2), 4);",
+          hidden: false,
+        },
+      ],
+      hints: [],
+      referenceSolution:
+        "### Explanation\nMultiply by 2.\n\n```javascript\nfunction double(n) {\n  return n * 2;\n}\n```",
+      referenceSolutions: {
+        py: "def double(n):\n    return n * 2",
+        "c++": "int dbl(int n) { return n * 2; }",
+        javascript: "function double(n) {\n  return n * 2;\n}",
+      },
+    },
+    { store }
+  );
+
+  assert.equal(posed.isError, undefined);
+  assert.equal(posed.challenge?.solutionRevealed, false);
+  assert.equal(posed.challenge?.referenceSolution, undefined);
+  assert.equal(posed.challenge?.referenceSolutions, undefined);
+
+  const failed = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: posed.challenge!.id,
+      code: "function double(n) { return 0; }",
+    },
+    { store }
+  );
+  assert.equal(failed.grade?.passed, false);
+  assert.equal(failed.grade?.solutionRevealed, false);
+  assert.equal(failed.grade?.referenceSolution, undefined);
+  assert.equal(failed.grade?.referenceSolutions, undefined);
+
+  const passed = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: posed.challenge!.id,
+      code: "function double(n) { return n * 2; }",
+    },
+    { store }
+  );
+  assert.equal(passed.grade?.passed, true);
+  assert.equal(passed.grade?.solutionRevealed, true);
+  assert.deepEqual(passed.grade?.referenceSolutions, {
+    python: "def double(n):\n    return n * 2",
+    cpp: "int dbl(int n) { return n * 2; }",
+    javascript: "function double(n) {\n  return n * 2;\n}",
+  });
+});

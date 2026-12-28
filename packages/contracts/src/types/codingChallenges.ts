@@ -84,6 +84,8 @@ export interface CodingChallenge {
   hints: string[];
   /** Markdown with fenced solution code and optional explanation (LearnHarness `modelSolution`). */
   referenceSolution: string;
+  /** Optional per-language reference implementations keyed by language id (python, cpp, c, java, javascript, typescript). */
+  referenceSolutions?: Record<string, string> | undefined;
   topic?: string | undefined;
   createdAt: number;
 }
@@ -106,6 +108,7 @@ export interface SanitizedCodingChallenge {
   solutionRevealed: boolean;
   pythonAutoGradeable?: boolean | undefined;
   referenceSolution?: string | undefined;
+  referenceSolutions?: Record<string, string> | undefined;
   createdAt: number;
 }
 
@@ -127,6 +130,7 @@ export interface CodingGradeResult {
   diagnostics: CodingDiagnostic[];
   solutionRevealed: boolean;
   referenceSolution?: string | undefined;
+  referenceSolutions?: Record<string, string> | undefined;
   attemptNumber: number;
 }
 

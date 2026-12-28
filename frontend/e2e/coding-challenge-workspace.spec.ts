@@ -6,8 +6,21 @@ import { openSara } from "./fakeSara";
 const challenge = {
   id: "two-sum-workspace",
   title: "Two Sum",
-  prompt:
-    "Given an array of integers nums and an integer target, return indices of the two numbers that add up to target.",
+  prompt: [
+    "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.",
+    "",
+    "You may assume that each input would have **exactly one solution**, and you may not use the same element twice.",
+    "",
+    "### Example 1:",
+    "```javascript",
+    "twoSum([2, 7, 11, 15], 9); // returns [0, 1] (since nums[0] + nums[1] == 2 + 7 == 9)",
+    "```",
+    "",
+    "### Constraints:",
+    "- `2 <= nums.length <= 10^4`",
+    "- `-10^9 <= nums[i] <= 10^9`",
+    "- Only one valid answer exists.",
+  ].join("\n"),
   language: "javascript",
   starterCode: "function twoSum(nums, target) {\n  // Your code here\n}",
   testCases: [
@@ -18,10 +31,116 @@ const challenge = {
     },
   ],
   hiddenTestCount: 1,
-  hints: ["Track the values you have already seen."],
+  topic: "Hash Table",
+  hints: [
+    "Track the values you have already seen in a hash map.",
+    "For each element, look up `target - nums[i]` before inserting the current value.",
+  ],
   solutionRevealed: false,
   pythonAutoGradeable: true,
-  referenceSolution: "function twoSum(nums, target) { return []; }",
+  referenceSolution: [
+    "### Solution Explanation",
+    "",
+    "Since we want **linear lookup**, use a hash map to store each seen value's index:",
+    "",
+    "- Compute `complement = target - nums[i]` for each element.",
+    "- If `complement` is already stored, return `[seen[complement], i]`.",
+    "",
+    "This approach runs in $O(n)$ time and uses $O(n)$ extra space.",
+    "",
+    "### JavaScript Solution:",
+    "",
+    "```javascript",
+    "function twoSum(nums, target) {",
+    "  const seen = new Map();",
+    "  for (let i = 0; i < nums.length; i++) {",
+    "    const complement = target - nums[i];",
+    "    if (seen.has(complement)) return [seen.get(complement), i];",
+    "    seen.set(nums[i], i);",
+    "  }",
+    "  return [];",
+    "}",
+    "```",
+  ].join("\n"),
+  referenceSolutions: {
+    python: [
+      "class Solution:",
+      "    def twoSum(self, nums: list[int], target: int) -> list[int]:",
+      "        seen: dict[int, int] = {}",
+      "        for i, num in enumerate(nums):",
+      "            complement = target - num",
+      "            if complement in seen:",
+      "                return [seen[complement], i]",
+      "            seen[num] = i",
+      "        return []",
+    ].join("\n"),
+    cpp: [
+      "class Solution {",
+      "public:",
+      "    vector<int> twoSum(vector<int>& nums, int target) {",
+      "        unordered_map<int, int> seen;",
+      "        for (int i = 0; i < (int)nums.size(); ++i) {",
+      "            int complement = target - nums[i];",
+      "            if (seen.count(complement)) return {seen[complement], i};",
+      "            seen[nums[i]] = i;",
+      "        }",
+      "        return {};",
+      "    }",
+      "};",
+    ].join("\n"),
+    c: [
+      "int* twoSum(int* nums, int numsSize, int target, int* returnSize) {",
+      "    for (int i = 0; i < numsSize; i++) {",
+      "        for (int j = i + 1; j < numsSize; j++) {",
+      "            if (nums[i] + nums[j] == target) {",
+      "                int* res = (int*)malloc(2 * sizeof(int));",
+      "                res[0] = i; res[1] = j; *returnSize = 2;",
+      "                return res;",
+      "            }",
+      "        }",
+      "    }",
+      "    *returnSize = 0;",
+      "    return NULL;",
+      "}",
+    ].join("\n"),
+    java: [
+      "class Solution {",
+      "    public int[] twoSum(int[] nums, int target) {",
+      "        Map<Integer, Integer> seen = new HashMap<>();",
+      "        for (int i = 0; i < nums.length; i++) {",
+      "            int complement = target - nums[i];",
+      "            if (seen.containsKey(complement)) {",
+      "                return new int[] { seen.get(complement), i };",
+      "            }",
+      "            seen.put(nums[i], i);",
+      "        }",
+      "        return new int[0];",
+      "    }",
+      "}",
+    ].join("\n"),
+    javascript: [
+      "function twoSum(nums, target) {",
+      "  const seen = new Map();",
+      "  for (let i = 0; i < nums.length; i++) {",
+      "    const complement = target - nums[i];",
+      "    if (seen.has(complement)) return [seen.get(complement), i];",
+      "    seen.set(nums[i], i);",
+      "  }",
+      "  return [];",
+      "}",
+    ].join("\n"),
+    typescript: [
+      "function twoSum(nums: number[], target: number): number[] {",
+      "  const seen = new Map<number, number>();",
+      "  for (let i = 0; i < nums.length; i++) {",
+      "    const complement = target - nums[i];",
+      "    if (seen.has(complement)) return [seen.get(complement)!, i];",
+      "    seen.set(nums[i], i);",
+      "  }",
+      "  return [];",
+      "}",
+    ].join("\n"),
+  },
   createdAt: 1_700_000_000_000,
 };
 
@@ -567,9 +686,36 @@ test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autoco
     "⌘/Ctrl+Enter runs"
   );
 
-  // Search button opens CodeMirror Find panel; Escape closes it without leaving indentation mode.
+  // Search button opens custom borderless Find & Replace panel; Escape closes it without leaving indentation mode.
   await page.getByTestId("coding-search-button").click();
   await expect(page.locator(".cm-search")).toBeVisible();
+  const findInput = page.locator('.cm-search input[name="search"]');
+  await findInput.fill("two");
+  await expect(page.locator(".cm-sara-search-count")).toContainText("1");
+  const [findBox, replaceBox, selectBox, closeBox] = await Promise.all([
+    page.locator(".cm-sara-search-field").nth(0).boundingBox(),
+    page.locator(".cm-sara-search-field").nth(1).boundingBox(),
+    page.locator('.cm-search button[name="select"]').boundingBox(),
+    page.locator('.cm-search button[name="close"]').boundingBox(),
+  ]);
+  expect(findBox).not.toBeNull();
+  expect(replaceBox).not.toBeNull();
+  expect(selectBox).not.toBeNull();
+  expect(closeBox).not.toBeNull();
+  expect(Math.abs(findBox!.x - replaceBox!.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(findBox!.width - replaceBox!.width)).toBeLessThanOrEqual(1);
+  expect(selectBox!.x + selectBox!.width).toBeLessThanOrEqual(closeBox!.x);
+  expect(Math.abs(selectBox!.y - closeBox!.y)).toBeLessThanOrEqual(1);
+  const searchCwd = process.cwd();
+  const searchRepoRoot =
+    path.basename(searchCwd) === "frontend" ? path.resolve(searchCwd, "..") : searchCwd;
+  const searchCaptures = path.join(searchRepoRoot, "specs/coding-challenge-workspace/assets");
+  mkdirSync(searchCaptures, { recursive: true });
+  await page.screenshot({
+    path: path.join(searchCaptures, "code-editor-search-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
   await page.keyboard.press("Escape");
   await expect(page.locator(".cm-search")).toBeHidden();
   await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 4");
@@ -700,7 +846,47 @@ test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autoco
       }),
     });
   });
-  // Verify Format button indents JS cleanly and Submissions/Solution tabs work in left pane.
+  // Verify Format button honors active Tab size, flashes feedback, and smart Tab inserts at caret.
+  await page.getByTestId("coding-settings-button").click();
+  await expect(page.getByTestId("coding-settings-popover")).toBeVisible();
+  await page.screenshot({
+    path: path.join(captures, "code-editor-settings-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
+  await page.getByTestId("coding-setting-tab-4").click();
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 4");
+  await page.keyboard.press("Escape");
+
+  await editor.click();
+  await page.keyboard.press(selectAll);
+  await page.keyboard.press("Backspace");
+  await page.keyboard.insertText("function twoSum(nums, target){return [];}");
+  await page.getByTestId("coding-format-button").click();
+  await expect(page.getByTestId("coding-format-button")).toHaveAttribute("title", "Formatted");
+  const formattedFourLines = await editor.locator(".cm-line").allTextContents();
+  expect(formattedFourLines).toEqual(["function twoSum(nums, target) {", "    return [];", "}"]);
+  // Restore Auto (2 spaces in JS) and confirm Format re-indents back to 2 spaces.
+  await page.getByTestId("coding-settings-button").click();
+  await page.getByTestId("coding-setting-tab-auto").click();
+  await page.keyboard.press("Escape");
+  await page.getByTestId("coding-format-button").click();
+  const formattedTwoLines = await editor.locator(".cm-line").allTextContents();
+  expect(formattedTwoLines).toEqual(["function twoSum(nums, target) {", "  return [];", "}"]);
+  // Smart Tab mid-line inserts to the next tab stop at the cursor (NOT column 0).
+  // "function twoSum(nums, target) " is 30 chars (even) -> tabSize 2 inserts 2 spaces (3 total).
+  await editor.locator(".cm-line").first().click();
+  await page.keyboard.press("End");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Tab");
+  expect((await editor.locator(".cm-line").first().textContent()) ?? "").toBe(
+    "function twoSum(nums, target)   {"
+  );
+  // Shift+Tab outdents the indented line cleanly back toward column 0.
+  await editor.locator(".cm-line").nth(1).click();
+  await page.keyboard.press("Shift+Tab");
+  expect((await editor.locator(".cm-line").nth(1).textContent()) ?? "").toBe("return [];");
+
   await editor.click();
   await page.keyboard.press(selectAll);
   await page.keyboard.press("Backspace");
@@ -714,10 +900,46 @@ test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autoco
   await expect(page.getByTestId("coding-submissions-panel")).toContainText(
     "No submissions in this session yet."
   );
+  await page.route("**/api/chat/coding/*/reveal", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        challenge: {
+          ...challenge,
+          solutionRevealed: true,
+        },
+      }),
+    });
+  });
   await page.getByTestId("coding-problem-tab-solution").click();
   await expect(page.getByTestId("coding-solution-panel")).toBeVisible();
+  await page.getByTestId("coding-reveal-request").click();
+  await page.getByTestId("coding-reveal-confirm").click();
+  await expect(page.getByTestId("coding-solution-explanation")).toBeVisible();
+  await expect(page.getByTestId("coding-solution-explanation")).not.toContainText("###");
+  await expect(page.getByTestId("coding-solution-explanation")).not.toContainText("**");
+  await expect(page.getByTestId("coding-solution-explanation").locator("strong")).toHaveText(
+    "linear lookup"
+  );
+  await page.getByTestId("coding-solution-lang-python").click();
+  await expect(page.getByTestId("coding-solution-code")).toContainText("def twoSum");
+  await page.screenshot({
+    path: path.join(captures, "code-editor-solution-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
   await page.getByTestId("coding-problem-tab-description").click();
+  await expect(page.getByTestId("coding-problem-statement")).not.toContainText("###");
+  await expect(page.getByTestId("coding-problem-statement")).toContainText("Constraints:");
+  await expect(page.getByTestId("coding-problem-statement").locator("li")).toHaveCount(3);
+  await page.screenshot({
+    path: path.join(captures, "problem-statement-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
 
+  await page.getByTestId("coding-tray-tab-testcase").click();
   await page.getByTestId("coding-add-custom-case").click();
   const customInput = page.getByTestId("coding-custom-case-input");
   await expect(customInput).toBeVisible();

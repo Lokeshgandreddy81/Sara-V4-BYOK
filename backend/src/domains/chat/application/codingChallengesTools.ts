@@ -3,6 +3,7 @@ import {
   GradeCodingSubmissionInputSchema,
   PoseCodingChallengeInputSchema,
   canTranspileCasesToPython,
+  normalizeSolutionLanguageKey,
   transpileSimpleAssertionToPython,
   type CodingChallenge,
   type CodingChallengeMetadata,
@@ -70,8 +71,8 @@ function codingChallengeSystemPrompt(processRunner: boolean): string {
   return [
     "You are Sara's Coding Challenges instructor.",
     processRunner
-      ? "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language, optional starterCode, progressive hints, executable testCases (and/or a LearnHarness `tests: { program, args, code }` process recipe), and a committed `referenceSolution` (Markdown with fenced solution code and optional explanation)."
-      : "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language (javascript or typescript), optional starterCode, progressive hints, executable testCases, and a committed `referenceSolution` (Markdown with fenced solution code and optional explanation).",
+      ? "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language, optional starterCode, progressive hints, executable testCases (and/or a LearnHarness `tests: { program, args, code }` process recipe), a committed `referenceSolution` (Markdown explanation + primary language fenced solution code), and `referenceSolutions` (per-language solution code map for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript` so learners can switch solution languages like LeetCode)."
+      : "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language (javascript or typescript), optional starterCode, progressive hints, executable testCases, a committed `referenceSolution` (Markdown explanation + primary language fenced solution code), and `referenceSolutions` (per-language solution code map for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript` so learners can switch solution languages like LeetCode).",
     "Author `referenceSolution` when posing the challenge — never after seeing learner submissions, and never execute or reveal `referenceSolution` in prose before the learner passes or explicitly requests a reveal.",
     processRunner ? CODING_EXECUTION_INSTRUCTIONS : CODING_SANDBOX_INSTRUCTIONS,
     "When the learner submits code, call `grade_coding_submission` with the `challengeId` and exact learner `code` (plus optional `thinking` and `revealSolution`).",
@@ -120,6 +121,9 @@ export function sanitizeCodingChallenge({
     solutionRevealed,
     pythonAutoGradeable,
     ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
+    ...(solutionRevealed && challenge.referenceSolutions !== undefined
+      ? { referenceSolutions: challenge.referenceSolutions }
+      : {}),
     createdAt: challenge.createdAt,
   };
 }
@@ -201,7 +205,13 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
           referenceSolution: {
             type: "string",
             description:
-              "Committed Markdown model solution with fenced code block and optional explanation. Stored server-side and hidden until pass or explicit reveal.",
+              "Committed Markdown model solution with explanation and fenced code block for the primary language. Stored server-side and hidden until pass or explicit reveal.",
+          },
+          referenceSolutions: {
+            type: "object",
+            description:
+              "Optional per-language reference code map keyed by canonical language id (python, cpp, c, java, javascript, typescript). Stored server-side and hidden until pass or explicit reveal.",
+            additionalProperties: { type: "string" },
           },
           topic: { type: "string", description: "Optional topic tag." },
         },
@@ -292,6 +302,17 @@ export async function executeCodingChallengeTool(
           "Process test recipes (tests: { program, args, code }) are disabled on this server. Pose a JavaScript or TypeScript challenge with testCases instead.",
       };
     }
+    const normalizedReferenceSolutions = input.referenceSolutions
+      ? Object.entries(input.referenceSolutions).reduce<Record<string, string>>(
+          (acc, [langKey, code]) => {
+            const trimmed = code.trim();
+            if (!trimmed) return acc;
+            acc[normalizeSolutionLanguageKey(langKey)] = code;
+            return acc;
+          },
+          {}
+        )
+      : undefined;
     const challenge: CodingChallenge = {
       id: `challenge-${randomUUID()}`,
       title: input.title,
@@ -302,6 +323,9 @@ export async function executeCodingChallengeTool(
       ...(input.tests !== undefined ? { tests: input.tests } : {}),
       hints: input.hints,
       referenceSolution: input.referenceSolution,
+      ...(normalizedReferenceSolutions && Object.keys(normalizedReferenceSolutions).length > 0
+        ? { referenceSolutions: normalizedReferenceSolutions }
+        : {}),
       ...(input.topic !== undefined ? { topic: input.topic } : {}),
       createdAt: now,
     };
@@ -454,6 +478,9 @@ export async function executeCodingChallengeTool(
     diagnostics: testResult.diagnostics ?? [],
     solutionRevealed,
     ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
+    ...(solutionRevealed && challenge.referenceSolutions !== undefined
+      ? { referenceSolutions: challenge.referenceSolutions }
+      : {}),
     attemptNumber: record.attempts + 1,
   };
 

@@ -822,8 +822,22 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.openedup-home *:not(.font-serif):not(.font-mono):not(code):not(pre):not(kbd) {
+.openedup-home
+  *:not(.font-serif):not(.font-mono):not(code):not(pre):not(kbd):not(.cm-editor):not(.cm-editor *) {
   font-family: inherit;
+}
+
+.coding-cm-shell .cm-editor,
+.coding-cm-shell .cm-scroller,
+.coding-cm-shell .cm-content,
+.coding-cm-shell .cm-line,
+.coding-cm-shell .cm-line *,
+.coding-cm-shell .cm-gutters,
+.coding-cm-shell .cm-gutterElement {
+  font-family:
+    "JetBrains Mono", "Geist Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace !important;
+  font-feature-settings: "liga" 0;
 }
 
 .explore-screen .font-medium,
@@ -3572,28 +3586,81 @@ select:focus-visible,
   background: #f7f7f8;
 }
 
+.coding-cm-frame {
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
 .coding-cm-frame > .coding-cm-shell {
   border: 0;
   border-radius: 0;
 }
 
 .coding-cm-frame:focus-within {
-  border-color: rgba(59, 92, 246, 0.44);
+  border-color: transparent;
 }
 
 [data-color-scheme="dark"] .coding-cm-frame {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: var(--surface-raised, #1f1f1f);
+  border-color: transparent;
+  background: transparent;
 }
 
 [data-color-scheme="dark"] .coding-cm-frame:focus-within {
-  border-color: rgba(168, 199, 250, 0.42);
+  border-color: transparent;
 }
 
 [data-color-scheme="dark"] .coding-editor-statusbar {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: var(--surface-raised, #1f1f1f);
-  color: rgba(235, 237, 240, 0.66);
+  border-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(235, 237, 240, 0.68);
+}
+
+.coding-lc-subtoolbar,
+.coding-lc-actionbar {
+  background: transparent;
+}
+
+[data-color-scheme="dark"] .coding-lc-subtoolbar,
+[data-color-scheme="dark"] .coding-lc-actionbar {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.coding-lc-run-btn {
+  background: rgba(0, 0, 0, 0.06);
+  color: #161616;
+}
+
+.coding-lc-run-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.11);
+}
+
+[data-color-scheme="dark"] .coding-lc-run-btn {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f4f4f5;
+}
+
+[data-color-scheme="dark"] .coding-lc-run-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.coding-lc-submit-btn {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.coding-lc-submit-btn:hover:not(:disabled) {
+  background: #15803d;
+}
+
+[data-color-scheme="dark"] .coding-lc-submit-btn {
+  background: rgba(44, 187, 93, 0.18);
+  color: #34d399;
+}
+
+[data-color-scheme="dark"] .coding-lc-submit-btn:hover:not(:disabled) {
+  background: rgba(44, 187, 93, 0.28);
 }
 
 .coding-cm-shell-workspace {
@@ -3611,14 +3678,223 @@ select:focus-visible,
   min-height: 116px;
 }
 
-[data-color-scheme="dark"] .coding-bottom-tray,
+[data-color-scheme="dark"] .coding-bottom-tray {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* LeetCode-style borderless Problem Statement, Example blocks, and slim 4px scrollbars */
+.coding-slim-scroll,
+.coding-problem-prose pre,
+.coding-workspace-example-card pre,
+.coding-challenge-workspace-pane-content,
+.coding-cm-shell .cm-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+}
+
+.coding-slim-scroll::-webkit-scrollbar,
+.coding-problem-prose pre::-webkit-scrollbar,
+.coding-workspace-example-card pre::-webkit-scrollbar,
+.coding-challenge-workspace-pane-content::-webkit-scrollbar,
+.coding-cm-shell .cm-scroller::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.coding-slim-scroll::-webkit-scrollbar-track,
+.coding-problem-prose pre::-webkit-scrollbar-track,
+.coding-workspace-example-card pre::-webkit-scrollbar-track,
+.coding-challenge-workspace-pane-content::-webkit-scrollbar-track,
+.coding-cm-shell .cm-scroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.coding-slim-scroll::-webkit-scrollbar-thumb,
+.coding-problem-prose pre::-webkit-scrollbar-thumb,
+.coding-workspace-example-card pre::-webkit-scrollbar-thumb,
+.coding-challenge-workspace-pane-content::-webkit-scrollbar-thumb,
+.coding-cm-shell .cm-scroller::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+}
+
+.coding-slim-scroll::-webkit-scrollbar-thumb:hover,
+.coding-problem-prose pre::-webkit-scrollbar-thumb:hover,
+.coding-workspace-example-card pre::-webkit-scrollbar-thumb:hover,
+.coding-challenge-workspace-pane-content::-webkit-scrollbar-thumb:hover,
+.coding-cm-shell .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+[data-color-scheme="dark"] .coding-slim-scroll,
+[data-color-scheme="dark"] .coding-problem-prose pre,
+[data-color-scheme="dark"] .coding-workspace-example-card pre,
+[data-color-scheme="dark"] .coding-challenge-workspace-pane-content,
+[data-color-scheme="dark"] .coding-cm-shell .cm-scroller {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+[data-color-scheme="dark"] .coding-slim-scroll::-webkit-scrollbar-thumb,
+[data-color-scheme="dark"] .coding-problem-prose pre::-webkit-scrollbar-thumb,
+[data-color-scheme="dark"] .coding-workspace-example-card pre::-webkit-scrollbar-thumb,
+[data-color-scheme="dark"] .coding-challenge-workspace-pane-content::-webkit-scrollbar-thumb,
+[data-color-scheme="dark"] .coding-cm-shell .cm-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+[data-color-scheme="dark"] .coding-slim-scroll::-webkit-scrollbar-thumb:hover,
+[data-color-scheme="dark"] .coding-problem-prose pre::-webkit-scrollbar-thumb:hover,
+[data-color-scheme="dark"] .coding-workspace-example-card pre::-webkit-scrollbar-thumb:hover,
+[data-color-scheme="dark"] .coding-challenge-workspace-pane-content::-webkit-scrollbar-thumb:hover,
+[data-color-scheme="dark"] .coding-cm-shell .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Exact LeetCode dark/light Problem Statement typography, open-canvas examples, and subtle chips */
+.coding-problem-prose {
+  color: rgba(24, 24, 27, 0.88);
+}
+
+[data-color-scheme="dark"] .coding-problem-prose {
+  color: rgba(235, 237, 240, 0.86);
+}
+
+.coding-problem-prose strong {
+  color: var(--text-strong, #09090b);
+  font-weight: 600;
+}
+
+[data-color-scheme="dark"] .coding-problem-prose strong {
+  color: #f5f5f5;
+}
+
+.coding-problem-prose :not(pre) > code,
+.coding-lc-val {
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.045);
+  color: #27272a;
+  font-size: 0.86em;
+  font-weight: 500;
+  font-family:
+    "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+[data-color-scheme="dark"] .coding-problem-prose :not(pre) > code,
+[data-color-scheme="dark"] .coding-lc-val {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(235, 237, 240, 0.84);
+}
+
+.coding-problem-prose pre {
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.032);
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+[data-color-scheme="dark"] .coding-problem-prose pre {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.coding-workspace-example-card {
+  border: 0;
+  background: rgba(0, 0, 0, 0.028);
+}
+
 [data-color-scheme="dark"] .coding-workspace-example-card {
-  background: var(--surface-raised, #1f1f1f);
-  border-color: rgba(255, 255, 255, 0.12);
+  border: 0;
+  background: rgba(255, 255, 255, 0.036);
+}
+
+/* Real LeetCode examples sit directly on the open canvas — zero card box, zero borders */
+.coding-problem-example-block {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+[data-color-scheme="dark"] .coding-problem-example-block {
+  border: 0;
+  background: transparent;
+}
+
+.coding-lc-tab {
+  background: transparent;
+  border: 0;
+  color: rgba(24, 24, 27, 0.52);
+  position: relative;
+}
+
+.coding-lc-tab:hover {
+  color: var(--text-strong, #161616);
+}
+
+.coding-lc-tab-active {
+  color: var(--text-strong, #161616);
+  font-weight: 600;
+}
+
+[data-color-scheme="dark"] .coding-lc-tab {
+  color: rgba(235, 237, 240, 0.54);
+}
+
+[data-color-scheme="dark"] .coding-lc-tab:hover {
+  color: #f4f4f5;
+}
+
+[data-color-scheme="dark"] .coding-lc-tab-active {
+  color: #f5f5f5;
+}
+
+.coding-lc-tab-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+[data-color-scheme="dark"] .coding-lc-tab-sep {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.coding-lc-meta-pill {
+  background: rgba(0, 0, 0, 0.055);
+  color: #3f3f46;
+  border: 0;
+}
+
+.coding-lc-meta-pill:hover {
+  background: rgba(0, 0, 0, 0.09);
+}
+
+[data-color-scheme="dark"] .coding-lc-meta-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(235, 237, 240, 0.85);
+}
+
+[data-color-scheme="dark"] .coding-lc-meta-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.coding-hint-row {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-color-scheme="dark"] .coding-hint-row {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 [data-color-scheme="dark"] .coding-subtle-btn {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .coding-code-io,
@@ -3630,42 +3906,97 @@ select:focus-visible,
 }
 
 .coding-add-case-btn {
-  border: 1px dashed rgba(0, 0, 0, 0.28);
+  border: 0;
   background: transparent;
 }
 
 [data-color-scheme="dark"] .coding-add-case-btn {
-  border: 1px dashed rgba(255, 255, 255, 0.26);
+  border: 0;
   background: transparent;
 }
 
 .coding-case-pill-active {
-  border: 1px solid rgba(0, 0, 0, 0.24);
-  background: var(--surface-base, #ffffff);
+  border: 0;
+  background: var(--surface-inset, #ededed);
   color: var(--text-strong, #161616);
 }
 
 .coding-case-pill-inactive {
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 0;
   background: transparent;
   color: var(--text-weak, #52525b);
 }
 
 [data-color-scheme="dark"] .coding-case-pill-active {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.12);
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
   color: #f4f4f5;
 }
 
 [data-color-scheme="dark"] .coding-case-pill-inactive {
-  border-color: rgba(255, 255, 255, 0.12);
+  border: 0;
   background: transparent;
   color: rgba(235, 237, 240, 0.68);
 }
 
+.coding-segmented-track {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+.coding-segmented-btn-active {
+  background: #ffffff;
+  color: #161616;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.coding-segmented-btn-inactive {
+  background: transparent;
+  color: var(--text-weak, #52525b);
+}
+
+.coding-segmented-btn-inactive:hover {
+  color: var(--text-strong, #161616);
+}
+
+[data-color-scheme="dark"] .coding-segmented-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-color-scheme="dark"] .coding-segmented-btn-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+  box-shadow: none;
+}
+
+[data-color-scheme="dark"] .coding-segmented-btn-inactive {
+  color: rgba(235, 237, 240, 0.68);
+}
+
+[data-color-scheme="dark"] .coding-segmented-btn-inactive:hover {
+  color: #f4f4f5;
+}
+
+.coding-stale-pill {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--sara-amber-text, #b45309);
+}
+
+[data-color-scheme="dark"] .coding-stale-pill {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
 [data-color-scheme="dark"] .coding-result-assertion-card {
-  background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.coding-result-assertion-card pre,
+.coding-workspace-example-card pre {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
 }
 
 [data-color-scheme="dark"] .coding-tray-resizer span {
@@ -3854,6 +4185,7 @@ select:focus-visible,
     min-height: 0;
     flex: 1;
     flex-direction: column;
+    padding: 0;
   }
 
   .chat-preview-split[data-coding-workspace-active="true"]

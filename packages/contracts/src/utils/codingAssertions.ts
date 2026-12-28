@@ -247,3 +247,80 @@ export function canTranspileCasesToPython(
     return tc.expectedOutput !== undefined;
   });
 }
+
+export function normalizeSolutionLanguageKey(language: string): string {
+  const key = language.trim().toLowerCase();
+  if (key === "py" || key === "python" || key === "python3") return "python";
+  if (key === "cpp" || key === "c++" || key === "cc" || key === "cxx") return "cpp";
+  if (key === "c") return "c";
+  if (key === "java") return "java";
+  if (key === "js" || key === "javascript" || key === "node" || key === "mjs" || key === "cjs") {
+    return "javascript";
+  }
+  if (key === "ts" || key === "typescript") return "typescript";
+  if (key === "html" || key === "htm") return "html";
+  if (key === "css") return "css";
+  return key;
+}
+
+export interface ParsedCodingSolutions {
+  /** Explanation Markdown with fenced code blocks removed when per-language code blocks are shown. */
+  explanationMarkdown: string;
+  /** Map of normalized language id -> clean code snippet (no outer markdown fences). */
+  codeByLanguage: Record<string, string>;
+}
+
+const FENCED_CODE_BLOCK_RE = /```([A-Za-z0-9_+#.-]*)\s*\n([\s\S]*?)\n?```/g;
+
+function stripOuterFence(raw: string): string {
+  const trimmed = raw.trim();
+  const singleFence = /^```[A-Za-z0-9_+#.-]*\s*\n([\s\S]*?)\n?```$/.exec(trimmed);
+  return singleFence ? (singleFence[1] ?? "").trimEnd() : trimmed;
+}
+
+/**
+ * Combines explicit `referenceSolutions` map + any fenced language blocks inside `referenceSolution`
+ * into a clean per-language code map plus prose explanation for LeetCode-style Solution tabs.
+ */
+export function parseCodingReferenceSolutions(
+  referenceSolution?: string,
+  referenceSolutions?: Readonly<Record<string, string>>,
+  fallbackLanguage = "javascript"
+): ParsedCodingSolutions {
+  const codeByLanguage: Record<string, string> = {};
+  const rawMarkdown = (referenceSolution ?? "").replace(/\r\n?/g, "\n");
+  const normalizedFallback = normalizeSolutionLanguageKey(fallbackLanguage) || "javascript";
+
+  let explanationMarkdown = rawMarkdown;
+  if (rawMarkdown.trim()) {
+    explanationMarkdown = rawMarkdown
+      .replace(FENCED_CODE_BLOCK_RE, (_full, rawLang: string, body: string) => {
+        const lang = normalizeSolutionLanguageKey(rawLang) || normalizedFallback;
+        const cleanBody = body.trimEnd();
+        if (cleanBody && !codeByLanguage[lang]) {
+          codeByLanguage[lang] = cleanBody;
+        }
+        return "";
+      })
+      .replace(/(?:^|\n)#{1,6}\s+[A-Za-z0-9+#\s]+Solution:?\s*$/gm, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  if (referenceSolutions) {
+    for (const [rawLang, rawCode] of Object.entries(referenceSolutions)) {
+      const lang = normalizeSolutionLanguageKey(rawLang);
+      const cleanCode = stripOuterFence(rawCode);
+      if (lang && cleanCode) {
+        codeByLanguage[lang] = cleanCode;
+      }
+    }
+  }
+
+  if (Object.keys(codeByLanguage).length === 0 && rawMarkdown.trim() && !/```/.test(rawMarkdown)) {
+    codeByLanguage[normalizedFallback] = rawMarkdown.trim();
+    explanationMarkdown = "";
+  }
+
+  return { explanationMarkdown, codeByLanguage };
+}

@@ -2553,6 +2553,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [handleSendMessage, selectedEffort, selectedModel]
   );
+  const handleAskCodingLanguageSolution = useCallback(
+    (challenge: SanitizedCodingChallenge, targetLanguageLabel: string) => {
+      void handleSendMessage(
+        `Show the ${targetLanguageLabel} solution for "${challenge.title}" using the same optimal approach.`,
+        selectedModel,
+        selectedEffort
+      );
+    },
+    [handleSendMessage, selectedEffort, selectedModel]
+  );
   const handleSubmitDebugPatch = useCallback(
     (challengeId: string, code: string, hypothesis?: string) => {
       if (!learningConversationId) {
@@ -6032,6 +6042,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onSubmit: handleSubmitCodingCode,
                     onReveal: handleRevealCodingSolution,
                     onGraded: handleCodingGraded,
+                    onRequestLanguageSolution: handleAskCodingLanguageSolution,
                     onOpenSidebar: !isSidebarOpen ? () => setIsSidebarOpen(true) : undefined,
                     isCodeMaximized,
                     onToggleCodeMaximized: () => setIsCodeMaximized((prev) => !prev),

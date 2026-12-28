@@ -99,8 +99,6 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
     metadata.totalCount > 0
       ? `${metadata.passedCount}/${metadata.totalCount} tests`
       : undefined;
-  const codingLanguage =
-    metadata.mode === "coding" && metadata.language ? metadata.language : undefined;
   const debugProgress =
     metadata.mode === "debug" &&
     typeof metadata.passedCount === "number" &&
@@ -140,6 +138,14 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
       ? metadata.submissionCount
       : undefined;
 
+  const nestedMetaClass =
+    "text-[11px] font-medium tabular-nums text-[var(--text-muted,#737373)] whitespace-nowrap";
+  const metaDot = (
+    <span aria-hidden="true" className="text-[var(--text-muted,#737373)] opacity-55">
+      ·
+    </span>
+  );
+
   return (
     <div
       data-testid="teaching-practice-mode-pill"
@@ -171,100 +177,92 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
         )}
         <span>{phaseLabel}</span>
         {diagnoseProgress && (
-          <span
-            data-testid="diagnose-progress-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {diagnoseProgress}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="diagnose-progress-badge" className={nestedMetaClass}>
+              {diagnoseProgress}
+            </span>
+          </>
         )}
         {drawStatus && (
-          <span
-            data-testid="draw-status-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
-          >
-            {drawStatus}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="draw-status-badge" className={nestedMetaClass}>
+              {drawStatus}
+            </span>
+          </>
         )}
         {drawSubmissionCount !== undefined && (
-          <span
-            data-testid="draw-submissions-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {drawSubmissionCount} {drawSubmissionCount === 1 ? "submission" : "submissions"}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="draw-submissions-badge" className={nestedMetaClass}>
+              {drawSubmissionCount} {drawSubmissionCount === 1 ? "submission" : "submissions"}
+            </span>
+          </>
         )}
         {notesSections !== undefined && (
-          <span
-            data-testid="notes-sections-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {notesSections} {notesSections === 1 ? "section" : "sections"}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="notes-sections-badge" className={nestedMetaClass}>
+              {notesSections} {notesSections === 1 ? "section" : "sections"}
+            </span>
+          </>
         )}
         {notesHighlights !== undefined && (
-          <span
-            data-testid="notes-highlights-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {notesHighlights} {notesHighlights === 1 ? "highlight" : "highlights"}
-          </span>
-        )}
-        {codingLanguage && (
-          <span
-            data-testid="coding-language-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
-          >
-            {codingLanguage}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="notes-highlights-badge" className={nestedMetaClass}>
+              {notesHighlights} {notesHighlights === 1 ? "highlight" : "highlights"}
+            </span>
+          </>
         )}
         {codingProgress && (
-          <span
-            data-testid="coding-progress-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {codingProgress}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="coding-progress-badge" className={nestedMetaClass}>
+              {codingProgress}
+            </span>
+          </>
         )}
         {debugLanguage && (
-          <span
-            data-testid="debug-language-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
-          >
-            {debugLanguage}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="debug-language-badge" className={nestedMetaClass}>
+              {debugLanguage}
+            </span>
+          </>
         )}
         {debugProgress && (
-          <span
-            data-testid="debug-progress-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {debugProgress}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="debug-progress-badge" className={nestedMetaClass}>
+              {debugProgress}
+            </span>
+          </>
         )}
         {teachbackProgress && (
-          <span
-            data-testid="teachback-progress-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {teachbackProgress}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="teachback-progress-badge" className={nestedMetaClass}>
+              {teachbackProgress}
+            </span>
+          </>
         )}
         {sqlBadge && (
-          <span
-            data-testid="sql-progress-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {sqlBadge}
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="sql-progress-badge" className={nestedMetaClass}>
+              {sqlBadge}
+            </span>
+          </>
         )}
         {dueCount !== undefined && (
-          <span
-            data-testid="flashcards-due-badge"
-            className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-[var(--text-muted,#737373)]"
-          >
-            {dueCount} due
-          </span>
+          <>
+            {metaDot}
+            <span data-testid="flashcards-due-badge" className={nestedMetaClass}>
+              {dueCount} due
+            </span>
+          </>
         )}
         {showPausedBadge &&
           (onNextProblem ? (
@@ -277,12 +275,12 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
               Next problem
             </button>
           ) : (
-            <span
-              data-testid="practice-paused-badge"
-              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted,#737373)]"
-            >
-              Paused — Next Problem
-            </span>
+            <>
+              {metaDot}
+              <span data-testid="practice-paused-badge" className={nestedMetaClass}>
+                Paused — Next Problem
+              </span>
+            </>
           ))}
         {onExit && (
           <button

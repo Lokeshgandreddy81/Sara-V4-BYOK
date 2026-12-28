@@ -279,4 +279,79 @@ describe("CodingChallengeCard & LearnHarness UI invariants", () => {
     assert.equal(getCodingEditorKeyAction("focus-navigation", "Escape"), "toggle-mode");
     assert.equal(getCodingEditorKeyAction("indentation", "Escape"), "toggle-mode");
   });
+
+  it("renders rich Markdown explanation and per-language solution tabs cleanly", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: {
+          ...BASE_CHALLENGE,
+          language: "python",
+          solutionRevealed: true,
+          referenceSolution:
+            "### Solution Explanation\n\nUse a **hash map** for $O(n)$ lookup.\n\n- Store seen values\n- Return pair indices\n\n```javascript\nfunction addOne(n) { return n + 1; }\n```",
+          referenceSolutions: {
+            python: "def addOne(n):\n    return n + 1",
+            javascript: "function addOne(n) {\n  return n + 1;\n}",
+          },
+        },
+        initialSolutionOpen: true,
+      })
+    );
+
+    assert.ok(html.includes('data-testid="coding-solution-explanation"'));
+    assert.ok(html.includes("<strong>hash map</strong>"));
+    assert.ok(!html.includes("### Solution Explanation"));
+    assert.ok(!html.includes("**hash map**"));
+    assert.ok(html.includes('data-testid="coding-solution-lang-python"'));
+    assert.ok(html.includes('data-testid="coding-solution-lang-cpp"'));
+    assert.ok(html.includes("def addOne(n):"));
+    assert.ok(!html.includes("function addOne(n)"));
+  });
+
+  it("shows an honest fallback notice and Ask Sara button when selected language solution is missing", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: {
+          ...BASE_CHALLENGE,
+          language: "javascript",
+          solutionRevealed: true,
+          referenceSolution: "### Explanation\nSimple return.\n\n```javascript\nreturn 1;\n```",
+        },
+        draft: {
+          language: "python",
+          code: "def solve():\n    pass",
+        },
+        onRequestLanguageSolution: () => {},
+        initialSolutionOpen: true,
+      })
+    );
+
+    assert.ok(html.includes('data-testid="coding-solution-fallback-notice"'));
+    assert.ok(html.includes("No Python solution bundled"));
+    assert.ok(html.includes('data-testid="coding-solution-ask-lang"'));
+    assert.ok(html.includes("Ask Sara for Python"));
+  });
+
+  it("renders problem statement in LeetCode order with rich Markdown, borderless samples, and stacked hints", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CodingChallengeCard, {
+        challenge: {
+          ...BASE_CHALLENGE,
+          prompt:
+            "Given `nums`, find pair.\n\n### Example 1:\n```js\ntwoSum([2, 7], 9); // returns [0, 1]\n```\n\n### Constraints:\n- `2 <= nums.length <= 10^4`",
+          hints: ["Use a hash map.", "Check complement first."],
+        },
+        workspacePresentation: true,
+      })
+    );
+
+    assert.ok(!html.includes("### Example 1:"));
+    assert.ok(!html.includes("### Constraints:"));
+    assert.ok(html.includes("Sample Case 1:"));
+    assert.ok(html.includes("coding-problem-example-block"));
+    assert.ok(html.includes("Hint 1"));
+    assert.ok(html.includes("Hint 2"));
+    assert.ok(html.indexOf("Sample Case 1:") < html.indexOf("Constraints:"));
+    assert.ok(html.indexOf("Constraints:") < html.indexOf("Hint 1"));
+  });
 });
