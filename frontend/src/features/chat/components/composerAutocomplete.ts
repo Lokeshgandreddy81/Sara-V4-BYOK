@@ -424,8 +424,8 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
   commands.push({
     id: "grill-me",
     command: "/grill-me",
-    label: "grill-me",
-    description: "Interview me to align on a plan.",
+    label: "Grill me",
+    description: "Ask one focused question at a time before planning.",
     keywords: ["interview", "clarify", "questions", "align", "spec"],
   });
 
