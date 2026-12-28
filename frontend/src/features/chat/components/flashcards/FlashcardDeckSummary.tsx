@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BarChart3, Layers, PanelRightOpen, Sparkles } from "lucide-react";
+import { Layers, PanelRightOpen, Sparkles } from "lucide-react";
 import type { DeckStats, FlashcardDeck } from "@charan-interiors/contracts";
 import { FsrsMasteryPanel } from "./FsrsMasteryPanel";
 
@@ -25,10 +25,10 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
     <div
       data-testid="flashcard-deck-summary"
       data-deck-id={deck.id}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-4"
+      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-3"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
               <Layers size={11.5} strokeWidth={1.9} aria-hidden="true" />
@@ -40,7 +40,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
               </span>
             )}
           </div>
-          <h3 className="mt-2 text-sm font-semibold text-[var(--text-strong,#161616)]">
+          <h3 className="mt-1.5 font-serif text-[17px] font-medium tracking-tight text-[var(--text-strong,#161616)]">
             {deck.title}
           </h3>
           {deck.description && (
@@ -48,69 +48,75 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-center">
-            <div
+        <div className="flex shrink-0 items-center gap-3 pt-0.5">
+          <div className="flex items-baseline gap-1.5">
+            <span
               data-testid="deck-due-now"
-              className="text-base font-semibold text-[var(--text-strong,#161616)]"
+              className="tabular-nums text-base font-semibold text-[var(--text-strong,#161616)]"
             >
               {stats.dueNow}
-            </div>
-            <div className="text-[10px] text-[var(--text-muted,#737373)]">Due now</div>
+            </span>
+            <span className="text-xs text-[var(--text-muted,#737373)]">Due now</span>
           </div>
-          <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-center">
-            <div
+          <span className="h-4 w-px bg-[var(--border-weak,rgba(0,0,0,0.12))]" aria-hidden="true" />
+          <div className="flex items-baseline gap-1.5">
+            <span
               data-testid="deck-retention"
-              className="text-base font-semibold text-[var(--text-strong,#161616)]"
+              className="tabular-nums text-base font-semibold text-[var(--text-strong,#161616)]"
             >
               {retentionPercent}
-            </div>
-            <div className="text-[10px] text-[var(--text-muted,#737373)]">Retention</div>
+            </span>
+            <span className="text-xs text-[var(--text-muted,#737373)]">Retention</span>
           </div>
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
-        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[var(--text-muted,#737373)]">
-          <BarChart3 size={11} strokeWidth={1.9} aria-hidden="true" />
-          <span>{stats.totalCards} cards</span>
-        </span>
-        <span className="rounded-full bg-sky-500/10 px-2.5 py-0.5 text-sky-700">
-          New: {stats.states.new}
-        </span>
-        <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-amber-700">
-          Learning: {stats.states.learning}
-        </span>
-        <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700">
-          Review: {stats.states.review}
-        </span>
-        <span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-rose-700">
-          Relearning: {stats.states.relearning}
-        </span>
-      </div>
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted,#737373)]">
+          <span className="font-medium tabular-nums text-[var(--text-strong,#161616)]">
+            {stats.totalCards} cards
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            New: <span className="tabular-nums">{stats.states.new}</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Learning: <span className="tabular-nums">{stats.states.learning}</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Review: <span className="tabular-nums">{stats.states.review}</span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Relearning: <span className="tabular-nums">{stats.states.relearning}</span>
+          </span>
+        </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {onOpenWorkspace && (
+        <div className="flex flex-wrap items-center gap-2">
+          {onOpenWorkspace && (
+            <button
+              type="button"
+              data-testid="dock-flashcards-button"
+              onClick={onOpenWorkspace}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,rgba(0,0,0,0.05))]"
+            >
+              <PanelRightOpen size={12} strokeWidth={1.9} aria-hidden="true" />
+              <span>Open workspace</span>
+            </button>
+          )}
           <button
             type="button"
-            data-testid="dock-flashcards-button"
-            onClick={onOpenWorkspace}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,rgba(0,0,0,0.05))]"
+            data-testid="deck-toggle-mastery-btn"
+            aria-expanded={showMastery}
+            onClick={() => setShowMastery((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-500 transition-colors hover:bg-emerald-500/15 cursor-pointer"
           >
-            <PanelRightOpen size={12} strokeWidth={1.9} aria-hidden="true" />
-            <span>Open workspace</span>
+            <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
+            <span>{showMastery ? "Hide progress" : "Progress"}</span>
           </button>
-        )}
-        <button
-          type="button"
-          data-testid="deck-toggle-mastery-btn"
-          aria-expanded={showMastery}
-          onClick={() => setShowMastery((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-500 transition-colors hover:bg-emerald-500/15 cursor-pointer"
-        >
-          <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
-          <span>{showMastery ? "Hide progress" : "Progress"}</span>
-        </button>
+        </div>
       </div>
       {showMastery && (
         <div className="mt-3">
