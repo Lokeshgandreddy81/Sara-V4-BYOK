@@ -298,6 +298,13 @@ async function runFlow(
 
   // 2. Open 3-pane Flashcards Workspace
   await expect(sara.log.getByTestId("flashcards-deck-summary")).toBeVisible();
+  await expect(sara.log.getByTestId("flashcards-due-card")).toBeVisible();
+  if (captureShots) {
+    await page.screenshot({
+      path: path.join(outDir, `${label}-inline-summary-review.png`),
+      animations: "disabled",
+    });
+  }
   await sara.log.getByTestId("dock-flashcards-button").click();
   await expect(page.getByTestId("flashcard-workspace-view")).toBeVisible();
   await expect(sara.log.getByTestId("flashcards-due-card")).toHaveCount(0);

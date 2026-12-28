@@ -176,3 +176,145 @@ T5–T8 continue the already audited flashcards workspace wave. T5 completed the
 - **Result:** Standard-height review stays centered. Tall review sits 24–56px below the stage header, with a scrollable stage body.
 - **Verification:** Root typecheck PASS; flashcards E2E PASS (2/2 Chromium, 2/2 WebKit); targeted Prettier PASS. Independent review passed Round 1. Fresh screenshots show no clipping or overlap.
 - **Known issues:** E2E does not click the source-page control or use an over-height card. The screenshot review still notes empty space below the compact group on tall stages.
+
+## Iteration 4 — clean up deck summary and review card
+
+### Task Assignment: T10 — Compact the deck summary
+
+- **Owner:** `flashcards_summary_compact` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-summary-compact` (isolated worktree)
+- **Status:** `done`
+- **Objective:** Make the deck overview shorter and easier to scan by tightening its hierarchy and consolidating the stats and status counts.
+- **Depends on:** T9 integrated and verified.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/FlashcardDeckSummary.tsx`, `frontend/src/features/chat/components/flashcards/flashcardsCards.test.ts`
+- **Inputs:** This spec, [`choices.md`](choices.md), and the user's 2026-12-28 8:21 PM screenshot.
+- **Constraints:** Preserve all displayed values, open-workspace and progress actions, and the optional mastery panel. Use existing design tokens and responsive behavior. No data, scheduling, or dependency changes.
+- **Definition of done:**
+  - [x] Reduce the summary's vertical footprint by removing redundant stat containers and making the status breakdown a quiet, compact row.
+  - [x] Keep title, topic, description, due count, retention, card states, and both actions readable at narrow and wide widths.
+  - [x] Update/retain focused assertions for displayed summary data and actions.
+  - [x] Targeted tests, `git diff --check`, and root `npm run typecheck` pass.
+- **Escalate if:** A needed change crosses the allowed write scope or current summary data is insufficient.
+
+### Task Assignment: T11 — Simplify the review card surface
+
+- **Owner:** `flashcards_review_surface` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-review-surface` (isolated worktree)
+- **Status:** `done`
+- **Objective:** Refine the review card so the question, source context, and reveal/rating actions read as one clear surface with less nested framing and padding.
+- **Depends on:** T9 integrated and verified.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/FlashcardReviewCard.tsx`, `frontend/e2e/study-cards.spec.ts`
+- **Inputs:** This spec, [`choices.md`](choices.md), and the user's 2026-12-28 8:21 PM screenshot.
+- **Constraints:** Preserve edit/archive controls, source page and excerpt data, hint, tags, answer reveal, keyboard shortcuts, FSRS rating, practice mode, and completion behavior. Use existing design tokens. No data, scheduling, or dependency changes.
+- **Definition of done:**
+  - [x] Remove redundant nested card framing and excess vertical padding while retaining an obvious question/answer hierarchy.
+  - [x] Keep card identity/progress, question, tags, source context, and reveal/rating controls legible and responsive.
+  - [x] Keep existing review interactions covered by focused tests.
+  - [x] Targeted tests, `git diff --check`, and root `npm run typecheck` pass.
+- **Escalate if:** A needed change crosses the allowed write scope or current review data is insufficient.
+
+### Iteration 4 visual baseline
+
+- The supplied screenshot shows a tall summary with two separate stat tiles, a row of colored state pills, and a second tall review panel whose question is inside another bordered panel. The repeated surfaces weaken hierarchy and create avoidable vertical height.
+- Keep the existing flashcards workspace audit as the approval basis; this is a scoped layout cleanup of the same reviewed study surface, based on direct user feedback. No new capability, data path, scheduling behavior, dependency, or surface is added.
+- **Independent review:** `PASS_WITH_KNOWN_ISSUES`; no blocking code defects in T10/T11.
+- **Coordinator verification:** `npm run typecheck` PASS; frontend unit tests PASS (1,189/1,189); flashcards workspace E2E PASS (2/2 Chromium, 2/2 WebKit). The chat-view screenshots were captured in dark/light at 1520×920.
+- **Fresh visual critique:** No clipping or alignment defect. [N1] `1 / 3 · 3 remaining` repeats and confuses queue progress. [N2] Generic labels and low-emphasis microcopy add clutter. [N3] Full-app framing leaves a large gap between the card and composer; the supplied screenshots crop to the card area.
+
+### Task Assignment: T12 — Remove redundant labels and decorative sparkle
+
+- **Owner:** `flashcards_copy_cleanup` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-copy-cleanup` (isolated worktree, based on current `main`)
+- **Status:** `done`
+- **Objective:** Remove decorative and repeated labels from the summary/review cards so the existing study data and primary actions scan cleanly.
+- **Depends on:** T10/T11 integrated and verified.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/FlashcardDeckSummary.tsx`, `frontend/src/features/chat/components/flashcards/FlashcardReviewCard.tsx`, `frontend/src/features/chat/components/flashcards/flashcardsCards.test.ts`
+- **Inputs:** This spec, [`choices.md`](choices.md), the user's screenshots from 2026-12-28 at 8:39–8:40 PM, and the current component implementations.
+- **Constraints:** Remove the sparkle icon and colored progress-button treatment; remove only generic/repeated labels. Preserve meaningful state counts, topic/proposition and source page, hints/tags, answer/reveal controls, keyboard shortcuts, progress data, FSRS behavior, and accessibility. No data, scheduling, or dependency changes.
+- **Definition of done:**
+  - [x] Keep `Progress` as a plainly labeled, neutral action without the sparkle icon.
+  - [x] Remove the generic deck badge and duplicate total count, the generic `Review` and `QUESTION` labels, and the redundant `remaining` suffix after the progress fraction.
+  - [x] Preserve all meaningful deck-state counts, source context, hint/tags, and review actions in responsive layouts.
+  - [x] Update focused assertions; targeted tests, `git diff --check`, and root `npm run typecheck` pass.
+- **Escalate if:** A needed change would remove meaningful study data or change a review interaction.
+
+### T12 handoff and verification
+
+- **Branch / commit:** `agent/flashcards-v4-copy-cleanup` @ `0b8586d6`; clean worktree.
+- **Files changed:** `FlashcardDeckSummary.tsx`, `FlashcardReviewCard.tsx`, `flashcardsCards.test.ts`.
+- **Worker checks:** Targeted Prettier and `git diff --check` passed. The worker worktree lacked `simple-icons` and `react-router-dom`, so its test/typecheck attempts could not run.
+- **Independent review:** `PASS_WITH_KNOWN_ISSUES`; no blocking defects. The dependency gap is resolved by coordinator checks below.
+- **Coordinator checks:** Root typecheck PASS; focused component tests PASS (5/5); workspace E2E PASS (4/4 across Chromium/WebKit); due-review E2E PASS (4/4 across Chromium/WebKit).
+
+### Task Assignment: T13 — Improve count scan and card separation
+
+- **Owner:** `flashcards_legibility_polish` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-legibility` (isolated worktree, based on current `main`)
+- **Status:** `done`
+- **Objective:** Improve the scan hierarchy and separation of the existing summary and review cards while keeping the neutral, compact layout.
+- **Depends on:** T12 integrated and verified.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/FlashcardDeckSummary.tsx`, `frontend/src/features/chat/components/flashcards/FlashcardReviewCard.tsx`
+- **Inputs:** This spec, [`choices.md`](choices.md), and the fresh T12 screenshot critique.
+- **Constraints:** Keep all text/data meaning, controls, responsive behavior, and FSRS behavior unchanged. Do not restore decorative colored chips or redundant labels. Use existing text/border/elevation tokens. No dependency changes.
+- **Definition of done:**
+  - [x] Make the four state counts easier to scan by clearly distinguishing their numeric values from their labels.
+  - [x] Improve secondary topic/source/tag/hint text legibility while retaining a quiet visual weight.
+  - [x] Give the two outer card surfaces clearer separation from the canvas without reintroducing nested frames.
+  - [x] Targeted Prettier, `git diff --check`, root typecheck, and flashcards E2E pass.
+- **Escalate if:** A change would add decorative status colors, add repeated copy, or alter study behavior.
+
+- **T12 fresh critique known issues:** [N1] The summary's status counts have similar low emphasis; [N2] some secondary labels/tags and the card boundary could be clearer. [N3] The full-app screenshot includes large space before the composer, while the user's screenshots crop to the cards; this task stays scoped to the two card surfaces.
+
+### T13 handoff and verification
+
+- **Branch / commit:** `agent/flashcards-v4-legibility` @ `32811387`; clean worktree.
+- **Files changed:** `FlashcardDeckSummary.tsx`, `FlashcardReviewCard.tsx`.
+- **Worker checks:** Targeted Prettier and `git diff --check` passed.
+- **Independent review:** `PASS_WITH_KNOWN_ISSUES`; no blocking findings. The review confirmed styling-only changes and preserved controls/FSRS behavior.
+- **Coordinator checks:** Root typecheck PASS; focused component tests PASS (9/9); flashcards workspace plus due-review E2E PASS (8/8 across Chromium/WebKit); production build PASS.
+- **Fresh visual critique:** No clipping or broken alignment. The cards read cleanly; [N4] the test app's full chat view remains a narrow center column with open space before the composer. The user-provided references are card crops, so this pass remains scoped to the deck and review surfaces.
+
+### Task Assignment: T14 — Remove placeholder copy from the visual fixture
+
+- **Owner:** `flashcards_copy_cleanup` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-fixture-copy` (isolated worktree, based on current `main`)
+- **Status:** `done`
+- **Objective:** Keep the flashcards screenshot fixture focused on the deck summary and review card by suppressing the generic mock answer above them.
+- **Depends on:** T13 integrated.
+- **Allowed write scope:** `frontend/e2e/flashcards-workspace.spec.ts`
+- **Inputs:** This spec and the fresh T13 screenshot critique.
+- **Constraints:** Change only mock response content for this E2E flow. Preserve the streamed flashcards payload and all assertions/interactions. No production behavior or other fixture changes.
+- **Definition of done:**
+  - [x] Remove the generic `Answer 1.` text from dark/light inline capture without affecting flashcards rendering.
+  - [x] Prettier, `git diff --check`, and the focused workspace E2E pass.
+- **Escalate if:** Suppressing the text prevents the assistant message or flashcards payload from rendering.
+
+### Task Assignment: T15 — Align flashcard assertions with the cleaned UI
+
+- **Owner:** `flashcards_ui_test_alignment` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-test-alignment` (isolated worktree, based on current `main`)
+- **Status:** `done`
+- **Objective:** Update only assertions that still require UI copy or markup intentionally removed or reshaped by T12/T13.
+- **Depends on:** T13 integrated.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/flashcardReviewSession.test.ts`, `frontend/src/features/chat/components/flashcards/flashcardsCards.test.ts`
+- **Inputs:** This spec, [`choices.md`](choices.md), and the full-suite failures at these two flashcards assertions.
+- **Constraints:** Preserve existing UI behavior checks. Do not restore the `remaining` suffix or change production component markup. No new coverage beyond correcting expectations for the current visible count text.
+- **Definition of done:**
+  - [x] Review progress test verifies the compact current/total label without requiring `remaining`.
+  - [x] Summary test verifies the `New` label and emphasized count using current markup.
+  - [x] Both focused test files pass, with targeted Prettier and `git diff --check` passing.
+- **Escalate if:** Either current UI behavior is absent or a production code change appears necessary.
+
+### T14/T15 handoff and integrated verification
+
+- **T14 branch / commit:** `agent/flashcards-v4-fixture-copy` @ `915c1d9f`; clean worktree. Only the E2E mock response changed to send an empty generic answer while retaining `flashcardsPayload`.
+- **T15 branch / commit:** `codex/t15-flashcard-test-alignment` @ `23d3a3a7`; clean worktree. Only the progress/count assertions changed; no production component changed.
+- **Worker checks:** T14 targeted Prettier and `git diff --check` passed. T15 focused tests passed (9/9), targeted Prettier and `git diff --check` passed.
+- **Coordinator checks:** Root typecheck PASS; focused flashcard tests PASS (9/9); flashcards workspace plus due-review E2E PASS (8/8 across Chromium/WebKit); production build PASS; changed-file ESLint has zero errors and one existing Fast Refresh warning.
+- **Full suite:** Frontend PASS (1,189/1,189). Backend has 2 unrelated failures and 3 skips (1,911/1,916 passed): `chat.service.test.ts` expects skill keys without `files`, while the current result includes it; `credential.controller.test.ts` expects GPT OSS but discovery returns `llama-3.3-70b-versatile`.
+- **Independent T15 review:** `PASS`; no blocking or non-blocking findings.
+
+### Known issues
+
+- **N4 — Full chat view density (low):** In the E2E app shell the compact cards use about half the chat width and end well above the composer. The user references crop the cards, so Iteration 4 changes stay within the summary/review surfaces; a wider parent chat layout needs a separate scoped task.
+- **Repository tests (outside flashcards):** The two backend test failures above remain unrelated to this UI pass and are not changed here.
