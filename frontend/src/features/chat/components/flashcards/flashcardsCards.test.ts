@@ -116,7 +116,10 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
     assert.ok(html.includes("Which transaction property ensures all-or-nothing writes?"));
     assert.ok(html.includes("Show hint"));
     assert.ok(html.includes("Reveal answer"));
-    assert.ok(html.includes("1 / 2 · 2 remaining"));
+    assert.ok(html.includes("1 / 2"));
+    assert.ok(!html.includes("remaining"));
+    assert.ok(!html.includes("Review"));
+    assert.ok(!html.includes("Question"));
     assert.ok(!html.includes('data-testid="flashcard-back"'));
     assert.ok(!html.includes('data-testid="flashcard-rating-bar"'));
   });
@@ -211,8 +214,10 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
     assert.ok(html.includes("90%"));
     assert.match(html, /data-testid="deck-due-now"[^>]*>3</);
     assert.match(html, /data-testid="deck-retention"[^>]*>90%/);
-    assert.ok(html.includes("8 cards"));
+    assert.ok(!html.includes("Flashcards Deck"));
+    assert.ok(!html.includes("8 cards"));
     assert.ok(html.includes("Progress"));
+    assert.ok(!html.includes("emerald-500"));
     assert.ok(html.includes('data-testid="dock-flashcards-button"'));
     assert.match(html, /New: <span[^>]*>2<\/span>/);
     assert.match(html, /Learning: <span[^>]*>1<\/span>/);

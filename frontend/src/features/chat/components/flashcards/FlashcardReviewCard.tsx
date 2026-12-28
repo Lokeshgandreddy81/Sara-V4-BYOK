@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Eye,
   HelpCircle,
-  Layers,
   Pencil,
   RotateCcw,
 } from "lucide-react";
@@ -98,10 +97,8 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
   const [isArchiving, setIsArchiving] = useState(false);
 
   const currentCard = cards[currentIndex];
-  const remaining = Math.max(0, cards.length - currentIndex);
   const displayCurrent = sessionProgress ? sessionProgress.current : currentIndex + 1;
   const displayTotal = sessionProgress ? sessionProgress.total : cards.length;
-  const displayRemaining = sessionProgress ? sessionProgress.remaining : remaining;
   const previews = currentCard ? intervalPreviewsByCardId?.[currentCard.id] : undefined;
   const displayedBack = currentCard?.back ?? revealedBack;
 
@@ -274,10 +271,11 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
     >
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
-            <Layers size={11.5} strokeWidth={1.9} aria-hidden="true" />
-            <span>{practiceMode ? "Practice" : "Review"}</span>
-          </span>
+          {practiceMode && (
+            <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)]">
+              Practice
+            </span>
+          )}
           {currentCard.propositionName && (
             <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]">
               {currentCard.propositionName}
@@ -337,7 +335,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
             data-testid="flashcard-due-counter"
             className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)] tabular-nums"
           >
-            {displayCurrent} / {displayTotal} · {displayRemaining} remaining
+            {displayCurrent} / {displayTotal}
           </span>
         </div>
       </div>
@@ -399,12 +397,9 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
           </div>
         ) : (
           <>
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted,#737373)]">
-              Question
-            </div>
             <div
               data-testid="flashcard-front"
-              className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
+              className="whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]"
             >
               <ExerciseText text={currentCard.front} />
             </div>
