@@ -43,6 +43,13 @@ import {
   CodingWorkspacePaneControls,
   type CodingWorkspacePane,
 } from "./coding-challenges/CodingWorkspacePaneControls";
+import {
+  DEFAULT_CODING_WORKSPACE_LAYOUT,
+  clampNumeric,
+  loadCodingWorkspaceLayout,
+  saveCodingWorkspaceLayout,
+  type CodingWorkspaceLayoutPrefs,
+} from "./coding-challenges/codingEditorSettings";
 import { TaskPlanSidePanel } from "./TaskPlanSidePanel";
 import { chooseTaskPresentation, type TaskPlanPresentation } from "./taskPlanLayout";
 import { planTasks } from "./thinkingProgress";
@@ -285,11 +292,13 @@ import { chatRunUiStore } from "../state/chatRunUiStore";
 import { appendConversationNote, isOpenNotesCommand } from "../state/conversationNotesApi";
 import { ConversationNotesPanel } from "./session-notes";
 import {
+  fetchCodingCapabilities,
   formatSubmissionMessage,
   revealCodingSolution,
   revealDebugLabFix,
   revealFlashcard,
   revealSqlLabQuery,
+  runCodingChallenge,
   submitCodingChallenge,
   submitDebugLabPatch,
   submitSqlLabQuery,
@@ -639,6 +648,80 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [activeCodingWorkspaceOrigin, setActiveCodingWorkspaceOrigin] =
     useState<CodingWorkspaceConversationIdentity | null>(null);
   const [codingWorkspacePane, setCodingWorkspacePane] = useState<CodingWorkspacePane>("problem");
+  const [liveCodingLanguages, setLiveCodingLanguages] = useState<readonly string[]>([
+    "javascript",
+    "typescript",
+  ]);
+  const [isCodeMaximized, setIsCodeMaximized] = useState(false);
+  const [codingLayoutPrefs, setCodingLayoutPrefs] = useState<CodingWorkspaceLayoutPrefs>(
+    DEFAULT_CODING_WORKSPACE_LAYOUT
+  );
+  const codingSplitterDragRef = useRef<{
+    kind: "problem" | "sara";
+    startX: number;
+    startPct: number;
+    containerWidth: number;
+  } | null>(null);
+  useEffect(() => {
+    setCodingLayoutPrefs(loadCodingWorkspaceLayout());
+  }, []);
+  const updateCodingLayout = useCallback((patch: Partial<CodingWorkspaceLayoutPrefs>) => {
+    setCodingLayoutPrefs((prev) => {
+      const next = { ...prev, ...patch };
+      saveCodingWorkspaceLayout(next);
+      return next;
+    });
+  }, []);
+  const startCodingSplitterDrag = useCallback(
+    (kind: "problem" | "sara", event: React.PointerEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      const splitEl = previewSplitRef.current;
+      const fullWidth = splitEl?.getBoundingClientRect().width ?? 1200;
+      const leftPairWidth = fullWidth * (1 - codingLayoutPrefs.saraPct / 100);
+      codingSplitterDragRef.current = {
+        kind,
+        startX: event.clientX,
+        startPct: kind === "problem" ? codingLayoutPrefs.problemPct : codingLayoutPrefs.saraPct,
+        containerWidth:
+          kind === "problem" ? Math.max(400, leftPairWidth) : Math.max(600, fullWidth),
+      };
+      const computeNextPct = (clientX: number) => {
+        const drag = codingSplitterDragRef.current;
+        if (!drag) return null;
+        const dx = clientX - drag.startX;
+        const deltaPct = (dx / drag.containerWidth) * 100;
+        return drag.kind === "problem"
+          ? clampNumeric(
+              drag.startPct + deltaPct,
+              20,
+              55,
+              DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
+            )
+          : clampNumeric(drag.startPct - deltaPct, 18, 45, DEFAULT_CODING_WORKSPACE_LAYOUT.saraPct);
+      };
+      const onMove = (moveEvent: PointerEvent) => {
+        const nextPct = computeNextPct(moveEvent.clientX);
+        if (nextPct === null || !codingSplitterDragRef.current) return;
+        const key = codingSplitterDragRef.current.kind === "problem" ? "problemPct" : "saraPct";
+        setCodingLayoutPrefs((prev) => ({ ...prev, [key]: nextPct }));
+      };
+      const onUp = (upEvent: PointerEvent) => {
+        const drag = codingSplitterDragRef.current;
+        const nextPct = computeNextPct(upEvent.clientX);
+        codingSplitterDragRef.current = null;
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        if (drag && nextPct !== null) {
+          updateCodingLayout(
+            drag.kind === "problem" ? { problemPct: nextPct } : { saraPct: nextPct }
+          );
+        }
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    },
+    [codingLayoutPrefs.problemPct, codingLayoutPrefs.saraPct, updateCodingLayout]
+  );
   const [codingWorkspaceContainerMode, setCodingWorkspaceContainerMode] = useState<
     "wide" | "medium" | "narrow"
   >("wide");
@@ -1077,6 +1160,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (payload.kind === "lab_dock" && payload.mode === "coding") {
         codingWorkspacePaneInvokerIdRef.current = payload.targetId;
         setCodingWorkspacePane("problem");
+        setIsCodeMaximized(false);
       } else {
         codingWorkspacePaneInvokerIdRef.current = null;
       }
@@ -2413,12 +2497,40 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [learningConversationId, user?.uid]
   );
-  const handleSubmitCodingCode = useCallback(
-    (challengeId: string, code: string) => {
+  const handleRunCodingCode = useCallback(
+    (
+      challengeId: string,
+      code: string,
+      language?: string,
+      customCases?: readonly import("@charan-interiors/contracts").CodingCustomTestCase[]
+    ) => {
       if (!learningConversationId) {
         return Promise.reject(new Error("Coding challenges need a saved conversation."));
       }
-      return submitCodingChallenge(learningConversationId, challengeId, code, user?.uid);
+      return runCodingChallenge(
+        learningConversationId,
+        challengeId,
+        code,
+        language,
+        customCases,
+        user?.uid
+      );
+    },
+    [learningConversationId, user?.uid]
+  );
+  const handleSubmitCodingCode = useCallback(
+    (challengeId: string, code: string, language?: string) => {
+      if (!learningConversationId) {
+        return Promise.reject(new Error("Coding challenges need a saved conversation."));
+      }
+      return submitCodingChallenge(
+        learningConversationId,
+        challengeId,
+        code,
+        user?.uid,
+        undefined,
+        language
+      );
     },
     [learningConversationId, user?.uid]
   );
@@ -2841,6 +2953,18 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       : null;
   const isCodingWorkspaceActive = codingWorkspaceTarget !== null;
   useEffect(() => {
+    if (!isCodingWorkspaceActive) return;
+    let cancelled = false;
+    void fetchCodingCapabilities(user?.uid).then((caps) => {
+      if (!cancelled && caps.liveLanguages.length > 0) {
+        setLiveCodingLanguages(caps.liveLanguages);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isCodingWorkspaceActive, user?.uid]);
+  useEffect(() => {
     const canvas = codingWorkspaceCanvasRef.current;
     if (!isCodingWorkspaceActive || !canvas) return;
 
@@ -3116,6 +3240,20 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             codingWorkspaceConversation
           ))
       ) {
+        if (
+          activeCodingWorkspaceOrigin &&
+          !activeCodingWorkspaceOrigin.isTemporaryChat &&
+          (!activeCodingWorkspaceOrigin.conversationId ||
+            isDraftConversationId(activeCodingWorkspaceOrigin.conversationId)) &&
+          !codingWorkspaceConversation.isTemporaryChat &&
+          Boolean(codingWorkspaceConversation.conversationId) &&
+          !isDraftConversationId(codingWorkspaceConversation.conversationId!) &&
+          resolveCodingWorkspaceChallenge(currentMessages, activeWorkspacePanel.targetId)
+        ) {
+          // Promote draft-opened workspace when a brand-new conversation gets its saved ID.
+          setActiveCodingWorkspaceOrigin(codingWorkspaceConversation);
+          return;
+        }
         setActiveWorkspacePanel(null);
         setActiveCodingWorkspaceOrigin(null);
       }
@@ -5889,9 +6027,40 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 ? {
                     challenge: codingWorkspaceTarget.challenge,
                     grade: codingWorkspaceTarget.grade,
+                    liveLanguages: liveCodingLanguages,
+                    onRun: handleRunCodingCode,
                     onSubmit: handleSubmitCodingCode,
                     onReveal: handleRevealCodingSolution,
                     onGraded: handleCodingGraded,
+                    onOpenSidebar: !isSidebarOpen ? () => setIsSidebarOpen(true) : undefined,
+                    isCodeMaximized,
+                    onToggleCodeMaximized: () => setIsCodeMaximized((prev) => !prev),
+                    problemPct: codingLayoutPrefs.problemPct,
+                    onProblemSplitterPointerDown: (event) =>
+                      startCodingSplitterDrag("problem", event),
+                    onProblemSplitterKeyDown: (event) => {
+                      if (event.key === "ArrowLeft") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          problemPct: clampNumeric(
+                            codingLayoutPrefs.problemPct - 2,
+                            20,
+                            55,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
+                          ),
+                        });
+                      } else if (event.key === "ArrowRight") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          problemPct: clampNumeric(
+                            codingLayoutPrefs.problemPct + 2,
+                            20,
+                            55,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
+                          ),
+                        });
+                      }
+                    },
                   }
                 : null
             }
@@ -6171,8 +6340,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 } as React.CSSProperties)
               : undefined
           }
-          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${
-            !isSidebarOpen ? "md:ml-2" : ""
+          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] ${
+            isCodingWorkspaceActive
+              ? "md:m-0 md:h-full md:rounded-none md:border-0"
+              : `md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${!isSidebarOpen ? "md:ml-2" : ""}`
           } ${
             openAgentEntries.length > 0 ||
             (!isReviewPaneOpen &&
@@ -6185,521 +6356,527 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               : ""
           } ${diagramPreviewFullscreen ? "!z-[150] !overflow-visible" : "overflow-hidden"}`}
         >
-          {/* Top Header Bar: Responsive Navigation, Brand, Temporary Chat Indicator & Profile */}
-          <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-[var(--surface-base,#ffffff)] border-b-0">
-            {/* Left: Sidebar toggle (when sidebar closed) + Conversation Title with subtle dropdown chevron */}
-            <div className="flex items-center gap-2 min-w-0">
-              {!isSidebarOpen && (
-                <button
-                  type="button"
-                  onClick={() => setIsSidebarOpen(true)}
-                  title="Open sidebar"
-                  aria-label="Open sidebar"
-                  className="h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                >
-                  <PanelLeft size={16} strokeWidth={1.75} />
-                </button>
-              )}
-              {returnParentSession?.childId === activeConversationId && (
-                <button
-                  type="button"
-                  data-testid="chat-back-to-main-session"
-                  onClick={() => {
-                    const targetParentId = returnParentSession.parentId;
-                    setReturnParentSession(null);
-                    if (targetParentId && conversations.some((c) => c.id === targetParentId)) {
-                      setIsTemporaryChat(false);
-                      setActiveConversationId(targetParentId);
-                    } else {
-                      handleNewChat();
-                    }
-                  }}
-                  title="Back to main session"
-                  aria-label="Back to main session"
-                  className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[7px] border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-                >
-                  <ArrowLeft size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>Main session</span>
-                </button>
-              )}
-              {currentMessages.length > 0 && (isTemporaryChat || activeConversation?.title) && (
-                <div ref={titleMenuRef} className="relative flex items-center gap-2 min-w-0">
-                  {isRenamingTitle && activeConversation && !isTemporaryChat ? (
-                    <input
-                      type="text"
-                      autoFocus
-                      value={renameTitleDraft}
-                      onChange={(e) => setRenameTitleDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
+          {/* Top Header Bar: hidden inside the coding workspace so Problem / Code / Sara start cleanly at the top */}
+          {!isCodingWorkspaceActive && (
+            <header className="chat-main-header w-full min-h-[48px] flex items-center justify-between gap-3 px-4 sm:px-5 py-2 z-30 shrink-0 relative bg-[var(--surface-base,#ffffff)] border-b-0">
+              {/* Left: Sidebar toggle (when sidebar closed) + Conversation Title with subtle dropdown chevron */}
+              <div className="flex items-center gap-2 min-w-0">
+                {!isSidebarOpen && (
+                  <button
+                    type="button"
+                    onClick={() => setIsSidebarOpen(true)}
+                    title="Open sidebar"
+                    aria-label="Open sidebar"
+                    className="h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  >
+                    <PanelLeft size={16} strokeWidth={1.75} />
+                  </button>
+                )}
+                {returnParentSession?.childId === activeConversationId && (
+                  <button
+                    type="button"
+                    data-testid="chat-back-to-main-session"
+                    onClick={() => {
+                      const targetParentId = returnParentSession.parentId;
+                      setReturnParentSession(null);
+                      if (targetParentId && conversations.some((c) => c.id === targetParentId)) {
+                        setIsTemporaryChat(false);
+                        setActiveConversationId(targetParentId);
+                      } else {
+                        handleNewChat();
+                      }
+                    }}
+                    title="Back to main session"
+                    aria-label="Back to main session"
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[7px] border-0 bg-[var(--surface-inset,#f2f2f2)] px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  >
+                    <ArrowLeft size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>Main session</span>
+                  </button>
+                )}
+                {currentMessages.length > 0 && (isTemporaryChat || activeConversation?.title) && (
+                  <div ref={titleMenuRef} className="relative flex items-center gap-2 min-w-0">
+                    {isRenamingTitle && activeConversation && !isTemporaryChat ? (
+                      <input
+                        type="text"
+                        autoFocus
+                        value={renameTitleDraft}
+                        onChange={(e) => setRenameTitleDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            const trimmed = renameTitleDraft.trim();
+                            if (trimmed) {
+                              handleRenameConversation(activeConversation.id, trimmed);
+                              pushToast("Session renamed", "success");
+                            }
+                            setIsRenamingTitle(false);
+                          } else if (e.key === "Escape") {
+                            setIsRenamingTitle(false);
+                          }
+                        }}
+                        onBlur={() => {
                           const trimmed = renameTitleDraft.trim();
                           if (trimmed) {
                             handleRenameConversation(activeConversation.id, trimmed);
-                            pushToast("Session renamed", "success");
                           }
                           setIsRenamingTitle(false);
-                        } else if (e.key === "Escape") {
-                          setIsRenamingTitle(false);
-                        }
-                      }}
-                      onBlur={() => {
-                        const trimmed = renameTitleDraft.trim();
-                        if (trimmed) {
-                          handleRenameConversation(activeConversation.id, trimmed);
-                        }
-                        setIsRenamingTitle(false);
-                      }}
-                      className="h-7 min-w-[160px] max-w-[320px] rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-base,#ffffff)] px-2 text-[13px] font-medium text-[var(--text-strong,#161616)] outline-none"
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      data-testid="chat-session-title-menu-trigger"
-                      aria-haspopup="menu"
-                      aria-expanded={isTitleMenuOpen}
-                      onClick={() => {
-                        if (!isTemporaryChat && activeConversation) {
-                          setIsTitleMenuOpen((prev) => !prev);
-                        }
-                      }}
-                      className="flex items-center gap-1.5 min-w-0 rounded-[6px] border-0 bg-transparent px-1.5 py-1 text-left transition-colors hover:bg-[var(--surface-raised,#fafafa)] cursor-pointer"
-                    >
-                      <span
-                        className="truncate text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] max-w-[56vw] sm:max-w-[340px] md:max-w-[460px]"
-                        title={isTemporaryChat ? "Temporary chat" : activeConversation?.title || ""}
-                      >
-                        {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
-                      </span>
-                      {!isTemporaryChat &&
-                        (activeConversation && forkLineageById[activeConversation.id] ? (
-                          <ChevronRight
-                            size={13}
-                            className="text-[var(--text-muted,#808080)] shrink-0"
-                          />
-                        ) : (
-                          <ChevronDown
-                            size={13}
-                            className="text-[var(--text-muted,#808080)] shrink-0"
-                          />
-                        ))}
-                    </button>
-                  )}
-
-                  {!isTemporaryChat &&
-                    activeConversation &&
-                    forkLineageById[activeConversation.id] && (
+                        }}
+                        className="h-7 min-w-[160px] max-w-[320px] rounded-[6px] border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-base,#ffffff)] px-2 text-[13px] font-medium text-[var(--text-strong,#161616)] outline-none"
+                      />
+                    ) : (
                       <button
                         type="button"
-                        data-testid="chat-fork-lineage-chip"
+                        data-testid="chat-session-title-menu-trigger"
+                        aria-haspopup="menu"
+                        aria-expanded={isTitleMenuOpen}
                         onClick={() => {
-                          const parent = forkLineageById[activeConversation.id];
-                          if (parent) setActiveConversationId(parent.parentId);
+                          if (!isTemporaryChat && activeConversation) {
+                            setIsTitleMenuOpen((prev) => !prev);
+                          }
                         }}
-                        title={`Return to ${forkLineageById[activeConversation.id]?.parentTitle}`}
-                        className="hidden sm:inline-flex items-center gap-1 border-0 bg-transparent px-1 py-0.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
+                        className="flex items-center gap-1.5 min-w-0 rounded-[6px] border-0 bg-transparent px-1.5 py-1 text-left transition-colors hover:bg-[var(--surface-raised,#fafafa)] cursor-pointer"
                       >
-                        <GitFork size={11} strokeWidth={1.75} className="shrink-0" />
-                        <span className="truncate">
-                          Forked from {forkLineageById[activeConversation.id]?.parentTitle}
+                        <span
+                          className="truncate text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] max-w-[56vw] sm:max-w-[340px] md:max-w-[460px]"
+                          title={
+                            isTemporaryChat ? "Temporary chat" : activeConversation?.title || ""
+                          }
+                        >
+                          {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
                         </span>
+                        {!isTemporaryChat &&
+                          (activeConversation && forkLineageById[activeConversation.id] ? (
+                            <ChevronRight
+                              size={13}
+                              className="text-[var(--text-muted,#808080)] shrink-0"
+                            />
+                          ) : (
+                            <ChevronDown
+                              size={13}
+                              className="text-[var(--text-muted,#808080)] shrink-0"
+                            />
+                          ))}
                       </button>
                     )}
 
-                  {isTitleMenuOpen && activeConversation && !isTemporaryChat && (
-                    <div
-                      role="menu"
-                      aria-label="Session actions"
-                      className="absolute left-0 top-full mt-1.5 w-52 rounded-[4px] border-0 bg-[var(--surface-base,#ffffff)] p-0.5 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
-                    >
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setIsTitleMenuOpen(false);
-                          setRenameTitleDraft(activeConversation.title || "");
-                          setIsRenamingTitle(true);
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                    {!isTemporaryChat &&
+                      activeConversation &&
+                      forkLineageById[activeConversation.id] && (
+                        <button
+                          type="button"
+                          data-testid="chat-fork-lineage-chip"
+                          onClick={() => {
+                            const parent = forkLineageById[activeConversation.id];
+                            if (parent) setActiveConversationId(parent.parentId);
+                          }}
+                          title={`Return to ${forkLineageById[activeConversation.id]?.parentTitle}`}
+                          className="hidden sm:inline-flex items-center gap-1 border-0 bg-transparent px-1 py-0.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer max-w-[180px] truncate"
+                        >
+                          <GitFork size={11} strokeWidth={1.75} className="shrink-0" />
+                          <span className="truncate">
+                            Forked from {forkLineageById[activeConversation.id]?.parentTitle}
+                          </span>
+                        </button>
+                      )}
+
+                    {isTitleMenuOpen && activeConversation && !isTemporaryChat && (
+                      <div
+                        role="menu"
+                        aria-label="Session actions"
+                        className="absolute left-0 top-full mt-1.5 w-52 rounded-[4px] border-0 bg-[var(--surface-base,#ffffff)] p-0.5 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none"
                       >
-                        <Pencil
-                          size={13}
-                          strokeWidth={1.75}
-                          className="text-[var(--text-muted,#808080)]"
-                        />
-                        <span>Rename session</span>
-                      </button>
-                      {currentMessages.length > 0 && (
                         <button
                           type="button"
                           role="menuitem"
                           onClick={() => {
                             setIsTitleMenuOpen(false);
-                            const lastMsg = currentMessages[currentMessages.length - 1];
-                            if (lastMsg) void handleForkFromMessage(lastMsg.id);
+                            setRenameTitleDraft(activeConversation.title || "");
+                            setIsRenamingTitle(true);
                           }}
                           className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                         >
-                          <GitFork
+                          <Pencil
                             size={13}
                             strokeWidth={1.75}
                             className="text-[var(--text-muted,#808080)]"
                           />
-                          <span>Fork session</span>
+                          <span>Rename session</span>
                         </button>
-                      )}
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setIsTitleMenuOpen(false);
-                          handlePinConversation(activeConversation.id);
-                          pushToast(
-                            activeConversation.isPinned ? "Session unpinned" : "Session pinned",
-                            "info"
-                          );
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                      >
-                        <Pin
-                          size={13}
-                          strokeWidth={1.75}
-                          className="text-[var(--text-muted,#808080)]"
-                        />
-                        <span>{activeConversation.isPinned ? "Unpin session" : "Pin session"}</span>
-                      </button>
-                      {currentMessages.length > 0 && (
-                        <>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setIsTitleMenuOpen(false);
-                              handleShareActiveSession();
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
-                          >
-                            <Share2
-                              size={13}
-                              strokeWidth={1.75}
-                              className="text-[var(--text-muted,#808080)]"
-                            />
-                            <span>
-                              {sharedConversationIds[activeConversation.id]
-                                ? "Unshare session"
-                                : "Copy share link"}
-                            </span>
-                          </button>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setIsTitleMenuOpen(false);
-                              handleExportActiveChat("markdown");
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
-                          >
-                            <Download
-                              size={13}
-                              strokeWidth={1.75}
-                              className="text-[var(--text-muted,#808080)]"
-                            />
-                            <span>Export as Markdown</span>
-                          </button>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setIsTitleMenuOpen(false);
-                              handleExportActiveChat("json");
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
-                          >
-                            <Download
-                              size={13}
-                              strokeWidth={1.75}
-                              className="text-[var(--text-muted,#808080)]"
-                            />
-                            <span>Export as JSON</span>
-                          </button>
-                        </>
-                      )}
-                      <div
-                        className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
-                        role="separator"
-                      />
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setIsTitleMenuOpen(false);
-                          handleArchiveConversation(activeConversation.id);
-                          pushToast("Session archived", "info");
-                        }}
-                        className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
-                      >
-                        <Archive
-                          size={13}
-                          strokeWidth={1.75}
-                          className="text-[var(--text-muted,#808080)]"
-                        />
-                        <span>Archive session</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Center/Right: Share & Overflow */}
-            <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
-              {!isEmptyChat &&
-                (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
-                  <button
-                    type="button"
-                    data-testid="chat-review-trigger"
-                    aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
-                    aria-pressed={isReviewPaneOpen}
-                    title="Review patches and generated outputs"
-                    onClick={() => {
-                      setReviewFocusMessageId(null);
-                      setIsReviewPaneOpen((prev) => !prev);
-                    }}
-                    className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                      isReviewPaneOpen
-                        ? "bg-neutral-100 text-neutral-900"
-                        : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                    }`}
-                  >
-                    <PanelRight size={15} strokeWidth={1.75} />
-                    <span className="hidden sm:inline rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 tabular-nums">
-                      {conversationTurnDiffs.length +
-                        (pendingPatchCount > 0
-                          ? pendingPatchCount
-                          : activeConversationPatches.length)}
-                    </span>
-                  </button>
-                )}
-              {visibleWorkspacePanel?.kind !== "roadmap" && (
-                <>
-                  {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
-                    <button
-                      type="button"
-                      data-testid="chat-share-trigger"
-                      aria-label={
-                        sharedConversationIds[activeConversation.id]
-                          ? "Copy shared link or unshare"
-                          : "Share session"
-                      }
-                      title={
-                        sharedConversationIds[activeConversation.id]
-                          ? "Link copied (click to unshare)"
-                          : "Share session link"
-                      }
-                      onClick={handleShareActiveSession}
-                      className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                        sharedConversationIds[activeConversation.id]
-                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
-                          : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                      }`}
-                    >
-                      {sharedConversationIds[activeConversation.id] ? (
-                        <Check size={14} strokeWidth={1.75} />
-                      ) : (
-                        <Share2 size={14} strokeWidth={1.75} />
-                      )}
-                      <span className="hidden sm:inline">
-                        {sharedConversationIds[activeConversation.id] ? "Shared" : "Share"}
-                      </span>
-                    </button>
-                  )}
-                  <LiveBudgetPill
-                    userId={user?.uid}
-                    conversationId={activeConversationId}
-                    refreshTrigger={currentMessages.length}
-                    onOpenUsage={handleOpenUsageTab}
-                  />
-                  <div ref={headerExportMenuRef} className="relative">
-                    <button
-                      type="button"
-                      data-testid="chat-header-more-trigger"
-                      aria-haspopup="menu"
-                      aria-expanded={isHeaderExportMenuOpen}
-                      aria-label="More chat options"
-                      title="More options"
-                      onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
-                      className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                    >
-                      <MoreHorizontal size={16} strokeWidth={1.75} />
-                    </button>
-                    {isHeaderExportMenuOpen && (
-                      <div
-                        role="menu"
-                        aria-label="More chat options"
-                        className="absolute right-0 top-full mt-1.5 w-56 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
-                      >
                         {currentMessages.length > 0 && (
-                          <>
-                            <button
-                              type="button"
-                              role="menuitem"
-                              data-testid="chat-find-trigger"
-                              onClick={() => {
-                                setIsHeaderExportMenuOpen(false);
-                                if (isFindOpen) {
-                                  closeInThreadFind();
-                                } else {
-                                  openInThreadFind();
-                                }
-                              }}
-                              className="flex w-full items-center justify-between gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                            >
-                              <span className="flex items-center gap-2">
-                                <Search
-                                  size={14}
-                                  strokeWidth={1.75}
-                                  className="text-[var(--text-muted,#808080)] shrink-0"
-                                />
-                                <span>Find in chat</span>
-                              </span>
-                              <kbd className="font-mono text-[10px] text-[var(--text-muted,#808080)]">
-                                ⌘F
-                              </kbd>
-                            </button>
-                            <div
-                              className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
-                              role="separator"
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsTitleMenuOpen(false);
+                              const lastMsg = currentMessages[currentMessages.length - 1];
+                              if (lastMsg) void handleForkFromMessage(lastMsg.id);
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                          >
+                            <GitFork
+                              size={13}
+                              strokeWidth={1.75}
+                              className="text-[var(--text-muted,#808080)]"
                             />
-                            <button
-                              type="button"
-                              role="menuitem"
-                              onClick={() => {
-                                handleExportActiveChat("markdown");
-                                setIsHeaderExportMenuOpen(false);
-                              }}
-                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                            >
-                              <FileText
-                                size={14}
-                                strokeWidth={1.75}
-                                className="text-[var(--text-muted,#808080)] shrink-0"
-                              />
-                              <span>Export as Markdown (.md)</span>
-                            </button>
-                            <button
-                              type="button"
-                              role="menuitem"
-                              onClick={() => {
-                                handleExportActiveChat("json");
-                                setIsHeaderExportMenuOpen(false);
-                              }}
-                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                            >
-                              <Download
-                                size={14}
-                                strokeWidth={1.75}
-                                className="text-[var(--text-muted,#808080)] shrink-0"
-                              />
-                              <span>Export as JSON (.json)</span>
-                            </button>
-                            <button
-                              type="button"
-                              role="menuitem"
-                              onClick={() => {
-                                void handleCopyActiveTranscript();
-                              }}
-                              className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                            >
-                              {copiedTranscript ? (
-                                <Check
-                                  size={14}
-                                  strokeWidth={1.75}
-                                  className="text-[var(--text-strong,#161616)] shrink-0"
-                                />
-                              ) : (
-                                <Copy
-                                  size={14}
-                                  strokeWidth={1.75}
-                                  className="text-[var(--text-muted,#808080)] shrink-0"
-                                />
-                              )}
-                              <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
-                            </button>
-                            <div
-                              className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
-                              role="separator"
-                            />
-                          </>
+                            <span>Fork session</span>
+                          </button>
                         )}
                         <button
                           type="button"
                           role="menuitem"
                           onClick={() => {
-                            setIsHeaderExportMenuOpen(false);
-                            handleOpenUsageTab();
+                            setIsTitleMenuOpen(false);
+                            handlePinConversation(activeConversation.id);
+                            pushToast(
+                              activeConversation.isPinned ? "Session unpinned" : "Session pinned",
+                              "info"
+                            );
                           }}
-                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                         >
-                          <span>Usage &amp; spend</span>
+                          <Pin
+                            size={13}
+                            strokeWidth={1.75}
+                            className="text-[var(--text-muted,#808080)]"
+                          />
+                          <span>
+                            {activeConversation.isPinned ? "Unpin session" : "Pin session"}
+                          </span>
                         </button>
+                        {currentMessages.length > 0 && (
+                          <>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                setIsTitleMenuOpen(false);
+                                handleShareActiveSession();
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                            >
+                              <Share2
+                                size={13}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-muted,#808080)]"
+                              />
+                              <span>
+                                {sharedConversationIds[activeConversation.id]
+                                  ? "Unshare session"
+                                  : "Copy share link"}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                setIsTitleMenuOpen(false);
+                                handleExportActiveChat("markdown");
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                            >
+                              <Download
+                                size={13}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-muted,#808080)]"
+                              />
+                              <span>Export as Markdown</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
+                              onClick={() => {
+                                setIsTitleMenuOpen(false);
+                                handleExportActiveChat("json");
+                              }}
+                              className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer sm:hidden"
+                            >
+                              <Download
+                                size={13}
+                                strokeWidth={1.75}
+                                className="text-[var(--text-muted,#808080)]"
+                              />
+                              <span>Export as JSON</span>
+                            </button>
+                          </>
+                        )}
+                        <div
+                          className="my-0.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                          role="separator"
+                        />
                         <button
                           type="button"
                           role="menuitem"
                           onClick={() => {
-                            setIsHeaderExportMenuOpen(false);
-                            handleSelectView("plugins");
+                            setIsTitleMenuOpen(false);
+                            handleArchiveConversation(activeConversation.id);
+                            pushToast("Session archived", "info");
                           }}
-                          className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          className="flex w-full items-center gap-2 rounded-[3px] border-0 bg-transparent px-2.5 py-1.5 text-left hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] cursor-pointer"
                         >
-                          <span>Plugins &amp; workflows</span>
+                          <Archive
+                            size={13}
+                            strokeWidth={1.75}
+                            className="text-[var(--text-muted,#808080)]"
+                          />
+                          <span>Archive session</span>
                         </button>
                       </div>
                     )}
                   </div>
-                </>
-              )}
-              {isEmptyChat && seasonal.inSeason && (
-                <button
-                  type="button"
-                  onClick={() => seasonal.setEnabled(!seasonal.enabled)}
-                  title={seasonal.enabled ? "Turn off snow" : "Turn on snow"}
-                  aria-label="Snow effect"
-                  aria-pressed={seasonal.enabled}
-                  data-testid="seasonal-snow-toggle"
-                  className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
-                >
-                  <Snowflake
-                    size={15}
-                    className={seasonal.enabled ? "opacity-100" : "opacity-50"}
-                  />
-                </button>
-              )}
-              {/* Temporary Chat Toggle Button */}
-              {isEmptyChat && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsTemporaryChat((prev) => !prev);
-                  }}
-                  title={
-                    isTemporaryChat
-                      ? "Turn off temporary chat"
-                      : "Turn on temporary chat (history not saved)"
-                  }
-                  aria-label="Temporary chat"
-                  className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer ${
-                    isTemporaryChat
-                      ? "bg-neutral-100 text-neutral-900"
-                      : "bg-transparent text-neutral-500"
-                  }`}
-                >
-                  <GhostIcon
-                    size={15}
-                    className={isTemporaryChat ? "text-neutral-800" : "text-neutral-500"}
-                  />
-                </button>
-              )}
-            </div>
-          </header>
+                )}
+              </div>
+
+              {/* Center/Right: Share & Overflow */}
+              <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
+                {!isEmptyChat &&
+                  (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
+                    <button
+                      type="button"
+                      data-testid="chat-review-trigger"
+                      aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
+                      aria-pressed={isReviewPaneOpen}
+                      title="Review patches and generated outputs"
+                      onClick={() => {
+                        setReviewFocusMessageId(null);
+                        setIsReviewPaneOpen((prev) => !prev);
+                      }}
+                      className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                        isReviewPaneOpen
+                          ? "bg-neutral-100 text-neutral-900"
+                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                      }`}
+                    >
+                      <PanelRight size={15} strokeWidth={1.75} />
+                      <span className="hidden sm:inline rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 tabular-nums">
+                        {conversationTurnDiffs.length +
+                          (pendingPatchCount > 0
+                            ? pendingPatchCount
+                            : activeConversationPatches.length)}
+                      </span>
+                    </button>
+                  )}
+                {visibleWorkspacePanel?.kind !== "roadmap" && (
+                  <>
+                    {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
+                      <button
+                        type="button"
+                        data-testid="chat-share-trigger"
+                        aria-label={
+                          sharedConversationIds[activeConversation.id]
+                            ? "Copy shared link or unshare"
+                            : "Share session"
+                        }
+                        title={
+                          sharedConversationIds[activeConversation.id]
+                            ? "Link copied (click to unshare)"
+                            : "Share session link"
+                        }
+                        onClick={handleShareActiveSession}
+                        className={`hidden sm:inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 text-[12px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                          sharedConversationIds[activeConversation.id]
+                            ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                            : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                        }`}
+                      >
+                        {sharedConversationIds[activeConversation.id] ? (
+                          <Check size={14} strokeWidth={1.75} />
+                        ) : (
+                          <Share2 size={14} strokeWidth={1.75} />
+                        )}
+                        <span className="hidden sm:inline">
+                          {sharedConversationIds[activeConversation.id] ? "Shared" : "Share"}
+                        </span>
+                      </button>
+                    )}
+                    <LiveBudgetPill
+                      userId={user?.uid}
+                      conversationId={activeConversationId}
+                      refreshTrigger={currentMessages.length}
+                      onOpenUsage={handleOpenUsageTab}
+                    />
+                    <div ref={headerExportMenuRef} className="relative">
+                      <button
+                        type="button"
+                        data-testid="chat-header-more-trigger"
+                        aria-haspopup="menu"
+                        aria-expanded={isHeaderExportMenuOpen}
+                        aria-label="More chat options"
+                        title="More options"
+                        onClick={() => setIsHeaderExportMenuOpen((prev) => !prev)}
+                        className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+                      >
+                        <MoreHorizontal size={16} strokeWidth={1.75} />
+                      </button>
+                      {isHeaderExportMenuOpen && (
+                        <div
+                          role="menu"
+                          aria-label="More chat options"
+                          className="absolute right-0 top-full mt-1.5 w-56 rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 space-y-0.5 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] z-50 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none animate-in fade-in zoom-in-95 duration-100"
+                        >
+                          {currentMessages.length > 0 && (
+                            <>
+                              <button
+                                type="button"
+                                role="menuitem"
+                                data-testid="chat-find-trigger"
+                                onClick={() => {
+                                  setIsHeaderExportMenuOpen(false);
+                                  if (isFindOpen) {
+                                    closeInThreadFind();
+                                  } else {
+                                    openInThreadFind();
+                                  }
+                                }}
+                                className="flex w-full items-center justify-between gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                              >
+                                <span className="flex items-center gap-2">
+                                  <Search
+                                    size={14}
+                                    strokeWidth={1.75}
+                                    className="text-[var(--text-muted,#808080)] shrink-0"
+                                  />
+                                  <span>Find in chat</span>
+                                </span>
+                                <kbd className="font-mono text-[10px] text-[var(--text-muted,#808080)]">
+                                  ⌘F
+                                </kbd>
+                              </button>
+                              <div
+                                className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                                role="separator"
+                              />
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  handleExportActiveChat("markdown");
+                                  setIsHeaderExportMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                              >
+                                <FileText
+                                  size={14}
+                                  strokeWidth={1.75}
+                                  className="text-[var(--text-muted,#808080)] shrink-0"
+                                />
+                                <span>Export as Markdown (.md)</span>
+                              </button>
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  handleExportActiveChat("json");
+                                  setIsHeaderExportMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                              >
+                                <Download
+                                  size={14}
+                                  strokeWidth={1.75}
+                                  className="text-[var(--text-muted,#808080)] shrink-0"
+                                />
+                                <span>Export as JSON (.json)</span>
+                              </button>
+                              <button
+                                type="button"
+                                role="menuitem"
+                                onClick={() => {
+                                  void handleCopyActiveTranscript();
+                                }}
+                                className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                              >
+                                {copiedTranscript ? (
+                                  <Check
+                                    size={14}
+                                    strokeWidth={1.75}
+                                    className="text-[var(--text-strong,#161616)] shrink-0"
+                                  />
+                                ) : (
+                                  <Copy
+                                    size={14}
+                                    strokeWidth={1.75}
+                                    className="text-[var(--text-muted,#808080)] shrink-0"
+                                  />
+                                )}
+                                <span>{copiedTranscript ? "Copied" : "Copy Markdown"}</span>
+                              </button>
+                              <div
+                                className="my-1 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
+                                role="separator"
+                              />
+                            </>
+                          )}
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsHeaderExportMenuOpen(false);
+                              handleOpenUsageTab();
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          >
+                            <span>Usage &amp; spend</span>
+                          </button>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setIsHeaderExportMenuOpen(false);
+                              handleSelectView("plugins");
+                            }}
+                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                          >
+                            <span>Plugins &amp; workflows</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+                {isEmptyChat && seasonal.inSeason && (
+                  <button
+                    type="button"
+                    onClick={() => seasonal.setEnabled(!seasonal.enabled)}
+                    title={seasonal.enabled ? "Turn off snow" : "Turn on snow"}
+                    aria-label="Snow effect"
+                    aria-pressed={seasonal.enabled}
+                    data-testid="seasonal-snow-toggle"
+                    className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                  >
+                    <Snowflake
+                      size={15}
+                      className={seasonal.enabled ? "opacity-100" : "opacity-50"}
+                    />
+                  </button>
+                )}
+                {/* Temporary Chat Toggle Button */}
+                {isEmptyChat && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsTemporaryChat((prev) => !prev);
+                    }}
+                    title={
+                      isTemporaryChat
+                        ? "Turn off temporary chat"
+                        : "Turn on temporary chat (history not saved)"
+                    }
+                    aria-label="Temporary chat"
+                    className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer ${
+                      isTemporaryChat
+                        ? "bg-neutral-100 text-neutral-900"
+                        : "bg-transparent text-neutral-500"
+                    }`}
+                  >
+                    <GhostIcon
+                      size={15}
+                      className={isTemporaryChat ? "text-neutral-800" : "text-neutral-500"}
+                    />
+                  </button>
+                )}
+              </div>
+            </header>
+          )}
           {isCodingWorkspaceActive && (
             <div
               className="coding-workspace-pane-controls-shell"
@@ -6710,6 +6887,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   activePane={effectiveCodingWorkspacePane === "code" ? "code" : "problem"}
                   onSelectPane={setCodingWorkspacePane}
                   showSara={false}
+                  onOpenSidebar={!isSidebarOpen ? () => setIsSidebarOpen(true) : undefined}
                   onClose={handleCloseWorkspacePanel}
                 />
               </div>
@@ -6717,6 +6895,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 <CodingWorkspacePaneControls
                   activePane={effectiveCodingWorkspacePane}
                   onSelectPane={setCodingWorkspacePane}
+                  onOpenSidebar={!isSidebarOpen ? () => setIsSidebarOpen(true) : undefined}
                   onClose={handleCloseWorkspacePanel}
                 />
               </div>
@@ -6958,6 +7137,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
               <div
                 ref={previewSplitRef}
                 data-coding-workspace-active={isCodingWorkspaceActive ? "true" : "false"}
+                data-coding-code-maximized={
+                  isCodingWorkspaceActive && isCodeMaximized ? "true" : "false"
+                }
                 data-coding-workspace-pane={
                   isCodingWorkspaceActive ? effectiveCodingWorkspacePane : undefined
                 }
@@ -6976,6 +7158,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   {
                     "--diagram-preview-width": `${diagramPreviewWidth ?? getDefaultPreviewWidth()}px`,
                     "--agent-preview-width": `${effectiveAgentPreviewWidth}px`,
+                    ...(isCodingWorkspaceActive
+                      ? {
+                          "--coding-problem-pct": `${codingLayoutPrefs.problemPct}%`,
+                          "--coding-sara-pct": `${codingLayoutPrefs.saraPct}%`,
+                        }
+                      : {}),
                     ...(agentWorkspaceWidthCss
                       ? { "--agent-workspace-width": agentWorkspaceWidthCss }
                       : {}),
@@ -6983,6 +7171,43 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 }
               >
                 {isCodingWorkspaceActive && workspacePanelElement}
+                {isCodingWorkspaceActive && (
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label="Resize code and Sara panes"
+                    aria-valuemin={18}
+                    aria-valuemax={45}
+                    aria-valuenow={Math.round(codingLayoutPrefs.saraPct)}
+                    tabIndex={0}
+                    data-testid="coding-splitter-code-sara"
+                    onPointerDown={(event) => startCodingSplitterDrag("sara", event)}
+                    onKeyDown={(event) => {
+                      if (event.key === "ArrowLeft") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          saraPct: clampNumeric(
+                            codingLayoutPrefs.saraPct + 2,
+                            18,
+                            45,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.saraPct
+                          ),
+                        });
+                      } else if (event.key === "ArrowRight") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          saraPct: clampNumeric(
+                            codingLayoutPrefs.saraPct - 2,
+                            18,
+                            45,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.saraPct
+                          ),
+                        });
+                      }
+                    }}
+                    className="coding-workspace-splitter coding-workspace-splitter-sara"
+                  />
+                )}
                 <div
                   ref={chatPreviewMainRef}
                   id={isCodingWorkspaceActive ? "coding-workspace-sara" : undefined}
@@ -6991,6 +7216,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   tabIndex={isCodingWorkspaceActive ? -1 : undefined}
                   className={`chat-preview-main relative flex min-h-0 min-w-0 flex-1 flex-col ${isCodingWorkspaceActive ? "coding-workspace-focus-region" : ""} ${visibleWorkspacePanel ? "md:min-w-[360px]" : ""}`}
                 >
+                  {isCodingWorkspaceActive && (
+                    <header className="coding-workspace-sara-header">
+                      <span>Sara</span>
+                    </header>
+                  )}
                   {/* Scrollable Conversation Thread */}
                   {notesOpen && canUseNotes && activeConversation && (
                     <ConversationNotesPanel

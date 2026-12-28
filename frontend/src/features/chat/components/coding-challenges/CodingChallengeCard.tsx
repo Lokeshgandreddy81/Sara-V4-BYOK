@@ -1,20 +1,48 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
+  AlertTriangle,
+  BookOpen,
+  Braces,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
   Code2,
+  Copy,
   Eye,
+  FileText,
+  FlaskConical,
+  History,
   Lightbulb,
+  Loader2,
+  Maximize2,
+  Minimize2,
   Play,
+  Plus,
+  Redo2,
+  RotateCcw,
+  Search,
+  Send,
+  Settings,
   Terminal,
+  Undo2,
+  X,
   XCircle,
-  AlertTriangle,
 } from "lucide-react";
 import {
   isCodingAnswerReady,
   normalizeCodingLineEndings,
+  type CodingChallengeRunResponse,
+  type CodingCustomTestCase,
   type CodingGradeResult,
   type CodingTestResult,
   type SanitizedCodingChallenge,
@@ -23,7 +51,32 @@ import type {
   CodingChallengeDraft,
   CodingChallengeDraftPatch,
 } from "../../state/codingChallengeDrafts";
+import {
+  buildCustomAssertionTemplate,
+  generateLanguageStarterCode,
+  parseAssertionExample,
+  transpileSimpleAssertionToPython,
+} from "./codingEditorLanguages";
+import {
+  CODING_EDITOR_FONT_SIZES,
+  DEFAULT_CODING_EDITOR_SETTINGS,
+  DEFAULT_CODING_WORKSPACE_LAYOUT,
+  clampNumeric,
+  formatRuntimeMs,
+  getCodingWorkspaceVerdict,
+  loadCodingEditorSettings,
+  loadCodingWorkspaceLayout,
+  resolveEffectiveTabSize,
+  saveCodingEditorSettings,
+  saveCodingWorkspaceLayout,
+  type CodingEditorSettings,
+  type CodingEditorTabSizePref,
+  type CodingWorkspaceVerdict,
+} from "./codingEditorSettings";
+import type { CodingCodeEditorHandle } from "./CodingCodeEditor";
 import { ExerciseText } from "../TextWithCodeBlocks";
+
+const LazyCodingCodeEditor = React.lazy(() => import("./CodingCodeEditor"));
 
 export { isCodingAnswerReady, normalizeCodingLineEndings };
 
@@ -281,7 +334,7 @@ const CodingLanguageDropdown: React.FC<{
         aria-label={`Select language: ${activeLabel}`}
         disabled={disabled}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-7 min-w-[108px] cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--text-muted,#808080)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-muted,#808080)] disabled:cursor-not-allowed disabled:opacity-55"
+        className="coding-challenge-compact-btn coding-lang-trigger inline-flex h-7 min-w-[104px] cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:border-[var(--text-muted,#808080)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--text-muted,#808080)] disabled:cursor-not-allowed disabled:opacity-55"
       >
         <span className="truncate">{activeLabel}</span>
         <ChevronDown
@@ -313,7 +366,7 @@ const CodingLanguageDropdown: React.FC<{
                   onChange(option.id);
                   setOpen(false);
                 }}
-                className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[2px] border-0 px-2.5 py-1.5 text-left text-[11.5px] transition-colors ${
+                className={`coding-challenge-compact-btn flex w-full cursor-pointer items-center justify-between gap-2 rounded-[2px] border-0 px-2.5 py-1.5 text-left text-[11.5px] transition-colors ${
                   isSelected
                     ? "bg-[var(--surface-inset,#f2f2f2)] font-medium text-[var(--text-strong,#161616)]"
                     : "bg-transparent font-normal text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--theme-picker-row-hover,var(--surface-raised))] hover:text-[var(--text-strong,#161616)]"
@@ -337,16 +390,38 @@ const CodingLanguageDropdown: React.FC<{
   );
 };
 
+export interface CodingSubmissionHistoryEntry {
+  id: string;
+  attemptNumber: number;
+  timestamp: number;
+  language: string;
+  verdict: CodingWorkspaceVerdict;
+  runtimeMs?: number | undefined;
+  passedCount: number;
+  totalCount: number;
+  code: string;
+}
+
 export interface CodingChallengeCardProps {
   challenge: SanitizedCodingChallenge;
   grade?: CodingGradeResult | null | undefined;
+  runResult?: CodingChallengeRunResponse | null | undefined;
+  submissions?: readonly CodingSubmissionHistoryEntry[] | undefined;
+  liveLanguages?: readonly string[] | undefined;
+  isRunning?: boolean | undefined;
   isSubmitting?: boolean | undefined;
   initialOutputOpen?: boolean | undefined;
   initialSolutionOpen?: boolean | undefined;
   draft?: CodingChallengeDraft | undefined;
   onDraftChange?: ((patch: CodingChallengeDraftPatch) => void) | undefined;
+  onRestoreSubmission?: ((entry: CodingSubmissionHistoryEntry) => void) | undefined;
   workspacePresentation?: boolean | undefined;
   renderSections?: CodingChallengeCardSectionsRenderer | undefined;
+  isCodeMaximized?: boolean | undefined;
+  onToggleCodeMaximized?: (() => void) | undefined;
+  onRunCode?:
+    | ((code: string, language?: string, customCases?: readonly CodingCustomTestCase[]) => void)
+    | undefined;
   onSubmitCode?: ((code: string, language?: string) => void) | undefined;
   onRequestRevealSolution?: (() => void) | undefined;
 }
@@ -365,13 +440,21 @@ export type CodingChallengeCardSectionsRenderer = (
 export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   challenge,
   grade = null,
+  runResult = null,
+  submissions = [],
+  liveLanguages = ["javascript", "typescript"],
+  isRunning = false,
   isSubmitting = false,
   initialOutputOpen = false,
   initialSolutionOpen = false,
   draft,
   onDraftChange,
+  onRestoreSubmission,
   workspacePresentation = false,
   renderSections,
+  isCodeMaximized = false,
+  onToggleCodeMaximized,
+  onRunCode,
   onSubmitCode,
   onRequestRevealSolution,
 }) => {
@@ -391,6 +474,152 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
   };
   const [editorKeyboardMode, setEditorKeyboardMode] =
     useState<CodingEditorKeyboardMode>("indentation");
+  const [clientMounted, setClientMounted] = useState(false);
+  const codeEditorRef = useRef<CodingCodeEditorHandle | null>(null);
+  const lastAutoStarterRef = useRef<string>(challenge.starterCode ?? "");
+  const [problemTab, setProblemTab] = useState<"description" | "solution" | "submissions">(
+    "description"
+  );
+  const [bottomTab, setBottomTab] = useState<"testcase" | "result">(grade ? "result" : "testcase");
+  const [trayOpen, setTrayOpen] = useState(true);
+  const [trayHeightPx, setTrayHeightPx] = useState<number>(
+    DEFAULT_CODING_WORKSPACE_LAYOUT.trayHeightPx
+  );
+  const [editorSettings, setEditorSettings] = useState<CodingEditorSettings>(
+    DEFAULT_CODING_EDITOR_SETTINGS
+  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsRef = useRef<HTMLDivElement>(null);
+  const [cursorPos, setCursorPos] = useState<{ line: number; col: number }>({ line: 1, col: 1 });
+  const [historyState, setHistoryState] = useState<{ canUndo: boolean; canRedo: boolean }>({
+    canUndo: false,
+    canRedo: false,
+  });
+  const [activeCaseIndex, setActiveCaseIndex] = useState(0);
+  const [customCases, setCustomCases] = useState<CodingCustomTestCase[]>([]);
+  const [activeResultCaseIndex, setActiveResultCaseIndex] = useState(0);
+  const [lastResultSource, setLastResultSource] = useState<"run" | "submit">(
+    runResult ? "run" : "submit"
+  );
+  const [lastResultCode, setLastResultCode] = useState<string | null>(null);
+  const [copiedExampleId, setCopiedExampleId] = useState<string | null>(null);
+  const customCaseSeqRef = useRef(1);
+  const trayDragRef = useRef<{ startY: number; startHeight: number } | null>(null);
+  useEffect(() => {
+    setClientMounted(true);
+    setEditorSettings(loadCodingEditorSettings());
+    setTrayHeightPx(loadCodingWorkspaceLayout().trayHeightPx);
+  }, []);
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (settingsRef.current && !settingsRef.current.contains(event.target as Node)) {
+        setSettingsOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        setSettingsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, [settingsOpen]);
+  const updateEditorSettings = useCallback((patch: Partial<CodingEditorSettings>) => {
+    setEditorSettings((prev) => {
+      const next = { ...prev, ...patch };
+      saveCodingEditorSettings(next);
+      return next;
+    });
+  }, []);
+  const persistTrayHeight = useCallback((nextHeight: number) => {
+    const clamped = Math.round(
+      clampNumeric(nextHeight, 116, 420, DEFAULT_CODING_WORKSPACE_LAYOUT.trayHeightPx)
+    );
+    setTrayHeightPx(clamped);
+    saveCodingWorkspaceLayout({ ...loadCodingWorkspaceLayout(), trayHeightPx: clamped });
+  }, []);
+  const handleTrayPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      trayDragRef.current = { startY: event.clientY, startHeight: trayHeightPx };
+      const onMove = (moveEvent: PointerEvent) => {
+        const origin = trayDragRef.current;
+        if (!origin) return;
+        const next = Math.round(
+          clampNumeric(
+            origin.startHeight + (origin.startY - moveEvent.clientY),
+            116,
+            420,
+            DEFAULT_CODING_WORKSPACE_LAYOUT.trayHeightPx
+          )
+        );
+        setTrayHeightPx(next);
+      };
+      const onUp = (upEvent: PointerEvent) => {
+        const origin = trayDragRef.current;
+        trayDragRef.current = null;
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        if (origin) {
+          persistTrayHeight(origin.startHeight + (origin.startY - upEvent.clientY));
+        }
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    },
+    [persistTrayHeight, trayHeightPx]
+  );
+  const prevGradeRef = useRef<CodingGradeResult | null>(grade);
+  useEffect(() => {
+    if (grade && grade !== prevGradeRef.current) {
+      setLastResultSource("submit");
+      setLastResultCode(code);
+      setBottomTab("result");
+      setTrayOpen(true);
+      setActiveResultCaseIndex(0);
+    }
+    prevGradeRef.current = grade;
+  }, [code, grade]);
+  const prevRunRef = useRef<CodingChallengeRunResponse | null>(runResult);
+  useEffect(() => {
+    if (runResult && runResult !== prevRunRef.current) {
+      setLastResultSource("run");
+      setLastResultCode(code);
+      setBottomTab("result");
+      setTrayOpen(true);
+      setActiveResultCaseIndex(0);
+      if (runResult.testResult.stdout || runResult.testResult.stderr) {
+        setOutputOpen(true);
+      }
+    }
+    prevRunRef.current = runResult;
+  }, [code, runResult]);
+  useEffect(() => {
+    if (workspacePresentation && (isRunning || isSubmitting)) {
+      setBottomTab("result");
+      setTrayOpen(true);
+    }
+  }, [isRunning, isSubmitting, workspacePresentation]);
+  const handleToggleEditorKeyboardMode = useCallback(() => {
+    setEditorKeyboardMode((mode) => (mode === "indentation" ? "focus-navigation" : "indentation"));
+  }, []);
+  const handleEditorTextChange = useCallback(
+    (nextCode: string) => {
+      if (onDraftChange) {
+        onDraftChange({ code: nextCode });
+        return;
+      }
+      setLocalDraft((previous) => ({ ...previous, code: nextCode }));
+    },
+    [onDraftChange]
+  );
   const editorRef = useRef<HTMLTextAreaElement>(null);
   const pendingEditorSelection = useRef<{
     start: number;
@@ -428,13 +657,25 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
     ];
   }, [challenge.language, initialLanguage]);
   const selectedLanguageLabel = getCodingLanguageLabel(selectedLanguage);
+  const effectiveTabSize = resolveEffectiveTabSize(selectedLanguage, editorSettings.tabSize);
+  const tabLabel = `${effectiveTabSize} spaces`;
   const bypassesSandbox = shouldBypassSandboxForLanguage(challenge.language, selectedLanguage);
+  const selectedLangIsLive = liveLanguages.includes(selectedLanguage);
+  const canAutoSubmitPython =
+    workspacePresentation &&
+    selectedLanguage === "python" &&
+    selectedLangIsLive &&
+    Boolean(challenge.pythonAutoGradeable);
+  const usesReviewOnlySubmit = bypassesSandbox && !canAutoSubmitPython;
+  const canRunPreview =
+    workspacePresentation && Boolean(onRunCode) && (selectedLangIsLive || !bypassesSandbox);
+  const editorRunHint = canRunPreview ? "⌘/Ctrl+Enter runs" : "⌘/Ctrl+Enter submits";
   const editorKeyboardModeHint = workspacePresentation
     ? editorKeyboardMode === "indentation"
-      ? "Tab indents · Shift+Tab outdents · Enter keeps indent · Esc changes mode."
+      ? `Tab indents · Shift+Tab outdents · Ctrl+Space completes`
       : "Tab moves between controls · Esc returns to indentation."
     : editorKeyboardMode === "indentation"
-      ? "Indentation mode: Tab indents, Shift+Tab outdents, Enter keeps indent. Press Escape for focus navigation."
+      ? `Indentation mode: Tab indents, Shift+Tab outdents, Enter keeps indent (${tabLabel}). Ctrl+Space for autocomplete. Press Escape for focus navigation.`
       : "Focus navigation mode: Tab and Shift+Tab move between controls. Press Escape to return to indentation.";
 
   const ready = isCodingAnswerReady(code);
@@ -449,13 +690,93 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
     prevSolutionAllowedRef.current = solutionAllowed;
   }, [solutionAllowed]);
   const displayedSolution = resolveDisplayedSolution(challenge, grade);
+  const busy = isSubmitting || isRunning;
   const testResult = grade?.testResult ?? null;
   const resultBadge = testResult ? getCodingResultBadge(testResult) : null;
+  const activeWorkspaceResult =
+    lastResultSource === "run" && runResult
+      ? {
+          isPreview: true as const,
+          passed: runResult.passed,
+          passedCount: runResult.passedCount,
+          totalCount: runResult.totalCount,
+          testResult: runResult.testResult,
+          caseResults: runResult.caseResults,
+          diagnostics: runResult.diagnostics,
+          attemptNumber: null as number | null,
+        }
+      : grade && testResult
+        ? {
+            isPreview: false as const,
+            passed: grade.passed,
+            passedCount: grade.passedCount,
+            totalCount: grade.totalCount,
+            testResult,
+            caseResults: grade.caseResults,
+            diagnostics: grade.diagnostics,
+            attemptNumber: grade.attemptNumber,
+          }
+        : runResult
+          ? {
+              isPreview: true as const,
+              passed: runResult.passed,
+              passedCount: runResult.passedCount,
+              totalCount: runResult.totalCount,
+              testResult: runResult.testResult,
+              caseResults: runResult.caseResults,
+              diagnostics: runResult.diagnostics,
+              attemptNumber: null as number | null,
+            }
+          : null;
+  const workspaceVerdict = activeWorkspaceResult
+    ? getCodingWorkspaceVerdict(activeWorkspaceResult, activeWorkspaceResult.isPreview)
+    : null;
+  const isResultStale = Boolean(
+    activeWorkspaceResult && lastResultCode !== null && code !== lastResultCode
+  );
+  const totalRuntimeLabel = formatRuntimeMs(activeWorkspaceResult?.testResult.durationMs);
 
+  const publicTestCases = useMemo(
+    () => (challenge.testCases ?? []).filter((tc) => !tc.hidden),
+    [challenge.testCases]
+  );
+  const translatedPythonCases = useMemo<CodingCustomTestCase[]>(() => {
+    if (selectedLanguage !== "python" || !bypassesSandbox || !canRunPreview) return [];
+    const mapped: CodingCustomTestCase[] = [];
+    for (const tc of publicTestCases) {
+      const pyAssert = transpileSimpleAssertionToPython(tc.assertionCode, challenge.starterCode);
+      if (!pyAssert) continue;
+      mapped.push({ id: tc.id, name: tc.name, assertionCode: pyAssert });
+    }
+    return mapped;
+  }, [bypassesSandbox, canRunPreview, challenge.starterCode, publicTestCases, selectedLanguage]);
+  const handleRunPreview = () => {
+    if (!ready || busy || !canRunPreview) return;
+    const casesToRun =
+      translatedPythonCases.length > 0 ? [...translatedPythonCases, ...customCases] : customCases;
+    onRunCode?.(normalizeCodingLineEndings(code), selectedLanguage, casesToRun);
+  };
   const handleRunSubmit = () => {
-    if (!ready || isSubmitting) return;
+    if (!ready || busy) return;
     onSubmitCode?.(normalizeCodingLineEndings(code), selectedLanguage);
   };
+  const handleRunShortcutRef = useRef(() => {
+    if (canRunPreview) {
+      handleRunPreview();
+      return;
+    }
+    handleRunSubmit();
+  });
+  handleRunShortcutRef.current = () => {
+    if (canRunPreview) {
+      handleRunPreview();
+      return;
+    }
+    handleRunSubmit();
+  };
+  const handleEditorRunShortcut = useCallback(() => {
+    handleRunShortcutRef.current();
+  }, []);
 
   const handleEditorModeKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (
@@ -467,8 +788,10 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
     ) {
       return;
     }
+    // CodeMirror handles Escape itself so open autocomplete popups dismiss before toggling mode.
+    if (event.target instanceof HTMLElement && event.target.closest(".cm-editor")) return;
     event.preventDefault();
-    setEditorKeyboardMode((mode) => (mode === "indentation" ? "focus-navigation" : "indentation"));
+    handleToggleEditorKeyboardMode();
   };
 
   const handleEditorKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -499,11 +822,44 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
     updateDraft({ code: edit.value });
   };
 
+  const handleLanguageChange = (nextLanguage: string) => {
+    const untouched = code === (challenge.starterCode ?? "") || code === lastAutoStarterRef.current;
+    if (untouched) {
+      const nextStarter = generateLanguageStarterCode(
+        nextLanguage,
+        initialLanguage,
+        challenge.starterCode ?? "",
+        challenge.title
+      );
+      lastAutoStarterRef.current = nextStarter;
+      updateDraft({ language: nextLanguage, code: nextStarter });
+      return;
+    }
+    updateDraft({ language: nextLanguage });
+  };
+  const handleCopyText = (id: string, text: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(text);
+    }
+    setCopiedExampleId(id);
+    window.setTimeout(() => {
+      setCopiedExampleId((prev) => (prev === id ? null : prev));
+    }, 1400);
+  };
+  const isResetDisabled =
+    isSubmitting ||
+    code ===
+      (selectedLanguage === initialLanguage
+        ? (challenge.starterCode ?? "")
+        : lastAutoStarterRef.current);
+
   const problemHeader = (
-    <div className="flex min-w-0 items-center gap-2.5">
-      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f1f1f1)] text-[var(--text-weak,#52525b)]">
-        <Code2 size={14} strokeWidth={2} aria-hidden="true" />
-      </span>
+    <div className="flex min-w-0 items-center gap-2">
+      {!workspacePresentation && (
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f1f1f1)] text-[var(--text-weak,#52525b)]">
+          <Code2 size={14} strokeWidth={2} aria-hidden="true" />
+        </span>
+      )}
       <h3
         className={`truncate font-semibold tracking-tight text-[var(--text-strong,#161616)] ${
           workspacePresentation ? "text-[17px] leading-snug" : "text-[14px]"
@@ -511,68 +867,538 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
       >
         {challenge.title}
       </h3>
-    </div>
-  );
-  const codeHeader = (
-    <div className="flex items-center gap-1.5">
-      <CodingLanguageDropdown
-        value={selectedLanguage}
-        options={languageOptions}
-        onChange={(language) => updateDraft({ language })}
-        disabled={isSubmitting}
-      />
-      {challenge.hiddenTestCount > 0 && (
+      {workspacePresentation && grade?.passed && (
         <span
-          data-testid="coding-card-hidden-count"
-          title={`${challenge.hiddenTestCount} hidden test case${challenge.hiddenTestCount === 1 ? "" : "s"}`}
-          className="inline-flex h-7 items-center rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#52525b)]"
+          data-testid="coding-solved-badge"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--sara-emerald-bg,#d1fae5)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--sara-emerald-text,#065f46)]"
         >
-          +{challenge.hiddenTestCount} hidden
+          <CheckCircle2 size={11} aria-hidden="true" />
+          <span>Solved</span>
+        </span>
+      )}
+      {workspacePresentation && challenge.topic && (
+        <span className="hidden shrink-0 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted,#737373)] sm:inline-flex">
+          {challenge.topic}
         </span>
       )}
     </div>
   );
-  const problemContent = (
-    <>
-      {/* Problem statement */}
-      <div className="mt-4 whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]">
-        <ExerciseText text={challenge.prompt} />
-      </div>
-
-      {/* Progressive Hints */}
-      {totalHints > 0 && (
+  const codeHeader = (
+    <div className="coding-code-header-controls flex items-center gap-1.5">
+      {workspacePresentation && clientMounted && (
         <div
-          data-testid="coding-hints-section"
-          className="mt-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5"
+          className="mr-0.5 flex shrink-0 items-center gap-0.5"
+          role="group"
+          aria-label="Editor tools"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium tabular-nums text-[var(--text-weak,#52525b)]">
-              <Lightbulb size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>
-                Hints ({revealedHintCount}/{totalHints})
-              </span>
-            </span>
-            {revealedHintCount < totalHints && (
-              <button
-                type="button"
-                data-testid="coding-hint-next-button"
-                onClick={() => setRevealedHintCount((c) => Math.min(totalHints, c + 1))}
-                className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
+          <button
+            type="button"
+            data-testid="coding-undo-button"
+            aria-label="Undo"
+            title="Undo (Cmd/Ctrl+Z)"
+            disabled={isSubmitting || !historyState.canUndo}
+            onClick={() => codeEditorRef.current?.undo()}
+            className="coding-challenge-compact-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Undo2 size={13.5} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-testid="coding-redo-button"
+            aria-label="Redo"
+            title="Redo (Cmd/Ctrl+Shift+Z)"
+            disabled={isSubmitting || !historyState.canRedo}
+            onClick={() => codeEditorRef.current?.redo()}
+            className="coding-challenge-compact-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Redo2 size={13.5} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-testid="coding-search-button"
+            aria-label="Find in code"
+            title="Find (Cmd/Ctrl+F)"
+            onClick={() => codeEditorRef.current?.openSearch()}
+            className="coding-challenge-compact-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+          >
+            <Search size={13} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-testid="coding-format-button"
+            aria-label="Format code"
+            title="Format code (Shift+Alt+F)"
+            onClick={() => codeEditorRef.current?.format()}
+            className="coding-challenge-compact-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+          >
+            <Braces size={13} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <div className="flex shrink-0 items-center gap-1">
+        <CodingLanguageDropdown
+          value={selectedLanguage}
+          options={languageOptions}
+          onChange={handleLanguageChange}
+          disabled={isSubmitting}
+        />
+        {!workspacePresentation && challenge.hiddenTestCount > 0 && (
+          <span
+            data-testid="coding-card-hidden-count"
+            title={`${challenge.hiddenTestCount} hidden test case${challenge.hiddenTestCount === 1 ? "" : "s"}`}
+            className="hidden h-7 shrink-0 items-center whitespace-nowrap rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#52525b)] sm:inline-flex"
+          >
+            +{challenge.hiddenTestCount} hidden
+          </span>
+        )}
+        {workspacePresentation && clientMounted && (
+          <div ref={settingsRef} className="relative">
+            <button
+              type="button"
+              data-testid="coding-settings-button"
+              aria-label="Editor settings"
+              aria-haspopup="menu"
+              aria-expanded={settingsOpen}
+              title="Editor settings"
+              onClick={() => setSettingsOpen((prev) => !prev)}
+              className={`coding-challenge-compact-btn inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border-0 transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] ${
+                settingsOpen
+                  ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                  : "bg-transparent text-[var(--text-weak,#52525b)]"
+              }`}
+            >
+              <Settings size={13.5} aria-hidden="true" />
+            </button>
+            {settingsOpen && (
+              <div
+                role="menu"
+                data-testid="coding-settings-popover"
+                aria-label="Editor settings"
+                className="absolute right-0 top-[calc(100%+6px)] z-[140] w-56 space-y-2.5 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--theme-picker-bg,var(--surface-base,#ffffff))] p-3 text-[12px] text-[var(--text-strong,#161616)] shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
               >
-                {revealedHintCount === 0 ? "Show hint" : "Next hint"}
-              </button>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+                    Font size
+                  </span>
+                  <div className="flex items-center gap-0.5 rounded-md bg-[var(--surface-inset,#ededed)] p-0.5">
+                    {CODING_EDITOR_FONT_SIZES.map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        data-testid={`coding-setting-font-${size}`}
+                        aria-pressed={editorSettings.fontSize === size}
+                        onClick={() => updateEditorSettings({ fontSize: size })}
+                        className={`coding-challenge-compact-btn cursor-pointer rounded-[4px] border-0 px-1.5 py-0.5 text-[11px] font-medium tabular-nums transition-colors ${
+                          editorSettings.fontSize === size
+                            ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-xs"
+                            : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+                    Tab size
+                  </span>
+                  <div className="flex items-center gap-0.5 rounded-md bg-[var(--surface-inset,#ededed)] p-0.5">
+                    {(["auto", 2, 4] as const satisfies readonly CodingEditorTabSizePref[]).map(
+                      (pref) => (
+                        <button
+                          key={String(pref)}
+                          type="button"
+                          data-testid={`coding-setting-tab-${String(pref)}`}
+                          aria-pressed={editorSettings.tabSize === pref}
+                          onClick={() => updateEditorSettings({ tabSize: pref })}
+                          className={`coding-challenge-compact-btn cursor-pointer rounded-[4px] border-0 px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                            editorSettings.tabSize === pref
+                              ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-xs"
+                              : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+                          }`}
+                        >
+                          {pref === "auto" ? "Auto" : `${pref}`}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+                <label className="flex cursor-pointer items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+                    Word wrap
+                  </span>
+                  <input
+                    type="checkbox"
+                    data-testid="coding-setting-wrap"
+                    checked={editorSettings.wordWrap}
+                    onChange={(e) => updateEditorSettings({ wordWrap: e.target.checked })}
+                    className="h-3.5 w-3.5 accent-[var(--text-strong,#161616)]"
+                  />
+                </label>
+                <label className="flex cursor-pointer items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+                    Line numbers
+                  </span>
+                  <input
+                    type="checkbox"
+                    data-testid="coding-setting-line-numbers"
+                    checked={editorSettings.lineNumbers}
+                    onChange={(e) => updateEditorSettings({ lineNumbers: e.target.checked })}
+                    className="h-3.5 w-3.5 accent-[var(--text-strong,#161616)]"
+                  />
+                </label>
+              </div>
             )}
           </div>
-          {revealedHintCount > 0 && (
-            <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12.5px] text-[var(--text-weak,#52525b)]">
-              {hints.slice(0, revealedHintCount).map((hint, idx) => (
-                <li key={idx}>
-                  <ExerciseText text={hint} />
-                </li>
-              ))}
-            </ol>
+        )}
+        <button
+          type="button"
+          data-testid="coding-reset-button"
+          aria-label="Reset to starter code"
+          title="Reset to starter code"
+          disabled={isResetDisabled}
+          onClick={() => {
+            const resetTarget = generateLanguageStarterCode(
+              selectedLanguage,
+              initialLanguage,
+              challenge.starterCode ?? "",
+              challenge.title
+            );
+            lastAutoStarterRef.current = resetTarget;
+            updateDraft({ code: resetTarget });
+          }}
+          className={`coding-challenge-compact-btn inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] disabled:cursor-not-allowed disabled:opacity-40`}
+        >
+          <RotateCcw size={13} aria-hidden="true" />
+        </button>
+        {workspacePresentation && onToggleCodeMaximized && (
+          <button
+            type="button"
+            data-testid="coding-maximize-button"
+            aria-label={isCodeMaximized ? "Restore split layout" : "Maximize code editor"}
+            aria-pressed={isCodeMaximized}
+            title={isCodeMaximized ? "Restore layout" : "Maximize editor"}
+            onClick={onToggleCodeMaximized}
+            className="coding-workspace-maximize-btn coding-challenge-compact-btn h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+          >
+            {isCodeMaximized ? (
+              <Minimize2 size={13.5} aria-hidden="true" />
+            ) : (
+              <Maximize2 size={13.5} aria-hidden="true" />
+            )}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+  const renderSolutionView = () => (
+    <div data-testid="coding-solution-panel" className={workspacePresentation ? "mt-3" : ""}>
+      {solutionAllowed && displayedSolution ? (
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-[12px] font-medium text-[var(--text-weak,#52525b)]">
+              Model solution
+            </span>
+            <button
+              type="button"
+              onClick={() => handleCopyText("solution", displayedSolution)}
+              className="coding-challenge-compact-btn inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] border-0 bg-transparent px-1.5 text-[11px] text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+            >
+              {copiedExampleId === "solution" ? (
+                <Check size={11} aria-hidden="true" />
+              ) : (
+                <Copy size={11} aria-hidden="true" />
+              )}
+              <span>{copiedExampleId === "solution" ? "Copied" : "Copy"}</span>
+            </button>
+          </div>
+          <pre
+            data-testid="coding-solution-body"
+            className="m-0 overflow-auto rounded-xl border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-3.5 font-mono text-[12px] leading-relaxed text-[var(--text-strong,#161616)]"
+          >
+            {displayedSolution}
+          </pre>
+        </div>
+      ) : (
+        <div className="coding-workspace-example-card flex flex-col items-start gap-3 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-4">
+          <p className="m-0 text-[12.5px] leading-relaxed text-[var(--text-weak,#52525b)]">
+            Locked until you pass every test case, or reveal it explicitly below.
+          </p>
+          {onRequestRevealSolution &&
+            (confirmingReveal ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="coding-reveal-confirm"
+                  onClick={() => {
+                    setConfirmingReveal(false);
+                    onRequestRevealSolution();
+                  }}
+                  className="coding-challenge-compact-btn cursor-pointer rounded-full bg-[var(--text-strong,#161616)] px-3 py-1 text-[11.5px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
+                >
+                  Confirm reveal
+                </button>
+                <button
+                  type="button"
+                  data-testid="coding-reveal-cancel"
+                  onClick={() => setConfirmingReveal(false)}
+                  className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1 text-[11.5px] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#ededed)]"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                data-testid="coding-reveal-request"
+                onClick={() => setConfirmingReveal(true)}
+                className="coding-challenge-compact-btn coding-subtle-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
+              >
+                <Eye size={12.5} aria-hidden="true" />
+                <span>Reveal model solution</span>
+              </button>
+            ))}
+        </div>
+      )}
+    </div>
+  );
+
+  const problemContent = (
+    <>
+      {workspacePresentation && (
+        <div
+          className="coding-problem-tabs mt-2 flex shrink-0 items-center gap-1 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-2"
+          role="tablist"
+          aria-label="Problem pane tabs"
+        >
+          <button
+            type="button"
+            role="tab"
+            data-testid="coding-problem-tab-description"
+            aria-selected={problemTab === "description"}
+            onClick={() => setProblemTab("description")}
+            className={`coding-challenge-compact-btn inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border-0 px-2.5 text-[12px] font-medium transition-colors ${
+              problemTab === "description"
+                ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+            }`}
+          >
+            <FileText size={12.5} aria-hidden="true" />
+            <span>Description</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-testid="coding-problem-tab-solution"
+            aria-selected={problemTab === "solution"}
+            onClick={() => setProblemTab("solution")}
+            className={`coding-challenge-compact-btn inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border-0 px-2.5 text-[12px] font-medium transition-colors ${
+              problemTab === "solution"
+                ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+            }`}
+          >
+            <BookOpen size={12.5} aria-hidden="true" />
+            <span>Solution</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-testid="coding-problem-tab-submissions"
+            aria-selected={problemTab === "submissions"}
+            onClick={() => setProblemTab("submissions")}
+            className={`coding-challenge-compact-btn inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border-0 px-2.5 text-[12px] font-medium transition-colors ${
+              problemTab === "submissions"
+                ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+            }`}
+          >
+            <History size={12.5} aria-hidden="true" />
+            <span>Submissions</span>
+            {submissions.length > 0 && (
+              <span className="rounded-full bg-[var(--surface-base,#ffffff)] px-1.5 text-[10px] tabular-nums text-[var(--text-weak,#52525b)]">
+                {submissions.length}
+              </span>
+            )}
+          </button>
+        </div>
+      )}
+
+      {workspacePresentation && problemTab === "solution" ? (
+        renderSolutionView()
+      ) : workspacePresentation && problemTab === "submissions" ? (
+        <div data-testid="coding-submissions-panel" className="mt-3 space-y-2">
+          {submissions.length === 0 ? (
+            <div className="coding-workspace-example-card rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-4 text-[12.5px] text-[var(--text-weak,#52525b)]">
+              No submissions in this session yet.
+            </div>
+          ) : (
+            submissions.map((entry) => (
+              <div
+                key={entry.id}
+                data-testid={`coding-submission-row-${entry.attemptNumber}`}
+                className="coding-workspace-example-card flex items-center justify-between gap-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5 text-[12px]"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`font-semibold ${
+                        entry.verdict.tone === "pass"
+                          ? "text-[var(--sara-emerald-text,#047857)]"
+                          : entry.verdict.tone === "fail"
+                            ? "text-[var(--sara-rose-text,#be123c)]"
+                            : "text-[var(--sara-amber-text,#b45309)]"
+                      }`}
+                    >
+                      {entry.verdict.label}
+                    </span>
+                    <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#52525b)]">
+                      {getCodingLanguageLabel(entry.language)}
+                    </span>
+                  </div>
+                  <p className="m-0 mt-0.5 text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
+                    Attempt {entry.attemptNumber} · {entry.passedCount}/{entry.totalCount} cases
+                    {entry.runtimeMs !== undefined ? ` · ${formatRuntimeMs(entry.runtimeMs)}` : ""}
+                  </p>
+                </div>
+                {onRestoreSubmission && (
+                  <button
+                    type="button"
+                    data-testid={`coding-restore-submission-${entry.attemptNumber}`}
+                    onClick={() => onRestoreSubmission(entry)}
+                    className="coding-challenge-compact-btn coding-subtle-btn shrink-0 cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                  >
+                    Restore
+                  </button>
+                )}
+              </div>
+            ))
           )}
         </div>
+      ) : (
+        <>
+          {/* Problem statement */}
+          <div
+            className={`${workspacePresentation ? "mt-3.5" : "mt-3"} whitespace-pre-wrap text-[14px] leading-relaxed text-[var(--text-strong,#161616)]`}
+          >
+            <ExerciseText text={challenge.prompt} />
+          </div>
+
+          {/* Structured public examples (LeetCode language-agnostic Input/Output style) */}
+          {workspacePresentation && publicTestCases.length > 0 && (
+            <div className="mt-5 space-y-3" data-testid="coding-problem-examples">
+              {publicTestCases.map((tc, index) => {
+                const parsed = parseAssertionExample(tc.assertionCode, challenge.starterCode);
+                const inputSummary = parsed
+                  ? parsed.args
+                      .map((arg) => (arg.name ? `${arg.name} = ${arg.value}` : arg.value))
+                      .join(", ")
+                  : null;
+                const copyValue = parsed
+                  ? `Input: ${inputSummary}\nOutput: ${parsed.expected}`
+                  : (tc.assertionCode ?? "");
+                return (
+                  <div
+                    key={tc.id}
+                    className="coding-workspace-example-card rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-3.5"
+                  >
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-semibold text-[var(--text-strong,#161616)]">
+                        <span>Example {index + 1}</span>
+                        {tc.name ? (
+                          <span className="truncate font-normal text-[var(--text-muted,#737373)]">
+                            · {tc.name}
+                          </span>
+                        ) : null}
+                        {!parsed && bypassesSandbox && (
+                          <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted,#737373)]">
+                            {getCodingLanguageLabel(challenge.language) === "JavaScript"
+                              ? "JS"
+                              : getCodingLanguageLabel(challenge.language)}
+                          </span>
+                        )}
+                      </span>
+                      {copyValue && (
+                        <button
+                          type="button"
+                          aria-label={`Copy example ${index + 1}`}
+                          onClick={() => handleCopyText(tc.id, copyValue)}
+                          className="coding-challenge-compact-btn inline-flex h-6 cursor-pointer items-center gap-1 rounded-[6px] border-0 bg-transparent px-1.5 text-[11px] text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                        >
+                          {copiedExampleId === tc.id ? (
+                            <Check size={11} aria-hidden="true" />
+                          ) : (
+                            <Copy size={11} aria-hidden="true" />
+                          )}
+                          <span>{copiedExampleId === tc.id ? "Copied" : "Copy"}</span>
+                        </button>
+                      )}
+                    </div>
+                    {parsed ? (
+                      <div className="coding-code-io space-y-1 text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
+                        <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                          <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                            Input:{" "}
+                          </span>
+                          <span>{inputSummary}</span>
+                        </div>
+                        <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                          <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                            Output:{" "}
+                          </span>
+                          <span>{parsed.expected}</span>
+                        </div>
+                      </div>
+                    ) : (
+                      tc.assertionCode && (
+                        <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
+                          {tc.assertionCode}
+                        </pre>
+                      )
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Progressive Hints */}
+          {totalHints > 0 && (
+            <div
+              data-testid="coding-hints-section"
+              className="coding-workspace-example-card mt-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium tabular-nums text-[var(--text-weak,#52525b)]">
+                  <Lightbulb size={14} strokeWidth={1.9} aria-hidden="true" />
+                  <span>
+                    Hints ({revealedHintCount}/{totalHints})
+                  </span>
+                </span>
+                {revealedHintCount < totalHints && (
+                  <button
+                    type="button"
+                    data-testid="coding-hint-next-button"
+                    onClick={() => setRevealedHintCount((c) => Math.min(totalHints, c + 1))}
+                    className="coding-challenge-compact-btn coding-subtle-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
+                  >
+                    {revealedHintCount === 0 ? "Show hint" : "Next hint"}
+                  </button>
+                )}
+              </div>
+              {revealedHintCount > 0 && (
+                <ol className="mt-2 list-decimal space-y-1 pl-4 text-[12.5px] text-[var(--text-weak,#52525b)]">
+                  {hints.slice(0, revealedHintCount).map((hint, idx) => (
+                    <li key={idx}>
+                      <ExerciseText text={hint} />
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+        </>
       )}
     </>
   );
@@ -592,228 +1418,927 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             ? `Code editor (${selectedLanguageLabel})`
             : `Your solution (${selectedLanguageLabel})`}
         </label>
-        <textarea
-          ref={editorRef}
-          id={`coding-editor-${challenge.id}`}
-          data-testid="coding-editor-textarea"
-          aria-describedby={`coding-editor-hint-${challenge.id}`}
-          value={code}
-          onChange={(e) => updateDraft({ code: e.target.value })}
-          onKeyDown={handleEditorKeyDown}
-          spellCheck={false}
-          rows={8}
-          placeholder={
-            workspacePresentation ? "" : `Write your ${selectedLanguageLabel} solution here...`
-          }
-          className={`w-full resize-none rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--theme-code-bg,var(--surface-raised,#fafafa))] p-4 font-mono text-[13px] leading-[1.6] text-[var(--text-strong,#161616)] focus:border-[var(--theme-focus-ring,#3b5cf6)] focus:outline-none ${
-            workspacePresentation ? "coding-workspace-editor-textarea" : ""
-          }`}
-        />
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <p
-            id={`coding-editor-hint-${challenge.id}`}
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            className="text-[11.5px] text-[var(--text-weak,#52525b)]"
-          >
-            {editorKeyboardModeHint}
-          </p>
-          <button
-            type="button"
-            data-testid="coding-editor-mode-toggle"
-            aria-controls={`coding-editor-${challenge.id}`}
-            aria-label={
-              editorKeyboardMode === "indentation"
-                ? "Switch to focus navigation mode"
-                : "Switch to indentation mode"
-            }
-            onClick={() =>
-              setEditorKeyboardMode((mode) =>
-                mode === "indentation" ? "focus-navigation" : "indentation"
-              )
-            }
-            className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
-          >
-            {editorKeyboardMode === "indentation" ? "Use focus navigation" : "Use indentation"}
-          </button>
-        </div>
-        <div
-          className={`mt-2.5 flex items-center gap-2 ${workspacePresentation ? "justify-end" : "justify-between"}`}
-        >
-          {(!workspacePresentation || bypassesSandbox || grade) && (
-            <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
-              {bypassesSandbox
-                ? "Review only · JS runs in sandbox"
-                : grade
-                  ? `Attempt ${grade.attemptNumber}`
-                  : "Sandboxed execution · 30s timeout"}
-            </span>
-          )}
-          <button
-            type="button"
-            data-testid="coding-submit-button"
-            disabled={!ready || isSubmitting}
-            onClick={handleRunSubmit}
-            className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <Play size={12} strokeWidth={2.2} aria-hidden="true" />
-            <span>
-              {isSubmitting
-                ? "Running tests…"
-                : bypassesSandbox
-                  ? "Submit for review"
-                  : "Run & Submit"}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* Test Result Panel */}
-      {grade && testResult && resultBadge && (
-        <div
-          data-testid="coding-result-panel"
-          data-status={testResult.status}
-          className="mt-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] p-3"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              {resultBadge.tone === "pass" ? (
-                <CheckCircle2
-                  size={15}
-                  className="text-[var(--sara-emerald-text,#047857)]"
-                  aria-hidden="true"
-                />
-              ) : resultBadge.tone === "fail" ? (
-                <XCircle
-                  size={15}
-                  className="text-[var(--sara-rose-text,#be123c)]"
-                  aria-hidden="true"
-                />
-              ) : (
-                <AlertTriangle
-                  size={15}
-                  className="text-[var(--sara-amber-text,#b45309)]"
-                  aria-hidden="true"
-                />
-              )}
-              <span
-                data-testid="coding-result-badge"
-                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                  resultBadge.tone === "pass"
-                    ? "bg-[var(--sara-emerald-bg,#d1fae5)] text-[var(--sara-emerald-text,#065f46)]"
-                    : resultBadge.tone === "fail"
-                      ? "bg-[var(--sara-rose-bg,#ffe4e6)] text-[var(--sara-rose-text,#9f1239)]"
-                      : "bg-[var(--sara-amber-bg,#fef3c7)] text-[var(--sara-amber-text,#92400e)]"
-                }`}
+        {(() => {
+          const textareaFallback = (
+            <textarea
+              ref={editorRef}
+              id={`coding-editor-${challenge.id}`}
+              data-testid="coding-editor-textarea"
+              aria-describedby={`coding-editor-hint-${challenge.id}`}
+              value={code}
+              onChange={(e) => updateDraft({ code: e.target.value })}
+              onKeyDown={handleEditorKeyDown}
+              spellCheck={false}
+              rows={8}
+              placeholder={
+                workspacePresentation ? "" : `Write your ${selectedLanguageLabel} solution here...`
+              }
+              className={`w-full resize-none rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--theme-code-bg,var(--surface-raised,#fafafa))] p-4 font-mono text-[13px] leading-[1.6] text-[var(--text-strong,#161616)] focus:border-[var(--theme-focus-ring,#3b5cf6)] focus:outline-none ${
+                workspacePresentation ? "coding-workspace-editor-textarea" : ""
+              }`}
+            />
+          );
+          if (!clientMounted) return textareaFallback;
+          return (
+            <Suspense fallback={textareaFallback}>
+              <div
+                className={
+                  workspacePresentation
+                    ? "coding-cm-frame flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#f7f7f8)]"
+                    : "contents"
+                }
               >
-                {resultBadge.label}
-              </span>
-            </div>
-            <span
-              data-testid="coding-result-counts"
-              className="text-[12px] font-medium tabular-nums text-[var(--text-weak,#525252)]"
-            >
-              {grade.passedCount}/{grade.totalCount} passed
-            </span>
-          </div>
-
-          {/* Per-case results */}
-          {grade.caseResults.length > 0 && (
-            <ul className="mt-2.5 space-y-1.5">
-              {grade.caseResults.map((c) => (
-                <li
-                  key={c.id}
-                  data-testid={`coding-case-${c.id}`}
-                  className="flex flex-col gap-0.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 text-[12px]"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      {c.passed ? (
-                        <CheckCircle2
-                          size={13}
-                          className="text-[var(--sara-emerald-text,#047857)]"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <XCircle
-                          size={13}
-                          className="text-[var(--sara-rose-text,#be123c)]"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span>{c.name}</span>
+                <LazyCodingCodeEditor
+                  ref={codeEditorRef}
+                  editorId={`coding-editor-${challenge.id}`}
+                  ariaLabel={
+                    workspacePresentation
+                      ? `Code editor (${selectedLanguageLabel})`
+                      : `Your solution (${selectedLanguageLabel})`
+                  }
+                  describedById={`coding-editor-hint-${challenge.id}`}
+                  language={selectedLanguage}
+                  value={code}
+                  onChange={handleEditorTextChange}
+                  keyboardMode={editorKeyboardMode}
+                  onToggleKeyboardMode={handleToggleEditorKeyboardMode}
+                  diagnostics={
+                    workspacePresentation ? activeWorkspaceResult?.diagnostics : grade?.diagnostics
+                  }
+                  disabled={isSubmitting}
+                  workspacePresentation={workspacePresentation}
+                  settings={editorSettings}
+                  onCursorChange={workspacePresentation ? setCursorPos : undefined}
+                  onHistoryChange={workspacePresentation ? setHistoryState : undefined}
+                  onRunShortcut={workspacePresentation ? handleEditorRunShortcut : undefined}
+                />
+                {workspacePresentation && (
+                  <div
+                    data-testid="coding-editor-statusbar"
+                    className="coding-editor-statusbar flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] px-3 py-1 font-mono text-[10.5px] tabular-nums text-[var(--text-muted,#737373)]"
+                  >
+                    <span className="truncate">
+                      Ln {cursorPos.line}, Col {cursorPos.col}
                     </span>
-                    {c.hidden && (
-                      <span className="rounded-full bg-[var(--surface-inset,#f1f1f1)] px-2 py-0.5 text-[10px] text-[var(--text-weak,#52525b)]">
-                        Hidden
-                      </span>
-                    )}
+                    <span className="flex shrink-0 items-center gap-2.5">
+                      {editorSettings.wordWrap && <span>Wrap</span>}
+                      <span>Spaces: {effectiveTabSize}</span>
+                    </span>
                   </div>
-                  {c.error && (
-                    <p className="pl-5 font-mono text-[11px] text-[var(--sara-rose-text,#be123c)]">
-                      {c.error}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {/* Diagnostics */}
-          {grade.diagnostics.length > 0 && (
-            <div data-testid="coding-diagnostics-list" className="mt-2.5 space-y-1">
-              {grade.diagnostics.map((d, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg border border-[var(--sara-amber-stroke,#fde68a)] bg-[var(--sara-amber-bg,#fffbeb)] px-2.5 py-1.5 text-[11.5px] text-[var(--sara-amber-text,#78350f)]"
-                >
-                  <span className="font-semibold uppercase">{d.severity}</span>
-                  {` (line ${d.line}, col ${d.column})`}: {d.message}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Tucked Test Output Disclosure (matches LearnHarness result-view.ts) */}
-          {(testResult.stdout || testResult.stderr || testResult.message) && (
-            <div className="mt-2.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2">
+                )}
+              </div>
+            </Suspense>
+          );
+        })()}
+        {workspacePresentation ? (
+          <div className="mt-2.5 flex flex-col gap-2.5">
+            <p
+              id={`coding-editor-hint-${challenge.id}`}
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className={`m-0 text-[11px] leading-snug text-[var(--text-weak,#52525b)] ${
+                editorKeyboardMode === "indentation" ? "sr-only sm:not-sr-only" : ""
+              }`}
+            >
+              {editorKeyboardModeHint}
+              {editorKeyboardMode === "indentation" && (
+                <span className="hidden whitespace-nowrap sm:inline"> · {editorRunHint}</span>
+              )}
+            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                data-testid="coding-output-toggle"
-                aria-expanded={outputOpen}
-                onClick={() => setOutputOpen((prev) => !prev)}
-                className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
+                data-testid="coding-editor-mode-toggle"
+                aria-controls={`coding-editor-${challenge.id}`}
+                aria-label={
+                  editorKeyboardMode === "indentation"
+                    ? "Switch to focus navigation mode"
+                    : "Switch to indentation mode"
+                }
+                onClick={() =>
+                  setEditorKeyboardMode((mode) =>
+                    mode === "indentation" ? "focus-navigation" : "indentation"
+                  )
+                }
+                className="coding-challenge-compact-btn inline-flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border-0 bg-transparent px-2 text-[11.5px] font-medium text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)] sm:h-8"
               >
-                {outputOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-                <Terminal size={12} aria-hidden="true" />
-                <span>Test output</span>
+                {editorKeyboardMode === "indentation" ? (
+                  <>
+                    <span className="sm:hidden">Tab mode</span>
+                    <span className="hidden sm:inline">Use focus navigation</span>
+                  </>
+                ) : (
+                  "Use indentation"
+                )}
               </button>
-              {outputOpen && (
-                <div data-testid="coding-output-body" className="mt-2 space-y-2">
-                  {testResult.message && (
-                    <p className="text-[11.5px] text-[var(--sara-amber-text,#92400e)]">
-                      {testResult.message}
-                    </p>
+              <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
+                {bypassesSandbox ? (
+                  <span
+                    className={`hidden items-center gap-1.5 truncate text-[11px] sm:inline-flex ${
+                      canRunPreview
+                        ? "text-[var(--text-weak,#52525b)]"
+                        : "text-[var(--text-muted,#737373)]"
+                    }`}
+                  >
+                    {canRunPreview && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+                      />
+                    )}
+                    <span>
+                      {canRunPreview
+                        ? `Live ${selectedLanguageLabel} sandbox`
+                        : "Review only · JS runs in sandbox"}
+                    </span>
+                  </span>
+                ) : canRunPreview ? (
+                  <span className="hidden items-center gap-1.5 truncate text-[11px] text-[var(--text-weak,#52525b)] sm:inline-flex">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+                    />
+                    <span>
+                      {grade
+                        ? `Attempt ${grade.attemptNumber}`
+                        : `Live ${selectedLanguageLabel} sandbox`}
+                    </span>
+                  </span>
+                ) : grade ? (
+                  <span className="truncate text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
+                    Attempt {grade.attemptNumber}
+                  </span>
+                ) : null}
+                {canRunPreview && (
+                  <button
+                    type="button"
+                    data-testid="coding-run-button"
+                    disabled={!ready || busy}
+                    onClick={handleRunPreview}
+                    className="coding-challenge-compact-btn coding-subtle-btn inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[rgba(0,0,0,0.18)] bg-[var(--surface-base,#ffffff)] px-3.5 text-[12px] font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,#ededed)] disabled:cursor-not-allowed disabled:opacity-45 sm:h-8"
+                  >
+                    <Play size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>{isRunning ? "Running…" : "Run"}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  data-testid="coding-submit-button"
+                  title={
+                    usesReviewOnlySubmit
+                      ? "Automated hidden-test grading runs for JS/TS and compatible Python challenges."
+                      : undefined
+                  }
+                  disabled={!ready || busy}
+                  onClick={handleRunSubmit}
+                  className="coding-challenge-compact-btn inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--text-strong,#161616)] px-4 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 sm:h-8"
+                >
+                  {usesReviewOnlySubmit || canRunPreview ? (
+                    <Send size={12} strokeWidth={2.2} aria-hidden="true" />
+                  ) : (
+                    <Play size={12} strokeWidth={2.2} aria-hidden="true" />
                   )}
-                  {testResult.stdout && (
-                    <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
-                      {testResult.stdout}
-                    </pre>
-                  )}
-                  {testResult.stdoutTruncated && (
-                    <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
-                      Stdout truncated at 64 KiB.
-                    </p>
-                  )}
-                  {testResult.stderr && (
-                    <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
-                      {testResult.stderr}
-                    </pre>
-                  )}
-                  {testResult.stderrTruncated && (
-                    <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
-                      Stderr truncated at 64 KiB.
+                  <span>
+                    {isSubmitting
+                      ? usesReviewOnlySubmit
+                        ? "Sending…"
+                        : "Submitting…"
+                      : usesReviewOnlySubmit
+                        ? "Submit for review"
+                        : canRunPreview
+                          ? "Submit"
+                          : "Run & Submit"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p
+                id={`coding-editor-hint-${challenge.id}`}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className="text-[11.5px] text-[var(--text-weak,#52525b)]"
+              >
+                {editorKeyboardModeHint}
+              </p>
+              <button
+                type="button"
+                data-testid="coding-editor-mode-toggle"
+                aria-controls={`coding-editor-${challenge.id}`}
+                aria-label={
+                  editorKeyboardMode === "indentation"
+                    ? "Switch to focus navigation mode"
+                    : "Switch to indentation mode"
+                }
+                onClick={() =>
+                  setEditorKeyboardMode((mode) =>
+                    mode === "indentation" ? "focus-navigation" : "indentation"
+                  )
+                }
+                className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+              >
+                {editorKeyboardMode === "indentation" ? "Use focus navigation" : "Use indentation"}
+              </button>
+            </div>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
+                {bypassesSandbox
+                  ? "Review only · JS runs in sandbox"
+                  : grade
+                    ? `Attempt ${grade.attemptNumber}`
+                    : "Sandboxed execution · 30s timeout"}
+              </span>
+              <button
+                type="button"
+                data-testid="coding-submit-button"
+                disabled={!ready || isSubmitting}
+                onClick={handleRunSubmit}
+                className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                {bypassesSandbox ? (
+                  <Send size={12} strokeWidth={2.2} aria-hidden="true" />
+                ) : (
+                  <Play size={12} strokeWidth={2.2} aria-hidden="true" />
+                )}
+                <span>
+                  {isSubmitting
+                    ? "Running tests…"
+                    : bypassesSandbox
+                      ? "Submit for review"
+                      : "Run & Submit"}
+                </span>
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Dedicated LeetCode-style resizable bottom panel in workspace mode */}
+      {workspacePresentation ? (
+        <div
+          data-testid="coding-bottom-tray"
+          style={trayOpen ? { height: `${trayHeightPx}px` } : undefined}
+          className={`coding-bottom-tray mt-2.5 flex flex-col overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] ${
+            trayOpen ? "coding-bottom-tray-open" : ""
+          }`}
+        >
+          {trayOpen && (
+            <div
+              role="separator"
+              aria-orientation="horizontal"
+              aria-label="Resize test panel"
+              aria-valuemin={116}
+              aria-valuemax={420}
+              aria-valuenow={trayHeightPx}
+              tabIndex={0}
+              data-testid="coding-tray-resizer"
+              onPointerDown={handleTrayPointerDown}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  persistTrayHeight(trayHeightPx + 24);
+                } else if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  persistTrayHeight(trayHeightPx - 24);
+                }
+              }}
+              className="coding-tray-resizer flex h-3.5 shrink-0 cursor-row-resize items-center justify-center transition-colors hover:bg-[var(--surface-inset,#e5e7eb)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+            >
+              <span className="h-[3px] w-10 rounded-full bg-[rgba(0,0,0,0.26)]" />
+            </div>
+          )}
+          <div
+            className={`flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-3.5 ${
+              trayOpen ? "pb-1.5 pt-0.5" : "py-1.5"
+            }`}
+          >
+            <div
+              className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none]"
+              role="tablist"
+              aria-label="Coding output tabs"
+            >
+              <button
+                type="button"
+                role="tab"
+                data-testid="coding-tray-tab-testcase"
+                aria-selected={bottomTab === "testcase"}
+                onClick={() => {
+                  setBottomTab("testcase");
+                  setTrayOpen(true);
+                }}
+                className={`coding-challenge-compact-btn inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border-0 px-2 text-[12px] font-medium transition-colors sm:px-2.5 ${
+                  bottomTab === "testcase"
+                    ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                    : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <FlaskConical size={12.5} className="shrink-0" aria-hidden="true" />
+                <span>Testcase</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-testid="coding-tray-tab-result"
+                aria-selected={bottomTab === "result"}
+                onClick={() => {
+                  setBottomTab("result");
+                  setTrayOpen(true);
+                }}
+                className={`coding-challenge-compact-btn inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md border-0 px-2 text-[12px] font-medium transition-colors sm:px-2.5 ${
+                  bottomTab === "result"
+                    ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                    : "bg-transparent text-[var(--text-weak,#52525b)] hover:text-[var(--text-strong,#161616)]"
+                }`}
+              >
+                <Terminal size={12.5} className="shrink-0" aria-hidden="true" />
+                <span>Test Result</span>
+              </button>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {activeWorkspaceResult && workspaceVerdict && bottomTab !== "result" ? (
+                <span
+                  data-testid="coding-result-counts"
+                  className={`shrink-0 whitespace-nowrap text-[11px] font-medium tabular-nums sm:text-[11.5px] ${
+                    workspaceVerdict.tone === "pass"
+                      ? "text-[var(--sara-emerald-text,#047857)]"
+                      : workspaceVerdict.tone === "fail"
+                        ? "text-[var(--sara-rose-text,#be123c)]"
+                        : "text-[var(--sara-amber-text,#b45309)]"
+                  }`}
+                >
+                  {activeWorkspaceResult.passedCount}/{activeWorkspaceResult.totalCount} passed
+                </span>
+              ) : null}
+              <button
+                type="button"
+                data-testid="coding-tray-toggle"
+                aria-label={trayOpen ? "Collapse test panel" : "Expand test panel"}
+                aria-expanded={trayOpen}
+                onClick={() => setTrayOpen((prev) => !prev)}
+                className="coding-challenge-compact-btn coding-tray-collapse-btn inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+              >
+                {trayOpen ? (
+                  <ChevronDown size={14} aria-hidden="true" />
+                ) : (
+                  <ChevronUp size={14} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {trayOpen && (
+            <div className="min-h-0 flex-1 overflow-y-auto px-3.5 py-2.5 text-[12px]">
+              {bottomTab === "testcase" && (
+                <div>
+                  {(() => {
+                    const shownPublicCases =
+                      bypassesSandbox && canRunPreview ? translatedPythonCases : publicTestCases;
+                    const effectiveCaseIndex =
+                      activeCaseIndex >= shownPublicCases.length + customCases.length
+                        ? 0
+                        : activeCaseIndex;
+                    const handleAddCustomCase = () => {
+                      const nextNum = customCaseSeqRef.current++;
+                      const template = buildCustomAssertionTemplate(
+                        selectedLanguage,
+                        challenge.starterCode,
+                        publicTestCases[0]?.assertionCode
+                      );
+                      const nextCase: CodingCustomTestCase = {
+                        id: String(nextNum),
+                        name: `Custom ${nextNum}`,
+                        assertionCode: template,
+                      };
+                      setCustomCases((prev) => {
+                        const updated = [...prev, nextCase];
+                        setActiveCaseIndex(shownPublicCases.length + updated.length - 1);
+                        return updated;
+                      });
+                    };
+                    if (shownPublicCases.length === 0 && customCases.length === 0) {
+                      return (
+                        <div className="flex flex-col gap-2.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {canRunPreview && (
+                              <button
+                                type="button"
+                                data-testid="coding-add-custom-case"
+                                aria-label={`Add custom ${selectedLanguageLabel} test case`}
+                                onClick={handleAddCustomCase}
+                                className="coding-challenge-compact-btn coding-add-case-btn inline-flex h-7 cursor-pointer items-center gap-1 rounded-md bg-transparent px-2 text-[11.5px] font-medium text-[var(--text-weak,#52525b)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                              >
+                                <Plus size={12} aria-hidden="true" />
+                                <span>Add {selectedLanguageLabel} assertion</span>
+                              </button>
+                            )}
+                          </div>
+                          <p className="m-0 text-[11.5px] leading-relaxed text-[var(--text-weak,#52525b)]">
+                            {bypassesSandbox && canRunPreview
+                              ? `Runs your ${selectedLanguageLabel} code directly with stdout/stderr in Test Result.`
+                              : `No public preview cases. Click ${bypassesSandbox ? "Submit for review" : "Submit"} to evaluate.`}
+                          </p>
+                        </div>
+                      );
+                    }
+                    return (
+                      <>
+                        <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                          {shownPublicCases.map((tc, index) => (
+                            <button
+                              key={tc.id}
+                              type="button"
+                              onClick={() => setActiveCaseIndex(index)}
+                              className={`coding-challenge-compact-btn cursor-pointer rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                                effectiveCaseIndex === index
+                                  ? "coding-case-pill-active"
+                                  : "coding-case-pill-inactive hover:bg-[var(--surface-inset,#ededed)]"
+                              }`}
+                            >
+                              Case {index + 1}
+                            </button>
+                          ))}
+                          {customCases.map((cc, cIndex) => {
+                            const combinedIndex = shownPublicCases.length + cIndex;
+                            return (
+                              <span
+                                key={cc.id}
+                                className={`inline-flex items-center rounded-md transition-colors ${
+                                  effectiveCaseIndex === combinedIndex
+                                    ? "coding-case-pill-active"
+                                    : "coding-case-pill-inactive hover:bg-[var(--surface-inset,#ededed)]"
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  data-testid={`coding-custom-case-tab-${cIndex + 1}`}
+                                  onClick={() => setActiveCaseIndex(combinedIndex)}
+                                  className="coding-challenge-compact-btn cursor-pointer border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-inherit"
+                                >
+                                  {cc.name}
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Remove ${cc.name}`}
+                                  onClick={() => {
+                                    setCustomCases((prev) =>
+                                      prev.filter((item) => item.id !== cc.id)
+                                    );
+                                    setActiveCaseIndex((prev) => Math.max(0, prev - 1));
+                                  }}
+                                  className="coding-challenge-compact-btn mr-1 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)]"
+                                >
+                                  <X size={10} aria-hidden="true" />
+                                </button>
+                              </span>
+                            );
+                          })}
+                          {canRunPreview && customCases.length < 5 && (
+                            <button
+                              type="button"
+                              data-testid="coding-add-custom-case"
+                              aria-label="Add custom test case"
+                              title="Add custom test case"
+                              onClick={handleAddCustomCase}
+                              className="coding-challenge-compact-btn coding-add-case-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md bg-transparent text-[var(--text-weak,#52525b)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                            >
+                              <Plus size={12.5} aria-hidden="true" />
+                            </button>
+                          )}
+                          {(!bypassesSandbox || canAutoSubmitPython) &&
+                            challenge.hiddenTestCount > 0 && (
+                              <span className="px-1.5 text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
+                                +{challenge.hiddenTestCount} hidden on submit
+                              </span>
+                            )}
+                        </div>
+                        {(() => {
+                          const isCustom = effectiveCaseIndex >= shownPublicCases.length;
+                          if (isCustom) {
+                            const selectedCustom =
+                              customCases[effectiveCaseIndex - shownPublicCases.length];
+                            if (!selectedCustom) return null;
+                            return (
+                              <div className="coding-workspace-example-card rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-2">
+                                <label
+                                  htmlFor={`coding-custom-case-${challenge.id}-${selectedCustom.id}`}
+                                  className="mb-1 block text-[10.5px] font-medium text-[var(--text-muted,#737373)]"
+                                >
+                                  {selectedCustom.name} assertion ({selectedLanguageLabel} · runs on
+                                  Run)
+                                </label>
+                                <textarea
+                                  id={`coding-custom-case-${challenge.id}-${selectedCustom.id}`}
+                                  data-testid="coding-custom-case-input"
+                                  value={selectedCustom.assertionCode ?? ""}
+                                  onChange={(e) => {
+                                    const nextVal = e.target.value;
+                                    setCustomCases((prev) =>
+                                      prev.map((item) =>
+                                        item.id === selectedCustom.id
+                                          ? { ...item, assertionCode: nextVal }
+                                          : item
+                                      )
+                                    );
+                                  }}
+                                  rows={2}
+                                  spellCheck={false}
+                                  className="w-full resize-y rounded border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 font-mono text-[11.5px] text-[var(--text-strong,#161616)] outline-none focus:border-[var(--theme-focus-ring,#3b5cf6)]"
+                                />
+                              </div>
+                            );
+                          }
+                          const selectedCase =
+                            shownPublicCases[effectiveCaseIndex] ?? shownPublicCases[0];
+                          if (!selectedCase) return null;
+                          const isTranslatedPythonCase =
+                            selectedLanguage === "python" &&
+                            bypassesSandbox &&
+                            translatedPythonCases.length > 0;
+                          const parsedCase = parseAssertionExample(
+                            selectedCase.assertionCode,
+                            challenge.starterCode
+                          );
+                          const caseInputSummary = parsedCase
+                            ? parsedCase.args
+                                .map((arg) => (arg.name ? `${arg.name} = ${arg.value}` : arg.value))
+                                .join(", ")
+                            : null;
+                          return (
+                            <div
+                              data-testid="coding-testcase-card"
+                              className="coding-workspace-example-card rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-2"
+                            >
+                              <div className="mb-1 flex items-center justify-between gap-2">
+                                {selectedCase.name ? (
+                                  <p className="m-0 text-[11px] font-medium text-[var(--text-muted,#737373)]">
+                                    {selectedCase.name}
+                                  </p>
+                                ) : (
+                                  <span />
+                                )}
+                                {!parsedCase && isTranslatedPythonCase ? (
+                                  <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#52525b)]">
+                                    Python
+                                  </span>
+                                ) : !parsedCase && bypassesSandbox ? (
+                                  <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted,#737373)]">
+                                    {getCodingLanguageLabel(challenge.language) === "JavaScript"
+                                      ? "JS"
+                                      : getCodingLanguageLabel(challenge.language)}
+                                  </span>
+                                ) : null}
+                              </div>
+                              {parsedCase ? (
+                                <div className="coding-code-io space-y-0.5 text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
+                                  <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                    <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                      Input:{" "}
+                                    </span>
+                                    <span>{caseInputSummary}</span>
+                                  </div>
+                                  <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                    <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                      Output:{" "}
+                                    </span>
+                                    <span>{parsedCase.expected}</span>
+                                  </div>
+                                </div>
+                              ) : (
+                                <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11.5px] leading-relaxed text-[var(--text-strong,#161616)] sm:text-[12px]">
+                                  {selectedCase.assertionCode ?? "Evaluated on submit."}
+                                </pre>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </>
+                    );
+                  })()}
+                </div>
+              )}
+
+              {bottomTab === "result" && (
+                <div
+                  data-testid="coding-result-panel"
+                  data-status={
+                    isRunning || isSubmitting
+                      ? "running"
+                      : (activeWorkspaceResult?.testResult.status ?? "pending")
+                  }
+                >
+                  {isRunning || isSubmitting ? (
+                    <div
+                      data-testid="coding-result-running"
+                      className="flex items-center gap-2 py-2 text-[12.5px] text-[var(--text-weak,#52525b)]"
+                    >
+                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                      <span>
+                        {isSubmitting
+                          ? "Evaluating submission…"
+                          : `Running ${selectedLanguageLabel} in sandbox…`}
+                      </span>
+                    </div>
+                  ) : activeWorkspaceResult && workspaceVerdict ? (
+                    <>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {workspaceVerdict.tone === "pass" ? (
+                          <CheckCircle2
+                            size={16}
+                            className="text-[var(--sara-emerald-text,#047857)]"
+                            aria-hidden="true"
+                          />
+                        ) : workspaceVerdict.tone === "fail" ? (
+                          <XCircle
+                            size={16}
+                            className="text-[var(--sara-rose-text,#be123c)]"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <AlertTriangle
+                            size={16}
+                            className="text-[var(--sara-amber-text,#b45309)]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span
+                          data-testid="coding-result-badge"
+                          className={`text-[14px] font-semibold tracking-tight ${
+                            workspaceVerdict.tone === "pass"
+                              ? "text-[var(--sara-emerald-text,#047857)]"
+                              : workspaceVerdict.tone === "fail"
+                                ? "text-[var(--sara-rose-text,#be123c)]"
+                                : "text-[var(--sara-amber-text,#b45309)]"
+                          }`}
+                        >
+                          {workspaceVerdict.label}
+                        </span>
+                        {activeWorkspaceResult.isPreview && (
+                          <span
+                            data-testid="coding-result-preview-tag"
+                            className="text-[11px] font-medium text-[var(--text-weak,#52525b)]"
+                          >
+                            Run preview
+                          </span>
+                        )}
+                        {isResultStale && (
+                          <span
+                            data-testid="coding-result-stale-tag"
+                            className="rounded-full border border-[var(--sara-amber-stroke,#fde68a)] bg-[var(--sara-amber-bg,#fffbeb)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--sara-amber-text,#b45309)]"
+                          >
+                            Code edited
+                          </span>
+                        )}
+                        {totalRuntimeLabel && (
+                          <span
+                            data-testid="coding-result-runtime"
+                            className="rounded-full bg-[var(--surface-inset,#ededed)] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#52525b)]"
+                          >
+                            Runtime: {totalRuntimeLabel}
+                          </span>
+                        )}
+                        <span className="text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
+                          {activeWorkspaceResult.passedCount}/{activeWorkspaceResult.totalCount}{" "}
+                          {activeWorkspaceResult.isPreview &&
+                          (!bypassesSandbox || canAutoSubmitPython) &&
+                          challenge.hiddenTestCount > 0
+                            ? "run (hidden skipped)"
+                            : "cases"}
+                          {activeWorkspaceResult.attemptNumber !== null
+                            ? ` · Attempt ${activeWorkspaceResult.attemptNumber}`
+                            : ""}
+                        </span>
+                      </div>
+
+                      {activeWorkspaceResult.caseResults.length > 0 && (
+                        <div className="mt-2.5">
+                          <div className="mb-2 flex flex-wrap gap-1.5">
+                            {activeWorkspaceResult.caseResults.map((c, idx) => (
+                              <button
+                                key={c.id}
+                                type="button"
+                                data-testid={`coding-case-${c.id}`}
+                                onClick={() => setActiveResultCaseIndex(idx)}
+                                className={`coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11.5px] font-medium transition-colors ${
+                                  activeResultCaseIndex === idx
+                                    ? "coding-case-pill-active"
+                                    : "coding-case-pill-inactive hover:bg-[var(--surface-inset,#ededed)]"
+                                }`}
+                              >
+                                {c.passed ? (
+                                  <CheckCircle2
+                                    size={11.5}
+                                    className="text-[var(--sara-emerald-text,#047857)]"
+                                    aria-hidden="true"
+                                  />
+                                ) : (
+                                  <XCircle
+                                    size={11.5}
+                                    className="text-[var(--sara-rose-text,#be123c)]"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span>
+                                  {c.hidden
+                                    ? `Hidden ${idx + 1}`
+                                    : publicTestCases.some(
+                                          (tc) =>
+                                            tc.id === c.id ||
+                                            `custom-${tc.id.replace(/[^a-zA-Z0-9_-]/g, "")}` ===
+                                              c.id
+                                        )
+                                      ? `Case ${idx + 1}`
+                                      : c.name}
+                                </span>
+                                {c.durationMs !== undefined && (
+                                  <span className="text-[10.5px] tabular-nums text-[var(--text-weak,#737373)]">
+                                    · {formatRuntimeMs(c.durationMs)}
+                                  </span>
+                                )}
+                              </button>
+                            ))}
+                          </div>
+                          {(() => {
+                            const selected =
+                              activeWorkspaceResult.caseResults[activeResultCaseIndex] ??
+                              activeWorkspaceResult.caseResults[0];
+                            if (!selected) return null;
+                            const hasDiff =
+                              selected.expected !== undefined || selected.actual !== undefined;
+                            const matchedCase =
+                              publicTestCases.find((tc) => tc.id === selected.id) ??
+                              translatedPythonCases.find(
+                                (tc) =>
+                                  tc.id === selected.id ||
+                                  `custom-${tc.id.replace(/[^a-zA-Z0-9_-]/g, "")}` === selected.id
+                              ) ??
+                              customCases.find((cc) => `custom-${cc.id}` === selected.id);
+                            if (!hasDiff && !selected.error && !matchedCase?.assertionCode) {
+                              return null;
+                            }
+                            const parsedMatched = parseAssertionExample(
+                              matchedCase?.assertionCode,
+                              challenge.starterCode
+                            );
+                            const matchedInputSummary = parsedMatched
+                              ? parsedMatched.args
+                                  .map((arg) =>
+                                    arg.name ? `${arg.name} = ${arg.value}` : arg.value
+                                  )
+                                  .join(", ")
+                              : null;
+                            return (
+                              <div className="space-y-1.5">
+                                {!hasDiff && !selected.error && matchedCase?.assertionCode && (
+                                  <div
+                                    data-testid="coding-result-assertion-card"
+                                    className="coding-result-assertion-card rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-2"
+                                  >
+                                    {parsedMatched ? (
+                                      <div className="coding-code-io space-y-0.5 text-[11.5px] text-[var(--text-strong,#161616)]">
+                                        <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                          <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                            Input:{" "}
+                                          </span>
+                                          <span>{matchedInputSummary}</span>
+                                        </div>
+                                        <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                          <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                            Expected:{" "}
+                                          </span>
+                                          <span>{parsedMatched.expected}</span>
+                                        </div>
+                                      </div>
+                                    ) : (
+                                      <>
+                                        <p className="m-0 mb-1 text-[10.5px] font-medium text-[var(--text-muted,#737373)]">
+                                          {selected.passed ? "Passed assertion" : "Assertion"}
+                                        </p>
+                                        <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11.5px] text-[var(--text-strong,#161616)]">
+                                          {matchedCase.assertionCode}
+                                        </pre>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
+                                {hasDiff && (
+                                  <div
+                                    data-testid="coding-result-assertion-card"
+                                    className="coding-result-assertion-card coding-code-io space-y-1 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-2 text-[11.5px] text-[var(--text-strong,#161616)]"
+                                  >
+                                    {matchedInputSummary && (
+                                      <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                        <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                          Input:{" "}
+                                        </span>
+                                        <span>{matchedInputSummary}</span>
+                                      </div>
+                                    )}
+                                    {selected.actual !== undefined && (
+                                      <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                        <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                          Output:{" "}
+                                        </span>
+                                        <span
+                                          className={
+                                            selected.passed
+                                              ? "text-[var(--sara-emerald-text,#047857)]"
+                                              : "text-[var(--sara-rose-text,#be123c)]"
+                                          }
+                                        >
+                                          {selected.actual || "(empty)"}
+                                        </span>
+                                      </div>
+                                    )}
+                                    {selected.expected !== undefined && (
+                                      <div className="overflow-x-auto whitespace-pre-wrap break-words">
+                                        <span className="font-semibold text-[var(--text-weak,#52525b)]">
+                                          Expected:{" "}
+                                        </span>
+                                        <span>{selected.expected}</span>
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
+                                {selected.error && (
+                                  <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] px-3 py-2 font-mono text-[11.5px] text-[var(--sara-rose-text,#be123c)]">
+                                    {selected.error}
+                                  </pre>
+                                )}
+                              </div>
+                            );
+                          })()}
+                        </div>
+                      )}
+
+                      {activeWorkspaceResult.diagnostics.length > 0 && (
+                        <div data-testid="coding-diagnostics-list" className="mt-2.5 space-y-1">
+                          {activeWorkspaceResult.diagnostics.map((d, idx) => (
+                            <div
+                              key={idx}
+                              className="rounded-lg border border-[var(--sara-amber-stroke,#fde68a)] bg-[var(--sara-amber-bg,#fffbeb)] px-2.5 py-1.5 text-[11.5px] text-[var(--sara-amber-text,#78350f)]"
+                            >
+                              <span className="font-semibold uppercase">{d.severity}</span>
+                              {` (line ${d.line}, col ${d.column})`}: {d.message}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {(activeWorkspaceResult.testResult.stdout ||
+                        activeWorkspaceResult.testResult.stderr ||
+                        activeWorkspaceResult.testResult.message) && (
+                        <div className="mt-2.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2">
+                          <button
+                            type="button"
+                            data-testid="coding-output-toggle"
+                            aria-expanded={outputOpen}
+                            onClick={() => setOutputOpen((prev) => !prev)}
+                            className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
+                          >
+                            {outputOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                            <Terminal size={12} aria-hidden="true" />
+                            <span>Console output</span>
+                          </button>
+                          {outputOpen && (
+                            <div data-testid="coding-output-body" className="mt-2 space-y-2">
+                              {activeWorkspaceResult.testResult.message && (
+                                <p className="text-[11.5px] text-[var(--sara-amber-text,#92400e)]">
+                                  {activeWorkspaceResult.testResult.message}
+                                </p>
+                              )}
+                              {activeWorkspaceResult.testResult.stdout && (
+                                <pre className="max-h-40 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
+                                  {activeWorkspaceResult.testResult.stdout}
+                                </pre>
+                              )}
+                              {activeWorkspaceResult.testResult.stdoutTruncated && (
+                                <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                                  Stdout truncated at 64 KiB.
+                                </p>
+                              )}
+                              {activeWorkspaceResult.testResult.stderr && (
+                                <pre className="max-h-40 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
+                                  {activeWorkspaceResult.testResult.stderr}
+                                </pre>
+                              )}
+                              {activeWorkspaceResult.testResult.stderrTruncated && (
+                                <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                                  Stderr truncated at 64 KiB.
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <p className="m-0 text-[var(--text-muted,#737373)]">
+                      Run your code to see test results and diagnostics.
                     </p>
                   )}
                 </div>
@@ -821,79 +2346,230 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
             </div>
           )}
         </div>
-      )}
-
-      {/* Solution Reveal Panel (matches LearnHarness solution-view.ts) */}
-      <div
-        data-testid="coding-solution-panel"
-        className="mt-3 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2.5"
-      >
-        {solutionAllowed && displayedSolution ? (
-          <div>
-            <button
-              type="button"
-              data-testid="coding-solution-toggle"
-              aria-expanded={solutionOpen}
-              onClick={() => setSolutionOpen((prev) => !prev)}
-              className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
+      ) : (
+        <>
+          {/* Test Result Panel (inline card) */}
+          {grade && testResult && resultBadge && (
+            <div
+              data-testid="coding-result-panel"
+              data-status={testResult.status}
+              className="mt-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] p-3"
             >
-              {solutionOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              <Eye size={13} aria-hidden="true" />
-              <span>Model solution</span>
-            </button>
-            {solutionOpen && (
-              <pre
-                data-testid="coding-solution-body"
-                className="mt-2 overflow-auto rounded-xl border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-3 font-mono text-[12px] text-[var(--text-strong,#161616)]"
-              >
-                {displayedSolution}
-              </pre>
-            )}
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {!workspacePresentation && (
-              <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
-                Model solution unlocks after passing all tests or explicit reveal.
-              </span>
-            )}
-            {onRequestRevealSolution &&
-              (confirmingReveal ? (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    data-testid="coding-reveal-confirm"
-                    onClick={() => {
-                      setConfirmingReveal(false);
-                      onRequestRevealSolution();
-                    }}
-                    className="coding-challenge-compact-btn cursor-pointer rounded-full bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {resultBadge.tone === "pass" ? (
+                    <CheckCircle2
+                      size={15}
+                      className="text-[var(--sara-emerald-text,#047857)]"
+                      aria-hidden="true"
+                    />
+                  ) : resultBadge.tone === "fail" ? (
+                    <XCircle
+                      size={15}
+                      className="text-[var(--sara-rose-text,#be123c)]"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <AlertTriangle
+                      size={15}
+                      className="text-[var(--sara-amber-text,#b45309)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span
+                    data-testid="coding-result-badge"
+                    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      resultBadge.tone === "pass"
+                        ? "bg-[var(--sara-emerald-bg,#d1fae5)] text-[var(--sara-emerald-text,#065f46)]"
+                        : resultBadge.tone === "fail"
+                          ? "bg-[var(--sara-rose-bg,#ffe4e6)] text-[var(--sara-rose-text,#9f1239)]"
+                          : "bg-[var(--sara-amber-bg,#fef3c7)] text-[var(--sara-amber-text,#92400e)]"
+                    }`}
                   >
-                    Confirm reveal
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="coding-reveal-cancel"
-                    onClick={() => setConfirmingReveal(false)}
-                    className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#ededed)]"
-                  >
-                    Cancel
-                  </button>
+                    {resultBadge.label}
+                  </span>
                 </div>
-              ) : (
+                <span
+                  data-testid="coding-result-counts"
+                  className="text-[12px] font-medium tabular-nums text-[var(--text-weak,#525252)]"
+                >
+                  {grade.passedCount}/{grade.totalCount} passed
+                </span>
+              </div>
+
+              {grade.caseResults.length > 0 && (
+                <ul className="mt-2.5 space-y-1.5">
+                  {grade.caseResults.map((c) => (
+                    <li
+                      key={c.id}
+                      data-testid={`coding-case-${c.id}`}
+                      className="flex flex-col gap-0.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-base,#ffffff)] px-2.5 py-1.5 text-[12px]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 font-medium">
+                          {c.passed ? (
+                            <CheckCircle2
+                              size={13}
+                              className="text-[var(--sara-emerald-text,#047857)]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <XCircle
+                              size={13}
+                              className="text-[var(--sara-rose-text,#be123c)]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span>{c.name}</span>
+                        </span>
+                        {c.hidden && (
+                          <span className="rounded-full bg-[var(--surface-inset,#f1f1f1)] px-2 py-0.5 text-[10px] text-[var(--text-weak,#52525b)]">
+                            Hidden
+                          </span>
+                        )}
+                      </div>
+                      {c.error && (
+                        <p className="pl-5 font-mono text-[11px] text-[var(--sara-rose-text,#be123c)]">
+                          {c.error}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {grade.diagnostics.length > 0 && (
+                <div data-testid="coding-diagnostics-list" className="mt-2.5 space-y-1">
+                  {grade.diagnostics.map((d, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-[var(--sara-amber-stroke,#fde68a)] bg-[var(--sara-amber-bg,#fffbeb)] px-2.5 py-1.5 text-[11.5px] text-[var(--sara-amber-text,#78350f)]"
+                    >
+                      <span className="font-semibold uppercase">{d.severity}</span>
+                      {` (line ${d.line}, col ${d.column})`}: {d.message}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {(testResult.stdout || testResult.stderr || testResult.message) && (
+                <div className="mt-2.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2">
+                  <button
+                    type="button"
+                    data-testid="coding-output-toggle"
+                    aria-expanded={outputOpen}
+                    onClick={() => setOutputOpen((prev) => !prev)}
+                    className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
+                  >
+                    {outputOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                    <Terminal size={12} aria-hidden="true" />
+                    <span>Test output</span>
+                  </button>
+                  {outputOpen && (
+                    <div data-testid="coding-output-body" className="mt-2 space-y-2">
+                      {testResult.message && (
+                        <p className="text-[11.5px] text-[var(--sara-amber-text,#92400e)]">
+                          {testResult.message}
+                        </p>
+                      )}
+                      {testResult.stdout && (
+                        <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-2.5 font-mono text-[11px] text-[var(--text-strong,#161616)]">
+                          {testResult.stdout}
+                        </pre>
+                      )}
+                      {testResult.stdoutTruncated && (
+                        <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                          Stdout truncated at 64 KiB.
+                        </p>
+                      )}
+                      {testResult.stderr && (
+                        <pre className="max-h-48 overflow-auto rounded-lg border border-[var(--sara-rose-stroke,#fecdd3)] bg-[var(--sara-rose-bg,#fff1f2)] p-2.5 font-mono text-[11px] text-[var(--sara-rose-text,#881337)]">
+                          {testResult.stderr}
+                        </pre>
+                      )}
+                      {testResult.stderrTruncated && (
+                        <p className="text-[11px] text-[var(--sara-amber-text,#b45309)]">
+                          Stderr truncated at 64 KiB.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Solution Reveal Panel (inline card) */}
+          <div
+            data-testid="coding-solution-panel"
+            className="mt-3 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2.5"
+          >
+            {solutionAllowed && displayedSolution ? (
+              <div>
                 <button
                   type="button"
-                  data-testid="coding-reveal-request"
-                  onClick={() => setConfirmingReveal(true)}
-                  className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                  data-testid="coding-solution-toggle"
+                  aria-expanded={solutionOpen}
+                  onClick={() => setSolutionOpen((prev) => !prev)}
+                  className="coding-challenge-compact-btn inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)]"
                 >
-                  <Eye size={12} aria-hidden="true" />
-                  <span>Reveal model solution</span>
+                  {solutionOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                  <Eye size={13} aria-hidden="true" />
+                  <span>Model solution</span>
                 </button>
-              ))}
+                {solutionOpen && (
+                  <pre
+                    data-testid="coding-solution-body"
+                    className="mt-2 overflow-auto rounded-xl border border-[var(--theme-code-border,rgba(0,0,0,0.08))] bg-[var(--theme-code-bg,#f4f4f5)] p-3 font-mono text-[12px] text-[var(--text-strong,#161616)]"
+                  >
+                    {displayedSolution}
+                  </pre>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11.5px] text-[var(--text-weak,#52525b)]">
+                  Model solution unlocks after passing all tests or explicit reveal.
+                </span>
+                {onRequestRevealSolution &&
+                  (confirmingReveal ? (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        data-testid="coding-reveal-confirm"
+                        onClick={() => {
+                          setConfirmingReveal(false);
+                          onRequestRevealSolution();
+                        }}
+                        className="coding-challenge-compact-btn cursor-pointer rounded-full bg-[var(--text-strong,#161616)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
+                      >
+                        Confirm reveal
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="coding-reveal-cancel"
+                        onClick={() => setConfirmingReveal(false)}
+                        className="coding-challenge-compact-btn cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#ededed)]"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      data-testid="coding-reveal-request"
+                      onClick={() => setConfirmingReveal(true)}
+                      className="coding-challenge-compact-btn -ml-2 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                    >
+                      <Eye size={12} aria-hidden="true" />
+                      <span>Reveal model solution</span>
+                    </button>
+                  ))}
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </>
+      )}
     </>
   );
   const sections: CodingChallengeCardSections = {

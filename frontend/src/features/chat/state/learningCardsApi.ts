@@ -1,6 +1,9 @@
 import type {
+  CodingCapabilitiesResponse,
   CodingChallengeRevealResponse,
+  CodingChallengeRunResponse,
   CodingChallengeSubmitResponse,
+  CodingCustomTestCase,
   DebugLabRevealResponse,
   DebugLabSubmitResponse,
   FlashcardDueQueueResponse,
@@ -74,17 +77,65 @@ export function rateFlashcard(
   );
 }
 
+const DEFAULT_CODING_CAPABILITIES: CodingCapabilitiesResponse = {
+  liveLanguages: ["javascript", "typescript"],
+  osSandboxAvailable: false,
+};
+
+export async function fetchCodingCapabilities(
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<CodingCapabilitiesResponse> {
+  try {
+    const response = await fetcher("/api/chat/coding/capabilities", { method: "GET" });
+    if (!response.ok) return DEFAULT_CODING_CAPABILITIES;
+    const body = (await response.json()) as Partial<CodingCapabilitiesResponse>;
+    if (!Array.isArray(body.liveLanguages) || body.liveLanguages.length === 0) {
+      return DEFAULT_CODING_CAPABILITIES;
+    }
+    return {
+      liveLanguages: body.liveLanguages.filter((l): l is string => typeof l === "string"),
+      osSandboxAvailable: Boolean(body.osSandboxAvailable),
+    };
+  } catch {
+    return DEFAULT_CODING_CAPABILITIES;
+  }
+}
+
+export function runCodingChallenge(
+  conversationId: string,
+  challengeId: string,
+  code: string,
+  language?: string,
+  customCases?: readonly CodingCustomTestCase[],
+  userId?: string,
+  fetcher: Fetch = defaultFetch(userId)
+): Promise<CodingChallengeRunResponse> {
+  return post<CodingChallengeRunResponse>(
+    fetcher,
+    `/api/chat/coding/${id(challengeId)}/run`,
+    {
+      conversationId,
+      code,
+      ...(language ? { language } : {}),
+      ...(customCases && customCases.length > 0 ? { customCases } : {}),
+    },
+    "Could not run your code."
+  );
+}
+
 export function submitCodingChallenge(
   conversationId: string,
   challengeId: string,
   code: string,
   userId?: string,
-  fetcher: Fetch = defaultFetch(userId)
+  fetcher: Fetch = defaultFetch(userId),
+  language?: string
 ): Promise<CodingChallengeSubmitResponse> {
   return post<CodingChallengeSubmitResponse>(
     fetcher,
     `/api/chat/coding/${id(challengeId)}/submit`,
-    { conversationId, code },
+    { conversationId, code, ...(language ? { language } : {}) },
     "Could not run your code."
   );
 }

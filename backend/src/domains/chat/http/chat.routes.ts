@@ -7,6 +7,7 @@ import {
   ImportRoadmapProgressRequestSchema,
   SetRoadmapNodeStatusRequestSchema,
   CodingChallengeRevealRequestSchema,
+  CodingChallengeRunRequestSchema,
   CodingChallengeSubmitRequestSchema,
   DebugLabRevealRequestSchema,
   DebugLabSubmitRequestSchema,
@@ -112,6 +113,7 @@ import {
   handleUpdateUsageBudget,
 } from "./chat.controller.js";
 import {
+  handleGetCodingCapabilities,
   handleGetFlashcardDeck,
   handleGetFlashcardsDue,
   handleGetFlashcardsMastery,
@@ -120,6 +122,7 @@ import {
   handleRevealDebugLab,
   handleRevealFlashcard,
   handleRevealSqlLab,
+  handleRunCodingChallenge,
   handleSaveFlashcardBatch,
   handleSubmitCodingChallenge,
   handleSubmitDebugLab,
@@ -418,6 +421,17 @@ chatRouter.post(
   chatDataRateLimiter,
   validateBody(FlashcardRateRequestSchema),
   asyncHandler(handleRateFlashcard)
+);
+chatRouter.get(
+  "/chat/coding/capabilities",
+  chatDataRateLimiter,
+  asyncHandler(handleGetCodingCapabilities)
+);
+chatRouter.post(
+  "/chat/coding/:challengeId/run",
+  chatRateLimiter,
+  validateBody(CodingChallengeRunRequestSchema),
+  asyncHandler(handleRunCodingChallenge)
 );
 chatRouter.post(
   "/chat/coding/:challengeId/submit",

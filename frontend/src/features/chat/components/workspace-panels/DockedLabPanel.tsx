@@ -1,8 +1,10 @@
 import React from "react";
-import { Bug, Code2, Database, Maximize2, Minimize2, Pen, X } from "lucide-react";
+import { Bug, Code2, Database, Maximize2, Minimize2, PanelLeft, Pen, X } from "lucide-react";
 import type {
   CodingChallengeRevealResponse,
+  CodingChallengeRunResponse,
   CodingChallengeSubmitResponse,
+  CodingCustomTestCase,
   CodingGradeResult,
   DebugLabGradeResult,
   DebugLabRevealResponse,
@@ -25,9 +27,28 @@ import type { DrawingReference } from "../../state/drawingSubmission";
 export interface DockedCodingSessionBinding {
   challenge: SanitizedCodingChallenge;
   grade?: CodingGradeResult | null | undefined;
-  onSubmit: (challengeId: string, code: string) => Promise<CodingChallengeSubmitResponse>;
+  liveLanguages?: readonly string[] | undefined;
+  onRun?:
+    | ((
+        challengeId: string,
+        code: string,
+        language?: string,
+        customCases?: readonly CodingCustomTestCase[]
+      ) => Promise<CodingChallengeRunResponse>)
+    | undefined;
+  onSubmit: (
+    challengeId: string,
+    code: string,
+    language?: string
+  ) => Promise<CodingChallengeSubmitResponse>;
   onReveal: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
   onGraded: (challenge: SanitizedCodingChallenge, code: string) => void;
+  onOpenSidebar?: (() => void) | undefined;
+  isCodeMaximized?: boolean | undefined;
+  onToggleCodeMaximized?: (() => void) | undefined;
+  onProblemSplitterPointerDown?: ((event: React.PointerEvent<HTMLDivElement>) => void) | undefined;
+  onProblemSplitterKeyDown?: ((event: React.KeyboardEvent<HTMLDivElement>) => void) | undefined;
+  problemPct?: number | undefined;
 }
 
 export interface DockedDebugSessionBinding {
@@ -127,14 +148,19 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
           key={coding.challenge.id}
           challenge={coding.challenge}
           grade={coding.grade ?? null}
+          liveLanguages={coding.liveLanguages}
+          onRun={coding.onRun}
           onSubmit={coding.onSubmit}
           onReveal={coding.onReveal}
           onGraded={coding.onGraded}
           workspacePresentation
+          isCodeMaximized={coding.isCodeMaximized}
+          onToggleCodeMaximized={coding.onToggleCodeMaximized}
           renderSections={({ problemHeader, codeHeader, problemContent, codeContent }) => (
             <div
               className="coding-challenge-workspace-sections"
               data-testid="coding-workspace-sections"
+              data-code-maximized={coding.isCodeMaximized ? "true" : "false"}
             >
               <section
                 id="coding-workspace-problem"
@@ -142,9 +168,38 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
                 aria-label="Problem"
                 tabIndex={-1}
               >
-                <header className="coding-challenge-workspace-pane-header">{problemHeader}</header>
+                <header className="coding-challenge-workspace-pane-header">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {coding.onOpenSidebar && (
+                      <button
+                        type="button"
+                        data-testid="coding-workspace-open-sidebar-wide"
+                        onClick={coding.onOpenSidebar}
+                        title="Open sidebar"
+                        aria-label="Open sidebar"
+                        className="coding-workspace-wide-open-sidebar h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+                      >
+                        <PanelLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+                      </button>
+                    )}
+                    {problemHeader}
+                  </div>
+                </header>
                 <div className="coding-challenge-workspace-pane-content">{problemContent}</div>
               </section>
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize problem and code panes"
+                aria-valuemin={20}
+                aria-valuemax={55}
+                aria-valuenow={Math.round(coding.problemPct ?? 32)}
+                tabIndex={0}
+                data-testid="coding-splitter-problem-code"
+                onPointerDown={coding.onProblemSplitterPointerDown}
+                onKeyDown={coding.onProblemSplitterKeyDown}
+                className="coding-workspace-splitter coding-workspace-splitter-problem"
+              />
               <section
                 id="coding-workspace-code"
                 className="coding-challenge-workspace-code coding-workspace-focus-region"
@@ -153,7 +208,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
               >
                 <header className="coding-challenge-workspace-pane-header">
                   <span className="coding-challenge-workspace-code-title">Code</span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="coding-challenge-workspace-code-header-actions flex items-center gap-1">
                     {codeHeader}
                     {onClose && (
                       <button
@@ -162,7 +217,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
                         title="Close coding workspace"
                         data-testid="docked-lab-close-wide"
                         onClick={onClose}
-                        className="coding-workspace-wide-close inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+                        className="coding-workspace-wide-close inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
                       >
                         <X size={15} aria-hidden="true" />
                       </button>

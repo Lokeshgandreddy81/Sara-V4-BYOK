@@ -261,6 +261,12 @@ describe("CodingChallengeCard & LearnHarness UI invariants", () => {
     assert.ok(html.includes('aria-label="Select language: TypeScript"'));
     assert.ok(html.includes("Code editor (TypeScript)"));
     assert.ok(html.includes("Tab indents · Shift+Tab outdents"));
+    assert.ok(html.includes('data-testid="coding-problem-tab-description"'));
+    assert.ok(html.includes('data-testid="coding-problem-tab-solution"'));
+    assert.ok(html.includes('data-testid="coding-problem-tab-submissions"'));
+    assert.ok(html.includes("Input:"));
+    assert.ok(html.includes("Output:"));
+    assert.ok(!html.includes('data-testid="coding-tray-tab-solution"'));
     assert.ok(!html.includes("Sandboxed execution · 30s timeout"));
     assert.ok(!html.includes("Model solution unlocks after passing all tests"));
   });

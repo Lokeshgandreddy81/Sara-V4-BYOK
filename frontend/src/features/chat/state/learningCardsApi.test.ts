@@ -7,6 +7,7 @@ import {
   rateFlashcard,
   revealCodingSolution,
   revealFlashcard,
+  runCodingChallenge,
   submitCodingChallenge,
   type Fetch,
 } from "./learningCardsApi";
@@ -51,8 +52,24 @@ describe("learningCardsApi", () => {
     assert.notEqual(nextReview?.requestId, first?.requestId);
   });
 
-  it("submits code and reveals the solution", async () => {
+  it("runs preview cases, submits code, and reveals the solution", async () => {
     const calls: Array<{ url: string; body: unknown }> = [];
+    await runCodingChallenge(
+      "c",
+      "chal-1",
+      "f()",
+      "javascript",
+      [{ id: "1", name: "Custom 1", assertionCode: "assertEqual(f(), 1);" }],
+      "u",
+      fakeFetch(200, { passed: true, passedCount: 1, totalCount: 1 }, calls)
+    );
+    assert.equal(calls[0]?.url, "/api/chat/coding/chal-1/run");
+    assert.deepEqual(calls[0]?.body, {
+      conversationId: "c",
+      code: "f()",
+      language: "javascript",
+      customCases: [{ id: "1", name: "Custom 1", assertionCode: "assertEqual(f(), 1);" }],
+    });
     await submitCodingChallenge(
       "c",
       "chal-1",
@@ -60,10 +77,10 @@ describe("learningCardsApi", () => {
       "u",
       fakeFetch(200, { grade: {}, challenge: {} }, calls)
     );
-    assert.equal(calls[0]?.url, "/api/chat/coding/chal-1/submit");
-    assert.deepEqual(calls[0]?.body, { conversationId: "c", code: "f()" });
+    assert.equal(calls[1]?.url, "/api/chat/coding/chal-1/submit");
+    assert.deepEqual(calls[1]?.body, { conversationId: "c", code: "f()" });
     await revealCodingSolution("c", "chal-1", "u", fakeFetch(200, { challenge: {} }, calls));
-    assert.equal(calls[1]?.url, "/api/chat/coding/chal-1/reveal");
+    assert.equal(calls[2]?.url, "/api/chat/coding/chal-1/reveal");
   });
 
   it("surfaces the server's reason when an action fails", async () => {

@@ -121,6 +121,7 @@ export const SanitizedCodingChallengeSchema = z
     hints: z.array(z.string().trim().min(1).max(2_000)).max(20),
     topic: z.string().trim().min(1).max(300).optional(),
     solutionRevealed: z.boolean(),
+    pythonAutoGradeable: z.boolean().optional(),
     referenceSolution: NonWhitespaceStringSchema.max(100_000).optional(),
     createdAt: z.number().int().nonnegative(),
   })
@@ -130,6 +131,7 @@ export const CodingSubmissionSchema = z
   .object({
     challengeId: z.string().trim().min(1).max(120),
     code: NonWhitespaceStringSchema.max(200_000),
+    language: z.string().trim().min(1).max(40).optional(),
     thinking: z.string().max(10_000).optional(),
     revealSolution: z.boolean().optional(),
   })
@@ -187,6 +189,7 @@ export const CodingChallengeSubmitRequestSchema = z
   .object({
     conversationId: z.string().trim().min(1).max(200),
     code: NonWhitespaceStringSchema.max(200_000),
+    language: z.string().trim().min(1).max(40).optional(),
     thinking: z.string().max(10_000).optional(),
     revealSolution: z.boolean().optional(),
   })
@@ -196,6 +199,43 @@ export const CodingChallengeSubmitResponseSchema = z
   .object({
     grade: CodingGradeResultSchema,
     challenge: SanitizedCodingChallengeSchema,
+  })
+  .strict();
+
+export const CodingCustomTestCaseSchema = z
+  .object({
+    id: z.string().trim().min(1).max(80),
+    name: z.string().trim().min(1).max(120),
+    assertionCode: z.string().max(4_000).optional(),
+    expectedOutput: z.string().max(4_000).optional(),
+  })
+  .strict();
+
+export const CodingChallengeRunRequestSchema = z
+  .object({
+    conversationId: z.string().trim().min(1).max(200),
+    code: NonWhitespaceStringSchema.max(200_000),
+    language: z.string().trim().min(1).max(40).optional(),
+    customCases: z.array(CodingCustomTestCaseSchema).max(10).optional(),
+  })
+  .strict();
+
+export const CodingCapabilitiesResponseSchema = z
+  .object({
+    liveLanguages: z.array(z.string().trim().min(1).max(40)).max(20),
+    osSandboxAvailable: z.boolean(),
+  })
+  .strict();
+
+export const CodingChallengeRunResponseSchema = z
+  .object({
+    challengeId: z.string().trim().min(1).max(120),
+    passed: z.boolean(),
+    passedCount: z.number().int().nonnegative(),
+    totalCount: z.number().int().nonnegative(),
+    testResult: CodingTestResultSchema,
+    caseResults: z.array(CodingTestCaseResultSchema).max(200),
+    diagnostics: z.array(CodingDiagnosticSchema).max(200),
   })
   .strict();
 
@@ -221,6 +261,7 @@ export const GradeCodingSubmissionInputSchema = z
   .object({
     challengeId: z.string().trim().min(1).max(120),
     code: NonWhitespaceStringSchema.max(200_000),
+    language: z.string().trim().min(1).max(40).optional(),
     thinking: z.string().max(10_000).optional(),
     revealSolution: z.boolean().optional(),
     timeoutMs: z.number().int().min(50).max(30_000).optional(),

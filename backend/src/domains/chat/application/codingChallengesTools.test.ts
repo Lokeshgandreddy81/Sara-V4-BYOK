@@ -7,6 +7,7 @@ import {
   getCodingChallengeSystemPrompt,
   getCodingChallengeToolDefinitions,
   isCodingChallengeToolName,
+  runCodingChallengePreview,
   toCodingMetadata,
   type CodingChallengeStore,
 } from "./codingChallengesTools.js";
@@ -176,4 +177,170 @@ test("the server chooses the ID of a challenge, and an unknown ID is not found",
   );
   assert.equal(graded.isError, true);
   assert.match(graded.content, /not found/);
+});
+
+test("runCodingChallengePreview executes public and custom cases without recording an attempt or leaking hidden tests", async () => {
+  const store: CodingChallengeStore = new ExerciseStore();
+  const posed = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Add One",
+      prompt: "Return n + 1.",
+      language: "javascript",
+      starterCode: "function addOne(n) { return n; }",
+      testCases: [
+        { id: "pub-1", name: "positive", assertionCode: "assertEqual(addOne(2), 3);" },
+        {
+          id: "hid-1",
+          name: "negative",
+          assertionCode: "assertEqual(addOne(-4), -3);",
+          hidden: true,
+        },
+      ],
+      hints: [],
+      referenceSolution: "```js\nfunction addOne(n) { return n + 1; }\n```",
+    },
+    { store }
+  );
+  assert.ok(posed.challenge);
+
+  const preview = await runCodingChallengePreview(
+    {
+      challengeId: posed.challenge.id,
+      code: "function addOne(n) { return n === 2 ? 3 : 99; }",
+      customCases: [{ id: "1", name: "Custom 1", assertionCode: "assertEqual(addOne(10), 11);" }],
+    },
+    store
+  );
+  assert.equal(preview.error, undefined);
+  assert.ok(preview.result);
+  assert.equal(preview.result.totalCount, 2);
+  assert.equal(preview.result.passedCount, 1);
+  assert.equal(preview.result.passed, false);
+  assert.deepEqual(
+    preview.result.caseResults.map((c) => c.id),
+    ["pub-1", "custom-1"]
+  );
+  assert.equal("referenceSolution" in preview.result, false);
+  assert.equal(store.find(posed.challenge.id)?.attempts, 0);
+  assert.equal(store.find(posed.challenge.id)?.solutionRevealed, false);
+
+  const missing = await runCodingChallengePreview({ challengeId: "missing", code: "x" }, store);
+  assert.equal(missing.notFound, true);
+});
+
+test("captures actual/expected on passing JS and grades compatible Python submissions with hidden tests", async () => {
+  const store: CodingChallengeStore = new ExerciseStore();
+  const posed = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Add One Py",
+      prompt: "Return n + 1.",
+      language: "javascript",
+      starterCode: "function addOne(n) { return n; }",
+      testCases: [
+        { id: "pub-1", name: "positive", assertionCode: "assertEqual(addOne(2), 3);" },
+        {
+          id: "hid-1",
+          name: "negative",
+          assertionCode: "assertEqual(addOne(-4), -3);",
+          hidden: true,
+        },
+      ],
+      hints: [],
+      referenceSolution: "```python\ndef addOne(n): return n + 1\n```",
+    },
+    { store }
+  );
+  assert.equal(posed.challenge?.pythonAutoGradeable, true);
+
+  const jsPass = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    { challengeId: posed.challenge!.id, code: "function addOne(n) { return n + 1; }" },
+    { store }
+  );
+  assert.equal(jsPass.grade?.passed, true);
+  assert.equal(jsPass.grade?.caseResults[0]?.actual, "3");
+  assert.equal(jsPass.grade?.caseResults[0]?.expected, "3");
+
+  const pyStore: CodingChallengeStore = new ExerciseStore();
+  const pyPosed = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Add One Py 2",
+      prompt: "Return n + 1.",
+      language: "javascript",
+      starterCode: "function addOne(n) { return n; }",
+      testCases: [
+        { id: "pub-1", name: "positive", assertionCode: "assertEqual(addOne(2), 3);" },
+        {
+          id: "hid-1",
+          name: "negative",
+          assertionCode: "assertEqual(addOne(-4), -3);",
+          hidden: true,
+        },
+      ],
+      hints: [],
+      referenceSolution: "```python\ndef addOne(n): return n + 1\n```",
+    },
+    { store: pyStore }
+  );
+
+  const pyFail = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: pyPosed.challenge!.id,
+      language: "python",
+      code: "def addOne(n):\n    return 3 if n == 2 else 0\n",
+    },
+    { store: pyStore }
+  );
+  assert.equal(pyFail.grade?.passed, false);
+  assert.equal(pyFail.grade?.passedCount, 1);
+  assert.equal(pyFail.grade?.caseResults[0]?.actual, "3");
+  assert.equal(pyFail.grade?.caseResults[0]?.expected, "3");
+  assert.equal(pyFail.grade?.caseResults[1]?.hidden, true);
+  assert.equal(pyFail.grade?.caseResults[1]?.actual, undefined);
+  assert.equal(pyFail.grade?.caseResults[1]?.error, "Hidden test case failed.");
+  assert.equal(pyFail.grade?.solutionRevealed, false);
+
+  const pyPass = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    {
+      challengeId: pyPosed.challenge!.id,
+      language: "python",
+      code: "def addOne(n):\n    return n + 1\n",
+    },
+    { store: pyStore }
+  );
+  assert.equal(pyPass.grade?.passed, true);
+  assert.equal(pyPass.grade?.solutionRevealed, true);
+
+  const nonTranspilable = await executeCodingChallengeTool(
+    "pose_coding_challenge",
+    {
+      title: "Custom JS",
+      prompt: "p",
+      language: "javascript",
+      starterCode: "function f(x) { return x; }",
+      testCases: [
+        {
+          id: "h1",
+          name: "js only",
+          assertionCode: "assertEqual(f(new Set([1]).size), 1);",
+          hidden: true,
+        },
+      ],
+      hints: [],
+      referenceSolution: "x",
+    },
+    { store: pyStore }
+  );
+  assert.equal(nonTranspilable.challenge?.pythonAutoGradeable, false);
+  const pyRejected = await executeCodingChallengeTool(
+    "grade_coding_submission",
+    { challengeId: nonTranspilable.challenge!.id, language: "python", code: "def f(x): return x" },
+    { store: pyStore }
+  );
+  assert.equal(pyRejected.isError, true);
 });

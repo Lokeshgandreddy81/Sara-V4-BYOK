@@ -26,3 +26,4 @@ export * from "./utils/intelligentUiResolution.js";
 export * from "./utils/visualValidation.js";
 export * from "./utils/displayTitle.js";
 export * from "./utils/ganttSchedule.js";
+export * from "./utils/codingAssertions.js";

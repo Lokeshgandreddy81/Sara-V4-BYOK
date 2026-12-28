@@ -2,8 +2,12 @@ import { randomUUID } from "node:crypto";
 import {
   GradeCodingSubmissionInputSchema,
   PoseCodingChallengeInputSchema,
+  canTranspileCasesToPython,
+  transpileSimpleAssertionToPython,
   type CodingChallenge,
   type CodingChallengeMetadata,
+  type CodingChallengeRunResponse,
+  type CodingCustomTestCase,
   type CodingGradeResult,
   type CodingTestCase,
   type CodingTestCaseResult,
@@ -11,6 +15,11 @@ import {
   type SanitizedCodingChallenge,
 } from "@charan-interiors/contracts";
 import { runCodingTestCases, runCodingTests } from "./codingRunner.js";
+import {
+  getAvailableCodingLanguages,
+  isOsSandboxedLanguage,
+  runOsSandboxedPreview,
+} from "./codingMultiLangRunner.js";
 import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
 
 export type CodingChallengeStore = ExerciseStore<CodingChallenge, CodingGradeResult>;
@@ -93,6 +102,11 @@ export function sanitizeCodingChallenge({
   challenge,
   solutionRevealed,
 }: ExerciseRecord<CodingChallenge, CodingGradeResult>): SanitizedCodingChallenge {
+  const challengeLang = normalizeRunnerLang(challenge.language);
+  const pythonAutoGradeable =
+    !challenge.tests &&
+    (challengeLang === "python" ||
+      canTranspileCasesToPython(challenge.testCases, challenge.starterCode));
   return {
     id: challenge.id,
     title: challenge.title,
@@ -104,6 +118,7 @@ export function sanitizeCodingChallenge({
     hints: [...challenge.hints],
     ...(challenge.topic !== undefined ? { topic: challenge.topic } : {}),
     solutionRevealed,
+    pythonAutoGradeable,
     ...(solutionRevealed ? { referenceSolution: challenge.referenceSolution } : {}),
     createdAt: challenge.createdAt,
   };
@@ -322,6 +337,8 @@ export async function executeCodingChallengeTool(
   }
 
   const { challenge } = record;
+  const challengeLang = normalizeRunnerLang(challenge.language);
+  const requestedLang = normalizeRunnerLang(input.language ?? challenge.language);
   let testResult: CodingTestResult;
   let caseResults: CodingTestCaseResult[];
 
@@ -352,10 +369,56 @@ export async function executeCodingChallengeTool(
         ...(testResult.durationMs !== undefined ? { durationMs: testResult.durationMs } : {}),
       },
     ];
+  } else if (requestedLang === "python") {
+    const caps = await getAvailableCodingLanguages();
+    if (!caps.liveLanguages.includes("python")) {
+      return {
+        isError: true,
+        content: "Live Python sandbox grading is not available on this host.",
+      };
+    }
+    const pythonCases: CodingTestCase[] =
+      challengeLang === "python"
+        ? challenge.testCases
+        : canTranspileCasesToPython(challenge.testCases, challenge.starterCode)
+          ? challenge.testCases.map((tc) => ({
+              ...tc,
+              ...(tc.assertionCode?.trim()
+                ? {
+                    assertionCode:
+                      transpileSimpleAssertionToPython(tc.assertionCode, challenge.starterCode) ??
+                      tc.assertionCode,
+                  }
+                : {}),
+            }))
+          : [];
+    if (pythonCases.length === 0) {
+      return {
+        isError: true,
+        content:
+          "Automated Python grading is unavailable for this challenge because one or more test cases cannot be translated safely.",
+      };
+    }
+    testResult = await runOsSandboxedPreview({
+      language: "python",
+      code: input.code,
+      testCases: pythonCases,
+      timeoutMs: input.timeoutMs ?? 5_000,
+    });
+    const hiddenById = new Map(challenge.testCases.map((tc) => [tc.id, Boolean(tc.hidden)]));
+    caseResults = (testResult.caseResults ?? []).map((res) => ({
+      ...res,
+      ...(hiddenById.get(res.id) ? { hidden: true } : {}),
+    }));
+  } else if (isOsSandboxedLanguage(requestedLang)) {
+    return {
+      isError: true,
+      content: `Automated hidden-test grading is only available for JavaScript, TypeScript, and compatible Python challenges (not ${requestedLang}).`,
+    };
   } else {
     testResult = await runCodingTestCases({
       code: input.code,
-      language: challenge.language,
+      language: requestedLang,
       testCases: challenge.testCases,
       timeoutMs: input.timeoutMs,
     });
@@ -402,5 +465,106 @@ export async function executeCodingChallengeTool(
       ok: true,
       grade,
     }),
+  };
+}
+
+export interface RunCodingChallengePreviewInput {
+  challengeId: string;
+  code: string;
+  language?: string | undefined;
+  customCases?: readonly CodingCustomTestCase[] | undefined;
+}
+
+function normalizeRunnerLang(language: string): string {
+  const key = language.trim().toLowerCase();
+  if (key === "py" || key === "python" || key === "python3") return "python";
+  if (key === "cpp" || key === "c++" || key === "cc" || key === "cxx") return "cpp";
+  if (key === "c") return "c";
+  if (key === "java") return "java";
+  if (key === "ts" || key === "typescript") return "typescript";
+  if (key === "js" || key === "javascript" || key === "node") return "javascript";
+  return key;
+}
+
+/**
+ * Preview execution against public cases and optional learner-supplied custom cases.
+ * JS/TS run in the isolated QuickJS WASM worker; Python/C++/C/Java run inside Sara's
+ * zero-network OS sandbox (`sandbox-exec` / `bwrap`) when available on this host.
+ * Never records a grade, increments attempts, exposes hidden tests, or reveals referenceSolution.
+ */
+export async function runCodingChallengePreview(
+  input: RunCodingChallengePreviewInput,
+  store: CodingChallengeStore
+): Promise<{ result?: CodingChallengeRunResponse; error?: string; notFound?: boolean }> {
+  const record = store.find(input.challengeId);
+  if (!record) {
+    return { notFound: true, error: "Coding challenge not found." };
+  }
+  const { challenge } = record;
+  if (challenge.tests) {
+    return {
+      error: "Preview Run is only available for sandboxed test cases.",
+    };
+  }
+  const challengeLang = normalizeRunnerLang(challenge.language);
+  const requestedLang = normalizeRunnerLang(input.language ?? challenge.language);
+  const sameLanguage = requestedLang === challengeLang;
+  const publicCases: CodingTestCase[] = sameLanguage
+    ? challenge.testCases.filter((tc) => !tc.hidden).map((tc) => ({ ...tc, hidden: false }))
+    : [];
+  const customCases: CodingTestCase[] = (input.customCases ?? [])
+    .slice(0, 10)
+    .filter((tc) => Boolean(tc.assertionCode?.trim() || tc.expectedOutput !== undefined))
+    .map((tc, index) => ({
+      id: `custom-${tc.id.replace(/[^a-zA-Z0-9_-]/g, "") || index + 1}`,
+      name: tc.name.trim() || `Custom ${index + 1}`,
+      ...(tc.assertionCode !== undefined ? { assertionCode: tc.assertionCode } : {}),
+      ...(tc.expectedOutput !== undefined ? { expectedOutput: tc.expectedOutput } : {}),
+      hidden: false,
+    }));
+  const testCases = [...publicCases, ...customCases];
+
+  let testResult: CodingTestResult;
+  if (isOsSandboxedLanguage(requestedLang)) {
+    const caps = await getAvailableCodingLanguages();
+    if (!caps.liveLanguages.includes(requestedLang)) {
+      return {
+        error: `Live ${requestedLang} sandbox execution is not available on this host.`,
+      };
+    }
+    testResult = await runOsSandboxedPreview({
+      language: requestedLang,
+      code: input.code,
+      testCases,
+      timeoutMs: 5_000,
+    });
+  } else {
+    if (testCases.length === 0) {
+      return { error: "No public or custom test cases available to run." };
+    }
+    testResult = await runCodingTestCases({
+      code: input.code,
+      language: requestedLang,
+      testCases,
+      timeoutMs: 5_000,
+    });
+  }
+  const caseResults = (testResult.caseResults ?? []).map((res) => ({
+    ...res,
+    hidden: false,
+  }));
+  const passedCount = caseResults.filter((r) => r.passed).length;
+  const totalCount = caseResults.length;
+  const passed = testResult.status === "passed" && passedCount === totalCount && totalCount > 0;
+  return {
+    result: {
+      challengeId: challenge.id,
+      passed,
+      passedCount,
+      totalCount,
+      testResult,
+      caseResults,
+      diagnostics: testResult.diagnostics ?? [],
+    },
   };
 }

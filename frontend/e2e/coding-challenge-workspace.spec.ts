@@ -20,6 +20,7 @@ const challenge = {
   hiddenTestCount: 1,
   hints: ["Track the values you have already seen."],
   solutionRevealed: false,
+  pythonAutoGradeable: true,
   referenceSolution: "function twoSum(nums, target) { return []; }",
   createdAt: 1_700_000_000_000,
 };
@@ -78,27 +79,33 @@ async function expectSaraToFollowWorkspaceInTabOrder(
   expect(domOrderOk).toBe(true);
 
   if (browserName === "chromium") {
-    // Full forward chain: Problem -> (Code on wide) -> Sara.
+    // Full forward chain: Problem -> (Problem|Code splitter -> Code -> Code|Sara splitter on wide) -> Sara.
     expect(await focusEdgeControl(problem, "last")).toBe(true);
     await page.keyboard.press("Tab");
-    await expectActiveIn(
-      page,
-      mode === "wide" ? "#coding-workspace-code" : "#coding-workspace-sara"
-    );
-
     if (mode === "wide") {
+      await expectActiveIn(page, '[data-testid="coding-splitter-problem-code"]');
+      await page.keyboard.press("Tab");
+      await expectActiveIn(page, "#coding-workspace-code");
+
       expect(await focusEdgeControl(code, "last")).toBe(true);
       await page.keyboard.press("Tab");
+      await expectActiveIn(page, '[data-testid="coding-splitter-code-sara"]');
+      await page.keyboard.press("Tab");
+      await expectActiveIn(page, "#coding-workspace-sara");
+    } else {
       await expectActiveIn(page, "#coding-workspace-sara");
     }
 
-    // Full reverse chain: Sara -> (Code on wide) -> Problem.
+    // Full reverse chain: Sara -> (Code|Sara splitter -> Code on wide) -> Problem.
     expect(await focusEdgeControl(sara, "first")).toBe(true);
     await page.keyboard.press("Shift+Tab");
-    await expectActiveIn(
-      page,
-      mode === "wide" ? "#coding-workspace-code" : "#coding-workspace-problem"
-    );
+    if (mode === "wide") {
+      await expectActiveIn(page, '[data-testid="coding-splitter-code-sara"]');
+      await page.keyboard.press("Shift+Tab");
+      await expectActiveIn(page, "#coding-workspace-code");
+    } else {
+      await expectActiveIn(page, "#coding-workspace-problem");
+    }
   }
 
   // Wrap boundary: Sara's last control does not loop back into Problem or Code.
@@ -140,6 +147,7 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
 
   const split = page.locator(".chat-preview-split");
   await expect(split).toHaveAttribute("data-coding-workspace-active", "true");
+  await expect(page.locator(".chat-main-header")).toHaveCount(0);
   await expect(split).toHaveCSS("display", "grid");
   const problem = page.getByRole("region", { name: "Problem" });
   const code = page.getByRole("region", { name: "Code" });
@@ -151,9 +159,12 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
     "data-target-id",
     challenge.id
   );
-  // Wide mode integrates Close into the Code header and suppresses the redundant top strip and Open button.
+  // Wide mode hides the global chat navbar so Problem / Code / Sara start cleanly at the top,
+  // integrates Close into the Code header, and suppresses the redundant top strip and Open button.
+  await expect(page.locator(".chat-main-header")).toHaveCount(0);
   await expect(page.locator("[data-coding-lab-panel-header='true']")).toBeHidden();
   await expect(page.getByTestId("docked-lab-close-wide")).toBeVisible();
+  await expect(page.getByTestId("coding-card-hidden-count")).toHaveCount(0);
   await expect(sara.log.getByTestId("dock-coding-lab-button")).toBeHidden();
   await expect(page.getByTestId("coding-workspace-sections")).toHaveCount(1);
   await expect(page.getByTestId("coding-editor-textarea")).toHaveCount(1);
@@ -162,11 +173,14 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
   await expect(problem).toHaveCSS("overflow-y", "auto");
   await expect(code).toHaveCSS("overflow-y", "auto");
 
+  // Wait for lazy CodeMirror 6 editor to mount before measuring/capturing.
+  const editorShell = page.locator('[data-coding-editor-engine="codemirror6"]');
+  await expect(editorShell).toBeVisible();
   const [problemBox, codeBox, chatBox, editorBox] = await Promise.all([
     problem.boundingBox(),
     code.boundingBox(),
     chat.boundingBox(),
-    page.getByTestId("coding-editor-textarea").boundingBox(),
+    editorShell.boundingBox(),
   ]);
   expect(problemBox).not.toBeNull();
   expect(codeBox).not.toBeNull();
@@ -174,12 +188,38 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
   expect(editorBox).not.toBeNull();
   expect(problemBox!.x).toBeLessThan(codeBox!.x);
   expect(codeBox!.x).toBeLessThan(chatBox!.x);
-  // Panes fill the full split height without collapsing.
+  await expect(page.getByTestId("coding-problem-examples")).toBeVisible();
+  await expect(page.getByTestId("coding-problem-examples")).toContainText("Input:");
+  await expect(page.getByTestId("coding-problem-examples")).toContainText("Output:");
+  await expect(page.getByTestId("coding-problem-tab-description")).toBeVisible();
+  await expect(page.getByTestId("coding-problem-tab-solution")).toBeVisible();
+  await expect(page.getByTestId("coding-problem-tab-submissions")).toBeVisible();
+  await expect(page.getByTestId("coding-bottom-tray")).toBeVisible();
+  await expect(page.getByTestId("coding-tray-tab-testcase")).toBeVisible();
+  await expect(page.getByTestId("coding-tray-tab-result")).toBeVisible();
+  await expect(page.getByTestId("coding-tray-tab-solution")).toHaveCount(0);
+  await expect(page.getByTestId("coding-undo-button")).toBeVisible();
+  await expect(page.getByTestId("coding-redo-button")).toBeVisible();
+  await expect(page.getByTestId("coding-search-button")).toBeVisible();
+  await expect(page.getByTestId("coding-format-button")).toBeVisible();
+  await expect(page.getByTestId("coding-settings-button")).toBeVisible();
+  await expect(page.getByTestId("coding-maximize-button")).toBeVisible();
+  await expect(page.getByTestId("coding-run-button")).toBeVisible();
+  await expect(page.getByTestId("coding-submit-button")).toBeVisible();
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Ln 1, Col 1");
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 2");
+  await expect(page.getByTestId("coding-splitter-problem-code")).toBeVisible();
+  await expect(page.getByTestId("coding-splitter-code-sara")).toBeVisible();
+  await expect(page.getByTestId("coding-tray-resizer")).toBeVisible();
+  // Panes fill the full split height from the very top edge without collapsing.
+  expect(problemBox!.y).toBeLessThan(24);
+  expect(codeBox!.y).toBeLessThan(24);
+  expect(chatBox!.y).toBeLessThan(24);
   expect(problemBox!.height).toBeGreaterThan(chatBox!.height * 0.95);
   expect(codeBox!.height).toBeGreaterThan(chatBox!.height * 0.95);
   expect(editorBox!.width).toBeGreaterThan(codeBox!.width * 0.85);
-  expect(editorBox!.height).toBeGreaterThanOrEqual(600);
-  expect(editorBox!.height).toBeGreaterThan(codeBox!.height * 0.65);
+  expect(editorBox!.height).toBeGreaterThanOrEqual(500);
+  expect(editorBox!.height).toBeGreaterThan(codeBox!.height * 0.55);
 
   const cwd = process.cwd();
   const repoRoot = path.basename(cwd) === "frontend" ? path.resolve(cwd, "..") : cwd;
@@ -191,9 +231,37 @@ test("opens a coding challenge in a wide Problem / Code / Sara workspace", async
     animations: "disabled",
   });
 
+  // Verify Editor Settings popover changes Spaces live and Maximize toggles split cleanly.
+  await page.getByTestId("coding-settings-button").click();
+  await expect(page.getByTestId("coding-settings-popover")).toBeVisible();
+  await page.getByTestId("coding-setting-tab-4").click();
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 4");
+  await page.getByTestId("coding-setting-tab-auto").click();
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 2");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("coding-settings-popover")).toBeHidden();
+
+  // Keyboard resize horizontal bottom tray and vertical splitter.
+  const initialTrayBox = await page.getByTestId("coding-bottom-tray").boundingBox();
+  await page.getByTestId("coding-tray-resizer").focus();
+  await page.keyboard.press("ArrowUp");
+  const tallerTrayBox = await page.getByTestId("coding-bottom-tray").boundingBox();
+  expect(tallerTrayBox!.height).toBeGreaterThan(initialTrayBox!.height + 10);
+  await page.keyboard.press("ArrowDown");
+
+  await page.getByTestId("coding-maximize-button").click();
+  await expect(split).toHaveAttribute("data-coding-code-maximized", "true");
+  await expect(problem).toBeHidden();
+  await expect(chat).toBeHidden();
+  await page.getByTestId("coding-maximize-button").click();
+  await expect(split).toHaveAttribute("data-coding-code-maximized", "false");
+  await expect(problem).toBeVisible();
+  await expect(chat).toBeVisible();
+
   await expectSaraToFollowWorkspaceInTabOrder(page, "wide", browserName);
   await page.getByTestId("docked-lab-close-wide").click();
   await expect(page.getByTestId("docked-lab-panel")).toBeHidden();
+  await expect(page.locator(".chat-main-header")).toBeVisible();
   await expect(sara.log.getByTestId("dock-coding-lab-button")).toBeFocused();
 });
 
@@ -217,9 +285,11 @@ test("adapts pane controls to the measured canvas at phone, tablet, and desktop 
   const canvas = page.getByRole("main", { name: "Chat canvas" });
   const split = page.locator(".chat-preview-split");
   await expect(split).toHaveAttribute("data-coding-workspace-active", "true");
+  await expect(page.locator(".chat-main-header")).toHaveCount(0);
   const narrowControls = page.locator(
     '[data-testid="coding-workspace-pane-controls"][data-show-sara="true"]'
   );
+  await expect(narrowControls.getByTestId("coding-workspace-open-sidebar")).toBeVisible();
   const mediumControls = page.locator(
     '[data-testid="coding-workspace-pane-controls"][data-show-sara="false"]'
   );
@@ -231,9 +301,18 @@ test("adapts pane controls to the measured canvas at phone, tablet, and desktop 
   for (const viewportWidth of [320, 375, 640, 768, 1024, 1280, 1440]) {
     await test.step(`viewport ${viewportWidth}px`, async () => {
       await page.setViewportSize({ width: viewportWidth, height: 900 });
+      // Allow any sidebar collapse/expand transition to settle before measuring the canvas width.
+      let previousWidth = -1;
+      await expect
+        .poll(async () => {
+          const current = await canvas.evaluate((element) => element.clientWidth);
+          const settled = current > 0 && current === previousWidth;
+          previousWidth = current;
+          return settled;
+        })
+        .toBe(true);
       const canvasWidth = await canvas.evaluate((element) => element.clientWidth);
       expect(canvasWidth).toBeGreaterThan(0);
-      await expect.poll(() => canvas.evaluate((element) => element.clientWidth)).toBe(canvasWidth);
 
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
@@ -262,9 +341,7 @@ test("adapts pane controls to the measured canvas at phone, tablet, and desktop 
         expect(problemBox!.height).toBeGreaterThan(chatBox!.height * 0.95);
         if (viewportWidth === 1024) {
           await expect(page.getByRole("button", { name: /Jump to latest message/i })).toBeHidden();
-          await expect(
-            page.getByRole("button", { name: /Jump to latest message/i })
-          ).toBeHidden();
+          await expect(page.getByRole("button", { name: /Jump to latest message/i })).toBeHidden();
           await page.screenshot({
             path: path.join(captures, "two-pane-medium-light.png"),
             scale: "css",
@@ -347,7 +424,9 @@ test("renders dark-mode coding workspace cleanly across wide, medium, and narrow
   await expect(page.locator("html")).toHaveAttribute("data-color-theme", "gemini-dark");
   await expect(page.locator("html")).toHaveAttribute("data-color-scheme", "dark");
   await expect(split).toHaveAttribute("data-coding-workspace-active", "true");
+  await expect(page.locator(".chat-main-header")).toHaveCount(0);
   await expect(page.getByText("Answer 1.", { exact: true })).toBeVisible();
+  await expect(page.locator('[data-coding-editor-engine="codemirror6"]')).toBeVisible();
 
   const cwd = process.cwd();
   const repoRoot = path.basename(cwd) === "frontend" ? path.resolve(cwd, "..") : cwd;
@@ -365,6 +444,13 @@ test("renders dark-mode coding workspace cleanly across wide, medium, and narrow
   await expect(page.getByText("Answer 1.", { exact: true })).toBeVisible();
   await page.screenshot({
     path: path.join(captures, "two-pane-medium-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
+  await page.getByRole("button", { name: "Show Code pane" }).click();
+  await expect(page.locator('[data-coding-editor-engine="codemirror6"]')).toBeVisible();
+  await page.screenshot({
+    path: path.join(captures, "code-editor-medium-dark.png"),
     scale: "css",
     animations: "disabled",
   });
@@ -394,7 +480,273 @@ test("renders dark-mode coding workspace cleanly across wide, medium, and narrow
       scale: "css",
       animations: "disabled",
     });
+    await narrowPage.getByRole("button", { name: "Show Code pane" }).click();
+    await expect(narrowPage.locator('[data-coding-editor-engine="codemirror6"]')).toBeVisible();
+    await expect(narrowPage.getByTestId("coding-card-hidden-count")).toHaveCount(0);
+    const langBox = await narrowPage.getByTestId("coding-card-language").boundingBox();
+    const resetBox = await narrowPage.getByTestId("coding-reset-button").boundingBox();
+    expect(langBox).not.toBeNull();
+    expect(resetBox).not.toBeNull();
+    expect(Math.abs(langBox!.height - resetBox!.height)).toBeLessThanOrEqual(2);
+    expect(langBox!.height).toBeLessThanOrEqual(30);
+    const trayBox = await narrowPage.getByTestId("coding-bottom-tray").boundingBox();
+    const toggleBox = await narrowPage.getByTestId("coding-tray-toggle").boundingBox();
+    expect(trayBox).not.toBeNull();
+    expect(toggleBox).not.toBeNull();
+    expect(toggleBox!.x + toggleBox!.width).toBeLessThanOrEqual(trayBox!.x + trayBox!.width + 1);
+    for (const tabId of ["coding-tray-tab-testcase", "coding-tray-tab-result"]) {
+      const box = await narrowPage.getByTestId(tabId).boundingBox();
+      expect(box, `${tabId} should have boundingBox`).not.toBeNull();
+      expect(box!.height, `${tabId} should stay single-line`).toBeLessThanOrEqual(32);
+    }
+    const caseBody = narrowPage.getByTestId("coding-testcase-card");
+    await expect(caseBody).toBeVisible();
+    await expect(caseBody).toContainText("Input:");
+    await expect(caseBody).toContainText("Output:");
+    expect(
+      await caseBody.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      "Case 1 assertion should not clip horizontally on 375px"
+    ).toBe(true);
+    await narrowPage.screenshot({
+      path: path.join(captures, "code-editor-narrow-dark.png"),
+      scale: "css",
+      animations: "disabled",
+    });
+    await narrowPage.getByTestId("coding-tray-tab-result").click();
+    await expect(narrowPage.getByTestId("coding-result-panel")).toBeVisible();
+    await narrowPage.getByTestId("coding-tray-tab-testcase").click();
   } finally {
     await narrowContext.close();
   }
+});
+
+test("supports CodeMirror 6 Python 4-space indentation, auto-close pairs, autocomplete, and Escape layering", async ({
+  page,
+}) => {
+  await seedColorTheme(page, "gemini-dark");
+  await page.setViewportSize({ width: 1600, height: 960 });
+  const sara = await openSara(page, {
+    providers: ["anthropic"],
+    done: () => ({ coding: { mode: "coding", challenge } }),
+  });
+  await page.route("**/api/chat/coding/capabilities", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        liveLanguages: ["javascript", "typescript", "python", "cpp", "c", "java"],
+        osSandboxAvailable: true,
+      }),
+    });
+  });
+
+  await sara.ask("Give me a coding challenge.");
+  await expect(sara.log.getByTestId("coding-challenge-session")).toBeVisible();
+  await sara.log.getByTestId("dock-coding-lab-button").click();
+
+  const editorShell = page.locator('[data-coding-editor-engine="codemirror6"]');
+  const editor = page.getByTestId("coding-editor-textarea");
+  await expect(editorShell).toBeVisible();
+  await expect(editorShell).toHaveAttribute("data-coding-editor-language", "javascript");
+
+  // Reset, Undo, and Redo all start disabled until user edits.
+  const resetBtn = page.getByTestId("coding-reset-button");
+  await expect(resetBtn).toBeDisabled();
+  await expect(page.getByTestId("coding-undo-button")).toBeDisabled();
+  await expect(page.getByTestId("coding-redo-button")).toBeDisabled();
+
+  // Switch to Python via dropdown: untouched starter stub converts automatically to Python def!
+  await page.getByTestId("coding-card-language").click();
+  await page.getByTestId("coding-lang-option-python").click();
+  await expect(editorShell).toHaveAttribute("data-coding-editor-language", "python");
+  await expect(editor).toContainText("def twoSum(nums, target):");
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 4");
+  await expect(page.getByTestId("coding-run-button")).toBeVisible();
+  await expect(page.getByTestId("coding-submit-button")).toHaveText("Submit");
+  await expect(page.locator(`#coding-editor-hint-${challenge.id}`)).toContainText(
+    "⌘/Ctrl+Enter runs"
+  );
+
+  // Search button opens CodeMirror Find panel; Escape closes it without leaving indentation mode.
+  await page.getByTestId("coding-search-button").click();
+  await expect(page.locator(".cm-search")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".cm-search")).toBeHidden();
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 4");
+
+  // Replace buffer with Python code matching the starter signature and verify Enter auto-indents 4 spaces after ':'.
+  await editor.click();
+  const selectAll = process.platform === "darwin" ? "Meta+a" : "Control+a";
+  await page.keyboard.press(selectAll);
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("def twoSum(nums, target):");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("seen = {}");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("for i, val in enume");
+
+  const tooltip = page.locator(".cm-tooltip-autocomplete");
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip).toContainText("enumerate");
+  await expect(tooltip).not.toContainText("for enumerate");
+  await expect(page.getByTestId("coding-problem-examples")).toContainText("Input:");
+  await expect(page.getByTestId("coding-problem-examples")).toContainText("Output:");
+  await expect(page.getByTestId("coding-bottom-tray")).toContainText("Input:");
+  await expect(page.getByTestId("coding-bottom-tray")).toContainText("Output:");
+  await expect(page.getByTestId("coding-bottom-tray")).toContainText("Case 1");
+
+  const cwd = process.cwd();
+  const repoRoot = path.basename(cwd) === "frontend" ? path.resolve(cwd, "..") : cwd;
+  const captures = path.join(repoRoot, "specs/coding-challenge-workspace/assets");
+  mkdirSync(captures, { recursive: true });
+  await page.screenshot({
+    path: path.join(captures, "code-editor-python-autocomplete-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
+
+  // First Escape closes autocomplete WITHOUT leaving indentation mode.
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toBeHidden();
+  await expect(page.locator(`#coding-editor-hint-${challenge.id}`)).toContainText("Tab indents");
+
+  // Re-open autocomplete with Ctrl+Space, accept with Tab.
+  await page.keyboard.press("Control+Space");
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(editor).toContainText("enumerate");
+
+  // Verify Python 4-space auto-indentation inside the editor buffer.
+  const pythonLines = await editor.locator(".cm-line").allTextContents();
+  expect(pythonLines[1]).toBe("    seen = {}");
+  expect(pythonLines[2]).toBe("    for i, val in enumerate");
+
+  // Second Escape (no popup open) toggles focus-navigation mode.
+  await page.keyboard.press("Escape");
+  await expect(page.locator(`#coding-editor-hint-${challenge.id}`)).toContainText(
+    "Tab moves between controls"
+  );
+
+  // Reset starter code restores the active language's starter stub and re-disables the button.
+  await expect(resetBtn).toBeEnabled();
+  await resetBtn.click();
+  await expect(editor).toContainText("def twoSum(nums, target):");
+  await expect(resetBtn).toBeDisabled();
+
+  // Verify JS auto-closing brackets and smart Enter inside braces.
+  await page.getByTestId("coding-card-language").click();
+  await page.getByTestId("coding-lang-option-javascript").click();
+  await editor.click();
+  await page.keyboard.press("Escape"); // back to indentation mode
+  await expect(page.locator(`#coding-editor-hint-${challenge.id}`)).toContainText(
+    "⌘/Ctrl+Enter runs"
+  );
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Spaces: 2");
+  await page.keyboard.press(selectAll);
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("function f() {");
+  await expect(editor).toContainText("function f() {}");
+  await page.keyboard.press("Enter");
+  const jsLines = await editor.locator(".cm-line").allTextContents();
+  expect(jsLines.length).toBeGreaterThanOrEqual(3);
+  expect(jsLines[1]).toMatch(/^ {2}/);
+  await expect(page.getByTestId("coding-editor-statusbar")).toContainText("Ln 2, Col 3");
+
+  // Add a custom testcase, run preview via /api/chat/coding/:id/run, and verify verdict + runtime UI.
+  let capturedCustomAssertion = "";
+  await page.route("**/api/chat/coding/*/run", async (route) => {
+    const body = route.request().postDataJSON() as {
+      customCases?: Array<{ assertionCode?: string }>;
+    };
+    capturedCustomAssertion = body.customCases?.[0]?.assertionCode ?? "";
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        challengeId: challenge.id,
+        passed: true,
+        passedCount: 2,
+        totalCount: 2,
+        testResult: {
+          status: "passed",
+          exitCode: 0,
+          stdout: "",
+          stderr: "",
+          stdoutTruncated: false,
+          stderrTruncated: false,
+          durationMs: 4,
+        },
+        caseResults: [
+          {
+            id: "public-pair",
+            name: "basic pair",
+            passed: true,
+            hidden: false,
+            actual: "[0, 1]",
+            expected: "[0, 1]",
+            durationMs: 2,
+          },
+          {
+            id: "custom-1",
+            name: "Custom 1",
+            passed: true,
+            hidden: false,
+            actual: "[0, 1]",
+            expected: "[0, 1]",
+            durationMs: 2,
+          },
+        ],
+        diagnostics: [],
+      }),
+    });
+  });
+  // Verify Format button indents JS cleanly and Submissions/Solution tabs work in left pane.
+  await editor.click();
+  await page.keyboard.press(selectAll);
+  await page.keyboard.press("Backspace");
+  await page.keyboard.insertText(
+    "function twoSum(nums, target) {\nconst seen = new Map();\nfor (let i = 0; i < nums.length; i++) {\nconst need = target - nums[i];\nif (seen.has(need)) return [seen.get(need), i];\nseen.set(nums[i], i);\n}\nreturn [];\n}"
+  );
+  await page.getByTestId("coding-format-button").click();
+  const formattedLines = await editor.locator(".cm-line").allTextContents();
+  expect(formattedLines[1]).toBe("  const seen = new Map();");
+  await page.getByTestId("coding-problem-tab-submissions").click();
+  await expect(page.getByTestId("coding-submissions-panel")).toContainText(
+    "No submissions in this session yet."
+  );
+  await page.getByTestId("coding-problem-tab-solution").click();
+  await expect(page.getByTestId("coding-solution-panel")).toBeVisible();
+  await page.getByTestId("coding-problem-tab-description").click();
+
+  await page.getByTestId("coding-add-custom-case").click();
+  const customInput = page.getByTestId("coding-custom-case-input");
+  await expect(customInput).toBeVisible();
+  await customInput.fill("assertEqual(twoSum([3, 3], 6), [0, 1]);");
+  await page.getByTestId("coding-run-button").click();
+  await expect(page.getByTestId("coding-result-badge")).toHaveText("Passed");
+  await expect(page.getByTestId("coding-result-preview-tag")).toHaveText("Run preview");
+  await expect(page.getByTestId("coding-result-stale-tag")).toHaveCount(0);
+  await expect(page.getByTestId("coding-result-runtime")).toContainText("4ms");
+  await expect(page.getByTestId("coding-result-assertion-card")).toContainText("Input:");
+  await expect(page.getByTestId("coding-result-assertion-card")).toContainText("Output:");
+  await expect(page.getByTestId("coding-result-assertion-card")).toContainText("Expected:");
+  expect(capturedCustomAssertion).toBe("assertEqual(twoSum([3, 3], 6), [0, 1]);");
+  const resultTrayBox = await page.getByTestId("coding-bottom-tray").boundingBox();
+  const assertionBox = await page.getByTestId("coding-result-assertion-card").boundingBox();
+  expect(resultTrayBox).not.toBeNull();
+  expect(assertionBox).not.toBeNull();
+  expect(assertionBox!.y + assertionBox!.height).toBeLessThanOrEqual(
+    resultTrayBox!.y + resultTrayBox!.height - 6
+  );
+
+  await page.screenshot({
+    path: path.join(captures, "code-editor-verdict-dark.png"),
+    scale: "css",
+    animations: "disabled",
+  });
+
+  // Editing code after a run marks the previous verdict stale so it never misleads learners.
+  await editor.click();
+  await page.keyboard.type(" // edit");
+  await expect(page.getByTestId("coding-result-stale-tag")).toHaveText("Code edited");
 });

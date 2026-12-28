@@ -1,4 +1,5 @@
 import type {
+  CodingChallengeRunRequest,
   CodingChallengeSubmitRequest,
   DebugLabSubmitRequest,
   FlashcardBatchSaveRequest,
@@ -12,8 +13,10 @@ import type { Request, Response } from "express";
 import { getRequestIdentity } from "../../../platform/auth/identity.js";
 import {
   executeCodingChallengeTool,
+  runCodingChallengePreview,
   sanitizeCodingChallenge,
 } from "../application/codingChallengesTools.js";
+import { getAvailableCodingLanguages } from "../application/codingMultiLangRunner.js";
 import { executeDebugLabTool, sanitizeDebugLabChallenge } from "../application/debugLabTools.js";
 import type { ExerciseGrade, ExerciseRecord, ExerciseStore } from "../application/exerciseStore.js";
 import { resolveDocumentDeckConversationId } from "../application/flashcardsDraftService.js";
@@ -316,6 +319,31 @@ const DEBUG = {
   sanitize: sanitizeDebugLabChallenge,
 };
 const SQL = { name: "SQL lab challenge", sessions: sqlSessions, sanitize: sanitizeSqlChallenge };
+
+export async function handleGetCodingCapabilities(_req: Request, res: Response): Promise<void> {
+  const caps = await getAvailableCodingLanguages();
+  res.status(200).json(caps);
+}
+
+export async function handleRunCodingChallenge(req: Request, res: Response): Promise<void> {
+  const challengeId = req.params["challengeId"] ?? "";
+  const { conversationId, code, language, customCases } = req.body as CodingChallengeRunRequest;
+  const owner = ownerOf(req, conversationId);
+  const store = await codingSessions.read(owner);
+  const outcome = await runCodingChallengePreview(
+    { challengeId, code, language, customCases },
+    store
+  );
+  if (outcome.notFound) {
+    res.status(404).json({ error: outcome.error, requestId: req.id });
+    return;
+  }
+  if (!outcome.result) {
+    res.status(400).json({ error: outcome.error ?? "Could not run code.", requestId: req.id });
+    return;
+  }
+  res.status(200).json(outcome.result);
+}
 
 export function handleSubmitCodingChallenge(req: Request, res: Response): Promise<void> {
   const { conversationId: _, ...submission } = req.body as CodingChallengeSubmitRequest;

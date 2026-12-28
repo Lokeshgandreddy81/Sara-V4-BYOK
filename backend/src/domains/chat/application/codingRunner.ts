@@ -472,7 +472,14 @@ const SANDBOX_BOOTSTRAP = `"use strict";
     error.name = "AssertionError";
     return error;
   };
+  let hasAssertion = false;
+  let lastActual = "";
+  let lastExpected = "";
+  const capVal = (text) => (text.length > 4000 ? text.slice(0, 4000) : text);
   const assertEqual = (actual, expected, message) => {
+    hasAssertion = true;
+    lastActual = capVal(format(actual));
+    lastExpected = capVal(format(expected));
     if (!deepEqual(actual, expected)) {
       throw assertionError(message ?? "Expected " + format(expected) + ", received " + format(actual));
     }
@@ -489,6 +496,10 @@ const SANDBOX_BOOTSTRAP = `"use strict";
   globalThis.assertEqual = assertEqual;
   globalThis.assertDeepEqual = assertEqual;
   const drain = () => ({ first: out, second: err });
+  const readAssertion = () => ({
+    first: hasAssertion ? lastActual : "__SARA_NO_ASSERT__",
+    second: hasAssertion ? lastExpected : "__SARA_NO_ASSERT__",
+  });
   const describe = (error) => {
     if (error === null || (typeof error !== "object" && typeof error !== "function")) {
       return { first: toStr(error), second: "" };
@@ -499,7 +510,7 @@ const SANDBOX_BOOTSTRAP = `"use strict";
     try { const s = error.stack; stack = typeof s === "string" ? s : ""; } catch {}
     return { first: message, second: stack };
   };
-  return { drain, describe };
+  return { drain, readAssertion, describe };
 })()`;
 
 /**
@@ -534,6 +545,7 @@ const { code, testCases, timeoutMs, bootstrap, memoryBytes, modules } = workerDa
     };
     const helpers = context.unwrapResult(context.evalCode(bootstrap, "sandbox-bootstrap.js"));
     const drain = context.getProp(helpers, "drain");
+    const readAssertion = context.getProp(helpers, "readAssertion");
     const describe = context.getProp(helpers, "describe");
     const ask = (helper, ...args) => {
       const answer = within(1000, () => context.callFunction(helper, context.undefined, ...args));
@@ -542,7 +554,7 @@ const { code, testCases, timeoutMs, bootstrap, memoryBytes, modules } = workerDa
     };
 
     const started = performance.now();
-    const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0 };
+    const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0, actual: undefined, expected: undefined };
     const evaluate = (source, name) => {
       const answer = within(timeoutMs, () => context.evalCode(source, name));
       if (!answer.error) return answer.value;
@@ -565,6 +577,13 @@ const { code, testCases, timeoutMs, bootstrap, memoryBytes, modules } = workerDa
     }
     result.passed = value !== undefined;
     [result.out, result.err] = ask(drain);
+    const [rawActual, rawExpected] = ask(readAssertion);
+    if (rawActual !== "__SARA_NO_ASSERT__" && rawActual !== "") {
+      result.actual = rawActual;
+    }
+    if (rawExpected !== "__SARA_NO_ASSERT__" && rawExpected !== "") {
+      result.expected = rawExpected;
+    }
     result.durationMs = Math.round(performance.now() - started);
     cases.push(result);
   }
@@ -580,6 +599,8 @@ interface SandboxCaseResult {
   error: string;
   stack: string;
   durationMs: number;
+  actual?: string | undefined;
+  expected?: string | undefined;
 }
 
 const SANDBOX_MEMORY_BYTES = 64 * 1024 * 1024;
@@ -731,7 +752,14 @@ export async function runCodingTestCases({
         : ran.error || "Execution error";
       stderr.append(`${msg}\n`);
       diagnostics.push(...extractCodingDiagnostics(ran.stack || msg, msg));
-      caseResults.push({ ...base, passed: false, error: msg, durationMs });
+      caseResults.push({
+        ...base,
+        passed: false,
+        error: msg,
+        durationMs,
+        ...(ran.actual !== undefined ? { actual: ran.actual } : {}),
+        ...(ran.expected !== undefined ? { expected: ran.expected } : {}),
+      });
       return;
     }
     if (!tc.assertionCode?.trim() && tc.expectedOutput !== undefined) {
@@ -748,8 +776,22 @@ export async function runCodingTestCases({
         });
         return;
       }
+      caseResults.push({
+        ...base,
+        passed: true,
+        actual: actualOut,
+        expected: expectedOut,
+        durationMs,
+      });
+      return;
     }
-    caseResults.push({ ...base, passed: true, durationMs });
+    caseResults.push({
+      ...base,
+      passed: true,
+      durationMs,
+      ...(ran.actual !== undefined ? { actual: ran.actual } : {}),
+      ...(ran.expected !== undefined ? { expected: ran.expected } : {}),
+    });
   });
 
   const allPassed = caseResults.length > 0 && caseResults.every((r) => r.passed);

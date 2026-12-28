@@ -104,6 +104,7 @@ export interface SanitizedCodingChallenge {
   hints: string[];
   topic?: string | undefined;
   solutionRevealed: boolean;
+  pythonAutoGradeable?: boolean | undefined;
   referenceSolution?: string | undefined;
   createdAt: number;
 }
@@ -111,6 +112,7 @@ export interface SanitizedCodingChallenge {
 export interface CodingSubmission {
   challengeId: string;
   code: string;
+  language?: string | undefined;
   thinking?: string | undefined;
   revealSolution?: boolean | undefined;
 }
@@ -156,6 +158,7 @@ export interface CodingChallengeRevealResponse {
 export interface CodingChallengeSubmitRequest {
   conversationId: string;
   code: string;
+  language?: string | undefined;
   thinking?: string | undefined;
   revealSolution?: boolean | undefined;
 }
@@ -163,6 +166,35 @@ export interface CodingChallengeSubmitRequest {
 export interface CodingChallengeSubmitResponse {
   grade: CodingGradeResult;
   challenge: SanitizedCodingChallenge;
+}
+
+export interface CodingCustomTestCase {
+  id: string;
+  name: string;
+  assertionCode?: string | undefined;
+  expectedOutput?: string | undefined;
+}
+
+export interface CodingChallengeRunRequest {
+  conversationId: string;
+  code: string;
+  language?: string | undefined;
+  customCases?: CodingCustomTestCase[] | undefined;
+}
+
+export interface CodingCapabilitiesResponse {
+  liveLanguages: string[];
+  osSandboxAvailable: boolean;
+}
+
+export interface CodingChallengeRunResponse {
+  challengeId: string;
+  passed: boolean;
+  passedCount: number;
+  totalCount: number;
+  testResult: CodingTestResult;
+  caseResults: CodingTestCaseResult[];
+  diagnostics: CodingDiagnostic[];
 }
 
 export const CODING_DIAGNOSTIC_SUPPORTED_LANGUAGES = [
