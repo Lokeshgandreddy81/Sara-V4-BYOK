@@ -8,6 +8,7 @@ import {
   type ChatSwarmState,
   type ChatSwarmDigest,
   type DrawingPadMetadata,
+  type GoalState,
   type SideChatMetadata,
   type SessionNotesMetadata,
   type TeamPreset,
@@ -43,6 +44,13 @@ import {
 } from "../../skills/application/chatSkillContext.js";
 import { runAnthropicToolLoop } from "../../skills/application/anthropicToolLoop.js";
 import { steeringNoteActivity, type ChatRunSteering } from "./activeRunSteering.js";
+import {
+  buildGoalModeSystemInstruction,
+  buildGoalStopAuditPrompt,
+  finalizeGoalTurn,
+  GOAL_MAX_AUDIT_CONTINUATIONS,
+  shouldRunGoalStopAudit,
+} from "./goalMode.js";
 import type { PriorSwarmThreadSnapshot } from "./priorSwarmDigest.js";
 import { getSandboxBaseDir, initSandbox } from "../../../platform/sandbox/sandboxManager.js";
 import { CommandSession } from "../../../platform/sandbox/commandSession.js";
@@ -602,10 +610,6 @@ End by asking the user for approval before switching out of Plan mode to impleme
 const SIDE_QUESTION_SYSTEM_INSTRUCTION = `SIDE QUESTION MODE ACTIVE (/btw · READ-ONLY):
 You are answering a quick /btw side question branched from the main conversation.
 Answer concisely and directly using read-only inspection only — do NOT modify files, run mutating commands, spawn subagents/workflows, or derail the main conversation's task.`;
-
-const GOAL_MODE_SYSTEM_INSTRUCTION = `GOAL MODE ACTIVE (/goal · AUTONOMOUS LONG-HORIZON EXECUTION):
-Work continuously through every step required to achieve the user's goal end-to-end without stopping for routine intermediate check-ins.
-Before concluding, independently verify the full result (run tests, typecheck, build, or live checks as applicable) and confirm every acceptance criterion is satisfied.`;
 
 const BROWSER_MODE_SYSTEM_INSTRUCTION = `BROWSER MODE ACTIVE (/browser):
 Use the built-in "browser" subagent (via invoke_subagent with type "browser") to open pages, inspect UI state, click/type, and verify web behavior.`;
@@ -1605,9 +1609,97 @@ type SkillsToolLoopResult = Awaited<ReturnType<typeof runAnthropicSkillsToolLoop
  * the same answer, with its own prompt and tools, without the learner typing anything.
  */
 async function runToolLoopWithNextStudyTurn(
-  params: SkillsToolLoopParams
+  params: SkillsToolLoopParams,
+  goalOptions?: { goal?: GoalState | undefined; goalModeActive?: boolean | undefined }
 ): Promise<SkillsToolLoopResult> {
   const first = await runAnthropicSkillsToolLoop(params);
+  if (!params.options.signal?.aborted && goalOptions?.goalModeActive && !params.study) {
+    let accumulated = first;
+    let conversationMsgs = params.messages;
+    let totalInput = "usage" in first && first.usage ? (first.usage.inputTokens ?? 0) : 0;
+    let totalOutput = "usage" in first && first.usage ? (first.usage.outputTokens ?? 0) : 0;
+    let hasUsage = Boolean("usage" in first && first.usage);
+    let anyStreamed = "streamedDelta" in first && Boolean(first.streamedDelta);
+
+    for (let attempt = 0; attempt < GOAL_MAX_AUDIT_CONTINUATIONS; attempt += 1) {
+      const remainingMs =
+        typeof params.stopWorkAt === "number" ? params.stopWorkAt - Date.now() : 120_000;
+      const awaitingClarification = Boolean(
+        "awaitingClarification" in accumulated && accumulated.awaitingClarification
+      );
+      if (
+        !shouldRunGoalStopAudit({
+          goalActive: true,
+          finalText: accumulated.finalText,
+          stopReason: accumulated.stopReason,
+          iterations: accumulated.iterations,
+          maxIterations: params.maxIterations ?? 20,
+          attempt,
+          remainingMs,
+          aborted: params.options.signal?.aborted,
+          awaitingClarification,
+        })
+      ) {
+        break;
+      }
+
+      const prevText = accumulated.finalText.trim();
+      if (prevText && anyStreamed) params.onDelta?.("\n\n");
+      params.options.onProgress?.({
+        type: "status",
+        summary: `Auditing goal completion (${attempt + 1}/${GOAL_MAX_AUDIT_CONTINUATIONS})...`,
+        kind: "step",
+      });
+
+      conversationMsgs = [
+        ...conversationMsgs,
+        { role: "assistant", content: prevText || "Checkpoint reached." },
+        {
+          role: "user",
+          content: buildGoalStopAuditPrompt(
+            attempt + 1,
+            GOAL_MAX_AUDIT_CONTINUATIONS,
+            goalOptions.goal?.objective
+          ),
+        },
+      ];
+      const next = await runAnthropicSkillsToolLoop({
+        ...params,
+        messages: conversationMsgs,
+      });
+      const nextStreamed = "streamedDelta" in next && Boolean(next.streamedDelta);
+      if (anyStreamed && !nextStreamed && next.finalText) {
+        params.onDelta?.(next.finalText);
+      }
+      anyStreamed = anyStreamed || nextStreamed;
+      if ("usage" in next && next.usage) {
+        hasUsage = true;
+        totalInput += next.usage.inputTokens ?? 0;
+        totalOutput += next.usage.outputTokens ?? 0;
+      }
+      accumulated = {
+        ...next,
+        finalText: [prevText, next.finalText.trim()].filter(Boolean).join("\n\n"),
+        toolTraces: [...accumulated.toolTraces, ...next.toolTraces],
+        resolvedToolTraces: new Map([
+          ...accumulated.resolvedToolTraces,
+          ...next.resolvedToolTraces,
+        ]),
+        iterations: accumulated.iterations + next.iterations,
+        ...(hasUsage
+          ? {
+              usage: {
+                inputTokens: totalInput,
+                outputTokens: totalOutput,
+                totalTokens: totalInput + totalOutput,
+              },
+            }
+          : {}),
+        ...(anyStreamed ? { streamedDelta: true } : {}),
+      } as SkillsToolLoopResult;
+    }
+    return accumulated;
+  }
   if (!params.study || params.options.signal?.aborted) return first;
   const next = params.study.next?.();
   if (!next) return first;
@@ -2184,6 +2276,7 @@ export function buildCompositeSystemInstruction(params: {
   unattendedReadOnly?: boolean | undefined;
   sideQuestion?: boolean | undefined;
   goalMode?: boolean | undefined;
+  goal?: GoalState | undefined;
   browserMode?: boolean | undefined;
   grillMeMode?: boolean | undefined;
   learnMode?: boolean | undefined;
@@ -2222,7 +2315,7 @@ export function buildCompositeSystemInstruction(params: {
           : !isVoice && params.planMode
             ? PLAN_MODE_SYSTEM_INSTRUCTION
             : !isVoice && params.goalMode
-              ? GOAL_MODE_SYSTEM_INSTRUCTION
+              ? buildGoalModeSystemInstruction(params.goal)
               : !isVoice && params.browserMode
                 ? BROWSER_MODE_SYSTEM_INSTRUCTION
                 : !isVoice && params.learnMode
@@ -2473,10 +2566,12 @@ async function prepareTurnExecution(
     const isLearnMode = isLearnRequest(latestUserMessage);
     const isBoostMode = isBoostRequest(latestUserMessage);
     const isSideQuestion = Boolean(payload.sideQuestion);
+    const activeGoal = payload.goal?.status === "active" ? payload.goal : undefined;
     const isGoalMode =
       !isSideQuestion &&
       !isPlanMode &&
-      (Boolean(payload.goalMode) ||
+      (Boolean(activeGoal) ||
+        Boolean(payload.goalMode) ||
         /^Run autonomously and verify each step until this goal is completely finished:/i.test(
           latestUserMessage.trim()
         ) ||
@@ -2584,6 +2679,7 @@ async function prepareTurnExecution(
               unattendedReadOnly: isUnattendedReadOnly,
               sideQuestion: isSideQuestion,
               goalMode: isGoalMode,
+              goal: activeGoal,
               browserMode: isBrowserMode && !isReadOnlyMode,
               grillMeMode: isGrillMeMode && !isSideQuestion,
               learnMode: isLearnMode && !isSideQuestion,
@@ -2624,6 +2720,7 @@ async function prepareTurnExecution(
         : systemInstruction,
       study,
       sideTurn,
+      activeGoal,
     };
   } catch (error) {
     swarmRuntime.dispose();
@@ -2671,6 +2768,7 @@ export async function processChat(
     notes?: SessionNotesMetadata | undefined;
     draw?: DrawingPadMetadata | undefined;
     side?: SideChatMetadata | undefined;
+    goal?: GoalState | undefined;
     workspacePanel?: WorkspacePanelPayload | undefined;
   }
 > {
@@ -2704,6 +2802,7 @@ export async function processChat(
     systemInstruction,
     study,
     sideTurn,
+    activeGoal,
   } = ctx;
 
   try {
@@ -2781,39 +2880,42 @@ export async function processChat(
       const sandboxPaths = SANDBOX_TOOLS.length
         ? initSandbox(payload.conversationId, conversationSkills)
         : undefined;
-      const loopResult = await runToolLoopWithNextStudyTurn({
-        upstreamModelId: customModel?.trim() || meta.upstreamModelId,
-        modelId: model,
-        customModel,
-        customProvider,
-        effort,
-        effectiveProvider,
-        conversationId: payload.conversationId,
-        messages,
-        systemInstruction,
-        sandboxPaths,
-        skillRepo,
-        conversationSkills,
-        ...(skillAgents?.length ? { skillAgents } : {}),
-        options,
-        includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode:
-          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
-          Boolean(payload.sideQuestion),
-        directMode:
-          payload.swarmMode === "off" &&
-          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
-        documents: files.documents,
-        leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
-        ...(images?.length || imagePages?.length
-          ? { images: resolveAllImages({ images, imagePages }) }
-          : {}),
-        stopWorkAt: budgetClock.preSynthesisDeadlineMs,
-        ...(payload.goalMode ? { maxIterations: GOAL_MODE_STEPS } : {}),
-        study: study.turn,
-      });
+      const loopResult = await runToolLoopWithNextStudyTurn(
+        {
+          upstreamModelId: customModel?.trim() || meta.upstreamModelId,
+          modelId: model,
+          customModel,
+          customProvider,
+          effort,
+          effectiveProvider,
+          conversationId: payload.conversationId,
+          messages,
+          systemInstruction,
+          sandboxPaths,
+          skillRepo,
+          conversationSkills,
+          ...(skillAgents?.length ? { skillAgents } : {}),
+          options,
+          includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
+          planMode:
+            isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+            Boolean(payload.sideQuestion),
+          directMode:
+            payload.swarmMode === "off" &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+          documents: files.documents,
+          leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
+          ...(images?.length || imagePages?.length
+            ? { images: resolveAllImages({ images, imagePages }) }
+            : {}),
+          stopWorkAt: budgetClock.preSynthesisDeadlineMs,
+          ...(payload.goalMode || activeGoal ? { maxIterations: GOAL_MODE_STEPS } : {}),
+          study: study.turn,
+        },
+        { goal: activeGoal, goalModeActive: Boolean(payload.goalMode || activeGoal) }
+      );
       const strippedText = stripChatProgressMetadata(loopResult.finalText);
       const skipPresentationOnClarification =
         !strippedText.trim() &&
@@ -2873,8 +2975,13 @@ export async function processChat(
       const thinkingSeconds = Math.max(1, Math.round(elapsedMs / 1000));
       const modelUsed = loopResult.modelUsed;
       const providerUsed = loopResult.providerUsed;
-      return {
+      const goalFinal = finalizeGoalTurn(
+        activeGoal,
         content,
+        "usage" in loopResult ? loopResult.usage : undefined
+      );
+      return {
+        content: goalFinal.content,
         thinkingTime: `${thinkingSeconds}s`,
         stepTitle: toolTraces.stepTitle,
         stepDescription: toolTraces.stepDescription,
@@ -2899,6 +3006,7 @@ export async function processChat(
         ...(loopResult.swarmState ? { swarmState: loopResult.swarmState } : {}),
         ...(await study.finish()),
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
+        ...(goalFinal.goal ? { goal: goalFinal.goal } : {}),
         ...("workspacePanel" in loopResult && loopResult.workspacePanel
           ? { workspacePanel: loopResult.workspacePanel }
           : {}),
@@ -3003,6 +3111,7 @@ export async function processChatStream(
     notes?: SessionNotesMetadata | undefined;
     draw?: DrawingPadMetadata | undefined;
     side?: SideChatMetadata | undefined;
+    goal?: GoalState | undefined;
     workspacePanel?: WorkspacePanelPayload | undefined;
   }
 > {
@@ -3036,6 +3145,7 @@ export async function processChatStream(
     systemInstruction,
     study,
     sideTurn,
+    activeGoal,
   } = ctx;
 
   try {
@@ -3117,41 +3227,44 @@ export async function processChatStream(
       const sandboxPaths = SANDBOX_TOOLS.length
         ? initSandbox(payload.conversationId, conversationSkills)
         : undefined;
-      const loopResult = await runToolLoopWithNextStudyTurn({
-        upstreamModelId: customModel?.trim() || meta.upstreamModelId,
-        modelId: model,
-        customModel,
-        customProvider,
-        effort,
-        effectiveProvider,
-        conversationId: payload.conversationId,
-        messages,
-        systemInstruction,
-        sandboxPaths,
-        skillRepo,
-        conversationSkills,
-        ...(skillAgents?.length ? { skillAgents } : {}),
-        options,
-        includeSteering: true,
-        onDelta: progressHandler.push,
-        includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
-        planMode:
-          isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
-          Boolean(payload.sideQuestion),
-        directMode:
-          payload.swarmMode === "off" &&
-          !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
-          !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
-        documents: files.documents,
-        leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
-        ...(images?.length || imagePages?.length
-          ? { images: resolveAllImages({ images, imagePages }) }
-          : {}),
-        stopWorkAt: budgetClock.preSynthesisDeadlineMs,
-        ...(payload.goalMode ? { maxIterations: GOAL_MODE_STEPS } : {}),
-        study: study.turn,
-      });
+      const loopResult = await runToolLoopWithNextStudyTurn(
+        {
+          upstreamModelId: customModel?.trim() || meta.upstreamModelId,
+          modelId: model,
+          customModel,
+          customProvider,
+          effort,
+          effectiveProvider,
+          conversationId: payload.conversationId,
+          messages,
+          systemInstruction,
+          sandboxPaths,
+          skillRepo,
+          conversationSkills,
+          ...(skillAgents?.length ? { skillAgents } : {}),
+          options,
+          includeSteering: true,
+          onDelta: progressHandler.push,
+          includeLoadUiSchemaTool: useProgressiveAdaptiveUi,
+          planMode:
+            isPlanRequest(payload, payload.messages.at(-1)?.content ?? "") ||
+            Boolean(payload.sideQuestion),
+          directMode:
+            payload.swarmMode === "off" &&
+            !isBrowserRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isTeamworkRequest(payload.messages.at(-1)?.content ?? "") &&
+            !isBoostRequest(payload.messages.at(-1)?.content ?? ""),
+          documents: files.documents,
+          leadOpensDocuments: files.shown.some(({ isWhole }) => !isWhole),
+          ...(images?.length || imagePages?.length
+            ? { images: resolveAllImages({ images, imagePages }) }
+            : {}),
+          stopWorkAt: budgetClock.preSynthesisDeadlineMs,
+          ...(payload.goalMode || activeGoal ? { maxIterations: GOAL_MODE_STEPS } : {}),
+          study: study.turn,
+        },
+        { goal: activeGoal, goalModeActive: Boolean(payload.goalMode || activeGoal) }
+      );
       if (!("streamedDelta" in loopResult && loopResult.streamedDelta) && loopResult.finalText) {
         progressHandler.push(loopResult.finalText);
       }
@@ -3230,8 +3343,13 @@ export async function processChatStream(
       const thinkingSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       const modelUsed = loopResult.modelUsed;
       const providerUsed = loopResult.providerUsed;
-      return {
+      const goalFinal = finalizeGoalTurn(
+        activeGoal,
         content,
+        "usage" in loopResult ? loopResult.usage : undefined
+      );
+      return {
+        content: goalFinal.content,
         thinkingTime: `${thinkingSeconds}s`,
         stepTitle: toolTraces.stepTitle,
         stepDescription: toolTraces.stepDescription,
@@ -3257,6 +3375,7 @@ export async function processChatStream(
         ...(loopResult.swarmState ? { swarmState: loopResult.swarmState } : {}),
         ...(await study.finish()),
         ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
+        ...(goalFinal.goal ? { goal: goalFinal.goal } : {}),
         ...("workspacePanel" in loopResult && loopResult.workspacePanel
           ? { workspacePanel: loopResult.workspacePanel }
           : {}),
@@ -3329,8 +3448,9 @@ export async function processChatStream(
       }
     }
     const thinkingSeconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+    const goalFinal = finalizeGoalTurn(activeGoal, content, generated.usage);
     return {
-      content,
+      content: goalFinal.content,
       thinkingTime: `${thinkingSeconds}s`,
       stepTitle: toolTraces.stepTitle,
       stepDescription: toolTraces.stepDescription,
@@ -3351,6 +3471,7 @@ export async function processChatStream(
       }),
       ...(await study.finish()),
       ...(sideTurn.active && sideTurn.metadata ? { side: sideTurn.metadata } : {}),
+      ...(goalFinal.goal ? { goal: goalFinal.goal } : {}),
     };
   } finally {
     swarmRuntime.dispose();

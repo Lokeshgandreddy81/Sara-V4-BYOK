@@ -5,7 +5,7 @@ import type {
   SqlLabRevealResponse,
   SqlLabSubmitResponse,
 } from "@charan-interiors/contracts";
-import { SqlLabCard } from "./SqlLabCard";
+import { SqlLabCard, type SqlWorkspaceSections } from "./SqlLabCard";
 
 export interface SqlLabSessionProps {
   challenge: SanitizedSqlChallenge;
@@ -13,6 +13,10 @@ export interface SqlLabSessionProps {
   onSubmit: (challengeId: string, sql: string) => Promise<SqlLabSubmitResponse>;
   onReveal: (challengeId: string) => Promise<SqlLabRevealResponse>;
   onGraded: (challenge: SanitizedSqlChallenge, sql: string) => void;
+  workspacePresentation?: boolean | undefined;
+  isCodeMaximized?: boolean | undefined;
+  onToggleCodeMaximized?: (() => void) | undefined;
+  renderSections?: ((sections: SqlWorkspaceSections) => React.ReactNode) | undefined;
 }
 
 export const SqlLabSession: React.FC<SqlLabSessionProps> = ({
@@ -21,6 +25,10 @@ export const SqlLabSession: React.FC<SqlLabSessionProps> = ({
   onSubmit,
   onReveal,
   onGraded,
+  workspacePresentation = false,
+  isCodeMaximized = false,
+  onToggleCodeMaximized,
+  renderSections,
 }) => {
   const [challenge, setChallenge] = useState(initialChallenge);
   const [grade, setGrade] = useState<SqlGradeResult | null>(initialGrade);
@@ -30,33 +38,49 @@ export const SqlLabSession: React.FC<SqlLabSessionProps> = ({
   const fail = (failure: unknown, fallback: string) =>
     setError(failure instanceof Error ? failure.message : fallback);
 
-  return (
-    <div data-testid="sql-lab-session">
-      <SqlLabCard
-        challenge={challenge}
-        grade={grade}
-        isSubmitting={submitting}
-        onSubmitQuery={(sql) => {
-          setSubmitting(true);
-          setError(null);
-          onSubmit(challenge.id, sql)
-            .then((response) => {
-              setGrade(response.grade);
+  const card = (
+    <SqlLabCard
+      challenge={challenge}
+      grade={grade}
+      isSubmitting={submitting}
+      workspacePresentation={workspacePresentation}
+      isCodeMaximized={isCodeMaximized}
+      onToggleCodeMaximized={onToggleCodeMaximized}
+      renderSections={renderSections}
+      onSubmitQuery={(sql) => {
+        setSubmitting(true);
+        setError(null);
+        onSubmit(challenge.id, sql)
+          .then((response) => {
+            if (response?.grade) setGrade(response.grade);
+            if (response?.challenge) {
               setChallenge(response.challenge);
               onGraded(response.challenge, sql);
-            })
-            .catch((failure: unknown) => fail(failure, "Could not run your SQL query."))
-            .finally(() => setSubmitting(false));
-        }}
-        onRequestRevealSql={() => {
-          setError(null);
-          onReveal(challenge.id)
-            .then((response) => setChallenge(response.challenge))
-            .catch((failure: unknown) => fail(failure, "Could not reveal the reference SQL."));
-        }}
-      />
+            }
+          })
+          .catch((failure: unknown) => fail(failure, "Could not run your SQL query."))
+          .finally(() => setSubmitting(false));
+      }}
+      onRequestRevealSql={() => {
+        setError(null);
+        onReveal(challenge.id)
+          .then((response) => {
+            if (response?.challenge) setChallenge(response.challenge);
+          })
+          .catch((failure: unknown) => fail(failure, "Could not reveal the reference SQL."));
+      }}
+    />
+  );
+
+  if (workspacePresentation) {
+    return card;
+  }
+
+  return (
+    <div data-testid="sql-lab-session">
+      {card}
       {error && (
-        <p role="alert" className="m-0 mt-1.5 text-[12px] text-red-700">
+        <p role="alert" className="m-0 mt-1.5 text-[12px] text-[var(--sara-rose-text,#be123c)]">
           {error}
         </p>
       )}

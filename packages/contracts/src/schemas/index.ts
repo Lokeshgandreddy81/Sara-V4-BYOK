@@ -24,6 +24,7 @@ import { DebugLabMetadataSchema } from "./debugLab.js";
 import { TeachbackMetadataSchema } from "./teachback.js";
 import { SqlLabMetadataSchema } from "./sqlLab.js";
 import { WorkspacePanelPayloadSchema } from "./workspacePanel.js";
+import { GoalStateSchema } from "./goalMode.js";
 export * from "./intelligentUi.js";
 export * from "./chapterExtraction.js";
 export * from "./chapterCorrections.js";
@@ -41,6 +42,7 @@ export * from "./debugLab.js";
 export * from "./teachback.js";
 export * from "./sqlLab.js";
 export * from "./workspacePanel.js";
+export * from "./goalMode.js";
 
 export const PhotoInputSchema = z
   .object({
@@ -239,6 +241,7 @@ export const ChatRequestSchema = z.object({
   /** Structured attempt on the active /practice problem; formatted server-side without revealing modelSolution. */
   practiceAttempt: PracticeAttemptSubmissionSchema.optional(),
   goalMode: z.boolean().optional(),
+  goal: GoalStateSchema.optional(),
   compactFocus: z.string().trim().min(1).max(1_000).optional(),
   teamPresetId: z.string().uuid().optional(),
   // Per-request consent. The destination must match the saved credential exactly.
@@ -1474,6 +1477,7 @@ export const ConversationMessageMetadataSchema = z.object({
   teachback: TeachbackMetadataSchema.optional(),
   sql: SqlLabMetadataSchema.optional(),
   workspacePanel: WorkspacePanelPayloadSchema.optional(),
+  goal: GoalStateSchema.optional(),
   sources: z
     .array(
       z.object({

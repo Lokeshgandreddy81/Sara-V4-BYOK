@@ -71,6 +71,12 @@ export interface DockedSqlSessionBinding {
   onSubmit: (challengeId: string, sql: string) => Promise<SqlLabSubmitResponse>;
   onReveal: (challengeId: string) => Promise<SqlLabRevealResponse>;
   onGraded: (challenge: SanitizedSqlChallenge, sql: string) => void;
+  onOpenSidebar?: (() => void) | undefined;
+  isCodeMaximized?: boolean | undefined;
+  onToggleCodeMaximized?: (() => void) | undefined;
+  onProblemSplitterPointerDown?: ((event: React.PointerEvent<HTMLDivElement>) => void) | undefined;
+  onProblemSplitterKeyDown?: ((event: React.KeyboardEvent<HTMLDivElement>) => void) | undefined;
+  problemPct?: number | undefined;
 }
 
 export interface DockedDrawSessionBinding {
@@ -287,6 +293,89 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
           onSubmit={sql.onSubmit}
           onReveal={sql.onReveal}
           onGraded={sql.onGraded}
+          workspacePresentation
+          isCodeMaximized={sql.isCodeMaximized}
+          onToggleCodeMaximized={sql.onToggleCodeMaximized}
+          renderSections={({ problemHeader, codeHeader, problemContent, codeContent }) => (
+            <div
+              className="coding-challenge-workspace-sections"
+              data-testid="sql-workspace-sections"
+              data-code-maximized={sql.isCodeMaximized ? "true" : "false"}
+            >
+              <section
+                id="coding-workspace-problem"
+                className="coding-challenge-workspace-problem coding-workspace-focus-region"
+                aria-label="Problem"
+                tabIndex={-1}
+              >
+                <header className="coding-challenge-workspace-pane-header">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {sql.onOpenSidebar && (
+                      <button
+                        type="button"
+                        data-testid="sql-workspace-open-sidebar-wide"
+                        onClick={sql.onOpenSidebar}
+                        title="Open sidebar"
+                        aria-label="Open sidebar"
+                        className="coding-workspace-wide-open-sidebar h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+                      >
+                        <PanelLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+                      </button>
+                    )}
+                    {problemHeader}
+                  </div>
+                </header>
+                <div className="coding-challenge-workspace-pane-content">{problemContent}</div>
+              </section>
+              <div
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize problem and SQL panes"
+                aria-valuemin={20}
+                aria-valuemax={55}
+                aria-valuenow={Math.round(sql.problemPct ?? 32)}
+                tabIndex={0}
+                data-testid="sql-splitter-problem-code"
+                onPointerDown={sql.onProblemSplitterPointerDown}
+                onKeyDown={sql.onProblemSplitterKeyDown}
+                className="coding-workspace-splitter coding-workspace-splitter-problem"
+              />
+              <section
+                id="coding-workspace-code"
+                className="coding-challenge-workspace-code coding-workspace-focus-region"
+                aria-label="SQL Editor"
+                tabIndex={-1}
+              >
+                <header className="coding-challenge-workspace-pane-header">
+                  <span className="coding-challenge-workspace-code-title inline-flex items-center gap-1.5">
+                    <Database
+                      size={14}
+                      strokeWidth={2.0}
+                      className="text-sky-500"
+                      aria-hidden="true"
+                    />
+                    <span>SQL</span>
+                  </span>
+                  <div className="coding-challenge-workspace-code-header-actions flex items-center gap-1">
+                    {codeHeader}
+                    {onClose && (
+                      <button
+                        type="button"
+                        aria-label="Close SQL workspace"
+                        title="Close SQL workspace"
+                        data-testid="docked-lab-close-wide"
+                        onClick={onClose}
+                        className="coding-workspace-wide-close inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+                      >
+                        <X size={15} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </header>
+                <div className="coding-challenge-workspace-pane-content">{codeContent}</div>
+              </section>
+            </div>
+          )}
         />
       );
     }
@@ -337,24 +426,32 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
     <section
       data-testid="docked-lab-panel"
       data-lab-mode={payload.mode}
-      data-coding-workspace-panel={payload.mode === "coding" ? "true" : "false"}
+      data-coding-workspace-panel={
+        payload.mode === "coding" || payload.mode === "sql" ? "true" : "false"
+      }
       data-target-id={payload.targetId}
       className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
     >
       <header
-        data-coding-lab-panel-header={payload.mode === "coding" ? "true" : undefined}
+        data-coding-lab-panel-header={
+          payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
+        }
         className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3"
       >
         <div className="flex min-w-0 items-center gap-2">
           <span
-            data-coding-lab-mode-badge={payload.mode === "coding" ? "true" : undefined}
+            data-coding-lab-mode-badge={
+              payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
+            }
             className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
           >
             {renderModeIcon(payload.mode)}
             <span>{modeLabel}</span>
           </span>
           <h2
-            data-coding-lab-title={payload.mode === "coding" ? "true" : undefined}
+            data-coding-lab-title={
+              payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
+            }
             className="m-0 truncate font-serif text-[16px] font-medium text-[var(--text-strong,#161616)]"
           >
             {heading}
@@ -397,7 +494,9 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
       </header>
 
       <div
-        data-coding-workspace-body={payload.mode === "coding" ? "true" : "false"}
+        data-coding-workspace-body={
+          payload.mode === "coding" || payload.mode === "sql" ? "true" : "false"
+        }
         className="min-h-0 flex-1 overflow-y-auto p-4"
       >
         {renderBody()}

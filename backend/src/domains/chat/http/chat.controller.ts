@@ -1230,6 +1230,7 @@ export async function handleChatStream(
       ...(result.notes ? { notes: result.notes } : {}),
       ...(result.draw ? { draw: result.draw } : {}),
       ...(result.side ? { side: result.side } : {}),
+      ...(result.goal ? { goal: result.goal } : {}),
       ...(result.workspacePanel ? { workspacePanel: result.workspacePanel } : {}),
       ...(sources.length > 0 ? { sources } : {}),
     });

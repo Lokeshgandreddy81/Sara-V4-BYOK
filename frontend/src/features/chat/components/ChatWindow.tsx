@@ -328,11 +328,14 @@ import {
   resolveOutgoingChatMode,
   type ChatModeMetadata,
 } from "../state/modeMetadata";
-import type {
-  PracticeAttemptSubmission,
-  PromptGenieMissFeedback,
-  PromptGeniePreferences,
-  QuestionAnswerSubmission,
+import {
+  createGoalState,
+  type GoalCommand,
+  type GoalState,
+  type PracticeAttemptSubmission,
+  type PromptGenieMissFeedback,
+  type PromptGeniePreferences,
+  type QuestionAnswerSubmission,
   ReviewRating,
   SanitizedCodingChallenge,
   SanitizedDebugLabChallenge,
@@ -2118,6 +2121,123 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [teachingPracticeExitSessions, setTeachingPracticeExitSessions] = useState<
     ReadonlySet<string>
   >(() => new Set());
+  // Codex-parity persistent `/goal` state (local optimistic override per session, null = cleared).
+  const [goalOverridesBySession, setGoalOverridesBySession] = useState<
+    Record<string, GoalState | null>
+  >({});
+  const pendingGoalBySessionRef = useRef<Record<string, GoalState | null>>({});
+  const [isDraftingGoal, setIsDraftingGoal] = useState(false);
+  const [goalNotice, setGoalNotice] = useState<string | null>(null);
+  const goalNoticeTimerRef = useRef<number | null>(null);
+
+  const showGoalNotice = useCallback((message: string) => {
+    setGoalNotice(message);
+    if (goalNoticeTimerRef.current !== null) window.clearTimeout(goalNoticeTimerRef.current);
+    goalNoticeTimerRef.current = window.setTimeout(() => {
+      setGoalNotice(null);
+      goalNoticeTimerRef.current = null;
+    }, 3200);
+  }, []);
+
+  const currentGoalSessionKey = isTemporaryChat
+    ? "__temporary__"
+    : activeConversation?.id || "__temporary__";
+
+  const latestMessageGoal = useMemo<GoalState | null>(() => {
+    const msgs = isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []);
+    for (let i = msgs.length - 1; i >= 0; i -= 1) {
+      const candidate = (msgs[i] as { goal?: GoalState } | undefined)?.goal;
+      if (candidate) return candidate;
+    }
+    return null;
+  }, [activeConversation?.messages, isTemporaryChat, temporaryMessages]);
+
+  const activeGoal = useMemo<GoalState | null>(() => {
+    if (Object.hasOwn(goalOverridesBySession, currentGoalSessionKey)) {
+      return goalOverridesBySession[currentGoalSessionKey] ?? null;
+    }
+    return latestMessageGoal;
+  }, [currentGoalSessionKey, goalOverridesBySession, latestMessageGoal]);
+
+  // Once a newer assistant turn reports updated goal counters/status, drop stale local override.
+  useEffect(() => {
+    if (!latestMessageGoal) return;
+    setGoalOverridesBySession((prev) => {
+      const existing = prev[currentGoalSessionKey];
+      if (!existing || existing.id !== latestMessageGoal.id) return prev;
+      if (existing.updatedAt > latestMessageGoal.updatedAt) return prev;
+      const next = { ...prev };
+      delete next[currentGoalSessionKey];
+      delete pendingGoalBySessionRef.current[currentGoalSessionKey];
+      return next;
+    });
+  }, [currentGoalSessionKey, latestMessageGoal]);
+
+  const handleGoalAction = useCallback(
+    (command: GoalCommand) => {
+      const key = currentGoalSessionKey;
+      const current = Object.hasOwn(pendingGoalBySessionRef.current, key)
+        ? pendingGoalBySessionRef.current[key]
+        : activeGoal;
+
+      const writeGoal = (next: GoalState | null) => {
+        pendingGoalBySessionRef.current[key] = next;
+        setGoalOverridesBySession((prev) => ({ ...prev, [key]: next }));
+      };
+
+      switch (command.kind) {
+        case "open_composer":
+          setIsDraftingGoal(true);
+          return;
+        case "status":
+          if (!current) {
+            setIsDraftingGoal(true);
+            return;
+          }
+          showGoalNotice(
+            `Goal is ${current.status.replace("_", " ")} · ${current.turnsUsed} turns · ${current.tokensUsed.toLocaleString()} tokens used.`
+          );
+          return;
+        case "set": {
+          const next = createGoalState(command.objective);
+          writeGoal(next);
+          setIsDraftingGoal(false);
+          setGoalNotice(null);
+          return;
+        }
+        case "pause":
+          if (!current) {
+            showGoalNotice("No active goal to pause.");
+            return;
+          }
+          writeGoal({ ...current, status: "paused", updatedAt: Date.now() });
+          showGoalNotice("Goal paused.");
+          return;
+        case "resume":
+          if (!current) {
+            showGoalNotice("No goal to resume.");
+            return;
+          }
+          writeGoal({ ...current, status: "active", updatedAt: Date.now() });
+          showGoalNotice("Goal resumed.");
+          return;
+        case "edit":
+          if (!current) {
+            writeGoal(createGoalState(command.objective));
+            return;
+          }
+          writeGoal({ ...current, objective: command.objective, updatedAt: Date.now() });
+          showGoalNotice("Goal updated.");
+          return;
+        case "clear":
+          writeGoal(null);
+          setIsDraftingGoal(false);
+          setGoalNotice(null);
+          return;
+      }
+    },
+    [activeGoal, currentGoalSessionKey, showGoalNotice]
+  );
 
   const handleSendMessage = useCallback(
     (
@@ -2347,8 +2467,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             linkDocumentToThread(currentUserId || "guest", activeConversationId, linkInput);
           }
         }
+        const effectiveGoal = Object.hasOwn(pendingGoalBySessionRef.current, sessionKey)
+          ? pendingGoalBySessionRef.current[sessionKey]
+          : activeGoal;
         return chatRunStore.executeRun({
           ...(outgoingChatMode ? { chatMode: outgoingChatMode } : {}),
+          ...(effectiveGoal?.status === "active" ? { goal: effectiveGoal } : {}),
           text,
           model,
           effort,
@@ -2408,6 +2532,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [
       activeConversation,
       activeConversationId,
+      activeGoal,
       activeTeamPresetId,
       chapters,
       conversations,
@@ -2961,9 +3086,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     visibleWorkspacePanel?.kind === "lab_dock" && visibleWorkspacePanel.mode === "coding"
       ? resolveCodingWorkspaceChallenge(currentMessages, visibleWorkspacePanel.targetId)
       : null;
-  const isCodingWorkspaceActive = codingWorkspaceTarget !== null;
+  const isSqlWorkspaceActive =
+    visibleWorkspacePanel?.kind === "lab_dock" && visibleWorkspacePanel.mode === "sql";
+  const isCodingWorkspaceActive = codingWorkspaceTarget !== null || isSqlWorkspaceActive;
   useEffect(() => {
-    if (!isCodingWorkspaceActive) return;
+    if (!codingWorkspaceTarget) return;
     let cancelled = false;
     void fetchCodingCapabilities(user?.uid).then((caps) => {
       if (!cancelled && caps.liveLanguages.length > 0) {
@@ -2973,7 +3100,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [isCodingWorkspaceActive, user?.uid]);
+  }, [codingWorkspaceTarget, user?.uid]);
   useEffect(() => {
     const canvas = codingWorkspaceCanvasRef.current;
     if (!isCodingWorkspaceActive || !canvas) return;
@@ -6094,6 +6221,35 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onSubmit: handleSubmitSqlQuery,
                     onReveal: handleRevealSqlQuery,
                     onGraded: handleSqlGraded,
+                    isCodeMaximized,
+                    onToggleCodeMaximized: () => setIsCodeMaximized((prev) => !prev),
+                    onOpenSidebar: !isSidebarOpen ? () => setIsSidebarOpen(true) : undefined,
+                    problemPct: codingLayoutPrefs.problemPct,
+                    onProblemSplitterPointerDown: (event) =>
+                      startCodingSplitterDrag("problem", event),
+                    onProblemSplitterKeyDown: (event) => {
+                      if (event.key === "ArrowLeft") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          problemPct: clampNumeric(
+                            codingLayoutPrefs.problemPct - 2,
+                            20,
+                            55,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
+                          ),
+                        });
+                      } else if (event.key === "ArrowRight") {
+                        event.preventDefault();
+                        updateCodingLayout({
+                          problemPct: clampNumeric(
+                            codingLayoutPrefs.problemPct + 2,
+                            20,
+                            55,
+                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
+                          ),
+                        });
+                      }
+                    },
                   }
                 : null
             }
@@ -7311,6 +7467,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           ? visibleWorkspacePanel.targetId
                           : null
                       }
+                      activeSqlWorkspaceChallengeId={
+                        visibleWorkspacePanel?.kind === "lab_dock" &&
+                        visibleWorkspacePanel.mode === "sql"
+                          ? visibleWorkspacePanel.targetId
+                          : null
+                      }
                       codingChallengeConversationKey={codingDraftConversationId}
                       codingChallengeDraftOwner={codingChallengeDraftOwner}
                       onSubmitDebugPatch={handleSubmitDebugPatch}
@@ -7669,6 +7831,30 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             (flashcardDeck ?? composerModeMetadata.flashcards)
                           }
                           codingMetadata={composerModeMetadata.coding}
+                          activeGoal={activeGoal}
+                          isDraftingGoal={isDraftingGoal}
+                          goalNotice={goalNotice}
+                          onEnterGoalDraft={() => setIsDraftingGoal(true)}
+                          onCancelGoalDraft={() => setIsDraftingGoal(false)}
+                          onGoalAction={handleGoalAction}
+                          onContinueGoal={() => {
+                            if (!activeGoal) return;
+                            const resumed: GoalState = {
+                              ...activeGoal,
+                              status: "active",
+                              updatedAt: Date.now(),
+                            };
+                            pendingGoalBySessionRef.current[currentGoalSessionKey] = resumed;
+                            setGoalOverridesBySession((prev) => ({
+                              ...prev,
+                              [currentGoalSessionKey]: resumed,
+                            }));
+                            void handleSendMessage(
+                              "Continue working toward the active goal and verify the next step.",
+                              selectedModel,
+                              "High"
+                            );
+                          }}
                           debugMetadata={composerModeMetadata.debug}
                           teachbackMetadata={composerModeMetadata.teachback}
                           sqlMetadata={composerModeMetadata.sql}

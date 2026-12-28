@@ -229,6 +229,49 @@ async function resolveExercise<Store>(
   };
 }
 
+const CODING_LANGUAGE_MATCHERS: readonly {
+  id: string;
+  label: string;
+  pattern: RegExp;
+}[] = [
+  { id: "python", label: "Python", pattern: /\b(?:in\s+)?(python3?|py)\b/i },
+  { id: "cpp", label: "C++", pattern: /(?:^|\s)(?:in\s+)?(c\+\+|cpp)(?=$|\s|[,.;:!?])/i },
+  { id: "java", label: "Java", pattern: /\b(?:in\s+)?java\b/i },
+  { id: "typescript", label: "TypeScript", pattern: /\b(?:in\s+)?(typescript|ts)\b/i },
+  { id: "javascript", label: "JavaScript", pattern: /\b(?:in\s+)?(javascript|js)\b/i },
+  {
+    id: "c",
+    label: "C",
+    pattern: /(?:^|\s)(?:in|using|language[:\s]+)\s*c(?=$|\s|[,.;:!?])|^c$/i,
+  },
+];
+
+function extractCodingLanguagePreference(topic: string | undefined): {
+  language: { id: string; label: string } | null;
+  cleanTopic: string | undefined;
+} {
+  const trimmed = topic?.trim();
+  if (!trimmed) return { language: null, cleanTopic: undefined };
+  for (const matcher of CODING_LANGUAGE_MATCHERS) {
+    const match = matcher.pattern.exec(trimmed);
+    if (match) {
+      const escapedLabel = matcher.label.replace(/\+/g, "\\+");
+      const trailingOnly = trimmed
+        .replace(new RegExp(`(?:^|\\s)(?:in|using)\\s+${escapedLabel}\\s*$`, "i"), "")
+        .replace(new RegExp(`(?:^|\\s)(?:in|using)\\s+${matcher.id}\\s*$`, "i"), "")
+        .trim();
+      const bareLanguage =
+        trimmed.toLowerCase() === matcher.id ||
+        trimmed.toLowerCase() === matcher.label.toLowerCase();
+      return {
+        language: { id: matcher.id, label: matcher.label },
+        cleanTopic: bareLanguage ? undefined : trailingOnly || undefined,
+      };
+    }
+  }
+  return { language: null, cleanTopic: trimmed };
+}
+
 function resolveExerciseMode(
   mode: ExerciseMode,
   topic: string | undefined,
@@ -237,14 +280,18 @@ function resolveExerciseMode(
   assertStudyModeCanRun(mode, request);
   const { owner } = request;
   switch (mode) {
-    case "coding":
+    case "coding": {
+      const { language: preferredLang, cleanTopic } = extractCodingLanguagePreference(topic);
       return resolveExercise(
         {
           sessions: codingSessions,
           systemPrompt: () =>
             joinTexts(
               getCodingChallengeSystemPrompt(),
-              topic && `Requested topic / focus: ${topic}`
+              preferredLang
+                ? `Requested language: ${preferredLang.label} (${preferredLang.id}). Set pose_coding_challenge.language to "${preferredLang.id}", write starterCode and the primary referenceSolution in ${preferredLang.label}, and do NOT default to JavaScript.`
+                : undefined,
+              cleanTopic ? `Requested topic / focus: ${cleanTopic}` : undefined
             ),
           tools: getCodingChallengeToolDefinitions(),
           describe: ({ current }) =>
@@ -258,10 +305,11 @@ function resolveExerciseMode(
             isCodingChallengeToolName(toolName)
               ? executeCodingChallengeTool(toolName, input, { store })
               : null,
-          metadata: (store) => ({ coding: toCodingMetadata(store, topicLabel(topic)) }),
+          metadata: (store) => ({ coding: toCodingMetadata(store, topicLabel(cleanTopic)) }),
         },
         { message: request.message, owner }
       );
+    }
     case "debug":
       return resolveExercise(
         {

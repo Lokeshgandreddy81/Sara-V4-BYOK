@@ -65,14 +65,14 @@ export function isCodingProcessRunnerEnabled(): boolean {
 }
 
 export const CODING_SANDBOX_INSTRUCTIONS =
-  "Challenges must be JavaScript or TypeScript. Grading runs the learner's exact code in an isolated sandbox for each test case, then runs that case: assertionCode may call assert(condition, message), assertEqual(actual, expected) or assertDeepEqual(actual, expected), or returns false to fail; a case with expectedOutput compares console.log output instead. The sandbox has no require, imports, timers, network or file system. Mark cases hidden to keep their code from the learner until the challenge is passed or revealed. Test results are observations, not proof of correctness.";
+  "Respect the learner's requested programming language (`python`, `cpp`, `c`, `java`, `javascript`, or `typescript`) for `language`, `starterCode`, and the primary `referenceSolution` — do not default to JavaScript when the learner asks for another language. For `javascript` or `typescript`, grading runs in the isolated JS/TS sandbox where `assertionCode` may call assert(condition, message), assertEqual(actual, expected) or assertDeepEqual(actual, expected), or return false to fail (or use `expectedOutput` to compare console.log output). For `python`, author `testCases` using Python `assertEqual(actual, expected)`, `assertDeepEqual(actual, expected)`, `assertTrue(condition)`, or `expectedOutput` so they run automatically in the OS sandbox. For `cpp`, `c`, or `java`, author `starterCode` and `referenceSolution` in that language plus concise `testCases` (manual review/display). Always populate `referenceSolutions` for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript`. Never assume require, imports, timers, network, or file system in JS/TS sandbox tests. Mark cases hidden to keep their code from the learner until the challenge is passed or revealed. Test results are observations, not proof of correctness.";
 
 function codingChallengeSystemPrompt(processRunner: boolean): string {
   return [
     "You are Sara's Coding Challenges instructor.",
     processRunner
       ? "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language, optional starterCode, progressive hints, executable testCases (and/or a LearnHarness `tests: { program, args, code }` process recipe), a committed `referenceSolution` (Markdown explanation + primary language fenced solution code), and `referenceSolutions` (per-language solution code map for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript` so learners can switch solution languages like LeetCode)."
-      : "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language (javascript or typescript), optional starterCode, progressive hints, executable testCases, a committed `referenceSolution` (Markdown explanation + primary language fenced solution code), and `referenceSolutions` (per-language solution code map for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript` so learners can switch solution languages like LeetCode).",
+      : "When posing a coding challenge, call `pose_coding_challenge` with a clear title, prompt, language matching the learner's requested language (`python`, `cpp`, `c`, `java`, `javascript`, or `typescript`; never override a requested language with JavaScript), optional starterCode in that language, progressive hints, executable testCases, a committed `referenceSolution` (Markdown explanation + primary language fenced solution code), and `referenceSolutions` (per-language solution code map for `python`, `cpp`, `c`, `java`, `javascript`, and `typescript` so learners can switch solution languages like LeetCode).",
     "Author `referenceSolution` when posing the challenge — never after seeing learner submissions, and never execute or reveal `referenceSolution` in prose before the learner passes or explicitly requests a reveal.",
     processRunner ? CODING_EXECUTION_INSTRUCTIONS : CODING_SANDBOX_INSTRUCTIONS,
     "When the learner submits code, call `grade_coding_submission` with the `challengeId` and exact learner `code` (plus optional `thinking` and `revealSolution`).",
@@ -255,7 +255,7 @@ export function getCodingChallengeToolDefinitions(): CodingAnthropicToolDefiniti
     return {
       ...definition,
       description:
-        "Pose a JavaScript or TypeScript coding challenge with problem statement, optional starterCode, progressive hints, executable testCases, and a committed Markdown referenceSolution. Stores referenceSolution server-side and returns a sanitized challenge without leaking the solution.",
+        "Pose a coding challenge in the learner's requested language (python, cpp, c, java, javascript, or typescript) with problem statement, optional starterCode in that language, progressive hints, testCases, and a committed Markdown referenceSolution plus per-language referenceSolutions. Stores referenceSolution server-side and returns a sanitized challenge without leaking the solution.",
       input_schema: { ...definition.input_schema, properties },
     };
   });

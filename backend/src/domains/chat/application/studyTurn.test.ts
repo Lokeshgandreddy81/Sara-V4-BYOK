@@ -118,6 +118,27 @@ describe("a study turn", () => {
     const { turn } = await newChat().send("/coding Stacks");
     assert.equal(await turn?.run("web_search", {}), null);
   });
+
+  it("extracts requested coding language cleanly and passes it in the system prompt", async () => {
+    const { send } = newChat();
+
+    const py = await send("/coding Two Sum in Python");
+    assert.match(py.turn!.systemPrompt, /Requested language: Python \(python\)/);
+    assert.match(py.turn!.systemPrompt, /Requested topic \/ focus: Two Sum/);
+    const pyMeta = await py.finish();
+    assert.equal(pyMeta.coding?.topic, "Two Sum");
+
+    const cpp = await send("/coding Two Sum in C++");
+    assert.match(cpp.turn!.systemPrompt, /Requested language: C\+\+ \(cpp\)/);
+    assert.match(cpp.turn!.systemPrompt, /Requested topic \/ focus: Two Sum/);
+
+    const bare = await send("/coding in Python");
+    assert.match(bare.turn!.systemPrompt, /Requested language: Python \(python\)/);
+    assert.doesNotMatch(bare.turn!.systemPrompt, /Requested topic \/ focus:/);
+
+    const noFalseC = await send("/coding Case conversion");
+    assert.doesNotMatch(noFalseC.turn!.systemPrompt, /Requested language:/);
+  });
 });
 
 describe("a command with a whole exercise after it", () => {

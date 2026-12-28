@@ -3,6 +3,7 @@ import {
   DebugLabMetadataSchema,
   DrawingPadMetadataSchema,
   FlashcardsMetadataSchema,
+  GoalStateSchema,
   SessionNotesMetadataSchema,
   SideChatMetadataSchema,
   SqlLabMetadataSchema,
@@ -13,6 +14,7 @@ import {
   type DebugLabMetadata,
   type DrawingPadMetadata,
   type FlashcardsMetadata,
+  type GoalState,
   type SessionNotesMetadata,
   type SideChatMetadata,
   type SqlLabMetadata,
@@ -34,6 +36,7 @@ export interface ChatModeMetadata {
   notes?: SessionNotesMetadata;
   draw?: DrawingPadMetadata;
   side?: SideChatMetadata;
+  goal?: GoalState;
   workspacePanel?: WorkspacePanelPayload;
 }
 
@@ -57,6 +60,7 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
   const notes = parseWith<SessionNotesMetadata>(SessionNotesMetadataSchema, data["notes"]);
   const draw = parseWith<DrawingPadMetadata>(DrawingPadMetadataSchema, data["draw"]);
   const side = parseWith<SideChatMetadata>(SideChatMetadataSchema, data["side"]);
+  const goal = parseWith<GoalState>(GoalStateSchema, data["goal"]);
   const workspacePanel = parseWith<WorkspacePanelPayload>(
     WorkspacePanelPayloadSchema,
     data["workspacePanel"]
@@ -71,6 +75,7 @@ export function parseChatModeMetadata(data: Record<string, unknown>): ChatModeMe
     ...(notes ? { notes } : {}),
     ...(draw ? { draw } : {}),
     ...(side ? { side } : {}),
+    ...(goal ? { goal } : {}),
     ...(workspacePanel ? { workspacePanel } : {}),
   };
 }

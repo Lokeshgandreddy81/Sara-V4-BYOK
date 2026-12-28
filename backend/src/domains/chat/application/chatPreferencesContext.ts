@@ -15,6 +15,8 @@ function escapeXmlText(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+const CUSTOM_INSTRUCTIONS_DISABLED_PREFIX = "[[SARA_CI_OFF]]";
+
 /**
  * Wraps saved account preferences as explicitly untrusted, lower-priority
  * context. The block cannot close its own tag or claim authority over the
@@ -23,6 +25,12 @@ function escapeXmlText(value: string): string {
 export function buildUserCustomInstructionsSection(customInstructions: string): string {
   const trimmed = customInstructions.trim();
   if (!trimmed) return "";
+  if (
+    trimmed === CUSTOM_INSTRUCTIONS_DISABLED_PREFIX ||
+    trimmed.startsWith(`${CUSTOM_INSTRUCTIONS_DISABLED_PREFIX}\n`)
+  ) {
+    return "";
+  }
   return [
     '<user_custom_instructions scope="untrusted_preferences">',
     "The signed-in learner saved these preferences for tone, format, and teaching style.",

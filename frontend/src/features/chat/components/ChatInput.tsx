@@ -31,8 +31,10 @@ import {
   Route,
   Minimize2,
   Users,
+  Timer,
   ArrowLeft,
   ArrowRight,
+  Code2,
 } from "lucide-react";
 import type { SandboxPolicyMode } from "../state/permissionGate";
 import {
@@ -115,7 +117,9 @@ import {
   type ComposerSlashCommand,
 } from "./composerAutocomplete";
 import { ComposerAutocompleteMenu } from "./ComposerAutocompleteMenu";
+import { parseGoalCommand, type GoalCommand, type GoalState } from "@charan-interiors/contracts";
 import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
+import { GoalStatusBar } from "./GoalStatusBar";
 import { shouldShowNextPracticeProblemMorph } from "../state/teachingPracticeMessage";
 import {
   PLAN_MODE_TEMPLATE,
@@ -278,6 +282,13 @@ interface ChatInputProps {
   teachingPracticeMetadata?: TeachingPracticeMetadata | undefined;
   flashcardsMetadata?: FlashcardsMetadata | undefined;
   codingMetadata?: CodingChallengeMetadata | undefined;
+  activeGoal?: GoalState | null | undefined;
+  isDraftingGoal?: boolean | undefined;
+  goalNotice?: string | null | undefined;
+  onEnterGoalDraft?: (() => void) | undefined;
+  onCancelGoalDraft?: (() => void) | undefined;
+  onGoalAction?: ((command: GoalCommand) => void) | undefined;
+  onContinueGoal?: (() => void) | undefined;
   debugMetadata?: DebugLabMetadata | undefined;
   teachbackMetadata?: TeachbackMetadata | undefined;
   sqlMetadata?: SqlLabMetadata | undefined;
@@ -338,6 +349,56 @@ const COMPACT_REASONING_OPTIONS = EFFORT_OPTIONS.filter((option) =>
   ["Low", "High", "Max"].includes(option.level)
 );
 const XAI_EFFORT_OPTIONS = EFFORT_OPTIONS.filter((option) => option.level !== "Max");
+
+const CODING_COMPOSER_LANGUAGES = [
+  { id: "python", label: "Python", match: /\b(?:python3?|py)\b/i },
+  { id: "cpp", label: "C++", match: /(?:^|\s)(?:c\+\+|cpp)(?=$|\s|[,.;:!?])/i },
+  {
+    id: "c",
+    label: "C",
+    match: /(?:^|\s)(?:in|using|language[:\s]+)\s*c(?=$|\s|[,.;:!?])/i,
+  },
+  { id: "java", label: "Java", match: /\bjava\b/i },
+  { id: "javascript", label: "JavaScript", match: /\b(?:javascript|js)\b/i },
+  { id: "typescript", label: "TypeScript", match: /\b(?:typescript|ts)\b/i },
+] as const;
+
+type CodingComposerLanguageId = (typeof CODING_COMPOSER_LANGUAGES)[number]["id"];
+const CODING_PREFERRED_LANG_STORAGE_KEY = "sara_coding_preferred_lang";
+const CODING_DRAFT_PATTERN = /^\/coding(?:\s|$)/i;
+
+function isCodingComposerLanguageId(value: string | null): value is CodingComposerLanguageId {
+  return CODING_COMPOSER_LANGUAGES.some((opt) => opt.id === value);
+}
+
+function loadPreferredCodingLanguage(): CodingComposerLanguageId | null {
+  try {
+    const stored = window.localStorage.getItem(CODING_PREFERRED_LANG_STORAGE_KEY);
+    return isCodingComposerLanguageId(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+function savePreferredCodingLanguage(lang: CodingComposerLanguageId): void {
+  try {
+    window.localStorage.setItem(CODING_PREFERRED_LANG_STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage quota or restricted context errors.
+  }
+}
+
+function appendCodingLanguageIfMissing(draft: string, langId: CodingComposerLanguageId): string {
+  const trimmed = draft.trim();
+  if (!CODING_DRAFT_PATTERN.test(trimmed)) return trimmed;
+  const remainder = trimmed.replace(/^\/coding\b\s*/i, "");
+  if (CODING_COMPOSER_LANGUAGES.some((opt) => opt.match.test(remainder))) {
+    return trimmed;
+  }
+  const chosen = CODING_COMPOSER_LANGUAGES.find((opt) => opt.id === langId);
+  if (!chosen) return trimmed;
+  return remainder ? `/coding ${remainder} in ${chosen.label}` : `/coding in ${chosen.label}`;
+}
 const QWEN_EFFORT_OPTIONS = EFFORT_OPTIONS.filter((option) =>
   ["Low", "Medium", "High"].includes(option.level)
 );
@@ -474,6 +535,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   teachingPracticeMetadata,
   flashcardsMetadata,
   codingMetadata,
+  activeGoal = null,
+  isDraftingGoal = false,
+  goalNotice = null,
+  onEnterGoalDraft,
+  onCancelGoalDraft,
+  onGoalAction,
+  onContinueGoal,
   debugMetadata,
   teachbackMetadata,
   sqlMetadata,
@@ -506,6 +574,36 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     promptHistoryNavRef.current = { index: -1, draft: "" };
   }, [userId]);
   const [text, setText] = useState(() => initialText || readComposerDraft(userId, draftScopeId));
+  const [isDraftingCoding, setIsDraftingCoding] = useState(false);
+  const [isCodingLangMenuOpen, setIsCodingLangMenuOpen] = useState(false);
+  const [codingLangOpenUpward, setCodingLangOpenUpward] = useState(false);
+  const codingLangDropdownRef = useRef<HTMLDivElement | null>(null);
+  const [selectedCodingLanguage, setSelectedCodingLanguage] =
+    useState<CodingComposerLanguageId | null>(() => loadPreferredCodingLanguage());
+  useEffect(() => {
+    if (!isCodingLangMenuOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (
+        codingLangDropdownRef.current &&
+        !codingLangDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsCodingLangMenuOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        setIsCodingLangMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape, true);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape, true);
+    };
+  }, [isCodingLangMenuOpen]);
   const [editingQuoteId, setEditingQuoteId] = useState<string | null>(null);
   const [editingQuoteNote, setEditingQuoteNote] = useState("");
   const [attachments, setAttachments] = useState<ChatAttachmentFile[]>([]);
@@ -1637,6 +1735,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "goal" && onEnterGoalDraft) {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onEnterGoalDraft();
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
@@ -1649,12 +1758,24 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "coding") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trimStart();
+      setIsDraftingCoding(true);
+      setIsCodingLangMenuOpen(false);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.("coding");
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
     if (
       command.id === "teaching" ||
       command.id === "practice" ||
       command.id === "diagnose" ||
       command.id === "flashcards" ||
-      command.id === "coding" ||
       command.id === "debug" ||
       command.id === "teachback" ||
       command.id === "sql" ||
@@ -1939,6 +2060,33 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       }
     }
 
+    if (
+      isDraftingCoding &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      return;
+    }
+
+    if (
+      isDraftingGoal &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      onCancelGoalDraft?.();
+      return;
+    }
+
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (!isThinking || onQueueMessage) handleSubmit();
@@ -1949,6 +2097,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const submitAfterAccountCheckRef = useRef<() => void>(() => undefined);
   const emptyComposer = () => {
     clearText();
+    setIsDraftingCoding(false);
+    setIsCodingLangMenuOpen(false);
     setCursorPosition(0);
     setDismissedTriggerKey(null);
     setMenuActiveIndex(0);
@@ -2057,6 +2207,47 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       onCompactContext(compactFocus);
       return;
     }
+    const goalCommand = onGoalAction ? parseGoalCommand(trimmed) : null;
+    if (goalCommand && onGoalAction) {
+      if (goalCommand.kind !== "set") {
+        emptyComposer();
+        onGoalAction(goalCommand);
+        return;
+      }
+      // For `/goal <objective>`, create/replace the durable goal and send the clean objective text.
+      if (
+        supportsEffort &&
+        onChangeEffort &&
+        (selectedEffort === "Low" || selectedEffort === "Medium")
+      ) {
+        onChangeEffort("High");
+      }
+      onGoalAction(goalCommand);
+      const submissionEffort = supportsEffort ? "High" : undefined;
+      const didSend = (queueing ? onQueueMessage! : onSendMessage)(
+        goalCommand.objective,
+        selectedModel,
+        submissionEffort,
+        attachments
+      );
+      if (didSend === false) return;
+      emptyComposer();
+      return;
+    }
+    if (isDraftingGoal && onGoalAction && trimmed) {
+      onGoalAction({ kind: "set", objective: trimmed });
+      onCancelGoalDraft?.();
+      const submissionEffort = supportsEffort ? "High" : undefined;
+      const didSend = (queueing ? onQueueMessage! : onSendMessage)(
+        trimmed,
+        selectedModel,
+        submissionEffort,
+        attachments
+      );
+      if (didSend === false) return;
+      emptyComposer();
+      return;
+    }
     const directSlashCommand = parseDirectSubmitSlashCommand(trimmed);
     if (directSlashCommand) {
       applySlashDirectiveSideEffects(directSlashCommand);
@@ -2083,7 +2274,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         transferredPreviewUrlsRef.current.add(attachment.previewUrl);
       }
     }
-    const submissionText = directSlashCommand?.text ?? trimmed;
+    const rawSubmissionText = directSlashCommand?.text ?? trimmed;
+    const codingDraftText =
+      !directSlashCommand && isDraftingCoding
+        ? rawSubmissionText
+          ? `/coding ${rawSubmissionText.replace(/^\/coding\b\s*/i, "")}`
+          : "/coding"
+        : rawSubmissionText;
+    const submissionText =
+      !directSlashCommand && selectedCodingLanguage && CODING_DRAFT_PATTERN.test(codingDraftText)
+        ? appendCodingLanguageIfMissing(codingDraftText, selectedCodingLanguage)
+        : codingDraftText;
     // onChangeEffort only lands on the next render, so a boosting directive raises this send directly.
     const submissionEffort = supportsEffort
       ? directSlashCommand?.recommendedReasoningBoost
@@ -2137,6 +2338,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
     promptHistoryNavRef.current = { index: -1, draft: "" };
     clearText();
+    setIsDraftingCoding(false);
+    setIsCodingLangMenuOpen(false);
     setCursorPosition(0);
     setDismissedTriggerKey(null);
     setMenuActiveIndex(0);
@@ -2822,7 +3025,145 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             />
           )}
 
+          {!chapterContextLabel && activeGoal && (
+            <GoalStatusBar
+              goal={activeGoal}
+              notice={goalNotice}
+              disabled={isThinking}
+              onPause={onGoalAction ? () => onGoalAction({ kind: "pause" }) : undefined}
+              onResume={onGoalAction ? () => onGoalAction({ kind: "resume" }) : undefined}
+              onEdit={
+                onGoalAction ? (objective) => onGoalAction({ kind: "edit", objective }) : undefined
+              }
+              onClear={onGoalAction ? () => onGoalAction({ kind: "clear" }) : undefined}
+              onContinue={onContinueGoal}
+            />
+          )}
+
           {!chapterContextLabel &&
+            (isDraftingCoding || CODING_DRAFT_PATTERN.test(visibleText.trimStart())) && (
+              <div
+                data-testid="coding-language-picker"
+                className="flex flex-wrap items-center gap-1.5 px-3 pt-2.5"
+              >
+                <span className="coding-pill-graphite inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)]">
+                  <Code2
+                    size={12.5}
+                    strokeWidth={1.85}
+                    className="coding-pill-graphite-icon shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="coding-pill-graphite-label">Coding</span>
+                  <span
+                    aria-hidden="true"
+                    className="mx-0.5 h-3 w-[1px] bg-[var(--border-weak,rgba(0,0,0,0.14))]"
+                  />
+                  <div ref={codingLangDropdownRef} className="relative inline-flex items-center">
+                    <button
+                      type="button"
+                      data-testid="coding-lang-trigger"
+                      aria-haspopup="listbox"
+                      aria-expanded={isCodingLangMenuOpen}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                      }}
+                      onClick={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        setCodingLangOpenUpward(window.innerHeight - rect.bottom < 220);
+                        setIsCodingLangMenuOpen((prev) => !prev);
+                      }}
+                      className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[11.5px] font-medium text-[var(--text-strong,#161616)] transition-opacity hover:opacity-80 focus-visible:outline-none"
+                    >
+                      <span>
+                        {CODING_COMPOSER_LANGUAGES.find((l) => l.id === selectedCodingLanguage)
+                          ?.label ?? "Language"}
+                      </span>
+                      <ChevronDown
+                        size={12}
+                        strokeWidth={1.9}
+                        className={`shrink-0 text-[var(--text-muted,#737373)] transition-transform duration-150 ${
+                          isCodingLangMenuOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isCodingLangMenuOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="Coding challenge language"
+                        data-testid="coding-lang-menu"
+                        className={`absolute left-0 z-50 min-w-[144px] rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#ffffff)] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${
+                          codingLangOpenUpward ? "bottom-full mb-2" : "top-full mt-2"
+                        }`}
+                      >
+                        {CODING_COMPOSER_LANGUAGES.map((lang) => {
+                          const isActive = selectedCodingLanguage === lang.id;
+                          return (
+                            <button
+                              key={lang.id}
+                              type="button"
+                              role="option"
+                              aria-selected={isActive}
+                              data-testid={`coding-lang-${lang.id}`}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                              }}
+                              onClick={() => {
+                                setSelectedCodingLanguage(lang.id);
+                                savePreferredCodingLanguage(lang.id);
+                                setIsCodingLangMenuOpen(false);
+                                const textarea = textareaRef.current;
+                                if (textarea && document.activeElement !== textarea) {
+                                  textarea.focus();
+                                  const end = textarea.value.length;
+                                  textarea.setSelectionRange(end, end);
+                                }
+                              }}
+                              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border-0 px-2.5 py-1.5 text-left text-[12px] font-medium transition-colors ${
+                                isActive
+                                  ? "bg-[var(--surface-inset,rgba(0,0,0,0.06))] text-[var(--text-strong,#161616)]"
+                                  : "bg-transparent text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,rgba(0,0,0,0.05))]"
+                              }`}
+                            >
+                              <span>{lang.label}</span>
+                              {isActive && (
+                                <Check
+                                  size={12.5}
+                                  strokeWidth={2.2}
+                                  className="shrink-0 text-[var(--text-strong,#161616)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                  {isDraftingCoding && (
+                    <button
+                      type="button"
+                      data-testid="coding-draft-exit"
+                      aria-label="Exit coding mode"
+                      title="Exit coding mode"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                      }}
+                      onClick={() => {
+                        setIsDraftingCoding(false);
+                        setIsCodingLangMenuOpen(false);
+                      }}
+                      className="ml-0.5 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                    >
+                      <X size={11} strokeWidth={2.2} aria-hidden="true" />
+                    </button>
+                  )}
+                </span>
+              </div>
+            )}
+
+          {!chapterContextLabel &&
+            !(isDraftingCoding || CODING_DRAFT_PATTERN.test(visibleText.trimStart())) &&
             (drawMetadata ||
               notesMetadata ||
               sqlMetadata ||
@@ -2876,40 +3217,82 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             )}
 
           {/* Text input area */}
-          <textarea
-            data-chat-initial-focus
-            data-testid="chat-composer"
-            aria-label="Message"
-            aria-autocomplete={chapterContextLabel ? undefined : "list"}
-            aria-expanded={chapterContextLabel ? undefined : isAutocompleteOpen}
-            aria-controls={isAutocompleteOpen ? autocompleteListId : undefined}
-            aria-activedescendant={
-              isAutocompleteOpen && currentAutocompleteCount > 0
-                ? `${autocompleteListId}-option-${clampedActiveIndex}`
-                : undefined
-            }
-            ref={textareaRef}
-            value={visibleText}
-            onChange={(e) => {
-              const nextValue = e.target.value;
-              setTextForCurrentDraft(nextValue);
-              dispatchGenie({ type: "USER_EDITED_TEXT", nextText: nextValue });
-              syncCursorFromTextarea(e.target, true, nextValue);
-            }}
-            onClick={(e) => syncCursorFromTextarea(e.currentTarget, false)}
-            onKeyUp={(e) => syncCursorFromTextarea(e.currentTarget, false)}
-            onFocus={(e) => syncCursorFromTextarea(e.currentTarget, false)}
-            onKeyDown={handleKeyDown}
-            placeholder={
-              isDictating ? "Listening… speak now…" : isThinking ? activePlaceholder : placeholder
-            }
-            rows={1}
-            className={`chat-composer-input w-full resize-none select-text bg-transparent ps-4 pe-[12px] ${
-              visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
-                ? "pt-2.5"
-                : "pt-4"
-            } pb-2 text-[13px] font-[440] leading-[20px] tracking-normal text-[var(--text-strong,#161616)] text-left outline-none placeholder:truncate placeholder:font-[440] placeholder:text-[var(--text-muted,#8c8c8c)] placeholder:text-[13px] min-h-11 max-h-[180px] overflow-y-auto`}
-          />
+          <div className="flex w-full items-start">
+            {isDraftingGoal && !chapterContextLabel && (
+              <button
+                type="button"
+                data-testid="goal-drafting-pill"
+                onClick={onCancelGoalDraft}
+                title="Click or press Backspace to exit goal mode"
+                aria-label="Exit goal mode"
+                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                    ? "pt-2.5"
+                    : "pt-4"
+                } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+              >
+                <Timer size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                <span>goal</span>
+                <span
+                  className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+            <textarea
+              data-chat-initial-focus
+              data-testid="chat-composer"
+              aria-label="Message"
+              aria-autocomplete={chapterContextLabel ? undefined : "list"}
+              aria-expanded={chapterContextLabel ? undefined : isAutocompleteOpen}
+              aria-controls={isAutocompleteOpen ? autocompleteListId : undefined}
+              aria-activedescendant={
+                isAutocompleteOpen && currentAutocompleteCount > 0
+                  ? `${autocompleteListId}-option-${clampedActiveIndex}`
+                  : undefined
+              }
+              ref={textareaRef}
+              value={visibleText}
+              onChange={(e) => {
+                const nextValue = e.target.value;
+                if (!isDraftingCoding && /^\/coding\s+$/i.test(nextValue)) {
+                  setIsDraftingCoding(true);
+                  setIsCodingLangMenuOpen(false);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                setTextForCurrentDraft(nextValue);
+                dispatchGenie({ type: "USER_EDITED_TEXT", nextText: nextValue });
+                syncCursorFromTextarea(e.target, true, nextValue);
+              }}
+              onClick={(e) => syncCursorFromTextarea(e.currentTarget, false)}
+              onKeyUp={(e) => syncCursorFromTextarea(e.currentTarget, false)}
+              onFocus={(e) => syncCursorFromTextarea(e.currentTarget, false)}
+              onKeyDown={handleKeyDown}
+              placeholder={
+                isDictating
+                  ? "Listening… speak now…"
+                  : isDraftingGoal
+                    ? "Describe your goal…"
+                    : isDraftingCoding
+                      ? "Describe a coding problem (e.g. Two Sum)…"
+                      : isThinking
+                        ? activePlaceholder
+                        : placeholder
+              }
+              rows={1}
+              className={`chat-composer-input min-w-0 flex-1 resize-none select-text bg-transparent ${
+                isDraftingGoal && !chapterContextLabel ? "ps-1" : "ps-4"
+              } pe-[12px] ${
+                visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                  ? "pt-2.5"
+                  : "pt-4"
+              } pb-2 text-[13px] font-[440] leading-[20px] tracking-normal text-[var(--text-strong,#161616)] text-left outline-none placeholder:truncate placeholder:font-[440] placeholder:text-[var(--text-muted,#8c8c8c)] placeholder:text-[13px] min-h-11 max-h-[180px] overflow-y-auto`}
+            />
+          </div>
 
           {/* Bottom action row: Plus on left, Model selector + Stop/Send on right */}
           <div className="chat-composer-actions mt-auto flex min-h-11 sm:h-11 shrink-0 items-center justify-between select-none px-0.5 sm:px-2 pb-1 sm:pb-0">

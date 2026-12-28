@@ -7,8 +7,15 @@ import {
   loadUserCustomInstructionsSection,
 } from "./chatPreferencesContext.js";
 
-test("empty preferences add no system context", () => {
+test("empty or disabled preferences add no system context", () => {
   assert.equal(buildUserCustomInstructionsSection("   \n  "), "");
+  assert.equal(buildUserCustomInstructionsSection("[[SARA_CI_OFF]]"), "");
+  assert.equal(buildUserCustomInstructionsSection("[[SARA_CI_OFF]]\nPrefer concise answers."), "");
+  assert.equal(buildUserCustomInstructionsSection("[[SARA_CI_OFF]]"), "");
+  assert.equal(
+    buildUserCustomInstructionsSection("[[SARA_CI_OFF]]\nPrefer concise answers."),
+    ""
+  );
 });
 
 test("saved preferences are wrapped as untrusted context that cannot escape its tag", () => {

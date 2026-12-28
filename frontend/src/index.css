@@ -4055,6 +4055,23 @@ select:focus-visible,
   }
 }
 
+/* Minimal inline `/goal` composer prefix (`[Timer] goal |`) matching Codex */
+.goal-inline-prefix {
+  color: #555e75;
+}
+
+.goal-inline-divider {
+  background: rgba(85, 94, 117, 0.45);
+}
+
+[data-color-scheme="dark"] .goal-inline-prefix {
+  color: #9aa2bc;
+}
+
+[data-color-scheme="dark"] .goal-inline-divider {
+  background: rgba(154, 162, 188, 0.48);
+}
+
 [data-color-scheme="dark"] .coding-lc-testcase-field {
   background: color-mix(in srgb, var(--text-strong) 8%, transparent);
   color: var(--text-strong, #f4f4f5);

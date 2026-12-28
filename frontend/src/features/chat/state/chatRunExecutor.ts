@@ -50,6 +50,7 @@ import type {
   ChatClarificationRequest,
   ChatExecutionTrace,
   ComputedRow,
+  GoalState,
   PracticeAttemptSubmission,
   QuestionAnswerSubmission,
   ChatRequest,
@@ -137,6 +138,8 @@ export interface ChatRunExecutionRequest extends ChatRunExecutionContext {
   roadmapAnchor?: ChatRequest["roadmapAnchor"];
   /** Sticky slash-command mode for this message; "default" leaves the mode (the pill's exit). */
   chatMode?: ChatRequest["chatMode"];
+  /** Active Codex-style persistent thread goal carried across turns. */
+  goal?: GoalState;
   teamPresetId?: string;
   priorMessagesOverride?: ChatMessage[];
   priorVersions?: ResponseVersion[];
@@ -1397,9 +1400,11 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
         });
       }
     }
-    const isGoalDirective = text.startsWith(
-      "Run autonomously and verify each step until this goal is completely finished:"
-    );
+    const isGoalDirective =
+      request.goal?.status === "active" ||
+      text.startsWith(
+        "Run autonomously and verify each step until this goal is completely finished:"
+      );
     const isTeamworkDirective = text.startsWith(
       "Coordinate a multi-agent team to divide and verify this task in parallel:"
     );
@@ -1484,6 +1489,7 @@ export async function executeChatRun(request: ChatRunExecutionRequest): Promise<
       ...(request.roadmapAnchor ? { roadmapAnchor: request.roadmapAnchor } : {}),
       ...(request.chatMode ? { chatMode: request.chatMode } : {}),
       ...(isGoalDirective ? { goalMode: true } : {}),
+      ...(request.goal?.status === "active" ? { goal: request.goal } : {}),
       ...(teamPresetId ? { teamPresetId } : {}),
       packageSkillIds: enabledSkills.map((skill) => skill.id),
       ...chatToolSelectionRequestFields(targetId, activeConversationId),

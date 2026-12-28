@@ -638,6 +638,7 @@ interface ChatMessagesProps {
   onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
   /** Challenge rendered in the active workspace; its inline editor is suppressed while docked. */
   activeCodingWorkspaceChallengeId?: string | null | undefined;
+  activeSqlWorkspaceChallengeId?: string | null | undefined;
   /** Stable saved-conversation or temporary-run key for coding session remounts. */
   codingChallengeConversationKey?: string | undefined;
   /** Shared in-memory owner for inline and docked coding presentations. */
@@ -814,6 +815,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onRevealSqlQuery,
     onSqlGraded,
     activeCodingWorkspaceChallengeId = null,
+    activeSqlWorkspaceChallengeId = null,
     codingChallengeConversationKey,
     codingChallengeDraftOwner = null,
     onOpenWorkspacePanel,
@@ -2269,34 +2271,37 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         onRevealSqlQuery &&
                         introducesSqlLabChallenge(messages, messageIndex) && (
                           <div className="mt-3" data-testid="sql-lab-block">
-                            {onOpenWorkspacePanel && (
-                              <div className="mb-1.5 flex justify-end">
-                                <button
-                                  type="button"
-                                  data-testid="dock-sql-lab-button"
-                                  onClick={() =>
-                                    onOpenWorkspacePanel({
-                                      kind: "lab_dock",
-                                      mode: "sql",
-                                      targetId: message.sql!.challenge!.id,
-                                      title: message.sql!.challenge!.title,
-                                    })
-                                  }
-                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
-                                >
-                                  <PanelRightOpen size={12} aria-hidden="true" />
-                                  <span>Dock right</span>
-                                </button>
-                              </div>
+                            {onOpenWorkspacePanel &&
+                              activeSqlWorkspaceChallengeId !== message.sql.challenge.id && (
+                                <div className="mb-1.5 flex justify-end">
+                                  <button
+                                    type="button"
+                                    data-testid="dock-sql-lab-button"
+                                    onClick={() =>
+                                      onOpenWorkspacePanel({
+                                        kind: "lab_dock",
+                                        mode: "sql",
+                                        targetId: message.sql!.challenge!.id,
+                                        title: message.sql!.challenge!.title,
+                                      })
+                                    }
+                                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                                  >
+                                    <PanelRightOpen size={12} aria-hidden="true" />
+                                    <span>Open workspace</span>
+                                  </button>
+                                </div>
+                              )}
+                            {activeSqlWorkspaceChallengeId !== message.sql.challenge.id && (
+                              <SqlLabSession
+                                key={message.sql.challenge.id}
+                                challenge={message.sql.challenge}
+                                grade={message.sql.lastGrade ?? null}
+                                onSubmit={onSubmitSqlQuery}
+                                onReveal={onRevealSqlQuery}
+                                onGraded={(challenge, sql) => onSqlGraded?.(challenge, sql)}
+                              />
                             )}
-                            <SqlLabSession
-                              key={message.sql.challenge.id}
-                              challenge={message.sql.challenge}
-                              grade={message.sql.lastGrade ?? null}
-                              onSubmit={onSubmitSqlQuery}
-                              onReveal={onRevealSqlQuery}
-                              onGraded={(challenge, sql) => onSqlGraded?.(challenge, sql)}
-                            />
                           </div>
                         )}
                       {message.workspacePanel?.kind === "roadmap_block" && !message.isStreaming && (
