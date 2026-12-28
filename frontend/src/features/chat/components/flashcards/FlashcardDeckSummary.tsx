@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Layers, PanelRightOpen, Sparkles } from "lucide-react";
+import { PanelRightOpen } from "lucide-react";
 import type { DeckStats, FlashcardDeck } from "@charan-interiors/contracts";
 import { FsrsMasteryPanel } from "./FsrsMasteryPanel";
 
@@ -30,10 +30,6 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
       <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
-              <Layers size={11.5} strokeWidth={1.9} aria-hidden="true" />
-              <span>Flashcards Deck</span>
-            </span>
             {deck.topic && (
               <span className="rounded-full bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]">
                 {deck.topic}
@@ -73,10 +69,6 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted,#737373)]">
-          <span className="font-medium tabular-nums text-[var(--text-strong,#161616)]">
-            {stats.totalCards} cards
-          </span>
-          <span aria-hidden="true">·</span>
           <span>
             New: <span className="tabular-nums">{stats.states.new}</span>
           </span>
@@ -111,9 +103,8 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
             data-testid="deck-toggle-mastery-btn"
             aria-expanded={showMastery}
             onClick={() => setShowMastery((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-500 transition-colors hover:bg-emerald-500/15 cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,rgba(0,0,0,0.05))]"
           >
-            <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
             <span>{showMastery ? "Hide progress" : "Progress"}</span>
           </button>
         </div>
