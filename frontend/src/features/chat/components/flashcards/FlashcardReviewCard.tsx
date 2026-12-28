@@ -270,9 +270,9 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
       data-testid="flashcard-review-card"
       data-card-id={currentCard.id}
       data-flipped={flipped ? "true" : "false"}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-4 shadow-xs"
+      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-xs"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
             <Layers size={11.5} strokeWidth={1.9} aria-hidden="true" />
@@ -342,7 +342,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
         </div>
       </div>
 
-      <div className="rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] p-4">
+      <div className="px-1 py-0.5">
         {isEditing ? (
           <div data-testid="flashcard-inline-editor" className="space-y-2.5">
             <div>
@@ -467,7 +467,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
         {!flipped ? (
           <button
             type="button"
