@@ -25,7 +25,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
     <div
       data-testid="flashcard-deck-summary"
       data-deck-id={deck.id}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-sm"
+      className="rounded-2xl bg-[var(--theme-bg-canvas,#181818)] p-3 shadow-[inset_0_0_0_1px_var(--border-weak,rgba(0,0,0,0.12))]"
     >
       <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
         <div className="min-w-0 flex-1">
