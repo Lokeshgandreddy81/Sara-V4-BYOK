@@ -26,6 +26,7 @@ import {
   type DockedCodingSessionBinding,
   type DockedDebugSessionBinding,
   type DockedDrawSessionBinding,
+  type DockedFlashcardsSessionBinding,
   type DockedSqlSessionBinding,
 } from "./workspace-panels";
 import { pagePoint, pageSize } from "../../../app/theme/pageZoom";
@@ -49,6 +50,7 @@ export interface RightWorkspacePanelProps {
   debugSession?: DockedDebugSessionBinding | null | undefined;
   sqlSession?: DockedSqlSessionBinding | null | undefined;
   drawSession?: DockedDrawSessionBinding | null | undefined;
+  flashcardsSession?: DockedFlashcardsSessionBinding | null | undefined;
   /** Document preview callbacks. */
   onOpenChapter?: ((chapterId: string) => void) | undefined;
   onAskAboutHighlight?: ((highlightText: string) => void) | undefined;
@@ -85,6 +87,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
   debugSession,
   sqlSession,
   drawSession,
+  flashcardsSession,
   onOpenChapter,
   onAskAboutHighlight,
   onCopyArtifactSource,
@@ -284,6 +287,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
             debug={debugSession}
             sql={sqlSession}
             draw={drawSession}
+            flashcards={flashcardsSession}
           />
         );
         return payload.mode === "coding" ? (

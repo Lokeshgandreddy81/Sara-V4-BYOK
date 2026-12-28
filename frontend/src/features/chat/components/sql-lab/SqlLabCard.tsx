@@ -32,6 +32,132 @@ import type { SqlCodeEditorHandle } from "./SqlCodeEditor";
 
 const LazySqlCodeEditor = React.lazy(() => import("./SqlCodeEditor"));
 
+const SQL_DISPLAY_CLAUSES = [
+  "LEFT OUTER JOIN",
+  "RIGHT OUTER JOIN",
+  "LEFT JOIN",
+  "RIGHT JOIN",
+  "INNER JOIN",
+  "CROSS JOIN",
+  "ORDER BY",
+  "GROUP BY",
+  "UNION ALL",
+  "SELECT",
+  "FROM",
+  "WHERE",
+  "HAVING",
+  "LIMIT",
+  "OFFSET",
+  "UNION",
+  "JOIN",
+  "WITH",
+] as const;
+
+const SQL_KEYWORD_SET = new Set([
+  "SELECT",
+  "FROM",
+  "WHERE",
+  "ORDER",
+  "BY",
+  "GROUP",
+  "HAVING",
+  "JOIN",
+  "INNER",
+  "LEFT",
+  "RIGHT",
+  "OUTER",
+  "CROSS",
+  "ON",
+  "AS",
+  "AND",
+  "OR",
+  "NOT",
+  "IN",
+  "IS",
+  "NULL",
+  "DESC",
+  "ASC",
+  "LIMIT",
+  "OFFSET",
+  "DISTINCT",
+  "WITH",
+  "UNION",
+  "ALL",
+  "CASE",
+  "WHEN",
+  "THEN",
+  "ELSE",
+  "END",
+  "LIKE",
+  "BETWEEN",
+  "EXISTS",
+  "COUNT",
+  "SUM",
+  "AVG",
+  "MIN",
+  "MAX",
+  "COALESCE",
+]);
+
+function formatDisplaySql(input: string): string {
+  const trimmed = input.trim();
+  if (!trimmed) return "";
+  if (trimmed.includes("\n")) return trimmed;
+  let out = trimmed.replace(/\s+/g, " ");
+  for (const clause of SQL_DISPLAY_CLAUSES) {
+    const re = new RegExp(`\\s+(${clause.replace(/ /g, "\\s+")})\\b`, "gi");
+    out = out.replace(re, `\n${clause}`);
+  }
+  return out.replace(/\n{2,}/g, "\n").trim();
+}
+
+const SQL_TOKEN_RE = /(--[^\n]*|'(?:''|[^'])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+
+function renderHighlightedSql(sql: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  SQL_TOKEN_RE.lastIndex = 0;
+  while ((match = SQL_TOKEN_RE.exec(sql)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(sql.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith("--")) {
+      parts.push(
+        <span key={match.index} className="text-[var(--text-muted,#737373)] italic">
+          {token}
+        </span>
+      );
+    } else if (token.startsWith("'")) {
+      parts.push(
+        <span key={match.index} className="sql-ref-str">
+          {token}
+        </span>
+      );
+    } else if (/^\d/.test(token)) {
+      parts.push(
+        <span key={match.index} className="sql-ref-num">
+          {token}
+        </span>
+      );
+    } else if (SQL_KEYWORD_SET.has(token.toUpperCase())) {
+      parts.push(
+        <span key={match.index} className="sql-ref-kw">
+          {token.toUpperCase()}
+        </span>
+      );
+    } else {
+      parts.push(token);
+    }
+    lastIndex = match.index + token.length;
+  }
+  if (lastIndex < sql.length) {
+    parts.push(sql.slice(lastIndex));
+  }
+  return parts;
+}
+
 export function canSubmitSqlQuery(sql: string, isSubmitting = false): boolean {
   return !isSubmitting && sql.trim().length > 0;
 }
@@ -145,7 +271,11 @@ function SqlSchemaTableCards({
         >
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-1.5">
             <span className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[12px] font-semibold text-[var(--text-strong,#161616)]">
-              <Table2 size={12} className="shrink-0 text-[var(--text-muted,#737373)]" aria-hidden="true" />
+              <Table2
+                size={12}
+                className="shrink-0 text-[var(--text-muted,#737373)]"
+                aria-hidden="true"
+              />
               <span className="truncate">{table.name}</span>
             </span>
             {table.sampleRowCount !== undefined && (
@@ -330,29 +460,35 @@ export const SqlLabCard: React.FC<SqlLabCardProps> = ({
       </span>
     ) : null;
 
-  const renderSolutionBody = () =>
-    vm.solutionUnlocked && vm.displayedReferenceSql ? (
+  const renderSolutionBody = () => {
+    const formattedReferenceSql = vm.displayedReferenceSql
+      ? formatDisplaySql(vm.displayedReferenceSql)
+      : "";
+    return vm.solutionUnlocked && formattedReferenceSql ? (
       <div className="coding-workspace-example-card overflow-hidden rounded-xl">
-        <div className="flex items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-3 py-1.5">
-          <span className="text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
-            SQLite Reference Query
+        <div className="flex items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2">
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--text-weak,#52525b)]">
+            <Database size={12} className="opacity-70" aria-hidden="true" />
+            <span>SQLite Reference Query</span>
           </span>
           <button
             type="button"
             onClick={handleCopySolution}
-            className="coding-challenge-compact-btn inline-flex h-6 cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-2 text-[11px] text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+            className="coding-challenge-compact-btn inline-flex h-6 cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-2 text-[11px] font-medium text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
           >
             {copiedSolution ? <Check size={11} /> : <Copy size={11} />}
             <span>{copiedSolution ? "Copied" : "Copy"}</span>
           </button>
         </div>
-        <pre
-          data-keep-theme="true"
-          data-testid="sql-solution-body"
-          className="coding-slim-scroll m-0 overflow-auto p-3.5 font-mono text-[12px] leading-[1.6] text-[var(--text-strong,#161616)]"
-        >
-          {vm.displayedReferenceSql}
-        </pre>
+        <div className="coding-slim-scroll overflow-x-auto px-4 py-3.5">
+          <pre
+            data-keep-theme="true"
+            data-testid="sql-solution-body"
+            className="m-0 whitespace-pre-wrap break-words font-mono text-[12.5px] leading-[1.65] text-[var(--text-strong,#161616)]"
+          >
+            <code>{renderHighlightedSql(formattedReferenceSql)}</code>
+          </pre>
+        </div>
       </div>
     ) : (
       <div className="coding-workspace-example-card flex flex-col items-start gap-3 rounded-xl p-4">
@@ -395,6 +531,7 @@ export const SqlLabCard: React.FC<SqlLabCardProps> = ({
           ))}
       </div>
     );
+  };
 
   if (workspacePresentation) {
     const problemHeader = (

@@ -10,7 +10,7 @@ export type WorkspacePanelKind =
   | "roadmap_block"
   | "benchmark_board";
 
-export type WorkspaceLabDockMode = "coding" | "debug" | "sql" | "draw";
+export type WorkspaceLabDockMode = "coding" | "debug" | "sql" | "draw" | "flashcards";
 
 export type WorkspaceArtifactFormat = "mermaid" | "html" | "composite";
 

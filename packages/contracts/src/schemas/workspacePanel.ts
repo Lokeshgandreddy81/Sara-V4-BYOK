@@ -20,7 +20,7 @@ export const SafeHttpUrlSchema = z
   .max(2_048)
   .refine(isSafeHttpUrl, "URL must use http:// or https://.");
 
-export const WorkspaceLabDockModeSchema = z.enum(["coding", "debug", "sql", "draw"]);
+export const WorkspaceLabDockModeSchema = z.enum(["coding", "debug", "sql", "draw", "flashcards"]);
 
 export const WorkspaceArtifactFormatSchema = z.enum(["mermaid", "html", "composite"]);
 

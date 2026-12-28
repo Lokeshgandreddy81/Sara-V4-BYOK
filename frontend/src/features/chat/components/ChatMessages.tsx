@@ -639,6 +639,7 @@ interface ChatMessagesProps {
   /** Challenge rendered in the active workspace; its inline editor is suppressed while docked. */
   activeCodingWorkspaceChallengeId?: string | null | undefined;
   activeSqlWorkspaceChallengeId?: string | null | undefined;
+  activeFlashcardsDeckId?: string | null | undefined;
   /** Stable saved-conversation or temporary-run key for coding session remounts. */
   codingChallengeConversationKey?: string | undefined;
   /** Shared in-memory owner for inline and docked coding presentations. */
@@ -816,6 +817,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSqlGraded,
     activeCodingWorkspaceChallengeId = null,
     activeSqlWorkspaceChallengeId = null,
+    activeFlashcardsDeckId = null,
     codingChallengeConversationKey,
     codingChallengeDraftOwner = null,
     onOpenWorkspacePanel,
@@ -2140,17 +2142,66 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         !message.isStreaming &&
                         introducesFlashcardsDeck(messages, messageIndex) && (
                           <div className="mt-3" data-testid="flashcards-deck-summary">
-                            <FlashcardDeckSummary
-                              deck={message.flashcards.deck}
-                              stats={flashcardDeck?.stats ?? message.flashcards.stats}
-                              userId={interactiveUiStateUserId}
-                            />
+                            {activeFlashcardsDeckId === message.flashcards.deck.id ? (
+                              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-3 py-2.5">
+                                <div className="min-w-0">
+                                  <div className="truncate text-[12px] font-medium text-[var(--text-strong,#161616)]">
+                                    {message.flashcards.deck.title}
+                                  </div>
+                                  <div className="text-[11px] tabular-nums text-[var(--text-muted,#737373)]">
+                                    {(flashcardDeck?.stats ?? message.flashcards.stats).totalCards}{" "}
+                                    {(flashcardDeck?.stats ?? message.flashcards.stats)
+                                      .totalCards === 1
+                                      ? "card"
+                                      : "cards"}{" "}
+                                    · {(flashcardDeck?.stats ?? message.flashcards.stats).dueNow}{" "}
+                                    due
+                                  </div>
+                                </div>
+                                {onOpenWorkspacePanel && (
+                                  <button
+                                    type="button"
+                                    data-testid="dock-flashcards-button"
+                                    onClick={() =>
+                                      onOpenWorkspacePanel({
+                                        kind: "lab_dock",
+                                        mode: "flashcards",
+                                        targetId: message.flashcards!.deck!.id,
+                                        title: message.flashcards!.deck!.title,
+                                      })
+                                    }
+                                    className="shrink-0 cursor-pointer border-0 bg-transparent px-1 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)] transition-colors hover:text-[var(--text-strong,#161616)]"
+                                  >
+                                    Viewing
+                                  </button>
+                                )}
+                              </div>
+                            ) : (
+                              <FlashcardDeckSummary
+                                deck={message.flashcards.deck}
+                                stats={flashcardDeck?.stats ?? message.flashcards.stats}
+                                userId={interactiveUiStateUserId}
+                                onOpenWorkspace={
+                                  onOpenWorkspacePanel
+                                    ? () =>
+                                        onOpenWorkspacePanel({
+                                          kind: "lab_dock",
+                                          mode: "flashcards",
+                                          targetId: message.flashcards!.deck!.id,
+                                          title: message.flashcards!.deck!.title,
+                                        })
+                                    : undefined
+                                }
+                              />
+                            )}
                           </div>
                         )}
                       {message.flashcards?.dueCard &&
                         !message.isStreaming &&
                         onRevealFlashcard &&
                         onRateFlashcard &&
+                        activeFlashcardsDeckId !==
+                          (message.flashcards.deck?.id ?? message.flashcards.deckId) &&
                         showsFlashcardReview(messages, messageIndex) && (
                           <div className="mt-3" data-testid="flashcards-due-card">
                             <FlashcardReviewSession

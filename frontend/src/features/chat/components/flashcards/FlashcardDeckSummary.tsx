@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BarChart3, Layers, Sparkles } from "lucide-react";
+import { BarChart3, Layers, PanelRightOpen, Sparkles } from "lucide-react";
 import type { DeckStats, FlashcardDeck } from "@charan-interiors/contracts";
 import { FsrsMasteryPanel } from "./FsrsMasteryPanel";
 
@@ -7,6 +7,7 @@ export interface FlashcardDeckSummaryProps {
   deck: FlashcardDeck;
   stats: DeckStats;
   userId?: string | undefined;
+  onOpenWorkspace?: (() => void) | undefined;
 }
 
 /** The deck of a chat: how many cards are due, in which state, and how well they are known. */
@@ -14,6 +15,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
   deck,
   stats,
   userId,
+  onOpenWorkspace,
 }) => {
   const [showMastery, setShowMastery] = useState(false);
   const retentionPercent =
@@ -87,16 +89,29 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
         </span>
       </div>
 
-      <button
-        type="button"
-        data-testid="deck-toggle-mastery-btn"
-        aria-expanded={showMastery}
-        onClick={() => setShowMastery((prev) => !prev)}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/15 cursor-pointer"
-      >
-        <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
-        <span>{showMastery ? "Hide progress" : "Progress"}</span>
-      </button>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {onOpenWorkspace && (
+          <button
+            type="button"
+            data-testid="dock-flashcards-button"
+            onClick={onOpenWorkspace}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-xs font-medium text-[var(--text-strong,#161616)] transition-colors hover:bg-[var(--surface-inset,rgba(0,0,0,0.05))]"
+          >
+            <PanelRightOpen size={12} strokeWidth={1.9} aria-hidden="true" />
+            <span>Open workspace</span>
+          </button>
+        )}
+        <button
+          type="button"
+          data-testid="deck-toggle-mastery-btn"
+          aria-expanded={showMastery}
+          onClick={() => setShowMastery((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-500 transition-colors hover:bg-emerald-500/15 cursor-pointer"
+        >
+          <Sparkles size={12} strokeWidth={2} aria-hidden="true" />
+          <span>{showMastery ? "Hide progress" : "Progress"}</span>
+        </button>
+      </div>
       {showMastery && (
         <div className="mt-3">
           <FsrsMasteryPanel

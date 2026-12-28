@@ -3,6 +3,7 @@ export {
   type DockedCodingSessionBinding,
   type DockedDebugSessionBinding,
   type DockedDrawSessionBinding,
+  type DockedFlashcardsSessionBinding,
   type DockedLabPanelProps,
   type DockedSqlSessionBinding,
 } from "./DockedLabPanel";

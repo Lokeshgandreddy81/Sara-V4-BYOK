@@ -189,13 +189,6 @@ test.describe("Slash Commands Popover & Execution", () => {
       expectedPreserved?: string;
     }> = [
       {
-        command: "/goal",
-        input: "ship release /goal",
-        expectedPrefix:
-          "Run autonomously and verify each step until this goal is completely finished:\n",
-        expectedPreserved: "ship release",
-      },
-      {
         command: "/browser",
         input: "/browser verify staging login",
         cursorAt: "/browser".length,
@@ -246,6 +239,17 @@ test.describe("Slash Commands Popover & Execution", () => {
       }
     }
 
+    // /goal shows an inline prefix and never writes instructions into the draft.
+    const goalPrefix = page.getByTestId("goal-drafting-pill");
+    await composer.fill("ship release /goal");
+    await expect(menu).toBeVisible();
+    await menu.getByRole("option").filter({ hasText: "/goal" }).first().click();
+    await expect(menu).toHaveCount(0);
+    await expect(goalPrefix).toBeVisible();
+    await expect(composer).toHaveValue("ship release");
+    await goalPrefix.click();
+    await expect(goalPrefix).toHaveCount(0);
+
     await composer.fill("/btw");
     await expect(menu).toBeVisible();
     await menu.getByRole("option").filter({ hasText: "/btw" }).first().click();
@@ -266,17 +270,22 @@ test.describe("Slash Commands Popover & Execution", () => {
     const composer = page.getByTestId("chat-composer");
     const menu = page.getByTestId("composer-autocomplete-menu");
     const swarmTrigger = page.getByTestId("chat-swarm-mode-trigger");
+    const planPrefix = page.getByTestId("plan-drafting-pill");
 
     await composer.click();
     await composer.fill("/plan");
     await expect(menu).toBeVisible();
     await menu.getByRole("option").filter({ hasText: "/plan" }).first().click();
-    await expect(swarmTrigger).toContainText("Plan");
+    // While a plan is being drafted, the inline prefix stands in for the mode pill.
+    await expect(planPrefix).toBeVisible();
+    await expect(composer).toHaveValue("");
+    await expect(swarmTrigger).toHaveCount(0);
 
     await composer.fill("/teamwork");
     await expect(menu).toBeVisible();
     await menu.getByRole("option").filter({ hasText: "/teamwork" }).first().click();
     await expect(swarmTrigger).toContainText("Swarm");
+    await expect(planPrefix).toHaveCount(0);
 
     await composer.fill("draft to discard /clear");
     await expect(menu).toBeVisible();

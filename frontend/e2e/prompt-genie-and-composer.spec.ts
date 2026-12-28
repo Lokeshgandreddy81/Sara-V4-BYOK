@@ -382,7 +382,9 @@ test.describe("Prompt Genie (V1) and composer Auto / Ask edits", () => {
       .filter({ hasText: "/plan" })
       .first()
       .click();
-    await expect(swarmTrigger).toContainText("Plan");
+    // The inline prefix stands in for the mode pill until the draft is sent or the page reloads.
+    await expect(page.getByTestId("plan-drafting-pill")).toBeVisible();
+    await expect(swarmTrigger).toHaveCount(0);
 
     // The + menu switches to Auto edits; the Dock Bar asks first, and canceling keeps Ask edits.
     const editsToggle = page.getByTestId("plus-menu-sandbox-policy-toggle");

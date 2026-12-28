@@ -3088,7 +3088,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       : null;
   const isSqlWorkspaceActive =
     visibleWorkspacePanel?.kind === "lab_dock" && visibleWorkspacePanel.mode === "sql";
-  const isCodingWorkspaceActive = codingWorkspaceTarget !== null || isSqlWorkspaceActive;
+  const isFlashcardsWorkspaceActive =
+    visibleWorkspacePanel?.kind === "lab_dock" && visibleWorkspacePanel.mode === "flashcards";
+  const isCodingWorkspaceActive =
+    codingWorkspaceTarget !== null || isSqlWorkspaceActive || isFlashcardsWorkspaceActive;
   useEffect(() => {
     if (!codingWorkspaceTarget) return;
     let cancelled = false;
@@ -6253,6 +6256,28 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   }
                 : null
             }
+            flashcardsSession={
+              flashcardDeck?.deck
+                ? {
+                    deck: flashcardDeck.deck,
+                    cards: flashcardDeck.dueCard ? [flashcardDeck.dueCard] : [],
+                    stats: flashcardDeck.stats,
+                    intervalPreviewsByCardId:
+                      flashcardDeck.dueCard && flashcardDeck.intervalPreviews
+                        ? { [flashcardDeck.dueCard.id]: flashcardDeck.intervalPreviews }
+                        : undefined,
+                    userId: user?.uid,
+                    onReveal: handleRevealFlashcard,
+                    onRate: (cardId, rating) => {
+                      const target = flashcardDeck.dueCard;
+                      if (target && target.id === cardId) {
+                        void handleRateFlashcard(target, rating);
+                      }
+                    },
+                    onOpenSidebar: !isSidebarOpen ? () => setIsSidebarOpen(true) : undefined,
+                  }
+                : null
+            }
             drawSession={{
               state: currentDrawSheet,
               onStateChange: (next) =>
@@ -7262,6 +7287,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenProviders={handleOpenProvidersTab}
                         onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                         onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
+                        activeGoal={activeGoal}
+                        isDraftingGoal={isDraftingGoal}
+                        goalNotice={goalNotice}
+                        onEnterGoalDraft={() => setIsDraftingGoal(true)}
+                        onCancelGoalDraft={() => setIsDraftingGoal(false)}
+                        onGoalAction={handleGoalAction}
                         promptGeniePrefs={promptGeniePrefs}
                         onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                         onComparePromptOutputs={handleComparePromptOutputs}
@@ -7470,6 +7501,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       activeSqlWorkspaceChallengeId={
                         visibleWorkspacePanel?.kind === "lab_dock" &&
                         visibleWorkspacePanel.mode === "sql"
+                          ? visibleWorkspacePanel.targetId
+                          : null
+                      }
+                      activeFlashcardsDeckId={
+                        visibleWorkspacePanel?.kind === "lab_dock" &&
+                        visibleWorkspacePanel.mode === "flashcards"
                           ? visibleWorkspacePanel.targetId
                           : null
                       }
@@ -7883,11 +7920,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           isSendDisabled={isSendDisabled}
                           onStopThinking={stopGeneration}
                           placeholder={
-                            isCodingWorkspaceActive
-                              ? "Ask Sara about this problem…"
-                              : isTemporaryChat
-                                ? "Message Temporary Chat…"
-                                : "Ask anything, / for commands, @ for context..."
+                            isFlashcardsWorkspaceActive
+                              ? "Ask Sara about this card…"
+                              : isSqlWorkspaceActive
+                                ? "Ask Sara about this query…"
+                                : isCodingWorkspaceActive
+                                  ? "Ask Sara about this problem…"
+                                  : isTemporaryChat
+                                    ? "Message Temporary Chat…"
+                                    : "Ask anything, / for commands, @ for context..."
                           }
                           selectedModel={selectedModel}
                           onChangeModel={handleModelChange}

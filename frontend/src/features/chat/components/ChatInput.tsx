@@ -32,6 +32,8 @@ import {
   Minimize2,
   Users,
   Timer,
+  ListChecks,
+  Layers,
   ArrowLeft,
   ArrowRight,
   Code2,
@@ -122,7 +124,6 @@ import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
 import { GoalStatusBar } from "./GoalStatusBar";
 import { shouldShowNextPracticeProblemMorph } from "../state/teachingPracticeMessage";
 import {
-  PLAN_MODE_TEMPLATE,
   SLASH_DIRECTIVE_IDS,
   buildSlashDirectivePrompt,
   parseDirectSubmitSlashCommand,
@@ -574,6 +575,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     promptHistoryNavRef.current = { index: -1, draft: "" };
   }, [userId]);
   const [text, setText] = useState(() => initialText || readComposerDraft(userId, draftScopeId));
+  const [isDraftingPlan, setIsDraftingPlan] = useState(false);
+  const [isDraftingFlashcards, setIsDraftingFlashcards] = useState(false);
   const [isDraftingCoding, setIsDraftingCoding] = useState(false);
   const [isCodingLangMenuOpen, setIsCodingLangMenuOpen] = useState(false);
   const [codingLangOpenUpward, setCodingLangOpenUpward] = useState(false);
@@ -1704,6 +1707,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
     if (command.id === "clear") {
       clearText();
+      setIsDraftingPlan(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
       setAttachments((previous) => {
         revokeChatAttachmentPreviewUrls(previous);
         return [];
@@ -1737,6 +1744,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
     if (command.id === "goal" && onEnterGoalDraft) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
+      setIsDraftingPlan(false);
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
       setTextForCurrentDraft(stripped);
       setCursorPosition(stripped.length);
       setDismissedTriggerKey(null);
@@ -1749,6 +1760,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
+      setIsDraftingPlan(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
       applySlashDirectiveSideEffects(directive);
       setTextForCurrentDraft(directive.text);
       setCursorPosition(directive.cursor);
@@ -1758,8 +1772,27 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "flashcards") {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trimStart();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingFlashcards(true);
+      setTextForCurrentDraft(stripped);
+      setCursorPosition(stripped.length);
+      setDismissedTriggerKey(null);
+      setMenuActiveIndex(0);
+      onSelectTeachingPracticeMode?.("flashcards");
+      focusComposerAt(stripped.length, true);
+      return;
+    }
+
     if (command.id === "coding") {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trimStart();
+      onCancelGoalDraft?.();
+      setIsDraftingPlan(false);
+      setIsDraftingFlashcards(false);
       setIsDraftingCoding(true);
       setIsCodingLangMenuOpen(false);
       setTextForCurrentDraft(stripped);
@@ -1775,7 +1808,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       command.id === "teaching" ||
       command.id === "practice" ||
       command.id === "diagnose" ||
-      command.id === "flashcards" ||
       command.id === "debug" ||
       command.id === "teachback" ||
       command.id === "sql" ||
@@ -1798,28 +1830,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
     if (command.id === "plan") {
       onChangeSwarmMode?.("plan");
-      const hasExistingPrompt = Boolean(
-        replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim()
-      );
-      if (hasExistingPrompt) {
-        const { nextText, nextCursor } = replaceTriggerToken(visibleText, activeTrigger, "");
-        setTextForCurrentDraft(nextText);
-        setCursorPosition(nextCursor);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(nextCursor, true);
-        return;
-      }
-      const { nextText: planText, nextCursor: planCursor } = replaceTriggerToken(
-        visibleText,
-        activeTrigger,
-        PLAN_MODE_TEMPLATE
-      );
-      setTextForCurrentDraft(planText);
-      setCursorPosition(planCursor);
+      onCancelGoalDraft?.();
+      setIsDraftingFlashcards(false);
+      setIsDraftingCoding(false);
+      setIsCodingLangMenuOpen(false);
+      setIsDraftingPlan(true);
+      const { nextText } = replaceTriggerToken(visibleText, activeTrigger, "");
+      const cleaned = nextText.trimStart();
+      setTextForCurrentDraft(cleaned);
+      setCursorPosition(cleaned.length);
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
-      focusComposerAt(planCursor, true);
+      focusComposerAt(cleaned.length, true);
       return;
     }
 
@@ -2061,6 +2083,58 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
 
     if (
+      e.key === "Tab" &&
+      e.shiftKey &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey &&
+      !isAutocompleteOpen &&
+      !chapterContextLabel &&
+      onChangeSwarmMode
+    ) {
+      e.preventDefault();
+      if (isDraftingPlan) {
+        setIsDraftingPlan(false);
+        onChangeSwarmMode("auto");
+      } else {
+        onCancelGoalDraft?.();
+        setIsDraftingFlashcards(false);
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingPlan(true);
+        onChangeSwarmMode("plan");
+      }
+      return;
+    }
+
+    if (
+      isDraftingPlan &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingPlan(false);
+      onChangeSwarmMode?.("auto");
+      return;
+    }
+
+    if (
+      isDraftingFlashcards &&
+      !visibleText &&
+      e.key === "Backspace" &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault();
+      setIsDraftingFlashcards(false);
+      return;
+    }
+
+    if (
       isDraftingCoding &&
       !visibleText &&
       e.key === "Backspace" &&
@@ -2097,6 +2171,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const submitAfterAccountCheckRef = useRef<() => void>(() => undefined);
   const emptyComposer = () => {
     clearText();
+    setIsDraftingPlan(false);
+    setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
     setIsCodingLangMenuOpen(false);
     setCursorPosition(0);
@@ -2251,6 +2327,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     const directSlashCommand = parseDirectSubmitSlashCommand(trimmed);
     if (directSlashCommand) {
       applySlashDirectiveSideEffects(directSlashCommand);
+      if (directSlashCommand.id === "plan" && directSlashCommand.action === "prefill") {
+        onCancelGoalDraft?.();
+        setIsDraftingCoding(false);
+        setIsCodingLangMenuOpen(false);
+        setIsDraftingPlan(true);
+        clearText();
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        focusComposerAt(0, true);
+        return;
+      }
       if (directSlashCommand.action === "prefill") {
         setTextForCurrentDraft(directSlashCommand.text);
         setCursorPosition(directSlashCommand.cursor);
@@ -2275,12 +2363,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       }
     }
     const rawSubmissionText = directSlashCommand?.text ?? trimmed;
+    const flashcardsDraftText =
+      !directSlashCommand && isDraftingFlashcards
+        ? rawSubmissionText
+          ? `/flashcards ${rawSubmissionText.replace(/^\/flashcards\b\s*/i, "")}`
+          : "/flashcards"
+        : rawSubmissionText;
     const codingDraftText =
       !directSlashCommand && isDraftingCoding
-        ? rawSubmissionText
-          ? `/coding ${rawSubmissionText.replace(/^\/coding\b\s*/i, "")}`
+        ? flashcardsDraftText
+          ? `/coding ${flashcardsDraftText.replace(/^\/coding\b\s*/i, "")}`
           : "/coding"
-        : rawSubmissionText;
+        : flashcardsDraftText;
     const submissionText =
       !directSlashCommand && selectedCodingLanguage && CODING_DRAFT_PATTERN.test(codingDraftText)
         ? appendCodingLanguageIfMissing(codingDraftText, selectedCodingLanguage)
@@ -2338,6 +2432,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     dispatchGenie({ type: "CLEAR_ON_SUBMIT_OR_CLEAR" });
     promptHistoryNavRef.current = { index: -1, draft: "" };
     clearText();
+    setIsDraftingPlan(false);
+    setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
     setIsCodingLangMenuOpen(false);
     setCursorPosition(0);
@@ -3218,6 +3314,51 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
           {/* Text input area */}
           <div className="flex w-full items-start">
+            {isDraftingPlan && !isDraftingGoal && !chapterContextLabel && (
+              <button
+                type="button"
+                data-testid="plan-drafting-pill"
+                onClick={() => {
+                  setIsDraftingPlan(false);
+                  onChangeSwarmMode?.("auto");
+                }}
+                title="Click, press Backspace, or press Shift+Tab to exit plan mode"
+                aria-label="Exit plan mode"
+                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                    ? "pt-2.5"
+                    : "pt-4"
+                } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+              >
+                <ListChecks size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                <span>plan</span>
+                <span
+                  className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+            {isDraftingFlashcards && !isDraftingGoal && !isDraftingPlan && !chapterContextLabel && (
+              <button
+                type="button"
+                data-testid="flashcards-drafting-pill"
+                onClick={() => setIsDraftingFlashcards(false)}
+                title="Click or press Backspace to exit flashcards mode"
+                aria-label="Exit flashcards mode"
+                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
+                    ? "pt-2.5"
+                    : "pt-4"
+                } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
+              >
+                <Layers size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                <span>flashcards</span>
+                <span
+                  className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
+                  aria-hidden="true"
+                />
+              </button>
+            )}
             {isDraftingGoal && !chapterContextLabel && (
               <button
                 type="button"
@@ -3256,8 +3397,33 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               onChange={(e) => {
                 const nextValue = e.target.value;
                 if (!isDraftingCoding && /^\/coding\s+$/i.test(nextValue)) {
+                  setIsDraftingPlan(false);
                   setIsDraftingCoding(true);
                   setIsCodingLangMenuOpen(false);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingFlashcards && /^\/flashcards\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingPlan(false);
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingFlashcards(true);
+                  setTextForCurrentDraft("");
+                  setCursorPosition(0);
+                  setDismissedTriggerKey(null);
+                  setMenuActiveIndex(0);
+                  return;
+                }
+                if (!isDraftingPlan && /^\/plan\s+$/i.test(nextValue)) {
+                  onCancelGoalDraft?.();
+                  setIsDraftingCoding(false);
+                  setIsCodingLangMenuOpen(false);
+                  setIsDraftingPlan(true);
+                  onChangeSwarmMode?.("plan");
                   setTextForCurrentDraft("");
                   setCursorPosition(0);
                   setDismissedTriggerKey(null);
@@ -3277,15 +3443,21 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   ? "Listening… speak now…"
                   : isDraftingGoal
                     ? "Describe your goal…"
-                    : isDraftingCoding
-                      ? "Describe a coding problem (e.g. Two Sum)…"
-                      : isThinking
-                        ? activePlaceholder
-                        : placeholder
+                    : isDraftingPlan
+                      ? "Describe what to plan…"
+                      : isDraftingFlashcards
+                        ? "Enter a topic or attach notes…"
+                        : isDraftingCoding
+                          ? "Describe a coding problem (e.g. Two Sum)…"
+                          : isThinking
+                            ? activePlaceholder
+                            : placeholder
               }
               rows={1}
               className={`chat-composer-input min-w-0 flex-1 resize-none select-text bg-transparent ${
-                isDraftingGoal && !chapterContextLabel ? "ps-1" : "ps-4"
+                (isDraftingGoal || isDraftingPlan || isDraftingFlashcards) && !chapterContextLabel
+                  ? "ps-1"
+                  : "ps-4"
               } pe-[12px] ${
                 visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                   ? "pt-2.5"
@@ -3771,124 +3943,126 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
             {/* Routing mode and model selection stay beside Add; send remains anchored at the far edge. */}
             <div className="-ms-1.5 flex min-w-0 flex-1 items-center gap-1 sm:ms-0 sm:gap-1.5">
-              {showSwarmSelector && (swarmMode !== "auto" || isSwarmMenuOpen) && (
-                <div className="relative shrink-0" ref={swarmMenuRef}>
-                  <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
-                    <button
-                      type="button"
-                      data-testid="chat-swarm-mode-trigger"
-                      aria-haspopup="menu"
-                      aria-expanded={isSwarmMenuOpen}
-                      aria-label={`Routing mode: ${activeSwarmOption.label}`}
-                      title={`Routing mode: ${activeSwarmOption.label} (Tab to cycle)`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (isSwarmMenuOpen) {
-                          setIsSwarmMenuOpen(false);
-                        } else {
-                          const rect = pageRect(e.currentTarget);
-                          const spaceBelow = pageSize().height - rect.bottom;
-                          const spaceAbove = rect.top;
-                          setSwarmMenuDirection(
-                            spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
-                          );
-                          setIsModelDropdownOpen(false);
-                          setActiveSubmenu(null);
-                          setModelHoverCard(null);
-                          setIsPlusMenuOpen(false);
-                          setIsContextMenuOpen(false);
-                          setIsSandboxPolicyMenuOpen(false);
-                          setIsPromptGenieMenuOpen(false);
-                          if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
-                          setIsSwarmMenuOpen(true);
-                        }
-                      }}
-                      className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-                    >
-                      {renderSwarmModeIcon(
-                        swarmMode,
-                        12,
-                        swarmMode === "auto"
-                          ? "shrink-0 -translate-y-[0.5px] animate-lock-snap"
-                          : "shrink-0"
-                      )}
-                      <span>{activeSwarmOption.label}</span>
-                    </button>
-                    {swarmMode !== "auto" && (
+              {showSwarmSelector &&
+                (swarmMode !== "auto" || isSwarmMenuOpen) &&
+                !(isDraftingPlan && swarmMode === "plan" && !isSwarmMenuOpen) && (
+                  <div className="relative shrink-0" ref={swarmMenuRef}>
+                    <div className="h-[26px] shrink-0 inline-flex items-center rounded-full border-0 bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] transition-colors">
                       <button
                         type="button"
-                        aria-label={`Reset routing mode from ${activeSwarmOption.label} to Auto`}
-                        title="Reset to Auto"
+                        data-testid="chat-swarm-mode-trigger"
+                        aria-haspopup="menu"
+                        aria-expanded={isSwarmMenuOpen}
+                        aria-label={`Routing mode: ${activeSwarmOption.label}`}
+                        title={`Routing mode: ${activeSwarmOption.label} (Tab to cycle)`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          onChangeSwarmMode?.("auto");
-                          setIsSwarmMenuOpen(false);
+                          if (isSwarmMenuOpen) {
+                            setIsSwarmMenuOpen(false);
+                          } else {
+                            const rect = pageRect(e.currentTarget);
+                            const spaceBelow = pageSize().height - rect.bottom;
+                            const spaceAbove = rect.top;
+                            setSwarmMenuDirection(
+                              spaceBelow < 220 && spaceAbove > spaceBelow ? "up" : "down"
+                            );
+                            setIsModelDropdownOpen(false);
+                            setActiveSubmenu(null);
+                            setModelHoverCard(null);
+                            setIsPlusMenuOpen(false);
+                            setIsContextMenuOpen(false);
+                            setIsSandboxPolicyMenuOpen(false);
+                            setIsPromptGenieMenuOpen(false);
+                            if (rawTriggerKey) setDismissedTriggerKey(rawTriggerKey);
+                            setIsSwarmMenuOpen(true);
+                          }
                         }}
-                        className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                        className="h-[26px] shrink-0 inline-flex items-center gap-1 rounded-l-full border-0 bg-transparent pl-2.5 pr-1 text-[12px] leading-[18px] font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                       >
-                        <X size={11} strokeWidth={2} aria-hidden="true" />
+                        {renderSwarmModeIcon(
+                          swarmMode,
+                          12,
+                          swarmMode === "auto"
+                            ? "shrink-0 -translate-y-[0.5px] animate-lock-snap"
+                            : "shrink-0"
+                        )}
+                        <span>{activeSwarmOption.label}</span>
                       </button>
-                    )}
-                  </div>
+                      {swarmMode !== "auto" && (
+                        <button
+                          type="button"
+                          aria-label={`Reset routing mode from ${activeSwarmOption.label} to Auto`}
+                          title="Reset to Auto"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onChangeSwarmMode?.("auto");
+                            setIsSwarmMenuOpen(false);
+                          }}
+                          className="h-[26px] w-[20px] inline-flex items-center justify-center rounded-r-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors"
+                        >
+                          <X size={11} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
 
-                  {isSwarmMenuOpen && (
-                    <div
-                      role="menu"
-                      aria-label="Routing mode"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`absolute left-0 w-36 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:w-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 ${
-                        swarmMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
-                      }`}
-                    >
-                      {SWARM_MODE_OPTIONS.map((option) => {
-                        const isActive = option.mode === swarmMode;
-                        return (
-                          <button
-                            key={option.mode}
-                            type="button"
-                            role="menuitem"
-                            title={option.description}
-                            onClick={() => {
-                              onChangeSwarmMode?.(option.mode);
-                              setIsSwarmMenuOpen(false);
-                            }}
-                            className={`w-full text-left px-2 py-1 rounded-[3px] flex items-center justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
-                              isActive
-                                ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
-                                : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
-                            }`}
-                          >
-                            <div className="flex items-center gap-2 min-w-0">
-                              {option.mode === "auto" ? (
-                                <Lock
-                                  size={14}
-                                  strokeWidth={1.75}
-                                  className="shrink-0 text-[var(--text-strong,#161616)]"
-                                  aria-hidden="true"
-                                />
-                              ) : (
-                                <span className="w-[14px] shrink-0" aria-hidden="true" />
-                              )}
-                              <div className="min-w-0">
-                                <div className="truncate text-[12px] leading-[18px]">
-                                  {option.label}
+                    {isSwarmMenuOpen && (
+                      <div
+                        role="menu"
+                        aria-label="Routing mode"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`absolute left-0 w-36 rounded-[4px] bg-[var(--surface-base,#ffffff)] border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.09)] p-0.5 space-y-0.5 z-50 text-[12px] animate-in fade-in zoom-in-95 duration-100 select-none max-md:fixed max-md:left-2 max-md:right-2 max-md:top-auto max-md:w-auto max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:mb-0 ${
+                          swarmMenuDirection === "up" ? "bottom-full mb-2" : "top-full mt-2"
+                        }`}
+                      >
+                        {SWARM_MODE_OPTIONS.map((option) => {
+                          const isActive = option.mode === swarmMode;
+                          return (
+                            <button
+                              key={option.mode}
+                              type="button"
+                              role="menuitem"
+                              title={option.description}
+                              onClick={() => {
+                                onChangeSwarmMode?.(option.mode);
+                                setIsSwarmMenuOpen(false);
+                              }}
+                              className={`w-full text-left px-2 py-1 rounded-[3px] flex items-center justify-between gap-2 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
+                                isActive
+                                  ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                                  : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                {option.mode === "auto" ? (
+                                  <Lock
+                                    size={14}
+                                    strokeWidth={1.75}
+                                    className="shrink-0 text-[var(--text-strong,#161616)]"
+                                    aria-hidden="true"
+                                  />
+                                ) : (
+                                  <span className="w-[14px] shrink-0" aria-hidden="true" />
+                                )}
+                                <div className="min-w-0">
+                                  <div className="truncate text-[12px] leading-[18px]">
+                                    {option.label}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                            {isActive && (
-                              <Check
-                                size={13.5}
-                                strokeWidth={2}
-                                className="shrink-0 text-[var(--text-strong,#161616)]"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              )}
+                              {isActive && (
+                                <Check
+                                  size={13.5}
+                                  strokeWidth={2}
+                                  className="shrink-0 text-[var(--text-strong,#161616)]"
+                                />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
 
               {/* Model selector dropdown */}
               <div

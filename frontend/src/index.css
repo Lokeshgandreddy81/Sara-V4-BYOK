@@ -4210,6 +4210,175 @@ select:focus-visible,
   margin: 0;
 }
 
+/* SQL Reference Query syntax tokens (22-theme safe via data-color-scheme) */
+.sql-ref-kw {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.sql-ref-str {
+  color: #047857;
+}
+.sql-ref-num {
+  color: #b45309;
+}
+[data-color-scheme="dark"] .sql-ref-kw {
+  color: #60a5fa;
+}
+[data-color-scheme="dark"] .sql-ref-str {
+  color: #6ee7b7;
+}
+[data-color-scheme="dark"] .sql-ref-num {
+  color: #fcd34d;
+}
+
+/* Sara Flashcards Workspace — monochrome editorial dots & keycaps (22-theme safe) */
+.fc-status-dot {
+  display: inline-block;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 9999px;
+}
+.fc-dot-again {
+  background: #e11d48;
+}
+.fc-dot-hard {
+  background: #d97706;
+}
+.fc-dot-good {
+  background: #059669;
+}
+.fc-dot-easy {
+  background: #0284c7;
+}
+[data-color-scheme="dark"] .fc-dot-again {
+  background: #fb7185;
+}
+[data-color-scheme="dark"] .fc-dot-hard {
+  background: #fbbf24;
+}
+[data-color-scheme="dark"] .fc-dot-good {
+  background: #34d399;
+}
+[data-color-scheme="dark"] .fc-dot-easy {
+  background: #38bdf8;
+}
+.fc-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-weak, rgba(0, 0, 0, 0.16));
+  padding: 0 4.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--text-muted, #737373);
+}
+[data-color-scheme="dark"] .fc-keycap {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.68);
+}
+.fc-keycap-inv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--surface-base, #ffffff) 18%, transparent);
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--surface-base, #ffffff);
+}
+.fc-serif-prompt,
+.fc-serif-prompt
+  *:not(.font-mono):not(.font-mono *):not(code):not(pre):not(kbd):not(.katex):not(.katex *) {
+  font-family:
+    "Newsreader", "Tiempos Headline", "Copernicus", "Georgia", "Cambria", serif !important;
+}
+.fc-card-elevation {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 28px -14px rgba(0, 0, 0, 0.1);
+}
+[data-color-scheme="dark"] .fc-card-elevation {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 16px 36px -18px rgba(0, 0, 0, 0.62);
+}
+.fc-stack-back-1 {
+  border: 1px solid rgba(0, 0, 0, 0.11);
+  background: color-mix(in srgb, var(--surface-raised, #fafafa) 96%, #000000);
+}
+.fc-stack-back-2 {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, var(--surface-raised, #fafafa) 93%, #000000);
+}
+[data-color-scheme="dark"] .fc-stack-back-1 {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--surface-raised, #1f1f1f) 92%, #000000);
+}
+[data-color-scheme="dark"] .fc-stack-back-2 {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--surface-raised, #1f1f1f) 84%, #000000);
+}
+.fc-date-input {
+  color-scheme: light;
+}
+[data-color-scheme="dark"] .fc-date-input {
+  color-scheme: dark;
+}
+@keyframes fc-answer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fc-answer-reveal {
+  animation: fc-answer-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fc-rate-btn-1:hover {
+  border-color: rgba(225, 29, 72, 0.38);
+  background: rgba(225, 29, 72, 0.05);
+}
+.fc-rate-btn-2:hover {
+  border-color: rgba(217, 119, 6, 0.38);
+  background: rgba(217, 119, 6, 0.055);
+}
+.fc-rate-btn-3:hover {
+  border-color: rgba(5, 150, 105, 0.38);
+  background: rgba(5, 150, 105, 0.055);
+}
+.fc-rate-btn-4:hover {
+  border-color: rgba(2, 132, 199, 0.38);
+  background: rgba(2, 132, 199, 0.055);
+}
+[data-color-scheme="dark"] .fc-rate-btn-1:hover {
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.09);
+}
+[data-color-scheme="dark"] .fc-rate-btn-2:hover {
+  border-color: rgba(251, 191, 36, 0.38);
+  background: rgba(251, 191, 36, 0.085);
+}
+[data-color-scheme="dark"] .fc-rate-btn-3:hover {
+  border-color: rgba(52, 211, 153, 0.38);
+  background: rgba(52, 211, 153, 0.085);
+}
+[data-color-scheme="dark"] .fc-rate-btn-4:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.085);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc-answer-reveal {
+    animation: none;
+  }
+}
+
 [data-color-scheme="dark"] .coding-tray-resizer span {
   background: rgba(255, 255, 255, 0.3);
 }

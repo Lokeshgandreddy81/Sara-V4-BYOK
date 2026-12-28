@@ -1,5 +1,15 @@
 import React from "react";
-import { Bug, Code2, Database, Maximize2, Minimize2, PanelLeft, Pen, X } from "lucide-react";
+import {
+  Bug,
+  Code2,
+  Database,
+  Layers,
+  Maximize2,
+  Minimize2,
+  PanelLeft,
+  Pen,
+  X,
+} from "lucide-react";
 import type {
   CodingChallengeRevealResponse,
   CodingChallengeRunResponse,
@@ -9,7 +19,12 @@ import type {
   DebugLabGradeResult,
   DebugLabRevealResponse,
   DebugLabSubmitResponse,
+  DeckStats,
+  Flashcard,
+  FlashcardDeck,
+  FsrsIntervalPreviewMap,
   LabDockWorkspacePanelPayload,
+  ReviewRating,
   SanitizedCodingChallenge,
   SanitizedDebugLabChallenge,
   SanitizedSqlChallenge,
@@ -21,6 +36,11 @@ import { CodingChallengeSession } from "../coding-challenges/CodingChallengeSess
 import { DebugLabSession } from "../debug-lab/DebugLabSession";
 import { SqlLabSession } from "../sql-lab/SqlLabSession";
 import { DrawingPadCard } from "../drawing-pad/DrawingPadCard";
+import {
+  FlashcardWorkspaceView,
+  type WorkspaceFlashcard,
+} from "../flashcards/FlashcardWorkspaceView";
+import type { FlashcardsMasteryResponse } from "../../state/learningCardsApi";
 import type { DrawingCanvasSnapshot } from "../drawing-pad/drawingState";
 import type { DrawingReference } from "../../state/drawingSubmission";
 
@@ -85,6 +105,20 @@ export interface DockedDrawSessionBinding {
   reference: DrawingReference | null;
 }
 
+export interface DockedFlashcardsSessionBinding {
+  deck: FlashcardDeck;
+  cards: readonly WorkspaceFlashcard[];
+  stats?: DeckStats | undefined;
+  intervalPreviewsByCardId?: Readonly<Record<string, FsrsIntervalPreviewMap>> | undefined;
+  initialMastery?: FlashcardsMasteryResponse | null | undefined;
+  userId?: string | undefined;
+  onReveal?: ((cardId: string) => Promise<string>) | undefined;
+  onRate?: ((cardId: string, rating: ReviewRating, requestId: string) => void) | undefined;
+  onUndoLast?: ((cardId: string) => void) | undefined;
+  onOpenSourcePage?: ((pageNumber: number, documentHash?: string) => void) | undefined;
+  onOpenSidebar?: (() => void) | undefined;
+}
+
 export interface DockedLabPanelProps {
   payload: LabDockWorkspacePanelPayload;
   isDocked?: boolean | undefined;
@@ -94,6 +128,7 @@ export interface DockedLabPanelProps {
   debug?: DockedDebugSessionBinding | null | undefined;
   sql?: DockedSqlSessionBinding | null | undefined;
   draw?: DockedDrawSessionBinding | null | undefined;
+  flashcards?: DockedFlashcardsSessionBinding | null | undefined;
 }
 
 const MODE_LABELS: Record<LabDockWorkspacePanelPayload["mode"], string> = {
@@ -101,6 +136,7 @@ const MODE_LABELS: Record<LabDockWorkspacePanelPayload["mode"], string> = {
   debug: "Debug Lab",
   sql: "SQL Lab",
   draw: "Drawing Pad",
+  flashcards: "Flashcards",
 };
 
 function renderModeIcon(mode: LabDockWorkspacePanelPayload["mode"]): React.ReactNode {
@@ -113,12 +149,14 @@ function renderModeIcon(mode: LabDockWorkspacePanelPayload["mode"]): React.React
       return <Database size={14} strokeWidth={1.85} aria-hidden="true" />;
     case "draw":
       return <Pen size={14} strokeWidth={1.85} aria-hidden="true" />;
+    case "flashcards":
+      return <Layers size={14} strokeWidth={1.85} aria-hidden="true" />;
   }
 }
 
 /**
  * Full-height right-side workspace host for interactive `/coding`, `/debug`,
- * `/sql`, and `/draw` labs so learners can work beside the conversation.
+ * `/sql`, `/draw`, and `/flashcards` labs so learners can work beside the conversation.
  */
 export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
   payload,
@@ -129,6 +167,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
   debug,
   sql,
   draw,
+  flashcards,
 }) => {
   const modeLabel = MODE_LABELS[payload.mode];
   const heading =
@@ -136,9 +175,39 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
     (payload.mode === "coding" && coding?.challenge.title) ||
     (payload.mode === "debug" && debug?.challenge.title) ||
     (payload.mode === "sql" && sql?.challenge.title) ||
+    (payload.mode === "flashcards" && flashcards?.deck.title) ||
     modeLabel;
 
   const renderBody = (): React.ReactNode => {
+    if (payload.mode === "flashcards") {
+      if (!flashcards) {
+        return (
+          <div
+            data-testid="docked-lab-empty"
+            className="rounded-xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.14))] p-6 text-center text-[13px] text-[var(--text-muted,#737373)]"
+          >
+            Flashcard deck <span className="font-mono">{payload.targetId}</span> is not active in
+            this thread yet.
+          </div>
+        );
+      }
+      return (
+        <FlashcardWorkspaceView
+          deck={flashcards.deck}
+          cards={flashcards.cards}
+          stats={flashcards.stats}
+          intervalPreviewsByCardId={flashcards.intervalPreviewsByCardId}
+          initialMastery={flashcards.initialMastery}
+          userId={flashcards.userId}
+          onReveal={flashcards.onReveal}
+          onRate={flashcards.onRate}
+          onUndoLast={flashcards.onUndoLast}
+          onOpenSourcePage={flashcards.onOpenSourcePage}
+          onOpenSidebar={flashcards.onOpenSidebar}
+        />
+      );
+    }
+
     if (payload.mode === "coding") {
       if (!coding) {
         return (
@@ -436,23 +505,48 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
         data-coding-lab-panel-header={
           payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
         }
-        className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.1))] px-4 py-3"
+        className={`flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 ${
+          payload.mode === "flashcards" ? "h-11 py-0" : "py-3"
+        }`}
       >
         <div className="flex min-w-0 items-center gap-2">
-          <span
-            data-coding-lab-mode-badge={
-              payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
-            }
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
-          >
-            {renderModeIcon(payload.mode)}
-            <span>{modeLabel}</span>
-          </span>
+          {payload.mode === "flashcards" && flashcards?.onOpenSidebar && (
+            <button
+              type="button"
+              data-testid="flashcards-workspace-open-sidebar"
+              onClick={flashcards.onOpenSidebar}
+              title="Open sidebar"
+              aria-label="Open sidebar"
+              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] border-0 bg-transparent text-[var(--text-weak,#52525b)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
+            >
+              <PanelLeft size={15} strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          )}
+          {payload.mode === "flashcards" ? (
+            <Layers
+              size={14}
+              strokeWidth={1.8}
+              className="shrink-0 text-[var(--text-muted,#737373)]"
+              aria-hidden="true"
+            />
+          ) : (
+            <span
+              data-coding-lab-mode-badge={
+                payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
+              }
+              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
+            >
+              {renderModeIcon(payload.mode)}
+              <span>{modeLabel}</span>
+            </span>
+          )}
           <h2
             data-coding-lab-title={
               payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
             }
-            className="m-0 truncate font-serif text-[16px] font-medium text-[var(--text-strong,#161616)]"
+            className={`m-0 truncate font-serif font-medium text-[var(--text-strong,#161616)] ${
+              payload.mode === "flashcards" ? "text-[15.5px]" : "text-[16px]"
+            }`}
           >
             {heading}
           </h2>
@@ -495,9 +589,13 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
 
       <div
         data-coding-workspace-body={
-          payload.mode === "coding" || payload.mode === "sql" ? "true" : "false"
+          payload.mode === "coding" || payload.mode === "sql" || payload.mode === "flashcards"
+            ? "true"
+            : "false"
         }
-        className="min-h-0 flex-1 overflow-y-auto p-4"
+        className={`min-h-0 flex-1 ${
+          payload.mode === "flashcards" ? "overflow-hidden p-0" : "overflow-y-auto p-4"
+        }`}
       >
         {renderBody()}
       </div>
