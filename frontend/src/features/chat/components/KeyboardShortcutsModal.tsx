@@ -42,7 +42,7 @@ const SLASH_COMMAND_SHORTCUTS: ReadonlyArray<{
   { command: "/schedule", description: "Recurring or timed prompt" },
   { command: "/browser", description: "Web & browser tasks" },
   { command: "/plan", description: "Plan before executing" },
-  { command: "/grill-me", description: "Interview to align on plan" },
+  { command: "/grill-me", description: "Ask one focused question at a time before planning." },
   { command: "/teamwork", description: "Multi-agent swarm" },
   { command: "/learn", description: "Save reusable guidance" },
   { command: "/boost", description: "Deep thinking & verify" },

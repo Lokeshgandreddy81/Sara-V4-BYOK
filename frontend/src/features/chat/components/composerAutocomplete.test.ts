@@ -545,6 +545,11 @@ test("buildSlashCommands exposes all 10 Antigravity slash commands and filters t
     const matches = filterSlashCommands(commands, expected.slice(1));
     assert.equal(matches[0]?.command, expected);
   }
+
+  const grillMeCommand = commands.find((cmd) => cmd.command === "/grill-me");
+  assert.ok(grillMeCommand);
+  assert.equal(grillMeCommand.label, "Grill me");
+  assert.equal(grillMeCommand.description, "Ask one focused question at a time before planning.");
 });
 
 test("a message that begins with an agent's name is for that agent", () => {

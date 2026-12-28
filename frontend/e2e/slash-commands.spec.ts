@@ -129,6 +129,23 @@ async function measureMenuContrast(page: Page) {
 }
 
 test.describe("Slash Commands Popover & Execution", () => {
+  test("shows /grill-me with its human-facing label and question-by-question description", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedSignedInSession(page, "total-default");
+    await mockWorkspaceApis(page);
+    await page.goto("/chat");
+    const composer = page.getByTestId("chat-composer");
+    await composer.fill("/grill-me");
+    const menu = page.getByTestId("composer-autocomplete-menu");
+    await expect(menu).toBeVisible();
+    const option = menu.getByRole("option");
+    await expect(option).toHaveCount(1);
+    await expect(option).toContainText("Grill me");
+    await expect(option).toContainText("Ask one focused question at a time before planning.");
+  });
+
   test("opens on '/', filters all expected commands, and supports ArrowDown + Escape keyboard navigation", async ({
     page,
   }) => {
