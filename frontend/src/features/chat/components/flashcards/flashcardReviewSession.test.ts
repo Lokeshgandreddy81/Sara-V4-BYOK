@@ -47,7 +47,7 @@ describe("learning card sessions", () => {
       })
     );
     assert.ok(html.includes("1 / 5"));
-    assert.ok(html.includes("5 remaining"));
+    assert.ok(!html.includes("remaining"));
   });
 
   it("treats markdown pipe tables as structured markdown so they are not clipped", () => {
