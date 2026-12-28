@@ -40,7 +40,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
               </span>
             )}
           </div>
-          <h3 className="mt-1.5 text-sm font-semibold text-[var(--text-strong,#161616)]">
+          <h3 className="mt-1.5 font-serif text-[17px] font-medium tracking-tight text-[var(--text-strong,#161616)]">
             {deck.title}
           </h3>
           {deck.description && (
