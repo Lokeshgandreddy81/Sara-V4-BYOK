@@ -267,7 +267,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
       data-testid="flashcard-review-card"
       data-card-id={currentCard.id}
       data-flipped={flipped ? "true" : "false"}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-xs"
+      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-sm"
     >
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5">
@@ -277,7 +277,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
             </span>
           )}
           {currentCard.propositionName && (
-            <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]">
+            <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)]">
               {currentCard.propositionName}
             </span>
           )}
@@ -299,7 +299,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
               <span
                 data-testid="flashcard-source-page-pill"
                 title={currentCard.sourceExcerpt || undefined}
-                className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted,#737373)] tabular-nums"
+                className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums"
               >
                 p. {currentCard.sourcePageNumber}
               </span>
@@ -410,7 +410,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
                   type="button"
                   data-testid="flashcard-hint-toggle"
                   onClick={() => setShowHint((prev) => !prev)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-muted,#737373)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
                 >
                   <HelpCircle size={12} strokeWidth={1.9} aria-hidden="true" />
                   <span>{showHint ? "Hide hint" : "Show hint"}</span>
@@ -418,7 +418,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
                 {showHint && (
                   <div
                     data-testid="flashcard-hint"
-                    className="mt-2 rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs text-[var(--text-muted,#737373)]"
+                    className="mt-2 rounded-lg bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs text-[var(--text-weak,#5c5c5c)]"
                   >
                     <ExerciseText text={currentCard.hint} />
                   </div>
@@ -451,7 +451,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
                 {currentCard.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted,#737373)]"
+                    className="rounded-full bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)]"
                   >
                     #{tag}
                   </span>
