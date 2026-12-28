@@ -439,9 +439,38 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
   );
   const atLimit = servers.length >= MAX_USER_MCP_SERVERS;
 
+// Keep the default directory focused on the highest-signal real, 1-click/token MCP servers.
+// Any server a user already connected remains visible under Connected regardless of this list.
+const CORE_CONNECTOR_IDS = new Set<string>([
+  "github",
+  "notion",
+  "linear",
+  "vercel",
+  "supabase",
+  "sentry",
+  "stripe",
+  "context7",
+  "deepwiki",
+  "exa",
+  "zapier",
+  "canva",
+]);
+
+  const availableCatalog = useMemo(
+    () =>
+      CONNECTOR_CATALOG.filter(
+        (connector) =>
+          connectedCatalogIds.has(connector.id) ||
+          (!connector.needsVendorApproval &&
+            !connector.ownOAuthClient &&
+            CORE_CONNECTOR_IDS.has(connector.id))
+      ),
+    [connectedCatalogIds]
+  );
+
   const visibleCatalog = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return CONNECTOR_CATALOG.filter((connector) => {
+    return availableCatalog.filter((connector) => {
       if (filter === "Connected" && !connectedCatalogIds.has(connector.id)) return false;
       if (filter !== "All" && filter !== "Connected" && connector.category !== filter) return false;
       if (!q) return true;
@@ -449,7 +478,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
         .toLowerCase()
         .includes(q);
     });
-  }, [filter, searchQuery, connectedCatalogIds]);
+  }, [availableCatalog, filter, searchQuery, connectedCatalogIds]);
 
   // Web search is a directory entry too, but takes a search key instead of an MCP server.
   const showWebSearch = useMemo(() => {
@@ -462,7 +491,7 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
       q.split(/\s+/).every((word) => "web search tavily brave serper sara chats".includes(word))
     );
   }, [filter, searchQuery, status]);
-  const directoryTotal = CONNECTOR_CATALOG.length + 1;
+  const directoryTotal = availableCatalog.length + 1;
   const directoryShown = visibleCatalog.length + (showWebSearch ? 1 : 0);
 
   if (!userId) {
@@ -533,7 +562,14 @@ export function ConnectorsPanel({ userId, searchQuery = "", onSignIn }: Connecto
       return `Connected ${server.name}: ${toolCount} ${toolCount === 1 ? "tool" : "tools"} available.`;
     });
 
-  const filters: Filter[] = ["All", "Connected", ...CONNECTOR_CATEGORIES];
+  const availableCategories = useMemo(
+    () =>
+      CONNECTOR_CATEGORIES.filter((category) =>
+        availableCatalog.some((connector) => connector.category === category)
+      ),
+    [availableCatalog]
+  );
+  const filters: Filter[] = ["All", "Connected", ...availableCategories];
 
   const directoryToolbar = (
     <DirectoryToolbar

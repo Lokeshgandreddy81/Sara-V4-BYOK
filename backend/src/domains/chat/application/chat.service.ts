@@ -341,59 +341,6 @@ function splitHistoryForOverflowCompaction(history: SwarmToolTurnMessage[]): {
     : { older: history, tail: [] };
 }
 
-function resolveWorkflowLlmModelParams(
-  requestedModel: string | undefined,
-  parentParams: {
-    modelId: ChatRequest["model"];
-    customModel?: ChatRequest["customModel"] | undefined;
-    customProvider?: ChatRequest["customProvider"] | undefined;
-    upstreamModelId: string;
-    effectiveProvider: ProviderId;
-  }
-): {
-  modelId: ChatRequest["model"];
-  customModel?: ChatRequest["customModel"] | undefined;
-  customProvider?: ChatRequest["customProvider"] | undefined;
-} {
-  const trimmed = requestedModel?.trim();
-  if (!trimmed || trimmed === "inherit") {
-    return {
-      modelId: parentParams.modelId,
-      ...(parentParams.customModel ? { customModel: parentParams.customModel } : {}),
-      ...(parentParams.customProvider ? { customProvider: parentParams.customProvider } : {}),
-    };
-  }
-  if (trimmed === "flash_lite" || trimmed === "flash" || trimmed === "pro") {
-    const resolvedUpstream = resolveSubagentModel({
-      tier: trimmed,
-      parentUpstreamModelId: parentParams.upstreamModelId,
-      provider: parentParams.effectiveProvider,
-    });
-    const matched = Object.values(MODEL_REGISTRY).find(
-      (entry) =>
-        entry.provider === parentParams.effectiveProvider &&
-        entry.upstreamModelId === resolvedUpstream
-    );
-    if (matched) {
-      return { modelId: matched.id as ChatRequest["model"] };
-    }
-    return {
-      modelId: "custom-model",
-      customModel: resolvedUpstream,
-      customProvider: parentParams.effectiveProvider,
-    };
-  }
-  const direct = MODEL_REGISTRY[trimmed];
-  if (direct && direct.provider === parentParams.effectiveProvider) {
-    return { modelId: direct.id as ChatRequest["model"] };
-  }
-  return {
-    modelId: "custom-model",
-    customModel: trimmed,
-    customProvider: parentParams.effectiveProvider,
-  };
-}
-
 const PLAN_MODE_READ_ONLY_TOOLS = new Set([
   "read",
   "glob",
@@ -990,43 +937,6 @@ async function runAnthropicSkillsToolLoop(params: {
               isError: true,
             })),
         });
-      },
-      runWorkflowLlm: async ({ prompt, system, model, signal, maxOutputTokens }) => {
-        const modelParams = resolveWorkflowLlmModelParams(model, {
-          modelId: params.modelId,
-          customModel: params.customModel,
-          customProvider: params.customProvider,
-          upstreamModelId: params.upstreamModelId,
-          effectiveProvider: params.effectiveProvider,
-        });
-        try {
-          const res = await generateMultiProviderChat({
-            ...modelParams,
-            ...(maxOutputTokens ? { maxOutputTokens } : {}),
-            injectedApiKey: params.options.injectedApiKey,
-            injectedBaseUrl: params.options.injectedBaseUrl,
-            allowLocalHttpForTests: params.options.allowLocalHttpForTests,
-            messages: [{ role: "user", content: prompt }],
-            systemInstruction: system?.trim() || "Respond clearly and concisely.",
-            signal,
-          });
-          return { ok: true, text: res.text, usage: res.usage };
-        } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : String(error);
-          const failureKind = classifyProviderFailure(error, signal.aborted);
-          const isLimit =
-            failureKind === "rate_limit" ||
-            failureKind === "authentication" ||
-            /\b(401|402|403|429)\b|rate[_ ]?limit|quota|insufficient[_ ]quota|billing/i.test(
-              errorMessage
-            );
-          return {
-            ok: false,
-            text: "",
-            error: errorMessage,
-            ...(isLimit ? { limit: true } : {}),
-          };
-        }
       },
       executeSandboxTool: (toolName, toolInput, ctx) => {
         if ((params.planMode || isUnattendedReadOnly) && !isPlanModeToolAllowed(toolName)) {

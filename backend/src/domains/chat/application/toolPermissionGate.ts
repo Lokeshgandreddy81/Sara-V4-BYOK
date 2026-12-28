@@ -704,18 +704,6 @@ export function classifyToolAction(
     };
   }
 
-  if (lower === "run_workflow") {
-    // Arbitrary Python execution is code execution, not mere orchestration.
-    const resource = firstString(input, ["Description", "ScriptPath"]) ?? "python workflow";
-    return {
-      action: "sandbox_exec",
-      resource,
-      actionKind: "sandbox_exec",
-      sandboxScope: "workspace",
-      summary: `Run Python workflow: ${normalizeSingleLine(resource, 160)}`,
-    };
-  }
-
   if (
     (lower === "grade_coding_submission" || lower === "grade_debug_patch") &&
     isCodingProcessRunnerEnabled()

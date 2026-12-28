@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   PanelLeft,
   SquarePen,
-  Clock,
   Shapes,
   Briefcase,
   BarChart3,
@@ -111,7 +110,6 @@ interface ChatSidebarProps {
   activeRunKey?: string | null;
   onSelectRun?: (runKey: string) => void;
   onStopRun?: (runKey: string) => void;
-  onOpenScheduledTasks?: () => void;
   onOpenQuickSwitcher?: () => void;
   projectGroups?: ReadonlyArray<{
     id: string;
@@ -154,7 +152,6 @@ interface ChatSidebarProps {
     | "chapters"
     | "roadmaps"
     | "teams"
-    | "scheduled"
     | "archived"
     | "feedback";
   onSelectView?: (
@@ -168,7 +165,6 @@ interface ChatSidebarProps {
       | "chapters"
       | "roadmaps"
       | "teams"
-      | "scheduled"
       | "archived"
       | "feedback"
   ) => void;
@@ -280,7 +276,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     activeRunKey: _activeRunKey,
     onSelectRun: _onSelectRun,
     onStopRun: _onStopRun,
-    onOpenScheduledTasks,
     onOpenQuickSwitcher,
     projectGroups = [],
     workspaceSessions = [],
@@ -649,12 +644,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     );
 
     const railItems = [
-      {
-        key: "scheduled" as const,
-        label: "Scheduled tasks",
-        icon: Clock,
-        onClick: onOpenScheduledTasks,
-      },
       {
         key: "benchmarks" as const,
         label: "Benchmarks",

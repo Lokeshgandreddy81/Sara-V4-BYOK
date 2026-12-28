@@ -111,12 +111,12 @@ export function routeIntelligentUiPresentation(params: {
   if (TIER2_WIDGET_RE.test(text)) {
     if (modelTier === "small") {
       return {
-        tier: 1,
-        surface: "composite",
+        tier: 0,
+        surface: "prose",
         confidence: 0.82,
         modelTier,
         downgradedFromTier2: true,
-        reason: "Downgraded Tier 2 bespoke widget to Tier 1 native composite for small BYOK model.",
+        reason: "Downgraded Tier 2 bespoke widget to Tier 0 prose for small BYOK model.",
       };
     }
     return {
@@ -139,12 +139,24 @@ export function routeIntelligentUiPresentation(params: {
   }
 
   if (CALCULATOR_INTENT_RE.test(text)) {
+    if (modelTier === "small") {
+      return {
+        tier: 0,
+        surface: "prose",
+        confidence: 0.82,
+        modelTier,
+        downgradedFromTier2: true,
+        reason:
+          "Retired RippleCalculatorSurface; downgraded formula/what-if prompt to Tier 0 prose for small BYOK model.",
+      };
+    }
     return {
-      tier: 1,
-      surface: "calculator",
-      confidence: 0.9,
+      tier: 2,
+      surface: "widget",
+      confidence: 0.88,
       modelTier,
-      reason: "Parameterized formula/what-if request routed to Tier 1 RippleCalculatorSurface.",
+      reason:
+        "Retired RippleCalculatorSurface; routed interactive calculator prompt to Tier 2 sandbox widget.",
     };
   }
 
@@ -164,17 +176,17 @@ export function routeIntelligentUiPresentation(params: {
       surface: "diagram",
       confidence: 0.88,
       modelTier,
-      reason: "Relational/architecture diagram request routed to Tier 1 Mermaid/composite diagram.",
+      reason: "Relational/architecture diagram request routed to Tier 1 Mermaid diagram.",
     };
   }
 
   if (COMPOSITE_INTENT_RE.test(text) || params.hasToolStructuredData) {
     return {
-      tier: 1,
-      surface: "composite",
+      tier: 0,
+      surface: "prose",
       confidence: 0.8,
       modelTier,
-      reason: "Structured multi-part visual request routed to Tier 1 native composite.",
+      reason: "Retired composite presentation; defaults to clean Tier 0 Markdown prose.",
     };
   }
 
@@ -218,25 +230,13 @@ Rules: 2–6 option rows (each with scalar \`criterion\`), 2–10 criteria match
 </routed_intelligent_ui>`;
 
     case "calculator":
-      return `<routed_intelligent_ui tier="1" surface="calculator">
-Emit a native Tier 1 interactive calculator directly (no \`load_ui_schema\` call needed) inside \`\`\`sara-ui:ripple JSON:
-{"version":"1.0","state":{"principal":10000,"rate":7},"ui":{"type":"SaraCalculator","props":{"title":"...","summary":"...","assumptions":["..."],"expression":"state.principal * (1 + state.rate / 100)","resultLabel":"Projected Value (USD)","inputs":[{"id":"principal","label":"Principal","min":0,"max":100000,"step":500,"control":"slider"},{"id":"rate","label":"Rate (%)","min":0,"max":30,"step":0.5,"control":"slider"}]}}}
-Rules: 1–4 inputs (\`/^[a-z][a-z0-9_]{0,31}$/\`), \`min < max\`, \`min <= state[id] <= max\`, and \`expression\` uses only \`state.<id>\`, numbers, \`()\`, and \`+ - * /\`.
-</routed_intelligent_ui>`;
+    case "composite":
+      return null;
 
     case "diagram":
       return `<routed_intelligent_ui tier="1" surface="diagram">
-Emit a native Tier 1 diagram directly (no \`load_ui_schema\` call needed) using \`\`\`mermaid (preferred for flowcharts/sequences/states/ERDs) or \`\`\`sara-ui:composite with a \`diagram\` block:
-{"type":"composite","title":"...","blocks":[{"kind":"diagram","direction":"LR","nodes":[{"id":"n1","title":"Step 1","detail":"..."}],"edges":[{"from":"n1","to":"n2","label":"..."}]}]}
+Emit a native Tier 1 Mermaid diagram directly (no \`load_ui_schema\` call needed) inside \`\`\`mermaid (for flowcharts, sequences, states, ERDs).
 Rules: Keep labels concise, quotes balanced, no dangling arrows, no ASCII diagrams, and let Sara's theme tokens style the diagram cleanly in dark and light mode.
-</routed_intelligent_ui>`;
-
-    case "composite":
-      return `<routed_intelligent_ui tier="1" surface="composite">
-Emit a native Tier 1 composite presentation directly (no \`load_ui_schema\` call needed) inside \`\`\`sara-ui:composite JSON:
-{"type":"composite","title":"...","subtitle":"...","blocks":[...]}
-Allowed block kinds (1–12): \`text\` {title?,body}, \`callout\` {tone:"insight"|"example"|"caution",title?,body}, \`steps\` {title?,steps:[{title,body}]}, \`plan\` {title?,steps:[{title,body}]}, \`comparison\` {title?,items:[{title,summary,points?}]}, \`diagram\` {title?,direction:"LR"|"TB",nodes,edges}, \`chart\` {chart:{type:"chart",...}}.
-Rules: Prefer structured blocks over walls of text; never invent data or emit raw HTML.
 </routed_intelligent_ui>`;
 
     case "widget":

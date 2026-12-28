@@ -134,8 +134,6 @@ import { parseLearnContent, type LearnDraftPayload, type LearnTarget } from "./l
 import { LearnDraftCard } from "./learn/LearnDraftCard";
 import { parseReviewContent } from "./review/reviewParser";
 import { ReviewReportCard } from "./review/ReviewReportCard";
-import { parseBoostContent } from "./boost/boostParser";
-import { BoostBriefCard } from "./boost/BoostBriefCard";
 import { parseBrowserContent } from "./browser/browserParser";
 import { BrowserBriefCard } from "./browser/BrowserBriefCard";
 import { FlashcardDeckSummary } from "./flashcards/FlashcardDeckSummary";
@@ -147,9 +145,6 @@ import {
   type CodingChallengeDraftOwner,
 } from "./coding-challenges/CodingChallengeSession";
 import { shouldRenderInlineCodingChallenge } from "../state/codingChallengeDrafts";
-import { DebugLabSession } from "./debug-lab";
-import { TeachbackScorecard } from "./teachback";
-import { SqlLabSession } from "./sql-lab";
 import type { WorkspacePanelPayload } from "@charan-interiors/contracts";
 import {
   EmbeddableRoadmapBlock,
@@ -730,22 +725,6 @@ interface ChatMessagesProps {
   onRevealCodingSolution?: (challengeId: string) => Promise<CodingChallengeRevealResponse>;
   /** After a coding submission is graded: sends it to Sara so she responds. */
   onCodingGraded?: (challenge: SanitizedCodingChallenge, code: string) => void;
-  /** Runs learner patch for an owned /debug challenge and returns the grade. */
-  onSubmitDebugPatch?: (
-    challengeId: string,
-    code: string,
-    hypothesis?: string
-  ) => Promise<DebugLabSubmitResponse>;
-  /** Reveals the reference fix for an owned /debug challenge. */
-  onRevealDebugFix?: (challengeId: string) => Promise<DebugLabRevealResponse>;
-  /** After a debug patch is graded: sends it to Sara so she responds. */
-  onDebugGraded?: (challenge: SanitizedDebugLabChallenge, code: string) => void;
-  /** Runs learner SQL query for an owned /sql challenge and returns the grade. */
-  onSubmitSqlQuery?: (challengeId: string, sql: string) => Promise<SqlLabSubmitResponse>;
-  /** Reveals the reference SQL for an owned /sql challenge. */
-  onRevealSqlQuery?: (challengeId: string) => Promise<SqlLabRevealResponse>;
-  /** After a SQL query is graded: sends it to Sara so she responds. */
-  onSqlGraded?: (challenge: SanitizedSqlChallenge, sql: string) => void;
   /** Challenge rendered in the active workspace; its inline editor is suppressed while docked. */
   activeCodingWorkspaceChallengeId?: string | null | undefined;
   activeSqlWorkspaceChallengeId?: string | null | undefined;
@@ -928,12 +907,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
     onSubmitCodingCode,
     onRevealCodingSolution,
     onCodingGraded,
-    onSubmitDebugPatch,
-    onRevealDebugFix,
-    onDebugGraded,
-    onSubmitSqlQuery,
-    onRevealSqlQuery,
-    onSqlGraded,
     activeCodingWorkspaceChallengeId = null,
     activeSqlWorkspaceChallengeId = null,
     activeFlashcardsDeckId = null,
@@ -2196,7 +2169,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               ? parsedGrillMe.prose
                               : rawAssistantText
                         );
-                        const parsedBoost = parseBoostContent(
+                        const parsedBrowser = parseBrowserContent(
                           parsedReview.report || parsedReview.isPartialFence
                             ? parsedReview.prose
                             : parsedLearn.draft || parsedLearn.isPartialFence
@@ -2207,9 +2180,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 ? parsedGrillMe.prose
                                 : rawAssistantText
                         );
-                        const parsedBrowser = parseBrowserContent(
-                          parsedBoost.brief || parsedBoost.isPartialFence
-                            ? parsedBoost.prose
+                        const displayAssistantText =
+                          parsedBrowser.brief || parsedBrowser.isPartialFence
+                            ? parsedBrowser.prose
                             : parsedReview.report || parsedReview.isPartialFence
                               ? parsedReview.prose
                               : parsedLearn.draft || parsedLearn.isPartialFence
@@ -2218,21 +2191,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     parsedGrillMe.brief ||
                                     parsedGrillMe.isPartialFence
                                   ? parsedGrillMe.prose
-                                  : rawAssistantText
-                        );
-                        const displayAssistantText =
-                          parsedBrowser.brief || parsedBrowser.isPartialFence
-                            ? parsedBrowser.prose
-                            : parsedBoost.brief || parsedBoost.isPartialFence
-                              ? parsedBoost.prose
-                              : parsedReview.report || parsedReview.isPartialFence
-                                ? parsedReview.prose
-                                : parsedLearn.draft || parsedLearn.isPartialFence
-                                  ? parsedLearn.prose
-                                  : parsedGrillMe.question ||
-                                      parsedGrillMe.brief ||
-                                      parsedGrillMe.isPartialFence
-                                    ? parsedGrillMe.prose
                                     : rawAssistantText;
                         return (
                           <>
@@ -2297,16 +2255,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             {parsedReview.report && !message.isStreaming && (
                               <ReviewReportCard
                                 report={parsedReview.report}
-                                onAskFollowUp={
-                                  onSelectActionChip
-                                    ? (prompt) => onSelectActionChip(prompt, message.id)
-                                    : undefined
-                                }
-                              />
-                            )}
-                            {parsedBoost.brief && !message.isStreaming && (
-                              <BoostBriefCard
-                                brief={parsedBoost.brief}
                                 onAskFollowUp={
                                   onSelectActionChip
                                     ? (prompt) => onSelectActionChip(prompt, message.id)
@@ -2562,91 +2510,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   onGraded={(challenge, code) => onCodingGraded?.(challenge, code)}
                                 />
                               </CodingChallengeDraftContext.Provider>
-                            )}
-                          </div>
-                        )}
-                      {message.debug?.challenge &&
-                        !message.isStreaming &&
-                        onSubmitDebugPatch &&
-                        onRevealDebugFix &&
-                        introducesDebugLabChallenge(messages, messageIndex) && (
-                          <div className="mt-3" data-testid="debug-lab-block">
-                            {onOpenWorkspacePanel && (
-                              <div className="mb-1.5 flex justify-end">
-                                <button
-                                  type="button"
-                                  data-testid="dock-debug-lab-button"
-                                  onClick={() =>
-                                    onOpenWorkspacePanel({
-                                      kind: "lab_dock",
-                                      mode: "debug",
-                                      targetId: message.debug!.challenge!.id,
-                                      title: message.debug!.challenge!.title,
-                                    })
-                                  }
-                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
-                                >
-                                  <PanelRightOpen size={12} aria-hidden="true" />
-                                  <span>Dock right</span>
-                                </button>
-                              </div>
-                            )}
-                            <DebugLabSession
-                              key={message.debug.challenge.id}
-                              challenge={message.debug.challenge}
-                              grade={message.debug.lastGrade ?? null}
-                              onSubmit={onSubmitDebugPatch}
-                              onReveal={onRevealDebugFix}
-                              onGraded={(challenge, code) => onDebugGraded?.(challenge, code)}
-                            />
-                          </div>
-                        )}
-                      {message.teachback &&
-                        !message.isStreaming &&
-                        (message.teachback.verdict || message.teachback.session) && (
-                          <div className="mt-3" data-testid="teachback-scorecard-block">
-                            <TeachbackScorecard
-                              session={message.teachback.session ?? null}
-                              verdict={message.teachback.verdict ?? null}
-                            />
-                          </div>
-                        )}
-                      {message.sql?.challenge &&
-                        !message.isStreaming &&
-                        onSubmitSqlQuery &&
-                        onRevealSqlQuery &&
-                        introducesSqlLabChallenge(messages, messageIndex) && (
-                          <div className="mt-3" data-testid="sql-lab-block">
-                            {onOpenWorkspacePanel &&
-                              activeSqlWorkspaceChallengeId !== message.sql.challenge.id && (
-                                <div className="mb-1.5 flex justify-end">
-                                  <button
-                                    type="button"
-                                    data-testid="dock-sql-lab-button"
-                                    onClick={() =>
-                                      onOpenWorkspacePanel({
-                                        kind: "lab_dock",
-                                        mode: "sql",
-                                        targetId: message.sql!.challenge!.id,
-                                        title: message.sql!.challenge!.title,
-                                      })
-                                    }
-                                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
-                                  >
-                                    <PanelRightOpen size={12} aria-hidden="true" />
-                                    <span>Open workspace</span>
-                                  </button>
-                                </div>
-                              )}
-                            {activeSqlWorkspaceChallengeId !== message.sql.challenge.id && (
-                              <SqlLabSession
-                                key={message.sql.challenge.id}
-                                challenge={message.sql.challenge}
-                                grade={message.sql.lastGrade ?? null}
-                                onSubmit={onSubmitSqlQuery}
-                                onReveal={onRevealSqlQuery}
-                                onGraded={(challenge, sql) => onSqlGraded?.(challenge, sql)}
-                              />
                             )}
                           </div>
                         )}

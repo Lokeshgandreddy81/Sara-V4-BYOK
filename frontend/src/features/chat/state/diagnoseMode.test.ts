@@ -62,7 +62,7 @@ const afterVerdict: TeachingPracticeMetadata = {
 };
 
 describe("/diagnose command", () => {
-  it("is offered by the composer autocomplete", () => {
+  it("is kept out of the focused composer autocomplete menu", () => {
     const commands = buildSlashCommands({
       hasNewChat: true,
       hasToggleTemp: true,
@@ -77,8 +77,10 @@ describe("/diagnose command", () => {
       hasOpenBenchmarks: true,
       hasDraftContent: false,
     });
-    assert.equal(filterSlashCommands(commands, "diag")[0]?.command, "/diagnose");
-    assert.equal(filterSlashCommands(commands, "readiness")[0]?.id, "diagnose");
+    assert.equal(
+      commands.some((cmd) => cmd.id === "diagnose"),
+      false
+    );
   });
 
   it("is sent verbatim on direct submit so the server parses it", () => {

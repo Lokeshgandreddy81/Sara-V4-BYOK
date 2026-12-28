@@ -10,11 +10,6 @@ import {
 } from "../services/skillsApi";
 import { extractPdfText } from "../../artifacts";
 import { needsReview } from "../services/skillPresentation";
-import { onSkillReviewRequested } from "../services/skillReviewRequest";
-
-const SkillDetailModal = React.lazy(() =>
-  import("./SkillDetailModal").then((module) => ({ default: module.SkillDetailModal }))
-);
 
 export interface SkillsMenuModalProps {
   isOpen: boolean;
@@ -71,7 +66,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const [reviewedId, setReviewedId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const currentUserIdRef = useRef(userId);
   currentUserIdRef.current = userId;
@@ -115,7 +109,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
     setError(null);
     setUploadError(null);
     setIsUploading(false);
-    setReviewedId(null);
   }, [userId]);
 
   useEffect(() => {
@@ -141,8 +134,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
       cancelled = true;
     };
   }, [isOpen, userId]);
-
-  useEffect(() => onSkillReviewRequested(setReviewedId), []);
 
   const handleToggle = async (skill: SkillItem) => {
     const requestUserId = userId;
@@ -253,7 +244,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
 
       if (!isCurrentUser(requestUserId)) return;
       setSkills((prev) => [created, ...prev.filter((s) => s.id !== created.id)]);
-      setReviewedId(created.id);
     } catch (err: unknown) {
       if (isCurrentUser(requestUserId)) {
         setUploadError(err instanceof Error ? err.message : "Failed to upload skill.");
@@ -396,9 +386,7 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
                       key={skill.id}
                       skill={skill}
                       isEnabled={enabledIds.has(skill.id)}
-                      onToggle={() =>
-                        needsReview(skill) ? setReviewedId(skill.id) : void handleToggle(skill)
-                      }
+                      onToggle={() => (needsReview(skill) ? undefined : void handleToggle(skill))}
                       onDelete={(e) => handleDelete(e, skill.id)}
                     />
                   ))}
@@ -421,20 +409,6 @@ export const SkillsMenuModal: React.FC<SkillsMenuModalProps> = ({
             </div>
           </div>
         </div>
-      )}
-      {hasCurrentUserSkills && reviewedId && (
-        <React.Suspense fallback={null}>
-          <SkillDetailModal
-            skillId={reviewedId}
-            onClose={() => setReviewedId(null)}
-            isAlreadyAdded
-            onSkillReviewed={handleReviewed}
-            onSkillDeleted={(deletedId) => {
-              setSkills((prev) => prev.filter((s) => s.id !== deletedId));
-              onSkillsChange(enabledSkillsForUser.filter((s) => s.id !== deletedId));
-            }}
-          />
-        </React.Suspense>
       )}
     </>
   );

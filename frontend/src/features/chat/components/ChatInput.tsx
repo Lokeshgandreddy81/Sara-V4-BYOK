@@ -80,7 +80,6 @@ import {
 import { PromptGenieControl, resolvePromptGeniePresetLabel } from "./PromptGenieControl";
 import { PromptGenieReviewBanner } from "./PromptGenieReviewBanner";
 import { PreSendCostPill } from "./PreSendCostPill";
-import type { LocalModelConfig } from "../state/localModelStorage";
 import {
   createInitialPromptGenieState,
   getOriginalPromptDraft,
@@ -343,8 +342,6 @@ interface ChatInputProps {
           | "draw"
       ) => void)
     | undefined;
-  localModelConfig?: LocalModelConfig | undefined;
-  onChangeLocalModelConfig?: ((next: LocalModelConfig) => void) | undefined;
 }
 
 interface EffortOption {
@@ -586,8 +583,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onExitNotesMode,
   onExitDrawMode,
   onSelectTeachingPracticeMode,
-  localModelConfig,
-  onChangeLocalModelConfig: _onChangeLocalModelConfig,
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid ?? null;
@@ -606,11 +601,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   const [isDraftingPlan, setIsDraftingPlan] = useState(false);
   const [isDraftingGrillMe, setIsDraftingGrillMe] = useState(false);
   const [isDraftingLearn, setIsDraftingLearn] = useState(false);
-  const [isDraftingTeachback, setIsDraftingTeachback] = useState(false);
   const [isDraftingPractice, setIsDraftingPractice] = useState(false);
-  const [isDraftingDebug, setIsDraftingDebug] = useState(false);
   const [isDraftingReview, setIsDraftingReview] = useState(false);
-  const [isDraftingBoost, setIsDraftingBoost] = useState(false);
   const [isDraftingBrowser, setIsDraftingBrowser] = useState(false);
   const [isDraftingFlashcards, setIsDraftingFlashcards] = useState(false);
   const [isDraftingCoding, setIsDraftingCoding] = useState(false);
@@ -630,11 +622,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setIsDraftingGrillMe(false);
     setIsDraftingLearn(false);
     setIsDraftingReview(false);
-    setIsDraftingTeachback(false);
     setIsDraftingPractice(false);
-    setIsDraftingDebug(false);
-    setIsDraftingReview(false);
-    setIsDraftingBoost(false);
     setIsDraftingBrowser(false);
     setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
@@ -1638,7 +1626,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         hasFind: Boolean(onOpenFind),
         hasOpenCustomInstructions: Boolean(onOpenCustomInstructions),
         hasPlan: true,
-        hasSchedule: Boolean(onOpenSchedulePrompt),
+        hasSchedule: false,
         hasBoost: Boolean(onChangeEffort),
         hasDraftContent: visibleText.trim().length > 0 || visibleAttachments.length > 0,
       }),
@@ -1867,39 +1855,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       setIsDraftingPlan(false);
       setIsDraftingGrillMe(false);
       setIsDraftingLearn(false);
-      setIsDraftingTeachback(false);
       setIsDraftingPractice(false);
-      setIsDraftingDebug(false);
-      setIsDraftingBoost(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
       setIsDraftingReview(true);
-      setTextForCurrentDraft(stripped);
-      setCursorPosition(stripped.length);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      focusComposerAt(stripped.length, true);
-      return;
-    }
-
-    if (command.id === "boost") {
-      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
-      onCancelGoalDraft?.();
-      onChangeSwarmMode?.("auto");
-      onChangeEffort?.("High");
-      setIsDraftingPlan(false);
-      setIsDraftingGrillMe(false);
-      setIsDraftingLearn(false);
-      setIsDraftingTeachback(false);
-      setIsDraftingPractice(false);
-      setIsDraftingDebug(false);
-      setIsDraftingReview(false);
-      setIsDraftingBrowser(false);
-      setIsDraftingFlashcards(false);
-      setIsDraftingCoding(false);
-      setIsCodingLangMenuOpen(false);
-      setIsDraftingBoost(true);
       setTextForCurrentDraft(stripped);
       setCursorPosition(stripped.length);
       setDismissedTriggerKey(null);
@@ -1915,11 +1875,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       setIsDraftingPlan(false);
       setIsDraftingGrillMe(false);
       setIsDraftingLearn(false);
-      setIsDraftingTeachback(false);
       setIsDraftingPractice(false);
-      setIsDraftingDebug(false);
       setIsDraftingReview(false);
-      setIsDraftingBoost(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
@@ -1982,34 +1939,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
-    if (command.id === "teachback") {
-      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
-      onCancelGoalDraft?.();
-      setIsDraftingPlan(false);
-      setIsDraftingGrillMe(false);
-      setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-      setIsDraftingFlashcards(false);
-      setIsDraftingCoding(false);
-      setIsCodingLangMenuOpen(false);
-      setIsDraftingTeachback(true);
-      setTextForCurrentDraft(stripped);
-      setCursorPosition(stripped.length);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      onSelectTeachingPracticeMode?.("teachback");
-      focusComposerAt(stripped.length, true);
-      return;
-    }
-
     if (command.id === "practice") {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
       onCancelGoalDraft?.();
       setIsDraftingPlan(false);
       setIsDraftingGrillMe(false);
       setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-      setIsDraftingTeachback(false);
+      setIsDraftingReview(false);
       setIsDraftingFlashcards(false);
       setIsDraftingCoding(false);
       setIsCodingLangMenuOpen(false);
@@ -2019,28 +1955,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       setDismissedTriggerKey(null);
       setMenuActiveIndex(0);
       onSelectTeachingPracticeMode?.("practice");
-      focusComposerAt(stripped.length, true);
-      return;
-    }
-
-    if (command.id === "debug") {
-      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText.trim();
-      onCancelGoalDraft?.();
-      setIsDraftingPlan(false);
-      setIsDraftingGrillMe(false);
-      setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-      setIsDraftingTeachback(false);
-      setIsDraftingPractice(false);
-      setIsDraftingFlashcards(false);
-      setIsDraftingCoding(false);
-      setIsCodingLangMenuOpen(false);
-      setIsDraftingDebug(true);
-      setTextForCurrentDraft(stripped);
-      setCursorPosition(stripped.length);
-      setDismissedTriggerKey(null);
-      setMenuActiveIndex(0);
-      onSelectTeachingPracticeMode?.("debug");
       focusComposerAt(stripped.length, true);
       return;
     }
@@ -2385,20 +2299,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     ) {
       e.preventDefault();
       setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-      return;
-    }
-
-    if (
-      isDraftingTeachback &&
-      !visibleText &&
-      e.key === "Backspace" &&
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.altKey
-    ) {
-      e.preventDefault();
-      setIsDraftingTeachback(false);
+      setIsDraftingReview(false);
       return;
     }
 
@@ -2416,19 +2317,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
 
     if (
-      isDraftingDebug &&
-      !visibleText &&
-      e.key === "Backspace" &&
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.altKey
-    ) {
-      e.preventDefault();
-      setIsDraftingDebug(false);
-      return;
-    }
-
-    if (
       isDraftingReview &&
       !visibleText &&
       e.key === "Backspace" &&
@@ -2438,19 +2326,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     ) {
       e.preventDefault();
       setIsDraftingReview(false);
-      return;
-    }
-
-    if (
-      isDraftingBoost &&
-      !visibleText &&
-      e.key === "Backspace" &&
-      !e.metaKey &&
-      !e.ctrlKey &&
-      !e.altKey
-    ) {
-      e.preventDefault();
-      setIsDraftingBoost(false);
       return;
     }
 
@@ -2521,11 +2396,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setIsDraftingGrillMe(false);
     setIsDraftingLearn(false);
     setIsDraftingReview(false);
-    setIsDraftingTeachback(false);
     setIsDraftingPractice(false);
-    setIsDraftingDebug(false);
-    setIsDraftingReview(false);
-    setIsDraftingBoost(false);
     setIsDraftingBrowser(false);
     setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
@@ -2594,7 +2465,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       "/skills": onOpenSkillsModal ?? onOpenSkills,
       "/projects": onOpenProjects,
       "/providers": onOpenProviders,
-      "/plugins": onOpenPlugins,
       "/benchmarks": onOpenBenchmarks,
       "/export": onExportChat,
       "/find": onOpenFind,
@@ -2734,37 +2604,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         setIsDraftingPlan(false);
         setIsDraftingGrillMe(false);
         setIsDraftingLearn(false);
-        setIsDraftingTeachback(false);
         setIsDraftingPractice(false);
-        setIsDraftingDebug(false);
-        setIsDraftingBoost(false);
         setIsDraftingFlashcards(false);
         setIsDraftingCoding(false);
         setIsCodingLangMenuOpen(false);
         setIsDraftingReview(true);
-        clearText();
-        setCursorPosition(0);
-        setDismissedTriggerKey(null);
-        setMenuActiveIndex(0);
-        focusComposerAt(0, true);
-        return;
-      }
-      if (directSlashCommand.id === "boost" && directSlashCommand.action === "prefill") {
-        onCancelGoalDraft?.();
-        onChangeSwarmMode?.("auto");
-        onChangeEffort?.("High");
-        setIsDraftingPlan(false);
-        setIsDraftingGrillMe(false);
-        setIsDraftingLearn(false);
-        setIsDraftingTeachback(false);
-        setIsDraftingPractice(false);
-        setIsDraftingDebug(false);
-        setIsDraftingReview(false);
-        setIsDraftingBrowser(false);
-        setIsDraftingFlashcards(false);
-        setIsDraftingCoding(false);
-        setIsCodingLangMenuOpen(false);
-        setIsDraftingBoost(true);
         clearText();
         setCursorPosition(0);
         setDismissedTriggerKey(null);
@@ -2778,11 +2622,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         setIsDraftingPlan(false);
         setIsDraftingGrillMe(false);
         setIsDraftingLearn(false);
-        setIsDraftingTeachback(false);
         setIsDraftingPractice(false);
-        setIsDraftingDebug(false);
         setIsDraftingReview(false);
-        setIsDraftingBoost(false);
         setIsDraftingFlashcards(false);
         setIsDraftingCoding(false);
         setIsCodingLangMenuOpen(false);
@@ -2841,42 +2682,24 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           ? `/learn ${grillMeDraftText.replace(/^\/learn\b\s*/i, "")}`
           : "/learn"
         : grillMeDraftText;
-    const teachbackDraftText =
-      !directSlashCommand && isDraftingTeachback
-        ? learnDraftText
-          ? `/teachback ${learnDraftText.replace(/^\/teachback\b\s*/i, "")}`
-          : "/teachback"
-        : learnDraftText;
     const practiceDraftText =
       !directSlashCommand && isDraftingPractice
-        ? teachbackDraftText
-          ? `/practice ${teachbackDraftText.replace(/^\/practice\b\s*/i, "")}`
+        ? learnDraftText
+          ? `/practice ${learnDraftText.replace(/^\/practice\b\s*/i, "")}`
           : "/practice"
-        : teachbackDraftText;
-    const debugDraftText =
-      !directSlashCommand && isDraftingDebug
-        ? practiceDraftText
-          ? `/debug ${practiceDraftText.replace(/^\/debug\b\s*/i, "")}`
-          : "/debug"
-        : practiceDraftText;
+        : learnDraftText;
     const reviewDraftText =
       !directSlashCommand && isDraftingReview
-        ? debugDraftText
-          ? `/review ${debugDraftText.replace(/^\/review\b\s*/i, "")}`
+        ? practiceDraftText
+          ? `/review ${practiceDraftText.replace(/^\/review\b\s*/i, "")}`
           : "/review"
-        : debugDraftText;
-    const boostDraftText =
-      !directSlashCommand && isDraftingBoost
-        ? reviewDraftText
-          ? `/boost ${reviewDraftText.replace(/^\/boost\b\s*/i, "")}`
-          : "/boost"
-        : reviewDraftText;
+        : practiceDraftText;
     const browserDraftText =
       !directSlashCommand && isDraftingBrowser
-        ? boostDraftText
-          ? `/browser ${boostDraftText.replace(/^\/browser?\b\s*/i, "")}`
+        ? reviewDraftText
+          ? `/browser ${reviewDraftText.replace(/^\/browser?\b\s*/i, "")}`
           : "/browser"
-        : boostDraftText;
+        : reviewDraftText;
     const flashcardsDraftText =
       !directSlashCommand && isDraftingFlashcards
         ? browserDraftText
@@ -2901,9 +2724,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       : undefined;
     // Ask here, while the composer still holds the images: declining keeps the text and the
     // attachments. Images approved now are not asked about again when the request is sent.
-    const imagesToSend = localModelConfig?.enabled
-      ? []
-      : attachments.filter((a) => Boolean(a.base64Data));
+    const imagesToSend = attachments.filter((a) => Boolean(a.base64Data));
     if (
       !options.accountChecked &&
       userId &&
@@ -2950,11 +2771,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     setIsDraftingGrillMe(false);
     setIsDraftingLearn(false);
     setIsDraftingReview(false);
-    setIsDraftingTeachback(false);
     setIsDraftingPractice(false);
-    setIsDraftingDebug(false);
-    setIsDraftingReview(false);
-    setIsDraftingBoost(false);
     setIsDraftingBrowser(false);
     setIsDraftingFlashcards(false);
     setIsDraftingCoding(false);
@@ -3041,8 +2858,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
   const selectedModelSupportsImages = modelSupportsInput(selectedModel, "image");
   const hasImageAttachments = visibleAttachments.some((a) => Boolean(a.base64Data));
-  const isImageCapabilityBlocked =
-    hasImageAttachments && !selectedModelSupportsImages && !localModelConfig?.enabled;
+  const isImageCapabilityBlocked = hasImageAttachments && !selectedModelSupportsImages;
   const estimatedAttachmentChars = visibleAttachments.reduce(
     (sum, file) => sum + (file.content ? file.content.length : Math.min(file.size ?? 0, 12_000)),
     0
@@ -3929,43 +3745,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 />
               </button>
             )}
-            {isDraftingTeachback &&
-              !isDraftingGoal &&
-              !isDraftingPlan &&
-              !isDraftingGrillMe &&
-              !isDraftingLearn &&
-              !chapterContextLabel && (
-                <button
-                  type="button"
-                  data-testid="teachback-drafting-pill"
-                  onClick={() => setIsDraftingTeachback(false)}
-                  title="Click or press Backspace to exit teach-back mode"
-                  aria-label="Exit teach-back mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
-                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
-                      ? "pt-2.5"
-                      : "pt-4"
-                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
-                >
-                  <MessageSquareText
-                    size={14}
-                    strokeWidth={1.75}
-                    className="shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>teachback</span>
-                  <span
-                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
             {isDraftingPractice &&
               !isDraftingGoal &&
               !isDraftingPlan &&
               !isDraftingGrillMe &&
               !isDraftingLearn &&
-              !isDraftingTeachback &&
               !chapterContextLabel && (
                 <button
                   type="button"
@@ -3987,42 +3771,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   />
                 </button>
               )}
-            {isDraftingDebug &&
-              !isDraftingGoal &&
-              !isDraftingPlan &&
-              !isDraftingGrillMe &&
-              !isDraftingLearn &&
-              !isDraftingTeachback &&
-              !isDraftingPractice &&
-              !chapterContextLabel && (
-                <button
-                  type="button"
-                  data-testid="debug-drafting-pill"
-                  onClick={() => setIsDraftingDebug(false)}
-                  title="Click or press Backspace to exit debug mode"
-                  aria-label="Exit debug mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
-                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
-                      ? "pt-2.5"
-                      : "pt-4"
-                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
-                >
-                  <Bug size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
-                  <span>debug</span>
-                  <span
-                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
             {isDraftingReview &&
               !isDraftingGoal &&
               !isDraftingPlan &&
               !isDraftingGrillMe &&
               !isDraftingLearn &&
-              !isDraftingTeachback &&
               !isDraftingPractice &&
-              !isDraftingDebug &&
               !chapterContextLabel && (
                 <button
                   type="button"
@@ -4044,46 +3798,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   />
                 </button>
               )}
-            {isDraftingBoost &&
-              !isDraftingGoal &&
-              !isDraftingPlan &&
-              !isDraftingGrillMe &&
-              !isDraftingLearn &&
-              !isDraftingTeachback &&
-              !isDraftingPractice &&
-              !isDraftingDebug &&
-              !isDraftingReview &&
-              !chapterContextLabel && (
-                <button
-                  type="button"
-                  data-testid="boost-drafting-pill"
-                  onClick={() => setIsDraftingBoost(false)}
-                  title="Click or press Backspace to exit boost mode"
-                  aria-label="Exit boost mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
-                    visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
-                      ? "pt-2.5"
-                      : "pt-4"
-                  } pb-2 text-[13px] font-medium leading-[20px] transition-opacity hover:opacity-75`}
-                >
-                  <Zap size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
-                  <span>boost</span>
-                  <span
-                    className="goal-inline-divider ml-1 h-[15px] w-[1px] shrink-0"
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
             {isDraftingBrowser &&
               !isDraftingGoal &&
               !isDraftingPlan &&
               !isDraftingGrillMe &&
               !isDraftingLearn &&
-              !isDraftingTeachback &&
               !isDraftingPractice &&
-              !isDraftingDebug &&
               !isDraftingReview &&
-              !isDraftingBoost &&
               !chapterContextLabel && (
                 <button
                   type="button"
@@ -4110,11 +3831,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               !isDraftingPlan &&
               !isDraftingGrillMe &&
               !isDraftingLearn &&
-              !isDraftingTeachback &&
               !isDraftingPractice &&
-              !isDraftingDebug &&
               !isDraftingReview &&
-              !isDraftingBoost &&
               !isDraftingBrowser &&
               !chapterContextLabel && (
               <button
@@ -4196,54 +3914,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   setMenuActiveIndex(0);
                   return;
                 }
-                if (!isDraftingDebug && /^\/debug\s+$/i.test(nextValue)) {
-                  onCancelGoalDraft?.();
-                  setIsDraftingPlan(false);
-                  setIsDraftingGrillMe(false);
-                  setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-                  setIsDraftingTeachback(false);
-                  setIsDraftingPractice(false);
-                  setIsDraftingFlashcards(false);
-                  setIsDraftingCoding(false);
-                  setIsCodingLangMenuOpen(false);
-                  setIsDraftingDebug(true);
-                  onSelectTeachingPracticeMode?.("debug");
-                  setTextForCurrentDraft("");
-                  setCursorPosition(0);
-                  setDismissedTriggerKey(null);
-                  setMenuActiveIndex(0);
-                  return;
-                }
                 if (!isDraftingPractice && /^\/practice\s+$/i.test(nextValue)) {
                   onCancelGoalDraft?.();
                   setIsDraftingPlan(false);
                   setIsDraftingGrillMe(false);
                   setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-                  setIsDraftingTeachback(false);
+                  setIsDraftingReview(false);
                   setIsDraftingFlashcards(false);
                   setIsDraftingCoding(false);
                   setIsCodingLangMenuOpen(false);
                   setIsDraftingPractice(true);
                   onSelectTeachingPracticeMode?.("practice");
-                  setTextForCurrentDraft("");
-                  setCursorPosition(0);
-                  setDismissedTriggerKey(null);
-                  setMenuActiveIndex(0);
-                  return;
-                }
-                if (!isDraftingTeachback && /^\/teachback\s+$/i.test(nextValue)) {
-                  onCancelGoalDraft?.();
-                  setIsDraftingPlan(false);
-                  setIsDraftingGrillMe(false);
-                  setIsDraftingLearn(false);
-    setIsDraftingReview(false);
-                  setIsDraftingFlashcards(false);
-                  setIsDraftingCoding(false);
-                  setIsCodingLangMenuOpen(false);
-                  setIsDraftingTeachback(true);
-                  onSelectTeachingPracticeMode?.("teachback");
                   setTextForCurrentDraft("");
                   setCursorPosition(0);
                   setDismissedTriggerKey(null);
@@ -4256,36 +3937,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   setIsDraftingPlan(false);
                   setIsDraftingGrillMe(false);
                   setIsDraftingLearn(false);
-                  setIsDraftingTeachback(false);
                   setIsDraftingPractice(false);
-                  setIsDraftingDebug(false);
                   setIsDraftingReview(false);
-                  setIsDraftingBoost(false);
                   setIsDraftingFlashcards(false);
                   setIsDraftingCoding(false);
                   setIsCodingLangMenuOpen(false);
                   setIsDraftingBrowser(true);
-                  setTextForCurrentDraft("");
-                  setCursorPosition(0);
-                  setDismissedTriggerKey(null);
-                  setMenuActiveIndex(0);
-                  return;
-                }
-                if (!isDraftingBoost && /^\/boost\s+$/i.test(nextValue)) {
-                  onCancelGoalDraft?.();
-                  onChangeSwarmMode?.("auto");
-                  onChangeEffort?.("High");
-                  setIsDraftingPlan(false);
-                  setIsDraftingGrillMe(false);
-                  setIsDraftingLearn(false);
-                  setIsDraftingTeachback(false);
-                  setIsDraftingPractice(false);
-                  setIsDraftingDebug(false);
-                  setIsDraftingReview(false);
-                  setIsDraftingFlashcards(false);
-                  setIsDraftingCoding(false);
-                  setIsCodingLangMenuOpen(false);
-                  setIsDraftingBoost(true);
                   setTextForCurrentDraft("");
                   setCursorPosition(0);
                   setDismissedTriggerKey(null);
@@ -4298,9 +3955,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   setIsDraftingPlan(false);
                   setIsDraftingGrillMe(false);
                   setIsDraftingLearn(false);
-                  setIsDraftingTeachback(false);
                   setIsDraftingPractice(false);
-                  setIsDraftingDebug(false);
                   setIsDraftingFlashcards(false);
                   setIsDraftingCoding(false);
                   setIsCodingLangMenuOpen(false);
@@ -4371,19 +4026,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                         ? "What are we aligning on before planning?"
                         : isDraftingLearn
                           ? "What rule or workflow should Sara remember?"
-                          : isDraftingTeachback
-                            ? "Which concept do you want to teach back?"
-                            : isDraftingPractice
-                              ? "What skill or topic do you want to practice?"
-                              : isDraftingDebug
-                                ? "Describe the bug or paste a snippet to debug…"
-                                : isDraftingReview
-                                  ? "Paste code, a diff, or describe what to review…"
-                                  : isDraftingBoost
-                                    ? "Ask a hard question for deep reasoning & verification…"
-                                    : isDraftingBrowser
-                                      ? "Describe a website, flow, or research task to run…"
-                                      : isDraftingFlashcards
+                          : isDraftingPractice
+                            ? "What skill or topic do you want to practice?"
+                            : isDraftingReview
+                              ? "Paste code, a diff, or describe what to review…"
+                              : isDraftingBrowser
+                                ? "Describe a website, flow, or research task to run…"
+                                : isDraftingFlashcards
                         ? "Enter a topic or attach notes…"
                         : isDraftingCoding
                           ? "Describe a coding problem (e.g. Two Sum)…"
@@ -4397,11 +4046,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   isDraftingPlan ||
                   isDraftingGrillMe ||
                   isDraftingLearn ||
-                  isDraftingTeachback ||
                   isDraftingPractice ||
-                  isDraftingDebug ||
                   isDraftingReview ||
-                  isDraftingBoost ||
                   isDraftingBrowser ||
                   isDraftingFlashcards) &&
                 !chapterContextLabel
@@ -5015,14 +4661,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
               {/* Model selector dropdown */}
               <div
-                className={`relative mr-auto min-w-0 flex-1 max-w-full transition-opacity ${
-                  localModelConfig?.enabled ? "opacity-50" : ""
-                }`}
-                title={
-                  localModelConfig?.enabled
-                    ? "Cloud model selector (overridden while Local mode is active)"
-                    : undefined
-                }
+                className="relative mr-auto min-w-0 flex-1 max-w-full transition-opacity"
                 ref={dropdownRef}
               >
                 <button
@@ -5924,8 +5563,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   draftText={visibleText}
                   historyChars={estimatedHistoryChars}
                   attachmentChars={estimatedAttachmentChars}
-                  isLocalModelActive={Boolean(localModelConfig?.enabled)}
-                  localModelName={localModelConfig?.model}
                 />
               )}
 

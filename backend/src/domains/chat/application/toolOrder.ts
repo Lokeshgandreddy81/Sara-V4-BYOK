@@ -21,7 +21,6 @@ const WORKING: ReadonlySet<string> = new Set([
   "invoke_subagent",
   "send_message",
   "swarm",
-  "run_workflow",
 ]);
 const CHANGING: ReadonlySet<string> = new Set([
   "Write",

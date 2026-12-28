@@ -1,12 +1,7 @@
 import React from "react";
 import type { ComparisonTablePayload, IntelligentUiPayload } from "@charan-interiors/contracts";
-import { ArrayVisualizerRenderer } from "./ArrayVisualizerRenderer";
 import { ChartVisualRenderer } from "./ChartVisualRenderer";
-import { CompositePresentationRenderer } from "./CompositePresentationRenderer";
 import { ExecutionPipelineRenderer } from "./ExecutionPipelineRenderer";
-import { GanttChartRenderer } from "./GanttChartRenderer";
-import { ProcessLifecycleRenderer } from "./ProcessLifecycleRenderer";
-import { RippleCalculatorSurface } from "./RippleCalculatorSurface";
 import { WidgetSandboxRenderer } from "./WidgetSandboxRenderer";
 import { ComparisonTableSurface } from "../../comparison-workspace/ComparisonTableSurface";
 import { resolveIntelligentUi, type VisualIssue } from "./intelligentUiResolution";
@@ -101,29 +96,17 @@ function renderVisual(
 ): React.ReactNode {
   switch (payload.type) {
     case "composite":
+    case "ripple_calculator":
+    case "gantt":
+    case "array_visualization":
+    case "process_lifecycle":
       return (
-        <CompositePresentationRenderer
-          data={payload}
-          onSelectSuggestion={onSelectSuggestion}
-          interactiveUiStateScope={interactiveUiStateScope}
+        <VisualError
+          message={`This interactive visual (${payload.type.replace(/_/g, " ")}) has been retired.`}
+          issues={[]}
+          rawContent={JSON.stringify(payload, null, 2)}
         />
       );
-    case "ripple_calculator": {
-      const stateKey = interactiveUiStateScope
-        ? createInteractiveUiStateKey({
-            ...interactiveUiStateScope,
-            blockId: interactiveUiBlockId ?? "ripple-calculator",
-          })
-        : undefined;
-      return (
-        <RippleCalculatorSurface
-          key={interactiveUiBlockId ?? "ripple-calculator"}
-          data={payload}
-          stateKey={stateKey}
-          onDiscussScenario={onSelectSuggestion}
-        />
-      );
-    }
     case "mermaid":
       return (
         <MermaidRenderer
@@ -133,12 +116,6 @@ function renderVisual(
           answerContext={answerContext}
         />
       );
-    case "gantt":
-      return <GanttChartRenderer data={payload} schedule={schedule} />;
-    case "array_visualization":
-      return <ArrayVisualizerRenderer data={payload} />;
-    case "process_lifecycle":
-      return <ProcessLifecycleRenderer data={payload} />;
     case "execution_pipeline":
       return <ExecutionPipelineRenderer data={payload} />;
     case "comparison_table":

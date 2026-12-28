@@ -75,8 +75,8 @@ test("routes quantitative chart, comparison, calculator, and diagram prompts to 
     userMessage: "Build an interactive compound interest calculator with sliders",
     modelId: "claude-sonnet-4-6",
   });
-  assert.equal(calculator.tier, 1);
-  assert.equal(calculator.surface, "calculator");
+  assert.equal(calculator.tier, 2);
+  assert.equal(calculator.surface, "widget");
 
   const diagram = routeIntelligentUiPresentation({
     userMessage: "Draw an architecture diagram for a multi-tenant event bus",
@@ -84,6 +84,8 @@ test("routes quantitative chart, comparison, calculator, and diagram prompts to 
   });
   assert.equal(diagram.tier, 1);
   assert.equal(diagram.surface, "diagram");
+  assert.ok(buildRoutedIntelligentUiGuidance(diagram)?.includes("```mermaid"));
+  assert.ok(!buildRoutedIntelligentUiGuidance(diagram)?.includes("sara-ui:composite"));
 });
 
 test("routes bespoke interactive simulations to Tier 2 on frontier/mid models and downgrades on small BYOK models", () => {
@@ -103,7 +105,7 @@ test("routes bespoke interactive simulations to Tier 2 on frontier/mid models an
     modelId: "custom-model",
     customModel: "qwen3-14b",
   });
-  assert.equal(smallWidget.tier, 1);
-  assert.equal(smallWidget.surface, "composite");
+  assert.equal(smallWidget.tier, 0);
+  assert.equal(smallWidget.surface, "prose");
   assert.equal(smallWidget.downgradedFromTier2, true);
 });

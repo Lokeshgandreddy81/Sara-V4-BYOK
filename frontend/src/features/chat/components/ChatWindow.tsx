@@ -18,17 +18,6 @@ import { SaveToMemoryModal } from "./SaveToMemoryModal";
 import { DueFlashcardsModal } from "./flashcards/DueFlashcardsModal";
 import { latestFlashcards } from "../state/flashcardsMessage";
 import { useDueFlashcards, useFlashcardDeck } from "../state/useFlashcards";
-import { streamLocalChatCompletion } from "../services/localModelClient";
-import { buildLocalMessages } from "../state/requestMessages";
-import {
-  LOCAL_MODEL_CONFIG_CHANGED_EVENT,
-  LOCAL_MODEL_STORAGE_KEY,
-  loadLocalModelConfig,
-  resolveActiveLocalModelEndpoint,
-  saveLocalModelConfig,
-  type LocalModelConfig,
-} from "../state/localModelStorage";
-import { loadLocalConversationsIdb, upsertLocalConversationIdb } from "../state/localChatIdbStore";
 import {
   AgentHandoffDagView,
   AgentWorkspaceLayoutMenu,
@@ -144,12 +133,6 @@ const LazyDiagramPreviewTools = React.lazy(() =>
     default: m.DiagramPreviewTools,
   }))
 );
-const LazySnowCanvas = React.lazy(() =>
-  import("../../../app/seasonal/SeasonalSnowLayer").then((m) => ({ default: m.SnowCanvas }))
-);
-const LazySnowDrift = React.lazy(() =>
-  import("../../../app/seasonal/SeasonalSnowLayer").then((m) => ({ default: m.SnowDrift }))
-);
 import {
   Archive,
   ArrowLeft,
@@ -171,7 +154,6 @@ import {
   RotateCcw,
   Search,
   Share2,
-  Snowflake,
   Undo2,
   X,
   ZoomIn,
@@ -193,8 +175,6 @@ import {
   useStartingModel,
 } from "../../customize/publicApi";
 import { useChatAuth } from "../../../app/auth/useChatAuth";
-import { SeasonalGreeting } from "../../../app/seasonal/SeasonalGreeting";
-import { useSeasonalEffects } from "../../../app/seasonal/useSeasonalEffects";
 import {
   clearFirstChatGreeting,
   greetingText,
@@ -311,33 +291,15 @@ import {
   fetchCodingCapabilities,
   formatSubmissionMessage,
   revealCodingSolution,
-  revealDebugLabFix,
   revealFlashcard,
-  revealSqlLabQuery,
   runCodingChallenge,
   submitCodingChallenge,
-  submitDebugLabPatch,
-  submitSqlLabQuery,
 } from "../state/learningCardsApi";
 import {
   collectSideExchanges,
   lessonMessagesForSideThread,
   parseSideCommand,
 } from "../state/sideQuestions";
-import {
-  afterDrawingSent,
-  captureDrawing,
-  drawingReference,
-  isOpenDrawCommand,
-  toDrawingAttachment,
-} from "../state/drawingSubmission";
-import {
-  DrawingPadPanel,
-  createDrawingState,
-  isDrawingPending,
-  rasterizeDrawing,
-  type DrawingCanvasSnapshot,
-} from "./drawing-pad";
 import {
   isTeachingPracticeChatMode,
   latestStickyChatMode,
@@ -354,8 +316,6 @@ import {
   type QuestionAnswerSubmission,
   ReviewRating,
   SanitizedCodingChallenge,
-  SanitizedDebugLabChallenge,
-  SanitizedSqlChallenge,
 } from "@charan-interiors/contracts";
 import {
   loadPersistedSessionMeta,
@@ -555,7 +515,6 @@ export interface ChatWindowProps {
     | "chapters"
     | "roadmaps"
     | "teams"
-    | "scheduled"
     | "archived"
     | "feedback";
   onViewChange?: (
@@ -569,11 +528,9 @@ export interface ChatWindowProps {
       | "chapters"
       | "roadmaps"
       | "teams"
-      | "scheduled"
       | "archived"
       | "feedback"
   ) => void;
-  onOpenScheduledTasks?: () => void;
 }
 
 export const ChatWindow: React.FC<ChatWindowProps> = ({
@@ -590,10 +547,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   initialWorkspaceProjectId,
   initialView = "chat",
   onViewChange,
-  onOpenScheduledTasks,
 }) => {
   const { user } = useChatAuth();
-  const seasonal = useSeasonalEffects();
   const currentUserId = user?.uid ?? null;
   const currentUserIdRef = useRef<string | null>(currentUserId);
   currentUserIdRef.current = currentUserId;
@@ -607,7 +562,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     | "chapters"
     | "roadmaps"
     | "teams"
-    | "scheduled"
     | "archived"
     | "feedback"
   >(initialView);
@@ -619,7 +573,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     () =>
       window.matchMedia("(min-width: 768px)").matches &&
       !(
-        initialView === "scheduled" ||
         initialView === "benchmarks" ||
         initialView === "chapters" ||
         initialView === "roadmaps" ||
@@ -628,7 +581,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
   const { isOpen: isWelcomeIntroOpen, closeIntro: handleCloseWelcomeIntro } =
     useFeatureIntroModal("welcome_screen");
-  const [isScheduledTasksInternalOpen, setIsScheduledTasksInternalOpen] = useState(false);
   const startingModel = useStartingModel() as AiModelId;
   const [chosenModel, setSelectedModel] = useState<AiModelId | null>(null);
   const selectedModel = chosenModel ?? startingModel;
@@ -644,16 +596,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [composerDraftPrompt, setComposerDraftPrompt] = useState("");
   const [composerDraftNonce, setComposerDraftNonce] = useState(0);
   const [composerQuotes, setComposerQuotes] = useState<ChatQuote[]>([]);
-  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [memoryDraft, setMemoryDraft] = useState<{
     content: string;
     role: "user" | "assistant";
   } | null>(null);
-  const [scheduleInitialPrompt, setScheduleInitialPrompt] = useState("");
-  const handleOpenSchedulePrompt = useCallback((initialPrompt: string) => {
-    setScheduleInitialPrompt(initialPrompt);
-    setScheduleModalOpen(true);
-  }, []);
   const [isReviewPaneOpen, setIsReviewPaneOpen] = useState(false);
   const [reviewFocusMessageId, setReviewFocusMessageId] = useState<string | null>(null);
   const [activeSourcesMessage, setActiveSourcesMessage] = useState<ChatMessage | null>(null);
@@ -882,14 +828,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [notesOpen, setNotesOpen] = useState(false);
   const [notesRefreshKey, setNotesRefreshKey] = useState(0);
   const [notesStatus, setNotesStatus] = useState("");
-  // Drawing Pad: one sheet per conversation, persisted per account for unsent ink.
-  const [drawOpen, setDrawOpen] = useState(false);
-  const [drawSheets, setDrawSheets] = useState<Record<string, DrawingCanvasSnapshot>>(
-    () => loadPersistedLearningState(currentUserId).drawSheets
-  );
-  const drawSheetsRef = useRef(drawSheets);
-  drawSheetsRef.current = drawSheets;
-  const [drawStatus, setDrawStatus] = useState("");
   // /side: opens a side thread (defined below); lesson links and delivered counts persist per account.
   const openSideQuestionRef = useRef<(question?: string) => void>(() => undefined);
   const [sideLinksById, setSideLinksById] = useState<Record<string, PersistedSideLink>>(
@@ -947,18 +885,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     setDefaultSandboxPolicy(nextMeta.defaultSandboxPolicy);
     setDefaultSwarmMode(nextMeta.defaultSwarmMode);
     const nextLearning = loadPersistedLearningState(currentUserId);
-    setDrawSheets(nextLearning.drawSheets);
     setSideLinksById(nextLearning.sideLinks);
     deliveredSideMessagesRef.current = nextLearning.deliveredSideMessages;
   }, [currentUserId]);
 
   useEffect(() => {
     savePersistedLearningState(currentUserId, {
-      drawSheets,
       sideLinks: sideLinksById,
       deliveredSideMessages: deliveredSideMessagesRef.current,
     });
-  }, [currentUserId, drawSheets, sideLinksById]);
+  }, [currentUserId, sideLinksById]);
 
   useEffect(() => {
     savePersistedSessionMeta(currentUserId, {
@@ -1046,7 +982,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         setBenchmarksNavKey((key) => key + 1);
       }
       const dualViews: ChatWorkspaceView[] = [
-        "scheduled",
         "benchmarks",
         "chapters",
         "roadmaps",
@@ -1124,14 +1059,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [handleSelectView]
   );
-
-  const handleOpenScheduledTasks = useCallback(() => {
-    if (onOpenScheduledTasks) {
-      onOpenScheduledTasks();
-      return;
-    }
-    handleSelectView("scheduled");
-  }, [handleSelectView, onOpenScheduledTasks]);
 
   const chatRunSnapshots = useSyncExternalStore(
     chatRunStore.subscribe,
@@ -1237,74 +1164,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [composerSessionKey]
   );
-  const [localModelConfig, setLocalModelConfig] = useState<LocalModelConfig>(() =>
-    loadLocalModelConfig()
-  );
-  const handleChangeLocalModelConfig = useCallback((next: LocalModelConfig) => {
-    setLocalModelConfig(saveLocalModelConfig(next));
-  }, []);
-  useEffect(() => {
-    const syncFromStorage = () => {
-      setLocalModelConfig(loadLocalModelConfig());
-    };
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === LOCAL_MODEL_STORAGE_KEY) {
-        syncFromStorage();
-      }
-    };
-    const handleLocalEvent = (event: Event) => {
-      const detail = (event as CustomEvent<LocalModelConfig>).detail;
-      if (detail) {
-        setLocalModelConfig(detail);
-      } else {
-        syncFromStorage();
-      }
-    };
-    window.addEventListener("storage", handleStorage);
-    window.addEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-      window.removeEventListener(LOCAL_MODEL_CONFIG_CHANGED_EVENT, handleLocalEvent);
-    };
-  }, []);
-  const [isLocalStreaming, setIsLocalStreaming] = useState(false);
-  const localStreamAbortRef = useRef<AbortController | null>(null);
-  const localConversationsHydratedRef = useRef(false);
-  useEffect(() => {
-    if (localConversationsHydratedRef.current) return;
-    localConversationsHydratedRef.current = true;
-    let cancelled = false;
-    void loadLocalConversationsIdb()
-      .then((savedLocal) => {
-        if (cancelled || savedLocal.length === 0) return;
-        setConversations((prev) => {
-          const existingIds = new Set(prev.map((item) => item.id));
-          const toRestore: ChatConversation[] = savedLocal
-            .filter((item) => !existingIds.has(item.id))
-            .map((item) => ({
-              id: item.id,
-              title: item.title,
-              model: item.model as AiModelId,
-              messages: item.messages.map((m) => ({
-                id: m.id,
-                role: m.role,
-                content: m.content,
-                timestamp: m.timestamp,
-                ...(m.model ? { model: m.model as AiModelId } : {}),
-              })),
-            }));
-          return toRestore.length > 0 ? [...toRestore, ...prev] : prev;
-        });
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const currentRun = currentRunKey ? (chatRunStore.getRun(currentRunKey) ?? null) : null;
-  const isThinking = currentRun?.status === "streaming" || isLocalStreaming;
-  const isResponding = (currentRun?.isResponding ?? false) || isLocalStreaming;
+  const isThinking = currentRun?.status === "streaming";
+  const isResponding = currentRun?.isResponding ?? false;
   const thinkingElapsedSeconds = currentRun?.elapsedSeconds ?? 0;
   const thinkingProgress = currentRun?.thinkingProgress ?? null;
   const visualRepairStatus = currentRun?.visualRepairStatus ?? null;
@@ -2099,12 +1961,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   );
 
   const stopGeneration = useCallback(async () => {
-    if (localStreamAbortRef.current) {
-      localStreamAbortRef.current.abort();
-      localStreamAbortRef.current = null;
-      setIsLocalStreaming(false);
-      return;
-    }
     if (!currentRunKey) return;
     const run = chatRunStore.getRun(currentRunKey);
     clearResumableChatRun(run?.conversationId ?? currentRunKey);
@@ -2353,10 +2209,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         } else setNotesOpen(true);
         return Promise.resolve();
       }
-      if (isOpenDrawCommand(text)) {
-        setDrawOpen(true);
-        return Promise.resolve();
-      }
       const sideCommand = parseSideCommand(text);
       if (sideCommand) {
         openSideQuestionRef.current(sideCommand.question || undefined);
@@ -2371,163 +2223,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         delete next[sessionKey];
         return next;
       });
-      if (localModelConfig.enabled) {
-        const endpoint = resolveActiveLocalModelEndpoint(localModelConfig);
-        if (!endpoint.isValid) {
-          pushToast(
-            "Invalid local model config. Use a localhost endpoint and a non-empty model ID.",
-            "error"
-          );
-          return Promise.resolve();
-        }
-        const nowLabel = new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-        const userMsg: ChatMessage = {
-          id: `msg-u-${Date.now()}`,
-          role: "user",
-          content: text,
-          timestamp: nowLabel,
-          ...(quotes && quotes.length > 0 ? { quotes } : {}),
-          ...(attachments.length > 0 ? { attachments: filesForMessage(attachments) } : {}),
-        };
-        const assistantMsgId = `msg-a-${Date.now() + 1}`;
-        const assistantMsg: ChatMessage = {
-          id: assistantMsgId,
-          role: "assistant",
-          content: "",
-          timestamp: nowLabel,
-          isStreaming: true,
-          model: endpoint.model as AiModelId,
-        };
-        const baseMessages =
-          priorMessagesOverride ??
-          (isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? []));
-        rememberText(attachments);
-        const historyForLocal = buildLocalMessages([...baseMessages, userMsg]);
-
-        let targetConversationId = activeConversation?.id ?? null;
-        const targetTitle = activeConversation?.title || text.trim().slice(0, 48) || "Local chat";
-        if (isTemporaryChat) {
-          setTemporaryMessages([...baseMessages, userMsg, assistantMsg]);
-        } else if (targetConversationId) {
-          const convId = targetConversationId;
-          setConversations((prev) =>
-            prev.map((conv) =>
-              conv.id === convId
-                ? { ...conv, messages: [...baseMessages, userMsg, assistantMsg] }
-                : conv
-            )
-          );
-        } else {
-          const newId = `local:${crypto.randomUUID()}`;
-          targetConversationId = newId;
-          const newChat: ChatConversation = {
-            id: newId,
-            title: targetTitle,
-            model: endpoint.model as AiModelId,
-            messages: [userMsg, assistantMsg],
-          };
-          setConversations((prev) => [newChat, ...prev]);
-          setActiveConversationId(newId);
-        }
-        if (!isTemporaryChat && targetConversationId) {
-          const pdfAtt = [...attachments].reverse().find((file) => isPdfFile(file));
-          const linkInput = pdfAtt ? buildThreadDocInputFromPdf(pdfAtt) : null;
-          if (linkInput) {
-            linkDocumentToThread(currentUserId || "guest", targetConversationId, linkInput);
-          }
-        }
-
-        const updateAssistant = (content: string, streaming: boolean) => {
-          if (isTemporaryChat) {
-            setTemporaryMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantMsgId ? { ...m, content, isStreaming: streaming } : m
-              )
-            );
-          } else if (targetConversationId) {
-            const convId = targetConversationId;
-            setConversations((prev) =>
-              prev.map((conv) =>
-                conv.id === convId
-                  ? {
-                      ...conv,
-                      messages: conv.messages.map((m) =>
-                        m.id === assistantMsgId ? { ...m, content, isStreaming: streaming } : m
-                      ),
-                    }
-                  : conv
-              )
-            );
-            if (!streaming && convId.startsWith("local:")) {
-              const finalMessages = [
-                ...baseMessages,
-                userMsg,
-                { ...assistantMsg, content, isStreaming: false },
-              ];
-              void upsertLocalConversationIdb({
-                id: convId,
-                title: targetTitle,
-                model: endpoint.model,
-                updatedAt: Date.now(),
-                messages: finalMessages
-                  .filter((m) => m.role === "user" || m.role === "assistant")
-                  .map((m) => ({
-                    id: m.id,
-                    role: m.role === "user" ? "user" : "assistant",
-                    content: m.content,
-                    timestamp: m.timestamp ?? nowLabel,
-                    ...(m.model ? { model: String(m.model) } : {}),
-                  })),
-              });
-            }
-          }
-        };
-
-        const controller = new AbortController();
-        localStreamAbortRef.current?.abort();
-        localStreamAbortRef.current = controller;
-        setIsLocalStreaming(true);
-
-        return (async () => {
-          let accumulated = "";
-          try {
-            await streamLocalChatCompletion({
-              baseUrl: endpoint.baseUrl,
-              model: endpoint.model,
-              messages: historyForLocal,
-              signal: controller.signal,
-              onDelta: (delta) => {
-                accumulated += delta;
-                updateAssistant(accumulated, true);
-              },
-            });
-            updateAssistant(accumulated || "(Empty response from local model)", false);
-          } catch (error) {
-            const isAbort =
-              controller.signal.aborted ||
-              (error instanceof DOMException && error.name === "AbortError") ||
-              (error instanceof Error && error.name === "AbortError");
-            if (isAbort) {
-              updateAssistant(accumulated || "Generation stopped.", false);
-            } else {
-              const message =
-                error instanceof Error ? error.message : "Local model request failed.";
-              updateAssistant(
-                `Local model error: ${message}\n\nMake sure your local server is running and allows browser CORS (for Ollama, set OLLAMA_ORIGINS="*").`,
-                false
-              );
-            }
-          } finally {
-            if (localStreamAbortRef.current === controller) {
-              localStreamAbortRef.current = null;
-            }
-            setIsLocalStreaming(false);
-          }
-        })();
-      }
       const currentChatMode = latestStickyChatMode(
         isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])
       ).mode;
@@ -2545,7 +2240,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         const collected = collectSideExchanges(linkedSideThreads, deliveredSideMessagesRef.current);
         deliveredSideMessagesRef.current = collected.delivered;
         savePersistedLearningState(currentUserId, {
-          drawSheets: drawSheetsRef.current,
           sideLinks: sideLinksById,
           deliveredSideMessages: collected.delivered,
         });
@@ -2591,35 +2285,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           chapters,
         });
       };
-      // Unsent ink on this conversation's drawing pad rides along with the message.
-      const sheet = drawSheetsRef.current[sessionKey];
-      if (!sheet || !isDrawingPending(sheet)) return run(attachments);
-      const captured = captureDrawing(sheet);
-      return rasterizeDrawing(sheet)
-        .then((image) => {
-          const sent = run([...attachments, toDrawingAttachment(image)]);
-          setDrawSheets((prev) => {
-            const current = prev[sessionKey];
-            if (!current) return prev;
-            return {
-              ...prev,
-              [sessionKey]: afterDrawingSent(
-                current,
-                captured,
-                currentChatMode === "practice" ? "practice" : "other"
-              ),
-            };
-          });
-          return sent;
-        })
-        .catch((error: unknown) => {
-          // Export failed: keep the drawing and the typed message unsent.
-          setDrawStatus(
-            error instanceof Error
-              ? error.message
-              : "Could not attach your drawing. It has been kept."
-          );
-        });
+      return run(attachments);
     },
     [
       activeConversation,
@@ -2634,7 +2300,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       isTemporaryChat,
       sandboxPolicy,
       sideLinksById,
-      localModelConfig,
       pushToast,
       setActiveConversationId,
       setConversations,
@@ -2780,63 +2445,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     },
     [handleSendMessage, selectedEffort, selectedModel]
   );
-  const handleSubmitDebugPatch = useCallback(
-    (challengeId: string, code: string, hypothesis?: string) => {
-      if (!learningConversationId) {
-        return Promise.reject(new Error("Debug labs need a saved conversation."));
-      }
-      return submitDebugLabPatch(learningConversationId, challengeId, code, hypothesis, user?.uid);
-    },
-    [learningConversationId, user?.uid]
-  );
-  const handleRevealDebugFix = useCallback(
-    (challengeId: string) => {
-      if (!learningConversationId) {
-        return Promise.reject(new Error("Debug labs need a saved conversation."));
-      }
-      return revealDebugLabFix(learningConversationId, challengeId, user?.uid);
-    },
-    [learningConversationId, user?.uid]
-  );
-  const handleDebugGraded = useCallback(
-    (challenge: SanitizedDebugLabChallenge, code: string) => {
-      void handleSendMessage(
-        formatSubmissionMessage("fix", challenge.title, challenge.language, code),
-        selectedModel,
-        selectedEffort
-      );
-    },
-    [handleSendMessage, selectedEffort, selectedModel]
-  );
-  const handleSubmitSqlQuery = useCallback(
-    (challengeId: string, sql: string) => {
-      if (!learningConversationId) {
-        return Promise.reject(new Error("SQL labs need a saved conversation."));
-      }
-      return submitSqlLabQuery(learningConversationId, challengeId, sql, user?.uid);
-    },
-    [learningConversationId, user?.uid]
-  );
-  const handleRevealSqlQuery = useCallback(
-    (challengeId: string) => {
-      if (!learningConversationId) {
-        return Promise.reject(new Error("SQL labs need a saved conversation."));
-      }
-      return revealSqlLabQuery(learningConversationId, challengeId, user?.uid);
-    },
-    [learningConversationId, user?.uid]
-  );
-  const handleSqlGraded = useCallback(
-    (challenge: SanitizedSqlChallenge, sql: string) => {
-      void handleSendMessage(
-        formatSubmissionMessage("query", challenge.title, "sql", sql),
-        selectedModel,
-        selectedEffort
-      );
-    },
-    [handleSendMessage, selectedEffort, selectedModel]
-  );
-
   const handleDismissClarification = useCallback(() => {
     if (currentRunKey) {
       chatRunStore.clearClarificationRequest(currentRunKey);
@@ -2909,63 +2517,16 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       if (!currentRunKey || !currentRun || currentRun.status !== "streaming" || isQueueFull) {
         return false;
       }
-      const sessionKey = isTemporaryChat
-        ? "__temporary__"
-        : activeConversation?.id || "__temporary__";
-      const sheet = drawSheetsRef.current[sessionKey];
-      if (!sheet || !isDrawingPending(sheet)) {
-        return (
-          chatRunStore.enqueueMessage(currentRunKey, {
-            id: crypto.randomUUID(),
-            text,
-            model,
-            ...(effort ? { effort } : {}),
-            attachments,
-            swarmMode,
-          }) === "queued"
-        );
-      }
-      const captured = captureDrawing(sheet);
-      const currentChatMode = latestStickyChatMode(
-        isTemporaryChat ? temporaryMessages : (activeConversation?.messages ?? [])
-      ).mode;
-      void rasterizeDrawing(sheet)
-        .then((image) => {
-          const status = chatRunStore.enqueueMessage(currentRunKey, {
-            id: crypto.randomUUID(),
-            text,
-            model,
-            ...(effort ? { effort } : {}),
-            attachments: [...attachments, toDrawingAttachment(image)],
-            swarmMode,
-          });
-          if (status !== "queued") {
-            chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
-            setDrawStatus("Could not queue your drawing; it has been kept on the pad.");
-            return;
-          }
-          setDrawSheets((prev) => {
-            const current = prev[sessionKey];
-            if (!current) return prev;
-            return {
-              ...prev,
-              [sessionKey]: afterDrawingSent(
-                current,
-                captured,
-                currentChatMode === "practice" ? "practice" : "other"
-              ),
-            };
-          });
-        })
-        .catch((error: unknown) => {
-          chatRunUiStore.dispatch({ type: "restore_composer", prompt: text });
-          setDrawStatus(
-            error instanceof Error
-              ? error.message
-              : "Could not attach your drawing to the queued message. It has been kept."
-          );
-        });
-      return true;
+      return (
+        chatRunStore.enqueueMessage(currentRunKey, {
+          id: crypto.randomUUID(),
+          text,
+          model,
+          ...(effort ? { effort } : {}),
+          attachments,
+          swarmMode,
+        }) === "queued"
+      );
     },
     [
       activeConversation,
@@ -3533,27 +3094,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       return next;
     });
   }, [isLeavingTeachingPractice, latestChatMode.mode, teachingPracticeSessionKey]);
-
-  const currentDrawSheet = useMemo(
-    () => drawSheets[teachingPracticeSessionKey] ?? createDrawingState(),
-    [drawSheets, teachingPracticeSessionKey]
-  );
-  const currentDrawReference = drawingReference(latestChatMode.metadata.teachingPractice);
-  // Like LearnHarness: a newly posed practice problem starts a fresh sheet.
-  const activePracticeProblemId = latestChatMode.metadata.teachingPractice?.activeProblem?.id;
-  const lastPracticeProblemRef = useRef<Record<string, string | undefined>>({});
-  useEffect(() => {
-    const previous = lastPracticeProblemRef.current[teachingPracticeSessionKey];
-    lastPracticeProblemRef.current[teachingPracticeSessionKey] = activePracticeProblemId;
-    if (!activePracticeProblemId || !previous || previous === activePracticeProblemId) return;
-    setDrawSheets((prev) => {
-      if (!prev[teachingPracticeSessionKey]) return prev;
-      const next = { ...prev };
-      delete next[teachingPracticeSessionKey];
-      return next;
-    });
-    setDrawOpen(false);
-  }, [activePracticeProblemId, teachingPracticeSessionKey]);
 
   const handleExitTeachingPracticeMode = useCallback(() => {
     setTeachingPracticeExitSessions((prev) => new Set(prev).add(teachingPracticeSessionKey));
@@ -5875,25 +5415,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   useEffect(() => {
     setNotesOpen(false);
-    setDrawOpen(false);
   }, [activeConversation?.id]);
-
-  useEffect(() => {
-    if (!drawStatus) return;
-    const timeout = window.setTimeout(() => setDrawStatus(""), 4_000);
-    return () => window.clearTimeout(timeout);
-  }, [drawStatus]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "d") {
-        event.preventDefault();
-        setDrawOpen((open) => !open);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   const handleContinueFromSelection = useCallback((selection: string, messageId: string) => {
     setComposerQuotes((prev) =>
@@ -6197,42 +5719,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [askAgain]
   );
 
-  const drawingPad = drawOpen && (
-    <DrawingPadPanel
-      state={currentDrawSheet}
-      onStateChange={(next) =>
-        setDrawSheets((prev) => ({ ...prev, [teachingPracticeSessionKey]: next }))
-      }
-      reference={currentDrawReference}
-      onClose={() => setDrawOpen(false)}
-      className={
-        isEmptyChat
-          ? "relative mb-4"
-          : "absolute bottom-28 left-1/2 z-[60] w-[min(46rem,calc(100%-2rem))] -translate-x-1/2"
-      }
-    />
-  );
   const composerNotices = (
     <>
-      {!drawOpen && isDrawingPending(currentDrawSheet) && (
-        <button
-          type="button"
-          data-testid="drawing-unsent"
-          onClick={() => setDrawOpen(true)}
-          className="fixed bottom-28 right-6 z-[59] rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm cursor-pointer"
-        >
-          Draw (unsent)
-        </button>
-      )}
-      {drawStatus && (
-        <div
-          role="status"
-          data-testid="drawing-status"
-          className="absolute bottom-24 left-1/2 z-[61] -translate-x-1/2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)] shadow-sm"
-        >
-          {drawStatus}
-        </div>
-      )}
       {notesStatus && (
         <div
           role="status"
@@ -6297,57 +5785,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   }
                 : null
             }
-            debugSession={
-              latestDebugMsg?.debug?.challenge
-                ? {
-                    challenge: latestDebugMsg.debug.challenge,
-                    grade: latestDebugMsg.debug.lastGrade ?? null,
-                    onSubmit: handleSubmitDebugPatch,
-                    onReveal: handleRevealDebugFix,
-                    onGraded: handleDebugGraded,
-                  }
-                : null
-            }
-            sqlSession={
-              latestSqlMsg?.sql?.challenge
-                ? {
-                    challenge: latestSqlMsg.sql.challenge,
-                    grade: latestSqlMsg.sql.lastGrade ?? null,
-                    onSubmit: handleSubmitSqlQuery,
-                    onReveal: handleRevealSqlQuery,
-                    onGraded: handleSqlGraded,
-                    isCodeMaximized,
-                    onToggleCodeMaximized: () => setIsCodeMaximized((prev) => !prev),
-                    onOpenSidebar: !isSidebarOpen ? () => setIsSidebarOpen(true) : undefined,
-                    problemPct: codingLayoutPrefs.problemPct,
-                    onProblemSplitterPointerDown: (event) =>
-                      startCodingSplitterDrag("problem", event),
-                    onProblemSplitterKeyDown: (event) => {
-                      if (event.key === "ArrowLeft") {
-                        event.preventDefault();
-                        updateCodingLayout({
-                          problemPct: clampNumeric(
-                            codingLayoutPrefs.problemPct - 2,
-                            20,
-                            55,
-                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
-                          ),
-                        });
-                      } else if (event.key === "ArrowRight") {
-                        event.preventDefault();
-                        updateCodingLayout({
-                          problemPct: clampNumeric(
-                            codingLayoutPrefs.problemPct + 2,
-                            20,
-                            55,
-                            DEFAULT_CODING_WORKSPACE_LAYOUT.problemPct
-                          ),
-                        });
-                      }
-                    },
-                  }
-                : null
-            }
             flashcardsSession={
               flashcardDeck?.deck
                 ? {
@@ -6370,15 +5807,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   }
                 : null
             }
-            drawSession={{
-              state: currentDrawSheet,
-              onStateChange: (next) =>
-                setDrawSheets((prev) => ({
-                  ...prev,
-                  [teachingPracticeSessionKey]: next,
-                })),
-              reference: currentDrawReference,
-            }}
             onAskAboutHighlight={(highlightText) => {
               void handleSendMessage(
                 `Explain this passage from the document:\n\n> ${highlightText}`,
@@ -6498,7 +5926,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onRenameConversation={handleRenameConversation}
           onArchiveConversation={handleArchiveConversation}
           onExportConversation={(id, format) => void handleExportConversation(id, format)}
-          onOpenScheduledTasks={handleOpenScheduledTasks}
           onOpenQuickSwitcher={() => setIsQuickSwitcherOpen(true)}
           workspaceSessions={workspaceSessions}
           workspaceApprovals={workspaceApprovals}
@@ -6540,7 +5967,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         customizeInitialCategory={customizeInitialCategory}
         projectsNavKey={projectsNavKey}
         benchmarksNavKey={benchmarksNavKey}
-        isScheduledTasksOpen={isScheduledTasksInternalOpen}
         conversations={conversationsWithRunStatus}
         onSelectView={handleSelectView}
         onRestoreConversation={handleRestoreConversation}
@@ -6556,11 +5982,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           setComposerDraftNonce((n) => n + 1);
           handleSelectView("chat");
         }}
-        onCloseScheduledTasks={() => setIsScheduledTasksInternalOpen(false)}
         onOpenProviders={handleOpenProvidersTab}
         onOpenSkills={handleOpenSkillsTab}
         onOpenProjects={() => handleSelectView("projects")}
-        onOpenPlugins={() => handleSelectView("plugins")}
+        onOpenPlugins={handleOpenConnectorsTab}
         onOpenConnectors={handleOpenConnectorsTab}
         onOpenBenchmarks={() => handleSelectView("benchmarks")}
         onOpenArtifacts={() => handleSelectView("artifacts")}
@@ -7117,22 +6542,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     </div>
                   </>
                 )}
-                {isEmptyChat && seasonal.inSeason && (
-                  <button
-                    type="button"
-                    onClick={() => seasonal.setEnabled(!seasonal.enabled)}
-                    title={seasonal.enabled ? "Turn off snow" : "Turn on snow"}
-                    aria-label="Snow effect"
-                    aria-pressed={seasonal.enabled}
-                    data-testid="seasonal-snow-toggle"
-                    className="inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 bg-transparent p-0 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
-                  >
-                    <Snowflake
-                      size={15}
-                      className={seasonal.enabled ? "opacity-100" : "opacity-50"}
-                    />
-                  </button>
-                )}
                 {/* Temporary Chat Toggle Button */}
                 {isEmptyChat && (
                   <button
@@ -7201,14 +6610,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
           {isEmptyChat ? (
             <div className="chat-empty-main relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[var(--surface-base)] select-none animate-in fade-in duration-200">
-              {seasonal.enabled && (
-                <React.Suspense fallback={null}>
-                  <LazySnowCanvas />
-                </React.Suspense>
-              )}
               <div className="relative z-10 flex w-full max-w-[72.5rem] min-w-0 -translate-y-10 flex-col items-center px-2 sm:px-6">
                 {/* Hero Heading */}
-                {drawingPad ? null : isTemporaryChat ? (
+                {isTemporaryChat ? (
                   <div className="mb-6 text-center animate-landing-hero">
                     <div className="w-12 h-12 rounded-full bg-[var(--surface-inset)] text-[var(--text-weak)] flex items-center justify-center mx-auto mb-4 shadow-xs">
                       <GhostIcon size={22} className="text-[var(--text-weak)]" />
@@ -7239,42 +6643,34 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   </div>
                 ) : (
                   <div className="mb-5 text-center animate-landing-hero">
-                    <SeasonalGreeting enabled={seasonal.enabled} displayName={user?.displayName}>
-                      <h1
-                        aria-label="SARA"
-                        className="m-0 flex w-full justify-center leading-none"
-                        data-testid="chat-home-wordmark"
-                      >
-                        <span className="relative block w-[clamp(16rem,30vw,23rem)]">
-                          <svg
-                            viewBox="0 0 1083 288"
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 h-full w-full"
-                          >
-                            <path
-                              className="sara-home-wordmark-backing"
-                              d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
-                            />
-                          </svg>
-                          <img
-                            src="/logos/sara-wordmark.svg"
-                            alt=""
-                            className="sara-home-wordmark-img relative z-10 block h-auto w-full"
+                    <h1
+                      aria-label="SARA"
+                      className="m-0 flex w-full justify-center leading-none"
+                      data-testid="chat-home-wordmark"
+                    >
+                      <span className="relative block w-[clamp(16rem,30vw,23rem)]">
+                        <svg
+                          viewBox="0 0 1083 288"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 h-full w-full"
+                        >
+                          <path
+                            className="sara-home-wordmark-backing"
+                            d="M 62 179 L 190 179 L 186 206 L 62 206 Z M 340 114 L 427 114 L 483 219 L 285 219 Z M 582 114 L 685 114 L 722 219 L 582 219 Z M 870 114 L 957 114 L 1012 219 L 814 219 Z"
                           />
-                        </span>
-                      </h1>
-                    </SeasonalGreeting>
+                        </svg>
+                        <img
+                          src="/logos/sara-wordmark.svg"
+                          alt=""
+                          className="sara-home-wordmark-img relative z-10 block h-auto w-full"
+                        />
+                      </span>
+                    </h1>
                   </div>
                 )}
 
                 {/* Centered Input Box */}
                 <div className="relative w-full animate-landing-composer">
-                  {drawingPad && <div className="chat-composer-column">{drawingPad}</div>}
-                  {seasonal.enabled && (
-                    <React.Suspense fallback={null}>
-                      <LazySnowDrift />
-                    </React.Suspense>
-                  )}
                   {activeConversationId && (
                     <ContextCompactionControls
                       temporary={isTemporaryChat}
@@ -7320,8 +6716,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       )}
                       <ChatInput
                         landingMode
-                        localModelConfig={localModelConfig}
-                        onChangeLocalModelConfig={handleChangeLocalModelConfig}
                         draftScopeId={composerDraftScopeId}
                         initialText={composerDraftPrompt}
                         initialTextNonce={composerDraftNonce}
@@ -7373,7 +6767,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         swarmMode={swarmMode}
                         onChangeSwarmMode={handleChangeSwarmMode}
                         onOpenProjects={() => handleSelectView("projects")}
-                        onOpenPlugins={() => handleSelectView("plugins")}
                         onOpenSkills={handleOpenSkillsTab}
                         onOpenBenchmarks={() => handleSelectView("benchmarks")}
                         onOpenProviders={handleOpenProvidersTab}
@@ -7396,7 +6789,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         promptGeniePrefs={promptGeniePrefs}
                         onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                         onComparePromptOutputs={handleComparePromptOutputs}
-                        onOpenSchedulePrompt={handleOpenSchedulePrompt}
                         onOpenBtwSideQuestion={handleOpenBtwSideQuestion}
                         onNewChat={handleNewChat}
                         onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -7419,11 +6811,9 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         projects={mentionProjects}
                         artifacts={mentionArtifacts}
                       />
-                      {!localModelConfig.enabled && (
-                        <div className="chat-composer-column mt-4 empty:hidden">
-                          <ConnectFirstModel onOpenProviders={handleOpenProvidersTab} />
-                        </div>
-                      )}
+                      <div className="chat-composer-column mt-4 empty:hidden">
+                        <ConnectFirstModel onOpenProviders={handleOpenProvidersTab} />
+                      </div>
                     </>
                   )}
                 </div>
@@ -7529,7 +6919,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onClose={() => setNotesOpen(false)}
                     />
                   )}
-                  {drawingPad}
                   {composerNotices}
                   <DiagramPreviewContext.Provider value={diagramPreviewController}>
                     <ChatMessages
@@ -7718,12 +7107,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       }
                       codingChallengeConversationKey={codingDraftConversationId}
                       codingChallengeDraftOwner={codingChallengeDraftOwner}
-                      onSubmitDebugPatch={handleSubmitDebugPatch}
-                      onRevealDebugFix={handleRevealDebugFix}
-                      onDebugGraded={handleDebugGraded}
-                      onSubmitSqlQuery={handleSubmitSqlQuery}
-                      onRevealSqlQuery={handleRevealSqlQuery}
-                      onSqlGraded={handleSqlGraded}
                       onOpenWorkspacePanel={handleOpenWorkspacePanel}
                       taskPlanPresentation={effectiveTaskPresentation}
                       isTaskPanelOpen={Boolean(sidePanelTasks && !sidePanelTasks.isArchived)}
@@ -8026,8 +7409,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           />
                         )}
                         <ChatInput
-                          localModelConfig={localModelConfig}
-                          onChangeLocalModelConfig={handleChangeLocalModelConfig}
                           draftScopeId={composerDraftScopeId}
                           initialText={composerDraftPrompt}
                           initialTextNonce={composerDraftNonce}
@@ -8151,7 +7532,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           swarmMode={swarmMode}
                           onChangeSwarmMode={handleChangeSwarmMode}
                           onOpenProjects={() => handleSelectView("projects")}
-                          onOpenPlugins={() => handleSelectView("plugins")}
                           onOpenSkills={handleOpenSkillsTab}
                           onOpenBenchmarks={() => handleSelectView("benchmarks")}
                           onOpenProviders={handleOpenProvidersTab}
@@ -8161,7 +7541,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
                           onComparePromptOutputs={handleComparePromptOutputs}
                           pendingMissRefineRequest={pendingMissRefineRequest}
-                          onOpenSchedulePrompt={handleOpenSchedulePrompt}
                           onOpenBtwSideQuestion={handleOpenBtwSideQuestion}
                           onNewChat={handleNewChat}
                           onToggleTemporaryChat={() => setIsTemporaryChat((prev) => !prev)}
@@ -8661,7 +8040,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       swarmMode={swarmMode}
                       onChangeSwarmMode={handleChangeSwarmMode}
                       onOpenProjects={() => handleSelectView("projects")}
-                      onOpenPlugins={() => handleSelectView("plugins")}
                       onOpenSkills={handleOpenSkillsTab}
                       onOpenBenchmarks={() => handleSelectView("benchmarks")}
                       onOpenProviders={handleOpenProvidersTab}
@@ -8669,7 +8047,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
                       promptGeniePrefs={promptGeniePrefs}
                       onOpenPromptGenieSettings={() => setIsPromptGenieSettingsOpen(true)}
-                      onOpenSchedulePrompt={handleOpenSchedulePrompt}
                       onNewChat={handleNewChat}
                       sandboxPolicy={sandboxPolicy}
                       onChangeSandboxPolicy={handleChangeSandboxPolicy}
@@ -8885,11 +8262,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onClosePromptGenieSettings={() => setIsPromptGenieSettingsOpen(false)}
         promptGeniePrefs={promptGeniePrefs}
         onSavePromptGeniePrefs={handleSavePromptGeniePrefs}
-        scheduleModalOpen={scheduleModalOpen}
-        onCloseScheduleModal={() => setScheduleModalOpen(false)}
-        scheduleInitialPrompt={scheduleInitialPrompt}
-        selectedModel={selectedModel}
-        onOpenScheduledTab={() => handleSelectView("scheduled")}
         isWelcomeIntroOpen={isWelcomeIntroOpen && activeView === "chat"}
         onCloseWelcomeIntro={handleCloseWelcomeIntro}
         isQuickSwitcherOpen={isQuickSwitcherOpen}

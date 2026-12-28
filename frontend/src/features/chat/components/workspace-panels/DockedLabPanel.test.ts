@@ -8,7 +8,6 @@ import type {
   SanitizedDebugLabChallenge,
   SanitizedSqlChallenge,
 } from "@charan-interiors/contracts";
-import { createDrawingState } from "../drawing-pad/drawingState.ts";
 import { DockedLabPanel } from "./DockedLabPanel.tsx";
 
 const noopAsync = async () => {
@@ -99,45 +98,27 @@ describe("DockedLabPanel", () => {
       React.createElement(DockedLabPanel, {
         payload: { kind: "lab_dock", mode: "debug", targetId: "dbg-1" },
         isDocked: false,
-        debug: {
-          challenge: sampleDebugChallenge,
-          onSubmit: noopAsync,
-          onReveal: noopAsync,
-          onGraded: () => undefined,
-        },
         onToggleDock: () => undefined,
       })
     );
     assert.match(debugHtml, /Debug Lab/);
-    assert.match(debugHtml, /Fix Off-By-One Pagination/);
-    assert.match(debugHtml, /Dock right/);
+    assert.match(debugHtml, /has been retired/);
 
     const sqlHtml = renderToStaticMarkup(
       React.createElement(DockedLabPanel, {
         payload: { kind: "lab_dock", mode: "sql", targetId: "sql-1" },
-        sql: {
-          challenge: sampleSqlChallenge,
-          onSubmit: noopAsync,
-          onReveal: noopAsync,
-          onGraded: () => undefined,
-        },
       })
     );
     assert.match(sqlHtml, /SQL Lab/);
-    assert.match(sqlHtml, /Top 3 Customers by Spend/);
+    assert.match(sqlHtml, /has been retired/);
 
     const drawHtml = renderToStaticMarkup(
       React.createElement(DockedLabPanel, {
         payload: { kind: "lab_dock", mode: "draw", targetId: "draw-1", title: "System Sketch" },
-        draw: {
-          state: createDrawingState(),
-          onStateChange: () => undefined,
-          reference: null,
-        },
       })
     );
     assert.match(drawHtml, /Drawing Pad/);
-    assert.match(drawHtml, /System Sketch/);
+    assert.match(drawHtml, /has been retired/);
   });
 
   it("renders a graceful empty state when the target lab session is unavailable", () => {

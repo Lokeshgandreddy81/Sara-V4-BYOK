@@ -81,9 +81,6 @@ const LazyChatWindow = lazy(() =>
 const LazyBenchmarksView = lazy(() =>
   import("../../benchmarks").then((feature) => ({ default: feature.BenchmarksView }))
 );
-const LazyScheduledTasksView = lazy(() =>
-  import("../../scheduled").then((feature) => ({ default: feature.ScheduledTasksView }))
-);
 
 interface ResultsViewProps {
   photos: UploadedPhoto[];
@@ -303,7 +300,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     | "chapters"
     | "roadmaps"
     | "teams"
-    | "scheduled"
     | "archived"
     | "feedback"
   >(() => {
@@ -324,7 +320,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     return "chat";
   });
   const [isBenchmarksOpen, setIsBenchmarksOpen] = useState<boolean>(false);
-  const [isScheduledTasksOpen, setIsScheduledTasksOpen] = useState<boolean>(false);
   const [sidebarAnimPhase, setSidebarAnimPhase] = useState<
     "open" | "closing" | "closed" | "opening"
   >("open");
@@ -2814,7 +2809,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             }}
             chapters={computedRows}
             docTitle={sidebarTitle}
-            onOpenScheduledTasks={() => setIsScheduledTasksOpen(true)}
           />
         </Suspense>
       )}
@@ -2827,29 +2821,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             onClose={() => {
               setIsBenchmarksOpen(false);
               setActiveNavTab("chapters");
-            }}
-          />
-        </Suspense>
-      )}
-
-      {/* Scheduled Tasks Screen (ChatGPT Scheduled Tasks Design) */}
-      {isScheduledTasksOpen && (
-        <Suspense fallback={null}>
-          <LazyScheduledTasksView
-            isOpen={isScheduledTasksOpen}
-            onNavigateToProviders={() => {
-              setIsScheduledTasksOpen(false);
-              setChatInitialView("customize");
-              setIsChatOpen(true);
-            }}
-            onClose={() => {
-              setIsScheduledTasksOpen(false);
-              setActiveNavTab("chapters");
-            }}
-            openedFromChat={isChatOpen}
-            onNavigateToChat={() => {
-              setIsScheduledTasksOpen(false);
-              setIsChatOpen(true);
             }}
           />
         </Suspense>

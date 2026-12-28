@@ -1,19 +1,13 @@
 import React from "react";
 import type { PromptGeniePreferences } from "@charan-interiors/contracts";
 import { SkillsMenuModal, type SkillItem } from "../../skills";
-import type { AiModelId, ChatConversation } from "./chatTypes";
+import type { ChatConversation } from "./chatTypes";
 
 const LazyCustomInstructionsModal = React.lazy(() =>
   import("./CustomInstructionsModal").then((m) => ({ default: m.CustomInstructionsModal }))
 );
 const LazyPromptGenieSettingsModal = React.lazy(() =>
   import("./PromptGenieSettingsModal").then((m) => ({ default: m.PromptGenieSettingsModal }))
-);
-const LazyQuickScheduleModal = React.lazy(() =>
-  import("./QuickScheduleModal").then((m) => ({ default: m.QuickScheduleModal }))
-);
-const LazyWelcomeCinematicModal = React.lazy(() =>
-  import("./WelcomeCinematicModal").then((m) => ({ default: m.WelcomeCinematicModal }))
 );
 const LazySessionQuickSwitcherModal = React.lazy(() =>
   import("./SessionQuickSwitcherModal").then((m) => ({
@@ -34,12 +28,6 @@ interface ChatWindowModalsProps {
 
   isCustomInstructionsOpen: boolean;
   onCloseCustomInstructions: () => void;
-
-  scheduleModalOpen: boolean;
-  onCloseScheduleModal: () => void;
-  scheduleInitialPrompt: string;
-  selectedModel: AiModelId;
-  onOpenScheduledTab: () => void;
 
   isWelcomeIntroOpen: boolean;
   onCloseWelcomeIntro: () => void;
@@ -71,13 +59,6 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
     onSkillsChange,
     isCustomInstructionsOpen,
     onCloseCustomInstructions,
-    scheduleModalOpen,
-    onCloseScheduleModal,
-    scheduleInitialPrompt,
-    selectedModel,
-    onOpenScheduledTab,
-    isWelcomeIntroOpen,
-    onCloseWelcomeIntro,
     isQuickSwitcherOpen,
     onCloseQuickSwitcher,
     conversations,
@@ -109,26 +90,6 @@ export const ChatWindowModals: React.FC<ChatWindowModalsProps> = React.memo(
             onClose={onCloseCustomInstructions}
             userId={userId}
           />
-        )}
-        {scheduleModalOpen && (
-          <LazyQuickScheduleModal
-            isOpen={scheduleModalOpen}
-            onClose={onCloseScheduleModal}
-            userId={userId}
-            conversationId={
-              activeConversationId &&
-              !activeConversationId.startsWith("draft:") &&
-              !activeConversationId.startsWith("temp:")
-                ? activeConversationId
-                : null
-            }
-            initialPrompt={scheduleInitialPrompt}
-            selectedModel={selectedModel}
-            onOpenScheduledTab={onOpenScheduledTab}
-          />
-        )}
-        {isWelcomeIntroOpen && (
-          <LazyWelcomeCinematicModal isOpen={isWelcomeIntroOpen} onClose={onCloseWelcomeIntro} />
         )}
         {isQuickSwitcherOpen && (
           <LazySessionQuickSwitcherModal

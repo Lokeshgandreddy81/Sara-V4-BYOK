@@ -162,13 +162,6 @@ import {
   createSwarmBoardManager,
   type SwarmWorkerRecord,
 } from "./subagentSwarmTool.js";
-import {
-  RUN_WORKFLOW_TOOL_DEFINITION,
-  createWorkflowToolExecutor,
-  isLocalWorkflowEnabled,
-  type CreateWorkflowToolExecutorParams,
-  type WorkflowRunRecord,
-} from "./subagentWorkflowTool.js";
 import { isContextOverflowError, runTurnWithResilience } from "./agentLoopResilience.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import { answerReserveMs, isDeepEffort } from "./swarmBudgetClock.js";
@@ -211,7 +204,6 @@ export {
   BOARD_POST_TOOL_DEFINITION,
   BOARD_READ_TOOL_DEFINITION,
 } from "./subagentSwarmTool.js";
-export { RUN_WORKFLOW_TOOL_DEFINITION } from "./subagentWorkflowTool.js";
 export {
   SCHEDULE_TOOL_DEFINITION,
   MANAGE_SCHEDULES_TOOL_DEFINITION,
@@ -258,7 +250,6 @@ export const ORCHESTRATION_SUBAGENT_TOOLS = [
   SWARM_TOOL_DEFINITION,
   BOARD_POST_TOOL_DEFINITION,
   BOARD_READ_TOOL_DEFINITION,
-  RUN_WORKFLOW_TOOL_DEFINITION,
   SCHEDULE_TOOL_DEFINITION,
   MANAGE_SCHEDULES_TOOL_DEFINITION,
   ASK_QUESTION_TOOL_DEFINITION,
@@ -480,7 +471,6 @@ export interface CreateAnthropicCustomToolExecutorParams {
   stallThresholdMs?: number | undefined;
   persistDaemonCron?: DaemonSchedulePersister | undefined;
   daemonScheduleDirectory?: DaemonScheduleDirectory | undefined;
-  runWorkflowLlm?: CreateWorkflowToolExecutorParams["runLlmTask"] | undefined;
   runToolLoop: (params: AnthropicSubagentLoopParams) => Promise<{
     finalText: string;
     usage?:
@@ -656,7 +646,6 @@ export interface SubagentToolCoordinator {
   listDirectRecords: () => SubagentRecord[];
   getSwarmTitle: () => string;
   getSwarmMember: (name: string) => SwarmWorkerRecord | undefined;
-  getWorkflowRecord: (workflowId: string) => WorkflowRunRecord | undefined;
   listSchedules: () => ScheduleRecord[];
   getBudgetSnapshot: () => SubagentRunBudgetSnapshot;
   /** Everything the agents used so far, finished or not. The lead's own calls are not in it. */
@@ -1094,7 +1083,6 @@ export function createSubagentToolCoordinator(
 
   const activeStateChecks = {
     hasSwarmWork: () => false,
-    hasWorkflowWork: () => false,
     hasScheduleWork: () => false,
   };
 
@@ -1125,7 +1113,6 @@ export function createSubagentToolCoordinator(
               hasActiveDescendant(inst.record.conversationId))
         ) ||
         activeStateChecks.hasSwarmWork() ||
-        activeStateChecks.hasWorkflowWork() ||
         activeStateChecks.hasScheduleWork()
       );
     }
@@ -1294,9 +1281,7 @@ export function createSubagentToolCoordinator(
 
   const getToolDefinitions = () => [
     ...ORCHESTRATION_SUBAGENT_TOOLS.filter(
-      (tool) =>
-        (tool.name !== "run_workflow" || isLocalWorkflowEnabled()) &&
-        !(params.delegationDisabled && DELEGATION_TOOL_NAMES.has(tool.name))
+      (tool) => !(params.delegationDisabled && DELEGATION_TOOL_NAMES.has(tool.name))
     ).map((tool) => (tool.name === "invoke_subagent" ? buildDynamicInvokeDefinition() : tool)),
     ...coordinatorArtifactToolDefs,
   ];
@@ -4396,19 +4381,6 @@ export function createSubagentToolCoordinator(
       return { content: JSON.stringify({ messages: swarmManager.readMessages(limit) }) };
     }
 
-    if (name === "run_workflow") {
-      if (callerParentAgentId !== null) {
-        return {
-          content: "Error: Nested subagents cannot launch run_workflow.",
-          isError: true,
-        };
-      }
-      uiProjector.setGoal(
-        typeof input["Description"] === "string" ? input["Description"] : "Running Python workflow"
-      );
-      return workflowExecutor.executeRunWorkflow(input);
-    }
-
     if (name === "schedule") {
       if (callerParentAgentId !== null) {
         return {
@@ -4741,109 +4713,6 @@ export function createSubagentToolCoordinator(
     },
   });
 
-  const workflowToolDoomLoopGuard = createDoomLoopGuard();
-
-  const workflowReadToolkit = createBuiltinSubagentToolkit({
-    authorizedToolNames: ["list_files", "read_file", "search_files", "web_search"],
-    conversationId: params.conversationId,
-    workspaceDir: parentWorkspaceDir,
-    webSearchFn: params.webSearchFn,
-  });
-
-  const workflowExecutor = createWorkflowToolExecutor({
-    workspaceDir: parentWorkspaceDir,
-    pythonBinary: params.pythonBinary,
-    signal: params.signal,
-    onProgress: params.onProgress,
-    onWakeupNotification: (notification) => notifyParent(null, notification, "workflow"),
-    runLlmTask: params.runWorkflowLlm
-      ? async (options) => {
-          const model = options.model?.trim() || params.upstreamModelId;
-          const workflowTarget = {
-            modelId: model,
-            ...(model === params.upstreamModelId && parentCatalogModelId
-              ? { catalogModelId: parentCatalogModelId }
-              : {}),
-            providerId: parentProviderId,
-          };
-          return runBudgeted(
-            workflowTarget,
-            4096,
-            (usage, resolvedBound) => recordTurnUsage(workflowTarget, usage, resolvedBound),
-            (maxOutputTokens) => params.runWorkflowLlm!({ ...options, maxOutputTokens })
-          );
-        }
-      : undefined,
-    runAgentTask: async ({ prompt, role, typeName, model, workspace, signal }) => {
-      const invokeResult = await executeScopedTool(
-        "invoke_subagent",
-        {
-          TypeName: typeName,
-          Role: role,
-          Prompt: prompt,
-          Model: model,
-          Workspace: workspace,
-          _suppressParentWakeup: true,
-        },
-        null
-      );
-      if (invokeResult.isError) {
-        return { ok: false, text: "", error: invokeResult.content };
-      }
-      const parsed = JSON.parse(invokeResult.content) as { conversationId: string };
-      const inst = instances.get(parsed.conversationId);
-      if (!inst) {
-        return { ok: false, text: "", error: "Workflow subagent instance disappeared." };
-      }
-      const settledRecord = await new Promise<SubagentRecord>((resolve) => {
-        if (inst.record.status !== "running" && inst.record.status !== "queued") {
-          resolve(inst.record);
-          return;
-        }
-        const onAbort = () => resolve(inst.record);
-        const listener = (rec: SubagentRecord) => {
-          signal.removeEventListener("abort", onAbort);
-          resolve(rec);
-        };
-        signal.addEventListener("abort", onAbort, { once: true });
-        inst.completionWaiters.add(listener);
-      });
-      if (settledRecord.status === "completed") {
-        return {
-          ok: true,
-          conversationId: settledRecord.conversationId,
-          text: inst.report ?? "",
-        };
-      }
-      return {
-        ok: false,
-        conversationId: settledRecord.conversationId,
-        text: settledRecord.summary ?? "",
-        error: settledRecord.error || `Subagent ended with status=${settledRecord.status}`,
-      };
-    },
-    callWorkflowTool: async (toolName, toolInput, signal) => {
-      const builtinRes = await workflowReadToolkit.execute(toolName, toolInput, signal);
-      if (builtinRes !== null) return builtinRes;
-      if (WRITE_TOOL_NAMES.has(toolName)) {
-        return {
-          content: `Error: Mutating tool '${toolName}' is not permitted from workflow call_tool().`,
-          isError: true,
-        };
-      }
-      // Route workflow-invoked tools through the shared doom-loop + permission
-      // guard so `call_tool` is subject to the same authorization as tools invoked
-      // through the normal tool loop.
-      return executeGuardedChildTool(workflowToolDoomLoopGuard, toolName, toolInput, signal, () =>
-        params.executeSandboxTool(toolName, toolInput, {
-          workspaceDir: parentWorkspaceDir,
-          conversationId: params.conversationId,
-          signal,
-        })
-      );
-    },
-  });
-
   const stallMonitor = createSwarmStallMonitor({
     ...(params.stallCheckIntervalMs !== undefined
       ? { checkIntervalMs: params.stallCheckIntervalMs }
@@ -4918,7 +4787,6 @@ export function createSubagentToolCoordinator(
     : undefined;
 
   activeStateChecks.hasSwarmWork = () => swarmManager.hasWorkingMembers();
-  activeStateChecks.hasWorkflowWork = () => workflowExecutor.hasActiveWorkflows();
   activeStateChecks.hasScheduleWork = () => scheduleCoordinator.hasActiveSchedules();
 
   return {
@@ -4932,7 +4800,6 @@ export function createSubagentToolCoordinator(
     listDirectRecords: () => getDirectChildren(null).map((i) => i.record),
     getSwarmTitle: () => swarmManager.getTitle(),
     getSwarmMember: (name) => swarmManager.getMember(name),
-    getWorkflowRecord: (workflowId) => workflowExecutor.getRecord(workflowId),
     listSchedules: () => scheduleCoordinator.listSchedules(),
     getBudgetSnapshot,
     getAgentUsage: agentUsage.list,
@@ -5038,8 +4905,6 @@ export function createSubagentToolCoordinator(
       cutOffOpenAgents();
       uiProjector.finalize("cancelled");
       try {
-        await workflowExecutor.dispose();
-        await workflowReadToolkit.dispose();
         await swarmManager.dispose();
         // Children are inserted after parents. Release nested workspaces first,
         // including descendants of workers that have already settled.

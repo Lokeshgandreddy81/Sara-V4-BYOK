@@ -20,7 +20,6 @@ const ProjectsScreen = lazyWithRetry(() =>
 );
 const ArtifactsScreen = lazyWithRetry(() => import("../../../artifacts"));
 const CustomizeScreen = lazyWithRetry(() => import("../../../customize"));
-const PluginsScreen = lazyWithRetry(() => import("../../../plugins"));
 const BenchmarksScreen = lazyWithRetry(() =>
   import("../../../benchmarks").then((feature) => ({ default: feature.ChatBenchmarksScreen }))
 );
@@ -31,9 +30,6 @@ const ChaptersScreen = lazyWithRetry(() =>
   import("../../../chapters").then((feature) => ({
     default: feature.ChatChaptersScreen,
   }))
-);
-const ScheduledTasksScreen = lazyWithRetry(() =>
-  import("../../../scheduled").then((feature) => ({ default: feature.ChatScheduledTasksScreen }))
 );
 
 export type ChatWorkspaceView =
@@ -46,7 +42,6 @@ export type ChatWorkspaceView =
   | "chapters"
   | "roadmaps"
   | "teams"
-  | "scheduled"
   | "archived"
   | "feedback";
 
@@ -55,14 +50,12 @@ export interface ChatWorkspaceScreensProps {
   customizeInitialCategory: CustomizeCategory;
   projectsNavKey: number;
   benchmarksNavKey: number;
-  isScheduledTasksOpen: boolean;
   conversations: ChatConversation[];
   onSelectView: (view: "chat") => void;
   onRestoreConversation: (id: string) => Promise<boolean>;
   onOpenArchivedConversation: (id: string) => Promise<boolean>;
   onOpenConversation?: (id: string) => void;
   onNavigateToChat: (prompt?: string) => void;
-  onCloseScheduledTasks: () => void;
   onOpenProviders: () => void;
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
@@ -91,14 +84,12 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   customizeInitialCategory,
   projectsNavKey,
   benchmarksNavKey,
-  isScheduledTasksOpen,
   conversations,
   onSelectView,
   onRestoreConversation,
   onOpenArchivedConversation,
   onOpenConversation,
   onNavigateToChat,
-  onCloseScheduledTasks,
   onOpenProviders,
   onOpenSkills,
   onOpenProjects,
@@ -198,10 +189,15 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
       break;
     case "plugins":
       screen = (
-        <PageRoute key={activeView} name="Plugins" fallback={<ChatScreenLoading name="Plugins" />}>
-          <PluginsScreen
-            {...(onOpenConnectors ? { onOpenConnectors } : {})}
-            onUsePrompt={(prompt) => onNavigateToChat(prompt)}
+        <PageRoute
+          key={activeView}
+          name="Connectors"
+          fallback={<ChatScreenLoading name="Connectors" />}
+        >
+          <CustomizeScreen
+            initialCategory="Connectors"
+            onCloseThemes={() => onSelectView("chat")}
+            {...(onOpenConversation ? { onOpenConversation } : {})}
           />
         </PageRoute>
       );
@@ -279,47 +275,11 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
         </PageRoute>
       );
       break;
-    case "scheduled":
-      screen = (
-        <PageRoute
-          key={activeView}
-          name="Scheduled tasks"
-          fallback={<ChatScreenLoading name="Scheduled tasks" />}
-        >
-          <ScheduledTasksScreen
-            onClose={() => onSelectView("chat")}
-            onNavigateToProviders={onOpenProviders}
-            onNavigateToChat={onNavigateToChat}
-            isEmbedded={true}
-          />
-        </PageRoute>
-      );
-      break;
     default:
       break;
   }
 
-  return (
-    <>
-      {screen}
-      {isScheduledTasksOpen && activeView !== "scheduled" && (
-        <PageRoute name="Scheduled tasks" fallback={<ChatScreenLoading name="Scheduled tasks" />}>
-          <ScheduledTasksScreen
-            onClose={onCloseScheduledTasks}
-            onNavigateToProviders={() => {
-              onCloseScheduledTasks();
-              onOpenProviders();
-            }}
-            onNavigateToChat={(prompt) => {
-              onCloseScheduledTasks();
-              onNavigateToChat(prompt);
-            }}
-            isEmbedded={true}
-          />
-        </PageRoute>
-      )}
-    </>
-  );
+  return <>{screen}</>;
 };
 
 export default ChatWorkspaceScreens;

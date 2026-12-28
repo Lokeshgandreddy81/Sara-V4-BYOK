@@ -105,22 +105,7 @@ async function ensureBrowserDecodableBlob(file: File): Promise<Blob> {
   const type = (file.type || "").toLowerCase();
   const ext = file.name.split(".").pop()?.toLowerCase() || "";
   if (type === "image/heic" || type === "image/heif" || ext === "heic" || ext === "heif") {
-    const heicMod = (await import("heic2any")) as unknown as {
-      default?: (opts: { blob: Blob; toType: string; quality: number }) => Promise<Blob | Blob[]>;
-    };
-    const heic2any =
-      heicMod.default ||
-      (heicMod as unknown as (opts: {
-        blob: Blob;
-        toType: string;
-        quality: number;
-      }) => Promise<Blob | Blob[]>);
-    const converted = await heic2any({
-      blob: file,
-      toType: "image/jpeg",
-      quality: JPEG_QUALITY,
-    });
-    return Array.isArray(converted) ? converted[0] : converted;
+    throw new Error("HEIC/HEIF images are not supported. Please convert to JPG, PNG, or WebP.");
   }
   return file;
 }

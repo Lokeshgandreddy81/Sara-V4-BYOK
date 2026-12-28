@@ -315,12 +315,6 @@ test("Direct mode refuses workflow agent() tasks while swarm-capable modes keep 
       assert.deepEqual(refused, { content: DIRECT_MODE_DELEGATION_ERROR, isError: true }, name);
     }
 
-    const workflow = await direct.executeTool("run_workflow", {
-      Description: "Fan out",
-      WaitMsBeforeAsync: 5000,
-      Script: 'result = agent("check module", role="Auditor", type_name="research")\n',
-    });
-    assert.match(workflow.content, /Blocked in Direct mode/);
     assert.equal(delegatedRuns, 0);
   } finally {
     await direct.dispose();

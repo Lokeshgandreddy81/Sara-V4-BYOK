@@ -147,16 +147,6 @@ export const PLUGIN_CATALOG: readonly CatalogPlugin[] = [
     ],
   },
   {
-    id: "design-handoff",
-    name: "Design Handoff",
-    category: "Product",
-    description: "Turn Figma frames into implementation notes and component code.",
-    instructions:
-      "When the user shares a Figma link or asks about a design, read the design context, variables and components from Figma first. Map them to the user's existing components and tokens rather than inventing new ones, and list anything ambiguous for the designer.",
-    connectorIds: ["figma"],
-    starterPrompts: ["Write implementation notes for this Figma frame"],
-  },
-  {
     id: "deep-researcher",
     name: "Deep Researcher",
     category: "Research",
@@ -208,14 +198,13 @@ export const PLUGIN_CATALOG: readonly CatalogPlugin[] = [
     id: "on-call-commander",
     name: "On-call Commander",
     category: "Engineering",
-    description:
-      "Triage a live incident: who is on call, what changed and what the telemetry shows.",
+    description: "Triage a live incident: what changed and what the telemetry shows.",
     instructions:
-      "During an incident, first establish impact, start time and who is on call, then correlate with recent deploys and telemetry. Keep a short timeline with timestamps and sources. Never acknowledge, resolve, escalate or page anyone without the user's explicit confirmation.",
-    connectorIds: ["pagerduty", "rootly", "honeycomb", "axiom"],
+      "During an incident, first establish impact and start time, then correlate with recent deploys and telemetry. Keep a short timeline with timestamps and sources. Never acknowledge, resolve, escalate or page anyone without the user's explicit confirmation.",
+    connectorIds: ["rootly", "honeycomb", "axiom"],
     connectorMode: "any",
     starterPrompts: [
-      "What's on fire right now, and who's on call?",
+      "What's on fire right now?",
       "Build a timeline for the latest incident",
     ],
   },
@@ -225,8 +214,8 @@ export const PLUGIN_CATALOG: readonly CatalogPlugin[] = [
     category: "Business",
     description: "Turn meeting notes into decisions, owners and follow-up drafts.",
     instructions:
-      "Work from the actual meeting notes or transcript and quote it when it matters. Produce decisions, action items with owners and dates, and open questions. Draft follow-up messages (as Gmail drafts when Gmail is connected), but never post to Slack or send anything without the user's explicit confirmation.",
-    connectorIds: ["granola", "fireflies", "slack", "gmail"],
+      "Work from the actual meeting notes or transcript and quote it when it matters. Produce decisions, action items with owners and dates, and open questions. Draft follow-up messages for the user to review and send.",
+    connectorIds: ["granola", "fireflies"],
     connectorMode: "any",
     starterPrompts: [
       "Summarize yesterday's meetings into action items",
@@ -237,10 +226,10 @@ export const PLUGIN_CATALOG: readonly CatalogPlugin[] = [
     id: "sales-assistant",
     name: "Sales Assistant",
     category: "Business",
-    description: "Prep for calls and keep deals current in HubSpot, Attio or Close.",
+    description: "Prep for calls and keep deals current in Attio or Close.",
     instructions:
       "Ground account and deal answers in the user's CRM records and name the records you used. Before a call, summarize the account, open deals, last touchpoints and risks. Never create, update or delete CRM records, or email contacts, without the user's explicit confirmation of the exact change.",
-    connectorIds: ["hubspot", "attio", "close"],
+    connectorIds: ["attio", "close"],
     connectorMode: "any",
     starterPrompts: ["Prep me for my next call", "Which deals have gone quiet for two weeks?"],
   },

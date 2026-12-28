@@ -2,23 +2,19 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import {
   WEB_SEARCH_SERVICES,
-  getCatalogPlugin,
   type UserConnectorStatus,
 } from "@charan-interiors/contracts";
 import { fetchConnectors } from "../../customize/publicApi";
-import { fetchInstalledPlugins } from "../../plugins";
 import {
   formatSkillTitle,
   getSkills,
   needsReview,
-  openSkillReview,
   setConversationSkills,
   type SkillItem,
 } from "../../skills";
 import {
   WEB_SEARCH_OFF_KEY,
   setConnectorDisabledForChat,
-  setPluginDisabledForChat,
   useChatToolSelection,
 } from "../state/chatToolSelection";
 
@@ -175,7 +171,6 @@ export function ComposerToolMenus({
   const selection = useChatToolSelection(conversationId);
 
   const [skills, setSkills] = useState<SkillItem[] | null>(null);
-  const [plugins, setPlugins] = useState<string[] | null>(null);
   const [connectors, setConnectors] = useState<UserConnectorStatus | null>(null);
   const [errors, setErrors] = useState<Partial<Record<ComposerToolCategory, string | null>>>({});
 
@@ -189,7 +184,6 @@ export function ComposerToolMenus({
   // Everything is loaded once the menu is first shown, so the counts are right before a row opens.
   useEffect(() => {
     setSkills(null);
-    setPlugins(null);
     setConnectors(null);
     setErrors({});
     if (!userId) return;
@@ -197,9 +191,6 @@ export function ComposerToolMenus({
     void getSkills({ scope: "user" }, userId)
       .then((list) => !cancelled && setSkills(list))
       .catch((error: unknown) => !cancelled && fail("Skills", error, "Could not load skills."));
-    void fetchInstalledPlugins(userId)
-      .then((ids) => !cancelled && setPlugins(ids))
-      .catch((error: unknown) => !cancelled && fail("Plugins", error, "Could not load plugins."));
     void fetchConnectors(userId)
       .then((status) => !cancelled && setConnectors(status))
       .catch(
@@ -220,19 +211,6 @@ export function ComposerToolMenus({
     on: enabledSkillIds.has(skill.id) && !needsReview(skill),
     needsReview: needsReview(skill),
   }));
-  const pluginItems: ToolItem[] = (plugins ?? []).flatMap((id) => {
-    const plugin = getCatalogPlugin(id);
-    return plugin
-      ? [
-          {
-            id,
-            label: plugin.name,
-            hint: plugin.description,
-            on: !selection.disabledPluginIds.includes(id),
-          },
-        ]
-      : [];
-  });
   const connectorItems: ToolItem[] = [
     ...(connectors?.webSearch
       ? [
@@ -288,17 +266,13 @@ export function ComposerToolMenus({
       loading: skills === null && !errors.Skills,
       emptyText: "No skills yet.",
       onToggleItem: (item) => {
-        if (!item.needsReview) return void toggleSkill(item);
-        onNavigate();
-        openSkillReview(item.id);
+        if (item.needsReview) {
+          onNavigate();
+          onOpenCustomizeTab?.("Skills");
+          return;
+        }
+        void toggleSkill(item);
       },
-    },
-    {
-      category: "Plugins",
-      items: pluginItems,
-      loading: plugins === null && !errors.Plugins,
-      emptyText: "No plugins installed.",
-      onToggleItem: (item) => setPluginDisabledForChat(conversationId, item.id, item.on),
     },
     {
       category: "Connectors",

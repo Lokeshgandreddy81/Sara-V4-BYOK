@@ -22,7 +22,6 @@ import { ResultsPageSkeleton } from "./features/chapters/pages/ResultsPage/loadi
 import { RoadmapPageSkeleton } from "./features/roadmaps/pages/RoadmapPage/loading";
 import { BenchmarksPageSkeleton } from "./features/benchmarks/pages/BenchmarksPage/loading";
 import { ProjectsPageSkeleton } from "./features/projects/pages/ProjectsPage/loading";
-import { ScheduledPageSkeleton } from "./features/scheduled/pages/ScheduledPage/loading";
 import { CodingAgentsPageSkeleton } from "./features/benchmarks/pages/CodingAgentsPage/loading";
 
 const LandingPage = lazyWithRetry(() =>
@@ -82,11 +81,6 @@ if (
 const ProjectsPage = lazyWithRetry(() =>
   import("./features/projects/pages/ProjectsPage").then(({ ProjectsPage }) => ({
     default: ProjectsPage,
-  }))
-);
-const ScheduledPage = lazyWithRetry(() =>
-  import("./features/scheduled/pages/ScheduledPage").then(({ ScheduledPage }) => ({
-    default: ScheduledPage,
   }))
 );
 const CodingAgentsPage = lazyWithRetry(() =>
@@ -303,14 +297,7 @@ export const AppShell: React.FC = () => {
               </PageRoute>
             }
           />
-          <Route
-            path="/scheduled"
-            element={
-              <PageRoute name="Scheduled tasks" fallback={<ScheduledPageSkeleton />}>
-                <ScheduledPage />
-              </PageRoute>
-            }
-          />
+          <Route path="/scheduled" element={<Navigate to="/chat" replace />} />
           <Route path="/image-arena" element={<Navigate to="/benchmarks" replace />} />
           <Route
             path="/coding-agents"

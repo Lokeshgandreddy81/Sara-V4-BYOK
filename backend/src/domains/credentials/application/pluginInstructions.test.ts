@@ -40,10 +40,9 @@ test("alternatives: one connected tool is enough, none connected asks for any on
   assert.doesNotMatch(section(one, "Product Analyst"), /Not connected/);
 });
 
-test("a connector the vendor hasn't approved is never offered, and Sara says why", () => {
-  const text = section(buildPluginInstructions(["design-handoff"], nothing), "Design Handoff");
-  assert.doesNotMatch(text, /Not connected/);
-  assert.match(text, /Figma can't be connected yet: the service hasn't approved Sara/);
+test("blocked connectors are not exposed through active catalog plugins", () => {
+  const text = buildPluginInstructions(["design-handoff"], nothing);
+  assert.equal(text, undefined);
 });
 
 test("a web search workflow says when search isn't set up", () => {

@@ -35,40 +35,12 @@ export function richSourceProblem(language: RenderableRichLanguage, source: stri
   return null;
 }
 
-async function renderSmiles(source: string): Promise<string> {
-  const { default: SmilesDrawer } = await import("smiles-drawer");
-  const molecule = source.trim();
-  return new Promise((resolve, reject) => {
-    SmilesDrawer.parse(
-      molecule,
-      (tree) => {
-        try {
-          const drawer = new SmilesDrawer.SvgDrawer({ scale: 1 });
-          const svg = drawer.draw(tree, null, "light");
-          resolve(new XMLSerializer().serializeToString(svg));
-        } catch (error) {
-          reject(error instanceof Error ? error : new Error("Could not draw this molecule."));
-        }
-      },
-      () => reject(new Error("This is not a valid SMILES molecule."))
-    );
-  });
+async function renderSmiles(_source: string): Promise<string> {
+  throw new Error("SMILES visual rendering has been removed to keep the bundle lean.");
 }
 
-async function renderAbcTune(source: string): Promise<string> {
-  const abcjs = await import("abcjs");
-  const target = document.createElement("div");
-  const tunes = abcjs.renderAbc(target, source, {
-    staffwidth: 700,
-    add_classes: false,
-    selectTypes: false,
-    dragging: false,
-  });
-  const svg = target.querySelector("svg");
-  if (tunes.length !== 1 || !svg || !svg.querySelector("path")) {
-    throw new Error("ABC did not produce a score.");
-  }
-  return new XMLSerializer().serializeToString(svg);
+async function renderAbcTune(_source: string): Promise<string> {
+  throw new Error("ABC notation rendering has been removed to keep the bundle lean.");
 }
 
 const CACHE_LIMIT = 32;

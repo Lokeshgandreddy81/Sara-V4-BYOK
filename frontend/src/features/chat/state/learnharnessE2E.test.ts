@@ -1,21 +1,9 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import React from "react";
+Object.assign(globalThis, { React });
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ChatConversation, ChatMessage } from "../components/chatTypes";
-import {
-  DARK_CANVAS_BACKGROUND,
-  DARK_DRAWING_COLOR_SWATCHES,
-  DrawingPadCard,
-} from "../components/drawing-pad/DrawingPadCard";
-import {
-  addStroke,
-  captureDrawing,
-  createDrawingState,
-  exportToSvg,
-  isDrawingPending,
-  setCanvasSurface,
-} from "../components/drawing-pad/drawingState";
 import { RichCodeBlockCard } from "../components/rich-code-blocks/RichCodeBlockCard";
 import {
   renderableRichLanguage,
@@ -23,7 +11,6 @@ import {
 } from "../components/rich-code-blocks/richRenderers";
 import { sanitizeSvgMarkup } from "../components/rich-code-blocks/svgSanitizer";
 import { PracticeProblemCard } from "../components/teaching-practice/PracticeProblemCard";
-import { afterDrawingSent, isOpenDrawCommand } from "./drawingSubmission";
 import {
   hydrateConversationWithSideLink,
   loadPersistedLearningState,
@@ -119,49 +106,6 @@ describe("LearnHarness frontend E2E wiring", () => {
     );
   });
 
-  it("wires /draw dark-theme canvas, SVG export, reload persistence, and post-send lifecycle", () => {
-    assert.equal(isOpenDrawCommand("/draw"), true);
-
-    let sheet = setCanvasSurface(
-      createDrawingState(),
-      DARK_CANVAS_BACKGROUND,
-      DARK_DRAWING_COLOR_SWATCHES[0]
-    );
-    sheet = addStroke(sheet, {
-      tool: "pen",
-      color: DARK_DRAWING_COLOR_SWATCHES[0],
-      points: [
-        { x: 10, y: 10, pressure: 0.5 },
-        { x: 80, y: 40, pressure: 0.7 },
-      ],
-    });
-
-    const cardHtml = renderToStaticMarkup(React.createElement(DrawingPadCard, { state: sheet }));
-    assert.ok(cardHtml.includes('data-canvas-theme="dark"'));
-
-    const svg = exportToSvg(sheet);
-    assert.ok(svg && svg.includes(`fill="${DARK_CANVAS_BACKGROUND}"`));
-    assert.ok(svg.includes(`stroke="${DARK_DRAWING_COLOR_SWATCHES[0]}"`));
-
-    // Persist unsent sheet across simulated reload
-    savePersistedLearningState("acct-1", {
-      drawSheets: { "lesson-1": sheet },
-      sideLinks: {},
-      deliveredSideMessages: {},
-    });
-    const reloaded = loadPersistedLearningState("acct-1").drawSheets["lesson-1"];
-    assert.ok(reloaded);
-    assert.equal(isDrawingPending(reloaded), true);
-
-    // Practice keeps board without resending; teaching clears sheet
-    const practiceAfter = afterDrawingSent(reloaded, captureDrawing(reloaded), "practice");
-    assert.equal(isDrawingPending(practiceAfter), false);
-    assert.equal(practiceAfter.hasInk, true);
-
-    const teachingAfter = afterDrawingSent(reloaded, captureDrawing(reloaded), "other");
-    assert.equal(teachingAfter.hasInk, false);
-  });
-
   it("wires /side lesson copy, reload-persisted side links, and single-delivery exchange collection", () => {
     assert.deepEqual(parseSideCommand("/side What is a red-black tree?"), {
       question: "What is a red-black tree?",
@@ -185,7 +129,6 @@ describe("LearnHarness frontend E2E wiring", () => {
     assert.equal(copied[1]?.teachingPractice, undefined);
 
     savePersistedLearningState("acct-1", {
-      drawSheets: {},
       sideLinks: { "side-1": { sideParentId: "lesson-1", sideParentMessageCount: 2 } },
       deliveredSideMessages: {},
     });

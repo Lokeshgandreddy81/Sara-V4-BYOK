@@ -24,10 +24,7 @@ import {
   DocumentPreviewPanel,
   RoadmapDiffPanel,
   type DockedCodingSessionBinding,
-  type DockedDebugSessionBinding,
-  type DockedDrawSessionBinding,
   type DockedFlashcardsSessionBinding,
-  type DockedSqlSessionBinding,
 } from "./workspace-panels";
 import { pagePoint, pageSize } from "../../../app/theme/pageZoom";
 import {
@@ -42,14 +39,11 @@ export interface RightWorkspacePanelProps {
   initialWidth?: number | undefined;
   minWidth?: number | undefined;
   maxWidth?: number | undefined;
-  /** Lab dock bindings for coding, debug, sql, and draw modes. */
+  /** Lab dock bindings for coding and flashcards modes. */
   isLabDocked?: boolean | undefined;
   onToggleLabDock?: (() => void) | undefined;
   codingSession?: DockedCodingSessionBinding | null | undefined;
   codingDraftOwner?: CodingChallengeDraftOwner | null | undefined;
-  debugSession?: DockedDebugSessionBinding | null | undefined;
-  sqlSession?: DockedSqlSessionBinding | null | undefined;
-  drawSession?: DockedDrawSessionBinding | null | undefined;
   flashcardsSession?: DockedFlashcardsSessionBinding | null | undefined;
   /** Document preview callbacks. */
   onOpenChapter?: ((chapterId: string) => void) | undefined;
@@ -84,9 +78,6 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
   onToggleLabDock,
   codingSession,
   codingDraftOwner = null,
-  debugSession,
-  sqlSession,
-  drawSession,
   flashcardsSession,
   onOpenChapter,
   onAskAboutHighlight,
@@ -284,9 +275,6 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
             onToggleDock={onToggleLabDock}
             onClose={onClose}
             coding={codingSession}
-            debug={debugSession}
-            sql={sqlSession}
-            draw={drawSession}
             flashcards={flashcardsSession}
           />
         );

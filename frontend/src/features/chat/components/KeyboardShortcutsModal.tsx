@@ -36,19 +36,18 @@ const SLASH_COMMAND_SHORTCUTS: ReadonlyArray<{
   command: string;
   description: string;
 }> = [
-  { command: "/btw", description: "Quick side question" },
-  { command: "/goal", description: "Run until goal finishes" },
-  { command: "/compact", description: "Summarize context" },
-  { command: "/schedule", description: "Recurring or timed prompt" },
-  { command: "/browser", description: "Web & browser tasks" },
   { command: "/plan", description: "Plan before executing" },
   { command: "/grill-me", description: "One-by-one alignment interview" },
-  { command: "/teamwork", description: "Multi-agent swarm" },
   { command: "/learn", description: "Save rule or skill draft" },
-  { command: "/boost", description: "Deep thinking & verify" },
+  { command: "/review", description: "Audit changes and diffs" },
+  { command: "/coding", description: "Coding challenge IDE" },
+  { command: "/flashcards", description: "Spaced-repetition review" },
+  { command: "/notes", description: "Capture session notes" },
+  { command: "/teamwork", description: "Multi-agent swarm" },
+  { command: "/browser", description: "Web & browser tasks" },
   { command: "/model", description: "Switch active model" },
-  { command: "/review", description: "Review recent changes" },
-  { command: "/diff", description: "Inspect file patches" },
+  { command: "/benchmarks", description: "View model benchmarks" },
+  { command: "/compact", description: "Summarize context" },
 ];
 
 export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({

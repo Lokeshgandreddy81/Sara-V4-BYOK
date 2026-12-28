@@ -37,7 +37,6 @@ const ACTIVITY_BY_TOOL: Record<string, string> = {
   swarm: "Coordinating swarm workers",
   swarm_board_post: "Posting to the swarm board",
   swarm_board_read: "Reading the swarm board",
-  run_workflow: "Running a Python workflow",
   schedule: "Scheduling a timer or cron",
   manage_schedules: "Managing active schedules",
 };

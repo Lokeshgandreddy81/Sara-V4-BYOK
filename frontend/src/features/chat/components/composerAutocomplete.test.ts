@@ -123,125 +123,45 @@ test("buildSlashCommands respects capability flags and exposes disabled state on
   assert.equal(compact.disabled, true);
   assert.equal(compact.disabledReason, "Requires at least 10 messages");
 
-  const clear = commands.find((cmd) => cmd.id === "clear");
-  assert.ok(clear);
-  assert.equal(clear.disabled, true);
+  // Removed UI-link filler & duplicate commands stay out of the focused '/' menu.
+  for (const removed of [
+    "side",
+    "auto",
+    "direct",
+    "swarm",
+    "draw",
+    "files",
+    "projects",
+    "skills",
+    "plugins",
+    "providers",
+    "instructions",
+    "find",
+    "export",
+    "new",
+    "temp",
+    "clear",
+    "schedule",
+    "boost",
+    "goal",
+    "btw",
+    "diff",
+    "debug",
+    "sql",
+    "teaching",
+    "diagnose",
+    "practice",
+    "teachback",
+  ]) {
+    assert.equal(
+      commands.some((cmd) => cmd.id === removed),
+      false,
+      `Expected /${removed} to be removed from the focused composer menu`
+    );
+  }
 });
 
-test("buildSlashCommands includes /export only when hasExport is true", () => {
-  const omittedByDefault = buildSlashCommands(makeSlashOptions());
-  assert.equal(
-    omittedByDefault.some((cmd) => cmd.id === "export"),
-    false
-  );
-
-  const omittedExplicitly = buildSlashCommands(makeSlashOptions({ hasExport: false }));
-  assert.equal(
-    omittedExplicitly.some((cmd) => cmd.id === "export"),
-    false
-  );
-
-  const included = buildSlashCommands(makeSlashOptions({ hasExport: true }));
-  const exportCmd = included.find((cmd) => cmd.id === "export");
-  assert.ok(exportCmd);
-  assert.equal(exportCmd.command, "/export");
-  assert.equal(exportCmd.label, "Export chat");
-});
-
-test("buildSlashCommands includes /find only when hasFind is true", () => {
-  const omittedByDefault = buildSlashCommands(makeSlashOptions());
-  assert.equal(
-    omittedByDefault.some((cmd) => cmd.id === "find"),
-    false
-  );
-
-  const omittedExplicitly = buildSlashCommands(makeSlashOptions({ hasFind: false }));
-  assert.equal(
-    omittedExplicitly.some((cmd) => cmd.id === "find"),
-    false
-  );
-
-  const included = buildSlashCommands(makeSlashOptions({ hasFind: true }));
-  const findCmd = included.find((cmd) => cmd.id === "find");
-  assert.ok(findCmd);
-  assert.equal(findCmd.command, "/find");
-  assert.equal(findCmd.label, "Find in chat");
-  assert.equal(findCmd.description, "Search messages in this conversation (⌘F)");
-  assert.deepEqual(findCmd.keywords, ["search", "grep", "ctrl+f", "cmd+f"]);
-});
-
-test("buildSlashCommands includes /instructions only when hasOpenCustomInstructions is true", () => {
-  const omittedByDefault = buildSlashCommands(makeSlashOptions());
-  assert.equal(
-    omittedByDefault.some((cmd) => cmd.id === "instructions"),
-    false
-  );
-
-  const omittedExplicitly = buildSlashCommands(
-    makeSlashOptions({ hasOpenCustomInstructions: false })
-  );
-  assert.equal(
-    omittedExplicitly.some((cmd) => cmd.id === "instructions"),
-    false
-  );
-
-  const included = buildSlashCommands(makeSlashOptions({ hasOpenCustomInstructions: true }));
-  const instructionsCmd = included.find((cmd) => cmd.id === "instructions");
-  assert.ok(instructionsCmd);
-  assert.equal(instructionsCmd.command, "/instructions");
-  assert.equal(instructionsCmd.label, "Custom instructions");
-});
-
-test("buildSlashCommands includes /auto, /swarm, and /direct when hasSwarmMode is true and reflects active swarmMode", () => {
-  const omittedByDefault = buildSlashCommands(makeSlashOptions());
-  assert.equal(
-    omittedByDefault.some((cmd) => cmd.id === "auto" || cmd.id === "swarm" || cmd.id === "direct"),
-    false
-  );
-
-  const omittedExplicitly = buildSlashCommands(makeSlashOptions({ hasSwarmMode: false }));
-  assert.equal(
-    omittedExplicitly.some((cmd) => cmd.id === "auto" || cmd.id === "swarm" || cmd.id === "direct"),
-    false
-  );
-
-  const autoActive = buildSlashCommands(
-    makeSlashOptions({ hasSwarmMode: true, swarmMode: "auto" })
-  );
-  assert.equal(autoActive.find((cmd) => cmd.id === "auto")?.command, "/auto");
-  assert.equal(
-    autoActive.find((cmd) => cmd.id === "auto")?.description,
-    "Active · Sara decides direct vs swarm"
-  );
-  assert.equal(
-    autoActive.find((cmd) => cmd.id === "swarm")?.description,
-    "Decompose with parallel specialists"
-  );
-  assert.equal(
-    autoActive.find((cmd) => cmd.id === "direct")?.description,
-    "Answer directly without spawning a swarm"
-  );
-
-  const swarmActive = buildSlashCommands(
-    makeSlashOptions({ hasSwarmMode: true, swarmMode: "swarm" })
-  );
-  assert.equal(
-    swarmActive.find((cmd) => cmd.id === "auto")?.description,
-    "Let Sara decide direct vs swarm"
-  );
-  assert.equal(
-    swarmActive.find((cmd) => cmd.id === "swarm")?.description,
-    "Active · Parallel specialist agents"
-  );
-
-  const directActive = buildSlashCommands(
-    makeSlashOptions({ hasSwarmMode: true, swarmMode: "off" })
-  );
-  assert.equal(
-    directActive.find((cmd) => cmd.id === "direct")?.description,
-    "Active · Single direct response"
-  );
-
+test("buildSlashCommands reflects active plan mode when hasSwarmMode is true", () => {
   const planActive = buildSlashCommands(
     makeSlashOptions({ hasSwarmMode: true, swarmMode: "plan" })
   );
@@ -253,29 +173,26 @@ test("buildSlashCommands includes /auto, /swarm, and /direct when hasSwarmMode i
 });
 
 test("filterSlashCommands prioritizes command prefix matches and matches keywords", () => {
-  const commands = buildSlashCommands(makeSlashOptions());
+  const commands = buildSlashCommands(makeSlashOptions({ hasPlan: true, hasSchedule: true }));
 
-  // "p" matches /practice, /projects, /plugins by command prefix ahead of description/keyword matches
+  // "p" matches /plan by command prefix ahead of description/keyword matches
   const pMatches = filterSlashCommands(commands, "p");
-  assert.deepEqual(
-    pMatches.slice(0, 3).map((cmd) => cmd.id),
-    ["practice", "projects", "plugins"]
-  );
+  assert.equal(pMatches[0]?.id, "plan");
 
   // Prefix on command beats substring/keyword matches
   const compMatches = filterSlashCommands(commands, "comp");
   assert.equal(compMatches[0]?.id, "compact");
 
   // Keyword match works case-insensitively
-  const mcpMatches = filterSlashCommands(commands, "MCP");
+  const fsrsMatches = filterSlashCommands(commands, "FSRS");
   assert.deepEqual(
-    mcpMatches.map((cmd) => cmd.id),
-    ["plugins"]
+    fsrsMatches.map((cmd) => cmd.id),
+    ["flashcards"]
   );
 
   // Leading slash in query is tolerated
-  const filesMatches = filterSlashCommands(commands, "/fil");
-  assert.equal(filesMatches[0]?.id, "files");
+  const revMatches = filterSlashCommands(commands, "/rev");
+  assert.equal(revMatches[0]?.id, "review");
 });
 
 test("buildMentionItems and filterMentionItems aggregate sources, rank exact/prefix matches, and keep quick actions last", () => {
@@ -492,7 +409,7 @@ test("replaceTriggerToken replaces only the trigger range and returns exact next
   assert.equal(result.nextText.slice(result.nextCursor), " and summarize");
 });
 
-test("buildSlashCommands exposes /plan and /schedule workflow shortcuts when enabled", () => {
+test("buildSlashCommands exposes /plan when enabled and keeps /schedule removed", () => {
   const withoutWorkflows = buildSlashCommands(makeSlashOptions());
   assert.equal(
     withoutWorkflows.some((cmd) => cmd.id === "plan" || cmd.id === "schedule"),
@@ -501,19 +418,16 @@ test("buildSlashCommands exposes /plan and /schedule workflow shortcuts when ena
 
   const withWorkflows = buildSlashCommands(makeSlashOptions({ hasPlan: true, hasSchedule: true }));
   const planCmd = withWorkflows.find((cmd) => cmd.id === "plan");
-  const scheduleCmd = withWorkflows.find((cmd) => cmd.id === "schedule");
   assert.ok(planCmd);
   assert.equal(planCmd.command, "/plan");
   assert.equal(planCmd.label, "Plan");
-  assert.ok(scheduleCmd);
-  assert.equal(scheduleCmd.command, "/schedule");
-  assert.equal(scheduleCmd.label, "Schedule");
-
-  const scheduleMatches = filterSlashCommands(withWorkflows, "sched");
-  assert.equal(scheduleMatches[0]?.id, "schedule");
+  assert.equal(
+    withWorkflows.some((cmd) => cmd.id === "schedule"),
+    false
+  );
 });
 
-test("buildSlashCommands exposes all 10 Antigravity slash commands and filters them cleanly", () => {
+test("buildSlashCommands exposes the focused 12 slash commands and filters them cleanly", () => {
   const commands = buildSlashCommands(
     makeSlashOptions({
       hasSwarmMode: true,
@@ -524,19 +438,18 @@ test("buildSlashCommands exposes all 10 Antigravity slash commands and filters t
   );
 
   const expectedCommands = [
-    "/btw",
-    "/goal",
-    "/compact",
-    "/schedule",
-    "/browser",
     "/plan",
     "/grill-me",
-    "/teamwork",
     "/learn",
-    "/boost",
-    "/model",
     "/review",
-    "/diff",
+    "/coding",
+    "/flashcards",
+    "/notes",
+    "/teamwork",
+    "/browser",
+    "/model",
+    "/benchmarks",
+    "/compact",
   ];
 
   for (const expected of expectedCommands) {

@@ -25,8 +25,6 @@ import {
   type SkillItem,
 } from "../services/skillsApi";
 import { extractPdfText } from "../../artifacts";
-import { SkillDetailModal } from "./SkillDetailModal";
-import { SkillCreatorModal } from "./SkillCreatorModal";
 import {
   formatSkillDescription,
   formatSkillTitle,
@@ -42,8 +40,6 @@ export interface CustomizeSkillsTabProps {
   onResetSearch?: () => void;
   onSkillsCountChange?: (yoursCount: number, discoverCount: number) => void;
   fileInputRef?: React.RefObject<HTMLInputElement | null>;
-  isCreatorOpen?: boolean;
-  setIsCreatorOpen?: (open: boolean) => void;
   selectedCategory?: string;
   onCategoryChange?: (category: string) => void;
   scopeFilter?: string;
@@ -60,8 +56,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
   onResetSearch,
   onSkillsCountChange,
   fileInputRef,
-  isCreatorOpen: controlledIsCreatorOpen,
-  setIsCreatorOpen: controlledSetIsCreatorOpen,
   selectedCategory: controlledSelectedCategory,
   onCategoryChange,
   scopeFilter = "all",
@@ -70,9 +64,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
 }) => {
   const { user } = useChatAuth();
   const userId = user?.uid;
-  const [internalIsCreatorOpen, setInternalIsCreatorOpen] = useState(false);
-  const isCreatorOpen = controlledIsCreatorOpen ?? internalIsCreatorOpen;
-  const setIsCreatorOpen = controlledSetIsCreatorOpen ?? setInternalIsCreatorOpen;
 
   const [skills, setSkills] = useState<SkillItem[]>([]);
   const [directorySkills, setDirectorySkills] = useState<SkillItem[]>([]);
@@ -110,7 +101,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
   const [showReviewQueue, setShowReviewQueue] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [modalSkillId, setModalSkillId] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const visibleError = hasCurrentUserData ? error : null;
@@ -132,7 +122,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
     setUploadError(null);
     setIsUploading(false);
     setShowReviewQueue(false);
-    setModalSkillId(null);
   }, [userId]);
 
   useEffect(() => {
@@ -244,7 +233,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
       created,
       ...prev.filter((s) => s.id !== created.id && s.name !== created.name),
     ]);
-    setModalSkillId(created.id);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -355,7 +343,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
     try {
       await rejectSkill(skillId, reason.trim(), requestUserId);
       if (!isCurrentUser(requestUserId)) return;
-      setModalSkillId(null);
       setReviewQueue((prev) => prev.filter((s) => s.id !== skillId));
       void fetchLibrary();
     } catch (err: unknown) {
@@ -571,13 +558,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 >
                   Reject
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setModalSkillId(item.id)}
-                  className="h-7 px-3.5 rounded-full bg-neutral-700 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0 shadow-none"
-                >
-                  Review
-                </button>
               </div>
             </div>
           ))}
@@ -680,8 +660,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
               return (
                 <section
                   key={skill.id}
-                  onClick={() => setModalSkillId(skill.id)}
-                  className="w-full cursor-pointer rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
+                  className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
                 >
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                     <div className="flex min-w-0 items-center gap-3">
@@ -792,8 +771,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             {filteredLibrary.map((skill) => (
               <section
                 key={skill.id}
-                onClick={() => setModalSkillId(skill.id)}
-                className="w-full cursor-pointer rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
+                className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
               >
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
                   <div className="flex min-w-0 items-center gap-3">
@@ -831,16 +809,9 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
 
                   <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
                     {needsReview(skill) ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setModalSkillId(skill.id);
-                        }}
-                        className="cursor-pointer rounded-full border-0 bg-neutral-700 px-3.5 py-1 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800"
-                      >
-                        Review
-                      </button>
+                      <span className="rounded-full bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-600">
+                        Needs review
+                      </span>
                     ) : skill.scope !== "user" &&
                       (skill.approvalStatus === "draft" || skill.approvalStatus === "rejected") ? (
                       <button
@@ -882,43 +853,6 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
         </>
       )}
 
-      {/* Detail Modal */}
-      {hasCurrentUserData && modalSkillId && (
-        <SkillDetailModal
-          skillId={modalSkillId}
-          onClose={() => setModalSkillId(null)}
-          isAlreadyAdded={libraryNames.has(
-            visibleDirectorySkills.find((s) => s.id === modalSkillId)?.name ||
-              visibleSkills.find((s) => s.id === modalSkillId)?.name ||
-              ""
-          )}
-          onSkillAdded={(copy) => {
-            if (isCurrentUser(userId)) setSkills((prev) => [copy, ...prev]);
-          }}
-          onSkillReviewed={handleReviewed}
-          onReject={
-            visibleReviewQueue.some((s) => s.id === modalSkillId)
-              ? () => void handleReject(modalSkillId)
-              : undefined
-          }
-          onSkillDeleted={(deletedId) => {
-            if (!isCurrentUser(userId)) return;
-            setSkills((prev) => prev.filter((s) => s.id !== deletedId));
-            setDirectorySkills((prev) => prev.filter((s) => s.id !== deletedId));
-          }}
-        />
-      )}
-
-      {/* Creator Modal */}
-      {isCreatorOpen && (
-        <SkillCreatorModal
-          isOpen={isCreatorOpen}
-          onClose={() => setIsCreatorOpen(false)}
-          onSkillCreated={(newSkill) => {
-            if (isCurrentUser(userId)) setSkills((prev) => [newSkill, ...prev]);
-          }}
-        />
-      )}
     </div>
   );
 };

@@ -2483,7 +2483,7 @@ test("tool telemetry is aggregated, privacy-safe, and counts supervision aborts 
   assert.equal(runResult.swarmState.agents[0]?.toolSummary?.calls, 4);
 });
 
-test("resolveAgentSwarmRoute defers explicit todowrite/invoke_subagent/run_workflow prompts in auto mode to unified tools", async () => {
+test("resolveAgentSwarmRoute defers explicit todowrite/invoke_subagent prompts in auto mode to unified tools", async () => {
   let plannerCalls = 0;
   const deps: SwarmLlmDeps = {
     generateChat: async () => {

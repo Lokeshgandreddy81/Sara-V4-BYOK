@@ -34,7 +34,6 @@ test("specialist release policy keeps workforce coordination and excludes genera
     "Write",
     "Bash",
     "mcp_remote_tool",
-    "run_workflow",
   ]) {
     assert.equal(isSpecialistCoordinationTool(name), false, name);
   }

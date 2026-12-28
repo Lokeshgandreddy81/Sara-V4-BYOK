@@ -27,13 +27,9 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
     "@dagrejs/dagre": "^3.1.1",
-    "@json-render/core": "^0.23.2",
-    "@json-render/react": "^0.23.2",
     "@lezer/highlight": "^1.2.5",
     "@supabase/supabase-js": "^2.118.0",
     "@xyflow/react": "^12.12.0",
-    "abcjs": "^6.7.3",
-    "heic2any": "^0.0.4",
     "katex": "^0.18.10",
     "lucide-react": "^0.546.0",
     "mermaid": "^12.3.0",
@@ -44,7 +40,6 @@
     "react-dom": "^19.0.1",
     "react-router-dom": "^7.18.7",
     "simple-icons": "^16.41.0",
-    "smiles-drawer": "^2.4.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

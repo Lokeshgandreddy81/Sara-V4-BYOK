@@ -6,7 +6,7 @@ import { buildSlashCommands, filterSlashCommands } from "./composerAutocomplete"
 import { TeachingPracticeModePill } from "./TeachingPracticeModePill";
 
 describe("TeachingPracticeModePill & slash command autocomplete", () => {
-  it("exposes /teaching, /practice, and /flashcards in buildSlashCommands and filters them accurately", () => {
+  it("exposes /flashcards, /coding, and /notes in buildSlashCommands and keeps retired /teaching and /practice hidden", () => {
     const commands = buildSlashCommands({
       hasNewChat: true,
       hasToggleTemp: true,
@@ -22,13 +22,14 @@ describe("TeachingPracticeModePill & slash command autocomplete", () => {
       hasDraftContent: false,
     });
 
-    const teachingMatches = filterSlashCommands(commands, "teach");
-    assert.equal(teachingMatches[0]?.id, "teaching");
-    assert.equal(teachingMatches[0]?.command, "/teaching");
-
-    const practiceMatches = filterSlashCommands(commands, "pract");
-    assert.equal(practiceMatches[0]?.id, "practice");
-    assert.equal(practiceMatches[0]?.command, "/practice");
+    assert.equal(
+      commands.some((cmd) => cmd.id === "teaching"),
+      false
+    );
+    assert.equal(
+      commands.some((cmd) => cmd.id === "practice"),
+      false
+    );
 
     const flashcardsMatches = filterSlashCommands(commands, "flash");
     assert.equal(flashcardsMatches[0]?.id, "flashcards");

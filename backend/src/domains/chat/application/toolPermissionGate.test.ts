@@ -231,18 +231,6 @@ test("grading asks first where it may start programs on the server", (t) => {
   assert.equal(classifyToolAction("quiz").action, "orchestration_control");
 });
 
-test("classifyToolAction treats run_workflow as code execution (sandbox_exec)", () => {
-  const classified = classifyToolAction("run_workflow", {
-    Description: "Audit the repository",
-    Script: "print('hi')",
-  });
-  assert.equal(classified.action, "sandbox_exec");
-  assert.equal(classified.actionKind, "sandbox_exec");
-  assert.equal(classified.sandboxScope, "workspace");
-  assert.equal(classified.resource, "Audit the repository");
-  assert.match(classified.summary, /Run Python workflow/);
-});
-
 test("classifyToolAction requires user approval for scheduled workflow creation (schedule)", () => {
   const classified = classifyToolAction("schedule", {
     Prompt: "Nightly audit",

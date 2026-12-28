@@ -1,19 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const SLASH_COMMANDS_TO_VERIFY = [
-  "/btw",
-  "/goal",
-  "/compact",
-  "/schedule",
-  "/browser",
   "/plan",
   "/grill-me",
-  "/teamwork",
   "/learn",
-  "/boost",
-  "/model",
   "/review",
-  "/diff",
+  "/coding",
+  "/flashcards",
+  "/notes",
+  "/teamwork",
+  "/browser",
+  "/model",
+  "/benchmarks",
+  "/compact",
 ] as const;
 
 async function seedSignedInSession(page: Page, themeId: "total-default" | "dark-modern") {
@@ -270,36 +269,6 @@ test.describe("Slash Commands Popover & Execution", () => {
     await expect(composer).toHaveValue("verify staging login");
     await browserPrefix.click();
     await expect(browserPrefix).toHaveCount(0);
-
-    // /boost shows an inline prefix and never writes instructions into the draft.
-    const boostPrefix = page.getByTestId("boost-drafting-pill");
-    await composer.fill("/boost");
-    await expect(menu).toBeVisible();
-    await menu.getByRole("option").filter({ hasText: "/boost" }).first().click();
-    await expect(menu).toHaveCount(0);
-    await expect(boostPrefix).toBeVisible();
-    await expect(composer).toHaveValue("");
-    await boostPrefix.click();
-    await expect(boostPrefix).toHaveCount(0);
-
-    // /goal shows an inline prefix and never writes instructions into the draft.
-    const goalPrefix = page.getByTestId("goal-drafting-pill");
-    await composer.fill("ship release /goal");
-    await expect(menu).toBeVisible();
-    await menu.getByRole("option").filter({ hasText: "/goal" }).first().click();
-    await expect(menu).toHaveCount(0);
-    await expect(goalPrefix).toBeVisible();
-    await expect(composer).toHaveValue("ship release");
-    await goalPrefix.click();
-    await expect(goalPrefix).toHaveCount(0);
-
-    await composer.fill("/btw");
-    await expect(menu).toBeVisible();
-    await menu.getByRole("option").filter({ hasText: "/btw" }).first().click();
-    await expect(menu).toHaveCount(0);
-    // The side question brings a composer of its own.
-    await expect(page.getByTestId("branched-chat-side-pane")).toBeVisible();
-    await expect(composer.first()).toHaveValue("");
   });
 
   test("selecting /plan switches to Plan mode, /teamwork switches to Swarm mode, and /clear clears draft", async ({
@@ -329,11 +298,6 @@ test.describe("Slash Commands Popover & Execution", () => {
     await menu.getByRole("option").filter({ hasText: "/teamwork" }).first().click();
     await expect(swarmTrigger).toContainText("Swarm");
     await expect(planPrefix).toHaveCount(0);
-
-    await composer.fill("draft to discard /clear");
-    await expect(menu).toBeVisible();
-    await menu.getByRole("option").filter({ hasText: "/clear" }).first().click();
-    await expect(composer).toHaveValue("");
   });
 
   for (const themeId of ["total-default", "dark-modern"] as const) {

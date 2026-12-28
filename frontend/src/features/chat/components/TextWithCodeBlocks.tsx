@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import React, { Fragment } from "react";
 import { InlineMarkdown } from "./inlineMarkdown";
 
 const CODE_BLOCK = /^```[^\n`]*\n([\s\S]*?)\n?^```[ \t]*$/gm;
