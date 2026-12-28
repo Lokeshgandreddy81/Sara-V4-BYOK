@@ -8,7 +8,8 @@ import type {
   FlashcardDeck,
   FsrsIntervalPreviewMap,
 } from "@charan-interiors/contracts";
-import { FlashcardDeckSummary, FlashcardReviewCard, advanceFlashcardQueue } from "./index";
+import { FlashcardDeckSummary } from "./FlashcardDeckSummary";
+import { FlashcardReviewCard, advanceFlashcardQueue } from "./FlashcardReviewCard";
 
 const now = 1_760_000_000_000;
 
@@ -176,12 +177,13 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
     assert.ok(doneHtml.includes("All due cards reviewed."));
   });
 
-  it("renders FlashcardDeckSummary with state pills, due count, and retention percentage", () => {
+  it("renders the compact deck summary with deck data, all counts, and both actions", () => {
     const deck: FlashcardDeck = {
       id: "deck-1",
       ownerId: "user-1",
       title: "Database Foundations",
       topic: "ACID",
+      description: "Review the core properties of reliable transactions.",
       cardIds: ["card-1", "card-2"],
       createdAt: now,
       updatedAt: now,
@@ -200,13 +202,21 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
       React.createElement(FlashcardDeckSummary, {
         deck,
         stats,
+        onOpenWorkspace: () => {},
       })
     );
     assert.ok(html.includes("Database Foundations"));
+    assert.ok(html.includes("ACID"));
+    assert.ok(html.includes("Review the core properties of reliable transactions."));
     assert.ok(html.includes("90%"));
     assert.match(html, /data-testid="deck-due-now"[^>]*>3</);
+    assert.match(html, /data-testid="deck-retention"[^>]*>90%/);
+    assert.ok(html.includes("8 cards"));
     assert.ok(html.includes("Progress"));
-    assert.ok(html.includes("New: 2"));
-    assert.ok(html.includes("Review: 5"));
+    assert.ok(html.includes('data-testid="dock-flashcards-button"'));
+    assert.match(html, /New: <span[^>]*>2<\/span>/);
+    assert.match(html, /Learning: <span[^>]*>1<\/span>/);
+    assert.match(html, /Review: <span[^>]*>5<\/span>/);
+    assert.match(html, /Relearning: <span[^>]*>0<\/span>/);
   });
 });
