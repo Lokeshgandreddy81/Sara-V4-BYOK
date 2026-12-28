@@ -246,7 +246,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
     return (
       <div
         data-testid="flashcard-review-complete"
-        className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-5 text-center"
+        className="rounded-2xl bg-[var(--theme-bg-canvas,#181818)] p-5 text-center shadow-[inset_0_0_0_1px_var(--border-weak,rgba(0,0,0,0.12))]"
       >
         <div className="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700">
           <CheckCircle2 size={18} strokeWidth={2} aria-hidden="true" />
@@ -267,7 +267,7 @@ export const FlashcardReviewCard: React.FC<FlashcardReviewCardProps> = ({
       data-testid="flashcard-review-card"
       data-card-id={currentCard.id}
       data-flipped={flipped ? "true" : "false"}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-sm"
+      className="rounded-2xl bg-[var(--theme-bg-canvas,#181818)] p-3 shadow-[inset_0_0_0_1px_var(--border-weak,rgba(0,0,0,0.12))]"
     >
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5">
