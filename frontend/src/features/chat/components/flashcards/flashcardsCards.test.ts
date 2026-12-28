@@ -219,9 +219,9 @@ describe("FlashcardReviewCard and FlashcardDeckSummary", () => {
     assert.ok(html.includes("Progress"));
     assert.ok(!html.includes("emerald-500"));
     assert.ok(html.includes('data-testid="dock-flashcards-button"'));
-    assert.match(html, /New: <span[^>]*>2<\/span>/);
-    assert.match(html, /Learning: <span[^>]*>1<\/span>/);
-    assert.match(html, /Review: <span[^>]*>5<\/span>/);
-    assert.match(html, /Relearning: <span[^>]*>0<\/span>/);
+    assert.match(html, /New:<\/span><span[^>]*>2<\/span>/);
+    assert.match(html, /Learning:<\/span><span[^>]*>1<\/span>/);
+    assert.match(html, /Review:<\/span><span[^>]*>5<\/span>/);
+    assert.match(html, /Relearning:<\/span><span[^>]*>0<\/span>/);
   });
 });
