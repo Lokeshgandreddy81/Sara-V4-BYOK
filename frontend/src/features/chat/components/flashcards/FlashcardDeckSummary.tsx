@@ -25,13 +25,13 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
     <div
       data-testid="flashcard-deck-summary"
       data-deck-id={deck.id}
-      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-3"
+      className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.16))] bg-[var(--surface-raised,#fafafa)] p-3 shadow-sm"
     >
       <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             {deck.topic && (
-              <span className="rounded-full bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-muted,#737373)]">
+              <span className="rounded-full bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-weak,#5c5c5c)]">
                 {deck.topic}
               </span>
             )}
@@ -40,7 +40,7 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
             {deck.title}
           </h3>
           {deck.description && (
-            <p className="mt-0.5 text-xs text-[var(--text-muted,#737373)]">{deck.description}</p>
+            <p className="mt-0.5 text-xs text-[var(--text-weak,#5c5c5c)]">{deck.description}</p>
           )}
         </div>
 
@@ -68,21 +68,33 @@ export const FlashcardDeckSummary: React.FC<FlashcardDeckSummaryProps> = ({
       </div>
 
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted,#737373)]">
-          <span>
-            New: <span className="tabular-nums">{stats.states.new}</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <span className="inline-flex items-baseline gap-1">
+            <span className="text-[var(--text-muted,#737373)]">New:</span>
+            <span className="font-semibold tabular-nums text-[var(--text-strong,#161616)]">
+              {stats.states.new}
+            </span>
           </span>
           <span aria-hidden="true">·</span>
-          <span>
-            Learning: <span className="tabular-nums">{stats.states.learning}</span>
+          <span className="inline-flex items-baseline gap-1">
+            <span className="text-[var(--text-muted,#737373)]">Learning:</span>
+            <span className="font-semibold tabular-nums text-[var(--text-strong,#161616)]">
+              {stats.states.learning}
+            </span>
           </span>
           <span aria-hidden="true">·</span>
-          <span>
-            Review: <span className="tabular-nums">{stats.states.review}</span>
+          <span className="inline-flex items-baseline gap-1">
+            <span className="text-[var(--text-muted,#737373)]">Review:</span>
+            <span className="font-semibold tabular-nums text-[var(--text-strong,#161616)]">
+              {stats.states.review}
+            </span>
           </span>
           <span aria-hidden="true">·</span>
-          <span>
-            Relearning: <span className="tabular-nums">{stats.states.relearning}</span>
+          <span className="inline-flex items-baseline gap-1">
+            <span className="text-[var(--text-muted,#737373)]">Relearning:</span>
+            <span className="font-semibold tabular-nums text-[var(--text-strong,#161616)]">
+              {stats.states.relearning}
+            </span>
           </span>
         </div>
 
