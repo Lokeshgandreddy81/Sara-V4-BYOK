@@ -318,3 +318,29 @@ T5–T8 continue the already audited flashcards workspace wave. T5 completed the
 
 - **N4 — Full chat view density (low):** In the E2E app shell the compact cards use about half the chat width and end well above the composer. The user references crop the cards, so Iteration 4 changes stay within the summary/review surfaces; a wider parent chat layout needs a separate scoped task.
 - **Repository tests (outside flashcards):** The two backend test failures above remain unrelated to this UI pass and are not changed here.
+
+### Task Assignment: T16 — Embed the cards into the screen surface
+
+- **Owner:** `flashcards_embedded_surface` (subagent)
+- **Branch / Worktree:** `agent/flashcards-v4-embedded-surface` (isolated worktree, based on current `main`)
+- **Status:** `done`
+- **Objective:** Make the deck summary and review card feel recessed into the chat canvas instead of floating above it.
+- **Depends on:** T13–T15 integrated and verified.
+- **Allowed write scope:** `frontend/src/features/chat/components/flashcards/FlashcardDeckSummary.tsx`, `frontend/src/features/chat/components/flashcards/FlashcardReviewCard.tsx`
+- **Inputs:** This spec, [`choices.md`](choices.md), the user's “into screen, not on the screen” direction, and the current dark/light E2E screenshots.
+- **Constraints:** Preserve all copy, data, actions, responsive behavior, focus states, and FSRS behavior. Use existing theme tokens and the established subtle inset-edge pattern. Remove the external raised-card treatment. No new dependencies or app-shell changes.
+- **Definition of done:**
+  - [x] Deck and review surfaces visually share the screen canvas and no longer cast an outer shadow.
+  - [x] A subtle inset boundary maintains legibility and clear grouping in both themes.
+  - [x] Controls, tags, and source context retain readable contrast and interaction affordances.
+  - [x] Focused tests, targeted Prettier, root typecheck, and flashcards E2E pass.
+- **Escalate if:** A change requires modifying the chat shell, adding a new visual subsystem, or changing study behavior.
+
+### T16 handoff and verification
+
+- **Branch / commit:** `agent/flashcards-v4-embedded-surface` @ `58716a7a`; clean worktree.
+- **Files changed:** `FlashcardDeckSummary.tsx`, `FlashcardReviewCard.tsx`.
+- **Worker checks:** Targeted Prettier and `git diff --check` passed.
+- **Independent review:** `PASS`; no blocking or non-blocking findings. The review confirmed the two-file scope, theme-token use, preserved focus/hover handlers, and unchanged FSRS flow.
+- **Coordinator checks:** Root typecheck PASS; focused flashcard tests PASS (9/9); workspace plus due-review E2E PASS (8/8 across Chromium/WebKit); production build PASS; changed-file ESLint has zero errors and one existing Fast Refresh warning.
+- **Fresh screenshot critique:** No clipping; the cards now sit on the canvas with an inset boundary and no outer shadow. Low-priority notes: light-theme boundaries recede at full-page scale, metadata remains quiet, and the summary and question surfaces have similar weight.
