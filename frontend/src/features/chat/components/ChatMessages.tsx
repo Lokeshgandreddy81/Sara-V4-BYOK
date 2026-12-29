@@ -3171,7 +3171,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
 
                       {onOpenChapters &&
                         linkedDocument &&
-                        message.id === latestPdfReplyId && (
+                        message.id === latestPdfReplyId &&
+                        hasCompletedResponse &&
+                        !isError &&
+                        !message.isStreaming && (
                           <InlineChaptersEntryCard
                             documentTitle={linkedDocument.documentTitle}
                             pageCount={linkedDocument.pageCount}
