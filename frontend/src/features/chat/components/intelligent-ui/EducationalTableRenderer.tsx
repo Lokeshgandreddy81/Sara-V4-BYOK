@@ -48,8 +48,8 @@ export const EducationalTableRenderer: React.FC<EducationalTableRendererProps> =
             aria-pressed={viewMode === "table"}
             className={`rounded-full px-3 py-1 text-[11px] transition-all cursor-pointer border-0 ${
               viewMode === "table"
-                ? "bg-neutral-900 text-white font-medium shadow-none"
-                : "text-neutral-500 hover:text-neutral-900"
+                ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] font-medium shadow-none"
+                : "text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
             }`}
           >
             Table
@@ -60,8 +60,8 @@ export const EducationalTableRenderer: React.FC<EducationalTableRendererProps> =
             aria-pressed={viewMode === "cards"}
             className={`rounded-full px-3 py-1 text-[11px] transition-all cursor-pointer border-0 ${
               viewMode === "cards"
-                ? "bg-neutral-900 text-white font-medium shadow-none"
-                : "text-neutral-500 hover:text-neutral-900"
+                ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] font-medium shadow-none"
+                : "text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
             }`}
           >
             Cards

@@ -386,8 +386,8 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
                     aria-hidden="true"
                     className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[3px] border transition-colors ${
                       includeAttachedContext
-                        ? "border-neutral-900 bg-neutral-900 text-white"
-                        : "border-[var(--border-weak,rgba(0,0,0,0.25))] bg-white text-transparent"
+                        ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
+                        : "border-[var(--border-weak,rgba(0,0,0,0.25))] bg-[var(--surface-base,#ffffff)] text-transparent"
                     }`}
                   >
                     <Check size={10} strokeWidth={2.5} />
@@ -470,7 +470,7 @@ export const PromptGenieControl: React.FC<PromptGenieControlProps> = ({
                 data-testid="prompt-genie-popover-upgrade"
                 disabled={!canUpgrade}
                 onClick={() => onUpgradeWithCurrentOptions()}
-                className="inline-flex items-center rounded-[4px] border-0 bg-neutral-900 px-2.5 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center rounded-[4px] border-0 bg-[var(--text-strong,#171717)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 <span>Upgrade</span>
               </button>

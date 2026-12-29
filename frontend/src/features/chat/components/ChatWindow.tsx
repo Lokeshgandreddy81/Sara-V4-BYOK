@@ -6020,7 +6020,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onClick={() => setIsSidebarOpen(true)}
           title="Open sidebar"
           aria-label="Open sidebar"
-          className="fixed top-1.5 md:top-2.5 left-3 md:left-[54px] z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="fixed top-1.5 md:top-2.5 left-3 z-30 h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
         >
           <PanelLeft size={16} strokeWidth={1.75} />
         </button>
@@ -6049,11 +6049,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 } as React.CSSProperties)
               : undefined
           }
-          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] ${
-            isCodingWorkspaceActive
-              ? "md:m-0 md:h-full md:rounded-none md:border-0"
-              : `md:my-2 md:mr-2 md:h-[calc(100%-1rem)] md:rounded-xl md:border md:border-[var(--border-weak,#ededed)] ${!isSidebarOpen ? "md:ml-2" : ""}`
-          } ${
+          className={`relative flex h-full min-w-0 flex-1 flex-col justify-between bg-[var(--surface-base,#ffffff)] md:m-0 md:h-full md:rounded-none md:border-0 ${
             openAgentEntries.length > 0 ||
             (!isReviewPaneOpen &&
               Boolean(
@@ -7387,7 +7383,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                                 setReviewFocusMessageId(null);
                                 setIsReviewPaneOpen(true);
                               }}
-                              className="shrink-0 rounded-full border border-neutral-900 bg-neutral-900 px-3 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                              className="shrink-0 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 cursor-pointer"
                             >
                               Review patches
                             </button>
@@ -7797,7 +7793,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             <AgentInspectorDrawer
               swarm={openAgentEntries[0]!.swarm}
               agent={openAgentEntries[0]!.agent}
-              onClose={() => handleCloseAgentInspector(openAgentEntries[0]!.agent.id)}
+              onClose={() =>
+                isAgentsWorkspaceOpen
+                  ? handleCloseAgentsWorkspace()
+                  : handleCloseAgentInspector(openAgentEntries[0]!.agent.id)
+              }
               // In the agents workspace the left column switches agents, so the panel drops its
               // own previous/next arrows, expand button and layout menu, and gives that room to
               // the agent's name.
@@ -8119,8 +8119,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   }
                 />
               ) : (
-                <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-neutral-100 bg-white px-4 sm:px-5">
-                  <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-neutral-600 tabular-nums">
+                <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-4 sm:px-5">
+                  <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
                     <span>
                       {openAgentEntries.length}{" "}
                       {openAgentEntries.length === 1 ? "subagent" : "subagents"}
@@ -8134,7 +8134,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCloseAgentInspector()}
-                      className="rounded-md border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                      className="rounded-md border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                     >
                       Close all
                     </button>

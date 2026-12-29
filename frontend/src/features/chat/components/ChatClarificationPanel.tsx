@@ -262,7 +262,7 @@ export function ChatClarificationPanel({
               className={`flex min-h-[40px] w-full cursor-text items-start gap-2 rounded-[6px] px-[10px] py-[6px] transition-all ${
                 isCustom
                   ? "bg-[var(--surface-inset,#f2f2f2)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_1px_2px_-1px_rgba(0,0,0,0.08),0_2px_4px_0_rgba(0,0,0,0.04)]"
-                  : "bg-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)] hover:bg-[var(--surface-raised,#fafafa)]"
+                  : "bg-[var(--surface-base,#ffffff)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.10))] hover:bg-[var(--surface-raised,#fafafa)]"
               }`}
             >
               <button
@@ -301,7 +301,7 @@ export function ChatClarificationPanel({
                   aria-hidden="true"
                   className={`inline-flex h-[20px] min-w-[20px] shrink-0 items-center justify-center self-center rounded-[5px] px-1.5 text-[10px] font-[440] tabular-nums transition-colors ${
                     isCustom
-                      ? "bg-white text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]"
+                      ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.12))]"
                       : "bg-[var(--surface-raised,#fafafa)] text-[var(--text-muted,#808080)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
                   }`}
                 >

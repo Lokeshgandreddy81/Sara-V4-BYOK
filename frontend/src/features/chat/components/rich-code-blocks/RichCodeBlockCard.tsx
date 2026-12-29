@@ -131,22 +131,22 @@ export function RichCodeBlockCard({
 
   return (
     <section
-      className="my-3 overflow-hidden rounded-xl border border-stone-200 bg-white"
+      className="my-3 overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)]"
       aria-label={displayLabel}
       data-testid="rich-code-block-card"
       data-kind={kind}
       data-theme={appearance?.theme ?? "auto"}
       style={formatThemeStyle(appearance)}
     >
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-stone-50 px-3 py-2 text-xs">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-xs">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-stone-700">{displayLabel}</span>
-          <span className="rounded bg-stone-200/80 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-stone-600">
+          <span className="font-medium text-[var(--text-strong,#161616)]">{displayLabel}</span>
+          <span className="rounded bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--text-weak,#5c5c5c)]">
             {effectiveLanguage}
           </span>
           {incomplete && (
             <span
-              className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800"
+              className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-500"
               data-testid="rich-code-block-incomplete"
             >
               Rendering…
@@ -158,7 +158,7 @@ export function RichCodeBlockCard({
           <button
             type="button"
             onClick={() => setView(showingSource ? "preview" : "source")}
-            className="rounded px-2 py-1 font-medium text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900"
+            className="rounded px-2 py-1 font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
             aria-label={showingSource ? "Show rendered preview" : "Show source code"}
             aria-pressed={showingSource}
             data-testid="rich-code-block-toggle-view"
@@ -168,7 +168,7 @@ export function RichCodeBlockCard({
 
           {!showingSource && canShowPreview && (
             <div
-              className="flex items-center gap-0.5 rounded border border-stone-200 bg-white px-1 py-0.5"
+              className="flex items-center gap-0.5 rounded border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1 py-0.5"
               role="group"
               aria-label="Zoom controls"
             >
@@ -176,7 +176,7 @@ export function RichCodeBlockCard({
                 type="button"
                 onClick={handleZoomOut}
                 disabled={zoom <= ZOOM_MIN}
-                className="rounded px-1.5 py-0.5 text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+                className="rounded px-1.5 py-0.5 text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-40"
                 aria-label="Zoom out"
                 data-testid="rich-code-block-zoom-out"
               >
@@ -185,7 +185,7 @@ export function RichCodeBlockCard({
               <button
                 type="button"
                 onClick={handleZoomReset}
-                className="min-w-[3.25rem] rounded px-1 py-0.5 font-mono text-[11px] text-stone-700 hover:bg-stone-100"
+                className="min-w-[3.25rem] rounded px-1 py-0.5 font-mono text-[11px] text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
                 aria-label={`Reset zoom (current ${Math.round(zoom * 100)}%)`}
                 data-testid="rich-code-block-zoom-reset"
               >
@@ -195,7 +195,7 @@ export function RichCodeBlockCard({
                 type="button"
                 onClick={handleZoomIn}
                 disabled={zoom >= ZOOM_MAX}
-                className="rounded px-1.5 py-0.5 text-stone-600 hover:bg-stone-100 disabled:opacity-40"
+                className="rounded px-1.5 py-0.5 text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] disabled:opacity-40"
                 aria-label="Zoom in"
                 data-testid="rich-code-block-zoom-in"
               >
@@ -207,7 +207,7 @@ export function RichCodeBlockCard({
           <button
             type="button"
             onClick={handleCopy}
-            className="rounded px-2 py-1 font-medium text-stone-600 transition-colors hover:bg-stone-200 hover:text-stone-900"
+            className="rounded px-2 py-1 font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
             aria-label="Copy source code"
             data-testid="rich-code-block-copy"
           >
@@ -220,8 +220,8 @@ export function RichCodeBlockCard({
         <div
           className={`border-b px-3 py-2 text-xs ${
             hasError
-              ? "border-red-200 bg-red-50 text-red-800"
-              : "border-amber-200 bg-amber-50 text-amber-800"
+              ? "border-rose-500/30 bg-rose-500/10 text-rose-500"
+              : "border-amber-500/30 bg-amber-500/10 text-[var(--text-strong,#161616)]"
           }`}
           role={hasError ? "alert" : "status"}
           data-testid="rich-code-block-diagnostics"
@@ -235,7 +235,7 @@ export function RichCodeBlockCard({
                 </span>{" "}
                 <span>{diag.message}</span>
                 {diag.agreesWithSource && diag.sourceLine && (
-                  <pre className="mt-1 overflow-x-auto rounded bg-black/5 px-2 py-1 font-mono text-[11px]">
+                  <pre className="mt-1 overflow-x-auto rounded bg-[var(--surface-inset,#ededed)] px-2 py-1 font-mono text-[11px]">
                     <code>{diag.sourceLine}</code>
                   </pre>
                 )}
@@ -247,7 +247,7 @@ export function RichCodeBlockCard({
 
       {showingSource ? (
         <pre
-          className="max-h-96 overflow-auto bg-stone-50 p-3 font-mono text-xs leading-relaxed text-stone-800"
+          className="max-h-96 overflow-auto bg-[var(--surface-raised,#fafafa)] p-3 font-mono text-xs leading-relaxed text-[var(--text-strong,#161616)]"
           data-testid="rich-code-block-source"
         >
           <code>{source}</code>
@@ -265,7 +265,7 @@ export function RichCodeBlockCard({
         </div>
       ) : (
         <div
-          className="flex items-center justify-center px-4 py-8 text-xs text-stone-500"
+          className="flex items-center justify-center px-4 py-8 text-xs text-[var(--text-muted,#808080)]"
           data-testid="rich-code-block-empty"
         >
           {incomplete ? "Waiting for diagram rendering to finish…" : "No preview available."}

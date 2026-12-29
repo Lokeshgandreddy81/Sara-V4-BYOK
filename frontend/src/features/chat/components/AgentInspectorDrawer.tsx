@@ -539,13 +539,13 @@ export function AgentInspectorDrawer({
     <>
       {agent.parentAgentId ? (
         <section aria-label="Started by">
-          <h3 className="font-medium text-neutral-950">Started by</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Started by</h3>
           <p className="mt-1">{resolveAgentDisplayName(agent.parentAgentId)}</p>
         </section>
       ) : null}
       {agent.handoffFrom?.length ? (
         <section aria-label="Handoff lineage">
-          <h3 className="font-medium text-neutral-950">Handoff lineage</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Handoff lineage</h3>
           <ul className="mt-1 list-disc pl-5">
             {agent.handoffFrom.map((agentId) => (
               <li key={agentId}>{resolveAgentDisplayName(agentId)}</li>
@@ -569,7 +569,7 @@ export function AgentInspectorDrawer({
     <>
       <section className="space-y-2.5" aria-label="Agent response" aria-live="polite">
         {(agent.status === "running" || agent.status === "waiting_approval") && !liveAction && (
-          <div className="mb-2 text-[13px] text-neutral-600" role="status">
+          <div className="mb-2 text-[13px] text-[var(--text-weak,#5c5c5c)]" role="status">
             {agent.status === "waiting_approval"
               ? "Waiting for your approval…"
               : "Thinking through the assignment…"}
@@ -589,7 +589,7 @@ export function AgentInspectorDrawer({
                 {result.keyPoints.map((point, index) => (
                   <li key={`${index}-${point.claim}`}>
                     {point.claim}{" "}
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs text-[var(--text-muted,#808080)]">
                       {point.basis} · {point.confidence}
                     </span>
                   </li>
@@ -598,7 +598,7 @@ export function AgentInspectorDrawer({
             )}
             {result.assumptions.length > 0 && (
               <div>
-                <h3 className="font-medium text-neutral-950">Assumptions</h3>
+                <h3 className="font-medium text-[var(--text-strong,#161616)]">Assumptions</h3>
                 <ul className="mt-1 list-disc pl-5">
                   {result.assumptions.map((value) => (
                     <li key={value}>{value}</li>
@@ -608,7 +608,7 @@ export function AgentInspectorDrawer({
             )}
             {result.gaps.length > 0 && (
               <div>
-                <h3 className="font-medium text-neutral-950">Open questions</h3>
+                <h3 className="font-medium text-[var(--text-strong,#161616)]">Open questions</h3>
                 <ul className="mt-1 list-disc pl-5">
                   {result.gaps.map((value) => (
                     <li key={value}>{value}</li>
@@ -618,7 +618,7 @@ export function AgentInspectorDrawer({
             )}
           </div>
         ) : result?.parseStatus === "prose_fallback" ? (
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-[var(--text-muted,#808080)]">
             The agent&apos;s answer could not be formatted.
           </p>
         ) : answer ? (
@@ -634,11 +634,11 @@ export function AgentInspectorDrawer({
           </div>
         ) : isLiveSubagentStatus(agent.status) ? null : (
           // Only a finished agent can have "returned" nothing; a queued or paused one is still due.
-          <p className="text-sm text-neutral-500">No answer was returned.</p>
+          <p className="text-sm text-[var(--text-muted,#808080)]">No answer was returned.</p>
         )}
       </section>
       {agent.recoveryStatus && (
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-[var(--text-muted,#808080)]">
           {agent.recoveryStatus === "primary_model"
             ? "Recovered on primary model"
             : "Recovered after retry"}
@@ -650,7 +650,7 @@ export function AgentInspectorDrawer({
     <>
       {takeaways.map((item, index) => (
         <section key={`${item.title}-${index}`}>
-          <h3 className="font-medium text-neutral-950">Takeaway</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Takeaway</h3>
           <p className="mt-1">{item.takeaway}</p>
         </section>
       ))}
@@ -660,7 +660,7 @@ export function AgentInspectorDrawer({
     <>
       {agent.scratchFiles?.length ? (
         <section aria-label="Scratch artifacts" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950">Scratch artifacts</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Scratch artifacts</h3>
           <ul className="flex flex-wrap gap-1.5" role="list">
             {agent.scratchFiles.slice(0, 8).map((file) => (
               <li
@@ -832,7 +832,7 @@ export function AgentInspectorDrawer({
     <>
       {coordinationNotes.length > 0 && (
         <section aria-label="Peer and coordination notes" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950">Peer &amp; coordination notes</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Peer &amp; coordination notes</h3>
           <ul className="space-y-1.5">
             {notes.items.map((note) => (
               <li
@@ -900,7 +900,7 @@ export function AgentInspectorDrawer({
     <>
       {agreedDecisions.length > 0 && (
         <section aria-label="Agreed constraints" className="space-y-1.5">
-          <h3 className="font-medium text-neutral-950">Agreed constraints</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Agreed constraints</h3>
           <ul className="list-disc space-y-1 pl-5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
             {agreedDecisions.map((item) => (
               <li key={`${item.topic}-${item.decision}`}>
@@ -921,7 +921,7 @@ export function AgentInspectorDrawer({
       {(childFollowUps.length > 0 || pendingFollowUp) && (
         <section
           aria-label="Child session follow-ups"
-          className="space-y-2.5 pt-2 border-t border-neutral-100"
+          className="space-y-2.5 pt-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]"
         >
           {followUps.items.map((item) => (
             <div
@@ -930,11 +930,11 @@ export function AgentInspectorDrawer({
               className={
                 item.role === "user"
                   ? "flex justify-end"
-                  : "text-[13px] leading-relaxed text-neutral-800"
+                  : "text-[13px] leading-relaxed text-[var(--text-strong,#161616)]"
               }
             >
               {item.role === "user" ? (
-                <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-neutral-900">
+                <div className="max-w-[88%] rounded-[10px] bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] px-3 py-1.5 text-[13px] text-[var(--text-strong,#161616)]">
                   {item.content}
                 </div>
               ) : (
@@ -952,11 +952,11 @@ export function AgentInspectorDrawer({
           {pendingFollowUp && (
             <>
               <div ref={newestQuestionRef} className="flex justify-end">
-                <div className="max-w-[88%] rounded-2xl bg-neutral-100 px-3.5 py-2 text-[13px] text-neutral-900">
+                <div className="max-w-[88%] rounded-[10px] bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] px-3 py-1.5 text-[13px] text-[var(--text-strong,#161616)]">
                   {pendingFollowUp}
                 </div>
               </div>
-              <p className="flex items-center gap-2 text-[13px] text-neutral-600" role="status">
+              <p className="flex items-center gap-2 text-[13px] text-[var(--text-weak,#5c5c5c)]" role="status">
                 <SubagentProgressIndicator />
                 {agent.name} is working on a reply…
               </p>
@@ -1018,7 +1018,7 @@ export function AgentInspectorDrawer({
                 aria-label={embedded ? `Close ${agent.name}` : "Back to chat"}
                 title={embedded ? `Close ${agent.name}` : "Back to chat"}
                 onClick={onClose}
-                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 cursor-pointer"
+                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#737373)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#171717)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] cursor-pointer"
               >
                 <ArrowLeft size={15} strokeWidth={1.85} aria-hidden="true" />
               </button>
@@ -1028,7 +1028,7 @@ export function AgentInspectorDrawer({
               aria-hidden="true"
             >
               {agent.status === "waiting_approval" ? (
-                <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none" />
+                <span className="h-2 w-2 rounded-full bg-[var(--text-strong,#161616)] animate-pulse motion-reduce:animate-none" />
               ) : agent.status === "running" ? (
                 <SubagentProgressIndicator />
               ) : isFailed(agent) ? (
@@ -1103,7 +1103,7 @@ export function AgentInspectorDrawer({
                 onClick={onReturnToOpenBranches}
                 aria-label={`Back to ${openBranchesCount} open branched ${openBranchesCount === 1 ? "chat" : "chats"}`}
                 title={`Back to ${openBranchesCount} open branched ${openBranchesCount === 1 ? "chat" : "chats"}`}
-                className="mr-1 inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:border-neutral-300 hover:bg-neutral-50/80 hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40"
+                className="mr-1 inline-flex h-6 items-center gap-1 rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
               >
                 <GitBranch
                   size={12}
@@ -1126,7 +1126,7 @@ export function AgentInspectorDrawer({
                   aria-label={`Previous subagent (${prevSiblingAgent.name})`}
                   title={`Previous: ${prevSiblingAgent.name} (Alt+Left)`}
                   onClick={() => onSelectAgent?.(prevSiblingAgent.id)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:h-7 sm:w-7 cursor-pointer"
                 >
                   <ChevronLeft size={15} strokeWidth={1.85} aria-hidden="true" />
                 </button>
@@ -1136,7 +1136,7 @@ export function AgentInspectorDrawer({
                   aria-label={`Next subagent (${nextSiblingAgent.name})`}
                   title={`Next: ${nextSiblingAgent.name} (Alt+Right)`}
                   onClick={() => onSelectAgent?.(nextSiblingAgent.id)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-7 sm:w-7 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:h-7 sm:w-7 cursor-pointer"
                 >
                   <ChevronRight size={15} strokeWidth={1.85} aria-hidden="true" />
                 </button>
@@ -1152,7 +1152,7 @@ export function AgentInspectorDrawer({
                 disabled={isBranching}
                 aria-busy={isBranching || undefined}
                 onClick={() => void onBranchAgent(agent)}
-                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 disabled:opacity-60 cursor-pointer"
+                className="inline-flex h-8 w-8 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] disabled:opacity-60 cursor-pointer"
               >
                 <GitBranch size={14} strokeWidth={1.85} aria-hidden="true" />
               </button>
@@ -1163,7 +1163,7 @@ export function AgentInspectorDrawer({
 
       <div
         ref={scrollAreaRef}
-        className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-neutral-700 sm:px-8"
+        className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-[var(--text-weak,#5c5c5c)] sm:px-8"
       >
         {isFocus ? (
           <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -1226,7 +1226,7 @@ export function AgentInspectorDrawer({
                   submitChildMessage();
                 }}
                 data-testid="agent-composer-shell"
-                className="relative flex flex-col gap-0 rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 focus-within:border-[var(--theme-focus-ring,#dcdcdc)] sm:min-h-[88px]"
+                className="relative flex flex-col gap-0 rounded-xl border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 sm:min-h-[88px]"
               >
                 <textarea
                   ref={composerTextareaRef}
@@ -1315,7 +1315,7 @@ export function AgentInspectorDrawer({
                       <span
                         className={`flex h-8 w-8 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md transition-all duration-150 ${
                           hasChildPrompt && !isSendingFollowUp
-                            ? "bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95"
+                            ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] hover:opacity-90 active:scale-95"
                             : "bg-[var(--text-muted,#b4b4b4)] text-[var(--surface-base,#ffffff)] opacity-100"
                         }`}
                       >

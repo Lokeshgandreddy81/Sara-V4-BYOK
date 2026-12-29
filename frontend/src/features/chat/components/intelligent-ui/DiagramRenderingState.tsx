@@ -46,7 +46,7 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
           </span>
         </div>
         {badgeLabel ? (
-          <span className="shrink-0 rounded-full border-0 bg-white px-2.5 py-0.5 text-[11px] font-[440] text-[var(--text-muted,#808080)]">
+          <span className="shrink-0 rounded-full border-0 bg-[var(--surface-inset,#ededed)] px-2.5 py-0.5 text-[11px] font-[440] text-[var(--text-muted,#808080)]">
             {badgeLabel}
           </span>
         ) : null}
@@ -54,7 +54,7 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
 
       <div
         aria-hidden="true"
-        className="mt-3 relative flex min-h-[136px] items-center justify-center overflow-hidden rounded-[8px] bg-white px-4 py-6"
+        className="mt-3 relative flex min-h-[136px] items-center justify-center overflow-hidden rounded-[8px] bg-[var(--surface-base,#ffffff)] px-4 py-6"
         style={{
           backgroundImage: "radial-gradient(var(--border-weak, #e5e7eb) 1px, transparent 1px)",
           backgroundSize: "18px 18px",

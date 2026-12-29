@@ -97,7 +97,7 @@ export const PromptGenieReviewBanner: React.FC<PromptGenieReviewBannerProps> = (
             <button
               type="button"
               onClick={onOpenProviders}
-              className="rounded-[3px] border border-red-200 bg-white px-2 py-0.5 text-[11px] font-medium text-red-900 hover:bg-red-50 transition-colors cursor-pointer"
+              className="rounded-[3px] border border-rose-500/30 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
             >
               Connect API key
             </button>

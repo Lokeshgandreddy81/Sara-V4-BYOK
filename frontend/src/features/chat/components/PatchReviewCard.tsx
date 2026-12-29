@@ -77,33 +77,33 @@ function statusPillInfo(patch: SubagentPatchPreviewRecord): {
     return {
       label: patch.rejected ? "Rejected · rolled back" : "Rolled back",
       className: patch.rejected
-        ? "border-rose-200 bg-rose-50 text-rose-800"
-        : "border-amber-200 bg-amber-50 text-amber-900",
+        ? "border-rose-500/30 bg-rose-500/10 text-rose-500"
+        : "border-amber-500/30 bg-amber-500/10 text-amber-500",
     };
   }
   if (patch.rejected) {
     return {
       label: "Rejected",
-      className: "border-rose-200 bg-rose-50 text-rose-800",
+      className: "border-rose-500/30 bg-rose-500/10 text-rose-500",
     };
   }
   if (patch.applied) {
     return {
       label: "Applied",
-      className: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-500",
     };
   }
   const appliedCount = patch.appliedFiles?.length ?? 0;
   if (patch.revisionRequest && appliedCount === 0) {
     return {
       label: "Revision requested",
-      className: "border-amber-200 bg-amber-50 text-amber-900",
+      className: "border-amber-500/30 bg-amber-500/10 text-amber-500",
     };
   }
   if (appliedCount > 0) {
     return {
       label: `Partial · ${appliedCount}/${patch.changedFiles.length}`,
-      className: "border-amber-200 bg-amber-50 text-amber-900",
+      className: "border-amber-500/30 bg-amber-500/10 text-amber-500",
     };
   }
   return {
@@ -347,7 +347,7 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
               type="button"
               disabled={isBusy}
               onClick={() => void onApply(patch)}
-              className="inline-flex items-center gap-1 rounded-full border border-neutral-900 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3 py-1 text-[11.5px] font-medium text-[var(--surface-base,#ffffff)] transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               {actionState?.busyAction === "apply" && !actionState.busyFilePath ? (
                 <LoaderCircle size={12} className="animate-spin" />
@@ -492,7 +492,7 @@ export const PatchReviewCard: React.FC<PatchReviewCardProps> = ({
                 <button
                   type="submit"
                   disabled={isBusy || !customVerifyCmd.trim()}
-                  className="rounded-full border border-neutral-900 bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white disabled:opacity-45 cursor-pointer"
+                  className="rounded-full border-0 bg-[var(--text-strong,#171717)] px-3 py-1 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 disabled:opacity-45 cursor-pointer"
                 >
                   Run
                 </button>

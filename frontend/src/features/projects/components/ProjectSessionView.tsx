@@ -365,9 +365,9 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   }, [isHeaderMenuOpen]);
 
   return (
-    <div className="flex-1 w-full h-full bg-white flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
+    <div className="flex-1 w-full h-full bg-[var(--surface-base,#ffffff)] flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
       {/* Session navigation */}
-      <header className="w-full shrink-0 bg-white border-b border-neutral-200/60">
+      <header className="w-full shrink-0 bg-[var(--surface-base,#ffffff)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))]">
         <div className="flex h-14 w-full items-center justify-between gap-2 pl-15 pr-4 sm:gap-4 sm:pr-6 md:pl-9">
           {/* Left: Breadcrumbs */}
           <div className="flex min-w-0 max-w-[calc(100%-90px)] items-center gap-1 text-[14px] sm:gap-2">
@@ -403,7 +403,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                     if (e.key === "Escape") setIsRenamingSession(false);
                   }}
                   maxLength={100}
-                  className="h-7 rounded-lg border border-neutral-300 bg-white px-2 text-[13px] text-neutral-900 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900/10 w-44 sm:w-64"
+                  className="h-7 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-raised,#fafafa)] px-2 text-[13px] text-[var(--text-strong,#161616)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-1 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] w-44 sm:w-64"
                 />
                 <button
                   type="submit"
@@ -442,7 +442,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                   <div
                     role="menu"
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute left-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-xl border border-neutral-200/60 py-1.5 z-40 text-xs animate-in fade-in duration-100"
+                    className="absolute left-0 top-full mt-2 w-48 bg-[var(--surface-base,#ffffff)] rounded-2xl shadow-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] py-1.5 z-40 text-xs animate-in fade-in duration-100"
                   >
                     <button
                       type="button"
@@ -498,7 +498,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
               className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-2 py-1.5 text-xs font-medium shadow-2xs transition-colors sm:min-h-0 sm:px-3 ${
                 isKnowledgeDrawerOpen
                   ? "bg-neutral-900 text-white border-neutral-900"
-                  : "bg-white text-neutral-700 border-neutral-200/60 hover:bg-neutral-50 hover:text-neutral-950"
+                  : "bg-[var(--surface-raised,#fafafa)] text-[var(--text-weak,#5c5c5c)] border-[var(--border-weak,rgba(0,0,0,0.12))] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
               <Files
@@ -522,7 +522,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 min-h-0 flex flex-col bg-white">
+      <main className="flex-1 min-h-0 flex flex-col bg-[var(--surface-base,#ffffff)]">
         <ChatMessages
           messages={currentMessages}
           isThinking={isGenerating}
@@ -581,7 +581,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
             }}
           />
         )}
-        <footer className="w-full shrink-0 bg-white pb-3 pt-2 sm:pb-5">
+        <footer className="w-full shrink-0 bg-[var(--surface-base,#ffffff)] pb-3 pt-2 sm:pb-5">
           <ChatInput
             onSendMessage={(message, model, effort, files) => {
               void handleSendMessage(message, model, effort, files);
@@ -620,7 +620,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Project knowledge"
-            className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-neutral-200/60 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
+            className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-[var(--surface-base,#ffffff)] border-l border-[var(--border-weak,rgba(0,0,0,0.10))] shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
           >
             {/* Drawer Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200/60">
@@ -671,7 +671,7 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
                       value={drawerInstructionsDraft}
                       onChange={(e) => setDrawerInstructionsDraft(e.target.value)}
                       placeholder="Provide specific instructions, tone, or domain guidance for this project..."
-                      className="w-full p-3 rounded-xl border border-neutral-200/60 bg-white text-[13px] text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900/10 transition-all resize-y"
+                      className="w-full p-3 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] text-[13px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-1 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] transition-all resize-y"
                     />
                     <div className="flex items-center justify-end gap-2">
                       <button

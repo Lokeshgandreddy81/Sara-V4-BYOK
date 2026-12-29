@@ -54,7 +54,7 @@ export const RecommendationTaskEditor: React.FC<RecommendationTaskEditorProps> =
           type="button"
           aria-label="Cancel recommendation task"
           onClick={onCancel}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
         >
           <X size={15} />
         </button>
@@ -69,7 +69,7 @@ export const RecommendationTaskEditor: React.FC<RecommendationTaskEditorProps> =
             maxLength={200}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            className="min-h-11 min-w-0 rounded-xl border border-neutral-200 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10 sm:min-h-0 sm:text-sm"
+            className="min-h-11 min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-base text-[var(--text-strong,#161616)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:min-h-0 sm:text-sm"
           />
         </label>
         <label className="grid gap-1 text-xs font-medium text-neutral-600">
@@ -86,7 +86,7 @@ export const RecommendationTaskEditor: React.FC<RecommendationTaskEditorProps> =
             step={1}
             value={estimatedDays}
             onChange={(event) => setEstimatedDays(Number(event.target.value))}
-            className="min-h-11 min-w-0 rounded-xl border border-neutral-200 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10 sm:min-h-0 sm:text-sm"
+            className="min-h-11 min-w-0 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-base text-[var(--text-strong,#161616)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:min-h-0 sm:text-sm"
           />
         </label>
         <label className="grid gap-1 text-xs font-medium text-neutral-600 sm:col-span-2">
@@ -99,7 +99,7 @@ export const RecommendationTaskEditor: React.FC<RecommendationTaskEditorProps> =
             rows={3}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            className="min-h-11 min-w-0 resize-y rounded-xl border border-neutral-200 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10 sm:min-h-0 sm:text-sm"
+            className="min-h-11 min-w-0 resize-y rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-base text-[var(--text-strong,#161616)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:min-h-0 sm:text-sm"
           />
         </label>
       </div>
@@ -115,7 +115,7 @@ export const RecommendationTaskEditor: React.FC<RecommendationTaskEditorProps> =
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-11 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100"
+          className="min-h-11 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-4 py-2 text-xs font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)]"
         >
           Cancel
         </button>

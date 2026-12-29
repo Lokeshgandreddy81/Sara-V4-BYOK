@@ -221,11 +221,11 @@ function CoordinationSummary({ swarm }: { swarm: ChatSwarmState }) {
   return (
     <section
       aria-label="Coordination summary"
-      className="mt-3 w-full space-y-2 rounded-lg border border-black/[0.07] bg-white px-3 py-2.5 text-[12px] font-[440] text-[var(--text-weak,#5c5c5c)]"
+      className="mt-3 w-full space-y-2 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2.5 text-[12px] font-[440] text-[var(--text-weak,#5c5c5c)]"
     >
       {decisions.length > 0 && (
         <div>
-          <h3 className="font-medium text-neutral-900">Agreed constraints</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Agreed constraints</h3>
           <ul className="mt-1 list-disc space-y-1 pl-4">
             {decisions.map((decision) => (
               <li key={decision}>{decision}</li>
@@ -503,14 +503,14 @@ export function AgentSwarmPanel({
             <div
               data-testid="swarm-interrupted-banner"
               role="status"
-              className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-[12px] text-amber-900"
+              className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-1.5 text-[12px] text-[var(--text-strong,#161616)]"
             >
               <span>Run interrupted on server restart; settled findings were preserved.</span>
               {interruptedRunNotice.onResume && (
                 <button
                   type="button"
                   onClick={interruptedRunNotice.onResume}
-                  className="shrink-0 rounded-md bg-amber-900 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-amber-800"
+                  className="shrink-0 rounded-md border-0 bg-[var(--text-strong,#171717)] px-2 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
                 >
                   Resume from checkpoint
                 </button>
@@ -538,7 +538,7 @@ export function AgentSwarmPanel({
             >
               {completionLabel}
             </span>
-            <span className="shrink-0 rounded-[5px] border-0 bg-white px-2 py-0.5 text-[12px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
+            <span className="shrink-0 rounded-[5px] border-0 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[12px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]">
               {countLabel}
             </span>
             {accountingLabel && (
@@ -551,7 +551,7 @@ export function AgentSwarmPanel({
                 ]
                   .filter(Boolean)
                   .join(" · ")}
-                className="shrink-0 rounded-[5px] border-0 bg-white px-2 py-0.5 text-[11px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
+                className="shrink-0 rounded-[5px] border-0 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]"
               >
                 {accountingLabel}
               </span>

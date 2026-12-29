@@ -123,14 +123,14 @@ export const ArtifactCodeEditor: React.FC<ArtifactCodeEditorProps> = ({
   return (
     <section
       aria-label="Code editor"
-      className="flex h-[min(36vh,360px)] min-h-[320px] flex-col overflow-visible rounded-2xl border border-neutral-200/60 bg-white text-neutral-800 shadow-xs"
+      className="flex h-[min(36vh,360px)] min-h-[320px] flex-col overflow-visible rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-xs"
     >
-      <header className="flex min-h-12 items-center justify-between gap-3 rounded-t-[15px] border-b border-neutral-200/60 bg-neutral-50/60 px-4">
+      <header className="flex min-h-12 items-center justify-between gap-3 rounded-t-[15px] border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <LanguageMark language={language} compact />
-          <span className="truncate font-mono text-xs text-neutral-800">{fileName}</span>
+          <span className="truncate font-mono text-xs text-[var(--text-strong,#161616)]">{fileName}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-3 text-[11px] text-neutral-500">
+        <div className="flex shrink-0 items-center gap-3 text-[11px] text-[var(--text-muted,#808080)]">
           <div className="relative" ref={languagePickerRef}>
             <button
               ref={languageTriggerRef}
@@ -151,7 +151,7 @@ export const ArtifactCodeEditor: React.FC<ArtifactCodeEditorProps> = ({
                   openLanguageMenu();
                 }
               }}
-              className="inline-flex h-7 max-w-40 items-center gap-2 rounded-full border border-neutral-200/60 bg-white px-2.5 text-xs font-medium text-neutral-800 outline-none transition-colors hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-neutral-400"
+              className="inline-flex h-7 max-w-40 items-center gap-2 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-xs font-medium text-[var(--text-strong,#161616)] outline-none transition-colors hover:bg-[var(--surface-inset,#ededed)] focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
             >
               <LanguageMark language={language} />
               <span className="truncate">{activeLanguage.label}</span>
@@ -172,7 +172,7 @@ export const ArtifactCodeEditor: React.FC<ArtifactCodeEditorProps> = ({
               <div
                 role="listbox"
                 aria-label="Code language"
-                className="artifact-language-menu absolute right-0 top-full z-50 mt-2 max-h-[min(420px,calc(100vh-4rem))] w-56 overscroll-contain overflow-y-auto rounded-2xl border border-neutral-200/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.08)] max-[480px]:max-h-[208px]"
+                className="artifact-language-menu absolute right-0 top-full z-50 mt-2 max-h-[min(420px,calc(100vh-4rem))] w-56 overscroll-contain overflow-y-auto rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.22)] max-[480px]:max-h-[208px]"
               >
                 {CODE_LANGUAGES.map((option, index) => {
                   const selected = option.value === language;

@@ -633,7 +633,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
               <button
                 type="button"
                 onClick={() => setShowDiscardConfirm(false)}
-                className="rounded-[4px] border border-amber-300 bg-white px-2 py-0.5 text-[11px] font-medium text-amber-950 hover:bg-amber-100/60 cursor-pointer"
+                className="rounded-[4px] border border-amber-500/35 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-medium text-amber-500 hover:bg-amber-500/10 cursor-pointer"
               >
                 Keep editing
               </button>
@@ -644,7 +644,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                   setShowDiscardConfirm(false);
                   onClose();
                 }}
-                className="rounded-[4px] border-0 bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-neutral-800 cursor-pointer"
+                className="rounded-[4px] border-0 bg-[var(--text-strong,#171717)] px-2 py-0.5 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 cursor-pointer"
               >
                 Discard
               </button>
@@ -687,7 +687,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                         }}
                         className={`h-[26px] rounded-[4px] border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
                           isActive
-                            ? "border-neutral-900 bg-neutral-900 text-white"
+                            ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                             : "border-[var(--border-weak,rgba(0,0,0,0.11))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                         }`}
                       >
@@ -742,7 +742,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                       <span
                         className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-medium shrink-0 ${
                           isCustomTemplateActive
-                            ? "bg-neutral-900 text-white"
+                            ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                             : "bg-[var(--surface-inset,#f0f0f0)] text-[var(--text-weak,#5c5c5c)]"
                         }`}
                       >
@@ -850,7 +850,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                                 }}
                                 className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-medium transition-colors cursor-pointer shrink-0 ${
                                   isDefaultThis
-                                    ? "border border-neutral-900 bg-neutral-900 text-white"
+                                    ? "border border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                                     : "border border-transparent bg-[var(--surface-inset,#f0f0f0)] text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
                                 }`}
                               >
@@ -912,7 +912,7 @@ export const PromptGenieSettingsModal: React.FC<PromptGenieSettingsModalProps> =
                       onClick={handleToggleTasteLearning}
                       className={`inline-flex h-6 items-center rounded-[4px] border px-2 text-[10.5px] font-medium transition-colors cursor-pointer ${
                         tasteProfile.enabled
-                          ? "border-neutral-900 bg-neutral-900 text-white"
+                          ? "border-[var(--text-strong,#171717)] bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)]"
                           : "border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)]"
                       }`}
                     >

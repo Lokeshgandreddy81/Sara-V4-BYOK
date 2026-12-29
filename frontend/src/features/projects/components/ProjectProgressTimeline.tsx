@@ -41,7 +41,7 @@ function updateProjectTask(project: ProjectItem, taskId: string, task: ProjectTa
 }
 
 const inputClass =
-  "min-h-11 min-w-0 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-base text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10 sm:min-h-0 sm:text-sm";
+  "min-h-11 min-w-0 w-full rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-base text-[var(--text-strong,#161616)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))] sm:min-h-0 sm:text-sm";
 
 export const ProjectProgressTimeline: React.FC<ProjectProgressTimelineProps> = ({
   project,
@@ -201,7 +201,7 @@ export const ProjectProgressTimeline: React.FC<ProjectProgressTimelineProps> = (
             setEditingId(null);
             setDraft(emptyDraft());
           }}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-4 py-2 text-xs font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)]"
         >
           <X size={13} /> Cancel
         </button>
@@ -212,7 +212,7 @@ export const ProjectProgressTimeline: React.FC<ProjectProgressTimelineProps> = (
   return (
     <section
       aria-labelledby="project-progress-heading"
-      className="mb-8 rounded-3xl border border-neutral-200/80 bg-white p-5 shadow-xs sm:p-6"
+      className="mb-8 rounded-3xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] p-5 shadow-xs sm:p-6"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -237,7 +237,7 @@ export const ProjectProgressTimeline: React.FC<ProjectProgressTimelineProps> = (
               setDraft(emptyDraft());
               setIsAdding(true);
             }}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-800 hover:bg-neutral-50"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 self-start rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-4 py-2 text-xs font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
           >
             <Plus size={14} /> Add task
           </button>

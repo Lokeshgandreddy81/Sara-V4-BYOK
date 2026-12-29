@@ -772,7 +772,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
   };
 
   return (
-    <div className="flex-1 w-full h-full bg-white flex flex-col font-sans overflow-y-auto">
+    <div className="flex-1 w-full h-full bg-[var(--surface-base,#ffffff)] flex flex-col font-sans overflow-y-auto">
       <div className="w-full px-6 sm:px-8 md:px-10 lg:px-12 pb-12 pt-2 md:pt-8">
         <div className="flex items-center justify-between max-md:pl-9">
           <div>
@@ -902,7 +902,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                       id="artifact-create-menu"
                       role="group"
                       aria-label="Create an artifact"
-                      className="absolute right-0 top-[calc(100%+10px)] z-40 w-56 rounded-2xl border border-neutral-200/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.12)]"
+                      className="absolute right-0 top-[calc(100%+10px)] z-40 w-56 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.22)]"
                     >
                       <button
                         type="button"
@@ -970,7 +970,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                   aria-label="Sort artifacts"
                   aria-hidden={!isSortMenuOpen}
                   inert={!isSortMenuOpen}
-                  className={`absolute left-0 top-full z-50 mt-2 w-52 origin-top-left rounded-2xl border border-neutral-200/60 bg-white p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.12)] transition-[opacity,transform,visibility] duration-150 ease-out motion-reduce:transition-none ${
+                  className={`absolute left-0 top-full z-50 mt-2 w-52 origin-top-left rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.22)] transition-[opacity,transform,visibility] duration-150 ease-out motion-reduce:transition-none ${
                     isSortMenuOpen
                       ? "visible translate-y-0 scale-100 opacity-100"
                       : "invisible pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
@@ -1180,7 +1180,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
             return (
               <article
                 key={art.id}
-                className="relative overflow-hidden rounded-2xl border border-neutral-200/60 bg-white transition-all hover:border-neutral-300 hover:shadow-xs"
+                className="relative overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] transition-all hover:border-[var(--border-strong,rgba(0,0,0,0.22))] hover:shadow-xs"
               >
                 <button
                   type="button"
@@ -1333,7 +1333,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[min(88vh,920px)] w-full max-w-6xl flex-col rounded-[28px] border border-neutral-200/60 bg-white p-5 shadow-[0_28px_90px_rgba(0,0,0,0.22)] md:p-7"
+            className="flex max-h-[min(88vh,920px)] w-full max-w-6xl flex-col rounded-[28px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-5 shadow-[0_28px_90px_rgba(0,0,0,0.32)] md:p-7"
           >
             <div className="flex items-center justify-between pb-4 border-b border-neutral-200/60 max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
               <div className="min-w-0 pr-4 max-sm:pr-0">
@@ -1354,7 +1354,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                   type="button"
                   aria-label="Export artifact"
                   onClick={() => exportArtifact(selectedArtifact)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-neutral-200/60 bg-white px-3 text-[11px] font-medium text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50 hover:text-neutral-950 active:scale-95"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-2xs transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] active:scale-95"
                 >
                   <Download size={13} />
                   <span>Export</span>
@@ -1367,7 +1367,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                       : "Copy content"
                   }
                   onClick={() => handleCopy(selectedArtifact.id, selectedArtifact.content)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-neutral-200/60 bg-white px-3 text-[11px] font-medium text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50 hover:text-neutral-950 active:scale-95"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-2xs transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] active:scale-95"
                 >
                   {copiedId === selectedArtifact.id ? (
                     <>
@@ -1420,7 +1420,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                     value={collectionDraft}
                     onChange={(event) => setCollectionDraft(event.target.value)}
                     placeholder="e.g. Biology revision"
-                    className="h-10 rounded-xl border border-neutral-200/60 bg-white px-3 text-sm text-neutral-900 outline-none transition focus:border-neutral-400 focus:ring-2 focus:ring-neutral-100"
+                    className="h-10 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 text-sm text-[var(--text-strong,#161616)] outline-none transition focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                   />
                 </label>
                 <label className="grid gap-1.5 text-xs font-medium text-neutral-600">
@@ -1431,14 +1431,14 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                     value={tagsDraft}
                     onChange={(event) => setTagsDraft(event.target.value)}
                     placeholder="exam, chapter 4, review"
-                    className="h-10 rounded-xl border border-neutral-200/60 bg-white px-3 text-sm text-neutral-900 outline-none transition focus:border-neutral-400 focus:ring-2 focus:ring-neutral-100"
+                    className="h-10 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 text-sm text-[var(--text-strong,#161616)] outline-none transition focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-2 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                   />
                 </label>
                 <button
                   type="button"
                   disabled={organizationSavingId === selectedArtifact.id}
                   onClick={() => void handleSaveOrganization()}
-                  className="h-9 rounded-full bg-neutral-900 px-4 text-xs font-medium text-white shadow-xs transition-all hover:bg-neutral-800 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 disabled:opacity-50"
+                  className="h-9 rounded-full bg-[var(--text-strong,#171717)] px-4 text-xs font-medium text-[var(--surface-base,#ffffff)] shadow-xs transition-all hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] focus-visible:ring-offset-2 disabled:opacity-50"
                 >
                   {organizationSavingId === selectedArtifact.id ? "Saving…" : "Save"}
                 </button>
@@ -1446,7 +1446,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
             )}
 
             {compareVersion && (
-              <div className="mb-5 overflow-hidden rounded-2xl border border-neutral-200/60 bg-white shadow-xs">
+              <div className="mb-5 overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200/60 bg-neutral-50/80 px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-serif text-xs font-semibold tracking-tight text-neutral-950">
@@ -1475,7 +1475,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                         onClick={() => setDiffViewMode("split")}
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer border-0 ${
                           diffViewMode === "split"
-                            ? "bg-white text-neutral-900 shadow-2xs"
+                            ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-2xs"
                             : "text-neutral-600 hover:text-neutral-900"
                         }`}
                       >
@@ -1487,7 +1487,7 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
                         onClick={() => setDiffViewMode("unified")}
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer border-0 ${
                           diffViewMode === "unified"
-                            ? "bg-white text-neutral-900 shadow-2xs"
+                            ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-2xs"
                             : "text-neutral-600 hover:text-neutral-900"
                         }`}
                       >

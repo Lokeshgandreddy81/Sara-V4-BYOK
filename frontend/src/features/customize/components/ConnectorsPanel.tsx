@@ -85,10 +85,10 @@ function WebSearchRow({
   };
 
   return (
-    <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
+    <section className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]">
       <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)]">
             <Globe size={14} strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
@@ -222,7 +222,7 @@ function CatalogCard({
   const [token, setToken] = useState("");
   const needsReconnect = Boolean(connectedServer?.needsReconnect);
   return (
-    <section className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50">
+    <section className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]">
       <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <CatalogLogo
@@ -680,7 +680,7 @@ const CORE_CONNECTOR_IDS = new Set<string>([
         )}
       </section>
 
-      <section className="rounded-2xl border-0 bg-white p-5">
+      <section className="rounded-2xl border-0 bg-[var(--surface-raised,#fafafa)] p-5">
         <div className="flex items-start gap-3">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
             <Plug size={17} />
@@ -748,7 +748,7 @@ const CORE_CONNECTOR_IDS = new Set<string>([
               type="button"
               disabled={busy || atLimit || !custom.name.trim() || !custom.url.trim()}
               onClick={() => void signIn({ name: custom.name, url: custom.url })}
-              className="shrink-0 cursor-pointer rounded-full border border-neutral-300 bg-white px-4 py-1.5 text-[11.5px] font-medium text-neutral-900 hover:bg-neutral-50 disabled:cursor-default disabled:opacity-50"
+              className="shrink-0 cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-4 py-1.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] disabled:cursor-default disabled:opacity-50"
             >
               Sign in with OAuth
             </button>
@@ -802,7 +802,7 @@ function OAuthClientForm({
     <section
       ref={sectionRef}
       aria-label={`OAuth app for ${serverName}`}
-      className="scroll-mt-6 rounded-2xl border-0 bg-white p-5"
+      className="scroll-mt-6 rounded-2xl border-0 bg-[var(--surface-raised,#fafafa)] p-5"
     >
       <h3 className="text-[14px] font-semibold text-neutral-900">
         {replacingExisting

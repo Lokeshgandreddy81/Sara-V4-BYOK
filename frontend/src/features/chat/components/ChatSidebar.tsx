@@ -220,12 +220,12 @@ export const ActiveRunsTray: React.FC<{
                 <span className="min-w-0 flex-1 truncate text-[13px] font-medium leading-[18px] text-inherit">
                   {run.title}
                 </span>
-                <span className="max-w-[42%] shrink-0 truncate text-[11px] leading-4 text-neutral-500">
+                <span className="max-w-[42%] shrink-0 truncate text-[11px] leading-4 text-[var(--text-muted,#808080)]">
                   {statusLabel}
                 </span>
                 {run.isUnread && (
                   <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-900"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-strong,#161616)]"
                     aria-label="Unread completion"
                   />
                 )}
@@ -236,7 +236,7 @@ export const ActiveRunsTray: React.FC<{
                   onClick={() => onStopRun(run.runKey)}
                   aria-label={`Stop ${run.title}`}
                   title="Stop run"
-                  className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-neutral-400 transition-colors hover:bg-black/[0.06] hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500"
+                  className="ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                 >
                   <CircleStop size={14} aria-hidden="true" />
                 </button>

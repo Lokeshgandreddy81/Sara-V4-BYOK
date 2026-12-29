@@ -110,20 +110,20 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
         if (e.target === e.currentTarget && !isSaving) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-3.5">
+      <div className="w-full max-w-lg rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-100 text-neutral-800">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]">
               <Brain size={15} />
             </span>
             <div>
               <h2
                 id="save-to-memory-title"
-                className="text-sm font-semibold text-neutral-900 leading-tight"
+                className="text-sm font-semibold text-[var(--text-strong,#161616)] leading-tight"
               >
                 Save to Persistent Memory
               </h2>
-              <p className="text-[11px] text-neutral-500">
+              <p className="text-[11px] text-[var(--text-muted,#808080)]">
                 From {sourceRole === "user" ? "your message" : "Sara's reply"} · Edit before saving
               </p>
             </div>
@@ -133,7 +133,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
             onClick={onClose}
             disabled={isSaving}
             aria-label="Close save to memory modal"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer disabled:opacity-50"
           >
             <X size={15} />
           </button>
@@ -143,7 +143,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
           <div>
             <label
               htmlFor="save-memory-content"
-              className="block text-xs font-medium text-neutral-700 mb-1.5"
+              className="block text-xs font-medium text-[var(--text-weak,#5c5c5c)] mb-1.5"
             >
               Memory content
             </label>
@@ -154,11 +154,11 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Distill the preference, fact, or project note to remember..."
-              className="w-full rounded-xl border border-neutral-200 bg-neutral-50/50 px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:bg-white focus:outline-none resize-y"
+              className="w-full rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-sm text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:bg-[var(--surface-base,#ffffff)] focus:outline-none resize-y"
               maxLength={2000}
               required
             />
-            <div className="mt-1 flex items-center justify-between text-[11px] text-neutral-400">
+            <div className="mt-1 flex items-center justify-between text-[11px] text-[var(--text-muted,#808080)]">
               <span>Included automatically in relevant future conversations</span>
               <span>{content.length}/2000</span>
             </div>
@@ -168,7 +168,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
             <div>
               <label
                 htmlFor="save-memory-category"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-[var(--text-weak,#5c5c5c)] mb-1.5"
               >
                 Category
               </label>
@@ -177,7 +177,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
                 data-testid="save-memory-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as MemoryCategory)}
-                className="w-full rounded-lg border border-neutral-200 bg-white px-2.5 py-2 text-xs text-neutral-900 focus:border-neutral-400 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-xs text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
               >
                 {MEMORY_CATEGORIES.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -189,7 +189,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
             <div>
               <label
                 htmlFor="save-memory-tags"
-                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                className="block text-xs font-medium text-[var(--text-weak,#5c5c5c)] mb-1.5"
               >
                 Tags (comma-separated)
               </label>
@@ -200,13 +200,13 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
                 value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)}
                 placeholder="e.g. architecture, typescript"
-                className="w-full rounded-lg border border-neutral-200 bg-white px-2.5 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-2 text-xs text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
               />
             </div>
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-200/60 bg-rose-50/70 px-3 py-2 text-xs text-rose-700">
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-500">
               {error}
             </div>
           )}
@@ -216,7 +216,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="rounded-full border border-neutral-200/60 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-50 transition-colors cursor-pointer disabled:opacity-50"
+              className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -224,7 +224,7 @@ export const SaveToMemoryModal: React.FC<SaveToMemoryModalProps> = ({
               type="submit"
               data-testid="save-memory-submit"
               disabled={isSaving || !content.trim()}
-              className="inline-flex items-center gap-1.5 rounded-full border-0 bg-neutral-700 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3.5 py-1.5 text-xs font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 transition-colors cursor-pointer disabled:opacity-50"
             >
               {isSaving ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
               Save to Memory

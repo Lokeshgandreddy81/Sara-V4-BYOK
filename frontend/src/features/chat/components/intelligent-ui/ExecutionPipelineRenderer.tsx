@@ -22,7 +22,7 @@ export const ExecutionPipelineRenderer: React.FC<ExecutionPipelineRendererProps>
 
   return (
     <section
-      className="@container my-5 w-full rounded-2xl border border-neutral-200/80 bg-white p-5 sm:p-6 shadow-2xs space-y-5"
+      className="@container my-5 w-full rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] p-5 sm:p-6 shadow-2xs space-y-5"
       aria-label="Execution pipeline"
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -159,15 +159,15 @@ export const ExecutionPipelineRenderer: React.FC<ExecutionPipelineRendererProps>
           </div>
 
           {activeStage.description && (
-            <p className="mt-2 text-[13px] leading-5 text-neutral-700">{activeStage.description}</p>
+            <p className="mt-2 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">{activeStage.description}</p>
           )}
 
           {activeStage.internalMechanism && (
-            <div className="mt-3.5 rounded-lg border border-neutral-200/60 bg-white/80 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-500">
+            <div className="mt-3.5 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-base,#ffffff)] p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-muted,#808080)]">
                 How it works
               </p>
-              <p className="mt-1 text-[13px] leading-5 text-neutral-700">
+              <p className="mt-1 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
                 {activeStage.internalMechanism}
               </p>
             </div>

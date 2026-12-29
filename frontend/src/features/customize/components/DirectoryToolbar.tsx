@@ -67,9 +67,9 @@ export function DirectoryToolbar<Option extends string>({
         <div
           role="listbox"
           aria-label="Filter"
-          className="absolute right-0 top-full z-40 mt-2 max-h-[70vh] w-60 overflow-y-auto rounded-2xl bg-white p-1.5 text-[13px] text-neutral-700 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80"
+          className="absolute right-0 top-full z-40 mt-2 max-h-[70vh] w-60 overflow-y-auto rounded-2xl bg-[var(--surface-base,#ffffff)] p-1.5 text-[13px] text-[var(--text-weak,#5c5c5c)] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.28)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.12))]"
         >
-          <div className="px-2.5 pt-1.5 pb-2 text-[11.5px] tabular-nums text-neutral-500">
+          <div className="px-2.5 pt-1.5 pb-2 text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
             {count}
           </div>
           {options.map((option) => (

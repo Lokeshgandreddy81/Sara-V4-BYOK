@@ -187,9 +187,9 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
   };
 
   return (
-    <div className="flex-1 w-full h-full bg-white flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
+    <div className="flex-1 w-full h-full bg-[var(--surface-base,#ffffff)] flex flex-col font-sans select-none overflow-hidden animate-in fade-in duration-150">
       {/* Compact project breadcrumb bar */}
-      <header className="w-full shrink-0 bg-white border-b border-neutral-200/60">
+      <header className="w-full shrink-0 bg-[var(--surface-base,#ffffff)] border-b border-[var(--border-weak,rgba(0,0,0,0.08))]">
         <div className="w-full pl-15 pr-4 sm:pr-6 md:pl-9 h-14 flex items-center justify-start gap-3">
           {/* Left: Breadcrumbs */}
           <div className="flex items-center gap-2 text-[14px]">
@@ -215,7 +215,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
               {isHeaderMenuOpen && (
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute left-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-xl border border-neutral-200/60 py-1.5 z-40 text-xs animate-in fade-in zoom-in-95 duration-100"
+                  className="absolute left-0 top-full mt-2 w-48 bg-[var(--surface-base,#ffffff)] rounded-2xl shadow-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] py-1.5 z-40 text-xs animate-in fade-in zoom-in-95 duration-100"
                 >
                   <button
                     type="button"
@@ -314,7 +314,7 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
                       value={sessionSearch}
                       onChange={(event) => setSessionSearch(event.target.value)}
                       placeholder="Search sessions..."
-                      className="h-8 w-full rounded-full border border-neutral-200/60 bg-white pl-8 pr-8 text-[12px] text-neutral-800 placeholder:text-neutral-400 outline-none transition-colors focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900/10"
+                      className="h-8 w-full rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] pl-8 pr-8 text-[12px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] outline-none transition-colors focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:ring-1 focus:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                     />
                     <button
                       type="button"

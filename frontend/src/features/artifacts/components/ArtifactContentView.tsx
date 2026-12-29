@@ -110,7 +110,7 @@ const ArtifactDiagramPreviewHost: React.FC<{ children: React.ReactNode }> = ({ c
             role="dialog"
             aria-modal="true"
             aria-label={activePreview.title || "Interactive diagram preview"}
-            className="flex h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="flex h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-[var(--surface-base,#ffffff)] shadow-2xl"
           >
             <header className="flex shrink-0 items-center gap-3 border-b border-neutral-200/70 px-5 py-3">
               <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-neutral-900">
@@ -216,7 +216,7 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
     if (visualClassification.kind === "mermaid") {
       return (
         <ArtifactDiagramPreviewHost>
-          <div className="min-h-0 flex-1 overflow-auto bg-white p-4">
+          <div className="min-h-0 flex-1 overflow-auto bg-[var(--surface-base,#ffffff)] p-4">
             <MermaidRenderer
               chart={visualClassification.chart}
               title={visualClassification.title}
@@ -228,7 +228,7 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
     }
     if (visualClassification.kind === "intelligent-ui") {
       return (
-        <div className="min-h-0 flex-1 overflow-auto bg-white p-4">
+        <div className="min-h-0 flex-1 overflow-auto bg-[var(--surface-base,#ffffff)] p-4">
           <IntelligentUiDispatcher
             payload={visualClassification.payload}
             fenceType={visualClassification.fenceType}
@@ -253,17 +253,17 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
   };
 
   return (
-    <section className="artifact-code-view flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-neutral-200/60 bg-white text-[13px] text-neutral-800 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-      <header className="flex h-11 shrink-0 items-center justify-between border-b border-neutral-200/60 bg-neutral-50/60 px-4">
+    <section className="artifact-code-view flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[13px] text-[var(--text-strong,#161616)] shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+      <header className="flex h-11 shrink-0 items-center justify-between border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-4">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-medium text-neutral-600">
+          <span className="font-mono text-xs font-medium text-[var(--text-weak,#5c5c5c)]">
             {language || "text"}
           </span>
           {canRenderLive && (
             <div
               role="tablist"
               aria-label="Preview and code views"
-              className="inline-flex items-center rounded-full bg-neutral-200/60 p-0.5"
+              className="inline-flex items-center rounded-full bg-[var(--surface-inset,#ededed)] p-0.5"
             >
               <button
                 type="button"
@@ -272,8 +272,8 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
                 onClick={() => setActiveTab("preview")}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   activeTab === "preview"
-                    ? "bg-white text-neutral-900 shadow-sm"
-                    : "text-neutral-600 hover:text-neutral-900"
+                    ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-sm"
+                    : "text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
                 }`}
               >
                 <Eye size={12} />
@@ -286,8 +286,8 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
                 onClick={() => setActiveTab("code")}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                   activeTab === "code"
-                    ? "bg-white text-neutral-900 shadow-sm"
-                    : "text-neutral-600 hover:text-neutral-900"
+                    ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] shadow-sm"
+                    : "text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
                 }`}
               >
                 <Code2 size={12} />
@@ -298,18 +298,18 @@ export const ArtifactContentView: React.FC<ArtifactContentViewProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] tabular-nums text-neutral-400">
+          <span className="text-[11px] tabular-nums text-[var(--text-muted,#808080)]">
             {lineCount} {lineCount === 1 ? "line" : "lines"}
           </span>
-          <span className="text-[11px] text-neutral-300">·</span>
-          <span className="text-[11px] tabular-nums text-neutral-400">
+          <span className="text-[11px] text-[var(--text-muted,#808080)]">·</span>
+          <span className="text-[11px] tabular-nums text-[var(--text-muted,#808080)]">
             {formatArtifactSize(new Blob([content]).size)}
           </span>
           <button
             type="button"
             aria-label={hasCopied ? "Code copied to clipboard" : "Copy code"}
             onClick={handleCopy}
-            className="inline-flex h-7 items-center gap-1.5 rounded-full border border-neutral-200/60 bg-white px-2.5 text-[11px] font-medium text-neutral-700 shadow-xs transition-colors hover:bg-neutral-50 hover:text-neutral-900"
+            className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-xs transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
           >
             {hasCopied ? (
               <>
@@ -646,7 +646,7 @@ const MarkdownDocument: React.FC<{ content: string }> = ({ content }) => {
     );
   }
   return (
-    <article className="h-full overflow-y-auto rounded-2xl border border-neutral-200/60 bg-white px-7 py-6">
+    <article className="h-full overflow-y-auto rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-7 py-6">
       {blocks.length ? blocks : <p className="text-sm text-neutral-400">This document is empty.</p>}
     </article>
   );

@@ -109,15 +109,15 @@ const AttachmentSidePreviewPanel: React.FC<AttachmentSidePreviewPanelProps> = ({
       role="dialog"
       aria-modal="false"
       aria-label={`Preview ${file.name}`}
-      className="fixed inset-y-0 right-0 z-[115] flex w-full sm:w-1/2 flex-col border-l border-neutral-200/90 bg-white shadow-[-12px_0_40px_-16px_rgba(0,0,0,0.12)] animate-in slide-in-from-right-4 duration-200"
+      className="fixed inset-y-0 right-0 z-[115] flex w-full sm:w-1/2 flex-col border-l border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] shadow-[-12px_0_40px_-16px_rgba(0,0,0,0.18)] animate-in slide-in-from-right-4 duration-200"
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200/80 bg-white px-4 py-3">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span className="shrink-0 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-600">
+          <span className="shrink-0 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#ededed)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--text-weak,#5c5c5c)]">
             {meta.label}
           </span>
           <div className="min-w-0">
-            <div className="truncate text-[13px] font-semibold text-neutral-900" title={file.name}>
+            <div className="truncate text-[13px] font-semibold text-[var(--text-strong,#161616)]" title={file.name}>
               {file.name}
             </div>
             <div className="text-[11px] text-neutral-400 tabular-nums">
@@ -145,11 +145,11 @@ const AttachmentSidePreviewPanel: React.FC<AttachmentSidePreviewPanelProps> = ({
             className="block h-full w-full border-0 bg-white"
           />
         ) : file.content ? (
-          <pre className="m-0 min-h-full whitespace-pre-wrap break-words bg-white p-5 font-mono text-[12.5px] leading-[1.6] text-neutral-800">
+          <pre className="m-0 min-h-full whitespace-pre-wrap break-words bg-[var(--surface-base,#ffffff)] p-5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-strong,#161616)]">
             {file.content}
           </pre>
         ) : (
-          <div className="flex h-full items-center justify-center p-6 text-xs text-neutral-500">
+          <div className="flex h-full items-center justify-center p-6 text-xs text-[var(--text-muted,#808080)]">
             No preview content available for this file.
           </div>
         )}

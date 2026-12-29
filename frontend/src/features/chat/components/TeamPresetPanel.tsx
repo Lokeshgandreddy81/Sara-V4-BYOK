@@ -364,7 +364,7 @@ function TeamPresetEditorModal({
                         value={member.id}
                         onChange={(event) => onUpdateMember(index, { id: event.target.value })}
                         placeholder="id (e.g. researcher)"
-                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
                       />
                     </label>
                     <label className="block text-[11px] text-[var(--text-muted,#808080)]">
@@ -376,7 +376,7 @@ function TeamPresetEditorModal({
                         value={member.name}
                         onChange={(event) => onUpdateMember(index, { name: event.target.value })}
                         placeholder="Name"
-                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
                       />
                     </label>
                   </div>
@@ -408,7 +408,7 @@ function TeamPresetEditorModal({
                         value={member.role}
                         onChange={(event) => onUpdateMember(index, { role: event.target.value })}
                         placeholder="Role"
-                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                        className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
                       />
                     </label>
                   </div>
@@ -422,7 +422,7 @@ function TeamPresetEditorModal({
                       value={member.objective}
                       onChange={(event) => onUpdateMember(index, { objective: event.target.value })}
                       placeholder="Objective"
-                      className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                      className="mt-1 h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
                     />
                   </label>
 
@@ -505,7 +505,7 @@ function TeamPresetEditorModal({
                         onUpdateMember(index, { customModel: event.target.value })
                       }
                       placeholder="Upstream model ID (e.g. gpt-4o-mini)"
-                      className="h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-white px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-neutral-900 focus:outline-none"
+                      className="h-8 w-full rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[12px] text-[var(--text-strong,#161616)] focus:border-[var(--border-strong,rgba(0,0,0,0.28))] focus:outline-none"
                     />
                   )}
 
@@ -557,7 +557,7 @@ function TeamPresetEditorModal({
             type="button"
             data-testid="team-preset-cancel"
             onClick={onClose}
-            className="h-8 cursor-pointer rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-white px-3.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
+            className="h-8 cursor-pointer rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-[var(--surface-base,#ffffff)] px-3.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
           >
             Cancel
           </button>

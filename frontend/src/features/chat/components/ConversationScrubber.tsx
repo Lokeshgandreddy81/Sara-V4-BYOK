@@ -222,11 +222,11 @@ export const ConversationScrubber: React.FC<ConversationScrubberProps> = ({
           id={`message-preview-${hoveredTurn.id}`}
           role="tooltip"
           style={{ top: popoverTop ?? "50%" }}
-          className="pointer-events-none absolute left-full z-50 ml-3 w-[min(336px,calc(100vw-5rem))] -translate-y-1/2 rounded-[14px] border-0 bg-white/98 p-3.5 text-left ring-1 ring-black/[0.06] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.14),0_4px_12px_-2px_rgba(0,0,0,0.06)] backdrop-blur-md animate-in fade-in duration-100"
+          className="pointer-events-none absolute left-full z-50 ml-3 w-[min(336px,calc(100vw-5rem))] -translate-y-1/2 rounded-[14px] border-0 bg-[var(--surface-base,#ffffff)] p-3.5 text-left ring-1 ring-[var(--border-weak,rgba(0,0,0,0.10))] shadow-[0_14px_38px_-10px_rgba(0,0,0,0.22),0_4px_12px_-2px_rgba(0,0,0,0.10)] backdrop-blur-md animate-in fade-in duration-100"
         >
           <p
             data-testid="message-preview-text"
-            className="line-clamp-3 text-[13.5px] font-[530] leading-[1.45] tracking-[-0.01em] text-neutral-950"
+            className="line-clamp-3 text-[13.5px] font-[530] leading-[1.45] tracking-[-0.01em] text-[var(--text-strong,#161616)]"
           >
             {hoveredTurn.promptPreview}
           </p>

@@ -885,10 +885,10 @@ export function ModelCatalogModal({
                               }`}
                             >
                               <span className="min-w-0">
-                                <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                <span className="block truncate text-[13px] font-semibold leading-snug text-[var(--text-strong,#161616)]">
                                   {stripFreeSuffix(model.name)}
                                 </span>
-                                <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
                                   {googleModelNotListed
                                     ? "Not listed"
                                     : describeModelCapabilities(getModelMeta(model.id))}
@@ -902,7 +902,7 @@ export function ModelCatalogModal({
                                     </span>
                                   )}
                                 {isSelected && !googleModelNotListed && (
-                                  <Check size={15} className="shrink-0 text-neutral-950" />
+                                  <Check size={15} className="shrink-0 text-[var(--text-strong,#161616)]" />
                                 )}
                               </span>
                             </button>
@@ -941,7 +941,7 @@ export function ModelCatalogModal({
                                     Live
                                   </span>
                                   {isLiveSelected && (
-                                    <Check size={15} className="shrink-0 text-neutral-950" />
+                                    <Check size={15} className="shrink-0 text-[var(--text-strong,#161616)]" />
                                   )}
                                 </span>
                               </button>

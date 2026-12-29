@@ -196,7 +196,7 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
           {snapshot.percentUsed}%
         </span>
         {isDowngrading && (
-          <span className="rounded-full bg-white/70 px-1.5 py-0.2 text-[10px]">
+          <span className="rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.2 text-[10px]">
             → {snapshot.fallbackModelId}
           </span>
         )}
@@ -207,13 +207,13 @@ export const LiveBudgetPill: React.FC<LiveBudgetPillProps> = ({
           role="dialog"
           aria-label="BYOK Spend & Burn-Rate Forecast"
           data-testid="live-budget-popover"
-          className="absolute right-0 top-full z-40 mt-2 w-80 rounded-2xl border border-neutral-200/60 bg-white p-4 shadow-xl text-left tabular-nums"
+          className="absolute right-0 top-full z-40 mt-2 w-80 rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] p-4 shadow-xl text-left tabular-nums"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-neutral-900">
+            <span className="text-xs font-semibold text-[var(--text-strong,#161616)]">
               BYOK Spend &amp; Burn Forecast
             </span>
-            <span className="text-[11px] font-mono text-neutral-500">
+            <span className="text-[11px] font-mono text-[var(--text-muted,#808080)]">
               {snapshot.percentUsed}% used
             </span>
           </div>

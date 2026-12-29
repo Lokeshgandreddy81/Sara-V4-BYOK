@@ -51,12 +51,12 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
   };
 
   return (
-    <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-white text-neutral-900">
-      <header className="flex h-14 shrink-0 items-center border-b border-neutral-100 pl-15 pr-5 sm:pr-8 md:pl-9">
+    <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]">
+      <header className="flex h-14 shrink-0 items-center border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pl-15 pr-5 sm:pr-8 md:pl-9">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[12px] font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+          className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
         >
           <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
           Back to chat
@@ -64,9 +64,9 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
       </header>
 
       <section className="mx-auto w-full max-w-[920px] px-5 pb-12 pt-9 sm:px-8 sm:pt-12">
-        <div className="mb-7 flex items-end justify-between gap-4 border-b border-neutral-100 pb-6">
+        <div className="mb-7 flex items-end justify-between gap-4 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-6">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted,#808080)]">
               <Archive size={14} strokeWidth={1.8} aria-hidden="true" />
               Chat history
             </div>
@@ -94,19 +94,19 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
         )}
 
         {archivedConversations.length === 0 ? (
-          <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[10px] border-0 bg-[var(--surface-raised,#fafafa)] px-6 text-center shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] bg-white text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.10)]">
+          <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[10px] border-0 bg-[var(--surface-raised,#fafafa)] px-6 text-center shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.10))]">
               <Archive size={18} strokeWidth={1.7} aria-hidden="true" />
             </span>
             <h2 className="text-[14px] font-medium tracking-[-0.01em] text-[var(--text-strong,#161616)]">
               No archived chats yet
             </h2>
-            <p className="mt-1.5 max-w-sm text-[12px] leading-5 text-neutral-500">
+            <p className="mt-1.5 max-w-sm text-[12px] leading-5 text-[var(--text-muted,#808080)]">
               Chats you archive will appear here. You can restore them whenever you need them.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-neutral-100 rounded-2xl border-0 bg-white shadow-xs">
+          <div className="divide-y divide-[var(--border-weak,rgba(0,0,0,0.08))] rounded-2xl border-0 bg-[var(--surface-raised,#fafafa)] shadow-xs">
             {archivedConversations.map((conversation) => {
               const isBusy = busyId === conversation.id;
               const preview = [...conversation.messages]
@@ -116,7 +116,7 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
               return (
                 <article
                   key={conversation.id}
-                  className="flex flex-col gap-3 px-4 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-neutral-50/70 sm:flex-row sm:items-center sm:px-5"
+                  className="flex flex-col gap-3 px-4 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-[var(--surface-inset,#ededed)] sm:flex-row sm:items-center sm:px-5"
                 >
                   <button
                     type="button"

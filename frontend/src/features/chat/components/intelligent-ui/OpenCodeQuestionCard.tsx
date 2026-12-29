@@ -50,7 +50,7 @@ export const OpenCodeQuestionMark: React.FC<OpenCodeQuestionMarkProps> = ({
       } ${
         picked
           ? "bg-[var(--accent-brand,#3b5cf6)] shadow-none"
-          : "bg-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.20)]"
+          : "bg-[var(--surface-base,#ffffff)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.20))]"
       }`}
     >
       {multi ? (
@@ -120,7 +120,7 @@ export const OpenCodeQuestionOption: React.FC<OpenCodeQuestionOptionProps> = ({
           aria-hidden="true"
           className={`inline-flex h-[20px] min-w-[20px] shrink-0 items-center justify-center self-center rounded-[5px] px-1.5 text-[10px] font-[440] tabular-nums transition-colors ${
             picked
-              ? "bg-white text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]"
+              ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.12))]"
               : "bg-[var(--surface-raised,#fafafa)] text-[var(--text-muted,#808080)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]"
           }`}
         >

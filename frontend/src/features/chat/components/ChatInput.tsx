@@ -75,7 +75,6 @@ import {
 } from "../../customize/publicApi";
 import { PromptGenieControl, resolvePromptGeniePresetLabel } from "./PromptGenieControl";
 import { PromptGenieReviewBanner } from "./PromptGenieReviewBanner";
-import { PreSendCostPill } from "./PreSendCostPill";
 import {
   createInitialPromptGenieState,
   getOriginalPromptDraft,
@@ -3231,11 +3230,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="h-3.5 w-0.5 shrink-0 rounded-full bg-neutral-400"
+                        className="h-3.5 w-0.5 shrink-0 rounded-full bg-[var(--text-muted,#808080)]"
                         aria-hidden="true"
                       />
                       {locationLabel && (
-                        <span className="shrink-0 rounded-full bg-neutral-200/70 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-700 tabular-nums">
+                        <span className="shrink-0 rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
                           {locationLabel}
                         </span>
                       )}
@@ -3249,7 +3248,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             setEditingQuoteId(quote.id);
                             setEditingQuoteNote(quote.note ?? "");
                           }}
-                          className="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-medium text-neutral-600 border border-neutral-200 hover:bg-neutral-100 hover:text-neutral-900"
+                          className="shrink-0 rounded-full bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] border border-[var(--border-weak,rgba(0,0,0,0.12))] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                           aria-label={quote.note ? "Edit quote note" : "Add note to quote"}
                         >
                           {quote.note ? "Edit note" : "+ Note"}
@@ -3262,7 +3261,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             if (editingQuoteId === quote.id) setEditingQuoteId(null);
                             onRemoveQuote(quote.id);
                           }}
-                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-neutral-400 hover:bg-neutral-200 hover:text-neutral-700 border-0 bg-transparent p-0"
+                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent p-0"
                           aria-label="Remove quote"
                           title="Remove quote"
                         >
@@ -3289,7 +3288,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                           placeholder="Add comment note…"
                           aria-label="Comment note"
                           autoFocus
-                          className="min-w-0 flex-1 rounded-md border border-neutral-200 bg-white px-2 py-0.5 text-[11px] text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                          className="min-w-0 flex-1 rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-strong,#161616)] focus:outline-none focus:ring-1 focus:ring-[var(--border-weak,rgba(0,0,0,0.24))]"
                         />
                         <button
                           type="button"
@@ -3297,13 +3296,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             onUpdateQuoteNote?.(quote.id, editingQuoteNote.trim());
                             setEditingQuoteId(null);
                           }}
-                          className="rounded-md bg-neutral-900 px-2 py-0.5 text-[10px] font-medium text-white hover:bg-neutral-800 border-0"
+                          className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-0.5 text-[10px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 border-0"
                         >
                           Save
                         </button>
                       </div>
                     ) : quote.note ? (
-                      <p className="pl-2.5 text-[11px] font-medium text-neutral-800">
+                      <p className="pl-2.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
                         {quote.note}
                       </p>
                     ) : null}
@@ -5412,60 +5411,62 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-3 py-2.5">
                         <div className="flex min-w-0 items-center gap-1.5">
-                          <span className="text-[13px] font-[530] tracking-[-0.04px] text-neutral-900">
+                          <span className="text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)]">
                             Context
                           </span>
                           {contextUsage.hasCheckpoint && (
-                            <span className="rounded-full border border-neutral-200 bg-white px-1.5 py-0.5 text-[10px] font-medium leading-none text-neutral-600">
+                            <span className="rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--text-weak,#5c5c5c)]">
                               Compacted
                             </span>
                           )}
                         </div>
-                        <span className="text-[13px] font-[530] tracking-[-0.04px] text-neutral-900 tabular-nums">
+                        <span className="text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] tabular-nums">
                           {contextMeter.formattedPercent}
                         </span>
                       </div>
 
                       <div className="px-3 py-2.5 space-y-2.5">
-                        <div className="relative h-1 w-full overflow-hidden rounded-full bg-neutral-100">
+                        <div className="relative h-1 w-full overflow-hidden rounded-full bg-[var(--surface-inset,#ededed)]">
                           <div
                             className={`h-full rounded-full transition-all ${
-                              contextMeter.tone === "warning" ? "bg-neutral-700" : "bg-neutral-900"
+                              contextMeter.tone === "warning"
+                                ? "bg-[var(--text-weak,#5c5c5c)]"
+                                : "bg-[var(--text-strong,#161616)]"
                             }`}
                             style={{ width: `${contextMeter.percent}%` }}
                           />
                           <span
                             aria-hidden="true"
                             title="Auto-compact threshold (80%)"
-                            className="pointer-events-none absolute inset-y-0 left-[80%] w-px bg-neutral-300"
+                            className="pointer-events-none absolute inset-y-0 left-[80%] w-px bg-[var(--border-strong,rgba(0,0,0,0.22))]"
                           />
                         </div>
 
                         <dl className="space-y-1 text-[12px] leading-5 tracking-[-0.02px]">
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-neutral-500">Tokens</dt>
-                            <dd className="font-medium text-neutral-900 tabular-nums">
+                            <dt className="text-[var(--text-muted,#808080)]">Tokens</dt>
+                            <dd className="font-medium text-[var(--text-strong,#161616)] tabular-nums">
                               ~{contextMeter.formattedUsed}{" "}
-                              <span className="font-normal text-neutral-400">
+                              <span className="font-normal text-[var(--text-muted,#808080)]">
                                 / {contextMeter.formattedLimit}
                               </span>
                             </dd>
                           </div>
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-neutral-500">Turns</dt>
-                            <dd className="text-neutral-700 tabular-nums">
+                            <dt className="text-[var(--text-muted,#808080)]">Turns</dt>
+                            <dd className="text-[var(--text-weak,#5c5c5c)] tabular-nums">
                               {contextUsage.messageCount}{" "}
                               {contextUsage.messageCount === 1 ? "message" : "messages"}
                             </dd>
                           </div>
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-neutral-500">Auto-compact</dt>
-                            <dd className="text-neutral-500 tabular-nums">At 80%</dd>
+                            <dt className="text-[var(--text-muted,#808080)]">Auto-compact</dt>
+                            <dd className="text-[var(--text-muted,#808080)] tabular-nums">At 80%</dd>
                           </div>
                         </dl>
                       </div>
 
-                      <div className="border-t border-neutral-100 p-1.5">
+                      <div className="border-t border-[var(--border-weak,rgba(0,0,0,0.08))] p-1.5">
                         {contextUsage.isCompacting ? (
                           <button
                             type="button"
@@ -5473,17 +5474,17 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               contextUsage.onCancelCompact?.();
                               setIsContextMenuOpen(false);
                             }}
-                            className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[12px] font-medium text-neutral-900 hover:bg-neutral-100/80 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[12px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                           >
                             <span className="flex items-center gap-2">
                               <LoaderCircle
                                 size={13}
-                                className="animate-spin text-neutral-600 shrink-0"
+                                className="animate-spin text-[var(--text-weak,#5c5c5c)] shrink-0"
                                 aria-hidden="true"
                               />
                               <span>Cancel compaction</span>
                             </span>
-                            <span className="text-[11px] font-normal text-neutral-400">
+                            <span className="text-[11px] font-normal text-[var(--text-muted,#808080)]">
                               Running
                             </span>
                           </button>
@@ -5500,24 +5501,24 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               contextUsage.onCompact();
                               setIsContextMenuOpen(false);
                             }}
-                            className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[12px] font-medium text-neutral-900 hover:bg-neutral-100/80 transition-colors cursor-pointer border-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                            className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-[12px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                           >
                             <span className="flex items-center gap-2">
                               <Minimize2
                                 size={13}
                                 strokeWidth={1.75}
-                                className="text-neutral-600 shrink-0"
+                                className="text-[var(--text-weak,#5c5c5c)] shrink-0"
                                 aria-hidden="true"
                               />
                               <span>Compact context</span>
                             </span>
                             {contextUsage.canCompact ? (
-                              <kbd className="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 font-mono text-[10px] font-normal text-neutral-500">
+                              <kbd className="rounded border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-normal text-[var(--text-weak,#5c5c5c)]">
                                 /compact
                               </kbd>
                             ) : (
                               contextUsage.disabledReason && (
-                                <span className="truncate max-w-[115px] text-[11px] font-normal text-neutral-400 tabular-nums">
+                                <span className="truncate max-w-[115px] text-[11px] font-normal text-[var(--text-muted,#808080)] tabular-nums">
                                   {contextUsage.disabledReason.replace("Needs at least ", "Min ")}
                                 </span>
                               )
@@ -5528,15 +5529,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     </div>
                   )}
                 </div>
-              )}
-
-              {!chapterContextLabel && (
-                <PreSendCostPill
-                  modelId={selectedModel}
-                  draftText={visibleText}
-                  historyChars={estimatedHistoryChars}
-                  attachmentChars={estimatedAttachmentChars}
-                />
               )}
 
               {!chapterContextLabel && (
@@ -5642,12 +5634,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                           (Boolean(visibleText.trim()) ||
                             visibleAttachments.length > 0 ||
                             quotes.length > 0)
-                            ? "bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95 cursor-pointer"
+                            ? "bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] hover:opacity-90 active:scale-95 cursor-pointer"
                             : "bg-[var(--surface-inset)] text-[var(--text-muted)] opacity-100 cursor-not-allowed"
                         }`}
                       >
                         {visibleIsReadingFiles ? (
-                          <LoaderCircle size={15} className="animate-spin text-neutral-500" />
+                          <LoaderCircle size={15} className="animate-spin text-[var(--text-muted,#808080)]" />
                         ) : (
                           <ArrowUp size={16} strokeWidth={2.5} />
                         )}
@@ -5659,9 +5651,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     onClick={() => onStopThinking?.()}
                     title="Stop generation"
                     aria-label="Stop generation"
-                    className="inline-flex h-11 w-11 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md border-0 bg-transparent p-0 shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer"
+                    className="inline-flex h-11 w-11 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md border-0 bg-transparent p-0 shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
                   >
-                    <span className="flex h-8 w-8 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md bg-neutral-900 text-white transition-all hover:bg-neutral-800 active:scale-95">
+                    <span className="flex h-8 w-8 sm:h-[28px] sm:w-[28px] items-center justify-center rounded-md bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] transition-all hover:opacity-90 active:scale-95">
                       <Square size={12} fill="currentColor" strokeWidth={0} />
                     </span>
                   </button>
@@ -5673,7 +5665,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   onClick={() => onNextPracticeProblem?.()}
                   title="Next problem (Enter)"
                   aria-label="Next problem"
-                  className="inline-flex h-9 sm:h-[28px] shrink-0 items-center gap-1.5 rounded-full border-0 bg-neutral-900 px-3 text-[12px] font-medium text-white transition-all duration-150 hover:bg-neutral-800 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  className="inline-flex h-9 sm:h-[28px] shrink-0 items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-all duration-150 hover:opacity-90 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                 >
                   <span>Next problem</span>
                   <ArrowRight size={13.5} strokeWidth={2.25} aria-hidden="true" />

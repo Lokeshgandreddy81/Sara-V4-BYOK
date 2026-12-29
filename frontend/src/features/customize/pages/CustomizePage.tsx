@@ -831,7 +831,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       {isFilterMenuOpen && (
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-white p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13px] text-neutral-700 select-none max-h-[85vh] overflow-y-auto"
+                          className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[var(--surface-base,#ffffff)] p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.28)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.12))] z-40 animate-in fade-in zoom-in-95 duration-100 text-[13px] text-[var(--text-weak,#5c5c5c)] select-none max-h-[85vh] overflow-y-auto"
                         >
                           <div className="flex items-center justify-between pb-3 border-b border-neutral-100">
                             <span className="font-semibold text-[13.5px] text-neutral-900">
@@ -928,7 +928,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                         }
                                         className={`flex-1 py-1 px-2 rounded-md transition-colors text-center cursor-pointer ${
                                           isSelected
-                                            ? "bg-white text-neutral-950 font-medium shadow-xs"
+                                            ? "bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)] font-medium shadow-xs"
                                             : "text-neutral-500 hover:text-neutral-900"
                                         }`}
                                       >
@@ -999,7 +999,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                         <div
                           onClick={(e) => e.stopPropagation()}
                           id="customize-add-options"
-                          className="absolute right-0 top-full mt-2 w-52 rounded-2xl bg-white p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] ring-1 ring-neutral-200/80 z-40 animate-in fade-in zoom-in-95 duration-100 text-[13.5px] text-neutral-700 select-none"
+                          className="absolute right-0 top-full mt-2 w-52 rounded-2xl bg-[var(--surface-base,#ffffff)] p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.28)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.12))] z-40 animate-in fade-in zoom-in-95 duration-100 text-[13.5px] text-[var(--text-weak,#5c5c5c)] select-none"
                         >
                           {activeCategory === "Skills" ? (
                             <>
@@ -1111,7 +1111,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => void signIn()}
-                  className="shrink-0 cursor-pointer rounded-full border border-neutral-300 px-2.5 py-0.5 text-[12px] font-medium text-neutral-900 hover:bg-white"
+                  className="shrink-0 cursor-pointer rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] px-2.5 py-0.5 text-[12px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
                 >
                   Sign in
                 </button>
@@ -1228,7 +1228,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                 return (
                   <section
                     key={provider.id}
-                    className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50"
+                    className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
                   >
                     {/* Provider, connection state, and controls stay aligned across rows. */}
                     <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
@@ -1509,7 +1509,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                               )
                                             }
                                             disabled={Boolean(testState?.loading)}
-                                            className="inline-flex h-8 items-center justify-center rounded-lg border border-neutral-200 bg-white px-2.5 text-[11.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 disabled:cursor-wait disabled:opacity-60"
+                                            className="inline-flex h-8 items-center justify-center rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2.5 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] disabled:cursor-wait disabled:opacity-60"
                                           >
                                             {testState?.loading ? "Testing…" : "Test response"}
                                           </button>
@@ -1903,7 +1903,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                       />
                                     </button>
                                     {customProviderDropdownOpen && (
-                                      <div className="absolute left-0 top-full mt-1 w-44 bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] p-1 z-30 border border-neutral-100/60 animate-in fade-in duration-100">
+                                      <div className="absolute left-0 top-full mt-1 w-44 bg-[var(--surface-base,#ffffff)] rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.22),0_1px_3px_rgba(0,0,0,0.10)] p-1 z-30 border border-[var(--border-weak,rgba(0,0,0,0.10))] animate-in fade-in duration-100">
                                         {PROVIDER_ORDER.map((providerId) => {
                                           const isSelected = providerId === customModelProvider;
                                           return (

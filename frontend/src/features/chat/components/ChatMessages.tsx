@@ -1645,10 +1645,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                       return (
                                         <div
                                           key={quote.id}
-                                          className="flex flex-col gap-1 rounded-lg border border-neutral-200/80 bg-white/80 px-2.5 py-1.5 text-xs text-neutral-600"
+                                          className="flex flex-col gap-1 rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-xs text-[var(--text-weak,#5c5c5c)]"
                                         >
                                           {locationLabel && (
-                                            <span className="inline-flex w-fit items-center rounded-full bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-600 tabular-nums">
+                                            <span className="inline-flex w-fit items-center rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
                                               {locationLabel}
                                             </span>
                                           )}
@@ -2611,14 +2611,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     ? "Copy failed"
                                     : "Copy response"
                               }
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                             >
                               {copiedId === message.id ? (
-                                <Check size={13} className="text-neutral-900" strokeWidth={2} />
+                                <Check size={13} className="text-[var(--text-strong,#161616)]" strokeWidth={2} />
                               ) : copyFailedId === message.id ? (
                                 <CircleAlert
                                   size={13}
-                                  className="text-neutral-900"
+                                  className="text-[var(--text-strong,#161616)]"
                                   strokeWidth={1.75}
                                 />
                               ) : (
@@ -2633,7 +2633,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               disabled={isThinking}
                               title="Retry response"
                               aria-label="Retry response"
-                              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] disabled:cursor-not-allowed disabled:opacity-40"
                             >
                               <RotateCcw size={14} strokeWidth={1.75} />
                               <span className="text-xs">Retry</span>
@@ -2650,7 +2650,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             }
                             return (
                               <div
-                                className="inline-flex items-center gap-0.5 rounded-full border border-neutral-200 bg-neutral-50/80 px-1 py-0.5 text-[11px] font-medium text-neutral-600 tabular-nums"
+                                className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums"
                                 role="group"
                                 aria-label="Response versions"
                               >
@@ -2665,7 +2665,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   disabled={!versionMeta.canPrev}
                                   aria-label="Previous response version"
                                   title="Previous version"
-                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
+                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] disabled:cursor-not-allowed disabled:opacity-35"
                                 >
                                   <ChevronLeft size={12} strokeWidth={2} />
                                 </button>
@@ -2683,7 +2683,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   disabled={!versionMeta.canNext}
                                   aria-label="Next response version"
                                   title="Next version"
-                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-200/70 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-35"
+                                  className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] disabled:cursor-not-allowed disabled:opacity-35"
                                 >
                                   <ChevronRight size={12} strokeWidth={2} />
                                 </button>
@@ -2716,10 +2716,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   aria-expanded={openMoreMenuId === message.id}
                                   aria-label="More response actions"
                                   title="More actions"
-                                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] ${
                                     openMoreMenuId === message.id || message.feedback
-                                      ? "bg-neutral-100 text-neutral-900"
-                                      : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                                      ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)]"
+                                      : "text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                                   }`}
                                 >
                                   <MoreHorizontal size={15} strokeWidth={1.75} />
@@ -2989,7 +2989,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             />
                           )}
                           {forkingMessageId === message.id && (
-                            <span className="inline-flex items-center gap-1 px-1.5 text-xs text-neutral-500">
+                            <span className="inline-flex items-center gap-1 px-1.5 text-xs text-[var(--text-muted,#808080)]">
                               <Loader2 size={12} className="animate-spin" aria-hidden="true" />
                               <span>Branching…</span>
                             </span>
@@ -3000,7 +3000,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           {copyFailedId === message.id && (
                             <span
                               role="status"
-                              className="text-[11px] text-neutral-900 font-medium"
+                              className="text-[11px] text-[var(--text-strong,#161616)] font-medium"
                             >
                               Copy failed
                             </span>
@@ -3016,7 +3016,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   type="button"
                                   data-testid="open-artifact-side-panel"
                                   onClick={() => onOpenWorkspacePanel(artifactPayload)}
-                                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                                 >
                                   <PanelRightOpen size={12} aria-hidden="true" />
                                   <span>Open in side panel</span>
@@ -3038,7 +3038,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               aria-expanded={
                                 onOpenSourcesPane ? undefined : expandedSourcesId === message.id
                               }
-                              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 tabular-nums"
+                              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] tabular-nums"
                             >
                               <span>Sources ({message.sources.length})</span>
                             </button>
@@ -3087,9 +3087,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   key={diff.id}
                                   type="button"
                                   onClick={() => onOpenReviewPane?.(message.id)}
-                                  className="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-[11px] text-neutral-700 hover:bg-neutral-100/80 border-0 bg-transparent"
+                                  className="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-[11px] text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] border-0 bg-transparent"
                                 >
-                                  <span className="truncate font-medium text-neutral-800">
+                                  <span className="truncate font-medium text-[var(--text-strong,#161616)]">
                                     {diff.title}
                                   </span>
                                   <span className="shrink-0 font-mono text-[10px] text-emerald-700 tabular-nums">
@@ -3106,7 +3106,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                       [message.id]: !showAll,
                                     }))
                                   }
-                                  className="px-2 pt-1 text-[11px] font-medium text-neutral-600 hover:text-neutral-950 border-0 bg-transparent"
+                                  className="px-2 pt-1 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent"
                                 >
                                   {showAll ? "Show fewer" : `Show all ${turnDiffs.length} outputs`}
                                 </button>
@@ -3126,7 +3126,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         message.sources &&
                         message.sources.length > 0 && (
                           <div
-                            className="mt-2 rounded-xl border border-neutral-200 bg-neutral-50/70 p-2.5 text-xs text-neutral-700 space-y-1.5"
+                            className="mt-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-2.5 text-xs text-[var(--text-weak,#5c5c5c)] space-y-1.5"
                             aria-label="Turn sources"
                           >
                             {message.sources.map((src, idx) => (
@@ -3139,17 +3139,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     href={src.url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="font-medium text-neutral-900 underline decoration-neutral-300 hover:decoration-neutral-700 truncate"
+                                    className="font-medium text-[var(--text-strong,#161616)] underline decoration-[var(--border-strong,rgba(0,0,0,0.22))] hover:decoration-[var(--text-strong,#161616)] truncate"
                                   >
                                     {src.title}
                                   </a>
                                 ) : (
-                                  <span className="font-medium text-neutral-900 truncate">
+                                  <span className="font-medium text-[var(--text-strong,#161616)] truncate">
                                     {src.title}
                                   </span>
                                 )}
                                 {src.snippet && (
-                                  <p className="text-[11px] text-neutral-500 line-clamp-2">
+                                  <p className="text-[11px] text-[var(--text-muted,#808080)] line-clamp-2">
                                     {src.snippet}
                                   </p>
                                 )}
@@ -3158,7 +3158,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           </div>
                         )}
                       {artifactSaveErrorId === message.id && (
-                        <p className="text-xs text-neutral-900 font-medium" role="alert">
+                        <p className="text-xs text-[var(--text-strong,#161616)] font-medium" role="alert">
                           Could not save this response. Your chat is still here; retry when your
                           connection is available.
                         </p>
@@ -3234,7 +3234,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
         </div>
         {selectedResponse && (
           <div
-            className="fixed z-40 inline-flex -translate-x-1/2 items-center gap-1 rounded-[8px] border-0 bg-white/95 p-1 shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.08)] backdrop-blur-sm animate-in fade-in zoom-in-95 duration-100"
+            className="fixed z-40 inline-flex -translate-x-1/2 items-center gap-1 rounded-[8px] border-0 bg-[var(--surface-base,#ffffff)] p-1 shadow-[0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.12)),0_4px_12px_rgba(0,0,0,0.12)] backdrop-blur-sm animate-in fade-in zoom-in-95 duration-100"
             style={{ left: selectedResponse.left, top: selectedResponse.top }}
             role="toolbar"
             aria-label="Selected response actions"

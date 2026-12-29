@@ -1133,14 +1133,14 @@ function renderVisualOrCodeBlock({
       return (
         <section
           key={`mermaid-truncated-${startIndex}`}
-          className="my-4 w-full min-w-0 rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3 text-sm text-amber-950"
+          className="my-4 w-full min-w-0 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-[var(--text-strong,#161616)]"
           role="alert"
           aria-label="Incomplete diagram"
         >
           <p className="text-[13px] font-semibold leading-5">
             This diagram was interrupted before completion and cannot be rendered as complete.
           </p>
-          <details className="mt-2 text-xs text-amber-900">
+          <details className="mt-2 text-xs text-[var(--text-weak,#5c5c5c)]">
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial diagram source
             </summary>
@@ -1194,14 +1194,14 @@ function renderVisualOrCodeBlock({
       return (
         <section
           key={`svg-truncated-${startIndex}`}
-          className="my-4 w-full min-w-0 rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3 text-sm text-amber-950"
+          className="my-4 w-full min-w-0 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-[var(--text-strong,#161616)]"
           role="alert"
           aria-label="Incomplete visual"
         >
           <p className="text-[13px] font-semibold leading-5">
             This visual was interrupted before completion and cannot be rendered as complete.
           </p>
-          <details className="mt-2 text-xs text-amber-900">
+          <details className="mt-2 text-xs text-[var(--text-weak,#5c5c5c)]">
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial visual source
             </summary>
@@ -1239,14 +1239,14 @@ function renderVisualOrCodeBlock({
       return (
         <section
           key={`sara-ui-truncated-${startIndex}`}
-          className="my-4 w-full min-w-0 rounded-xl border border-amber-200/80 bg-amber-50/60 px-4 py-3 text-sm text-amber-950"
+          className="my-4 w-full min-w-0 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-[var(--text-strong,#161616)]"
           role="alert"
           aria-label="Incomplete visual"
         >
           <p className="text-[13px] font-semibold leading-5">
             This visual was cut off before completion and could not be rendered.
           </p>
-          <details className="mt-2 text-xs text-amber-900">
+          <details className="mt-2 text-xs text-[var(--text-weak,#5c5c5c)]">
             <summary className="w-fit cursor-pointer font-medium underline underline-offset-4">
               Inspect partial visual data
             </summary>
