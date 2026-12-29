@@ -53,6 +53,7 @@ export interface ChatWorkspaceScreensProps {
   onSelectView: (view: "chat") => void;
   onRestoreConversation: (id: string) => Promise<boolean>;
   onOpenArchivedConversation: (id: string) => Promise<boolean>;
+  onDeleteConversation?: (id: string) => Promise<boolean>;
   onOpenConversation?: (id: string) => void;
   onNavigateToChat: (prompt?: string) => void;
   onOpenProviders: () => void;
@@ -86,6 +87,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onSelectView,
   onRestoreConversation,
   onOpenArchivedConversation,
+  onDeleteConversation,
   onOpenConversation,
   onNavigateToChat,
   onOpenProviders,
@@ -153,6 +155,7 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
             onBack={() => onSelectView("chat")}
             onRestore={onRestoreConversation}
             onOpenConversation={onOpenArchivedConversation}
+            {...(onDeleteConversation ? { onDelete: onDeleteConversation } : {})}
           />
         </PageRoute>
       );

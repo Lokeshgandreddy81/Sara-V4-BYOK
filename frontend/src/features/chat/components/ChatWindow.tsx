@@ -1899,6 +1899,30 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     [user]
   );
 
+  const handleDeleteConversation = useCallback(
+    async (id: string): Promise<boolean> => {
+      try {
+        if (user && !isDraftConversationId(id)) {
+          const response = await authenticatedChatFetch(
+            `/api/conversations/${encodeURIComponent(id)}`,
+            { method: "DELETE" },
+            user.uid
+          );
+          if (!response.ok) return false;
+        }
+        setConversations((prev) => prev.filter((c) => c.id !== id));
+        if (activeConversationId === id) {
+          const remaining = visibleConversations.filter((c) => c.id !== id);
+          setActiveConversationId(remaining[0]?.id || "");
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [user, activeConversationId, visibleConversations]
+  );
+
   const handleOpenArchivedConversation = useCallback(
     async (id: string): Promise<boolean> => {
       if (!(await handleRestoreConversation(id))) return false;
@@ -5916,19 +5940,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onToggleOpen={() => setIsSidebarOpen((v) => !v)}
           onDeleteConversation={(id, e) => {
             e.stopPropagation();
-            if (user && !isDraftConversationId(id))
-              void authenticatedChatFetch(
-                `/api/conversations/${encodeURIComponent(id)}`,
-                {
-                  method: "DELETE",
-                },
-                user.uid
-              );
-            setConversations((prev) => prev.filter((c) => c.id !== id));
-            if (activeConversationId === id) {
-              const remaining = visibleConversations.filter((c) => c.id !== id);
-              setActiveConversationId(remaining[0]?.id || "");
-            }
+            void handleDeleteConversation(id);
           }}
           onPinConversation={handlePinConversation}
           onRenameConversation={handleRenameConversation}
@@ -5979,6 +5991,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onSelectView={handleSelectView}
         onRestoreConversation={handleRestoreConversation}
         onOpenArchivedConversation={handleOpenArchivedConversation}
+        onDeleteConversation={handleDeleteConversation}
         onOpenConversation={(id) => {
           setIsTemporaryChat(false);
           chatRunStore.clearUnread(id);

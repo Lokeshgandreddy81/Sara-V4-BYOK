@@ -1,19 +1,31 @@
 import React, { useMemo, useRef, useState } from "react";
-import { Archive, ArrowLeft, RotateCcw, MessageSquareText } from "lucide-react";
+import { Archive, ArrowLeft, RotateCcw, Search, Trash2, X } from "lucide-react";
 import type { ChatConversation } from "./chatTypes";
 
-interface ArchivedChatsScreenProps {
+const CARD =
+  "divide-y divide-[color-mix(in_srgb,var(--border-weak)_45%,transparent)] overflow-hidden rounded-2xl border-0 bg-[var(--surface-raised)]";
+const SECTION_TITLE = "m-0 px-1 text-[11.5px] font-medium tracking-wide text-[var(--text-muted)]";
+const DANGER_TEXT = "text-rose-600 [[data-color-scheme='dark']_&]:text-rose-400";
+
+export interface ArchivedChatsScreenProps {
   conversations: ChatConversation[];
   onBack: () => void;
   onRestore: (id: string) => Promise<boolean>;
   onOpenConversation: (id: string) => Promise<boolean>;
+  onDelete?: (id: string) => Promise<boolean>;
 }
 
 function formatArchivedDate(value?: string): string {
-  if (!value) return "Archived chat";
+  if (!value) return "";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Archived chat";
-  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+  if (Number.isNaN(date.getTime())) return "";
+  const sameYear = date.getFullYear() === new Date().getFullYear();
+  return new Intl.DateTimeFormat(
+    undefined,
+    sameYear
+      ? { month: "short", day: "numeric" }
+      : { month: "short", day: "numeric", year: "numeric" }
+  ).format(date);
 }
 
 export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
@@ -21,10 +33,14 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
   onBack,
   onRestore,
   onOpenConversation,
+  onDelete,
 }) => {
   const [busyId, setBusyId] = useState<string | null>(null);
   const busyIdRef = useRef<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const [error, setError] = useState("");
+
   const archivedConversations = useMemo(
     () =>
       conversations
@@ -35,129 +51,218 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
     [conversations]
   );
 
-  const runAction = async (id: string, action: (conversationId: string) => Promise<boolean>) => {
+  const visibleConversations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return archivedConversations;
+    return archivedConversations.filter((conversation) =>
+      (conversation.title || "").toLowerCase().includes(q)
+    );
+  }, [archivedConversations, searchQuery]);
+
+  const runAction = async (
+    id: string,
+    action: (conversationId: string) => Promise<boolean>,
+    errorMessage = "This chat could not be updated. Please try again."
+  ) => {
     if (busyIdRef.current) return;
     busyIdRef.current = id;
     setBusyId(id);
     setError("");
     try {
-      if (!(await action(id))) setError("This chat could not be updated. Please try again.");
+      if (!(await action(id))) setError(errorMessage);
     } catch {
-      setError("This chat could not be updated. Please try again.");
+      setError(errorMessage);
     } finally {
       busyIdRef.current = null;
       setBusyId(null);
+      setConfirmDeleteId((current) => (current === id ? null : current));
     }
   };
 
   return (
-    <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]">
-      <header className="flex h-14 shrink-0 items-center border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pl-15 pr-5 sm:pr-8 md:pl-9">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] cursor-pointer"
-        >
-          <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
-          Back to chat
-        </button>
-      </header>
-
-      <section className="mx-auto w-full max-w-[920px] px-5 pb-12 pt-9 sm:px-8 sm:pt-12">
-        <div className="mb-7 flex items-end justify-between gap-4 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] pb-6">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted,#808080)]">
-              <Archive size={14} strokeWidth={1.8} aria-hidden="true" />
-              Chat history
-            </div>
-            <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--text-strong,#161616)]">
-              Archived chats
-            </h1>
-            <p className="mt-1.5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
-              Your archived conversations are kept here until you restore them.
-            </p>
-          </div>
-          {archivedConversations.length > 0 && (
-            <span className="mb-0.5 shrink-0 rounded-[5px] bg-[var(--surface-raised,#fafafa)] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)]">
-              {archivedConversations.length}
-            </span>
-          )}
+    <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overflow-x-hidden bg-[var(--surface-base)] font-sans text-[var(--text-strong)]">
+      <div className="flex w-full min-w-0 flex-col px-4 pb-12 pt-2 max-md:px-4 sm:px-8 md:px-10 md:pt-8 lg:px-12">
+        {/* Left-aligned editorial serif title matching Privacy / Usage / Memory */}
+        <div className="flex flex-wrap items-center justify-between gap-3 max-md:pl-11">
+          <h1 className="m-0 truncate font-serif text-[26px] font-normal tracking-tight text-[var(--text-strong)] sm:text-[28px] md:text-[30px]">
+            Archive
+          </h1>
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2.5 text-[12px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-weak)]"
+          >
+            <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>Back to chat</span>
+          </button>
         </div>
 
-        {error && (
-          <p
-            role="alert"
-            className="mb-4 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-4 py-3 text-[12px] font-medium text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.22)]"
-          >
-            {error}
-          </p>
-        )}
+        {/* Centered 680px content column */}
+        <section
+          aria-label="Archived chats"
+          className="mx-auto mt-5 flex w-full max-w-[680px] flex-col gap-5"
+        >
+          {error && (
+            <div
+              role="alert"
+              className={`rounded-2xl bg-rose-500/10 px-4 py-2.5 text-[12.5px] ${DANGER_TEXT}`}
+            >
+              {error}
+            </div>
+          )}
 
-        {archivedConversations.length === 0 ? (
-          <div className="flex min-h-[240px] flex-col items-center justify-center rounded-[10px] border-0 bg-[var(--surface-raised,#fafafa)] px-6 text-center shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]">
-            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-[8px] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.10))]">
-              <Archive size={18} strokeWidth={1.7} aria-hidden="true" />
-            </span>
-            <h2 className="text-[14px] font-medium tracking-[-0.01em] text-[var(--text-strong,#161616)]">
-              No archived chats yet
-            </h2>
-            <p className="mt-1.5 max-w-sm text-[12px] leading-5 text-[var(--text-muted,#808080)]">
-              Chats you archive will appear here. You can restore them whenever you need them.
-            </p>
-          </div>
-        ) : (
-          <div className="divide-y divide-[var(--border-weak,rgba(0,0,0,0.08))] rounded-2xl border-0 bg-[var(--surface-raised,#fafafa)] shadow-xs">
-            {archivedConversations.map((conversation) => {
-              const isBusy = busyId === conversation.id;
-              const preview = [...conversation.messages]
-                .reverse()
-                .find((message) => message.content.trim())?.content;
-
-              return (
-                <article
-                  key={conversation.id}
-                  className="flex flex-col gap-3 px-4 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-[var(--surface-inset,#ededed)] sm:flex-row sm:items-center sm:px-5"
-                >
-                  <button
-                    type="button"
-                    disabled={busyId !== null}
-                    onClick={() => void runAction(conversation.id, onOpenConversation)}
-                    aria-label={`Open archived chat ${conversation.title}`}
-                    className="flex min-w-0 flex-1 items-start gap-3 rounded-lg text-left border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:opacity-60 cursor-pointer sm:items-center"
-                  >
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600 sm:mt-0">
-                      <MessageSquareText size={16} strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-neutral-900">
-                        {conversation.title || "Untitled chat"}
-                      </span>
-                      <span className="mt-1 block truncate text-[12px] leading-5 text-neutral-500">
-                        {preview || "No messages in this chat yet."}
-                      </span>
-                    </span>
-                  </button>
-
-                  <div className="flex shrink-0 items-center justify-between gap-3 pl-12 sm:justify-end sm:pl-0">
-                    <time className="text-[11px] text-neutral-400 tabular-nums">
-                      {formatArchivedDate(conversation.lastUpdated)}
-                    </time>
+          {archivedConversations.length === 0 ? (
+            <div className="mt-5 flex flex-col items-center justify-center rounded-2xl bg-[var(--surface-raised)] px-6 py-16 text-center">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--surface-inset)] text-[var(--text-muted)]">
+                <Archive size={18} strokeWidth={1.7} aria-hidden="true" />
+              </div>
+              <h2 className="m-0 font-serif text-[20px] font-normal text-[var(--text-strong)]">
+                No archived chats
+              </h2>
+              <p className="m-0 mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-[var(--text-muted)]">
+                Chats you archive appear here until you restore or delete them.
+              </p>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {archivedConversations.length > 5 && (
+                <div className="relative flex items-center">
+                  <Search
+                    size={14}
+                    strokeWidth={1.75}
+                    className="pointer-events-none absolute left-3.5 text-[var(--text-muted)]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search archived chats"
+                    aria-label="Search archived chats"
+                    className="h-9 w-full rounded-xl border-0 bg-[var(--surface-raised)] pl-9 pr-8 text-[13px] text-[var(--text-strong)] placeholder:text-[var(--text-muted)] outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-weak)]"
+                  />
+                  {searchQuery && (
                     <button
                       type="button"
-                      disabled={busyId !== null}
-                      onClick={() => void runAction(conversation.id, onRestore)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-wait disabled:opacity-50 cursor-pointer"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search"
+                      className="absolute right-1.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] hover:text-[var(--text-strong)]"
                     >
-                      <RotateCcw size={13} strokeWidth={1.8} aria-hidden="true" />
-                      {isBusy ? "Working…" : "Restore"}
+                      <X size={13} />
                     </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-col gap-1.5">
+                <h2 className={SECTION_TITLE}>
+                  Archived chats · {archivedConversations.length}
+                </h2>
+
+                <div className={CARD}>
+                  {visibleConversations.length === 0 ? (
+                    <div className="px-4 py-9 text-center text-[13px] text-[var(--text-muted)]">
+                      No matching archived chats.
+                    </div>
+                  ) : (
+                    visibleConversations.map((conversation) => {
+                      const title = conversation.title || "Untitled chat";
+                      const isBusy = busyId === conversation.id;
+                      const isConfirmingDelete = confirmDeleteId === conversation.id;
+                      const dateLabel = formatArchivedDate(conversation.lastUpdated);
+
+                      return (
+                        <article
+                          key={conversation.id}
+                          className="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-inset)]/45"
+                        >
+                          <button
+                            type="button"
+                            disabled={busyId !== null}
+                            onClick={() => void runAction(conversation.id, onOpenConversation)}
+                            aria-label={`Open archived chat ${title}`}
+                            className="min-w-0 flex-1 cursor-pointer truncate rounded-lg border-0 bg-transparent p-0 text-left text-[13.5px] font-medium leading-snug text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-weak)] disabled:opacity-60"
+                          >
+                            {title}
+                          </button>
+
+                          <div className="flex shrink-0 items-center gap-2">
+                            {isConfirmingDelete && onDelete ? (
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => setConfirmDeleteId(null)}
+                                  className="cursor-pointer rounded-full border-0 bg-[var(--surface-inset)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak)] transition-opacity hover:opacity-90"
+                                >
+                                  Cancel
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() =>
+                                    void runAction(
+                                      conversation.id,
+                                      onDelete,
+                                      "This chat could not be deleted. Please try again."
+                                    )
+                                  }
+                                  className="cursor-pointer rounded-full border-0 bg-rose-600 px-2.5 py-1 text-[11.5px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                                >
+                                  {isBusy ? "Deleting…" : "Delete"}
+                                </button>
+                              </div>
+                            ) : (
+                              <>
+                                {dateLabel && (
+                                  <time className="hidden text-[11.5px] tabular-nums text-[var(--text-muted)] sm:inline">
+                                    {dateLabel}
+                                  </time>
+                                )}
+                                <div className="flex items-center gap-0.5 transition-opacity group-hover:opacity-100">
+                                  <button
+                                    type="button"
+                                    disabled={busyId !== null}
+                                    onClick={() => void runAction(conversation.id, onRestore)}
+                                    aria-label={`Restore ${title}`}
+                                    title="Restore"
+                                    className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-2 text-[12px] font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] disabled:cursor-wait disabled:opacity-50"
+                                  >
+                                    <RotateCcw size={13} strokeWidth={1.75} aria-hidden="true" />
+                                    <span className="hidden sm:inline">
+                                      {isBusy ? "Restoring…" : "Restore"}
+                                    </span>
+                                  </button>
+                                  {onDelete && (
+                                    <button
+                                      type="button"
+                                      disabled={busyId !== null}
+                                      onClick={() => setConfirmDeleteId(conversation.id)}
+                                      aria-label={`Delete ${title}`}
+                                      title="Delete"
+                                      className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-[var(--text-muted)] transition-colors hover:bg-rose-500/10 hover:text-rose-600 [[data-color-scheme='dark']_&]:hover:text-rose-400 disabled:opacity-50"
+                                    >
+                                      <Trash2 size={13.5} strokeWidth={1.75} aria-hidden="true" />
+                                    </button>
+                                  )}
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })
+                  )}
+                </div>
+
+                <p className="m-0 px-1 pt-0.5 text-[11px] text-[var(--text-muted)] opacity-75">
+                  Opening a chat restores it to your sidebar.
+                </p>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
     </main>
   );
 };
