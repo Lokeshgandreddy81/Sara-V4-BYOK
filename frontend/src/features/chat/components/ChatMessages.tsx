@@ -1479,7 +1479,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 // Keep user prompts visually distinct while preserving a compact conversation rhythm.
                 const prevIsUser =
                   prevVisibleIndex >= 0 && messages[prevVisibleIndex]?.role === "user";
-                const nextIsUser = messages[messageIndex + 1]?.role === "user";
                 const nextModelDisplayName = userModelSwitchNames[messageIndex];
                 const showModelSwitchDivider = Boolean(nextModelDisplayName);
                 const isCopied = copiedId === message.id;
@@ -1521,12 +1520,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                       data-navigation-highlight={isNavigationHighlight ? "true" : undefined}
                       data-find-match={isFindMatch ? "true" : undefined}
                       data-find-active={isActiveFind ? "true" : undefined}
-                      className={`scroll-mt-16 relative flex justify-end w-full group/user-msg ${prevIsUser ? "-mt-1.5" : ""} ${canVirtualize ? "[content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ""} ${highlightClass}`}
+                      className={`scroll-mt-16 relative flex justify-start w-full group/user-msg ${prevIsUser ? "-mt-1.5" : ""} ${canVirtualize ? "[content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ""} ${highlightClass}`}
                     >
-                      <div className="relative flex flex-col items-end max-w-[min(82%,64ch)] w-full">
+                      <div className="relative flex flex-col items-stretch w-full">
                         {isEditing ? (
                           /* ─── Inline edit mode: textarea with Cancel / Send ─── */
-                          <div className="w-full rounded-[10px] border-0 bg-[var(--surface-inset,#f2f2f2)] shadow-none overflow-hidden">
+                          <div className="w-full rounded-[8px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_5%,transparent)] shadow-none overflow-hidden">
                             <textarea
                               ref={editTextareaRef}
                               value={editingText}
@@ -1586,7 +1585,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           <>
                             <CollapsibleMessageContent enabled forceExpanded={isActiveFind}>
                               <div
-                                className={`max-w-full rounded-[8px] ${prevIsUser ? "rounded-tr-[4px]" : ""} ${nextIsUser ? "rounded-br-[4px]" : ""} border border-[var(--border-weak,rgba(0,0,0,0.06))] bg-[var(--surface-inset,#f2f2f2)] px-3.5 py-2.5 text-[14px] font-normal leading-[1.55] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap`}
+                                className={`w-full rounded-[8px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_3.8%,transparent)] px-3.5 py-2.5 text-[13.5px] font-normal leading-[1.5] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap`}
                               >
                                 {message.attachments && message.attachments.length > 0 && (
                                   <div className="mb-2.5 flex flex-wrap gap-2.5">
@@ -1724,7 +1723,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             {/* Action buttons below the user prompt: edit, copy, and labelled overflow */}
                             <div
                               data-slot="user-message-actions"
-                              className="mt-1 flex h-6 items-center justify-end gap-0.5 select-none text-[var(--text-muted,#808080)] opacity-55 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
+                              className="mt-1 flex h-6 items-center justify-end gap-0.5 select-none text-[var(--text-muted,#808080)] opacity-0 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
                             >
                               {userBranchMeta?.[message.id] &&
                                 userBranchMeta[message.id]!.total > 1 &&
