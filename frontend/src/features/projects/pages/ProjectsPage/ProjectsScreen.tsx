@@ -47,27 +47,22 @@ import {
   saveAccountProjects,
   saveLocalProjects,
 } from "../../components/projectStore";
-import { ProjectsIntroModal } from "../../components/ProjectsIntroModal";
-import { useFeatureIntroModal } from "../../../../app/hooks/useFeatureIntroModal";
 
 export const ProjectsScreen: React.FC<{
   onOpenProviders: () => void;
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
-  onOpenPlugins: () => void;
   onOpenBenchmarks: () => void;
   onOpenArtifacts: () => void;
 }> = ({
   onOpenProviders,
   onOpenSkills,
   onOpenProjects,
-  onOpenPlugins,
   onOpenBenchmarks,
   onOpenArtifacts,
 }) => {
   const { user, loading: authLoading } = useChatAuth();
   const currentUserId = user?.uid ?? null;
-  const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("projects");
   // Avoid showing shared legacy data until auth has identified its owner.
   const [projects, setProjects] = useState<ProjectItem[]>(() =>
     authLoading ? [] : getLocalProjects(user?.uid ?? null)
@@ -314,9 +309,7 @@ export const ProjectsScreen: React.FC<{
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (isIntroOpen) {
-          handleCloseIntro();
-        } else if (isCreateModalOpen) {
+        if (isCreateModalOpen) {
           setIsCreateModalOpen(false);
         } else if (isSearchOpen) {
           setIsSearchOpen(false);
@@ -341,8 +334,6 @@ export const ProjectsScreen: React.FC<{
     isSearchOpen,
     isSortMenuOpen,
     cardMenuOpenId,
-    isIntroOpen,
-    handleCloseIntro,
   ]);
 
   // Focus search input when toggled open
@@ -701,7 +692,6 @@ export const ProjectsScreen: React.FC<{
           onOpenProviders={onOpenProviders}
           onOpenSkills={onOpenSkills}
           onOpenProjects={onOpenProjects}
-          onOpenPlugins={onOpenPlugins}
           onOpenBenchmarks={onOpenBenchmarks}
           onOpenSession={(sess) => {
             setActiveSessionId(sess.id);
@@ -763,7 +753,6 @@ export const ProjectsScreen: React.FC<{
           onOpenProviders={onOpenProviders}
           onOpenSkills={onOpenSkills}
           onOpenProjects={onOpenProjects}
-          onOpenPlugins={onOpenPlugins}
           onOpenBenchmarks={onOpenBenchmarks}
           onOpenArtifacts={onOpenArtifacts}
           onUpdateProject={(updated) => {
@@ -1332,8 +1321,6 @@ export const ProjectsScreen: React.FC<{
         </div>
       )}
 
-      {/* First-Time Welcome Intro Modal */}
-      <ProjectsIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
     </div>
   );
 };

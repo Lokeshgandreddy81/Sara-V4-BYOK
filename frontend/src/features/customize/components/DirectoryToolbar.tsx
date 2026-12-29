@@ -6,7 +6,7 @@ import { Check, ChevronDown } from "lucide-react";
 export const DIRECTORY_FILTER_SLOT_ID = "customize-directory-filter";
 
 /**
- * The filter for the Connectors and Plugins directories: a compact dropdown that sits beside
+ * The filter for the Connectors directory: a compact dropdown that sits beside
  * the search field in the Customize top bar (rendered there through a portal), so the list
  * itself starts right at the top. Without the slot (tests, other hosts) it renders in place.
  */

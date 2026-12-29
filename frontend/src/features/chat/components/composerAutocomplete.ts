@@ -93,7 +93,7 @@ export interface BuildSlashCommandsOptions {
   hasOpenSkills: boolean;
   hasOpenProjects: boolean;
   hasOpenProviders: boolean;
-  hasOpenPlugins: boolean;
+  hasOpenPlugins?: boolean;
   hasOpenBenchmarks: boolean;
   hasExport?: boolean;
   hasFind?: boolean;

@@ -104,7 +104,7 @@ export const TermsOfServicePage: React.FC = () => {
               <li>
                 Orchestrate multi-agent autonomous coding tasks and full-stack software development
               </li>
-              <li>Reconcile financial receipts, analyze complex documents, and audit long PDFs</li>
+              <li>Analyze complex documents, summarize long PDFs, and ground answers in sources</li>
               <li>
                 Explore codebase architectures, automate bug fixes, and perform contextual
                 refactoring
@@ -207,9 +207,9 @@ export const TermsOfServicePage: React.FC = () => {
                       outputs prior to production deployment.
                     </li>
                     <li>
-                      Analysis related to legal documents, contracts, accounting records, or tax
-                      receipts is provided for workflow productivity only and does NOT constitute
-                      certified legal, tax, or financial advice.
+                      Analysis related to legal documents, contracts, or accounting records is
+                      provided for workflow productivity only and does NOT constitute certified
+                      legal, tax, or financial advice.
                     </li>
                   </ul>
                 </div>

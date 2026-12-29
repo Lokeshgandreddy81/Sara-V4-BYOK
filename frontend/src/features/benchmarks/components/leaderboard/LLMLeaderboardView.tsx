@@ -346,7 +346,7 @@ function FilterSelect<T extends string>({
               >
                 <span>{o.label}</span>
                 {o.value === value && (
-                  <Check size={12} strokeWidth={1.75} className="text-[#0047FF]" />
+                  <Check size={12} strokeWidth={1.75} className="text-[var(--accent-brand,#0047FF)]" />
                 )}
               </button>
             ))}
@@ -694,7 +694,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
   }, [sortedModels.length]);
 
   return (
-    <div className="w-full min-h-screen bg-white text-neutral-900 font-sans flex flex-col selection:bg-[#0047FF]/15">
+    <div className="w-full min-h-screen bg-white text-neutral-900 font-sans flex flex-col selection:bg-[color-mix(in_srgb,var(--accent-brand,#0047FF)_18%,transparent)]">
       {/* ========================================================
           1. HEADER SECTION (Newsreader Serif)
           ======================================================== */}
@@ -1008,7 +1008,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                         <ArrowUpDown size={11} className="text-neutral-400" />
                       )}
                     </div>
-                    <span className="text-[10px] font-medium text-[#0047FF]">Sara composite</span>
+                    <span className="text-[10px] font-medium text-[var(--accent-brand,#0047FF)]">Sara composite</span>
                   </button>
                 </th>
 
@@ -1203,11 +1203,11 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                         onSelectModel?.(m);
                       }
                     }}
-                    className={`group cursor-pointer border-b border-neutral-100 last:border-b-0 transition-colors ${isSelected ? "bg-[#F4F7FF]" : "hover:bg-neutral-50"}`}
+                    className={`group cursor-pointer border-b border-neutral-100 last:border-b-0 transition-colors ${isSelected ? "bg-[color-mix(in_srgb,var(--accent-brand,#0047FF)_10%,var(--surface-base,#ffffff))]" : "hover:bg-neutral-50"}`}
                   >
                     {/* 1. Model Name with Left Colored Indicator Bar & Rank */}
                     <td
-                      className={`sticky left-0 z-10 border-r border-neutral-200/80 py-4 pl-5 pr-3 font-medium text-neutral-900 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] ${isSelected ? "bg-[#F4F7FF]" : "bg-white group-hover:bg-neutral-50"}`}
+                      className={`sticky left-0 z-10 border-r border-neutral-200/80 py-4 pl-5 pr-3 font-medium text-neutral-900 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] ${isSelected ? "bg-[color-mix(in_srgb,var(--accent-brand,#0047FF)_10%,var(--surface-base,#ffffff))]" : "bg-white group-hover:bg-neutral-50"}`}
                     >
                       <div className="flex items-center gap-2.5">
                         {/* Colored accent indicator matching creator */}
@@ -1220,7 +1220,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
                         >
                           {rank}
                         </span>
-                        <span className="font-medium text-sm text-neutral-900 group-hover:text-[#0047FF] transition-colors">
+                        <span className="font-medium text-sm text-neutral-900 group-hover:text-[var(--accent-brand,#0047FF)] transition-colors">
                           {m.name}
                         </span>
                       </div>

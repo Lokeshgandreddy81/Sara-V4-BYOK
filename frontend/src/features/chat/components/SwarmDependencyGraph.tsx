@@ -14,7 +14,7 @@ const COLUMN_GAP = 48;
 const ROW_GAP = 12;
 
 const BUCKET_DOT: Record<WorkspaceStatusBucket, string> = {
-  active: "bg-[#0047ff]",
+  active: "bg-[var(--accent-brand,#0047ff)]",
   awaiting_approval: "bg-amber-500",
   interrupted: "bg-rose-500",
   finished: "bg-neutral-400",

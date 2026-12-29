@@ -56,6 +56,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   return createPortal(
     <div
       ref={dialogRef}
+      data-chat-surface="opencode"
       role="dialog"
       aria-modal="true"
       aria-label={fileName || alt || "Image preview"}

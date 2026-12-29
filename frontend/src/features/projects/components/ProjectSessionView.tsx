@@ -41,7 +41,6 @@ export interface ProjectSessionViewProps {
   onOpenProviders: () => void;
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
-  onOpenPlugins: () => void;
   onOpenBenchmarks: () => void;
   onOpenArtifacts: () => void;
   isInitialGenerating: boolean;
@@ -58,7 +57,6 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
   onOpenProviders,
   onOpenSkills,
   onOpenProjects,
-  onOpenPlugins,
   onOpenBenchmarks,
   onOpenArtifacts,
   isInitialGenerating,
@@ -601,7 +599,6 @@ export const ProjectSessionView: React.FC<ProjectSessionViewProps> = ({
             selectedModel={selectedModelId}
             onChangeModel={handleModelChange}
             onOpenProjects={onOpenProjects}
-            onOpenPlugins={onOpenPlugins}
             onOpenSkills={onOpenSkills}
             onOpenBenchmarks={onOpenBenchmarks}
             onOpenProviders={onOpenProviders}

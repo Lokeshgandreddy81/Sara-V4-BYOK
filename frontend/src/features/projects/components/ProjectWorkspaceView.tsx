@@ -31,7 +31,6 @@ export interface ProjectWorkspaceViewProps {
   onOpenProviders: () => void;
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
-  onOpenPlugins: () => void;
   onOpenBenchmarks: () => void;
 }
 
@@ -46,7 +45,6 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
   onOpenProviders,
   onOpenSkills,
   onOpenProjects,
-  onOpenPlugins,
   onOpenBenchmarks,
 }) => {
   const userId = useChatAuth().user?.uid ?? null;
@@ -283,7 +281,6 @@ export const ProjectWorkspaceView: React.FC<ProjectWorkspaceViewProps> = ({
                 selectedModel={selectedModelId}
                 onChangeModel={handleModelChange}
                 onOpenProjects={onOpenProjects}
-                onOpenPlugins={onOpenPlugins}
                 onOpenSkills={onOpenSkills}
                 onOpenBenchmarks={onOpenBenchmarks}
                 onOpenProviders={onOpenProviders}

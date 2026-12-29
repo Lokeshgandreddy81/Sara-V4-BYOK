@@ -780,7 +780,11 @@ test("key checks discover models for new OpenAI-compatible providers and require
       models: Array<{ id: string; available: boolean }>;
     };
     assert.equal(groqBody.provider, "groq");
-    assert.deepEqual(groqBody.discoveredModels[1], { id: "openai/gpt-oss-120b", name: "GPT OSS" });
+    assert.deepEqual(groqBody.discoveredModels[0], { id: "openai/gpt-oss-120b", name: "GPT OSS" });
+    assert.deepEqual(groqBody.discoveredModels[1], {
+      id: "llama-3.3-70b-versatile",
+      name: "llama-3.3-70b-versatile",
+    });
     assert.ok(groqBody.models.length > 0, "Groq catalog models are reported for availability");
     assert.ok(groqBody.models.every((model) => model.id.startsWith("groq/")));
 

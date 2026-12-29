@@ -3,11 +3,7 @@ import { describe, it } from "node:test";
 import React from "react";
 Object.assign(globalThis, { React });
 import { renderToStaticMarkup } from "react-dom/server";
-import type {
-  SanitizedCodingChallenge,
-  SanitizedDebugLabChallenge,
-  SanitizedSqlChallenge,
-} from "@charan-interiors/contracts";
+import type { SanitizedCodingChallenge } from "@charan-interiors/contracts";
 import { DockedLabPanel } from "./DockedLabPanel.tsx";
 
 const noopAsync = async () => {
@@ -25,49 +21,6 @@ const sampleCodingChallenge: SanitizedCodingChallenge = {
   ],
   hiddenTestCount: 2,
   hints: ["Use a map for O(n) lookup."],
-  solutionRevealed: false,
-  createdAt: 1_700_000_000_000,
-};
-
-const sampleDebugChallenge: SanitizedDebugLabChallenge = {
-  id: "dbg-1",
-  title: "Fix Off-By-One Pagination",
-  symptom: "Last item is dropped on page 2.",
-  language: "JavaScript",
-  buggyCode: "function paginate(items, page, size) { return items.slice(page * size); }",
-  testCases: [
-    {
-      id: "tc-dbg-1",
-      name: "page 1",
-      input: "[1,2,3], 1, 2",
-      expectedOutput: "[1,2]",
-      hidden: false,
-    },
-  ],
-  hiddenTestCount: 1,
-  hints: ["Convert 1-based page index to 0-based offset."],
-  solutionRevealed: false,
-  createdAt: 1_700_000_000_000,
-};
-
-const sampleSqlChallenge: SanitizedSqlChallenge = {
-  id: "sql-1",
-  title: "Top 3 Customers by Spend",
-  prompt: "Return customer_id and total_spend for the top 3 customers.",
-  tables: [
-    {
-      name: "orders",
-      columns: [
-        { name: "id", type: "INTEGER", primaryKey: true },
-        { name: "customer_id", type: "INTEGER" },
-        { name: "amount", type: "REAL" },
-      ],
-      sampleRowCount: 12,
-    },
-  ],
-  starterSql: "SELECT customer_id, SUM(amount) AS total_spend FROM orders GROUP BY customer_id;",
-  orderSensitive: true,
-  hints: ["Order descending and apply LIMIT 3."],
   solutionRevealed: false,
   createdAt: 1_700_000_000_000,
 };

@@ -34,8 +34,6 @@ describe("study mode availability", () => {
       ["flashcards", "Flashcards"],
       ["coding", "Coding"],
       ["debug", "Debug"],
-      ["teachback", "Teach-back"],
-      ["sql", "SQL"],
     ] as const) {
       const needs = `${name} mode needs`;
       assert.ok(

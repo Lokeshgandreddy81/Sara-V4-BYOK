@@ -29,13 +29,13 @@ import {
 } from "./teachingPracticeState.js";
 
 /** The study modes that set exercises or cards; a lesson has a state machine of its own. */
-export type ExerciseMode = "flashcards" | "coding" | "debug" | "teachback" | "sql";
+export type ExerciseMode = "flashcards" | "coding" | "debug";
 
 const SLASH_COMMAND_RE = /^\/(teaching|practice|diagnose)(?:\s+([\s\S]*))?$/i;
 /** "Am I ready for X?" and close variants: start-anchored so ordinary chat never enters /diagnose. */
 const READINESS_CHECK_RE =
   /^(?:am\s+i\s+ready\s+(?:for|to\s+(?:learn|start|tackle))|(?:can\s+you\s+)?check\s+(?:my\s+)?readiness\s+(?:for|on|in)|diagnose\s+my\s+(?:readiness|knowledge|level|understanding)\s+(?:for|of|on|in))\s+([\s\S]+?)[\s?.!]*$/i;
-const EXERCISE_COMMAND_RE = /^\/(flashcards|coding|debug|teachback|sql)(?:\s+([\s\S]*))?$/i;
+const EXERCISE_COMMAND_RE = /^\/(flashcards|coding|debug)(?:\s+([\s\S]*))?$/i;
 
 const EXPLICIT_PRACTICE_ADVANCE_PATTERNS: readonly RegExp[] = [
   /^(?:next|next\s+problem|continue|ready|proceed|go\s+on|move\s+on|keep\s+going|another|another\s+problem|one\s+more)(?:[.!?\s]*)$/i,
@@ -72,7 +72,7 @@ export function parseReadinessCheckIntent(input: string): ParsedSlashCommand | n
   return { command: "diagnose", mode: "diagnose", topic, rawInput: input };
 }
 
-/** Parses `/flashcards`, `/coding`, `/debug`, `/teachback` or `/sql`, each with an optional topic. */
+/** Parses `/flashcards`, `/coding` or `/debug`, each with an optional topic. */
 export function parseExerciseCommand(
   input: string
 ): { mode: ExerciseMode; topic: string | undefined } | null {

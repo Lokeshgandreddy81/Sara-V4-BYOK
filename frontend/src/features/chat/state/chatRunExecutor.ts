@@ -95,7 +95,7 @@ import {
 function deriveInitialConversationTitle(rawText: string, maxLength: number): string {
   const cleaned =
     rawText
-      .replace(/^\/(?:grill-me|learn|teachback|practice|debug|review|boost|browser?)\b\s*/i, "")
+      .replace(/^\/(?:grill-me|learn|practice|debug|review|browser?)\b\s*/i, "")
       .trim() || rawText.trim();
   if (!cleaned) return "New chat";
   if (maxLength <= 24) {

@@ -64,19 +64,6 @@ describe("a study turn", () => {
         "/debug Stacks",
         ["pose_debug_challenge", "grade_debug_patch", "reveal_debug_fix", "lookup_roadmap_node"],
       ],
-      [
-        "/sql Stacks",
-        ["pose_sql_challenge", "grade_sql_query", "reveal_sql_solution", "lookup_roadmap_node"],
-      ],
-      [
-        "/teachback Stacks",
-        [
-          "start_teachback_session",
-          "record_teachback_probe",
-          "emit_teachback_verdict",
-          "lookup_roadmap_node",
-        ],
-      ],
       ["/flashcards Stacks", ["generate_flashcards", "review_flashcard", "lookup_roadmap_node"]],
       ["/teaching Stacks", ["probe", "recall", "probe_done"]],
       ["/practice Stacks", ["problem", "conclude"]],

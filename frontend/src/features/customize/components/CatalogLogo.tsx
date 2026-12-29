@@ -1,5 +1,4 @@
 import React, { type ReactNode } from "react";
-import { getCatalogPlugin } from "@charan-interiors/contracts";
 import { CATALOG_BRAND_ICONS, CATALOG_IMAGE_LOGOS } from "./catalogLogoMarks";
 import {
   siAsana,
@@ -53,7 +52,6 @@ import {
   MessageSquare,
   Palette,
   Presentation,
-  Puzzle,
   Shield,
   Sparkles,
   Terminal,
@@ -189,13 +187,10 @@ const CATEGORY_FALLBACK: Array<{ match: RegExp; icon: LucideIcon; tone: string }
   { match: /communication|sales|crm/i, icon: MessageSquare, tone: "bg-blue-600 text-white" },
   { match: /files|automation/i, icon: Layers, tone: "bg-sky-600 text-white" },
   { match: /google/i, icon: Globe, tone: "bg-blue-600 text-white" },
-  { match: /plugin/i, icon: Puzzle, tone: "bg-neutral-900 text-white" },
 ];
 
 export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoProps): ReactNode {
-  // A plugin shows the mark of the main connector its workflow runs on.
-  const plugin = getCatalogPlugin(id);
-  const logoId = plugin?.connectorIds[0] ?? id;
+  const logoId = id;
   const haystack = `${id} ${name}`;
   const image = CATALOG_IMAGE_LOGOS[logoId];
   const brand =

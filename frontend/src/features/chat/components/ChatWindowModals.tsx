@@ -29,9 +29,6 @@ interface ChatWindowModalsProps {
   isCustomInstructionsOpen: boolean;
   onCloseCustomInstructions: () => void;
 
-  isWelcomeIntroOpen: boolean;
-  onCloseWelcomeIntro: () => void;
-
   isQuickSwitcherOpen: boolean;
   onCloseQuickSwitcher: () => void;
   conversations: ChatConversation[];

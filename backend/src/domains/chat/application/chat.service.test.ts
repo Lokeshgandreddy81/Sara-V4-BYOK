@@ -70,6 +70,7 @@ test("chat prompt only loads skills from a conversation owned by the requesting 
     assert.equal(ownerContext.conversationSkills[0]?.id, privateSkill.id);
     assert.deepEqual(Object.keys(ownerContext.conversationSkills[0] ?? {}).sort(), [
       "description",
+      "files",
       "id",
       "name",
       "scope",

@@ -1,7 +1,6 @@
 import type {
   CodingGradeResult,
   DebugLabGradeResult,
-  SqlGradeResult,
   TeachingPracticeSessionState,
 } from "@charan-interiors/contracts";
 import type { FlashcardsStore } from "./flashcardsStore.js";
@@ -42,13 +41,6 @@ export function formatTestResult(grade: CodingGradeResult | DebugLabGradeResult)
   }
   if (grade.testResult.timedOut) lines.push("- The run timed out.");
   return lines.join("\n");
-}
-
-/** The learner's last /sql attempt, as the model sees it. */
-export function formatQueryResult(grade: SqlGradeResult): string {
-  if (grade.passed) return `Attempt ${grade.attemptNumber}: the query is right.`;
-  const reason = grade.error ?? grade.diffSummary ?? "The result differs from the expected one.";
-  return `Attempt ${grade.attemptNumber}: not right yet. ${clip(reason)}`;
 }
 
 /**

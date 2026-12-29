@@ -876,7 +876,7 @@ export class StreamEndedEarlyError extends Error {
 }
 
 /** An answer in these modes can be a card only, such as a question to the learner. */
-const STUDY_CARDS = ["teachingPractice", "flashcards", "coding", "debug", "teachback", "sql"];
+const STUDY_CARDS = ["teachingPractice", "flashcards", "coding"];
 
 export async function consumeChatStream(
   response: Response,

@@ -1,15 +1,11 @@
 import {
   FlashcardsConversationSnapshotSchema,
-  TeachbackSessionStateSchema,
   TeachingPracticeSessionStateSchema,
   type CodingChallenge,
   type CodingGradeResult,
   type DebugLabChallenge,
   type DebugLabGradeResult,
   type FlashcardsConversationSnapshot,
-  type SqlChallenge,
-  type SqlGradeResult,
-  type TeachbackSessionState,
   type TeachingPracticeSessionState,
 } from "@charan-interiors/contracts";
 import {
@@ -19,7 +15,6 @@ import {
 } from "../repositories/studyStateRepository.js";
 import { ExerciseStore, type ExerciseGrade, type ExerciseSnapshot } from "./exerciseStore.js";
 import { FlashcardsStore } from "./flashcardsStore.js";
-import { TeachbackSessionStore } from "./teachbackTools.js";
 import { TeachingPracticeSessionStore } from "./teachingPracticeState.js";
 
 export type { StudyStateOwner };
@@ -87,7 +82,6 @@ function exerciseSessions<Exercise extends { id: string }, Grade extends Exercis
 
 export const codingSessions = exerciseSessions<CodingChallenge, CodingGradeResult>("");
 export const debugSessions = exerciseSessions<DebugLabChallenge, DebugLabGradeResult>("debug:");
-export const sqlSessions = exerciseSessions<SqlChallenge, SqlGradeResult>("sql:");
 
 const FLASHCARDS: StudyStateKind<FlashcardsConversationSnapshot> = {
   // Cards are kept for years: what can't be read is reported, never replaced.
@@ -116,24 +110,6 @@ export function listFlashcardSnapshots(userId: string): Promise<FlashcardsConver
   return new StudyStateRepository(FLASHCARDS).listByUser(userId);
 }
 
-export const teachbackSessions = studySessions<TeachbackSessionState, TeachbackSessionStore>({
-  kind: {
-    table: "teaching_practice_sessions",
-    keyPrefix: "teachback:",
-    isReplaceable: true,
-    parse: (stored, { conversationId }) => {
-      const { data } = TeachbackSessionStateSchema.safeParse(stored);
-      return data?.conversationId === conversationId ? (data as TeachbackSessionState) : null;
-    },
-  },
-  open: (session) => {
-    const store = new TeachbackSessionStore();
-    if (session) store.restore(session);
-    return store;
-  },
-  close: (store) => store.current ?? null,
-});
-
 /** /teaching, /practice and /diagnose. */
 export const lessonSessions = studySessions<
   TeachingPracticeSessionState,
@@ -159,6 +135,6 @@ export const lessonSessions = studySessions<
 
 /** Forgets the exercises and lessons of a deleted chat. The learner goes on reviewing its cards. */
 export async function deleteStudySessions(owner: StudyStateOwner): Promise<void> {
-  const sessions = [codingSessions, debugSessions, sqlSessions, teachbackSessions, lessonSessions];
+  const sessions = [codingSessions, debugSessions, lessonSessions];
   await Promise.all(sessions.map((kind) => kind.delete(owner)));
 }

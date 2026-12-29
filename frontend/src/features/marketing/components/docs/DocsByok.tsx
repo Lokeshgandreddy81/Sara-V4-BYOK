@@ -25,9 +25,8 @@ export const DocsByok: React.FC = () => {
         use your own Google Cloud project, so Google&rsquo;s quotas apply to your project. When
         Google asks to confirm an action, such as sending mail, Sara shows that question in its
         approval prompt and sends your answer back. Sign-ins and tokens are stored encrypted in your
-        vault, checked before they are saved, and never sent back to the browser. Plugins add
-        workflows that use those connectors and also guide your scheduled tasks; they never run
-        code. Connector tools run only in chats, where you can approve them; in a multi-agent chat
+        vault, checked before they are saved, and never sent back to the browser. Connector tools
+        run only in chats, where you can approve them; in a multi-agent chat
         or in Teamwork, Sara can hand them to the specialists that need them, and each of their tool
         calls still asks you first. Sara has no search key or tool server of its own.
       </p>

@@ -11,8 +11,6 @@ import {
   CodingChallengeSubmitRequestSchema,
   DebugLabRevealRequestSchema,
   DebugLabSubmitRequestSchema,
-  SqlLabRevealRequestSchema,
-  SqlLabSubmitRequestSchema,
   CommentSubagentPatchRequestSchema,
   CreateTeamPresetRequestSchema,
   FlashcardBatchSaveRequestSchema,
@@ -121,12 +119,10 @@ import {
   handleRevealCodingSolution,
   handleRevealDebugLab,
   handleRevealFlashcard,
-  handleRevealSqlLab,
   handleRunCodingChallenge,
   handleSaveFlashcardBatch,
   handleSubmitCodingChallenge,
   handleSubmitDebugLab,
-  handleSubmitSqlLab,
   handleUpdateFlashcard,
 } from "./study.controller.js";
 import { validateBody } from "../../../platform/http/middleware/validate.js";
@@ -456,18 +452,6 @@ chatRouter.post(
   chatDataRateLimiter,
   validateBody(DebugLabRevealRequestSchema),
   asyncHandler(handleRevealDebugLab)
-);
-chatRouter.post(
-  "/chat/sql-lab/:challengeId/submit",
-  chatRateLimiter,
-  validateBody(SqlLabSubmitRequestSchema),
-  asyncHandler(handleSubmitSqlLab)
-);
-chatRouter.post(
-  "/chat/sql-lab/:challengeId/reveal",
-  chatDataRateLimiter,
-  validateBody(SqlLabRevealRequestSchema),
-  asyncHandler(handleRevealSqlLab)
 );
 
 // Persistent Memory Manager REST API

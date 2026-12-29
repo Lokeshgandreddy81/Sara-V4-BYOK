@@ -1212,7 +1212,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
         <FileText
           size={13}
           aria-hidden="true"
-          className={problemTab === "description" ? "text-[#3b82f6]" : "opacity-75"}
+          className={problemTab === "description" ? "text-[var(--accent-brand,#3b82f6)]" : "opacity-75"}
         />
         <span>Description</span>
       </button>
@@ -1230,7 +1230,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
         <BookOpen
           size={13}
           aria-hidden="true"
-          className={problemTab === "solution" ? "text-[#3b82f6]" : "opacity-75"}
+          className={problemTab === "solution" ? "text-[var(--accent-brand,#3b82f6)]" : "opacity-75"}
         />
         <span>Solution</span>
       </button>
@@ -1248,7 +1248,7 @@ export const CodingChallengeCard: React.FC<CodingChallengeCardProps> = ({
         <History
           size={13}
           aria-hidden="true"
-          className={problemTab === "submissions" ? "text-[#3b82f6]" : "opacity-75"}
+          className={problemTab === "submissions" ? "text-[var(--accent-brand,#3b82f6)]" : "opacity-75"}
         />
         <span>Submissions</span>
         {submissions.length > 0 && (

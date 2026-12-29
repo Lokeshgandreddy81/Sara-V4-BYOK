@@ -147,7 +147,6 @@ interface ChatSidebarProps {
     | "projects"
     | "artifacts"
     | "customize"
-    | "plugins"
     | "benchmarks"
     | "chapters"
     | "roadmaps"
@@ -160,7 +159,6 @@ interface ChatSidebarProps {
       | "projects"
       | "artifacts"
       | "customize"
-      | "plugins"
       | "benchmarks"
       | "chapters"
       | "roadmaps"
@@ -688,7 +686,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 onClick={item.onClick}
                 aria-label={item.label}
                 data-tooltip={item.label}
-                className={`group relative flex h-[30px] w-[30px] items-center justify-center rounded-[7px] border-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 ${
+                className={`group relative flex h-[30px] w-[30px] items-center justify-center rounded-[7px] border-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)] ${
                   isActiveRail
                     ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)]"
                     : "text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#171717)]"

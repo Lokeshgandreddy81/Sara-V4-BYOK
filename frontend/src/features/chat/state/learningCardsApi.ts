@@ -14,15 +14,13 @@ import type {
   FlashcardsMetadata,
   LearnerFlashcard,
   ReviewRating,
-  SqlLabRevealResponse,
-  SqlLabSubmitResponse,
 } from "@charan-interiors/contracts";
 import { authenticatedChatFetch } from "../../../app/api/chatApi";
 import { parseFlashcardsMetadata } from "./flashcardsMessage";
 
 /**
- * /flashcards, /coding, /debug, and /sql card actions. Flashcard review never calls
- * the model (as in LearnHarness); coding, debug, and SQL submissions are graded here
+ * /flashcards, /coding, and /debug card actions. Flashcard review never calls
+ * the model (as in LearnHarness); coding and debug submissions are graded here
  * and then sent to Sara as the learner's next message.
  */
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
@@ -181,35 +179,6 @@ export function revealDebugLabFix(
     `/api/chat/debug-lab/${id(challengeId)}/reveal`,
     { conversationId },
     "Could not reveal the reference fix."
-  );
-}
-
-export function submitSqlLabQuery(
-  conversationId: string,
-  challengeId: string,
-  sql: string,
-  userId?: string,
-  fetcher: Fetch = defaultFetch(userId)
-): Promise<SqlLabSubmitResponse> {
-  return post<SqlLabSubmitResponse>(
-    fetcher,
-    `/api/chat/sql-lab/${id(challengeId)}/submit`,
-    { conversationId, sql },
-    "Could not run your SQL query."
-  );
-}
-
-export function revealSqlLabQuery(
-  conversationId: string,
-  challengeId: string,
-  userId?: string,
-  fetcher: Fetch = defaultFetch(userId)
-): Promise<SqlLabRevealResponse> {
-  return post<SqlLabRevealResponse>(
-    fetcher,
-    `/api/chat/sql-lab/${id(challengeId)}/reveal`,
-    { conversationId },
-    "Could not reveal the reference SQL."
   );
 }
 

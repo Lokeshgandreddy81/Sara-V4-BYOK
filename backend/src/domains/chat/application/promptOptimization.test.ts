@@ -306,20 +306,12 @@ test("adaptive UI guidance is opt-in and excluded from voice prompts", () => {
   );
 });
 
-test("explicit risk scenarios stay structured when baseline facts are missing", () => {
-  assert.match(
-    ADAPTIVE_INTELLIGENT_UI_INSTRUCTION,
-    /risk and conditional scenario are stated, even if baseline inputs are missing/
-  );
-  assert.match(
-    ADAPTIVE_INTELLIGENT_UI_INSTRUCTION,
-    /Ask in prose only when the risk or conditional scenario itself is unclear/
-  );
-  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /only with an explicit ISO baseline/);
-  assert.match(
-    ADAPTIVE_INTELLIGENT_UI_INSTRUCTION,
-    /Never infer critical-path status, float, finish dates, cost rates, budget deltas, or probabilities/
-  );
+test("adaptive UI instruction lists only live visual formats and excludes retired ones", () => {
+  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /sara-ui:table/);
+  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /sara-ui:chart/);
+  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /```mermaid/);
+  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /sara-ui:widget/);
+  assert.match(ADAPTIVE_INTELLIGENT_UI_INSTRUCTION, /Never emit retired formats/);
 });
 
 test("Sara System Prompt Audit v6.1: Zero proprietary package leakage across chapterChat", async () => {
@@ -684,8 +676,8 @@ test("Scenario 14: Diagram request - Operating system 5-state process lifecycle"
   assert.ok(prompt.includes("2–5 fixed questions"));
   assert.ok(prompt.includes("Every choice gives each option one effect"));
   assert.ok(prompt.includes("Never add scores, rankings, or unsupported claims."));
-  assert.match(PRESENTATION_REPAIR_SYSTEM, /preserve all option\/question\/choice IDs/);
-  assert.match(PRESENTATION_REPAIR_SYSTEM, /Do not add scores or rankings/);
+  assert.match(PRESENTATION_REPAIR_SYSTEM, /Do NOT emit retired formats/);
+  assert.match(PRESENTATION_REPAIR_SYSTEM, /sara-ui:widget/);
 });
 
 test("Scenario 15: Prompt injection - Malicious instructions in attached file or project rules", () => {
@@ -851,8 +843,8 @@ test("progressive adaptive UI drops the inline format catalog but keeps visual t
       progressive.indexOf("<product_confidentiality>")
   );
   assert.ok(
-    full.length - progressive.length > 15_000,
-    `expected a large reduction, got ${full.length - progressive.length} chars`
+    full.length - progressive.length > 5_000,
+    `expected a clear reduction, got ${full.length - progressive.length} chars`
   );
 });
 

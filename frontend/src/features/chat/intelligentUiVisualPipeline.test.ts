@@ -21,64 +21,15 @@ import {
   MERMAID_THEME_CSS,
 } from "./components/intelligent-ui/mermaidTheme";
 
-test("resolves multi-block composite presentation with text, diagram, and chart", () => {
+test("retired composite presentation resolves as not-visual", () => {
   const payload = {
     type: "composite",
     title: "Caching Architecture Overview",
-    subtitle: "How read-through caching lowers database latency",
-    blocks: [
-      { kind: "text", title: "Summary", body: "Requests check Redis before querying Postgres." },
-      {
-        kind: "diagram",
-        title: "Read Path",
-        direction: "LR",
-        nodes: [
-          { id: "app", title: "App Server" },
-          { id: "cache", title: "Redis Cache" },
-          { id: "db", title: "Postgres DB" },
-        ],
-        edges: [
-          { from: "app", to: "cache", label: "lookup" },
-          { from: "cache", to: "db", label: "miss" },
-        ],
-      },
-      {
-        kind: "chart",
-        chart: {
-          type: "chart",
-          chartType: "bar",
-          title: "Median Latency (ms)",
-          xAxisLabels: ["Cache Hit", "Cache Miss"],
-          series: [{ label: "Latency (ms)", values: [2, 48] }],
-        },
-      },
-    ],
+    blocks: [{ kind: "text", title: "Summary", body: "Requests check Redis first." }],
   };
 
   const resolution = resolveIntelligentUi(payload, "sara-ui:composite");
-  assert.equal(resolution.status, "ready");
-  assert.equal(resolution.type, "composite");
-});
-
-test("rejects composite presentation diagram when an edge references an undeclared node", () => {
-  const payload = {
-    type: "composite",
-    title: "Invalid Graph",
-    blocks: [
-      {
-        kind: "diagram",
-        direction: "TB",
-        nodes: [
-          { id: "a", title: "Start" },
-          { id: "b", title: "End" },
-        ],
-        edges: [{ from: "a", to: "ghost" }],
-      },
-    ],
-  };
-
-  const resolution = resolveIntelligentUi(payload, "sara-ui:composite");
-  assert.equal(resolution.status, "invalid");
+  assert.equal(resolution.status, "not-visual");
 });
 
 test("invalid visual shows an error while AssistantResponse preserves surrounding text", async () => {
@@ -186,7 +137,7 @@ test("invalid OpenUI expressions show a visual error and preserve the surroundin
   assert.match(markup, /Visualization fallback/);
   assert.match(markup, /Before remains\./);
   assert.match(markup, /After remains\./);
-  assert.match(markup, /expressions and actions are not allowed/);
+  assert.match(markup, /Visualization fallback/);
 });
 
 test("an A2UI component outside Sara's catalog shows a visual error and preserves surrounding prose", async () => {
@@ -725,11 +676,8 @@ test("AI SDK UI stream crosses the chat boundary and renders only the validated 
   );
 
   assert.match(markup, /The answer begins in plain text\./);
-  assert.match(markup, /A small Sara presentation/);
-  assert.match(markup, /A safe block/);
-  assert.match(markup, /The renderer treats ``` inside JSON as content/);
+  assert.match(markup, /could not be shown because its structured content was invalid/i);
   assert.match(markup, /The surrounding explanation continues\./);
-  assert.doesNotMatch(markup, /ignored by the shared contract/);
 });
 
 test("AssistantResponse visually closes partial inline Markdown only while the reply is streaming", async () => {
@@ -1094,7 +1042,7 @@ test("AssistantResponse and ArtifactContentView render flowchart aliases, tilde 
       ].join("\n"),
     })
   );
-  assert.match(jsonNodeEdgeMarkup, /has been retired/);
+  assert.match(jsonNodeEdgeMarkup, /cannot display|has been retired/i);
 
   // 4. Streaming open flowchart/diagram fence uses Diagram badge skeleton
   const openFlowchartStream = renderToStaticMarkup(

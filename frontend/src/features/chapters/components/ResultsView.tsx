@@ -295,7 +295,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     | "projects"
     | "artifacts"
     | "customize"
-    | "plugins"
     | "benchmarks"
     | "chapters"
     | "roadmaps"
@@ -304,7 +303,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
     | "feedback"
   >(() => {
     if (typeof window !== "undefined") {
-      if (window.location.search.includes("tab=plugins")) return "plugins";
+      if (window.location.search.includes("tab=plugins")) return "customize";
       if (window.location.search.includes("tab=customize")) return "customize";
       if (window.location.search.includes("tab=artifacts")) return "artifacts";
       if (window.location.search.includes("tab=projects")) return "projects";

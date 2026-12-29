@@ -2,30 +2,19 @@ import {
   ArrayVisualizerPayloadSchema,
   ChartVisualPayloadSchema,
   ComparisonTablePayloadSchema,
-  CompositePresentationPayloadSchema,
   ExecutionPipelinePayloadSchema,
   GanttChartPayloadSchema,
   MermaidPayloadSchema,
   ProcessLifecyclePayloadSchema,
-  RippleCalculatorPayloadSchema,
   WidgetSandboxPayloadSchema,
 } from "../schemas/intelligentUi.js";
 import type {
   ChartVisualPayload,
-  CompositePresentationPayload,
   GanttChartPayload,
   IntelligentUiPayload,
   ProcessLifecyclePayload,
-  RippleCalculatorPayload,
 } from "../types/intelligentUi.js";
-import { normalizeCompositePresentationInput } from "./compositePresentation.js";
 import { deriveGanttSchedule, type GanttSchedule } from "./ganttSchedule.js";
-import { adaptA2uiSaraSurface } from "./a2uiSaraSurface.js";
-import { adaptOpenUiSaraSurface } from "./openUiSaraSurface.js";
-import {
-  adaptRippleSaraCalculator,
-  evaluateRippleCalculatorExpression,
-} from "./rippleSaraCalculator.js";
 
 export type ResolvedVisualType =
   | "composite"
@@ -109,8 +98,6 @@ function normalizeTypeName(name: string): ResolvedVisualType | undefined {
     normalized === "interactivewidget"
   )
     return "widget";
-  if (normalized === "ripple" || normalized === "ripplecalculator") return "ripple_calculator";
-  if (normalizeCompositePresentationInput({ type: normalized })) return "composite";
   if (
     [
       "chart",
@@ -190,14 +177,6 @@ function inferType(
   raw: RecordValue | undefined,
   hint?: string
 ): ResolvedVisualType | undefined {
-  const cleanHint = hint?.trim().split(/\s+/)[0] ?? "";
-  if (/^(?:sara-ui:)?a2ui$/i.test(cleanHint)) return "composite";
-  if (/^(?:sara-ui:)?openui$/i.test(cleanHint)) return "composite";
-  if (/^ripple$/i.test(cleanHint)) return "ripple_calculator";
-  if (raw?.ui && typeof raw.ui === "object" && (raw.ui as RecordValue).type === "SaraCalculator") {
-    return "ripple_calculator";
-  }
-  if (normalizeCompositePresentationInput(raw, hint)) return "composite";
   const nested = record(record(value)?.visualization) ?? record(record(value)?.data);
   const declared = [
     raw?.type,
@@ -1074,18 +1053,6 @@ function domainWarnings(
       });
     }
   }
-  if (type === "composite") {
-    const presentation = payload as CompositePresentationPayload;
-    presentation.blocks.forEach((block, index) => {
-      if (block.kind !== "chart") return;
-      warnings.push(
-        ...domainWarnings("chart", block.chart, undefined).map((issue) => ({
-          ...issue,
-          path: `blocks.${index}.${issue.path}`,
-        }))
-      );
-    });
-  }
   return warnings;
 }
 
@@ -1117,89 +1084,9 @@ export function resolveIntelligentUi(payload: unknown, hint?: string): Intellige
     };
   };
   switch (type) {
-    case "composite": {
-      const cleanCompositeHint = hint?.trim().split(/\s+/)[0] ?? "";
-      if (/^(?:sara-ui:)?a2ui$/i.test(cleanCompositeHint)) {
-        const adapted = adaptA2uiSaraSurface(payload);
-        if (!adapted.success) {
-          return { status: "invalid", type, issues: adapted.issues };
-        }
-        candidate = adapted.payload;
-      } else if (/^(?:sara-ui:)?openui$/i.test(cleanCompositeHint)) {
-        const adapted = adaptOpenUiSaraSurface(payload);
-        if (!adapted.success) {
-          return { status: "invalid", type, issues: adapted.issues };
-        }
-        candidate = adapted.payload;
-      } else {
-        const normalizedComposite = normalizeCompositePresentationInput(source, type);
-        const compositeRecord = record(normalizedComposite);
-        if (compositeRecord && Array.isArray(compositeRecord.blocks)) {
-          candidate = {
-            ...compositeRecord,
-            blocks: compositeRecord.blocks.map((block) => {
-              const b = record(block);
-              if (b?.kind === "chart" && record(b.chart)) {
-                return { ...b, chart: normalizeChart(record(b.chart)!) };
-              }
-              return block;
-            }),
-          };
-        } else {
-          candidate = normalizedComposite;
-        }
-      }
-      schema = CompositePresentationPayloadSchema;
-      break;
-    }
-    case "ripple_calculator": {
-      if (source.type === "ripple_calculator") {
-        const schemaCheck = RippleCalculatorPayloadSchema.safeParse(source);
-        if (!schemaCheck.success) {
-          return { status: "invalid", type, issues: schemaIssues(schemaCheck.error) };
-        }
-        const state: Record<string, number> = Object.fromEntries(
-          schemaCheck.data.inputs.map((inp) => [inp.id, inp.initialValue])
-        );
-        const normalizedExpr = schemaCheck.data.inputs.reduce((expr, inp) => {
-          const escaped = inp.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          return expr.replace(new RegExp(`(?<!state\\.)\\b${escaped}\\b`, "g"), `state.${inp.id}`);
-        }, schemaCheck.data.expression);
-        try {
-          const evaluated = evaluateRippleCalculatorExpression(normalizedExpr, state);
-          if (!Number.isFinite(evaluated)) {
-            return {
-              status: "invalid",
-              type,
-              issues: [
-                {
-                  path: "expression",
-                  message: "Calculator expression did not produce a finite number.",
-                },
-              ],
-            };
-          }
-        } catch (err) {
-          return {
-            status: "invalid",
-            type,
-            issues: [
-              {
-                path: "expression",
-                message: err instanceof Error ? err.message : "Invalid calculator expression.",
-              },
-            ],
-          };
-        }
-        candidate = schemaCheck.data;
-      } else {
-        const adapted = adaptRippleSaraCalculator(payload);
-        if (!adapted.success) return { status: "invalid", type, issues: adapted.issues };
-        candidate = adapted.payload;
-      }
-      schema = RippleCalculatorPayloadSchema;
-      break;
-    }
+    case "composite":
+    case "ripple_calculator":
+      return { status: "not-visual" };
     case "gantt":
       candidate = normalizeGantt(source);
       schema = GanttChartPayloadSchema;

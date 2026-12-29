@@ -117,8 +117,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                 </li>
                 <li>
                   <strong className="font-medium text-white">Workspace &amp; Project Data:</strong>{" "}
-                  Source code snippets, project folders, prompts, documents, PDF files, receipts,
-                  notes, and context files you upload or synchronize with your Sara workspace.
+                  Source code snippets, project folders, prompts, documents, PDF files, notes, and
+                  context files you upload or synchronize with your Sara workspace.
                 </li>
                 <li>
                   <strong className="font-medium text-white">Communication Data:</strong> Feedback,
@@ -163,8 +163,8 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <strong className="font-medium text-white">
                   Provide &amp; Deliver Our Service:
                 </strong>{" "}
-                Powering autonomous coding tasks, context-aware analysis, document reconciliation,
-                and code generation.
+                Powering autonomous coding tasks, context-aware analysis, document search, and code
+                generation.
               </li>
               <li>
                 <strong className="font-medium text-white">Communicate With You:</strong> Sending
@@ -218,7 +218,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               </li>
               <li>
                 <strong className="font-medium text-white">With Your Consent:</strong> When you
-                expressly authorize us to share information with a third-party service or plugin.
+                expressly authorize us to share information with a third-party service or connector.
               </li>
             </ul>
           </section>

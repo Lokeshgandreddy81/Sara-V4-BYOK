@@ -106,7 +106,7 @@ function ComparisonList({
           {unique.map((item) => (
             <li
               key={`unique-${item}`}
-              className="break-words text-[11px] leading-4 font-medium text-[#0047ff]"
+              className="break-words text-[11px] leading-4 font-medium text-[var(--accent-brand,#0047ff)]"
             >
               + {item}
             </li>

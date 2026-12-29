@@ -28,7 +28,6 @@ import { useChatAuth } from "../../../app/auth/useChatAuth";
 import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
 
 import { CustomizeSkillsTab } from "../../skills";
-import { CustomizeIntroModal } from "../components/CustomizeIntroModal";
 import { ConnectorsPanel } from "../components/ConnectorsPanel";
 import { MemoryManagerPanel } from "../components/MemoryManagerPanel";
 import { PrivacyDpdpPanel } from "../components/PrivacyDpdpPanel";
@@ -37,10 +36,9 @@ import { ProviderSignInRow } from "../components/ProviderSignIn";
 import { useProviderOAuthReturn } from "../services/useProviderOAuthReturn";
 import { readProviderOAuthReturn } from "../services/providerOAuth";
 import { DIRECTORY_FILTER_SLOT_ID } from "../components/DirectoryToolbar";
-import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
 export type CustomizeCategory =
-  "Skills" | "Connectors" | "Plugins" | "Providers" | "Memory" | "Usage" | "Themes" | "Privacy";
+  "Skills" | "Connectors" | "Providers" | "Memory" | "Usage" | "Themes" | "Privacy";
 export type CustomizeSubTab = "Yours" | "Discover";
 
 export interface CustomizeScreenProps {
@@ -108,7 +106,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
   onOpenConversation,
   onCloseThemes,
 }) => {
-  const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("customize");
   const { user, signIn } = useChatAuth();
   const userId = user?.uid;
   const currentUserIdRef = useRef<string | undefined>(userId);
@@ -2048,7 +2045,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
               })}
             </div>
           </div>
-        ) : activeCategory === "Connectors" || activeCategory === "Plugins" ? (
+        ) : activeCategory === "Connectors" ? (
           <ConnectorsPanel
             userId={userId}
             searchQuery={searchQuery}
@@ -2093,8 +2090,6 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         )}
       </div>
 
-      {/* First-Time Welcome Intro Modal */}
-      <CustomizeIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
     </div>
   );
 };

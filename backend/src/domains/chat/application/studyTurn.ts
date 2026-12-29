@@ -5,8 +5,6 @@ import type {
   DebugLabMetadata,
   FlashcardsMetadata,
   PromptAgent,
-  SqlLabMetadata,
-  TeachbackMetadata,
   TeachingPracticeMetadata,
 } from "@charan-interiors/contracts";
 import { composeTeachingPracticePrompt } from "../prompts/teaching-practice/index.js";
@@ -36,7 +34,6 @@ import {
   describeCards,
   describeExercise,
   describeLesson,
-  formatQueryResult,
   formatTestResult,
 } from "./exerciseForModel.js";
 import {
@@ -58,30 +55,13 @@ import {
   type ExerciseMode,
 } from "./slashCommands.js";
 import {
-  executeSqlLabTool,
-  getSqlLabSystemPrompt,
-  getSqlLabToolDefinitions,
-  isSqlLabToolName,
-  sanitizeSqlChallenge,
-  toSqlLabMetadata,
-} from "./sqlLabTools.js";
-import {
   codingSessions,
   debugSessions,
   flashcardSessions,
   lessonSessions,
-  sqlSessions,
-  teachbackSessions,
   type StudySessions,
   type StudyStateOwner,
 } from "./studySessions.js";
-import {
-  executeTeachbackTool,
-  getTeachbackSystemPrompt,
-  getTeachbackToolDefinitions,
-  isTeachbackToolName,
-  toTeachbackMetadata,
-} from "./teachbackTools.js";
 import {
   TeachingPracticeSessionStore,
   getActivePromptAgent,
@@ -129,8 +109,6 @@ export interface StudyMetadata {
   flashcards?: FlashcardsMetadata;
   coding?: CodingChallengeMetadata;
   debug?: DebugLabMetadata;
-  teachback?: TeachbackMetadata;
-  sql?: SqlLabMetadata;
 }
 
 export interface Study {
@@ -162,8 +140,6 @@ const MODE_NAMES: Record<ExerciseMode | "teaching" | "practice" | "diagnose", st
   flashcards: "Flashcards",
   coding: "Coding",
   debug: "Debug",
-  teachback: "Teach-back",
-  sql: "SQL",
 };
 
 /**
@@ -326,46 +302,6 @@ function resolveExerciseMode(
           run: (store, toolName, input) =>
             isDebugLabToolName(toolName) ? executeDebugLabTool(toolName, input, store) : null,
           metadata: (store) => ({ debug: toDebugLabMetadata(store, topicLabel(topic)) }),
-        },
-        { message: request.message, owner }
-      );
-    case "sql":
-      return resolveExercise(
-        {
-          sessions: sqlSessions,
-          systemPrompt: () => getSqlLabSystemPrompt(topic),
-          tools: getSqlLabToolDefinitions(),
-          describe: ({ current }) =>
-            current
-              ? describeExercise(
-                  sanitizeSqlChallenge(current),
-                  current.lastGrade && formatQueryResult(current.lastGrade)
-                )
-              : "",
-          run: (store, toolName, input) =>
-            isSqlLabToolName(toolName) ? executeSqlLabTool(toolName, input, store) : null,
-          metadata: (store) => ({ sql: toSqlLabMetadata(store, topicLabel(topic)) }),
-        },
-        { message: request.message, owner }
-      );
-    case "teachback":
-      return resolveExercise(
-        {
-          sessions: teachbackSessions,
-          systemPrompt: ({ current }) => getTeachbackSystemPrompt(current, topic),
-          tools: getTeachbackToolDefinitions(),
-          // The system prompt has the rubric of the open session.
-          describe: () => "",
-          run: (store, toolName, input) =>
-            isTeachbackToolName(toolName)
-              ? executeTeachbackTool(toolName, input, {
-                  store,
-                  conversationId: owner.conversationId,
-                })
-              : null,
-          metadata: ({ current }) => ({
-            teachback: toTeachbackMetadata(current, topicLabel(topic)),
-          }),
         },
         { message: request.message, owner }
       );
@@ -542,10 +478,10 @@ async function resolveMode(request: StudyRequest): Promise<Study> {
     case "flashcards":
     case "coding":
     case "debug":
-    case "teachback":
-    case "sql":
       if (!isLessonCommand) return resolveExerciseMode(chatMode, undefined, request);
       return resolveLesson(request, undefined);
+    case "teachback":
+    case "sql":
     case "notes":
     case "draw":
     case "side":

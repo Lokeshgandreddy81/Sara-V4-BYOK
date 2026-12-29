@@ -319,7 +319,7 @@ export const LandingEngineeringWork: React.FC = () => (
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
-              <span>Do anything, @ to use plugins</span>
+              <span>Ask anything, / for commands, @ for context</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="rounded bg-neutral-100 px-1 py-0.5 text-[8.5px] sm:text-[9px] font-medium text-neutral-700">

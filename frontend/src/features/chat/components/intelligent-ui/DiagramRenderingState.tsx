@@ -62,11 +62,11 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
       >
         <div className="flex w-full max-w-[440px] items-center justify-between gap-2">
           <div className="flex h-10 w-[27%] flex-col justify-center gap-1.5 rounded-lg bg-[var(--surface-inset,#f2f2f2)] px-2.5 animate-pulse motion-reduce:animate-none">
-            <div className="h-2 w-3/4 rounded-full bg-[#e2e2e2]" />
-            <div className="h-1.5 w-1/2 rounded-full bg-[#eaeaea]" />
+            <div className="h-2 w-3/4 rounded-full bg-[var(--border-weak,#e2e2e2)]" />
+            <div className="h-1.5 w-1/2 rounded-full bg-[var(--border-weak,#eaeaea)] opacity-70" />
           </div>
 
-          <svg className="h-4 w-[10%] shrink-0 text-[#d4d4d8]" viewBox="0 0 40 16" fill="none">
+          <svg className="h-4 w-[10%] shrink-0 text-[var(--border-weak,#d4d4d8)]" viewBox="0 0 40 16" fill="none">
             <line
               x1="0"
               y1="8"
@@ -86,11 +86,11 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
           </svg>
 
           <div className="flex h-11 w-[28%] flex-col justify-center gap-1.5 rounded-lg bg-[var(--surface-inset,#ededed)] px-2.5 animate-pulse [animation-delay:150ms] motion-reduce:animate-none">
-            <div className="h-2 w-4/5 rounded-full bg-[#dcdcdc]" />
-            <div className="h-1.5 w-2/3 rounded-full bg-[#e5e5e5]" />
+            <div className="h-2 w-4/5 rounded-full bg-[var(--border-weak,#dcdcdc)]" />
+            <div className="h-1.5 w-2/3 rounded-full bg-[var(--border-weak,#e5e5e5)] opacity-70" />
           </div>
 
-          <svg className="h-4 w-[10%] shrink-0 text-[#d4d4d8]" viewBox="0 0 40 16" fill="none">
+          <svg className="h-4 w-[10%] shrink-0 text-[var(--border-weak,#d4d4d8)]" viewBox="0 0 40 16" fill="none">
             <line
               x1="0"
               y1="8"
@@ -110,8 +110,8 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
           </svg>
 
           <div className="flex h-10 w-[27%] flex-col justify-center gap-1.5 rounded-lg bg-[var(--surface-inset,#f2f2f2)] px-2.5 animate-pulse [animation-delay:300ms] motion-reduce:animate-none">
-            <div className="h-2 w-3/4 rounded-full bg-[#e2e2e2]" />
-            <div className="h-1.5 w-1/2 rounded-full bg-[#eaeaea]" />
+            <div className="h-2 w-3/4 rounded-full bg-[var(--border-weak,#e2e2e2)]" />
+            <div className="h-1.5 w-1/2 rounded-full bg-[var(--border-weak,#eaeaea)] opacity-70" />
           </div>
         </div>
       </div>

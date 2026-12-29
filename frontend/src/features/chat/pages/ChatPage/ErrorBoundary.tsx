@@ -51,7 +51,7 @@ export class ChatPageErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.handleReset}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-[#242424] text-white text-[13px] font-[530] hover:bg-[#161616] transition-colors cursor-pointer border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-[var(--text-strong,#242424)] text-[var(--surface-base,#ffffff)] text-[13px] font-[530] hover:opacity-90 transition-opacity cursor-pointer border-0 shadow-[0_0_0_0.5px_rgba(0,0,0,0.14),0_1px_1.5px_0_rgba(0,0,0,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
           >
             <RotateCcw size={14} />
             Try again

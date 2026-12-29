@@ -1,16 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { canonicalizeCompositePresentationFences } from "@charan-interiors/contracts";
 import { finalizePresentationResponse } from "./presentationDelivery.js";
 
-test("keeps an already-valid presentation without another provider call", async () => {
-  const valid = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Queue flow","blocks":[{"kind":"text","body":"Persist before acknowledging."}]}
+test("keeps an already-valid chart without another provider call", async () => {
+  const valid = `\`\`\`sara-ui:chart
+{"type":"chart","chartType":"bar","title":"Queue Latency","xAxisLabels":["Before","After"],"series":[{"label":"ms","values":[120,18]}]}
 \`\`\``;
   let repairCalls = 0;
 
   const result = await finalizePresentationResponse(
-    "Make a presentation about durable queues.",
+    "Chart queue latency before=120ms and after=18ms.",
     valid,
     async () => {
       repairCalls += 1;
@@ -18,7 +17,7 @@ test("keeps an already-valid presentation without another provider call", async 
     }
   );
 
-  assert.equal(canonicalizeCompositePresentationFences(result).presentationCount, 1);
+  assert.match(result, /sara-ui:chart/);
   assert.equal(repairCalls, 0);
 });
 
@@ -72,21 +71,18 @@ test("keeps comparison visuals when a stale option ID has a valid row label alia
   assert.doesNotMatch(result, /Visual could not be rendered/i);
 });
 
-test("repairs an unsupported visual envelope into the canonical presentation contract", async () => {
+test("repairs an unsupported visual envelope into a live mermaid diagram", async () => {
   const draft = '```sara-ui:unknown\n{"sections":[]}\n```';
-  const repaired = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Safe submissions","blocks":[{"kind":"steps","steps":[{"title":"Write","body":"Persist the submission."},{"title":"Confirm","body":"Acknowledge only after commit."}]}]}
-\`\`\``;
+  const repaired = `\`\`\`mermaid\nflowchart LR\n  Write["Write"] --> Confirm["Confirm"]\n\`\`\``;
 
   const result = await finalizePresentationResponse(
-    "Present a design for safe submissions.",
+    "Draw a diagram for safe submissions.",
     draft,
     async () => repaired
   );
 
-  const canonical = canonicalizeCompositePresentationFences(result);
-  assert.equal(canonical.presentationCount, 1);
-  assert.match(canonical.content, /sara-ui:composite/);
+  assert.match(result, /```mermaid/);
+  assert.match(result, /Confirm/);
 });
 
 test("never silently replaces a failed diagram with a text-only Presentation card", async () => {
@@ -101,7 +97,7 @@ test("never silently replaces a failed diagram with a text-only Presentation car
   );
 
   assert.equal(repairCalls, 2);
-  assert.equal(canonicalizeCompositePresentationFences(result).presentationCount, 0);
+  assert.doesNotMatch(result, /sara-ui:composite/);
   assert.match(result, /durable queue stores the submission/);
   assert.match(result, /Visual could not be rendered/i);
 });
@@ -252,11 +248,6 @@ test("[audit #3] triggers zero repair calls for valid normalized alias payloads"
       draft:
         '```sara-ui:array\n{"type":"array","array":[2,5,8,12],"target":8,"steps":[{"step":1,"low":0,"high":3,"mid":1,"action":"eliminate_left","explanation":"go right"}]}\n```',
     },
-    {
-      req: "Help me explore compound interest",
-      draft:
-        '```sara-ui:ripple\n{"type":"ripple_calculator","title":"Compound Interest","expression":"principal * (1 + rate)","resultLabel":"Total","inputs":[{"id":"principal","label":"Principal","initialValue":100,"min":10,"max":1000,"step":10},{"id":"rate","label":"Rate","initialValue":0.05,"min":0.01,"max":0.5,"step":0.01}]}\n```',
-    },
   ];
   for (const item of aliases) {
     let repairCalls = 0;
@@ -393,95 +384,6 @@ test("[audit #9] stripBrokenVisualFences preserves valid sibling visual blocks a
   assert.doesNotMatch(unclosedResult, /"title":"Cut off/);
 });
 
-test("repairs broken untagged json ripple calculator and strips cleanly on fallback", async () => {
-  const brokenJsonRipple = [
-    "Explore kinetic energy interactively:",
-    "",
-    "```json",
-    '{"expression":"0.5 * mass * velocity * velocity","resultLabel":"Kinetic Energy","inputs":[{"id":"mass","label":"Mass","initialValue":10,"min":1,"max":100}]}',
-    "```",
-  ].join("\n");
-
-  let repairCalls = 0;
-  const repaired = await finalizePresentationResponse(
-    "Help me explore kinetic energy",
-    brokenJsonRipple,
-    async () => {
-      repairCalls += 1;
-      return [
-        "Explore kinetic energy interactively:",
-        "",
-        "```sara-ui:ripple",
-        '{"type":"ripple_calculator","title":"Kinetic Energy","expression":"0.5 * mass * velocity * velocity","resultLabel":"Energy (J)","inputs":[{"id":"mass","label":"Mass (kg)","initialValue":10,"min":1,"max":100},{"id":"velocity","label":"Velocity (m/s)","initialValue":5,"min":1,"max":50}]}',
-        "```",
-      ].join("\n");
-    },
-    { maxRepairAttempts: 1 }
-  );
-
-  assert.equal(repairCalls, 1);
-  assert.match(repaired, /```sara-ui:ripple/);
-
-  const fallback = await finalizePresentationResponse(
-    "Help me explore kinetic energy",
-    brokenJsonRipple,
-    async () => {
-      throw new Error("repair failed");
-    },
-    { maxRepairAttempts: 1 }
-  );
-
-  assert.match(fallback, /Explore kinetic energy interactively:/);
-  assert.doesNotMatch(fallback, /"resultLabel":"Kinetic Energy"/);
-  assert.match(fallback, /Visual could not be rendered/i);
-});
-
-test("validates valid openui with zero repair calls and strips broken openui on fallback", async () => {
-  const validOpenUi = [
-    "Here is an overview:",
-    "",
-    "```openui",
-    'root = Presentation("Event loop", null, [queue])',
-    'queue = Text("Queue", "Tasks wait in the callback queue until the call stack is clear.")',
-    "```",
-  ].join("\n");
-
-  let repairCalls = 0;
-  const accepted = await finalizePresentationResponse(
-    "Explain the JS event loop",
-    validOpenUi,
-    async () => {
-      repairCalls += 1;
-      return validOpenUi;
-    }
-  );
-
-  assert.equal(repairCalls, 0);
-  assert.match(accepted, /```openui/);
-
-  const brokenOpenUi = [
-    "Here is an overview:",
-    "",
-    "```openui",
-    'root = Presentation("Broken", null, [queue])',
-    'queue = Text("Queue", @Run(mutation))',
-    "```",
-  ].join("\n");
-
-  const fallback = await finalizePresentationResponse(
-    "Explain the JS event loop",
-    brokenOpenUi,
-    async () => {
-      throw new Error("repair failed");
-    },
-    { maxRepairAttempts: 1 }
-  );
-
-  assert.match(fallback, /Here is an overview:/);
-  assert.doesNotMatch(fallback, /@Run\(mutation\)/);
-  assert.match(fallback, /Visual could not be rendered/i);
-});
-
 test("accepts flowchart fence alias without repair and strips broken flowchart alias fence on fallback", async () => {
   const validAlias = "Overview:\n\n```flowchart LR\n  A[Start] --> B[Done]\n```";
   let repairCalls = 0;
@@ -536,30 +438,30 @@ test("keeps substantial prose comparison without error notice when an unrequeste
 test("reports outcome telemetry for prose, first-pass, repaired, and fallback answers", async () => {
   const outcomes: Array<import("./presentationDelivery.js").PresentationOutcome> = [];
   const onOutcome = (o: (typeof outcomes)[number]) => outcomes.push(o);
-  const validComposite = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Queue flow","blocks":[{"kind":"text","body":"Persist before acknowledging."}]}
+  const validChart = `\`\`\`sara-ui:chart
+{"type":"chart","chartType":"bar","title":"Queue latency","xAxisLabels":["Hit","Miss"],"series":[{"label":"ms","values":[2,48]}]}
 \`\`\``;
-  const brokenComposite = '```sara-ui:composite\n{"type":"composite","title":"","blocks":[]}\n```';
+  const brokenChart = '```sara-ui:chart\n{"type":"chart","chartType":"bar"}\n```';
 
   await finalizePresentationResponse("hi", "Hello there.", async () => "", { onOutcome });
   await finalizePresentationResponse(
-    "Make a presentation about queues.",
-    validComposite,
+    "Plot latency: Hit=2ms, Miss=48ms.",
+    validChart,
     async () => "",
     {
       onOutcome,
     }
   );
   await finalizePresentationResponse(
-    "Make a presentation about queues.",
-    brokenComposite,
-    async () => validComposite,
+    "Plot latency: Hit=2ms, Miss=48ms.",
+    brokenChart,
+    async () => validChart,
     { onOutcome }
   );
   await finalizePresentationResponse(
-    "Make a presentation about queues.",
-    brokenComposite,
-    async () => brokenComposite,
+    "Plot latency: Hit=2ms, Miss=48ms.",
+    brokenChart,
+    async () => brokenChart,
     { onOutcome, maxRepairAttempts: 2 }
   );
 
@@ -573,8 +475,8 @@ test("reports outcome telemetry for prose, first-pass, repaired, and fallback an
     ]
   );
   assert.deepEqual(outcomes[0]?.attemptedFormats, []);
-  assert.deepEqual(outcomes[1]?.deliveredFormats, ["composite"]);
-  assert.deepEqual(outcomes[2]?.attemptedFormats, ["composite"]);
+  assert.deepEqual(outcomes[1]?.deliveredFormats, ["chart"]);
+  assert.deepEqual(outcomes[2]?.attemptedFormats, ["chart"]);
   assert.deepEqual(outcomes[3]?.deliveredFormats, []);
   assert.ok(outcomes.every((o) => o.durationMs >= 0));
 });

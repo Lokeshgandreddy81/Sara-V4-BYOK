@@ -252,9 +252,11 @@ test("does not report interrupted or cancelled AG-UI runs as completed answers",
 test("consumes AI SDK UI text and validated Sara presentation data", async () => {
   const deltas: string[] = [];
   const payload = {
-    type: "composite",
-    title: "A useful explanation",
-    blocks: [{ kind: "text", title: "First idea", body: "A validated Sara block." }],
+    type: "chart",
+    chartType: "bar",
+    title: "Latency",
+    xAxisLabels: ["Hit", "Miss"],
+    series: [{ label: "ms", values: [2, 48] }],
     onClick: "must be stripped",
   };
   const content = await consumeChatStream(
@@ -274,8 +276,8 @@ test("consumes AI SDK UI text and validated Sara presentation data", async () =>
   );
 
   assert.match(content, /Here is the answer\./);
-  assert.match(content, /sara-ui:composite/);
-  assert.match(content, /A validated Sara block\./);
+  assert.match(content, /sara-ui:chart/);
+  assert.match(content, /Latency/);
   assert.doesNotMatch(content, /must be stripped|onClick/);
   assert.equal(deltas.join(""), content);
 });

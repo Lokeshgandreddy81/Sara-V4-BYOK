@@ -12,7 +12,6 @@ export const ProjectsPageContent: React.FC = () => {
       <ProjectsScreen
         onOpenProviders={() => navigate("/chat?view=customize&category=Providers")}
         onOpenProjects={() => navigate("/projects")}
-        onOpenPlugins={() => navigate("/chat?view=plugins")}
         onOpenBenchmarks={() => navigate("/chat?view=benchmarks")}
         onOpenArtifacts={() => navigate("/chat?view=artifacts")}
       />

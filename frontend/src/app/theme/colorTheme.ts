@@ -1,6 +1,6 @@
 /**
  * Single owner of Sara's color-theme system:
- * - Theme catalog (with "Dark Modern" as default on empty preference store)
+ * - Theme catalog (with "Total Default" as default on empty preference store)
  * - Documented semantic & picker CSS custom property tokens
  * - Persistence in localStorage (active theme + per-theme settings)
  * - DOM application & reactive subscription for UI components

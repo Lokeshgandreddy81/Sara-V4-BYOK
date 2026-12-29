@@ -30,8 +30,6 @@ import {
 import { CODING_CHALLENGE_TOOL_NAMES } from "./codingChallengesTools.js";
 import { SUGGEST_CONNECTOR_TOOL } from "./connectorSuggestion.js";
 import { DEBUG_LAB_TOOL_NAMES } from "./debugLabTools.js";
-import { SQL_LAB_TOOL_NAMES } from "./sqlLabTools.js";
-import { TEACHBACK_TOOL_NAMES } from "./teachbackTools.js";
 
 test("matchWildcard supports prefix, suffix, globstar, trailing space args, and separator normalization", () => {
   assert.equal(matchWildcard("src/app.ts", "*"), true);
@@ -205,10 +203,8 @@ test("studying with Sara never asks for permission", async () => {
     for (const tool of [
       ...TEACHING_PRACTICE_TOOL_NAMES,
       ...FLASHCARDS_TOOL_NAMES,
-      ...TEACHBACK_TOOL_NAMES,
       ...CODING_CHALLENGE_TOOL_NAMES,
       ...DEBUG_LAB_TOOL_NAMES,
-      ...SQL_LAB_TOOL_NAMES,
       SUGGEST_CONNECTOR_TOOL,
       "publish_artifact",
     ]) {

@@ -165,48 +165,13 @@ test("enforces semantic cross-reference rules in structured schemas", () => {
   assert.equal(badChart.success, false);
 });
 
-test("validateVisualResponse rejects text-only presentation card when a diagram was requested", () => {
+test("validateVisualResponse rejects retired sara-ui:composite card", () => {
   const textOnlyCard = `\`\`\`sara-ui:composite
 {"type":"composite","title":"Presentation","blocks":[{"kind":"text","body":"Just prose, no diagram."}]}
 \`\`\``;
   const result = validateVisualResponse("Draw a flowchart diagram of OAuth2.", textOnlyCard);
   assert.equal(result.status, "needs_repair");
-  assert.equal(result.hasOnlyTextPresentation, true);
   assert.equal(classifyVisualRequest("Draw a flowchart diagram of OAuth2."), "diagram");
-});
-
-test("a presentation that explicitly includes a diagram requires a diagram block", () => {
-  const request = "Create a presentation with a diagram of the checkout flow.";
-  const textOnlyCard = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Checkout flow","blocks":[{"kind":"text","title":"Overview","body":"The process includes payment and confirmation."}]}
-\`\`\``;
-  const textOnlyResult = validateVisualResponse(request, textOnlyCard);
-  assert.equal(classifyVisualRequest(request), "presentation");
-  assert.equal(textOnlyResult.status, "needs_repair");
-  assert.match(textOnlyResult.issues.join(" "), /did not include.*diagram/i);
-
-  const diagramCard = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Checkout flow","blocks":[{"kind":"diagram","title":"Checkout flow","direction":"LR","nodes":[{"id":"cart","title":"Cart"},{"id":"payment","title":"Payment"}],"edges":[{"from":"cart","to":"payment","label":"Submit"}]}]}
-\`\`\``;
-  assert.equal(validateVisualResponse(request, diagramCard).status, "valid");
-});
-
-test("a chart alone does not satisfy a requested diagram in a presentation", () => {
-  const request = "Create a presentation including a diagram of the checkout flow.";
-  const chartOnlyCard = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Checkout flow","blocks":[{"kind":"chart","chart":{"type":"chart","chartType":"bar","title":"Steps","xAxisLabels":["Cart","Payment"],"series":[{"label":"Count","values":[1,1]}]}}]}
-\`\`\``;
-  const result = validateVisualResponse(request, chartOnlyCard);
-  assert.equal(result.status, "needs_repair");
-  assert.match(result.issues.join(" "), /did not include.*diagram/i);
-});
-
-test("plain presentation requests still accept a text-only presentation", () => {
-  const request = "Create a presentation on Raft consensus.";
-  const textOnlyCard = `\`\`\`sara-ui:composite
-{"type":"composite","title":"Raft consensus","blocks":[{"kind":"text","title":"Overview","body":"Raft is a consensus algorithm."}]}
-\`\`\``;
-  assert.equal(validateVisualResponse(request, textOnlyCard).status, "valid");
 });
 
 test("sanitizeHtmlForPreview and sanitizeSvgMarkup strip scripts, event handlers, and unsafe URLs", () => {
@@ -936,37 +901,13 @@ test("regression: SVG CSS scoping, multi-line Mermaid init, negated visual reque
 
   assert.equal(classifyVisualRequest("Don't draw a diagram of OAuth2."), "none");
 
-  const validSaraOpenUi = [
+  const retiredOpenUi = [
     "```sara-ui:openui",
     'root = Presentation("Event Loop", null, [stepOne]);',
     'stepOne = Text("Call Stack", "Runs synchronous frames.");',
     "```",
   ].join("\n");
-  assert.equal(validateVisualResponse("Explain event loop", validSaraOpenUi).status, "valid");
-
-  const snakeCaseRiskScenario = [
-    "```sara-ui:composite",
-    JSON.stringify({
-      type: "composite",
-      title: "Supplier delay review",
-      blocks: [
-        {
-          kind: "risk_scenario",
-          title: "Supplier delay",
-          risk: { title: "Late shipment", basis: "Port congestion", likelihood: "medium" },
-          baseline: { finish_date: "2026-06-30" },
-          scenarios: [
-            { id: "delay-14", title: "14-day delay", delay_calendar_days: 14, budget_delta: 2000 },
-          ],
-        },
-      ],
-    }),
-    "```",
-  ].join("\n");
-  assert.equal(
-    validateVisualResponse("Compare risk scenario", snakeCaseRiskScenario).status,
-    "valid"
-  );
+  assert.equal(validateVisualResponse("Explain event loop", retiredOpenUi).status, "needs_repair");
 });
 
 test("Mermaid fence aliases, diagram headers, tilde fences, and untagged fences normalize and classify accurately", () => {
@@ -1123,25 +1064,6 @@ test("Mermaid fence aliases, diagram headers, tilde fences, and untagged fences 
 test("JSON visual classification supports expanded structures and untagged visual JSON without hijacking plain JSON", () => {
   const visualPayloads: Array<{ name: string; request: string; obj: Record<string, unknown> }> = [
     {
-      name: "standalone nodes/edges",
-      request: "Draw a diagram of auth",
-      obj: {
-        nodes: [
-          { id: "u", label: "User" },
-          { id: "s", label: "Server" },
-        ],
-        edges: [{ source: "u", target: "s", text: "POST /login" }],
-      },
-    },
-    {
-      name: "slides array",
-      request: "Create a presentation on caching",
-      obj: {
-        title: "Caching",
-        slides: [{ heading: "L1", content: "In-memory cache." }],
-      },
-    },
-    {
       name: "headers + rows",
       request: "Compare SQL and NoSQL in a table",
       obj: {
@@ -1159,28 +1081,6 @@ test("JSON visual classification supports expanded structures and untagged visua
       obj: {
         title: "CPU Schedule",
         timeline: [{ id: "P1", start: 0, end: 3, duration: 3 }],
-      },
-    },
-    {
-      name: "top-level kind=risk_scenario",
-      request: "Visualize supplier risk",
-      obj: {
-        kind: "risk_scenario",
-        title: "Supplier delay",
-        risk: { title: "Late shipment", basis: "Port congestion", likelihood: "medium" },
-        baseline: { finish_date: "2026-06-30" },
-        scenarios: [
-          { id: "delay-14", title: "14-day delay", delay_calendar_days: 14, budget_delta: 2000 },
-        ],
-      },
-    },
-    {
-      name: "top-level kind=questionnaire",
-      request: "Show a visual questionnaire",
-      obj: {
-        kind: "questionnaire",
-        question: "Preferred deployment?",
-        choices: ["Vercel", "Self-hosted"],
       },
     },
   ];

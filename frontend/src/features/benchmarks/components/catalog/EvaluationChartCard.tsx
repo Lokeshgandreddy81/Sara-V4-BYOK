@@ -197,7 +197,7 @@ export const EvaluationChartCard: React.FC<EvaluationChartCardProps> = ({
                       className="pointer-events-none absolute left-[29%] z-30 -translate-x-1/2"
                       style={{ bottom: `calc(${heightPercent}% + 26px)` }}
                     >
-                      <span className="flex flex-col items-center bg-[#0B1220] px-3 py-2 text-white shadow-xl ring-1 ring-white/10">
+                      <span className="flex flex-col items-center bg-[var(--text-strong,#0B1220)] px-3 py-2 text-[var(--surface-base,#ffffff)] shadow-xl ring-1 ring-[var(--border-weak,rgba(255,255,255,0.1))]">
                         <span className="text-sm font-bold leading-none tabular-nums">
                           {formatted}
                         </span>

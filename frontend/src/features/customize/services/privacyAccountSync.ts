@@ -10,8 +10,8 @@ import {
 type AccountFetch = (path: string, init: RequestInit, userId: string) => Promise<Response>;
 
 /**
- * "Redact PII before provider" is saved on the account, so the server redacts for every device and
- * for scheduled work. The browser keeps a copy only to know when to ask before sending images.
+ * "Redact PII before provider" is saved on the account, so the server redacts for every device.
+ * The browser keeps a copy only to know when to ask before sending images.
  */
 export async function saveAccountPiiRedaction(
   userId: string,

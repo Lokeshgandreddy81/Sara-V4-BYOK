@@ -37,7 +37,6 @@ export type ChatWorkspaceView =
   | "projects"
   | "artifacts"
   | "customize"
-  | "plugins"
   | "benchmarks"
   | "chapters"
   | "roadmaps"
@@ -59,7 +58,6 @@ export interface ChatWorkspaceScreensProps {
   onOpenProviders: () => void;
   onOpenSkills?: () => void;
   onOpenProjects: () => void;
-  onOpenPlugins: () => void;
   onOpenConnectors?: () => void;
   onOpenBenchmarks: () => void;
   onOpenArtifacts: () => void;
@@ -93,7 +91,6 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
   onOpenProviders,
   onOpenSkills,
   onOpenProjects,
-  onOpenPlugins,
   onOpenConnectors,
   onOpenBenchmarks,
   onOpenArtifacts,
@@ -127,7 +124,6 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
             onOpenProviders={onOpenProviders}
             onOpenSkills={onOpenSkills}
             onOpenProjects={onOpenProjects}
-            onOpenPlugins={onOpenPlugins}
             onOpenBenchmarks={onOpenBenchmarks}
             onOpenArtifacts={onOpenArtifacts}
           />
@@ -181,21 +177,6 @@ export const ChatWorkspaceScreens: React.FC<ChatWorkspaceScreensProps> = ({
         >
           <CustomizeScreen
             initialCategory={customizeInitialCategory}
-            onCloseThemes={() => onSelectView("chat")}
-            {...(onOpenConversation ? { onOpenConversation } : {})}
-          />
-        </PageRoute>
-      );
-      break;
-    case "plugins":
-      screen = (
-        <PageRoute
-          key={activeView}
-          name="Connectors"
-          fallback={<ChatScreenLoading name="Connectors" />}
-        >
-          <CustomizeScreen
-            initialCategory="Connectors"
             onCloseThemes={() => onSelectView("chat")}
             {...(onOpenConversation ? { onOpenConversation } : {})}
           />

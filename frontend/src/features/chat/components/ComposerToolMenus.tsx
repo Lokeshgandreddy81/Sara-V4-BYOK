@@ -18,7 +18,7 @@ import {
   useChatToolSelection,
 } from "../state/chatToolSelection";
 
-export type ComposerToolCategory = "Skills" | "Plugins" | "Connectors";
+export type ComposerToolCategory = "Skills" | "Connectors";
 
 interface ComposerToolMenusProps {
   userId: string | undefined;
@@ -154,7 +154,7 @@ function ItemList({
 }
 
 /**
- * Skills, Plugins and Connectors rows for the composer's + menu. Each lists what the user has
+ * Skills and Connectors rows for the composer's + menu. Each lists what the user has
  * installed and lets them switch it on or off for this chat. Skills are saved on the chat itself;
  * plugins and connectors stay installed on the account and are only left out of this chat's
  * requests while switched off.

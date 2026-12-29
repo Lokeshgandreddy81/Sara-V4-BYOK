@@ -20,18 +20,19 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
     "projects",
     "artifacts",
     "customize",
-    "plugins",
     "benchmarks",
     "chapters",
     "roadmaps",
     "teams",
-    "scheduled",
     "archived",
     "feedback",
   ];
-  const initialView = validViews.includes(viewParam || "")
-    ? (viewParam as ChatWorkspaceView)
-    : "chat";
+  const initialView: ChatWorkspaceView =
+    viewParam === "plugins"
+      ? "customize"
+      : validViews.includes(viewParam || "")
+        ? (viewParam as ChatWorkspaceView)
+        : "chat";
   const initialCustomizeCategory =
     params.get("category") === "Providers" ? "Providers" : "Connectors";
   const deepLink = parseWorkspaceDeepLink(location.search);
@@ -47,12 +48,10 @@ export const ChatPageContent: React.FC<ChatPageProps> = ({ chapters = [] }) => {
       | "projects"
       | "artifacts"
       | "customize"
-      | "plugins"
       | "benchmarks"
       | "chapters"
       | "roadmaps"
       | "teams"
-      | "scheduled"
       | "archived"
       | "feedback"
   ) => {

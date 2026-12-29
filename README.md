@@ -5,14 +5,13 @@
 [![Node.js](https://img.shields.io/badge/Node.js-24.12%2B-green.svg)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Sara ([www.tosara.in](https://www.tosara.in)) brings document analysis, spend review, frontier model-backed chat, interactive code execution artifacts, and automated engineering workflows into one unified workspace.
+Sara ([www.tosara.in](https://www.tosara.in)) brings document analysis, frontier model-backed chat, interactive code execution artifacts, and connected MCP tools into one unified workspace.
 
 ## Features
 
 - **Frontier Model-Backed Chat (BYOK):** Connect your own API keys (encrypted at rest) for supported LLM providers.
-- **Document & Spend Analysis:** Extract searchable PDF text locally, run OCR on scanned documents, and review receipts/spend.
+- **Document Analysis:** Extract searchable PDF text locally and run OCR on scanned documents.
 - **Interactive Code Execution:** Run isolated code execution and generate downloadable artifacts via Vercel Sandbox or Docker.
-- **Automated Workflows:** Schedule recurring tasks and background workers for document processing and cleanup.
 - **Connectors:** Users connect their own MCP servers, including Gmail, Drive and the other Google Workspace apps, with their own accounts or OAuth apps.
 
 ## Architecture

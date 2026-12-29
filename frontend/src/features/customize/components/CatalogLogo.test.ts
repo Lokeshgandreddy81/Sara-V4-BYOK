@@ -34,14 +34,6 @@ test("every mark points at a real catalog connector and a shipped file", () => {
   }
 });
 
-test("a plugin shows the mark of its main connector", () => {
-  assert.match(render("product-planner", "Product Planner"), /aria-label="Linear"/);
-  assert.match(
-    render("meeting-follow-up", "Meeting Follow-up"),
-    /\/logos\/connectors\/granola\.svg/
-  );
-});
-
 test("catalog connectors use their exact mark, not a name guess (Prisma Postgres is Prisma)", () => {
   assert.match(render("prisma", "Prisma Postgres"), /aria-label="Prisma"/);
 });

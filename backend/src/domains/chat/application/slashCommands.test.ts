@@ -156,7 +156,7 @@ describe("slash commands and lesson turns", () => {
   });
 
   it("parses the exercise commands with an optional topic and ignores everything else", () => {
-    for (const mode of ["flashcards", "coding", "debug", "teachback", "sql"] as const) {
+    for (const mode of ["flashcards", "coding", "debug"] as const) {
       assert.deepEqual(parseExerciseCommand(`/${mode} Merge Intervals`), {
         mode,
         topic: "Merge Intervals",

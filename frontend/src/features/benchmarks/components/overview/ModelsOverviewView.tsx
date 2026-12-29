@@ -965,7 +965,7 @@ const ModelsOverviewFaq: React.FC = () => {
               <button
                 type="button"
                 onClick={() => toggleFaq(idx)}
-                className="w-full flex items-center justify-between text-left text-xs sm:text-[13px] font-semibold text-neutral-900 hover:text-[#0047FF] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between text-left text-xs sm:text-[13px] font-semibold text-neutral-900 hover:text-[var(--accent-brand,#0047FF)] transition-colors cursor-pointer"
               >
                 <span>{item.q}</span>
                 {isOpen ? (

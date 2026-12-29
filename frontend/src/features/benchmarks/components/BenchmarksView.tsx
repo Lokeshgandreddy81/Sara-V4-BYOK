@@ -9,8 +9,6 @@ import { resolveCodingAgentToModelId } from "./data/codingAgentBenchmarks";
 import { LLMLeaderboardView } from "./leaderboard/LLMLeaderboardView";
 import { ModelsOverviewView } from "./overview/ModelsOverviewView";
 import { BenchmarkCatalogView } from "./catalog/BenchmarkCatalogView";
-import { BenchmarksIntroModal } from "./BenchmarksIntroModal";
-import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
 export interface BenchmarksViewProps {
   isOpen: boolean;
@@ -66,7 +64,6 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
   const [activeTab, setActiveTab] = useState<BenchmarkCategory>(getInitialBenchmarkTab);
   const [selectedModel, setSelectedModel] = useState<AIModelBenchmark | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("benchmarks");
 
   const [compareModelIds, setCompareModelIds] = useState<string[]>(getInitialCompareModels);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -125,15 +122,13 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (document.querySelector('[data-benchmark-modal="open"]')) return;
-        if (isIntroOpen) {
-          handleCloseIntro();
-        } else if (isModalOpen) {
+        if (isModalOpen) {
           setIsModalOpen(false);
         } else if (!isEmbedded && onClose) {
           onClose();
         } else return;
         e.preventDefault();
-      } else if (e.key === "/" && !isModalOpen && !isIntroOpen) {
+      } else if (e.key === "/" && !isModalOpen) {
         const target = e.target as HTMLElement;
         if (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA") {
           e.preventDefault();
@@ -144,7 +139,7 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, isModalOpen, isEmbedded, onClose, isIntroOpen, handleCloseIntro]);
+  }, [isOpen, isModalOpen, isEmbedded, onClose]);
 
   // Model selection handler
   const handleSelectModel = (model: AIModelBenchmark) => {
@@ -415,8 +410,6 @@ export const BenchmarksView: React.FC<BenchmarksViewProps> = ({
         onCompare={handleCompareSingle}
       />
 
-      {/* First-Time Welcome Intro Modal */}
-      <BenchmarksIntroModal isOpen={isOpen && isIntroOpen} onClose={handleCloseIntro} />
     </div>
   );
 };

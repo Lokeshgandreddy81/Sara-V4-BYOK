@@ -7,7 +7,6 @@ import type {
   FlashcardRateRequest,
   FlashcardRevealRequest,
   FlashcardUpdateRequest,
-  SqlLabSubmitRequest,
 } from "@charan-interiors/contracts";
 import type { Request, Response } from "express";
 import { getRequestIdentity } from "../../../platform/auth/identity.js";
@@ -27,13 +26,11 @@ import {
   forecastRetentionCurve,
   planExamReadiness,
 } from "../application/fsrsMasteryEngine.js";
-import { executeSqlLabTool, sanitizeSqlChallenge } from "../application/sqlLabTools.js";
 import {
   codingSessions,
   debugSessions,
   flashcardSessions,
   listFlashcardSnapshots,
-  sqlSessions,
   type StudySessions,
   type StudyStateOwner,
 } from "../application/studySessions.js";
@@ -318,7 +315,6 @@ const DEBUG = {
   sessions: debugSessions,
   sanitize: sanitizeDebugLabChallenge,
 };
-const SQL = { name: "SQL lab challenge", sessions: sqlSessions, sanitize: sanitizeSqlChallenge };
 
 export async function handleGetCodingCapabilities(_req: Request, res: Response): Promise<void> {
   const caps = await getAvailableCodingLanguages();
@@ -365,15 +361,4 @@ export function handleSubmitDebugLab(req: Request, res: Response): Promise<void>
 
 export function handleRevealDebugLab(req: Request, res: Response): Promise<void> {
   return revealExercise(req, res, DEBUG);
-}
-
-export function handleSubmitSqlLab(req: Request, res: Response): Promise<void> {
-  const { conversationId: _, ...submission } = req.body as SqlLabSubmitRequest;
-  return submitExercise(req, res, SQL, (store, challengeId) =>
-    executeSqlLabTool("grade_sql_query", { challengeId, ...submission }, store)
-  );
-}
-
-export function handleRevealSqlLab(req: Request, res: Response): Promise<void> {
-  return revealExercise(req, res, SQL);
 }

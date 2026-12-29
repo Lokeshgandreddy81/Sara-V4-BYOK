@@ -22,11 +22,6 @@ const productFlows = [
     next: "Keep the reading and conversation with the project.",
   },
   {
-    startingPoint: "A set of receipts",
-    work: "Extract expense details, compare totals, and review likely duplicates against their source files.",
-    next: "Keep the review traceable to each receipt.",
-  },
-  {
     startingPoint: "A question or idea",
     work: "Explore a clear answer as a diagram, chart, table, timeline, or other suitable view.",
     next: "Refine a useful result into an artifact or project.",
@@ -42,7 +37,7 @@ const faqs = [
   {
     question: "What is Sara for?",
     answer:
-      "Sara is a workspace for study and creation. It brings model chat, long-document reading, receipt review, visual answers, projects, artifacts, roadmaps, scheduled tasks, benchmarks, and coding workflows into one place.",
+      "Sara is a workspace for study and creation. It brings model chat, long-document reading, visual answers, projects, artifacts, roadmaps, benchmarks, and coding workflows into one place.",
   },
   {
     question: "How does Sara handle a long PDF?",
@@ -136,8 +131,8 @@ export const FeaturesPage: React.FC = () => {
               <span className="block">Keep going.</span>
             </h1>
             <p className="mb-0 mt-6 text-[17px] leading-[1.6] text-[#5f6368] sm:text-[18px]">
-              Sara brings long documents, receipts, conversations, and code into one workspace. Read
-              by chapter, ask questions with the source close, turn useful answers into clear views,
+              Sara brings long documents, conversations, and code into one workspace. Read by
+              chapter, ask questions with the source close, turn useful answers into clear views,
               and continue the work in projects, roadmaps, or artifacts.
             </p>
           </section>
@@ -192,19 +187,12 @@ export const FeaturesPage: React.FC = () => {
               move through, lets you focus questions on the material you are reading, and keeps
               citations tied to the original pages so you can check the answer in context.
             </p>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="mt-6 grid gap-6 sm:grid-cols-1">
               <div>
                 <h3 className="m-0 text-[16px] font-medium text-[#111418]">Read by chapter</h3>
                 <p className="mb-0 mt-2 text-[15px] leading-[1.55] text-[#5f6368]">
                   Move between the document outline and its pages, then keep a chapter-focused
                   conversation beside the source.
-                </p>
-              </div>
-              <div>
-                <h3 className="m-0 text-[16px] font-medium text-[#111418]">Review receipts</h3>
-                <p className="mb-0 mt-2 text-[15px] leading-[1.55] text-[#5f6368]">
-                  Extract expense details, reconcile totals, and inspect possible duplicates with
-                  links back to the receipt evidence.
                 </p>
               </div>
             </div>
@@ -295,8 +283,8 @@ export const FeaturesPage: React.FC = () => {
             <p className="mb-0 mt-3 text-[16px] leading-[1.6] text-[#5f6368]">
               Sara is being built around the full arc of student work: understand a subject, find a
               path through it, practice a skill, and make something real. Bring together guided
-              roadmaps, scheduled work, model comparisons, and coding workflows without separating
-              them from the context you started with.
+              roadmaps, model comparisons, and coding workflows without separating them from the
+              context you started with.
             </p>
             <dl className="mb-0 mt-6 divide-y divide-neutral-200 border-y border-neutral-200">
               {[
@@ -304,7 +292,6 @@ export const FeaturesPage: React.FC = () => {
                   "Roadmaps",
                   "Explore role and skill paths, or turn material into topics and progress checkpoints.",
                 ],
-                ["Scheduled tasks", "Set recurring prompts and return to their run history."],
                 [
                   "Benchmarks",
                   "Compare models and coding agents with evaluation details and sources.",

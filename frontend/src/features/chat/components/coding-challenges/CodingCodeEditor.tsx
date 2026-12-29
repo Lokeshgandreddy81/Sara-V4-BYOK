@@ -292,6 +292,58 @@ const LIGHT_HIGHLIGHT_STYLE = HighlightStyle.define([
   { tag: [t.meta, t.annotation], color: "#795e26" },
 ]);
 
+function buildActiveThemeHighlightStyle(isDark: boolean): HighlightStyle {
+  if (typeof document === "undefined" || !document.body) {
+    return isDark ? DARK_HIGHLIGHT_STYLE : LIGHT_HIGHLIGHT_STYLE;
+  }
+  const probe = document.createElement("pre");
+  probe.className = "assistant-code-block";
+  probe.style.cssText = "position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;";
+  const read = (cls: string, fallback: string): string => {
+    const el = document.createElement("span");
+    el.className = `token ${cls}`;
+    probe.appendChild(el);
+    const color = getComputedStyle(el).color;
+    return color && color !== "rgba(0, 0, 0, 0)" ? color : fallback;
+  };
+  document.body.appendChild(probe);
+  try {
+    const base = getComputedStyle(document.documentElement).getPropertyValue("--theme-fg-default").trim() || (isDark ? "#d4d4d4" : "#1f2328");
+    const d = isDark
+      ? { kw: "#569cd6", ctrl: "#c586c0", fn: "#dcdcaa", cls: "#4ec9b0", num: "#b5cea8", str: "#ce9178", cmt: "#6a9955", prop: "#9cdcfe", tag: "#569cd6", op: "#d4d4d4" }
+      : { kw: "#0000ff", ctrl: "#af00db", fn: "#795e26", cls: "#267f99", num: "#098658", str: "#a31515", cmt: "#008000", prop: "#001080", tag: "#800000", op: "#1f2328" };
+    const keyword = read("keyword", d.kw);
+    const control = read("atrule", keyword || d.ctrl);
+    const fn = read("function", d.fn);
+    const cls = read("class-name", d.cls);
+    const num = read("number", d.num);
+    const str = read("string", d.str);
+    const comment = read("comment", d.cmt);
+    const prop = read("property", base || d.prop);
+    const variable = read("variable", prop);
+    const tag = read("tag", d.tag);
+    const op = read("operator", base || d.op);
+    const punct = read("punctuation", op);
+    return HighlightStyle.define([
+      { tag: [t.controlKeyword], color: control },
+      { tag: [t.keyword, t.operatorKeyword, t.definitionKeyword, t.moduleKeyword, t.bool, t.null, t.atom], color: keyword },
+      { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName))], color: fn },
+      { tag: [t.className, t.typeName, t.namespace, t.standard(t.typeName)], color: cls },
+      { tag: [t.number, t.integer, t.float], color: num },
+      { tag: [t.string, t.special(t.string), t.regexp], color: str },
+      { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: comment, fontStyle: "italic" },
+      { tag: [t.propertyName, t.attributeName], color: prop },
+      { tag: [t.variableName, t.definition(t.variableName), t.local(t.variableName)], color: variable },
+      { tag: [t.tagName], color: tag },
+      { tag: [t.operator], color: op },
+      { tag: [t.punctuation, t.bracket, t.separator], color: punct },
+      { tag: [t.meta, t.annotation], color: fn },
+    ]);
+  } finally {
+    probe.remove();
+  }
+}
+
 function buildEditorTheme(
   isDark: boolean,
   workspacePresentation: boolean,
@@ -419,7 +471,7 @@ function buildEditorTheme(
         },
         ".cm-tooltip-autocomplete ul li[aria-selected]": {
           backgroundColor: tooltipSelectedBg,
-          color: isDark ? "#ffffff" : "#111827",
+          color: fg,
         },
         ".cm-completionLabel": {
           flex: "1 1 auto",
@@ -533,7 +585,7 @@ function buildEditorTheme(
         },
         ".cm-panel.cm-search [name=close]:hover": {
           backgroundColor: isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(0, 0, 0, 0.065)",
-          color: isDark ? "#ffffff" : "#111827",
+          color: fg,
         },
         ".cm-searchMatch": {
           backgroundColor: isDark ? "rgba(251, 191, 36, 0.24)" : "rgba(250, 204, 21, 0.35)",
@@ -629,8 +681,8 @@ function buildEditorTheme(
           color: fg,
         },
         ".cm-sara-search-toggle[aria-pressed='true']": {
-          backgroundColor: isDark ? "rgba(168, 199, 250, 0.22)" : "rgba(59, 92, 246, 0.14)",
-          color: isDark ? "#bfdbfe" : "#1d4ed8",
+          backgroundColor: "color-mix(in srgb, var(--accent-brand, #3b5cf6) 16%, transparent)",
+          color: "var(--accent-brand, #1d4ed8)",
         },
         ".cm-sara-search-actions": {
           display: "flex",
@@ -651,7 +703,7 @@ function buildEditorTheme(
           borderRadius: "5px",
           backgroundColor: "transparent",
           backgroundImage: "none",
-          color: isDark ? "rgba(235, 237, 240, 0.78)" : "rgba(31, 35, 40, 0.74)",
+          color: tooltipMuted,
           fontSize: "11.5px",
           fontWeight: "500",
           whiteSpace: "nowrap",
@@ -664,16 +716,16 @@ function buildEditorTheme(
         },
         ".cm-sara-search-btn:hover": {
           backgroundColor: isDark ? "rgba(255, 255, 255, 0.09)" : "rgba(0, 0, 0, 0.065)",
-          color: isDark ? "#ffffff" : "#111827",
+          color: fg,
         },
         ".cm-sara-search-btn:focus-visible, .cm-sara-search-toggle:focus-visible": {
-          outline: `1.5px solid ${isDark ? "rgba(168, 199, 250, 0.65)" : "rgba(59, 92, 246, 0.6)"}`,
+          outline: "1.5px solid var(--theme-focus-ring, #3b5cf6)",
           outlineOffset: "-1px",
         },
       },
       { dark: isDark }
     ),
-    syntaxHighlighting(isDark ? DARK_HIGHLIGHT_STYLE : LIGHT_HIGHLIGHT_STYLE),
+    syntaxHighlighting(buildActiveThemeHighlightStyle(isDark)),
   ];
 }
 

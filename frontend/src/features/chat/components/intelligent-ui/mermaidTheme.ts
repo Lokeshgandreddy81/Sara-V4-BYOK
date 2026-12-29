@@ -66,14 +66,14 @@ export const MERMAID_THEME_CSS = `
     .loopLine,
     .actor-line {
       fill: none !important;
-      stroke: #64748b !important;
+      stroke: color-mix(in srgb, var(--text-muted, #64748b) 85%, var(--border-weak, transparent)) !important;
       stroke-width: 1.75px !important;
       stroke-linecap: round !important;
       stroke-linejoin: round !important;
     }
     .marker {
-      fill: #64748b !important;
-      stroke: #64748b !important;
+      fill: color-mix(in srgb, var(--text-muted, #64748b) 85%, var(--border-weak, transparent)) !important;
+      stroke: color-mix(in srgb, var(--text-muted, #64748b) 85%, var(--border-weak, transparent)) !important;
     }
     .edgeLabel {
       background-color: transparent !important;

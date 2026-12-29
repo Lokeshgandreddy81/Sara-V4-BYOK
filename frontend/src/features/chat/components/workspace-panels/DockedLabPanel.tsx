@@ -16,9 +16,6 @@ import type {
   CodingChallengeSubmitResponse,
   CodingCustomTestCase,
   CodingGradeResult,
-  DebugLabGradeResult,
-  DebugLabRevealResponse,
-  DebugLabSubmitResponse,
   DeckStats,
   Flashcard,
   FlashcardDeck,
@@ -26,11 +23,6 @@ import type {
   LabDockWorkspacePanelPayload,
   ReviewRating,
   SanitizedCodingChallenge,
-  SanitizedDebugLabChallenge,
-  SanitizedSqlChallenge,
-  SqlGradeResult,
-  SqlLabRevealResponse,
-  SqlLabSubmitResponse,
 } from "@charan-interiors/contracts";
 import { CodingChallengeSession } from "../coding-challenges/CodingChallengeSession";
 import {
@@ -286,16 +278,12 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
     <section
       data-testid="docked-lab-panel"
       data-lab-mode={payload.mode}
-      data-coding-workspace-panel={
-        payload.mode === "coding" || payload.mode === "sql" ? "true" : "false"
-      }
+      data-coding-workspace-panel={payload.mode === "coding" ? "true" : "false"}
       data-target-id={payload.targetId}
       className="flex h-full min-h-0 flex-col bg-[var(--surface-base,#ffffff)] text-[var(--text-strong,#161616)]"
     >
       <header
-        data-coding-lab-panel-header={
-          payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
-        }
+        data-coding-lab-panel-header={payload.mode === "coding" ? "true" : undefined}
         className={`flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 ${
           payload.mode === "flashcards" ? "h-11 py-0" : "py-3"
         }`}
@@ -322,9 +310,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
             />
           ) : (
             <span
-              data-coding-lab-mode-badge={
-                payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
-              }
+              data-coding-lab-mode-badge={payload.mode === "coding" ? "true" : undefined}
               className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-strong,#161616)]"
             >
               {renderModeIcon(payload.mode)}
@@ -332,9 +318,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
             </span>
           )}
           <h2
-            data-coding-lab-title={
-              payload.mode === "coding" || payload.mode === "sql" ? "true" : undefined
-            }
+            data-coding-lab-title={payload.mode === "coding" ? "true" : undefined}
             className={`m-0 truncate font-serif font-medium text-[var(--text-strong,#161616)] ${
               payload.mode === "flashcards" ? "text-[15.5px]" : "text-[16px]"
             }`}
@@ -380,9 +364,7 @@ export const DockedLabPanel: React.FC<DockedLabPanelProps> = ({
 
       <div
         data-coding-workspace-body={
-          payload.mode === "coding" || payload.mode === "sql" || payload.mode === "flashcards"
-            ? "true"
-            : "false"
+          payload.mode === "coding" || payload.mode === "flashcards" ? "true" : "false"
         }
         className={`min-h-0 flex-1 ${
           payload.mode === "flashcards" ? "overflow-hidden p-0" : "overflow-y-auto p-4"

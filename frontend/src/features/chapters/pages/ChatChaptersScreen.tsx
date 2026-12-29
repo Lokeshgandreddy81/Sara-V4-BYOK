@@ -2,8 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { BookOpen, Loader2, Upload } from "lucide-react";
 import { ResultsView } from "../components/ResultsView";
 import { useAppContext } from "../state/useAppContext";
-import { ChaptersIntroModal } from "../components/ChaptersIntroModal";
-import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 import { normalizeChapterDocumentId } from "../services/chapterIndexClient";
 import { computeShoeboxEngine } from "../services/engine";
 import { isPdfFile } from "../services/imageProcessor";
@@ -47,7 +45,6 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
   onStudyFlashcards,
   chaptersFooterToggle,
 }) => {
-  const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("chapters");
   const reattachInputRef = useRef<HTMLInputElement | null>(null);
   const [isDraggingPdf, setIsDraggingPdf] = useState(false);
   const [isAutoLoadingPdf, setIsAutoLoadingPdf] = useState(false);
@@ -388,8 +385,6 @@ export const ChatChaptersScreen: React.FC<ChatChaptersScreenProps> = ({
         />
       )}
 
-      {/* First-Time Welcome Intro Modal */}
-      <ChaptersIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
     </div>
   );
 };

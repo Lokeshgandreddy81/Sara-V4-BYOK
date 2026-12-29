@@ -23,7 +23,7 @@ export const gettingStartedSteps = [
     id: "document",
     number: "04",
     title: "Add a document",
-    description: "Upload a PDF or receipt to ask questions or review expenses.",
+    description: "Upload a PDF to break into chapters and ask questions with citations.",
   },
 ];
 
@@ -37,11 +37,6 @@ export const docConcepts = [
     id: "concept-documents",
     title: "Ask questions about PDFs",
     description: "Split long PDFs into chapters and get answers with page citations.",
-  },
-  {
-    id: "concept-audit",
-    title: "Review spending",
-    description: "Extract receipt details, compare expenses, and flag likely duplicates.",
   },
   {
     id: "concept-agents",
@@ -69,11 +64,6 @@ export const docApiEndpoints = [
     path: "/api/parse-pdf-chapters",
     summary: "Hierarchical PDF chapter segmentation",
   },
-  {
-    method: "POST",
-    path: "/api/read-receipts",
-    summary: "Batched multimodal receipt OCR",
-  },
 ];
 
 export const docEnvVars = [
@@ -96,21 +86,9 @@ export const docFaqs = [
       "Add them in Customize → Connectors with your own credentials: a Tavily, Brave Search or Serper key for web search, and MCP servers from the directory or by URL, signed in with your account (or your own OAuth app, for servers like Asana and the Google Workspace apps that require one; when Google asks to confirm an action such as sending mail, Sara asks you first) or a token. Connector tools run only in chats, where you can approve them; in multi-agent chats and Teamwork Sara can hand them to the specialists that need them, and each of their tool calls still asks you first. Sara checks each one before saving and stores it encrypted in your vault. Sara has no search key or tool server of its own.",
   },
   {
-    id: "faq-plugins",
-    question: "What do plugins do?",
-    answer:
-      "A plugin is a workflow Sara follows in your chats, such as reviewing GitHub pull requests or planning work in Linear and Notion, plus the connectors it uses. Install it in Customize → Plugins; it is saved to your account. Plugins never run code, and Sara still asks before any tool takes an action.",
-  },
-  {
     id: "faq-scanned-pdfs",
     question: "How are PDFs processed?",
     answer:
       "Text PDFs are parsed locally. Scanned pages use your selected vision model, with requests limited to eight pages at a time.",
-  },
-  {
-    id: "faq-duplicate-logic",
-    question: "How are duplicate expenses flagged?",
-    answer:
-      "Sara compares vendor, date, and amount details, then links likely duplicates to their source receipt.",
   },
 ];

@@ -177,28 +177,16 @@
   color: var(--text-muted, #5c616a);
 }
 .chat-json-key {
-  color: #0550ae;
+  color: var(--accent-brand, #0550ae);
 }
 .chat-json-str {
-  color: #9a3412;
+  color: var(--sara-coral-text, #9a3412);
 }
 .chat-json-num {
-  color: #0f766e;
+  color: var(--sara-emerald-text, #0f766e);
 }
 .chat-json-punct {
-  color: #6e7781;
-}
-[data-color-scheme="dark"] .chat-json-key {
-  color: #9cdcfe;
-}
-[data-color-scheme="dark"] .chat-json-str {
-  color: #ce9178;
-}
-[data-color-scheme="dark"] .chat-json-num {
-  color: #b5cea8;
-}
-[data-color-scheme="dark"] .chat-json-punct {
-  color: #8b949e;
+  color: var(--text-muted, #6e7781);
 }
 .chat-thought-text > .chat-thought-title + * {
   margin-top: 0.25rem;
@@ -1122,7 +1110,7 @@ body::-webkit-scrollbar,
 /* Sleek modern custom scrollbar for model dropdown, popups, and menus */
 .cool-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+  scrollbar-color: color-mix(in srgb, var(--text-muted, #94a3b8) 40%, transparent) transparent;
   scroll-behavior: smooth;
 }
 
@@ -1137,17 +1125,17 @@ body::-webkit-scrollbar,
 }
 
 .cool-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 35%, transparent);
   border-radius: 9999px;
   transition: background-color 0.15s ease;
 }
 
 .cool-scrollbar:hover::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.55);
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 55%, transparent);
 }
 
 .cool-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(71, 85, 105, 0.8);
+  background: color-mix(in srgb, var(--text-muted, #94a3b8) 80%, transparent);
 }
 
 /* Architectural provenance & cost-center mono badge */
@@ -2600,12 +2588,12 @@ select:focus-visible,
 }
 .assistant-markdown pre code .assistant-code-line-reference {
   border-radius: 0.2rem;
-  background: #eeede9;
-  box-shadow: inset 2px 0 #a8a29e;
+  background: color-mix(in srgb, var(--text-strong, #161616) 7%, transparent);
+  box-shadow: inset 2px 0 color-mix(in srgb, var(--text-muted, #a8a29e) 55%, transparent);
 }
 .assistant-markdown pre code .assistant-code-line-issue {
   border-radius: 0.2rem;
-  background: #f4e9e7;
+  background: color-mix(in srgb, #dc2626 10%, transparent);
   box-shadow: inset 2px 0 #b98178;
 }
 .assistant-code-expand {
@@ -2838,20 +2826,20 @@ select:focus-visible,
 .agent-trace-output .assistant-table-region th {
   padding: 0.55rem 0.65rem 0.65rem;
   border-bottom: 0;
-  background-color: #f4f4f1;
+  background-color: var(--surface-inset, #f4f4f1);
   font-size: 0.8rem;
   letter-spacing: 0;
   text-transform: none;
 }
 .agent-trace-output .assistant-table-region.assistant-markdown-table thead th:first-child {
-  background-color: #f4f4f1;
+  background-color: var(--surface-inset, #f4f4f1);
 }
 .agent-trace-output .assistant-table-region td {
   padding: 0.65rem;
   border-bottom: 0;
 }
 .agent-trace-output .assistant-table-region tbody tr:nth-child(even) td {
-  background-color: #f8f8f6;
+  background-color: var(--surface-raised, #f8f8f6);
 }
 .agent-trace-output .assistant-table-region tbody tr:nth-child(odd) td {
   background-color: #fcfcfb;
@@ -3100,7 +3088,7 @@ select:focus-visible,
   border-left: 1px solid var(--border-weak, rgba(0, 0, 0, 0.06));
 }
 .comparison-workspace-table tbody th {
-  color: #161616;
+  color: var(--text-strong, #161616);
   font-weight: 530;
 }
 [data-color-scheme="dark"] .comparison-workspace-table tbody th {
@@ -4057,7 +4045,7 @@ select:focus-visible,
 
 /* Minimal inline `/goal` composer prefix (`[Timer] goal |`) matching Codex */
 .goal-inline-prefix {
-  color: #555e75;
+  color: var(--text-weak, #555e75);
 }
 
 .goal-inline-divider {
@@ -4155,8 +4143,8 @@ select:focus-visible,
 }
 
 .coding-segmented-btn-active {
-  background: #ffffff;
-  color: #161616;
+  background: var(--surface-base, #ffffff);
+  color: var(--text-strong, #161616);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
@@ -5676,7 +5664,7 @@ select:focus-visible,
 }
 
 [data-color-scheme="dark"] .assistant-code-block {
-  border: 0;
+  border: 1px solid var(--theme-code-border);
   background: var(--theme-code-bg);
 }
 
@@ -5684,13 +5672,9 @@ select:focus-visible,
   border: 1px solid var(--theme-code-border);
 }
 
-[data-color-theme="total-default"] .assistant-code-block {
-  background: #f4f4f5;
-}
-
-[data-color-theme="dark-modern"] .assistant-code-block,
-[data-color-theme="gemini-dark"] .assistant-code-block {
-  background: #2b2b2e;
+[data-color-theme] .assistant-code-block {
+  background: var(--theme-code-bg);
+  border-color: var(--theme-code-border);
 }
 
 [data-theme-high-contrast-borders="true"] .assistant-code-block {
@@ -5786,7 +5770,7 @@ select:focus-visible,
 
 [data-color-scheme="dark"] .assistant-markdown pre {
   background: transparent;
-  color: #e6e7ec;
+  color: var(--theme-fg-default);
 }
 
 [data-color-scheme="dark"] .assistant-markdown-table-frame,
@@ -6145,14 +6129,174 @@ select:focus-visible,
   color: #161616;
 }
 
+[data-color-theme="total-default"] .token.comment,
+[data-color-theme="total-default"] .token.prolog,
+[data-color-theme="total-default"] .token.doctype,
+[data-color-theme="total-default"] .token.cdata {
+  color: #6a737d;
+}
+
+[data-color-theme="total-default"] .token.keyword,
+[data-color-theme="total-default"] .token.atrule,
+[data-color-theme="total-default"] .token.boolean,
+[data-color-theme="total-default"] .token.important {
+  color: #2450d6;
+}
+
+[data-color-theme="total-default"] .token.string,
+[data-color-theme="total-default"] .token.char,
+[data-color-theme="total-default"] .token.attr-value,
+[data-color-theme="total-default"] .token.inserted {
+  color: #116329;
+}
+
+[data-color-theme="total-default"] .token.function,
+[data-color-theme="total-default"] .token.method {
+  color: #6f42c1;
+}
+
+[data-color-theme="total-default"] .token.class-name,
+[data-color-theme="total-default"] .token.builtin,
+[data-color-theme="total-default"] .token.type-definition {
+  color: #0e7490;
+}
+
+[data-color-theme="total-default"] .token.number,
+[data-color-theme="total-default"] .token.constant {
+  color: #0550ae;
+}
+
+[data-color-theme="total-default"] .token.property,
+[data-color-theme="total-default"] .token.parameter,
+[data-color-theme="total-default"] .token.variable {
+  color: #953800;
+}
+
+[data-color-theme="total-default"] .token.tag,
+[data-color-theme="total-default"] .token.deleted {
+  color: #cf222e;
+}
+
 [data-color-theme="dark-modern"] ::selection {
   background-color: #264f78;
   color: #ffffff;
 }
 
+[data-color-theme="dark-modern"] .token.comment,
+[data-color-theme="dark-modern"] .token.prolog,
+[data-color-theme="dark-modern"] .token.doctype,
+[data-color-theme="dark-modern"] .token.cdata {
+  color: #6a9955;
+}
+
+[data-color-theme="dark-modern"] .token.keyword,
+[data-color-theme="dark-modern"] .token.boolean,
+[data-color-theme="dark-modern"] .token.tag,
+[data-color-theme="dark-modern"] .token.important {
+  color: #569cd6;
+}
+
+[data-color-theme="dark-modern"] .token.atrule {
+  color: #c586c0;
+}
+
+[data-color-theme="dark-modern"] .token.string,
+[data-color-theme="dark-modern"] .token.char,
+[data-color-theme="dark-modern"] .token.attr-value,
+[data-color-theme="dark-modern"] .token.deleted {
+  color: #ce9178;
+}
+
+[data-color-theme="dark-modern"] .token.number,
+[data-color-theme="dark-modern"] .token.constant,
+[data-color-theme="dark-modern"] .token.inserted {
+  color: #b5cea8;
+}
+
+[data-color-theme="dark-modern"] .token.function,
+[data-color-theme="dark-modern"] .token.method {
+  color: #dcdcaa;
+}
+
+[data-color-theme="dark-modern"] .token.class-name,
+[data-color-theme="dark-modern"] .token.builtin,
+[data-color-theme="dark-modern"] .token.type-definition {
+  color: #4ec9b0;
+}
+
+[data-color-theme="dark-modern"] .token.property,
+[data-color-theme="dark-modern"] .token.attr-name,
+[data-color-theme="dark-modern"] .token.parameter,
+[data-color-theme="dark-modern"] .token.variable {
+  color: #9cdcfe;
+}
+
+[data-color-theme="dark-modern"] .token.operator,
+[data-color-theme="dark-modern"] .token.punctuation {
+  color: #d4d4d4;
+}
+
+[data-color-theme="dark-modern"] .token.regex {
+  color: #d16969;
+}
+
 [data-color-theme="gemini-dark"] ::selection {
   background-color: rgba(168, 199, 250, 0.28);
   color: #ffffff;
+}
+
+[data-color-theme="gemini-dark"] .token.comment,
+[data-color-theme="gemini-dark"] .token.prolog,
+[data-color-theme="gemini-dark"] .token.doctype,
+[data-color-theme="gemini-dark"] .token.cdata {
+  color: #9aa0a6;
+}
+
+[data-color-theme="gemini-dark"] .token.keyword,
+[data-color-theme="gemini-dark"] .token.atrule,
+[data-color-theme="gemini-dark"] .token.boolean,
+[data-color-theme="gemini-dark"] .token.important {
+  color: #8ab4f8;
+}
+
+[data-color-theme="gemini-dark"] .token.string,
+[data-color-theme="gemini-dark"] .token.char,
+[data-color-theme="gemini-dark"] .token.attr-value,
+[data-color-theme="gemini-dark"] .token.inserted {
+  color: #81c995;
+}
+
+[data-color-theme="gemini-dark"] .token.function,
+[data-color-theme="gemini-dark"] .token.method {
+  color: #fdd663;
+}
+
+[data-color-theme="gemini-dark"] .token.class-name,
+[data-color-theme="gemini-dark"] .token.builtin,
+[data-color-theme="gemini-dark"] .token.type-definition {
+  color: #78d9ec;
+}
+
+[data-color-theme="gemini-dark"] .token.number,
+[data-color-theme="gemini-dark"] .token.constant {
+  color: #c58af9;
+}
+
+[data-color-theme="gemini-dark"] .token.property,
+[data-color-theme="gemini-dark"] .token.attr-name,
+[data-color-theme="gemini-dark"] .token.parameter,
+[data-color-theme="gemini-dark"] .token.variable {
+  color: #e8eaed;
+}
+
+[data-color-theme="gemini-dark"] .token.tag,
+[data-color-theme="gemini-dark"] .token.deleted {
+  color: #f28b82;
+}
+
+[data-color-theme="gemini-dark"] .token.operator,
+[data-color-theme="gemini-dark"] .token.punctuation {
+  color: #bdc1c6;
 }
 
 [data-color-theme="light-visual-studio"] ::selection {
@@ -6337,7 +6481,7 @@ select:focus-visible,
 [data-color-theme="tokyo-night"] .token.prolog,
 [data-color-theme="tokyo-night"] .token.doctype,
 [data-color-theme="tokyo-night"] .token.cdata {
-  color: #565f89;
+  color: #7c87b8;
 }
 
 [data-color-theme="tokyo-night"] .token.keyword,
@@ -6393,7 +6537,7 @@ select:focus-visible,
 [data-color-theme="solarized-dark"] .token.prolog,
 [data-color-theme="solarized-dark"] .token.doctype,
 [data-color-theme="solarized-dark"] .token.cdata {
-  color: #586e75;
+  color: #7d969e;
 }
 
 [data-color-theme="solarized-dark"] .token.keyword,
@@ -6479,7 +6623,7 @@ select:focus-visible,
 [data-color-theme="monokai-dimmed"] .token.operator,
 [data-color-theme="monokai-dimmed"] .token.tag,
 [data-color-theme="monokai-dimmed"] .token.deleted {
-  color: #c7444a;
+  color: #e06c75;
 }
 
 [data-color-theme="monokai"] ::selection {
@@ -6499,7 +6643,7 @@ select:focus-visible,
 [data-color-theme="monokai"] .token.prolog,
 [data-color-theme="monokai"] .token.doctype,
 [data-color-theme="monokai"] .token.cdata {
-  color: #75715e;
+  color: #9e9a82;
 }
 
 [data-color-theme="monokai"] .token.keyword,
@@ -6601,13 +6745,13 @@ select:focus-visible,
 [data-color-theme="tokyo-night-light"] .token.prolog,
 [data-color-theme="tokyo-night-light"] .token.doctype,
 [data-color-theme="tokyo-night-light"] .token.cdata {
-  color: #848cb5;
+  color: #52597a;
 }
 
 [data-color-theme="tokyo-night-light"] .token.keyword,
 [data-color-theme="tokyo-night-light"] .token.atrule,
 [data-color-theme="tokyo-night-light"] .token.important {
-  color: #9854f1;
+  color: #6b2ec4;
 }
 
 [data-color-theme="tokyo-night-light"] .token.string,
@@ -6619,7 +6763,7 @@ select:focus-visible,
 
 [data-color-theme="tokyo-night-light"] .token.function,
 [data-color-theme="tokyo-night-light"] .token.method {
-  color: #2e7de9;
+  color: #1b56b3;
 }
 
 [data-color-theme="tokyo-night-light"] .token.class-name,
@@ -6631,13 +6775,13 @@ select:focus-visible,
 [data-color-theme="tokyo-night-light"] .token.number,
 [data-color-theme="tokyo-night-light"] .token.boolean,
 [data-color-theme="tokyo-night-light"] .token.constant {
-  color: #b15c00;
+  color: #8f4800;
 }
 
 [data-color-theme="tokyo-night-light"] .token.operator,
 [data-color-theme="tokyo-night-light"] .token.tag,
 [data-color-theme="tokyo-night-light"] .token.deleted {
-  color: #f52a65;
+  color: #b8194a;
 }
 
 [data-color-theme="kimbie-dark"] ::selection {
@@ -6770,7 +6914,7 @@ select:focus-visible,
 [data-color-theme="abyss"] .token.prolog,
 [data-color-theme="abyss"] .token.doctype,
 [data-color-theme="abyss"] .token.cdata {
-  color: #384887;
+  color: #7b8fd1;
 }
 
 [data-color-theme="abyss"] .token.string,
@@ -6787,7 +6931,7 @@ select:focus-visible,
 
 [data-color-theme="abyss"] .token.keyword,
 [data-color-theme="abyss"] .token.tag {
-  color: #225588;
+  color: #6ca0dc;
 }
 
 [data-color-theme="abyss"] .token.atrule,
@@ -6966,7 +7110,7 @@ select:focus-visible,
 [data-color-theme="quiet-light"] .token.prolog,
 [data-color-theme="quiet-light"] .token.doctype,
 [data-color-theme="quiet-light"] .token.cdata {
-  color: #aaaaaa;
+  color: #6f7680;
 }
 
 [data-color-theme="quiet-light"] .token.keyword,
@@ -7010,7 +7154,7 @@ select:focus-visible,
 }
 
 [data-color-theme="quiet-light"] .token.attr-name {
-  color: #8190a0;
+  color: #556677;
 }
 
 [data-color-theme="quiet-light"] .token.deleted {
@@ -7035,27 +7179,27 @@ select:focus-visible,
 [data-color-theme="solarized-light"] .token.doctype,
 [data-color-theme="solarized-light"] .token.cdata,
 [data-color-theme="solarized-light"] .token.attr-name {
-  color: #93a1a1;
+  color: #657b83;
 }
 
 [data-color-theme="solarized-light"] .token.keyword,
 [data-color-theme="solarized-light"] .token.atrule,
 [data-color-theme="solarized-light"] .token.important,
 [data-color-theme="solarized-light"] .token.inserted {
-  color: #859900;
+  color: #5e6e00;
 }
 
 [data-color-theme="solarized-light"] .token.string,
 [data-color-theme="solarized-light"] .token.char,
 [data-color-theme="solarized-light"] .token.attr-value {
-  color: #2aa198;
+  color: #167a72;
 }
 
 [data-color-theme="solarized-light"] .token.function,
 [data-color-theme="solarized-light"] .token.method,
 [data-color-theme="solarized-light"] .token.variable,
 [data-color-theme="solarized-light"] .token.tag {
-  color: #268bd2;
+  color: #1a6ba3;
 }
 
 [data-color-theme="solarized-light"] .token.class-name,
@@ -7066,7 +7210,7 @@ select:focus-visible,
 
 [data-color-theme="solarized-light"] .token.boolean,
 [data-color-theme="solarized-light"] .token.constant {
-  color: #b58900;
+  color: #8a6600;
 }
 
 [data-color-theme="solarized-light"] .token.number {
@@ -7265,7 +7409,7 @@ select:focus-visible,
 [data-color-theme="tokyo-night-storm"] .token.prolog,
 [data-color-theme="tokyo-night-storm"] .token.doctype,
 [data-color-theme="tokyo-night-storm"] .token.cdata {
-  color: #5f6996;
+  color: #828ec4;
 }
 
 [data-color-theme="tokyo-night-storm"] .token.keyword,
@@ -7329,11 +7473,7 @@ select:focus-visible,
 }
 
 [data-color-theme="tokyo-night-storm"] .token.deleted {
-  color: #914c54;
-}
-
-[data-color-scheme="dark"] .cool-scrollbar {
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  color: #e07b85;
 }
 
 [data-color-scheme="dark"] .cool-scrollbar::-webkit-scrollbar-thumb {
@@ -7529,7 +7669,7 @@ select:focus-visible,
 
 /* Dark Modern PrismJS syntax highlighting (low-specificity fallback so per-theme rules win) */
 :where([data-color-scheme="dark"]) .assistant-markdown pre code {
-  color: #e6e7ec;
+  color: var(--theme-fg-default);
 }
 
 :where([data-color-scheme="dark"] .assistant-markdown pre) .token.comment,
@@ -8151,10 +8291,11 @@ select:focus-visible,
   background-color: var(--surface-base);
 }
 
-/* Global dark-scheme neutral remapping so Intelligent UI, tables, drawers,
-   popovers, Projects, Artifacts, and Customize toolbars outside
-   [data-chat-surface="opencode"] follow every dark theme cleanly. */
-:root[data-color-scheme="dark"]
+/* Global semantic neutral remapping for EVERY non-default theme (both dark AND
+   tinted light themes such as Solarized Light, Quiet Light, Light+, Tokyo Night Light,
+   Light VS, and Light High Contrast) so Intelligent UI, tables, drawers, popovers,
+   Projects, Artifacts, and Customize toolbars honor every theme accurately. */
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .bg-neutral-50,
@@ -8175,7 +8316,7 @@ select:focus-visible,
   background-color: var(--surface-raised);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .bg-neutral-100,
@@ -8202,7 +8343,7 @@ select:focus-visible,
   background-color: var(--surface-inset);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .text-neutral-950,
@@ -8220,7 +8361,7 @@ select:focus-visible,
   color: var(--text-strong);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .text-neutral-700,
@@ -8237,11 +8378,12 @@ select:focus-visible,
   color: var(--text-weak);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .text-neutral-500,
     .text-neutral-400,
+    .text-neutral-300,
     .text-slate-500,
     .text-slate-400,
     .text-gray-500,
@@ -8253,7 +8395,7 @@ select:focus-visible,
   color: var(--text-muted);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     .border-neutral-100,
@@ -8285,7 +8427,7 @@ select:focus-visible,
   border-color: var(--border-weak);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(.ring-neutral-200, .ring-neutral-300):not(
     :is(.openedup-home, .legal-scroll-container),
@@ -8294,7 +8436,7 @@ select:focus-visible,
   --tw-ring-color: var(--border-weak);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(.divide-neutral-100, .divide-neutral-200):not(
     :is(.openedup-home, .legal-scroll-container),
@@ -8304,9 +8446,10 @@ select:focus-visible,
   border-color: var(--border-weak);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
+    .hover\:bg-white:hover,
     .hover\:bg-neutral-50:hover,
     .hover\:bg-neutral-100:hover,
     .hover\:bg-neutral-100\/80:hover,
@@ -8318,7 +8461,16 @@ select:focus-visible,
   background-color: var(--surface-inset);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
+  body
+  :is(.hover\:text-neutral-950:hover, .hover\:text-neutral-900:hover, .hover\:text-neutral-800:hover):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  color: var(--text-strong);
+}
+
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(.placeholder\:text-neutral-400::placeholder, .placeholder\:text-neutral-500::placeholder):not(
     :is(.openedup-home, .legal-scroll-container),
@@ -8327,7 +8479,7 @@ select:focus-visible,
   color: var(--text-muted);
 }
 
-:root[data-color-scheme="dark"]
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     [class~="bg-slate-800"],
@@ -8346,8 +8498,12 @@ select:focus-visible,
     [class~="bg-stone-800"],
     [class~="bg-stone-900"],
     [class~="bg-stone-950"]
-  ):not(:is(.openedup-home, .legal-scroll-container) *):is(.text-white, :has(> .text-white)),
-:root[data-color-scheme="dark"]
+  ):not(:is(.openedup-home, .legal-scroll-container), :is(.openedup-home, .legal-scroll-container) *) {
+  background-color: var(--text-strong);
+  color: var(--surface-base);
+}
+
+:root[data-color-theme]:not([data-color-theme="total-default"])
   body
   :is(
     [class~="bg-slate-800"],
@@ -8368,6 +8524,21 @@ select:focus-visible,
     [class~="bg-stone-950"]
   ):not(:is(.openedup-home, .legal-scroll-container) *)
   .text-white:not([class*="bg-"]) {
+  color: var(--surface-base);
+}
+
+:root[data-color-theme]:not([data-color-theme="total-default"])
+  body
+  :is(
+    .hover\:bg-neutral-700:hover,
+    .hover\:bg-neutral-800:hover,
+    .hover\:bg-neutral-900:hover,
+    .hover\:bg-neutral-950:hover
+  ):not(
+    :is(.openedup-home, .legal-scroll-container),
+    :is(.openedup-home, .legal-scroll-container) *
+  ) {
+  background-color: color-mix(in srgb, var(--text-strong) 86%, var(--surface-base));
   color: var(--surface-base);
 }
 

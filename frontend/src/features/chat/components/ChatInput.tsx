@@ -58,14 +58,10 @@ import {
   type PromptGenieMissFeedback,
   type PromptGeniePreferences,
   type CodingChallengeMetadata,
-  type DebugLabMetadata,
-  type DrawingPadMetadata,
   type PromptGeniePresetId,
   type FlashcardsMetadata,
   type ProviderId,
   type SessionNotesMetadata,
-  type SqlLabMetadata,
-  type TeachbackMetadata,
   type TeachingPracticeMetadata,
   type TeamPreset,
 } from "@charan-interiors/contracts";
@@ -227,7 +223,6 @@ interface ChatInputProps {
   swarmMode?: SwarmMode;
   onChangeSwarmMode?: (mode: SwarmMode) => void;
   onOpenProjects?: () => void;
-  onOpenPlugins?: () => void;
   onOpenSkills?: () => void;
   onOpenBenchmarks?: () => void;
   onOpenProviders?: () => void;
@@ -252,7 +247,7 @@ interface ChatInputProps {
   compactDisabledReason?: string;
   contextUsage?: ChatInputContextUsage;
   enabledSkills?: readonly SkillItem[];
-  /** Signed-in user and chat the + menu's Skills, Plugins and Connectors rows act on. */
+  /** Signed-in user and chat the + menu's Skills and Connectors rows act on. */
   toolsUserId?: string | undefined;
   toolsConversationId?: string | undefined;
   onSkillsChange?: ((skills: SkillItem[]) => void) | undefined;
@@ -312,21 +307,13 @@ interface ChatInputProps {
   onGrillMeEnd?: (() => void) | undefined;
   focusComposerNonce?: number | undefined;
   enterPlanModeNonce?: number | undefined;
-  debugMetadata?: DebugLabMetadata | undefined;
-  teachbackMetadata?: TeachbackMetadata | undefined;
-  sqlMetadata?: SqlLabMetadata | undefined;
   notesMetadata?: SessionNotesMetadata | undefined;
-  drawMetadata?: DrawingPadMetadata | undefined;
   onExitTeachingPracticeMode?: (() => void) | undefined;
   /** /practice after a conclusion: request the next problem. */
   onNextPracticeProblem?: (() => void) | undefined;
   onExitFlashcardsMode?: (() => void) | undefined;
   onExitCodingMode?: (() => void) | undefined;
-  onExitDebugMode?: (() => void) | undefined;
-  onExitTeachbackMode?: (() => void) | undefined;
-  onExitSqlMode?: (() => void) | undefined;
   onExitNotesMode?: (() => void) | undefined;
-  onExitDrawMode?: (() => void) | undefined;
   onSelectTeachingPracticeMode?:
     | ((
         mode:
@@ -336,10 +323,7 @@ interface ChatInputProps {
           | "flashcards"
           | "coding"
           | "debug"
-          | "teachback"
-          | "sql"
           | "notes"
-          | "draw"
       ) => void)
     | undefined;
 }
@@ -507,7 +491,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   swarmMode = "auto",
   onChangeSwarmMode,
   onOpenProjects,
-  onOpenPlugins,
   onOpenSkills,
   onOpenBenchmarks,
   onOpenProviders,
@@ -568,20 +551,12 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onGrillMeEnd,
   focusComposerNonce,
   enterPlanModeNonce,
-  debugMetadata,
-  teachbackMetadata,
-  sqlMetadata,
   notesMetadata,
-  drawMetadata,
   onExitTeachingPracticeMode,
   onNextPracticeProblem,
   onExitFlashcardsMode,
   onExitCodingMode,
-  onExitDebugMode,
-  onExitTeachbackMode,
-  onExitSqlMode,
   onExitNotesMode,
-  onExitDrawMode,
   onSelectTeachingPracticeMode,
 }) => {
   const { user } = useChatAuth();
@@ -1620,7 +1595,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         hasOpenSkills: Boolean(onOpenSkillsModal || onOpenSkills),
         hasOpenProjects: Boolean(onOpenProjects),
         hasOpenProviders: Boolean(onOpenProviders),
-        hasOpenPlugins: Boolean(onOpenPlugins),
         hasOpenBenchmarks: Boolean(onOpenBenchmarks),
         hasExport: Boolean(onExportChat),
         hasFind: Boolean(onOpenFind),
@@ -1645,7 +1619,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       onOpenSkills,
       onOpenProjects,
       onOpenProviders,
-      onOpenPlugins,
       onOpenBenchmarks,
       onExportChat,
       onOpenFind,
@@ -1962,9 +1935,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     if (
       command.id === "teaching" ||
       command.id === "diagnose" ||
-      command.id === "sql" ||
-      command.id === "notes" ||
-      command.id === "draw"
+      command.id === "notes"
     ) {
       const { nextText, nextCursor } = replaceTriggerToken(
         visibleText,
@@ -2047,10 +2018,6 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       case "model":
         opensExternalUi = true;
         setIsModelCatalogOpen(true);
-        break;
-      case "plugins":
-        opensExternalUi = true;
-        onOpenPlugins?.();
         break;
       case "benchmarks":
         opensExternalUi = true;
@@ -2665,11 +2632,9 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           ? `/learn ${trimmed.replace(/^\/learn\b\s*/i, "")}`
           : directSlashCommand?.id === "review" && directSlashCommand.action === "send"
             ? `/review ${trimmed.replace(/^\/review\b\s*/i, "")}`
-            : directSlashCommand?.id === "boost" && directSlashCommand.action === "send"
-              ? `/boost ${trimmed.replace(/^\/boost\b\s*/i, "")}`
-              : directSlashCommand?.id === "browser" && directSlashCommand.action === "send"
-                ? `/browser ${trimmed.replace(/^\/browser?\b\s*/i, "")}`
-                : (directSlashCommand?.text ?? trimmed);
+            : directSlashCommand?.id === "browser" && directSlashCommand.action === "send"
+              ? `/browser ${trimmed.replace(/^\/browser?\b\s*/i, "")}`
+              : (directSlashCommand?.text ?? trimmed);
     const grillMeDraftText =
       !directSlashCommand && isDraftingGrillMe
         ? rawSubmissionText
@@ -3023,12 +2988,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     isSendDisabled,
     hasChapterContext: Boolean(chapterContextLabel),
     hasOtherLearningMode: Boolean(
-      drawMetadata ||
       notesMetadata ||
       codingMetadata ||
-      debugMetadata ||
-      teachbackMetadata ||
-      sqlMetadata ||
       flashcardsMetadata
     ),
     teachingPracticeMetadata,
@@ -3194,7 +3155,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             chapterContextLabel
               ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
               : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--theme-focus-ring,#dcdcdc)]"
-          } ${isFileDragActive ? "bg-blue-500/10 ring-2 ring-blue-500/40 border-blue-400" : ""}`}
+          } ${isFileDragActive ? "border-[var(--accent-brand,#3b5cf6)] ring-2 ring-[var(--accent-brand,#3b5cf6)]/40 bg-[color-mix(in_srgb,var(--accent-brand,#3b5cf6)_10%,transparent)]" : ""}`}
         >
           {genieState.isUpgrading && (
             <div
@@ -3612,49 +3573,29 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
           {!chapterContextLabel &&
             !(isDraftingCoding || CODING_DRAFT_PATTERN.test(visibleText.trimStart())) &&
-            (drawMetadata ||
-              notesMetadata ||
-              sqlMetadata ||
-              teachbackMetadata ||
-              debugMetadata ||
+            (notesMetadata ||
               codingMetadata ||
               flashcardsMetadata ||
               (teachingPracticeMetadata && teachingPracticeMetadata.mode !== "default")) && (
               <div className="px-3 pt-2.5">
                 <TeachingPracticeModePill
                   metadata={
-                    drawMetadata ??
                     notesMetadata ??
-                    sqlMetadata ??
-                    teachbackMetadata ??
-                    debugMetadata ??
                     codingMetadata ??
                     flashcardsMetadata ??
                     teachingPracticeMetadata!
                   }
                   onExit={
-                    drawMetadata
-                      ? onExitDrawMode
-                      : notesMetadata
-                        ? onExitNotesMode
-                        : sqlMetadata
-                          ? onExitSqlMode
-                          : teachbackMetadata
-                            ? onExitTeachbackMode
-                            : debugMetadata
-                              ? onExitDebugMode
-                              : codingMetadata
-                                ? onExitCodingMode
-                                : flashcardsMetadata
-                                  ? onExitFlashcardsMode
-                                  : onExitTeachingPracticeMode
+                    notesMetadata
+                      ? onExitNotesMode
+                      : codingMetadata
+                        ? onExitCodingMode
+                        : flashcardsMetadata
+                          ? onExitFlashcardsMode
+                          : onExitTeachingPracticeMode
                   }
                   onNextProblem={
-                    !drawMetadata &&
                     !notesMetadata &&
-                    !sqlMetadata &&
-                    !teachbackMetadata &&
-                    !debugMetadata &&
                     !codingMetadata &&
                     !flashcardsMetadata
                       ? onNextPracticeProblem
@@ -5670,7 +5611,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             visibleAttachments.length > 0 ||
                             quotes.length > 0)
                             ? "bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95 cursor-pointer"
-                            : "bg-[#b4b4b4] text-white opacity-100 cursor-not-allowed"
+                            : "bg-[var(--surface-inset)] text-[var(--text-muted)] opacity-100 cursor-not-allowed"
                         }`}
                       >
                         {visibleIsReadingFiles ? (

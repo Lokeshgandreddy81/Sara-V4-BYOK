@@ -112,7 +112,7 @@ export const LandingMultiAgentWorkflow: React.FC = () => (
                   <Loader2 className="h-2.5 w-2.5 text-neutral-400 animate-spin shrink-0" />
                 </div>
                 <div className="flex items-center justify-between px-1.5 py-1 text-neutral-600 text-[10px] hover:bg-neutral-200/40 rounded cursor-pointer">
-                  <span className="truncate">Analyze Code Review plugin usage</span>
+                  <span className="truncate">Review pull request security checks</span>
                   <Loader2 className="h-2.5 w-2.5 text-neutral-400 animate-spin shrink-0" />
                 </div>
                 <div className="px-1.5 py-1 text-neutral-400 text-[10px] truncate">

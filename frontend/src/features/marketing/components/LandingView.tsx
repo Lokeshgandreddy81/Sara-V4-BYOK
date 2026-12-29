@@ -876,10 +876,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onGetStarted }) => {
                                 "Read PDFs by chapter, ask questions in context, and trace answers to their source pages.",
                               ],
                               [
-                                "Receipts",
-                                "Extract expense details, compare totals, and review likely duplicates against the original files.",
-                              ],
-                              [
                                 "Intelligent UI",
                                 "Explore suitable answers as diagrams, charts, tables, or timelines.",
                               ],
@@ -904,10 +900,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onGetStarted }) => {
                               [
                                 "Learning roadmaps",
                                 "Build skill paths from topics and checkpoints, then return to your progress.",
-                              ],
-                              [
-                                "Scheduled work",
-                                "Set recurring prompts and review their run history.",
                               ],
                               [
                                 "Benchmarks",

@@ -11,8 +11,7 @@ test.after(() => fs.rmSync(testDirectory, { recursive: true, force: true }));
 
 const { executeCodingChallengeTool } = await import("../application/codingChallengesTools.js");
 const { executeDebugLabTool } = await import("../application/debugLabTools.js");
-const { executeSqlLabTool } = await import("../application/sqlLabTools.js");
-const { codingSessions, debugSessions, deleteStudySessions, flashcardSessions, sqlSessions } =
+const { codingSessions, debugSessions, deleteStudySessions, flashcardSessions } =
   await import("../application/studySessions.js");
 const { RecordedResponse } = await import("../../../testSupport/recordedResponse.js");
 const endpoints = await import("./study.controller.js");
@@ -86,20 +85,6 @@ const posers = {
         store
       )
     ),
-  sql: () =>
-    sqlSessions.change(OWNER, (store) =>
-      executeSqlLabTool(
-        "pose_sql_challenge",
-        {
-          title: "Count",
-          prompt: "Return the number of rows as n.",
-          schemaSql: "CREATE TABLE t (id INTEGER); INSERT INTO t VALUES (1), (2);",
-          referenceSql: "SELECT COUNT(*) AS n FROM t /* SECRET-SOLUTION */",
-          hints: [],
-        },
-        store
-      )
-    ),
 };
 
 const labs = [
@@ -114,12 +99,6 @@ const labs = [
     submit: endpoints.handleSubmitDebugLab,
     reveal: endpoints.handleRevealDebugLab,
     attempt: { code: "function f(x) { return x; }" },
-  },
-  {
-    pose: posers.sql,
-    submit: endpoints.handleSubmitSqlLab,
-    reveal: endpoints.handleRevealSqlLab,
-    attempt: { sql: "SELECT 1 AS n" },
   },
 ];
 
@@ -158,7 +137,7 @@ test("an older exercise can still be answered after a newer one was set", async 
 });
 
 test("a deleted chat takes its exercises along, but not its cards", async () => {
-  const { challenge } = await posers.sql();
+  const { challenge } = await posers.debug();
   await flashcardSessions.change(OWNER, (cards) => {
     const deck = cards.createDeck({
       ownerId: OWNER.userId,
@@ -170,7 +149,7 @@ test("a deleted chat takes its exercises along, but not its cards", async () => 
 
   await deleteStudySessions(OWNER);
 
-  assert.equal((await call(endpoints.handleRevealSqlLab, OWNER, challenge!.id)).statusCode, 404);
+  assert.equal((await call(endpoints.handleRevealDebugLab, OWNER, challenge!.id)).statusCode, 404);
   const deck = await call(endpoints.handleGetFlashcardDeck, OWNER, "");
   assert.equal(JSON.parse(deck.written).flashcards.totalCards, 1);
   assert.doesNotMatch(deck.written, /"back":"Stack"/);

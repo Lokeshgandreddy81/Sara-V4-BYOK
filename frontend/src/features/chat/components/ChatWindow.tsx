@@ -341,7 +341,6 @@ import {
   savePromptGeniePreferences,
 } from "../services/promptGenieApi";
 import { createQueuedRunRequest, pendingUserMessageSaves } from "../state/chatRunStore";
-import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 import { pagePoint, pageRect, pageSize, pageZoom } from "../../../app/theme/pageZoom";
 import {
   estimateConversationContextTokens,
@@ -510,7 +509,6 @@ export interface ChatWindowProps {
     | "projects"
     | "artifacts"
     | "customize"
-    | "plugins"
     | "benchmarks"
     | "chapters"
     | "roadmaps"
@@ -523,7 +521,6 @@ export interface ChatWindowProps {
       | "projects"
       | "artifacts"
       | "customize"
-      | "plugins"
       | "benchmarks"
       | "chapters"
       | "roadmaps"
@@ -557,7 +554,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     | "projects"
     | "artifacts"
     | "customize"
-    | "plugins"
     | "benchmarks"
     | "chapters"
     | "roadmaps"
@@ -579,8 +575,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         initialView === "teams"
       )
   );
-  const { isOpen: isWelcomeIntroOpen, closeIntro: handleCloseWelcomeIntro } =
-    useFeatureIntroModal("welcome_screen");
   const startingModel = useStartingModel() as AiModelId;
   const [chosenModel, setSelectedModel] = useState<AiModelId | null>(null);
   const selectedModel = chosenModel ?? startingModel;
@@ -1053,7 +1047,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   }, [handleSelectView]);
 
   const handleOpenCustomizeTab = useCallback(
-    (category: "Skills" | "Plugins" | "Connectors" | "Memory" | "Usage" | "Themes" | "Privacy") => {
+    (category: "Skills" | "Connectors" | "Memory" | "Usage" | "Themes" | "Privacy") => {
       handleSelectView("customize");
       setCustomizeInitialCategory(category);
     },
@@ -5985,7 +5979,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onOpenProviders={handleOpenProvidersTab}
         onOpenSkills={handleOpenSkillsTab}
         onOpenProjects={() => handleSelectView("projects")}
-        onOpenPlugins={handleOpenConnectorsTab}
         onOpenConnectors={handleOpenConnectorsTab}
         onOpenBenchmarks={() => handleSelectView("benchmarks")}
         onOpenArtifacts={() => handleSelectView("artifacts")}
@@ -6525,17 +6518,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
                           >
                             <span>Usage &amp; spend</span>
-                          </button>
-                          <button
-                            type="button"
-                            role="menuitem"
-                            onClick={() => {
-                              setIsHeaderExportMenuOpen(false);
-                              handleSelectView("plugins");
-                            }}
-                            className="flex w-full items-center gap-2 rounded-[6px] border-0 bg-transparent px-2.5 py-1.5 text-left text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
-                          >
-                            <span>Plugins &amp; workflows</span>
                           </button>
                         </div>
                       )}
@@ -7487,22 +7469,14 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                               "High"
                             );
                           }}
-                          debugMetadata={composerModeMetadata.debug}
-                          teachbackMetadata={composerModeMetadata.teachback}
-                          sqlMetadata={composerModeMetadata.sql}
                           notesMetadata={composerModeMetadata.notes}
-                          drawMetadata={composerModeMetadata.draw}
                           onExitTeachingPracticeMode={handleExitTeachingPracticeMode}
                           onNextPracticeProblem={() =>
                             void handleSendMessage("Next problem", selectedModel, selectedEffort)
                           }
                           onExitFlashcardsMode={handleExitTeachingPracticeMode}
                           onExitCodingMode={handleExitTeachingPracticeMode}
-                          onExitDebugMode={handleExitTeachingPracticeMode}
-                          onExitTeachbackMode={handleExitTeachingPracticeMode}
-                          onExitSqlMode={handleExitTeachingPracticeMode}
                           onExitNotesMode={handleExitTeachingPracticeMode}
-                          onExitDrawMode={handleExitTeachingPracticeMode}
                           queuedMessages={queuedMessages}
                           onQueueMessage={handleQueueMessage}
                           onSendQueuedNow={handleSendQueuedNow}
@@ -8262,8 +8236,6 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
         onClosePromptGenieSettings={() => setIsPromptGenieSettingsOpen(false)}
         promptGeniePrefs={promptGeniePrefs}
         onSavePromptGeniePrefs={handleSavePromptGeniePrefs}
-        isWelcomeIntroOpen={isWelcomeIntroOpen && activeView === "chat"}
-        onCloseWelcomeIntro={handleCloseWelcomeIntro}
         isQuickSwitcherOpen={isQuickSwitcherOpen}
         onCloseQuickSwitcher={() => setIsQuickSwitcherOpen(false)}
         conversations={conversationsWithRunStatus}

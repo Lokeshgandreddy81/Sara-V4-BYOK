@@ -31,8 +31,6 @@ import {
 } from "../utils/artifactFormats";
 import { diffArtifactContent } from "../utils/artifactDiff";
 import { extractPdfText } from "../services/pdfTextImport";
-import { ArtifactsIntroModal } from "../components/ArtifactsIntroModal";
-import { useFeatureIntroModal } from "../../../app/hooks/useFeatureIntroModal";
 
 export type ArtifactCategory = "All" | "Code" | "Documents";
 
@@ -137,7 +135,6 @@ function artifactDraftKey(userId: string | undefined, artifactId: string | null)
 
 export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToChat }) => {
   const [activeCategory, setActiveCategory] = useState<ArtifactCategory>("All");
-  const { isOpen: isIntroOpen, closeIntro: handleCloseIntro } = useFeatureIntroModal("artifacts");
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const artifactFileInputRef = useRef<HTMLInputElement>(null);
@@ -2310,8 +2307,6 @@ export const ArtifactsScreen: React.FC<ArtifactsScreenProps> = ({ onNavigateToCh
         </div>
       )}
 
-      {/* First-Time Welcome Intro Modal */}
-      <ArtifactsIntroModal isOpen={isIntroOpen} onClose={handleCloseIntro} />
     </div>
   );
 };

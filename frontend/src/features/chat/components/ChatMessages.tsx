@@ -107,9 +107,6 @@ import type {
   DebugLabSubmitResponse,
   DebugLabRevealResponse,
   SanitizedDebugLabChallenge,
-  SqlLabSubmitResponse,
-  SqlLabRevealResponse,
-  SanitizedSqlChallenge,
 } from "@charan-interiors/contracts";
 import {
   ConcludeSolutionCard,
@@ -162,17 +159,6 @@ function introducesDebugLabChallenge(messages: readonly ChatMessage[], index: nu
     const previous = messages[i];
     if (previous?.role !== "assistant" || !previous.debug) continue;
     return previous.debug.challenge?.id !== challengeId;
-  }
-  return true;
-}
-
-function introducesSqlLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
-  const challengeId = messages[index]?.sql?.challenge?.id;
-  if (!challengeId) return false;
-  for (let i = index - 1; i >= 0; i -= 1) {
-    const previous = messages[i];
-    if (previous?.role !== "assistant" || !previous.sql) continue;
-    return previous.sql.challenge?.id !== challengeId;
   }
   return true;
 }
@@ -286,11 +272,9 @@ function stripSlashModePromptPrefix(text: string): {
   kind:
     | "grill-me"
     | "learn"
-    | "teachback"
     | "practice"
     | "debug"
     | "review"
-    | "boost"
     | "browser"
     | null;
   label: string;
@@ -322,15 +306,6 @@ function stripSlashModePromptPrefix(text: string): {
   if (text.startsWith(legacyReview)) {
     return { kind: "review", label: "Review", body: text.slice(legacyReview.length).trim() };
   }
-  const boostMatch = text.match(/^\/boost(?:\s+([\s\S]*))?$/i);
-  if (boostMatch) {
-    return { kind: "boost", label: "Boost", body: (boostMatch[1] ?? "").trim() };
-  }
-  const legacyBoost =
-    "Think deeply, plan strategically, and rigorously verify every step before concluding:";
-  if (text.startsWith(legacyBoost)) {
-    return { kind: "boost", label: "Boost", body: text.slice(legacyBoost.length).trim() };
-  }
   const browserMatch = text.match(/^\/browser?(?:\s+([\s\S]*))?$/i);
   if (browserMatch) {
     return { kind: "browser", label: "Browser", body: (browserMatch[1] ?? "").trim() };
@@ -338,10 +313,6 @@ function stripSlashModePromptPrefix(text: string): {
   const legacyBrowser = "Use web/browser tools to complete this task:";
   if (text.startsWith(legacyBrowser)) {
     return { kind: "browser", label: "Browser", body: text.slice(legacyBrowser.length).trim() };
-  }
-  const teachbackMatch = text.match(/^\/teachback(?:\s+([\s\S]*))?$/i);
-  if (teachbackMatch) {
-    return { kind: "teachback", label: "Teach-back", body: (teachbackMatch[1] ?? "").trim() };
   }
   const practiceMatch = text.match(/^\/practice(?:\s+([\s\S]*))?$/i);
   if (practiceMatch) {
@@ -1723,12 +1694,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                             strokeWidth={1.85}
                                             aria-hidden="true"
                                           />
-                                        ) : modeUser.kind === "teachback" ? (
-                                          <MessageSquareText
-                                            size={10}
-                                            strokeWidth={1.85}
-                                            aria-hidden="true"
-                                          />
                                         ) : modeUser.kind === "practice" ? (
                                           <Target
                                             size={10}
@@ -1741,8 +1706,6 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                             strokeWidth={1.85}
                                             aria-hidden="true"
                                           />
-                                        ) : modeUser.kind === "boost" ? (
-                                          <Zap size={10} strokeWidth={1.85} aria-hidden="true" />
                                         ) : modeUser.kind === "browser" ? (
                                           <Globe size={10} strokeWidth={1.85} aria-hidden="true" />
                                         ) : (
@@ -3334,7 +3297,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
             {isGeneratingLatest && (
               <span
                 aria-hidden="true"
-                className="absolute -top-[1px] -right-[1px] box-content size-[7px] rounded-full border-[1.5px] border-[var(--surface-base,#ffffff)] bg-[#3b5cf6]"
+                className="absolute -top-[1px] -right-[1px] box-content size-[7px] rounded-full border-[1.5px] border-[var(--surface-base,#ffffff)] bg-[var(--accent-brand,#3b5cf6)]"
               />
             )}
           </button>
