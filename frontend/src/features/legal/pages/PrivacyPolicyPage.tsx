@@ -53,7 +53,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             Privacy Policy
           </h1>
           <p className="text-base font-light text-white/70 sm:text-lg">
-            Last updated: October 30, 2026
+            Last updated: December 29, 2026
           </p>
         </header>
 
@@ -65,12 +65,13 @@ export const PrivacyPolicyPage: React.FC = () => {
             </div>
             <div className="space-y-1.5">
               <h2 className="text-base font-medium tracking-tight text-white">
-                Zero Model Training on Customer Code &amp; Data
+                Sara Never Trains Models on Your Data
               </h2>
               <p className="text-sm font-light leading-relaxed text-white/70">
-                At Sara (<span className="text-white/90">tosara.in</span>), we never train
-                foundation AI models on your private source code, conversation transcripts, uploaded
-                documents, or workspace artifacts. What is yours stays strictly yours.
+                Sara (<span className="text-white/90">tosara.in</span>) does not train AI models on
+                your chats, code, uploaded PDFs, notes, or memories. Because Sara is Bring Your Own
+                Key (BYOK), inference requests are sent to the AI provider and API tier connected to
+                your own key — that provider&apos;s retention and training terms govern its API.
               </p>
             </div>
           </div>
@@ -82,14 +83,14 @@ export const PrivacyPolicyPage: React.FC = () => {
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">Your Privacy Matters</h2>
             <p className="font-light leading-relaxed text-white/80">
-              At Sara (
+              Sara (
               <a href="https://tosara.in" className="underline hover:text-white">
                 tosara.in
               </a>
-              ), we are committed to protecting your privacy and being transparent about how we
-              collect, store, and process your information. This Privacy Policy details the types of
-              data we collect, how that information is utilized, and your fundamental rights
-              regarding your personal information.
+              ) is designed to keep your workspace transparent and under your control. This Privacy
+              Policy explains what data Sara actually stores, how it is protected, how BYOK model
+              calls work, and how you can exercise your rights in-app — including under India&apos;s
+              Digital Personal Data Protection (DPDP) Act, 2023 and DPDP Rules, 2025.
             </p>
           </section>
 
@@ -103,88 +104,70 @@ export const PrivacyPolicyPage: React.FC = () => {
               <h3 className="text-xl font-light tracking-tight text-white/95">
                 Information You Provide
               </h3>
-              <p className="font-light leading-relaxed text-white/80">
-                When you create an account, join our platform, or use Sara&apos;s features, we
-                collect:
-              </p>
               <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
                 <li>
-                  <strong className="font-medium text-white">
-                    Contact &amp; Account Information:
-                  </strong>{" "}
-                  Your name, email address, avatar, authentication credentials (via Google OAuth or
-                  email sign-in), and workspace preferences.
+                  <strong className="font-medium text-white">Account Information:</strong> Your
+                  name, email address, avatar, authentication session (via Supabase Auth with Google
+                  OAuth or email sign-in), and workspace preferences.
                 </li>
                 <li>
-                  <strong className="font-medium text-white">Workspace &amp; Project Data:</strong>{" "}
-                  Source code snippets, project folders, prompts, documents, PDF files, notes, and
-                  context files you upload or synchronize with your Sara workspace.
+                  <strong className="font-medium text-white">Workspace &amp; Study Data:</strong>{" "}
+                  Conversations, prompts, uploaded documents and PDFs, extracted chapter text and
+                  embeddings, notes, flashcards, coding challenge sessions, memories, and artifacts.
                 </li>
                 <li>
-                  <strong className="font-medium text-white">Communication Data:</strong> Feedback,
-                  bug reports, support inquiries, and correspondence when you reach out to our team.
+                  <strong className="font-medium text-white">BYOK Provider Keys:</strong> API keys
+                  you choose to connect are stored encrypted at rest using AES-256-GCM envelope
+                  encryption and decrypted only when fulfilling your model requests.
+                </li>
+                <li>
+                  <strong className="font-medium text-white">Privacy &amp; Support Records:</strong>{" "}
+                  Consent choices, 18+ age attestation, optional DPDP Rule 14 nominee details,
+                  grievance tickets, and support correspondence.
                 </li>
               </ul>
             </div>
 
             <div className="space-y-3 pt-2">
               <h3 className="text-xl font-light tracking-tight text-white/95">
-                Information We Automatically Collect
+                Operational Logs
               </h3>
-              <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
-                <li>
-                  <strong className="font-medium text-white">Usage Data:</strong> How you interact
-                  with our website, AI agents, execution logs, tool invocations, and workspace
-                  features.
-                </li>
-                <li>
-                  <strong className="font-medium text-white">Technical Information:</strong> IP
-                  address, browser type, device hardware, operating system, and session timestamps.
-                </li>
-                <li>
-                  <strong className="font-medium text-white">Telemetry &amp; Diagnostics:</strong>{" "}
-                  Anonymized performance metrics, error traces, and latency logs necessary to keep
-                  the platform reliable and performant.
-                </li>
-              </ul>
+              <p className="font-light leading-relaxed text-white/80">
+                Sara records basic operational telemetry on the server — request IDs, HTTP status
+                codes, latency, token usage counts for your own spend ledger, and error logs — to
+                keep the service reliable and prevent abuse. Sara does{" "}
+                <strong className="font-medium text-white">not</strong> run third-party advertising
+                trackers or behavioral analytics scripts.
+              </p>
             </div>
           </section>
 
-          {/* Section 2: How We Use Your Information */}
+          {/* Section 2: How BYOK & Optional PII Redaction Work */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">
-              2. How We Use Your Information
+              2. BYOK Inference &amp; Pre-BYOK PII Redaction
             </h2>
-            <p className="font-light leading-relaxed text-white/80">
-              We process your data strictly for legitimate operational purposes:
-            </p>
             <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
               <li>
-                <strong className="font-medium text-white">
-                  Provide &amp; Deliver Our Service:
-                </strong>{" "}
-                Powering autonomous coding tasks, context-aware analysis, document search, and code
-                generation.
+                <strong className="font-medium text-white">Your Provider, Your Terms:</strong> When
+                you send a prompt, Sara forwards the necessary context to the AI provider associated
+                with your selected API key or connected account. Retention, logging, and training
+                commitments for that request depend on the provider and API tier you chose (for
+                example, paid vs. free API tiers).
               </li>
               <li>
-                <strong className="font-medium text-white">Communicate With You:</strong> Sending
-                essential account authentication notices, system updates, security advisories, and
-                replies to support inquiries.
+                <strong className="font-medium text-white">Opt-In PII Redaction:</strong> You can
+                enable <strong className="font-medium text-white">Pre-BYOK PII redaction</strong> in{" "}
+                <em>Settings → Privacy</em>. When turned on, Sara replaces detected personal
+                identifiers (emails, phone numbers, Aadhaar, PAN, and card numbers) with ephemeral
+                placeholders on the wire to the model provider and restores them when the response
+                returns.
               </li>
               <li>
-                <strong className="font-medium text-white">Improve Our Platform:</strong> Analyzing
-                aggregated system performance to improve agent capabilities, reduce response
-                latencies, and debug platform errors.
-              </li>
-              <li>
-                <strong className="font-medium text-white">Ensure Infrastructure Security:</strong>{" "}
-                Detecting, preventing, and responding to fraud, abuse, automated attacks, and
-                security vulnerabilities.
-              </li>
-              <li>
-                <strong className="font-medium text-white">Comply With Legal Requirements:</strong>{" "}
-                Satisfying applicable statutory obligations, tax laws, and lawful government
-                requests.
+                <strong className="font-medium text-white">Images Require Confirmation:</strong>{" "}
+                Images and scanned PDF pages cannot be redacted automatically. While PII redaction
+                is enabled, Sara blocks requests containing images until you explicitly confirm
+                sending them unredacted.
               </li>
             </ul>
           </section>
@@ -198,27 +181,22 @@ export const PrivacyPolicyPage: React.FC = () => {
               <strong className="font-medium text-white">
                 We do not sell, rent, or trade your personal information.
               </strong>{" "}
-              We only share information under strict and limited circumstances:
+              Data is shared only with:
             </p>
             <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
               <li>
-                <strong className="font-medium text-white">Trusted Service Providers:</strong>{" "}
-                Specialized infrastructure partners who assist in operating our platform (e.g.,
-                Vercel for hosting, Supabase for authentication &amp; database storage, and
-                enterprise LLM inference providers under strict zero-retention non-training terms).
+                <strong className="font-medium text-white">Core Infrastructure:</strong> Hosting and
+                database providers used to run Sara (such as Vercel and Supabase for authentication,
+                Postgres database storage, and file storage).
               </li>
               <li>
-                <strong className="font-medium text-white">Legal Obligations:</strong> When
-                compelled by valid legal subpoenas, court orders, or applicable statutory laws.
+                <strong className="font-medium text-white">Providers &amp; Connectors You Pick:</strong>{" "}
+                Your chosen BYOK LLM providers and any external MCP plugins or connectors you
+                explicitly authorize.
               </li>
               <li>
-                <strong className="font-medium text-white">Business Transfers:</strong> In the event
-                that Sara is involved in a merger, acquisition, or sale of company assets, your
-                information remains governed by the commitments in this policy.
-              </li>
-              <li>
-                <strong className="font-medium text-white">With Your Consent:</strong> When you
-                expressly authorize us to share information with a third-party service or connector.
+                <strong className="font-medium text-white">Legal Obligations:</strong> When required
+                by valid law, court order, or lawful government request.
               </li>
             </ul>
           </section>
@@ -226,156 +204,136 @@ export const PrivacyPolicyPage: React.FC = () => {
           {/* Section 4: Data Security */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">4. Data Security</h2>
-            <p className="font-light leading-relaxed text-white/80">
-              We implement industry-standard safeguards to protect your code and personal
-              information:
-            </p>
             <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
               <li>
-                <strong className="font-medium text-white">Modern Encryption:</strong> All data in
-                transit is encrypted using TLS 1.3 / HTTPS, and data stored in our databases is
-                encrypted at rest using AES-256.
+                <strong className="font-medium text-white">Encryption:</strong> Traffic is encrypted
+                in transit via HTTPS/TLS. Connected BYOK API keys are encrypted at rest with
+                AES-256-GCM before storage.
               </li>
               <li>
-                <strong className="font-medium text-white">Strict Access Controls:</strong>{" "}
-                Least-privilege access protocols limit internal access to authenticated and
-                authorized personnel only.
+                <strong className="font-medium text-white">Tenant Isolation:</strong> Account data,
+                memories, files, and privacy records are scoped to your authenticated user ID.
               </li>
               <li>
-                <strong className="font-medium text-white">Isolated Execution Sandboxes:</strong>{" "}
-                Agent workspaces operate within isolated runtimes to prevent cross-account
-                contamination.
-              </li>
-              <li>
-                <strong className="font-medium text-white">Audits &amp; Hardening:</strong> Regular
-                vulnerability scanning, dependency updating, and threat modeling to safeguard our
-                infrastructure.
+                <strong className="font-medium text-white">Account Guardrails:</strong> Requests
+                verify your active user identity and enforce your recorded DPDP consent and age
+                attestation state server-side.
               </li>
             </ul>
           </section>
 
-          {/* Section 5: Your Rights and Choices */}
+          {/* Section 5: Your Rights & In-App Controls */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">
-              5. Your Rights and Choices
+              5. Your Rights &amp; Self-Service Controls
             </h2>
             <p className="font-light leading-relaxed text-white/80">
-              You maintain full ownership and control over your personal data:
+              Signed-in users can manage privacy controls directly inside Sara under{" "}
+              <Link to="/chat" className="underline hover:text-white">
+                Account menu → Privacy
+              </Link>
+              :
             </p>
             <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
               <li>
-                <strong className="font-medium text-white">Access &amp; Export:</strong> Request a
-                copy of your personal data and uploaded workspace history.
+                <strong className="font-medium text-white">Rule 3 Privacy Notice:</strong> Available
+                in English and all 22 Eighth Schedule Indian languages.
               </li>
               <li>
-                <strong className="font-medium text-white">Rectification:</strong> Correct or update
-                any inaccurate personal details at any time.
+                <strong className="font-medium text-white">Purpose-Specific Consent:</strong>{" "}
+                Enforced server-side controls to grant or withdraw BYOK AI inference and workspace
+                memory/file search consent at any time.
               </li>
               <li>
-                <strong className="font-medium text-white">Deletion (Right to Erasure):</strong>{" "}
-                Request permanent deletion of your account and all associated workspace data.
+                <strong className="font-medium text-white">Export (Data Portability):</strong>{" "}
+                One-click download of your account records, chats, memories, files metadata,
+                consents, audit logs, and grievances as JSON (<code>sara-my-data.json</code>).
               </li>
               <li>
-                <strong className="font-medium text-white">Opt-Out:</strong> Unsubscribe from
-                non-essential promotional communications via the unsubscribe link in our emails.
+                <strong className="font-medium text-white">Immediate Erasure:</strong> One-click
+                deletion of your database rows, stored files, saved keys, and local browser data,
+                followed by sign-out.
+              </li>
+              <li>
+                <strong className="font-medium text-white">Nominee Designation (Rule 14):</strong>{" "}
+                Designate a nominee who can exercise your data rights in the event of incapacity or
+                death.
+              </li>
+              <li>
+                <strong className="font-medium text-white">Grievance Redressal (90-Day SLA):</strong>{" "}
+                File and track privacy complaints inside the app against the statutory 90-day DPDP
+                resolution timeline.
               </li>
             </ul>
-            <p className="mt-4 font-light leading-relaxed text-white/80">
-              To exercise any of these rights, simply email us at{" "}
-              <a
-                href="mailto:privacy@tosara.in"
-                className="underline hover:text-white transition-colors"
-              >
-                privacy@tosara.in
-              </a>
-              .
-            </p>
           </section>
 
-          {/* Section 6: Cookies and Tracking */}
+          {/* Section 6: Cookies and Local Storage */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">
-              6. Cookies and Tracking
+              6. Cookies &amp; Browser Storage
             </h2>
             <p className="font-light leading-relaxed text-white/80">
-              We use strictly necessary cookies and local storage tokens to:
-            </p>
-            <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
-              <li>Keep you securely authenticated across sessions</li>
-              <li>Remember your UI preferences and workspace view settings</li>
-              <li>Analyze anonymous platform performance metrics</li>
-            </ul>
-            <p className="font-light leading-relaxed text-white/80 pt-2">
-              We do not utilize invasive third-party cross-site advertising trackers. You can
-              configure your browser to decline cookies, though certain interactive features of the
-              platform may not function correctly.
+              Sara uses strictly necessary cookies and local browser storage to keep you signed in,
+              remember UI theme and workspace preferences, and cache your PII redaction choice so it
+              applies immediately on send. We do not use cross-site advertising cookies.
             </p>
           </section>
 
           {/* Section 7: Data Retention */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">7. Data Retention</h2>
-            <p className="font-light leading-relaxed text-white/80">
-              We keep your information only as long as necessary to provide you with the Service and
-              satisfy legal requirements. When you delete a chat session, workspace file, or request
-              account closure, we purge your data from our primary databases within 30 days.
-            </p>
+            <ul className="ml-4 list-disc space-y-2 font-light text-white/80">
+              <li>
+                <strong className="font-medium text-white">Workspace Data:</strong> Retained until
+                you delete it or trigger <em>Erase my data</em> in Privacy settings, which deletes
+                mutable database rows and uploaded files immediately.
+              </li>
+              <li>
+                <strong className="font-medium text-white">Statutory Audit Proof:</strong> Proof of
+                consents, data export/erasure requests, and grievance tickets is retained for{" "}
+                <strong className="font-medium text-white">1 year</strong> as required under India
+                DPDP Rules, 2025.
+              </li>
+            </ul>
           </section>
 
-          {/* Section 8: International Users */}
+          {/* Section 8: Children's Privacy */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">
-              8. International Users
+              8. Children&apos;s Privacy (18+ Only)
             </h2>
             <p className="font-light leading-relaxed text-white/80">
-              If you access Sara (
-              <a href="https://tosara.in" className="underline hover:text-white">
-                tosara.in
-              </a>
-              ) from outside India or the United States, please note that your data may be processed
-              in secure facilities located globally. We take appropriate measures and safeguards to
-              ensure your personal data remains protected in compliance with applicable cross-border
-              data protection standards.
+              Sara is intended for users aged 18 and older under India DPDP Act 2023 Section 9.
+              Accounts marked under 18 in the in-app age check are blocked server-side from cloud AI
+              processing. If you believe a minor created an account, contact{" "}
+              <a
+                href="mailto:privacy@tosara.in"
+                className="underline hover:text-white transition-colors"
+              >
+                privacy@tosara.in
+              </a>{" "}
+              and we will remove it promptly.
             </p>
           </section>
 
-          {/* Section 9: Children's Privacy */}
+          {/* Section 9: Changes to This Policy */}
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">
-              9. Children&apos;s Privacy
+              9. Changes to This Policy
             </h2>
             <p className="font-light leading-relaxed text-white/80">
-              Sara is designed for software developers, founders, and professionals aged 18 and
-              older. We do not knowingly collect personal information from individuals under 18. If
-              you believe a minor has provided us with personal data, please contact us immediately
-              and we will promptly delete it.
+              We may update this policy as Sara evolves. Material changes will be reflected by the
+              &ldquo;Last updated&rdquo; date above and, where required, an in-app notice.
             </p>
           </section>
 
-          {/* Section 10: Changes to This Policy */}
-          <section className="space-y-3">
-            <h2 className="text-2xl font-light tracking-tight text-white">
-              10. Changes to This Policy
-            </h2>
-            <p className="font-light leading-relaxed text-white/80">
-              We may update this Privacy Policy as our services and features evolve. We will notify
-              you of material changes via email or an in-app notice prior to changes taking effect.
-              The &ldquo;Last updated&rdquo; timestamp at the top of this document indicates when
-              changes were published.
-            </p>
-          </section>
-
-          {/* Section 11: Contact Us */}
+          {/* Section 10: Contact Us */}
           <section className="space-y-4">
-            <h2 className="text-2xl font-light tracking-tight text-white">11. Contact Us</h2>
-            <p className="font-light leading-relaxed text-white/80">
-              Have questions or concerns about this Privacy Policy or how your data is handled?
-              Reach out to our privacy team:
-            </p>
+            <h2 className="text-2xl font-light tracking-tight text-white">10. Contact Us</h2>
             <ul className="space-y-2 font-light text-white/80">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-white/60" />
-                <span>Privacy Inquiries:</span>
+                <span>Privacy &amp; Grievances:</span>
                 <a
                   href="mailto:privacy@tosara.in"
                   className="underline hover:text-white transition-colors"
@@ -409,11 +367,8 @@ export const PrivacyPolicyPage: React.FC = () => {
 
         {/* Footer Note */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-sm font-light text-white/50 sm:flex-row sm:text-left">
-          <div>&copy; 2026 Sara AI, Inc. &middot; tosara.in</div>
-          <div>
-            We&apos;re committed to protecting your privacy and being transparent about our
-            practices.
-          </div>
+          <div>&copy; 2026 Sara &middot; tosara.in</div>
+          <div>Accurate to the controls implemented inside Sara.</div>
         </div>
       </div>
     </div>

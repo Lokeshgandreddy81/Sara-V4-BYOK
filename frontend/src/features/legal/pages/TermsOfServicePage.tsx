@@ -53,7 +53,7 @@ export const TermsOfServicePage: React.FC = () => {
             Terms of Service
           </h1>
           <p className="text-base font-light text-white/70 sm:text-lg">
-            Last updated: October 30, 2026
+            Last updated: December 29, 2026
           </p>
         </header>
 
@@ -237,7 +237,7 @@ export const TermsOfServicePage: React.FC = () => {
                 your compliance with these Terms.
               </li>
               <li>
-                <strong className="font-medium text-white">Sara Platform IP:</strong> Sara AI, Inc.
+                <strong className="font-medium text-white">Sara Platform IP:</strong> Sara
                 retains all rights, title, and intellectual property in the Sara platform, brand
                 assets, logos, user interfaces, documentation, and agent orchestration frameworks.
               </li>
@@ -294,7 +294,7 @@ export const TermsOfServicePage: React.FC = () => {
             <p className="font-light leading-relaxed text-white/80">
               Sara is provided on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis
               without warranties of any kind, whether express or implied. To the maximum extent
-              permitted by applicable law, Sara AI, Inc. and its officers, directors, and employees
+              permitted by applicable law, Sara and its officers, directors, and employees
               shall not be liable for any indirect, incidental, punitive, or consequential damages
               (including lost profits, lost business opportunities, data loss, or server downtime)
               resulting from your use of or inability to use the Service.
@@ -305,7 +305,7 @@ export const TermsOfServicePage: React.FC = () => {
           <section className="space-y-3">
             <h2 className="text-2xl font-light tracking-tight text-white">10. Indemnification</h2>
             <p className="font-light leading-relaxed text-white/80">
-              You agree to defend, indemnify, and hold harmless Sara AI, Inc. and its affiliates
+              You agree to defend, indemnify, and hold harmless Sara and its affiliates
               from and against any third-party claims, liabilities, damages, and expenses (including
               reasonable legal fees) arising from your misuse of the Service or violation of these
               Terms.
@@ -366,7 +366,7 @@ export const TermsOfServicePage: React.FC = () => {
 
         {/* Footer Note */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-sm font-light text-white/50 sm:flex-row sm:text-left">
-          <div>&copy; 2026 Sara AI, Inc. &middot; tosara.in</div>
+          <div>&copy; 2026 Sara &middot; tosara.in</div>
           <div>By using Sara, you agree to these Terms of Service and our Privacy Policy.</div>
         </div>
       </div>

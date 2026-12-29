@@ -129,6 +129,10 @@ import { validateBody } from "../../../platform/http/middleware/validate.js";
 import { asyncHandler } from "../../../platform/http/middleware/asyncHandler.js";
 import { requireSupabaseUser } from "../../../platform/auth/supabaseAuth.js";
 import {
+  requireCloudProcessingConsent,
+  requireMemoryStorageConsent,
+} from "../../../platform/privacy/consentEnforcement.js";
+import {
   createChatRateLimiter,
   createConcurrentStreamLimiter,
 } from "../../../platform/http/middleware/rateLimiter.js";
@@ -144,12 +148,14 @@ export const chatStreamLimiter = createConcurrentStreamLimiter();
 chatRouter.post(
   "/chat",
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(ChatRequestSchema),
   asyncHandler(handleChat)
 );
 chatRouter.post(
   "/chat/stream",
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   chatStreamLimiter,
   validateBody(ChatRequestSchema),
   asyncHandler(handleChatStream)
@@ -235,6 +241,7 @@ chatRouter.post(
   "/chat/conversations/:conversationId/selective-rerun",
   requireSupabaseUser,
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(SelectiveRerunRequestSchema),
   asyncHandler(handleSelectiveRerunTeam)
 );
@@ -255,6 +262,7 @@ chatRouter.post(
   "/chat/conversations/:conversationId/subagents/:subagentId/message",
   requireSupabaseUser,
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   asyncHandler(handleMessageSubagentRun)
 );
 chatRouter.get(
@@ -287,6 +295,7 @@ chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/verify",
   requireSupabaseUser,
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(VerifySubagentPatchRequestSchema),
   asyncHandler(handleVerifySubagentPatch)
 );
@@ -301,6 +310,7 @@ chatRouter.post(
   "/chat/conversations/:conversationId/patches/:subagentId/request-revision",
   requireSupabaseUser,
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(RequestSubagentPatchRevisionRequestSchema),
   asyncHandler(handleRequestSubagentPatchRevision)
 );
@@ -314,12 +324,14 @@ chatRouter.post(
 chatRouter.post(
   "/chat/chapter",
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(ChapterChatRequestSchema),
   asyncHandler(handleChapterChat)
 );
 chatRouter.post(
   "/chat/chapter/stream",
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   chatStreamLimiter,
   validateBody(ChapterChatRequestSchema),
   asyncHandler(handleChapterChatStream)
@@ -363,6 +375,7 @@ chatRouter.post(
   "/chat/prompt-genie/upgrade",
   requireSupabaseUser,
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(PromptGenieRequestSchema),
   asyncHandler((req, res) => handlePromptGenieUpgrade(req, res))
 );
@@ -384,6 +397,7 @@ chatRouter.post("/chat/rules", validateBody(WorkspaceRulesRequestSchema), handle
 chatRouter.post(
   "/chat/flashcards/draft",
   chatRateLimiter,
+  asyncHandler(requireCloudProcessingConsent),
   validateBody(FlashcardDraftRequestSchema),
   asyncHandler(handleDraftFlashcards)
 );
@@ -465,12 +479,14 @@ chatRouter.post(
   "/chat/memories",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleCreateMemory)
 );
 chatRouter.put(
   "/chat/memories/settings",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleUpdateMemorySettings)
 );
 chatRouter.delete(
@@ -483,12 +499,14 @@ chatRouter.post(
   "/chat/memories/resolve-conflict",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleResolveMemoryConflict)
 );
 chatRouter.post(
   "/chat/memories/preview",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handlePreviewMemoryInjection)
 );
 chatRouter.post(
@@ -501,6 +519,7 @@ chatRouter.post(
   "/chat/memories/merge-duplicate",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleMergeMemoryDuplicate)
 );
 chatRouter.get(
@@ -519,6 +538,7 @@ chatRouter.patch(
   "/chat/memories/:memoryId",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleUpdateMemory)
 );
 chatRouter.delete(
@@ -531,6 +551,7 @@ chatRouter.post(
   "/chat/memories/:memoryId/restore",
   requireSupabaseUser,
   chatDataRateLimiter,
+  asyncHandler(requireMemoryStorageConsent),
   asyncHandler(handleRestoreMemory)
 );
 

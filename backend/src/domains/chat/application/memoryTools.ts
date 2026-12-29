@@ -1,3 +1,4 @@
+import { isMemoryStorageWithdrawn } from "../../../platform/privacy/consentEnforcement.js";
 import {
   MEMORY_CATEGORIES,
   UserMemoryRepository,
@@ -125,6 +126,13 @@ export async function executeMemorySave(
       isError: true,
     };
   }
+  if (await isMemoryStorageWithdrawn(ctx.userId)) {
+    return {
+      content:
+        "Blocked: workspace memory consent is withdrawn in Privacy settings. Re-grant it to save memories.",
+      isError: true,
+    };
+  }
   if (ctx.untrustedToolOutputInTurn) {
     return {
       content:
@@ -183,6 +191,14 @@ export async function executeMemorySearch(
       content: JSON.stringify({ matches: [], note: "No signed-in user for memory lookup." }),
     };
   }
+  if (await isMemoryStorageWithdrawn(ctx.userId)) {
+    return {
+      content: JSON.stringify({
+        matches: [],
+        note: "Workspace memory consent is withdrawn in Privacy settings.",
+      }),
+    };
+  }
   const query = typeof input["query"] === "string" ? input["query"].trim() : "";
   if (!query) {
     return { content: "Error: 'query' must be a non-empty string.", isError: true };
@@ -237,6 +253,14 @@ export async function executeSearchProjectKnowledge(
   if (!ctx.userId) {
     return {
       content: JSON.stringify({ hits: [], note: "No signed-in user for knowledge search." }),
+    };
+  }
+  if (await isMemoryStorageWithdrawn(ctx.userId)) {
+    return {
+      content: JSON.stringify({
+        hits: [],
+        note: "Workspace memory and file search consent is withdrawn in Privacy settings.",
+      }),
     };
   }
   const query = typeof input["query"] === "string" ? input["query"].trim() : "";

@@ -153,7 +153,7 @@ export function updateDpdpConsent(
 export const PII_REDACTION_HEADER = "X-Sara-Redact-Pii";
 /** Shown when the user declines to send images while redaction is on. */
 export const UNREDACTED_IMAGES_DECLINED_MESSAGE =
-  "Nothing was sent: PII redaction is on and images can't be redacted. Remove the images, or turn redaction off in Customize, and try again.";
+  "Nothing was sent: PII redaction is on and images can't be redacted. Remove the images, or turn redaction off in Privacy settings, and try again.";
 
 /** Sent after the user agrees to send images, which can't be redacted. */
 export const UNREDACTED_IMAGES_CONSENT_HEADER = "X-Sara-Allow-Unredacted-Images";

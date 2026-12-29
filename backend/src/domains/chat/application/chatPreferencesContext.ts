@@ -4,6 +4,7 @@ import {
   type UserProfile,
 } from "@charan-interiors/contracts";
 import { logger } from "../../../platform/observability/logger.js";
+import { isMemoryStorageWithdrawn } from "../../../platform/privacy/consentEnforcement.js";
 import { ChatPreferencesRepository } from "../repositories/chatPreferencesRepository.js";
 import {
   UserMemoryRepository,
@@ -168,6 +169,7 @@ export async function loadUserMemoriesSection(
 ): Promise<string> {
   if (!userId) return "";
   try {
+    if (await isMemoryStorageWithdrawn(userId)) return "";
     return buildUserMemoriesSection(await repository.list(userId, MAX_PROMPT_MEMORIES));
   } catch (error) {
     logger.warn(

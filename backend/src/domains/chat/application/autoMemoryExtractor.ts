@@ -1,3 +1,4 @@
+import { isMemoryStorageWithdrawn } from "../../../platform/privacy/consentEnforcement.js";
 import {
   UserMemoryRepository,
   type MemoryCategory,
@@ -120,6 +121,7 @@ export async function captureAutoMemoriesForTurn(
 ): Promise<UserMemoryRecord[]> {
   if (!userId || !userMessage?.trim()) return [];
   try {
+    if (await isMemoryStorageWithdrawn(userId)) return [];
     const memoryRepo = repo ?? new UserMemoryRepository();
     const settings = await memoryRepo.getSettings(userId);
     if (!settings.autoCaptureEnabled) return [];

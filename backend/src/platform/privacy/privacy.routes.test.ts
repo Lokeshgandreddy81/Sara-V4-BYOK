@@ -75,3 +75,33 @@ test("an erasure that can't be finished isn't reported as done, and the next one
     { id: "chat-of-someone-else" },
   ]);
 });
+
+test("under-18 attestation persists a withdrawn consent row so reloads stay blocked", async () => {
+  const blocked = await fetch(`${url}/age-attestation`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ isAdult: false, policyVersion: "dpdp-2026-12" }),
+  });
+  assert.equal(blocked.status, 403);
+  const body = (await blocked.json()) as { code: string };
+  assert.equal(body.code, "DPDP_UNDER_18_BLOCKED");
+
+  const consentRes = await fetch(`${url}/consent`);
+  assert.equal(consentRes.status, 200);
+  const consents = (
+    (await consentRes.json()) as { consents: Array<{ purpose: string; status: string }> }
+  ).consents;
+  assert.equal(
+    consents.find((c) => c.purpose === "age_18_plus_attestation")?.status,
+    "withdrawn"
+  );
+
+  // An account marked under 18 cannot self-override back to adult via the same endpoint.
+  const retry = await fetch(`${url}/age-attestation`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ isAdult: true, policyVersion: "dpdp-2026-12" }),
+  });
+  assert.equal(retry.status, 403);
+  assert.equal(((await retry.json()) as { code: string }).code, "DPDP_UNDER_18_BLOCKED");
+});

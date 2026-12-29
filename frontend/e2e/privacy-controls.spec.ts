@@ -43,6 +43,68 @@ async function mockApi(page: Page): Promise<PrivacyRequest[]> {
           consents.set(purpose, consent);
           return route.fulfill({ status: 201, json: { verifiedAdult: true, consent } });
         }
+        if (path === "/api/privacy/age-attestation" && body?.["isAdult"] === false) {
+          const purpose = "age_18_plus_attestation";
+          const consent = { purpose, status: "withdrawn", grantedAt: Date.now() };
+          consents.set(purpose, consent);
+          return route.fulfill({
+            status: 403,
+            json: { code: "DPDP_UNDER_18_BLOCKED", error: "Under-18 blocked." },
+          });
+        }
+        if (path === "/api/privacy/notice") {
+          const lang = new URL(request.url()).searchParams.get("lang") ?? "en";
+          return route.fulfill({
+            json: {
+              code: lang,
+              dir: lang === "ur" ? "rtl" : "ltr",
+              noticeHeadline: lang === "hi" ? "गोपनीयता सूचना" : "DPDP Rule 3 Notice",
+              noticeSummary: lang === "hi" ? "Sara केवल आपका डेटा प्रोसेस करता है।" : "English notice summary.",
+              grievanceOfficerNote: "90-day DPDP SLA.",
+              languages: [
+                { code: "en", englishName: "English", nativeName: "English", dir: "ltr", eighthSchedule: false },
+                { code: "hi", englishName: "Hindi", nativeName: "हिन्दी", dir: "ltr", eighthSchedule: true },
+                { code: "ur", englishName: "Urdu", nativeName: "اردو", dir: "rtl", eighthSchedule: true },
+              ],
+            },
+          });
+        }
+        if (path === "/api/privacy/nominee" && method === "GET") {
+          return route.fulfill({ json: { nominee: null } });
+        }
+        if (path === "/api/privacy/nominee" && method === "PUT") {
+          const bodyData = request.postDataJSON() as Record<string, string>;
+          return route.fulfill({
+            json: {
+              nominee: {
+                nomineeName: bodyData["nomineeName"],
+                relationship: bodyData["relationship"],
+                contactEmail: bodyData["contactEmail"],
+                updatedAt: new Date().toISOString(),
+              },
+            },
+          });
+        }
+        if (path === "/api/privacy/grievances" && method === "GET") {
+          return route.fulfill({ json: { tickets: [] } });
+        }
+        if (path === "/api/privacy/grievances" && method === "POST") {
+          const bodyData = request.postDataJSON() as Record<string, string>;
+          return route.fulfill({
+            status: 201,
+            json: {
+              ticket: {
+                id: "grv_test123",
+                category: bodyData["category"],
+                summary: bodyData["summary"],
+                status: "open",
+                createdAt: new Date().toISOString(),
+                slaDueAt: new Date(Date.now() + 90 * 86400_000).toISOString(),
+              },
+              sla: { daysRemaining: 90, overdue: false, dpbiEscalationEligible: false },
+            },
+          });
+        }
         if (path === "/api/privacy/export") {
           return route.fulfill({ json: { schema: "sara.dpdp.export.v2", data: {} } });
         }
@@ -111,6 +173,23 @@ test("a signed-in user can reach and use every privacy control", async ({ page }
     await expect(page.getByRole("button", { name: "Confirm 18+" })).toHaveCount(0);
   });
 
+  await test.step("notice language, nominee, and grievance controls work", async () => {
+    await page.getByTestId("dpdp-notice-language").selectOption("hi");
+    await expect(page.getByText("Sara केवल आपका डेटा प्रोसेस करता है।")).toBeVisible();
+
+    await page.getByRole("button", { name: /Nominee \(DPDP Rule 14\)/ }).click();
+    await page.getByLabel("Nominee full name").fill("Asha Rao");
+    await page.getByLabel("Nominee relationship").fill("Sister");
+    await page.getByLabel("Nominee email").fill("asha@example.test");
+    await page.getByRole("button", { name: "Save nominee" }).click();
+    await expect(page.getByText("Nominee saved.")).toBeVisible();
+
+    await page.getByRole("button", { name: /Grievance redressal/ }).click();
+    await page.getByLabel("Grievance summary").fill("Please confirm my export request.");
+    await page.getByRole("button", { name: "Submit grievance" }).click();
+    await expect(page.getByText("Ticket grv_test123 logged (90-day SLA).")).toBeVisible();
+  });
+
   await test.step("the data can be downloaded", async () => {
     const downloading = page.waitForEvent("download");
     await page.getByRole("button", { name: "Download", exact: true }).click();
@@ -148,8 +227,8 @@ test("the privacy controls can be reached and fit on a phone", async ({ page }) 
   const panel = page.getByTestId("privacy-dpdp-panel");
   await panel.getByRole("button", { name: "Erase my data" }).click();
   const controls = panel.getByRole("button").or(panel.getByRole("switch"));
-  // Grant, both ages, Download, Cancel, Erase, redaction and three purposes.
-  await expect(controls).toHaveCount(10);
+  // Grant, both ages, Download, Cancel, Erase, redaction, 2 enforced purposes, nominee & grievance headers.
+  await expect(controls).toHaveCount(11);
   for (const control of await controls.all()) {
     await control.scrollIntoViewIfNeeded();
     await expect(control).toBeInViewport({ ratio: 1 });

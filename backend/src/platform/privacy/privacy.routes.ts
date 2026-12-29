@@ -111,7 +111,23 @@ privacyRouter.post("/age-attestation", async (req, res, next) => {
     }
 
     const ledger = getPrivacyLedger();
+    if (await ledger.latestConsentStatus(userId, "age_18_plus_attestation") === "withdrawn") {
+      res.status(403).json({
+        code: "DPDP_UNDER_18_BLOCKED",
+        error:
+          "This account is marked under 18 under India DPDP Act 2023 Section 9. Email privacy@tosara.in if this was recorded by mistake.",
+      });
+      return;
+    }
     if (!parsed.data.isAdult) {
+      await ledger.recordConsent({
+        userId,
+        purpose: "age_18_plus_attestation",
+        policyVersion: parsed.data.policyVersion,
+        status: "withdrawn",
+        metadata: { attestedAdult: false },
+        requestId: req.id ?? null,
+      });
       await ledger.appendAuditLog({
         userId,
         action: "dpdp_under_18_blocked",
