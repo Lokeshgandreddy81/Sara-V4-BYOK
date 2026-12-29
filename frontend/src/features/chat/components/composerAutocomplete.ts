@@ -30,6 +30,7 @@ export type ComposerSlashCommandId =
   | "providers"
   | "plugins"
   | "benchmarks"
+  | "roadmaps"
   | "export"
   | "find"
   | "instructions"
@@ -96,6 +97,7 @@ export interface BuildSlashCommandsOptions {
   hasOpenProviders: boolean;
   hasOpenPlugins?: boolean;
   hasOpenBenchmarks: boolean;
+  hasOpenRoadmaps?: boolean;
   hasOpenThemes?: boolean;
   hasExport?: boolean;
   hasFind?: boolean;
@@ -343,6 +345,16 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
       category: "Workspace & Chat",
       description: "View model benchmarks and evals",
       keywords: ["evals", "scores", "performance"],
+    });
+  }
+  if (options.hasOpenRoadmaps) {
+    workspaceCommands.push({
+      id: "roadmaps",
+      command: "/roadmaps",
+      label: "Roadmaps",
+      category: "Workspace & Chat",
+      description: "Open learning roadmaps",
+      keywords: ["roadmap", "paths", "skills", "guides"],
     });
   }
   if (options.hasCompact) {

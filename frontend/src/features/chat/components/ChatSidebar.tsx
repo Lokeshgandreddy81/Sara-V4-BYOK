@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import {
   PanelLeft,
-  SquarePen,
+  Plus,
   Shapes,
   Briefcase,
   BarChart3,
-  GitFork,
   Loader2,
   Trash2,
   MoreHorizontal,
@@ -457,19 +456,17 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
         accountMenuCloseTimer.current = null;
       }
     };
-    const renderAccountMenu = (placement: "rail" | "mobile") => (
+    const renderAccountMenu = () => (
       <div
         data-account-menu-root
-        data-testid={
-          placement === "rail" ? "primary-navigation-rail-account" : "mobile-account-menu"
-        }
+        data-testid="sidebar-account-menu"
         onMouseEnter={keepAccountMenuOpen}
         onMouseLeave={closeAccountMenuSoon}
-        className={placement === "rail" ? "relative mt-auto" : "relative md:hidden"}
+        className="relative"
       >
         <button
           ref={(element) => {
-            accountTriggerRefs.current[placement === "rail" ? 0 : 1] = element;
+            accountTriggerRefs.current[0] = element;
           }}
           type="button"
           onClick={() => setAccountMenuOpen(true)}
@@ -477,20 +474,14 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
           aria-haspopup="menu"
           aria-expanded={accountMenuOpen}
           aria-label={`Account menu for ${accountLabel}`}
-          className={`flex items-center border-0 bg-transparent transition-colors hover:bg-[var(--surface-inset,#f0f0f0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer ${
-            placement === "rail"
-              ? "h-[30px] w-[30px] justify-center rounded-[7px] p-0"
-              : "h-10 w-full justify-start gap-2.5 rounded-[7px] px-2 text-left"
-          }`}
+          className="flex h-9 w-full items-center justify-start gap-2.5 rounded-[7px] border-0 bg-transparent px-2 text-left transition-colors hover:bg-[var(--surface-inset,#f0f0f0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)] cursor-pointer"
         >
-          <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#e7e7e7)] text-[11px] font-medium tracking-wide text-[var(--text-strong,#262626)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.08))]">
+          <span className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#e7e7e7)] text-[11px] font-medium tracking-wide text-[var(--text-strong,#262626)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.08))]">
             {accountInitial}
           </span>
-          {placement === "mobile" && (
-            <span className="truncate text-[13px] font-normal text-[var(--text-muted,#737373)]">
-              Account
-            </span>
-          )}
+          <span className="truncate text-[12.5px] font-medium text-[var(--text-weak,#525252)]">
+            {accountLabel}
+          </span>
         </button>
         {accountMenuOpen && (
           <div
@@ -498,11 +489,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
             aria-label="Account menu"
             onMouseEnter={keepAccountMenuOpen}
             onMouseLeave={closeAccountMenuSoon}
-            className={`absolute z-[130] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 text-[12px] text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] animate-in fade-in zoom-in-95 duration-100 ${
-              placement === "rail"
-                ? "bottom-1.5 left-[calc(100%+0.625rem)] w-[236px]"
-                : "bottom-full left-0 mb-2 w-full"
-            }`}
+            className="absolute bottom-full left-0 z-[130] mb-2 w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-[10px] border-0 bg-[var(--surface-base,#ffffff)] p-1 text-[12px] text-[var(--text-weak,#5c5c5c)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_6px_20px_rgba(0,0,0,0.10)] animate-in fade-in zoom-in-95 duration-100"
           >
             <div className="flex items-center gap-2.5 px-2.5 py-2">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset,#f2f2f2)] text-[12px] font-medium text-[var(--text-strong,#161616)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.08))]">
@@ -623,21 +610,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
       </div>
     );
 
-    const railItems = [
-      {
-        key: "benchmarks" as const,
-        label: "Benchmarks",
-        icon: BarChart3,
-        onClick: () => onSelectView?.("benchmarks"),
-      },
-      {
-        key: "roadmaps" as const,
-        label: "Roadmaps",
-        icon: GitFork,
-        onClick: () => onSelectView?.("roadmaps"),
-      },
-    ];
-
     const workspaceNavItems = [
       { key: "projects" as const, label: "Projects", icon: ProjectsIcon },
       { key: "artifacts" as const, label: "Artifacts", icon: Shapes },
@@ -646,78 +618,42 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
 
     return (
       <>
-        {/* ─── PERMANENT PRIMARY RAIL (46px) — Unified #fafafa OpenCode surface ─── */}
-        <div
-          data-testid="primary-navigation-rail"
-          className="hidden md:flex h-full w-[46px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border-weak,#efefef)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none z-[45]"
-        >
-          {railItems.map((item) => {
-            const Icon = item.icon;
-            const isActiveRail = activeView === item.key;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                data-testid={`primary-rail-${item.key}`}
-                onClick={item.onClick}
-                aria-label={item.label}
-                data-tooltip={item.label}
-                className={`group relative flex h-[30px] w-[30px] items-center justify-center rounded-[7px] border-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)] ${
-                  isActiveRail
-                    ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)]"
-                    : "text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#171717)]"
-                }`}
-              >
-                <Icon size={15} strokeWidth={1.6} />
-                <span
-                  role="tooltip"
-                  className="pointer-events-none invisible absolute left-full top-1/2 z-[110] ml-2 -translate-y-1/2 whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100"
-                >
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-          {renderAccountMenu("rail")}
-        </div>
-
-        {/* ─── DEDICATED SARA SIDEBAR (248px) — OpenCode flat minimal #fafafa drawer ─── */}
+        {/* ─── SINGLE CLEAN MAIN SIDEBAR (248px) ─── */}
         {isOpen && (
           <aside
             ref={sidebarRef}
             data-testid="chat-sidebar"
             aria-label="Chat history"
-            className="absolute inset-y-0 left-0 z-40 flex h-full w-[248px] min-w-[248px] max-w-[248px] shrink-0 flex-col border-r border-[var(--border-weak,#ebebeb)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none shadow-[12px_0_36px_-28px_rgba(0,0,0,0.12)] transition-all duration-150 md:static md:w-[248px] md:border-r-0 md:bg-[var(--theme-bg-canvas,#fafafa)] md:shadow-none"
+            className="relative z-40 flex h-full w-[248px] min-w-[248px] max-w-[248px] shrink-0 flex-col border-r border-[var(--border-weak,#ebebeb)] bg-[var(--theme-bg-canvas,#fafafa)] py-3 select-none transition-all duration-150"
           >
-            {/* Workspace navigation matching OpenCode flat icon+label stack with Collapse aligned on row 1 */}
-            <nav aria-label="Workspace navigation" className="px-2 flex flex-col gap-0.5 shrink-0">
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectView?.("chat");
-                    onNewChat();
-                  }}
-                  className="group min-w-0 flex-1 min-h-11 md:min-h-0 md:h-[30px] flex items-center gap-2.5 px-2 rounded-[7px] text-[13px] leading-[18px] font-normal text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] transition-colors cursor-pointer border-0 text-left"
-                >
-                  <SquarePen
-                    size={14.5}
-                    strokeWidth={1.6}
-                    className="text-[var(--text-muted,#737373)] group-hover:text-[var(--text-strong,#171717)] transition-colors shrink-0"
-                  />
-                  <span className="truncate">New chat</span>
-                </button>
+            {/* Brand header: collapse toggle + Sara wordmark */}
+            <div className="mb-2 flex items-center gap-1.5 px-2.5">
+              <button
+                type="button"
+                onClick={onToggleOpen}
+                title="Collapse sidebar"
+                aria-label="Collapse sidebar"
+                className="flex min-h-9 min-w-9 md:min-h-0 md:min-w-0 md:h-[28px] md:w-[28px] shrink-0 items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
+              >
+                <PanelLeft size={15} strokeWidth={1.6} />
+              </button>
+              <span className="font-serif text-[20px] font-medium leading-none tracking-[-0.02em] text-[var(--text-strong,#161616)] select-none">
+                Sara
+              </span>
+            </div>
 
-                <button
-                  type="button"
-                  onClick={onToggleOpen}
-                  title="Collapse sidebar"
-                  aria-label="Collapse sidebar"
-                  className="flex min-h-11 min-w-11 md:min-h-0 md:min-w-0 md:h-[30px] md:w-[30px] shrink-0 items-center justify-center rounded-[7px] border-0 text-[var(--text-muted,#737373)] transition-colors hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#171717)] cursor-pointer"
-                >
-                  <PanelLeft size={15} strokeWidth={1.6} />
-                </button>
-              </div>
+            <nav aria-label="Workspace navigation" className="px-2 flex flex-col gap-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectView?.("chat");
+                  onNewChat();
+                }}
+                className="mb-1.5 group w-full min-h-11 md:min-h-0 md:h-[34px] flex items-center gap-2.5 px-2.5 rounded-[8px] bg-[var(--surface-inset,#f0f0f0)] text-[13px] leading-[18px] font-medium text-[var(--text-strong,#171717)] hover:bg-[color-mix(in_srgb,var(--text-strong,#171717)_12%,transparent)] transition-colors cursor-pointer border-0 text-left"
+              >
+                <Plus size={15} strokeWidth={1.75} className="shrink-0" />
+                <span className="truncate">New</span>
+              </button>
 
               {isSearchOpen ? (
                 <div className="flex min-h-11 md:min-h-0 md:h-[30px] items-center gap-2 rounded-[7px] border border-[var(--border-weak,#e5e5e5)] bg-white px-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--border-weak,#d4d4d4)]">
@@ -764,14 +700,14 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   onClick={() => setIsSearchOpen(true)}
                   title="Search chats (⌘K)"
                   aria-label="Search chats"
-                  className="group w-full min-h-11 md:min-h-0 md:h-[30px] flex items-center gap-2.5 px-2 rounded-[7px] text-[13px] leading-[18px] font-normal text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] transition-colors cursor-pointer border-0 text-left"
+                  className="group w-full min-h-11 md:min-h-0 md:h-[30px] flex items-center gap-2.5 px-2.5 rounded-[7px] text-[13px] leading-[18px] font-normal text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] transition-colors cursor-pointer border-0 text-left"
                 >
                   <Search
                     size={14.5}
                     strokeWidth={1.6}
                     className="text-[var(--text-muted,#737373)] group-hover:text-[var(--text-strong,#171717)] transition-colors shrink-0"
                   />
-                  <span className="flex-1 truncate">Search chats</span>
+                  <span className="flex-1 truncate">Search</span>
                   {onOpenQuickSwitcher && (
                     <span
                       role="button"
@@ -797,7 +733,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                     key={item.key}
                     type="button"
                     onClick={() => onSelectView?.(item.key)}
-                    className={`group w-full min-h-11 md:min-h-0 md:h-[30px] flex items-center gap-2.5 px-2 rounded-[7px] text-[13px] leading-[18px] transition-colors cursor-pointer border-0 text-left ${
+                    className={`group w-full min-h-11 md:min-h-0 md:h-[30px] flex items-center gap-2.5 px-2.5 rounded-[7px] text-[13px] leading-[18px] transition-colors cursor-pointer border-0 text-left ${
                       isNavActive
                         ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
                         : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
@@ -816,36 +752,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </button>
                 );
               })}
-              {/* Mobile fallback for primary-navigation-rail items (hidden on md+ where the rail is visible) */}
-              <div className="flex flex-col gap-0.5 md:hidden">
-                {railItems.map((item) => {
-                  const Icon = item.icon;
-                  const isNavActive = activeView === item.key;
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={item.onClick}
-                      className={`group w-full min-h-11 flex items-center gap-2.5 px-2 rounded-[7px] text-[13px] leading-[18px] transition-colors cursor-pointer border-0 text-left ${
-                        isNavActive
-                          ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
-                          : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
-                      }`}
-                    >
-                      <Icon
-                        size={14.5}
-                        strokeWidth={1.6}
-                        className={`transition-colors shrink-0 ${
-                          isNavActive
-                            ? "text-[var(--text-strong,#171717)]"
-                            : "text-[var(--text-muted,#737373)] group-hover:text-[var(--text-strong,#171717)]"
-                        }`}
-                      />
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
             </nav>
 
             {/* Recents section separated cleanly by whitespace (no horizontal border rule) */}
@@ -866,15 +772,15 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   type="button"
                   data-testid="sidebar-due-flashcards-pill"
                   onClick={onOpenDueFlashcards}
-                  className="mb-2 flex w-full cursor-pointer items-center justify-between rounded-lg border-0 bg-[var(--surface-inset)] px-2.5 py-1.5 text-left text-[12px] font-medium text-[var(--text-strong)] transition-opacity hover:opacity-85"
+                  className="mb-2.5 flex w-full cursor-pointer items-center justify-between rounded-[6px] border-0 bg-[var(--surface-inset)] px-2 py-1.5 text-left text-[12px] font-medium text-[var(--text-strong)] transition-opacity hover:opacity-85"
                 >
                   <span>Due Review</span>
-                  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-700 tabular-nums">
+                  <span className="rounded-[4px] bg-[var(--surface-base)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-strong)] tabular-nums">
                     {dueFlashcardsCount}
                   </span>
                 </button>
               )}
-              <div className="flex items-center justify-between px-2 pb-1 text-[11px] font-medium text-[var(--text-muted,#747474)] select-none">
+              <div className="flex items-center justify-between px-2 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted,#747474)] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
                 {trimmedSearchQuery && isSearchingRemote ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
@@ -888,7 +794,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                 ) : null}
               </div>
 
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-px">
                 {trimmedSearchQuery ? (
                   searchEntries.length === 0 ? (
                     <div
@@ -1007,10 +913,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                           <div
                             role="group"
                             aria-label={`Conversation: ${conv.title}`}
-                            className={`group relative flex min-h-11 md:min-h-0 md:h-[30px] items-center justify-between rounded-[7px] px-2 text-[13px] leading-[18px] transition-colors select-none ${
+                            className={`group relative flex min-h-11 md:min-h-0 md:h-[28px] items-center justify-between rounded-[6px] px-2 text-[12.5px] leading-[17px] transition-colors select-none ${
                               isActive
                                 ? "bg-[var(--surface-inset,#e7e7e7)] text-[var(--text-strong,#171717)] font-medium"
-                                : "text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
+                                : "text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] font-normal"
                             }`}
                           >
                             <div className="flex items-center gap-1.5 min-w-0 flex-1 pr-1 sm:group-hover:pr-7 sm:group-focus-within:pr-7">
@@ -1049,7 +955,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                     }
                                     setEditingId(null);
                                   }}
-                                  className="w-full bg-white border-0 ring-1 ring-neutral-300 rounded px-1.5 py-0.5 text-[16px] md:text-[12.5px] text-neutral-900 outline-none"
+                                  className="w-full bg-[var(--surface-base)] border-0 ring-1 ring-[var(--border-weak)] rounded-[4px] px-1.5 py-0.5 text-[16px] md:text-[12.5px] text-[var(--text-strong)] outline-none"
                                 />
                               ) : (
                                 <button
@@ -1059,9 +965,17 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                     onSelectConversation(conv.id);
                                   }}
                                   aria-current={isActive ? "true" : undefined}
-                                  className="min-w-0 flex-1 truncate rounded-sm text-left text-[13px] leading-[18px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-1"
+                                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm text-left text-[12.5px] leading-[17px] outline-none border-0 focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)] focus-visible:ring-offset-1"
                                 >
-                                  {conv.title}
+                                  <span
+                                    aria-hidden="true"
+                                    className={`h-[6px] w-[6px] shrink-0 rounded-full border ${
+                                      isActive
+                                        ? "border-[var(--text-strong)]/70 bg-[var(--text-strong)]/20"
+                                        : "border-[var(--text-muted)]/55 bg-transparent"
+                                    }`}
+                                  />
+                                  <span className="truncate">{conv.title}</span>
                                 </button>
                               )}
                               {childBranches.length > 0 && editingId !== conv.id && (
@@ -1100,11 +1014,11 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                               )}
 
                               {conv.hasDot && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 shrink-0" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-strong)] shrink-0" />
                               )}
 
                               {conv.badge && (
-                                <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-700 shrink-0">
+                                <span className="text-[10px] font-medium px-1.5 py-0.2 rounded-[4px] bg-[var(--surface-inset)] text-[var(--text-weak)] shrink-0">
                                   {conv.badge}
                                 </span>
                               )}
@@ -1132,11 +1046,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                               >
                                 <span
                                   aria-hidden="true"
-                                  className={`pointer-events-none hidden sm:block absolute right-full inset-y-0 w-5 ${
-                                    isActive
-                                      ? "bg-gradient-to-r from-transparent to-[var(--surface-inset,#e7e7e7)]"
-                                      : "bg-gradient-to-r from-transparent to-[var(--surface-raised,#f0f0f0)]"
-                                  }`}
+                                  className="pointer-events-none hidden sm:block absolute right-full inset-y-0 w-5 bg-gradient-to-r from-transparent to-[var(--surface-inset,#f0f0f0)]"
                                 />
                                 <button
                                   type="button"
@@ -1378,9 +1288,9 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               </div>
             </div>
 
-            {/* Mobile bottom account footer */}
-            <div className="mt-auto shrink-0 border-t border-[var(--border-weak,#efefef)] px-2 pt-2 md:hidden">
-              {renderAccountMenu("mobile")}
+            {/* Bottom account footer */}
+            <div className="mt-auto shrink-0 border-t border-[var(--border-weak,#efefef)] px-2 pt-2">
+              {renderAccountMenu()}
             </div>
 
             {/* Floating Options Menu on the Right Side of the Sidebar */}

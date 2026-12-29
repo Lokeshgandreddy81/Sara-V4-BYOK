@@ -351,7 +351,8 @@ const CollapsibleMessageContent: React.FC<{
   children: React.ReactNode;
   enabled: boolean;
   forceExpanded?: boolean;
-}> = ({ children, enabled, forceExpanded = false }) => {
+  fitContent?: boolean;
+}> = ({ children, enabled, forceExpanded = false, fitContent = false }) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const contentId = React.useId();
   /** Where the message is cut off when it is folded. Null for a short one. */
@@ -383,14 +384,14 @@ const CollapsibleMessageContent: React.FC<{
   }, [enabled]);
 
   return (
-    <div className="min-w-0 w-full">
+    <div className={`min-w-0 ${fitContent ? "w-fit max-w-full" : "w-full"}`}>
       <div
         id={contentId}
         data-collapsed={isCollapsed ? "true" : undefined}
         onFocusCapture={() => {
           if (isCollapsed) setIsExpanded(true);
         }}
-        className="min-w-0 w-full"
+        className={`min-w-0 ${fitContent ? "w-fit max-w-full" : "w-full"}`}
         style={
           isCollapsed
             ? {
@@ -1520,12 +1521,12 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                       data-navigation-highlight={isNavigationHighlight ? "true" : undefined}
                       data-find-match={isFindMatch ? "true" : undefined}
                       data-find-active={isActiveFind ? "true" : undefined}
-                      className={`scroll-mt-16 relative flex justify-start w-full group/user-msg ${prevIsUser ? "-mt-1.5" : ""} ${canVirtualize ? "[content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ""} ${highlightClass}`}
+                      className={`scroll-mt-16 relative flex justify-end w-full group/user-msg ${prevIsUser ? "-mt-2" : ""} ${canVirtualize ? "[content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ""} ${highlightClass}`}
                     >
-                      <div className="relative flex flex-col items-stretch w-full">
+                      <div className={`relative flex flex-col items-end max-w-[min(80%,64ch)] ${isEditing ? "w-full" : "w-fit"}`}>
                         {isEditing ? (
                           /* ─── Inline edit mode: textarea with Cancel / Send ─── */
-                          <div className="w-full rounded-[8px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_5%,transparent)] shadow-none overflow-hidden">
+                          <div className="w-full rounded-[10px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] shadow-none overflow-hidden">
                             <textarea
                               ref={editTextareaRef}
                               value={editingText}
@@ -1549,17 +1550,17 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   setEditingText("");
                                 }
                               }}
-                              className="w-full bg-transparent text-[14px] text-[var(--text-strong,#161616)] leading-[1.5] font-[440] resize-none outline-none px-3 py-2 min-h-[44px] max-h-[220px]"
+                              className="w-full bg-transparent text-[13.5px] text-[var(--text-strong,#161616)] leading-[1.5] font-normal resize-none outline-none px-3 py-1.5 min-h-[38px] max-h-[220px]"
                               autoFocus
                             />
-                            <div className="flex items-center justify-end gap-2 px-4 pb-3 pt-1">
+                            <div className="flex items-center justify-end gap-1.5 px-3 pb-2.5 pt-1">
                               <button
                                 type="button"
                                 onClick={() => {
                                   setEditingMessageId(null);
                                   setEditingText("");
                                 }}
-                                className="px-3.5 py-1.5 text-[12px] font-medium text-neutral-600 hover:text-neutral-900 rounded-full hover:bg-neutral-200 transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                className="px-3 py-1 text-[12px] font-medium text-[var(--text-weak,#525252)] hover:text-[var(--text-strong,#161616)] rounded-[6px] hover:bg-[color-mix(in_srgb,var(--text-strong,#161616)_8%,transparent)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
                               >
                                 Cancel
                               </button>
@@ -1574,7 +1575,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   }
                                 }}
                                 disabled={!editingText.trim()}
-                                className="px-4 py-1.5 text-[12px] font-medium text-neutral-800 bg-neutral-100 hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed rounded-full transition-colors cursor-pointer border-0 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                                className="px-3.5 py-1 text-[12px] font-medium text-[var(--surface-base,#ffffff)] bg-[var(--text-strong,#161616)] hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed rounded-[6px] transition-opacity cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
                               >
                                 Send
                               </button>
@@ -1583,9 +1584,9 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         ) : (
                           /* ─── Normal display mode ─── */
                           <>
-                            <CollapsibleMessageContent enabled forceExpanded={isActiveFind}>
+                            <CollapsibleMessageContent enabled forceExpanded={isActiveFind} fitContent>
                               <div
-                                className={`w-full rounded-[8px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_3.8%,transparent)] px-3.5 py-2.5 text-[13.5px] font-normal leading-[1.5] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap`}
+                                className="w-fit max-w-full rounded-[10px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] px-3 py-1.5 text-[13.5px] font-normal leading-[1.5] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap"
                               >
                                 {message.attachments && message.attachments.length > 0 && (
                                   <div className="mb-2.5 flex flex-wrap gap-2.5">
@@ -1720,10 +1721,10 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 })()}
                               </div>
                             </CollapsibleMessageContent>
-                            {/* Action buttons below the user prompt: edit, copy, and labelled overflow */}
+                            {/* Action buttons overlay below the user prompt on hover/focus (zero dead gap at rest, zero layout shift) */}
                             <div
                               data-slot="user-message-actions"
-                              className="mt-1 flex h-6 items-center justify-end gap-0.5 select-none text-[var(--text-muted,#808080)] opacity-0 transition-opacity group-hover/user-msg:opacity-100 group-focus-within/user-msg:opacity-100"
+                              className="absolute right-0 top-full z-10 flex h-7 items-center justify-end gap-0.5 pt-1 select-none text-[var(--text-muted,#808080)] opacity-0 pointer-events-none transition-opacity duration-150 group-hover/user-msg:opacity-100 group-hover/user-msg:pointer-events-auto group-focus-within/user-msg:opacity-100 group-focus-within/user-msg:pointer-events-auto"
                             >
                               {userBranchMeta?.[message.id] &&
                                 userBranchMeta[message.id]!.total > 1 &&
@@ -1792,7 +1793,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                 }}
                                 title="Edit input"
                                 aria-label="Edit input"
-                                className="p-1 rounded-full bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
+                                className="p-1 rounded-[6px] bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
                               >
                                 <Pencil size={13} strokeWidth={1.75} />
                               </button>
@@ -1813,7 +1814,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                       ? "Copy failed"
                                       : "Copy input"
                                 }
-                                className="p-1 rounded-full bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
+                                className="p-1 rounded-[6px] bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)]"
                               >
                                 {isCopied ? (
                                   <Check
@@ -1848,7 +1849,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                     aria-label="More message actions"
                                     title="More actions"
                                     data-testid="user-message-more-actions"
-                                    className={`p-1 rounded-full transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)] ${
+                                    className={`p-1 rounded-[6px] transition-colors cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak)] ${
                                       openMoreMenuId === `user-more:${message.id}`
                                         ? "bg-[var(--surface-inset)] text-[var(--text-strong)]"
                                         : "bg-transparent text-inherit hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"

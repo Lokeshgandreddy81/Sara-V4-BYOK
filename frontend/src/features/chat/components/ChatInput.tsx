@@ -225,6 +225,7 @@ interface ChatInputProps {
   onOpenProjects?: () => void;
   onOpenSkills?: () => void;
   onOpenBenchmarks?: () => void;
+  onOpenRoadmaps?: () => void;
   onOpenProviders?: () => void;
   onOpenThemes?: () => void;
   initialText?: string;
@@ -494,6 +495,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenProjects,
   onOpenSkills,
   onOpenBenchmarks,
+  onOpenRoadmaps,
   onOpenProviders,
   onOpenThemes,
   initialText = "",
@@ -1598,6 +1600,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         hasOpenProjects: Boolean(onOpenProjects),
         hasOpenProviders: Boolean(onOpenProviders),
         hasOpenBenchmarks: Boolean(onOpenBenchmarks),
+        hasOpenRoadmaps: Boolean(onOpenRoadmaps),
         hasOpenThemes: Boolean(onOpenThemes),
         hasExport: Boolean(onExportChat),
         hasFind: Boolean(onOpenFind),
@@ -1623,6 +1626,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       onOpenProjects,
       onOpenProviders,
       onOpenBenchmarks,
+      onOpenRoadmaps,
       onOpenThemes,
       onExportChat,
       onOpenFind,
@@ -2044,6 +2048,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         opensExternalUi = true;
         onOpenBenchmarks?.();
         break;
+      case "roadmaps":
+        opensExternalUi = true;
+        onOpenRoadmaps?.();
+        break;
       case "export":
         onExportChat?.();
         break;
@@ -2454,6 +2462,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       "/projects": onOpenProjects,
       "/providers": onOpenProviders,
       "/benchmarks": onOpenBenchmarks,
+      "/roadmaps": onOpenRoadmaps,
       "/theme": onOpenThemes,
       "/teamwork": onOpenTeams,
       "/export": onExportChat,

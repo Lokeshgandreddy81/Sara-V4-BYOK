@@ -6758,6 +6758,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenProjects={() => handleSelectView("projects")}
                         onOpenSkills={handleOpenSkillsTab}
                         onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                        onOpenRoadmaps={() => handleSelectView("roadmaps")}
                         onOpenThemes={() => setIsThemePickerOpen(true)}
                         onOpenProviders={handleOpenProvidersTab}
                         onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
@@ -7516,6 +7517,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenProjects={() => handleSelectView("projects")}
                           onOpenSkills={handleOpenSkillsTab}
                           onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                          onOpenRoadmaps={() => handleSelectView("roadmaps")}
                           onOpenThemes={() => setIsThemePickerOpen(true)}
                           onOpenProviders={handleOpenProvidersTab}
                           onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
@@ -8025,6 +8027,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onOpenProjects={() => handleSelectView("projects")}
                       onOpenSkills={handleOpenSkillsTab}
                       onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                      onOpenRoadmaps={() => handleSelectView("roadmaps")}
                       onOpenThemes={() => setIsThemePickerOpen(true)}
                       onOpenProviders={handleOpenProvidersTab}
                       onOpenSkillsModal={() => setIsSkillsModalOpen(true)}

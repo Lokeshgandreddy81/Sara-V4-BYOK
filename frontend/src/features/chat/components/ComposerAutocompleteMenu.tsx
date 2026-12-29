@@ -16,6 +16,7 @@ import {
   FileText,
   Ghost,
   GitBranch,
+  GitFork,
   Globe,
   GraduationCap,
   Layers,
@@ -111,6 +112,8 @@ function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) 
       return <Plug {...props} />;
     case "benchmarks":
       return <BarChart3 {...props} />;
+    case "roadmaps":
+      return <GitFork {...props} />;
     case "export":
       return <Download {...props} />;
     case "find":
