@@ -657,7 +657,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   onSelectView?.("chat");
                   onNewChat();
                 }}
-                className="mb-1.5 group w-full min-h-11 md:min-h-0 md:h-[34px] flex items-center gap-2.5 px-2.5 rounded-[8px] bg-[var(--surface-inset,#f0f0f0)] text-[13px] leading-[18px] font-medium text-[var(--text-strong,#171717)] hover:bg-[color-mix(in_srgb,var(--text-strong,#171717)_12%,transparent)] transition-colors cursor-pointer border-0 text-left"
+                className="mb-1.5 group w-full min-h-11 md:min-h-0 md:h-[32px] flex items-center gap-2.5 px-2.5 rounded-[7px] bg-transparent text-[13px] leading-[18px] font-medium text-[var(--text-strong,#171717)] hover:bg-[var(--surface-inset,#f0f0f0)] transition-colors cursor-pointer border-0 text-left"
               >
                 <Plus size={15} strokeWidth={1.75} className="shrink-0" />
                 <span className="truncate">New</span>

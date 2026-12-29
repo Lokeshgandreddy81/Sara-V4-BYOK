@@ -6154,7 +6154,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                             isTemporaryChat ? "Temporary chat" : activeConversation?.title || ""
                           }
                         >
-                          {isTemporaryChat ? "Temporary chat" : activeConversation?.title}
+                          {isTemporaryChat
+                            ? "Temporary chat"
+                            : activeConversation && forkLineageById[activeConversation.id]
+                              ? (activeConversation.title || "").replace(/\s*\(Fork\)\s*$/i, "")
+                              : activeConversation?.title}
                         </span>
                         {!isTemporaryChat &&
                           (activeConversation && forkLineageById[activeConversation.id] ? (

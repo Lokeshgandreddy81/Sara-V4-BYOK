@@ -24,6 +24,7 @@ export function startsBlock(lines: readonly string[], index: number): boolean {
     isMarkdownFenceOpen(line) ||
     /^\s*(\$\$|\\\[)/.test(line) ||
     /^#{1,6}\s/.test(line) ||
+    /^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line) ||
     BULLET_ITEM.test(line) ||
     NUMBERED_ITEM.test(line) ||
     isTableStart(lines, index) ||

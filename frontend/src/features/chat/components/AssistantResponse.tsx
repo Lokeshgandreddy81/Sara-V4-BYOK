@@ -886,43 +886,6 @@ const MarkdownBlocks = React.memo(function MarkdownBlocks({
 
   return (
     <>
-      {sectionHeadings.length >= 4 && (
-        <details key="assistant-section-nav" className="assistant-answer-navigation">
-          <summary>Jump to a section</summary>
-          <nav aria-label="Sections in this answer">
-            {sectionHeadings.map((heading) => (
-              <a
-                key={heading.line}
-                href={`#${sectionIds.get(heading.line)}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  const targetId = sectionIds.get(heading.line);
-                  if (!targetId) return;
-                  event.currentTarget.closest("details")?.removeAttribute("open");
-                  window.requestAnimationFrame(() => {
-                    const targetEl = document.getElementById(targetId);
-                    if (!targetEl) return;
-                    document
-                      .querySelectorAll('.assistant-section[data-section-jump-active="true"]')
-                      .forEach((node) => node.removeAttribute("data-section-jump-active"));
-                    // Force reflow so re-clicking the same section replays the highlight cleanly.
-                    void targetEl.offsetWidth;
-                    targetEl.setAttribute("data-section-jump-active", "true");
-                    targetEl.scrollIntoView({
-                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                        ? "instant"
-                        : "smooth",
-                      block: "start",
-                    });
-                  });
-                }}
-              >
-                <InlineMarkdown text={heading.text} />
-              </a>
-            ))}
-          </nav>
-        </details>
-      )}
       {/* One list: a block that completes keeps its key, so React keeps its DOM and state. */}
       {blocks.map((block) => (
         <CompletedMarkdownBlockChunk

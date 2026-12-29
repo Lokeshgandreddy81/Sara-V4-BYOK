@@ -530,7 +530,7 @@ export function AgentSwarmPanel({
             aria-expanded={isExpanded}
             aria-label={`${isExpanded ? "Hide" : "Show"} ${countLabel}`}
             onClick={() => setChoice(!isExpanded)}
-            className="mb-2 inline-flex h-8 min-w-0 items-center gap-2 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)]"
+            className="mb-1 inline-flex h-7 min-w-0 items-center gap-2 rounded-[6px] border-0 bg-transparent px-0 text-[12.5px] font-medium tracking-[-0.02px] text-[var(--text-weak,#5c5c5c)] transition-colors hover:text-[var(--text-strong,#161616)] cursor-pointer"
           >
             {(hasRunningAgents || isDelegating) && <SubagentProgressIndicator />}
             <span
@@ -538,32 +538,33 @@ export function AgentSwarmPanel({
             >
               {completionLabel}
             </span>
-            <span className="shrink-0 rounded-[5px] border-0 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[12px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]">
-              {countLabel}
+            <span className="shrink-0 text-[12px] font-normal tabular-nums text-[var(--text-muted,#808080)]">
+              · {countLabel}
             </span>
-            {accountingLabel && (
-              <span
-                data-testid="swarm-total-tokens"
-                title={[
-                  totalTokensLabel &&
-                    `${totalSwarmTokens.toLocaleString()} reported specialist tokens`,
-                  costLabel,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-                className="shrink-0 rounded-[5px] border-0 bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] font-[440] tabular-nums text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_var(--border-weak,rgba(0,0,0,0.08))]"
-              >
-                {accountingLabel}
-              </span>
-            )}
             <ChevronDown
               size={13}
               aria-hidden="true"
-              className={`text-[var(--text-weak,#5c5c5c)] transition-transform ${isExpanded ? "rotate-180" : ""}`}
+              className={`text-[var(--text-muted,#808080)] transition-transform ${isExpanded ? "rotate-180" : ""}`}
             />
           </button>
           <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>
             <div>
+              {accountingLabel && (
+                <div className="pt-1 pb-0.5 text-[11px] font-normal tabular-nums text-[var(--text-muted,#808080)]">
+                  <span
+                    data-testid="swarm-total-tokens"
+                    title={[
+                      totalTokensLabel &&
+                        `${totalSwarmTokens.toLocaleString()} reported specialist tokens`,
+                      costLabel,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {accountingLabel}
+                  </span>
+                </div>
+              )}
               {swarm.agents.length > 1 && hasDependencyGraph && (
                 <div
                   role="group"
