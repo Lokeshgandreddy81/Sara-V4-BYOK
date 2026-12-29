@@ -2046,79 +2046,75 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           )}
                         </div>
                       )}
-                      {livePlan && (
-                        <div className="mb-3">
-                          <TaskPlanProgress
-                            tasks={livePlan}
-                            elapsedSeconds={thinkingElapsedSeconds}
-                            collapseAfterResponse={isResponding}
-                            presentation={taskPlanPresentation}
-                            isSidePanelOpen={isTaskPanelOpen}
-                            onOpenInPanel={
-                              onOpenTaskPanel ? () => onOpenTaskPanel(livePlan, false) : undefined
-                            }
-                          />
-                        </div>
-                      )}
-                      {!livePlan && message.taskPlan && (
-                        <div className="mb-3">
-                          <TaskPlanProgress
-                            tasks={message.taskPlan}
-                            elapsedSeconds={0}
-                            isArchived
-                            defaultExpanded={false}
-                            onOpenInPanel={
-                              onOpenTaskPanel
-                                ? () => onOpenTaskPanel(message.taskPlan!, true)
-                                : undefined
-                            }
-                          />
-                        </div>
-                      )}
-                      {liveSwarm && (
-                        <div className="mb-4">
-                          <AgentSwarmPanel
-                            swarm={liveSwarm}
-                            elapsedSeconds={thinkingElapsedSeconds}
-                            collapseAfterResponse={isResponding}
-                            activities={liveProgress?.activities?.filter(
-                              (activity) => !isAnswerStep(activity)
-                            )}
-                            inspectorAgentId={inspectorAgentId}
-                            inspectorSwarmId={inspectorSwarmId}
-                            onInspectAgent={onInspectAgent}
-                            onCloseInspector={onCloseInspector}
-                            onCancelAgent={onCancelAgent}
-                            onRetryAgent={onRetryAgent}
-                            awaitingApprovalAgentIds={awaitingApprovalAgentIds}
-                            pendingPermission={pendingPermission}
-                            onPermissionDecision={onPermissionDecision}
-                            onResizeAgentPreview={onResizeAgentPreview}
-                            showInlineAgentPreview={showInlineAgentPreview}
-                          />
-                        </div>
-                      )}
-                      {!liveSwarm && message.swarmState && (
-                        <div className="mb-4">
-                          <AgentSwarmPanel
-                            swarm={message.swarmState}
-                            defaultExpanded={
-                              message.id === lastAssistantMessageId && Boolean(message.isStreaming)
-                            }
-                            showCompletionDuration={false}
-                            inspectorAgentId={inspectorAgentId}
-                            inspectorSwarmId={inspectorSwarmId}
-                            onInspectAgent={onInspectAgent}
-                            onCloseInspector={onCloseInspector}
-                            onCancelAgent={onCancelAgent}
-                            onRetryAgent={onRetryAgent}
-                            awaitingApprovalAgentIds={awaitingApprovalAgentIds}
-                            onResizeAgentPreview={onResizeAgentPreview}
-                            showInlineAgentPreview={showInlineAgentPreview}
-                            teamPresets={teamPresets}
-                            activeTeamPresetId={activeTeamPresetId}
-                            onSelectiveRerun={onSelectiveRerun}
-                          />
+                      {(livePlan || message.taskPlan || liveSwarm || message.swarmState) && (
+                        <div className="mb-2.5 flex flex-col gap-0.5">
+                          {livePlan && (
+                            <TaskPlanProgress
+                              tasks={livePlan}
+                              elapsedSeconds={thinkingElapsedSeconds}
+                              collapseAfterResponse={isResponding}
+                              presentation={taskPlanPresentation}
+                              isSidePanelOpen={isTaskPanelOpen}
+                              onOpenInPanel={
+                                onOpenTaskPanel ? () => onOpenTaskPanel(livePlan, false) : undefined
+                              }
+                            />
+                          )}
+                          {!livePlan && message.taskPlan && (
+                            <TaskPlanProgress
+                              tasks={message.taskPlan}
+                              elapsedSeconds={0}
+                              isArchived
+                              defaultExpanded={false}
+                              onOpenInPanel={
+                                onOpenTaskPanel
+                                  ? () => onOpenTaskPanel(message.taskPlan!, true)
+                                  : undefined
+                              }
+                            />
+                          )}
+                          {liveSwarm && (
+                            <AgentSwarmPanel
+                              swarm={liveSwarm}
+                              elapsedSeconds={thinkingElapsedSeconds}
+                              collapseAfterResponse={isResponding}
+                              activities={liveProgress?.activities?.filter(
+                                (activity) => !isAnswerStep(activity)
+                              )}
+                              inspectorAgentId={inspectorAgentId}
+                              inspectorSwarmId={inspectorSwarmId}
+                              onInspectAgent={onInspectAgent}
+                              onCloseInspector={onCloseInspector}
+                              onCancelAgent={onCancelAgent}
+                              onRetryAgent={onRetryAgent}
+                              awaitingApprovalAgentIds={awaitingApprovalAgentIds}
+                              pendingPermission={pendingPermission}
+                              onPermissionDecision={onPermissionDecision}
+                              onResizeAgentPreview={onResizeAgentPreview}
+                              showInlineAgentPreview={showInlineAgentPreview}
+                            />
+                          )}
+                          {!liveSwarm && message.swarmState && (
+                            <AgentSwarmPanel
+                              swarm={message.swarmState}
+                              defaultExpanded={
+                                message.id === lastAssistantMessageId && Boolean(message.isStreaming)
+                              }
+                              showCompletionDuration={false}
+                              inspectorAgentId={inspectorAgentId}
+                              inspectorSwarmId={inspectorSwarmId}
+                              onInspectAgent={onInspectAgent}
+                              onCloseInspector={onCloseInspector}
+                              onCancelAgent={onCancelAgent}
+                              onRetryAgent={onRetryAgent}
+                              awaitingApprovalAgentIds={awaitingApprovalAgentIds}
+                              onResizeAgentPreview={onResizeAgentPreview}
+                              showInlineAgentPreview={showInlineAgentPreview}
+                              teamPresets={teamPresets}
+                              activeTeamPresetId={activeTeamPresetId}
+                              onSelectiveRerun={onSelectiveRerun}
+                            />
+                          )}
                         </div>
                       )}
                       {isComparisonWorkspaceLoading && <ComparisonWorkspaceSkeleton />}

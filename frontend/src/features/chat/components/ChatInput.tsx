@@ -3182,7 +3182,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             void handleFilesSelected(event.dataTransfer.files);
           }}
           data-testid="chat-composer-shell"
-          className={`relative flex flex-col gap-0 rounded-[14px] bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
+          className={`relative flex flex-col gap-0 rounded-[16px] bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[68px] ${
             chapterContextLabel
               ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
               : "border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#ffffff)] shadow-none"

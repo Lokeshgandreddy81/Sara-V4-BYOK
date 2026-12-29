@@ -1750,7 +1750,7 @@ html[data-theme-switching="true"] *::after {
 }
 
 .assistant-markdown {
-  color: var(--text-strong, #e6edf3);
+  color: color-mix(in srgb, var(--text-strong, #eae9e4) 92%, var(--theme-bg-canvas, #1c1c1a));
   font-family:
     "Inter",
     ui-sans-serif,
@@ -1761,7 +1761,7 @@ html[data-theme-switching="true"] *::after {
     sans-serif;
   font-size: 14px;
   font-weight: 440;
-  line-height: 1.6;
+  line-height: 1.68;
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
@@ -5431,13 +5431,13 @@ html[data-theme-switching="true"] *::after {
 }
 
 [data-preview-theme="dark-modern"] {
-  --swatch-canvas: #181818;
-  --swatch-base: #1f1f1f;
-  --swatch-raised: #252526;
+  --swatch-canvas: #1c1c1a;
+  --swatch-base: #232321;
+  --swatch-raised: #282825;
   --swatch-accent: #3794ff;
-  --swatch-border: rgba(255, 255, 255, 0.12);
-  --swatch-text: #e6edf3;
-  --swatch-muted: #9aa7b4;
+  --swatch-border: rgba(255, 255, 255, 0.11);
+  --swatch-text: #eae9e4;
+  --swatch-muted: #a09f99;
 }
 
 [data-preview-theme="gemini-dark"] {
