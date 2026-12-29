@@ -2066,7 +2066,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
         ) : activeCategory === "Privacy" ? (
           <PrivacyDpdpPanel userId={userId ?? null} />
         ) : activeCategory === "Themes" ? (
-          <div className="fixed inset-0 z-40 flex items-center justify-center px-4 pointer-events-none">
+          <div className="fixed inset-0 z-40 flex items-start justify-center px-4 pt-12 pointer-events-none">
             <div className="pointer-events-auto w-full max-w-[600px]">
               <ColorThemePicker {...(onCloseThemes ? { onClose: onCloseThemes } : {})} />
             </div>

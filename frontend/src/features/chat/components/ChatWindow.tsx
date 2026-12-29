@@ -8,6 +8,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { ChatSidebar, type ActiveRunSidebarItem } from "./ChatSidebar";
+import { ColorThemePicker } from "../../../app/theme/ColorThemePicker";
 import { ChatMessages } from "./ChatMessages";
 import { ConversationScrubber } from "./ConversationScrubber";
 import { AgentInspectorDrawer } from "./AgentInspectorDrawer";
@@ -281,7 +282,7 @@ import { getConversationSkills, type SkillItem } from "../../skills";
 import { getStoredArtifacts, type ArtifactItem } from "../../artifacts/publicApi";
 import { getLocalProjects, type ProjectItem } from "../../projects/publicApi";
 import { SubagentLifecycleDock } from "./SubagentLifecycleDock";
-import { ActiveTeamPresetPill } from "./TeamPresetPanel";
+import { ActiveTeamPresetPill, TeamsWorkspaceView } from "./TeamPresetPanel";
 import { chatRunStore, hasOnlyWrittenText, MAX_QUEUED_FOLLOW_UPS } from "../state/chatRunStore";
 import { chatConversationStore, isDraftConversationId } from "../state/chatConversationStore";
 import { chatRunUiStore } from "../state/chatRunUiStore";
@@ -837,6 +838,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const [checkpointStatus, setCheckpointStatus] = useState("");
   const [isQuickSwitcherOpen, setIsQuickSwitcherOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
+  const [isThemePickerOpen, setIsThemePickerOpen] = useState(false);
+  const [isTeamsOverlayOpen, setIsTeamsOverlayOpen] = useState(false);
   const [isTitleMenuOpen, setIsTitleMenuOpen] = useState(false);
   const titleMenuRef = useRef<HTMLDivElement | null>(null);
   const [isRenamingTitle, setIsRenamingTitle] = useState(false);
@@ -1048,6 +1051,10 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
   const handleOpenCustomizeTab = useCallback(
     (category: "Skills" | "Connectors" | "Memory" | "Usage" | "Themes" | "Privacy") => {
+      if (category === "Themes") {
+        setIsThemePickerOpen(true);
+        return;
+      }
       handleSelectView("customize");
       setCustomizeInitialCategory(category);
     },
@@ -6751,6 +6758,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         onOpenProjects={() => handleSelectView("projects")}
                         onOpenSkills={handleOpenSkillsTab}
                         onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                        onOpenThemes={() => setIsThemePickerOpen(true)}
                         onOpenProviders={handleOpenProvidersTab}
                         onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                         onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
@@ -6784,7 +6792,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         teamPresets={teamPresets}
                         activeTeamPresetId={activeTeamPresetId}
                         onSelectTeamPreset={setActiveTeamPresetId}
-                        onOpenTeams={() => handleSelectView("teams")}
+                        onOpenTeams={() => setIsTeamsOverlayOpen(true)}
                         enabledSkills={enabledSkills}
                         toolsUserId={user?.uid}
                         toolsConversationId={activeConversationId || undefined}
@@ -7508,6 +7516,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           onOpenProjects={() => handleSelectView("projects")}
                           onOpenSkills={handleOpenSkillsTab}
                           onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                          onOpenThemes={() => setIsThemePickerOpen(true)}
                           onOpenProviders={handleOpenProvidersTab}
                           onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                           onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
@@ -7534,7 +7543,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                           teamPresets={teamPresets}
                           activeTeamPresetId={activeTeamPresetId}
                           onSelectTeamPreset={setActiveTeamPresetId}
-                          onOpenTeams={() => handleSelectView("teams")}
+                          onOpenTeams={() => setIsTeamsOverlayOpen(true)}
                           enabledSkills={enabledSkills}
                           toolsUserId={user?.uid}
                           toolsConversationId={activeConversationId || undefined}
@@ -8016,6 +8025,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       onOpenProjects={() => handleSelectView("projects")}
                       onOpenSkills={handleOpenSkillsTab}
                       onOpenBenchmarks={() => handleSelectView("benchmarks")}
+                      onOpenThemes={() => setIsThemePickerOpen(true)}
                       onOpenProviders={handleOpenProvidersTab}
                       onOpenSkillsModal={() => setIsSkillsModalOpen(true)}
                       onOpenCustomInstructions={() => setIsCustomInstructionsOpen(true)}
@@ -8027,7 +8037,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       teamPresets={teamPresets}
                       activeTeamPresetId={activeTeamPresetId}
                       onSelectTeamPreset={setActiveTeamPresetId}
-                      onOpenTeams={() => handleSelectView("teams")}
+                      onOpenTeams={() => setIsTeamsOverlayOpen(true)}
                       enabledSkills={enabledSkills}
                       toolsUserId={user?.uid}
                       toolsConversationId={activeConversationId || undefined}
@@ -8287,6 +8297,59 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
       />
 
       <ChatToastStack toasts={toasts} onDismiss={dismissToast} />
+
+      {isThemePickerOpen && (
+        <div
+          className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-12 bg-black/25 backdrop-blur-[1px]"
+          onClick={() => setIsThemePickerOpen(false)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              setIsThemePickerOpen(false);
+            }
+          }}
+          role="presentation"
+        >
+          <div
+            className="w-full max-w-[600px]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <ColorThemePicker onClose={() => setIsThemePickerOpen(false)} />
+          </div>
+        </div>
+      )}
+
+      {isTeamsOverlayOpen && (
+        <div
+          data-testid="teams-session-overlay"
+          className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-12 bg-black/25 backdrop-blur-[1px]"
+          onClick={() => setIsTeamsOverlayOpen(false)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              setIsTeamsOverlayOpen(false);
+            }
+          }}
+          role="presentation"
+        >
+          <div
+            className="w-full max-w-[600px]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <TeamsWorkspaceView
+              presets={teamPresets}
+              activePresetId={activeTeamPresetId}
+              busy={teamPresetBusy}
+              error={teamPresetError}
+              onSelectPreset={setActiveTeamPresetId}
+              onCreatePreset={handleCreateTeamPreset}
+              onUpdatePreset={handleUpdateTeamPreset}
+              onDeletePreset={handleDeleteTeamPreset}
+              onBack={() => setIsTeamsOverlayOpen(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

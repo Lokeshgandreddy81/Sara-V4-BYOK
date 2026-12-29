@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Plus, Users, X } from "lucide-react";
+import { Pencil, Plus, Search, Trash2, Users, X } from "lucide-react";
 import { SharpSelectDropdown } from "./SharpSelectDropdown";
 import {
   MODEL_REGISTRY,
@@ -796,192 +796,177 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
   onBack,
 }) => {
   const editor = useTeamPresetEditor({ error, onCreatePreset, onUpdatePreset });
+  const [query, setQuery] = useState("");
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+  const normalizedQuery = query.trim().toLowerCase();
+  const visiblePresets = normalizedQuery
+    ? presets.filter((preset) =>
+        `${preset.name} ${preset.description ?? ""} ${preset.members.map((m) => `${m.name} ${m.role}`).join(" ")}`
+          .toLowerCase()
+          .includes(normalizedQuery)
+      )
+    : presets;
+
+  useEffect(() => {
+    setHighlightedIndex(0);
+  }, [normalizedQuery, visiblePresets.length]);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (editor.draft) return;
+    if (visiblePresets.length === 0) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setHighlightedIndex((prev) => (prev + 1) % visiblePresets.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setHighlightedIndex((prev) => (prev - 1 + visiblePresets.length) % visiblePresets.length);
+    } else if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+      event.preventDefault();
+      const target = visiblePresets[highlightedIndex];
+      if (target && !busy) {
+        onSelectPreset(target.id === activePresetId ? null : target.id);
+      }
+    }
+  };
 
   return (
-    <main
+    <section
       data-testid="teams-workspace-view"
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-white text-neutral-900"
+      onKeyDown={handleKeyDown}
+      className="mx-auto w-full max-w-[600px] overflow-hidden rounded-xl border border-[var(--theme-picker-border)] bg-[var(--theme-picker-bg)] text-[var(--text-strong)] shadow-[0_18px_54px_rgba(0,0,0,0.16)]"
     >
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-neutral-100 pl-15 pr-5 sm:pl-16 sm:pr-8">
-        <button
-          type="button"
-          data-testid="teams-back-to-chat"
-          onClick={onBack}
-          className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 text-[12px] font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
-        >
-          <ArrowLeft size={16} strokeWidth={1.8} aria-hidden="true" />
-          Back to chat
-        </button>
-
+      {/* Command palette input header — exact twin of ColorThemePicker */}
+      <div className="flex items-center gap-2 border-b border-[var(--border-weak)] px-3.5 py-2.5">
+        <Search size={14} className="shrink-0 text-[var(--text-muted)]" />
+        <input
+          type="text"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Select Team..."
+          aria-label="Filter teams"
+          autoFocus
+          className="h-7 flex-1 border-0 bg-transparent text-[13.5px] text-[var(--text-strong)] placeholder:text-[var(--text-muted)] outline-none"
+        />
         <button
           type="button"
           data-testid="team-preset-new-button"
           disabled={busy}
           onClick={editor.openCreateForm}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-3.5 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border-0 bg-transparent px-2 text-[11.5px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer disabled:opacity-50"
         >
-          <Plus size={14} strokeWidth={2} aria-hidden="true" />
-          <span>New team</span>
+          <Plus size={11.5} aria-hidden="true" />
+          <span>New</span>
         </button>
-      </header>
+        <button
+          type="button"
+          data-testid="teams-back-to-chat"
+          aria-label="Close teams"
+          title="Close"
+          onClick={onBack}
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)] cursor-pointer"
+        >
+          <X size={13} aria-hidden="true" />
+        </button>
+      </div>
 
-      <section className="mx-auto w-full max-w-[920px] px-5 pb-12 pt-9 sm:px-8 sm:pt-11">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-100 pb-6">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
-              <Users size={14} strokeWidth={1.8} aria-hidden="true" />
-              Multi-agent presets
-            </div>
-            <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--text-strong,#161616)]">
-              Teams
-            </h1>
-            <p className="mt-1.5 text-[13px] leading-5 text-[var(--text-weak,#5c5c5c)]">
-              Create reusable specialist teams with custom provider/model routes, then connect one
-              here or from the composer <span className="font-mono text-[12px]">+</span> menu.
-            </p>
-          </div>
-          <span className="mb-0.5 shrink-0 rounded-full bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-weak,#5c5c5c)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] tabular-nums">
-            {presets.length} {presets.length === 1 ? "team" : "teams"}
-          </span>
+      {editor.displayError && !editor.draft && (
+        <div
+          role="alert"
+          data-testid="team-preset-error"
+          className="border-b border-[var(--border-weak)] px-3.5 py-2 text-[12px] text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))]"
+        >
+          {editor.displayError}
         </div>
+      )}
 
-        {editor.displayError && !editor.draft && (
-          <div
-            role="alert"
-            data-testid="team-preset-error"
-            className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12.5px] text-red-700"
-          >
-            {editor.displayError}
-          </div>
-        )}
-
-        {presets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-6 py-14 text-center">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-white text-[var(--text-muted,#808080)]">
-              <Users size={18} strokeWidth={1.7} aria-hidden="true" />
-            </div>
-            <h2 className="text-[14px] font-semibold text-[var(--text-strong,#161616)]">
-              No teams created yet
-            </h2>
-            <p className="mt-1 max-w-md text-[12.5px] leading-5 text-[var(--text-weak,#5c5c5c)]">
-              Build as many teams as you need with dedicated roles, models, and handoff chains, then
-              attach any team to a conversation whenever you want.
-            </p>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={editor.openCreateForm}
-              className="mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[var(--text-strong,#171717)] px-4 text-[12px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:opacity-50"
-            >
-              <Plus size={14} strokeWidth={2} aria-hidden="true" />
-              <span>Create first team</span>
-            </button>
+      {/* Pure typography quick-pick listbox — exact twin of ColorThemePicker */}
+      <div
+        role="listbox"
+        aria-label="Teams"
+        className="max-h-[440px] overflow-y-auto p-1.5 cool-scrollbar"
+      >
+        {visiblePresets.length === 0 ? (
+          <div className="flex h-[36px] items-center px-2.5 text-[12.5px] text-[var(--text-muted)]">
+            {presets.length === 0 ? "No teams yet" : "No matching teams"}
           </div>
         ) : (
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {presets.map((preset) => {
-              const isActive = preset.id === activePresetId;
-              const memberCount = preset.members.length;
-              return (
-                <li
-                  key={preset.id}
-                  data-testid={`team-preset-row-${preset.id}`}
-                  className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
-                    isActive
-                      ? "border-[var(--text-strong,#171717)] bg-[var(--surface-base,#ffffff)] shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-                      : "border-[var(--border-weak,rgba(0,0,0,0.09))] bg-[var(--surface-base,#ffffff)] hover:border-[rgba(0,0,0,0.18)]"
-                  }`}
+          visiblePresets.map((preset, index) => {
+            const isSelected = preset.id === activePresetId;
+            const isHighlighted = index === highlightedIndex;
+            const memberCount = preset.members.length;
+            return (
+              <div
+                key={preset.id}
+                role="option"
+                aria-selected={isSelected}
+                data-testid={`team-preset-row-${preset.id}`}
+                data-selected={isSelected ? "true" : "false"}
+                onMouseEnter={() => setHighlightedIndex(index)}
+                className={`group flex h-[36px] w-full items-center justify-between gap-3 rounded-lg px-2.5 select-none transition-colors ${
+                  isSelected
+                    ? "bg-[var(--surface-inset)]"
+                    : isHighlighted
+                      ? "bg-[var(--theme-picker-row-hover)]"
+                      : "bg-transparent hover:bg-[var(--theme-picker-row-hover)]"
+                }`}
+              >
+                <button
+                  type="button"
+                  data-testid={`team-preset-select-${preset.id}`}
+                  disabled={busy}
+                  onClick={() => onSelectPreset(isSelected ? null : preset.id)}
+                  className="min-w-0 flex-1 flex items-center gap-2 overflow-hidden border-0 bg-transparent p-0 text-left cursor-pointer disabled:opacity-50"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <h2 className="truncate text-[14.5px] font-semibold text-[var(--text-strong,#161616)]">
-                            {preset.name}
-                          </h2>
-                          <span className="shrink-0 rounded-full bg-[var(--surface-inset,#f2f2f2)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
-                            {memberCount} {memberCount === 1 ? "member" : "members"}
-                          </span>
-                        </div>
-                        {preset.description && (
-                          <p className="mt-1 line-clamp-2 text-[12px] leading-4 text-[var(--text-weak,#5c5c5c)]">
-                            {preset.description}
-                          </p>
-                        )}
-                      </div>
+                  <span
+                    className={`truncate text-[13px] leading-none ${
+                      isSelected
+                        ? "font-medium text-[var(--text-strong)]"
+                        : "font-normal text-[var(--theme-picker-row-name)]"
+                    }`}
+                  >
+                    {preset.name}
+                  </span>
+                  {preset.description && <span className="sr-only">{preset.description}</span>}
+                </button>
 
-                      <button
-                        type="button"
-                        data-testid={`team-preset-select-${preset.id}`}
-                        disabled={busy}
-                        onClick={() => onSelectPreset(isActive ? null : preset.id)}
-                        className={`shrink-0 cursor-pointer rounded-full px-3 py-1 text-[11.5px] font-medium transition-colors disabled:opacity-50 ${
-                          isActive
-                            ? "border-0 bg-[var(--text-strong,#171717)] text-[var(--surface-base,#ffffff)] hover:opacity-90"
-                            : "border border-[var(--border-weak,rgba(0,0,0,0.14))] bg-transparent text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#f2f2f2)]"
-                        }`}
-                      >
-                        {isActive ? "Active" : "Use"}
-                      </button>
-                    </div>
-
-                    <ul className="mt-3 space-y-1.5 border-t border-neutral-100 pt-3">
-                      {preset.members.map((member) => (
-                        <li
-                          key={member.id}
-                          className="flex items-center justify-between gap-2 text-[11.5px]"
-                        >
-                          <span className="min-w-0 truncate font-medium text-[var(--text-strong,#161616)]">
-                            {member.name}
-                            <span className="ml-1.5 font-normal text-[var(--text-muted,#808080)]">
-                              ({member.role})
-                            </span>
-                          </span>
-                          <span className="shrink-0 truncate text-[11px] text-[var(--text-weak,#5c5c5c)]">
-                            {formatMemberRouteLabel(member)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 text-[11.5px]">
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        data-testid={`team-preset-edit-${preset.id}`}
-                        disabled={busy}
-                        onClick={() => editor.openEditForm(preset)}
-                        className="cursor-pointer border-0 bg-transparent p-0 font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] hover:underline"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        data-testid={`team-preset-delete-${preset.id}`}
-                        disabled={busy}
-                        onClick={() => void onDeletePreset(preset.id)}
-                        className="cursor-pointer border-0 bg-transparent p-0 font-medium text-red-700 hover:underline"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                    {isActive && (
-                      <button
-                        type="button"
-                        onClick={onBack}
-                        className="cursor-pointer border-0 bg-transparent p-0 text-[11px] font-medium text-[var(--text-strong,#161616)] hover:underline"
-                      >
-                        Open in chat →
-                      </button>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="text-[11px] text-[var(--theme-picker-row-meta)] tabular-nums">
+                    {isSelected
+                      ? "active"
+                      : `${memberCount} ${memberCount === 1 ? "agent" : "agents"}`}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid={`team-preset-edit-${preset.id}`}
+                    aria-label={`Edit ${preset.name}`}
+                    disabled={busy}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      editor.openEditForm(preset);
+                    }}
+                    className="inline-flex h-5 w-5 items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted)] opacity-0 transition-opacity hover:text-[var(--text-strong)] group-hover:opacity-100 group-focus-within:opacity-100 cursor-pointer disabled:opacity-30"
+                  >
+                    <Pencil size={11.5} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    data-testid={`team-preset-delete-${preset.id}`}
+                    aria-label={`Delete ${preset.name}`}
+                    disabled={busy}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      void onDeletePreset(preset.id);
+                    }}
+                    className="inline-flex h-5 w-5 items-center justify-center rounded border-0 bg-transparent text-[var(--text-muted)] opacity-0 transition-opacity hover:text-rose-500 group-hover:opacity-100 group-focus-within:opacity-100 cursor-pointer disabled:opacity-30"
+                  >
+                    <Trash2 size={11.5} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            );
+          })
         )}
-      </section>
+      </div>
 
       {editor.draft && (
         <TeamPresetEditorModal
@@ -997,6 +982,6 @@ export const TeamsWorkspaceView: React.FC<TeamsWorkspaceViewProps> = ({
           onRemoveMember={editor.handleRemoveMember}
         />
       )}
-    </main>
+    </section>
   );
 };

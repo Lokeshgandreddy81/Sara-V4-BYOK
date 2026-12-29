@@ -15,7 +15,22 @@ const PLAIN_SCRIPT =
 const EMOJI = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]/u;
 const RIGHT_TO_LEFT = /[\p{sc=Arabic}\p{sc=Hebrew}\p{sc=Syriac}\p{sc=Thaana}\p{sc=Nko}]/u;
 
-const SPACES_AND_JOINERS = /[\u034F\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200D\u2060]/u;
+const SPACES_AND_JOINERS = new Set([
+  "\u034F",
+  "\u115F",
+  "\u1160",
+  "\u17B4",
+  "\u17B5",
+  "\u180B",
+  "\u180C",
+  "\u180D",
+  "\u180E",
+  "\u180F",
+  "\u200B",
+  "\u200C",
+  "\u200D",
+  "\u2060",
+]);
 const DIRECTION_MARKS = /[\u061C\u200E\u200F]/u;
 const VARIANTS = /[\uFE00-\uFE0F]/u;
 const VARIANTS_OF_HAN = /[\u{E0100}-\u{E01EF}]/u;
@@ -50,7 +65,7 @@ function findHidden(text: string): Array<{ start: number; characters: string[] }
       if (VARIANTS_OF_HAN.test(character)) return index === 0 && /\p{sc=Han}/u.test(before);
       if (TAGS.test(character)) return before === "\u{1F3F4}" && characters.length <= LONGEST_FLAG;
       if (DIRECTION_MARKS.test(character)) return isInRightToLeftLine(run.index);
-      if (!SPACES_AND_JOINERS.test(character) || characters.length > 3) return false;
+      if (!SPACES_AND_JOINERS.has(character) || characters.length > 3) return false;
       return EMOJI.test(before) || (LETTER.test(before) && !PLAIN_SCRIPT.test(before));
     });
     if (!isNeeded) found.push({ start: run.index, characters });

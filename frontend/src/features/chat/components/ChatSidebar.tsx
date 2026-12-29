@@ -25,7 +25,6 @@ import {
   ChevronDown,
   Folder,
   GitBranch,
-  Users,
 } from "lucide-react";
 import type {
   ConversationSearchHit,
@@ -653,12 +652,6 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
         label: "Roadmaps",
         icon: GitFork,
         onClick: () => onSelectView?.("roadmaps"),
-      },
-      {
-        key: "teams" as const,
-        label: "Teams",
-        icon: Users,
-        onClick: () => onSelectView?.("teams"),
       },
     ];
 

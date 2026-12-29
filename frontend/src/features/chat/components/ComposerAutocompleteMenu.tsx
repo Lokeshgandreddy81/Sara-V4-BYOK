@@ -26,6 +26,7 @@ import {
   Minimize2,
   MoveRight,
   Network,
+  Palette,
   Paperclip,
   Pen,
   Plug,
@@ -122,6 +123,8 @@ function renderSlashIcon(commandId: ComposerSlashCommandId, disabled?: boolean) 
       return <Zap {...props} />;
     case "model":
       return <Cpu {...props} />;
+    case "theme":
+      return <Palette {...props} />;
     case "review":
       return <FileCheck2 {...props} />;
     case "diff":

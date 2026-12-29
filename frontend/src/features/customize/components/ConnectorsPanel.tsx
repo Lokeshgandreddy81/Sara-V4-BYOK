@@ -494,6 +494,14 @@ const CORE_CONNECTOR_IDS = new Set<string>([
   const directoryTotal = availableCatalog.length + 1;
   const directoryShown = visibleCatalog.length + (showWebSearch ? 1 : 0);
 
+  const availableCategories = useMemo(
+    () =>
+      CONNECTOR_CATEGORIES.filter((category) =>
+        availableCatalog.some((connector) => connector.category === category)
+      ),
+    [availableCatalog]
+  );
+
   if (!userId) {
     return (
       <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center justify-center rounded-3xl border-0 bg-neutral-50/60 p-10 text-center">
@@ -562,13 +570,6 @@ const CORE_CONNECTOR_IDS = new Set<string>([
       return `Connected ${server.name}: ${toolCount} ${toolCount === 1 ? "tool" : "tools"} available.`;
     });
 
-  const availableCategories = useMemo(
-    () =>
-      CONNECTOR_CATEGORIES.filter((category) =>
-        availableCatalog.some((connector) => connector.category === category)
-      ),
-    [availableCatalog]
-  );
   const filters: Filter[] = ["All", "Connected", ...availableCategories];
 
   const directoryToolbar = (

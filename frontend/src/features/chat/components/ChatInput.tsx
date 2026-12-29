@@ -226,6 +226,7 @@ interface ChatInputProps {
   onOpenSkills?: () => void;
   onOpenBenchmarks?: () => void;
   onOpenProviders?: () => void;
+  onOpenThemes?: () => void;
   initialText?: string;
   initialTextNonce?: number;
   chapterContextLabel?: string;
@@ -494,6 +495,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   onOpenSkills,
   onOpenBenchmarks,
   onOpenProviders,
+  onOpenThemes,
   initialText = "",
   initialTextNonce = 0,
   chapterContextLabel,
@@ -1596,6 +1598,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         hasOpenProjects: Boolean(onOpenProjects),
         hasOpenProviders: Boolean(onOpenProviders),
         hasOpenBenchmarks: Boolean(onOpenBenchmarks),
+        hasOpenThemes: Boolean(onOpenThemes),
         hasExport: Boolean(onExportChat),
         hasFind: Boolean(onOpenFind),
         hasOpenCustomInstructions: Boolean(onOpenCustomInstructions),
@@ -1620,6 +1623,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       onOpenProjects,
       onOpenProviders,
       onOpenBenchmarks,
+      onOpenThemes,
       onExportChat,
       onOpenFind,
       onOpenCustomInstructions,
@@ -1862,6 +1866,19 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       return;
     }
 
+    if (command.id === "teamwork" && onOpenTeams) {
+      const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
+      if (!stripped.trim()) {
+        setTextForCurrentDraft("");
+        setCursorPosition(0);
+        setDismissedTriggerKey(null);
+        setMenuActiveIndex(0);
+        onOpenTeams();
+        focusComposerAt(0, false);
+        return;
+      }
+    }
+
     if ((SLASH_DIRECTIVE_IDS as readonly string[]).includes(command.id)) {
       const stripped = replaceTriggerToken(visibleText, activeTrigger, "").nextText;
       const directive = buildSlashDirectivePrompt(command.id as SlashDirectiveId, stripped);
@@ -2018,6 +2035,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       case "model":
         opensExternalUi = true;
         setIsModelCatalogOpen(true);
+        break;
+      case "theme":
+        opensExternalUi = true;
+        onOpenThemes?.();
         break;
       case "benchmarks":
         opensExternalUi = true;
@@ -2433,6 +2454,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
       "/projects": onOpenProjects,
       "/providers": onOpenProviders,
       "/benchmarks": onOpenBenchmarks,
+      "/theme": onOpenThemes,
+      "/teamwork": onOpenTeams,
       "/export": onExportChat,
       "/find": onOpenFind,
       "/instructions": onOpenCustomInstructions,

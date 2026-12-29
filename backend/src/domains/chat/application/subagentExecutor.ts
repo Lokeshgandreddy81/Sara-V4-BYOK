@@ -1081,9 +1081,14 @@ export function createSubagentToolCoordinator(
     }
   };
 
-  const activeStateChecks = {
+  const activeStateChecks: {
+    hasSwarmWork: () => boolean;
+    hasScheduleWork: () => boolean;
+    holdScheduleTimersRef: () => () => void;
+  } = {
     hasSwarmWork: () => false,
     hasScheduleWork: () => false,
+    holdScheduleTimersRef: () => () => {},
   };
 
   const hasActiveDescendant = (agentId: string, visited = new Set<string>()): boolean => {
@@ -1202,23 +1207,29 @@ export function createSubagentToolCoordinator(
       return null;
     }
     const { waiters } = getQueueAndWaiters(parentAgentId);
-    await new Promise<void>((resolve) => {
-      let settled = false;
-      const done = () => {
-        if (settled) return;
-        settled = true;
-        waiters.delete(done);
-        signal?.removeEventListener("abort", done);
-        resolve();
-      };
-      waiters.add(done);
-      signal?.addEventListener("abort", done, { once: true });
-      // Re-check after registering waiter in case a child finished synchronously
-      const { queue } = getQueueAndWaiters(parentAgentId);
-      if (queue.length > 0 || !hasActiveChildren(parentAgentId) || disposed || signal?.aborted) {
-        done();
-      }
-    });
+    const releaseTimerRef =
+      parentAgentId === null ? activeStateChecks.holdScheduleTimersRef() : () => {};
+    try {
+      await new Promise<void>((resolve) => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          waiters.delete(done);
+          signal?.removeEventListener("abort", done);
+          resolve();
+        };
+        waiters.add(done);
+        signal?.addEventListener("abort", done, { once: true });
+        // Re-check after registering waiter in case a child finished synchronously
+        const { queue } = getQueueAndWaiters(parentAgentId);
+        if (queue.length > 0 || !hasActiveChildren(parentAgentId) || disposed || signal?.aborted) {
+          done();
+        }
+      });
+    } finally {
+      releaseTimerRef();
+    }
     const drained = drainNotifications(parentAgentId);
     return drained.length > 0 ? drained : null;
   };
@@ -4788,6 +4799,7 @@ export function createSubagentToolCoordinator(
 
   activeStateChecks.hasSwarmWork = () => swarmManager.hasWorkingMembers();
   activeStateChecks.hasScheduleWork = () => scheduleCoordinator.hasActiveSchedules();
+  activeStateChecks.holdScheduleTimersRef = () => scheduleCoordinator.holdTimersRef();
 
   return {
     executeTool: (name, input, signal) => executeScopedTool(name, input, null, signal),

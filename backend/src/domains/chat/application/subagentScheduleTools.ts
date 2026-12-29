@@ -251,6 +251,8 @@ export interface ScheduleCoordinator {
   };
   onIncomingSenderMessage: (senderId: string) => void;
   hasActiveSchedules: () => boolean;
+  /** Keeps active schedule timers ref'd while a caller awaits wakeup; returns release fn. */
+  holdTimersRef: () => () => void;
   listSchedules: () => ScheduleRecord[];
   /** Records the saved task on the live entry (listSchedules returns copies). */
   markPersisted: (scheduleId: string, taskId: string) => void;
@@ -264,6 +266,15 @@ export function createScheduleCoordinator(params: {
   const now = params.now ?? Date.now;
   const entries = new Map<string, InternalScheduleEntry>();
   let disposed = false;
+  let timerRefHolders = 0;
+
+  const syncTimerRefs = () => {
+    for (const entry of entries.values()) {
+      if (entry.record.status !== "active" || !entry.timerHandle) continue;
+      if (timerRefHolders > 0) entry.timerHandle.ref?.();
+      else entry.timerHandle.unref?.();
+    }
+  };
 
   const armCronIteration = (entry: InternalScheduleEntry, exactTiming: boolean) => {
     if (disposed || entry.record.status !== "active" || !entry.record.cronExpression) return;
@@ -294,7 +305,8 @@ export function createScheduleCoordinator(params: {
         armCronIteration(entry, exactTiming);
       }
     }, delayMs);
-    entry.timerHandle.unref?.();
+    if (timerRefHolders > 0) entry.timerHandle.ref?.();
+    else entry.timerHandle.unref?.();
   };
 
   const executeScheduleTool = (
@@ -354,7 +366,8 @@ export function createScheduleCoordinator(params: {
         delete entry.record.nextFireAt;
         params.onFire(`[Timer ${scheduleId} fired]:\n${prompt}`, { ...entry.record });
       }, delayMs);
-      entry.timerHandle.unref?.();
+      if (timerRefHolders > 0) entry.timerHandle.ref?.();
+      else entry.timerHandle.unref?.();
       entries.set(scheduleId, entry);
 
       return {
@@ -476,6 +489,17 @@ export function createScheduleCoordinator(params: {
     executeManageSchedulesTool,
     onIncomingSenderMessage,
     hasActiveSchedules: () => [...entries.values()].some((e) => e.record.status === "active"),
+    holdTimersRef: () => {
+      timerRefHolders += 1;
+      syncTimerRefs();
+      let released = false;
+      return () => {
+        if (released) return;
+        released = true;
+        timerRefHolders = Math.max(0, timerRefHolders - 1);
+        syncTimerRefs();
+      };
+    },
     listSchedules: () => [...entries.values()].map((e) => ({ ...e.record })),
     markPersisted: (scheduleId, taskId) => {
       const entry = entries.get(scheduleId);

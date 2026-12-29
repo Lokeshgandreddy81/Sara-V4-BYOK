@@ -36,6 +36,7 @@ export type ComposerSlashCommandId =
   | "learn"
   | "boost"
   | "model"
+  | "theme"
   | "review"
   | "diff"
   | "plan"
@@ -95,6 +96,7 @@ export interface BuildSlashCommandsOptions {
   hasOpenProviders: boolean;
   hasOpenPlugins?: boolean;
   hasOpenBenchmarks: boolean;
+  hasOpenThemes?: boolean;
   hasExport?: boolean;
   hasFind?: boolean;
   hasOpenCustomInstructions?: boolean;
@@ -323,6 +325,16 @@ export function buildSlashCommands(options: BuildSlashCommandsOptions): Composer
     },
   ];
 
+  if (options.hasOpenThemes) {
+    workspaceCommands.push({
+      id: "theme",
+      command: "/theme",
+      label: "Theme",
+      category: "Workspace & Chat",
+      description: "Switch color theme",
+      keywords: ["appearance", "color", "dark", "light", "palette", "themes"],
+    });
+  }
   if (options.hasOpenBenchmarks) {
     workspaceCommands.push({
       id: "benchmarks",
