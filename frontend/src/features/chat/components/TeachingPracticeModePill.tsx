@@ -154,7 +154,7 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
       className="inline-flex flex-wrap items-center gap-1.5"
     >
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] ${
+        className={`inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset,rgba(0,0,0,0.05))] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] ${
           isCoding ? "coding-pill-graphite" : ""
         }`}
       >

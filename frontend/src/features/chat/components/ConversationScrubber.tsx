@@ -20,10 +20,10 @@ export interface ConversationScrubberProps {
 }
 
 const DASH_TIER_CLASSES: Record<ScrubberDashTier, string> = {
-  hovered: "h-[2px] w-[22px] bg-[var(--text-strong,#161616)]",
-  neighbor: "h-[2px] w-[14px] bg-[var(--text-muted,#808080)]",
-  active: "h-[2px] w-[18px] bg-[var(--text-strong,#161616)]",
-  idle: "h-[1.5px] w-[10px] bg-[var(--border-weak,rgba(0,0,0,0.16))] group-hover/rail:bg-[var(--text-muted,#808080)]",
+  hovered: "h-[2px] w-[20px] bg-[var(--text-strong,#161616)]",
+  neighbor: "h-[2px] w-[13px] bg-[var(--text-muted,#808080)]",
+  active: "h-[1.5px] w-[14px] bg-[var(--text-weak,#5c5c5c)] group-hover/rail:bg-[var(--text-strong,#161616)]",
+  idle: "h-[1.5px] w-[8px] bg-[var(--border-weak,rgba(0,0,0,0.16))] group-hover/rail:bg-[var(--text-muted,#808080)]",
 };
 
 /**
@@ -170,7 +170,7 @@ export const ConversationScrubber: React.FC<ConversationScrubberProps> = ({
       aria-label="Conversation turns"
       data-testid="message-navigation-rail"
       onMouseLeave={() => setHoveredTurnId(null)}
-      className="group/rail pointer-events-auto absolute left-1.5 max-sm:hidden top-[calc(50%-2.75rem)] z-30 -translate-y-1/2 sm:left-2.5"
+      className="group/rail pointer-events-auto absolute left-1.5 max-sm:hidden top-[calc(50%-2.75rem)] z-30 -translate-y-1/2 opacity-35 transition-opacity duration-200 hover:opacity-100 focus-within:opacity-100 sm:left-2.5"
     >
       <div
         ref={trackRef}

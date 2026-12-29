@@ -1594,7 +1594,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                           <>
                             <CollapsibleMessageContent enabled forceExpanded={isActiveFind} fitContent>
                               <div
-                                className="w-fit max-w-full rounded-[10px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] px-3 py-1.5 text-[13.5px] font-normal leading-[1.5] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap"
+                                className="w-fit max-w-full rounded-[16px] border-0 bg-[color-mix(in_srgb,var(--text-strong,#161616)_7.5%,transparent)] px-3.5 py-2 text-[13.5px] font-normal leading-[1.55] text-[var(--text-strong,#161616)] shadow-none select-text break-words whitespace-pre-wrap"
                               >
                                 {message.attachments && message.attachments.length > 0 && (
                                   <div className="mb-2.5 flex flex-wrap gap-2.5">

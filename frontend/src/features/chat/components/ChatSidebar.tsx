@@ -788,7 +788,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   </span>
                 </button>
               )}
-              <div className="flex items-center justify-between px-2 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted,#747474)] select-none">
+              <div className="flex items-center justify-between px-2 pb-1.5 text-[11.5px] font-medium text-[var(--text-muted,#747474)] select-none">
                 <span>{trimmedSearchQuery ? "Search results" : "Recents"}</span>
                 {trimmedSearchQuery && isSearchingRemote ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-normal text-[var(--text-muted,#8c8c8c)]">
@@ -983,7 +983,9 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                         : "border-[var(--text-muted)]/55 bg-transparent"
                                     }`}
                                   />
-                                  <span className="truncate">{conv.title}</span>
+                                  <span className="min-w-0 flex-1 overflow-hidden whitespace-nowrap [mask-image:linear-gradient(to_right,black_84%,transparent_100%)]">
+                                    {conv.title}
+                                  </span>
                                 </button>
                               )}
                               {childBranches.length > 0 && editingId !== conv.id && (

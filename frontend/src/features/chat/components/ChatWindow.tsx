@@ -6342,35 +6342,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 )}
               </div>
 
-              {/* Center/Right: Share & Overflow */}
+              {/* Center/Right: Share & Review Panel */}
               <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
-                {!isEmptyChat &&
-                  (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
-                    <button
-                      type="button"
-                      data-testid="chat-review-trigger"
-                      aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
-                      aria-pressed={isReviewPaneOpen}
-                      title="Review patches and generated outputs"
-                      onClick={() => {
-                        setReviewFocusMessageId(null);
-                        setIsReviewPaneOpen((prev) => !prev);
-                      }}
-                      className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
-                        isReviewPaneOpen
-                          ? "bg-neutral-100 text-neutral-900"
-                          : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
-                      }`}
-                    >
-                      <PanelRight size={15} strokeWidth={1.75} />
-                      <span className="hidden sm:inline rounded-full bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 tabular-nums">
-                        {conversationTurnDiffs.length +
-                          (pendingPatchCount > 0
-                            ? pendingPatchCount
-                            : activeConversationPatches.length)}
-                      </span>
-                    </button>
-                  )}
                 {visibleWorkspacePanel?.kind !== "roadmap" && (
                   <>
                     {currentMessages.length > 0 && !isTemporaryChat && activeConversation && (
@@ -6412,6 +6385,33 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     />
                   </>
                 )}
+                {!isEmptyChat &&
+                  (conversationTurnDiffs.length > 0 || activeConversationPatches.length > 0) && (
+                    <button
+                      type="button"
+                      data-testid="chat-review-trigger"
+                      aria-label={isReviewPaneOpen ? "Close review panel" : "Open review panel"}
+                      aria-pressed={isReviewPaneOpen}
+                      title="Review patches and generated outputs"
+                      onClick={() => {
+                        setReviewFocusMessageId(null);
+                        setIsReviewPaneOpen((prev) => !prev);
+                      }}
+                      className={`inline-flex h-11 md:h-8 items-center gap-1.5 rounded-md border-0 px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 ${
+                        isReviewPaneOpen
+                          ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                          : "text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
+                      }`}
+                    >
+                      <PanelRight size={15} strokeWidth={1.75} />
+                      <span className="hidden sm:inline rounded-full bg-[var(--surface-inset,#f2f2f2)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
+                        {conversationTurnDiffs.length +
+                          (pendingPatchCount > 0
+                            ? pendingPatchCount
+                            : activeConversationPatches.length)}
+                      </span>
+                    </button>
+                  )}
                 {/* Temporary Chat Toggle Button */}
                 {isEmptyChat && (
                   <button
