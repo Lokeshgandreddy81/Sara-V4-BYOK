@@ -12,6 +12,7 @@ export interface ModelComparatorProps {
   models: AIModelBenchmark[];
   initialModelIds?: string[];
   onCompareChange?: (modelIds: string[]) => void;
+  hideTitle?: boolean;
 }
 
 // Colors for up to 5 comparison slots
@@ -110,6 +111,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
   models,
   initialModelIds,
   onCompareChange,
+  hideTitle = false,
 }) => {
   // Determine smart initial selections
   const defaultModelA = useMemo(() => {
@@ -404,17 +406,23 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
       <div className="w-full px-4 pb-6 pt-5 sm:px-6 sm:pb-7 sm:pt-7">
         <div className="mx-auto max-w-6xl space-y-6">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <h2 className="font-serif text-[26px] font-normal leading-tight tracking-tight text-neutral-950 sm:text-[32px]">
-                Model Comparator
-              </h2>
-            </div>
+          <div
+            className={`flex flex-col sm:flex-row sm:items-center gap-4 ${
+              hideTitle ? "justify-end" : "justify-between"
+            }`}
+          >
+            {!hideTitle && (
+              <div className="flex-1">
+                <h2 className="font-serif text-[26px] font-normal leading-tight tracking-tight text-neutral-950 sm:text-[32px]">
+                  Model Comparator
+                </h2>
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex h-8 items-center gap-1.5 px-3 rounded-none bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
+                className="inline-flex h-8 items-center gap-1.5 px-3 rounded-full bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
               >
                 {copied ? <Check size={12} className="text-emerald-700" /> : <Copy size={12} />}
                 <span>{copied ? "Link copied" : "Copy link"}</span>
@@ -423,7 +431,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedModels((prev) => prev.slice(0, 2))}
-                  className="h-8 px-3 rounded-none bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-8 px-3 rounded-full bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-strong,#161616)] text-[11px] font-medium transition-colors cursor-pointer border-0"
                   title="Keep only the first two models"
                 >
                   Clear extras
@@ -433,7 +441,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                 <button
                   type="button"
                   onClick={openAddPicker}
-                  className="h-8 px-4 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-8 px-4 rounded-full bg-[var(--text-strong,#161616)] hover:opacity-90 text-[var(--surface-base,#ffffff)] text-[11px] font-medium transition-opacity cursor-pointer border-0"
                 >
                   Add model
                 </button>
@@ -453,7 +461,7 @@ export const ModelComparator: React.FC<ModelComparatorProps> = ({
                     title={preset.description}
                     className={`h-7 px-3.5 rounded-full text-[11px] font-medium transition-all cursor-pointer border-0 ${
                       isActive
-                        ? "bg-neutral-900 text-white shadow-xs"
+                        ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] shadow-xs"
                         : "bg-[var(--surface-inset,#f2f2f2)] hover:bg-[var(--surface-raised,#e5e5e5)] text-[var(--text-weak,#5c5c5c)]"
                     }`}
                   >

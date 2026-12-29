@@ -200,18 +200,18 @@ export const EvaluationComparisonSection: React.FC<{ slots: ComparisonSlot[] }> 
 
   return (
     <section
-      className="w-full overflow-hidden rounded-none bg-white"
+      className="w-full overflow-hidden rounded-xl bg-[var(--surface-base,#ffffff)]"
       aria-labelledby="evaluation-comparison-heading"
     >
-      <div className="flex flex-col gap-4 border-b border-neutral-200/80 bg-neutral-50/80 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
+      <div className="flex flex-col gap-4 border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#f7f8fa)] p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
         <div>
           <h3
             id="evaluation-comparison-heading"
-            className="font-serif text-xl font-normal tracking-tight text-neutral-950"
+            className="font-serif text-xl font-normal tracking-tight text-[var(--text-strong,#161616)]"
           >
             More Benchmark Results
           </h3>
-          <p className="mt-1 text-[11px] text-neutral-600">
+          <p className="mt-1 text-[11px] text-[var(--text-muted,#737373)]">
             Published evaluation values in the local catalog. Missing results stay blank.
           </p>
         </div>
@@ -219,7 +219,7 @@ export const EvaluationComparisonSection: React.FC<{ slots: ComparisonSlot[] }> 
           <Search
             aria-hidden="true"
             size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#737373)]"
           />
           <span className="sr-only">Search evaluations</span>
           <input
@@ -227,13 +227,13 @@ export const EvaluationComparisonSection: React.FC<{ slots: ComparisonSlot[] }> 
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search evaluations…"
-            className="h-9 w-full rounded-none bg-white pl-9 pr-3 text-xs text-neutral-800 outline-none ring-1 ring-neutral-200 placeholder:text-neutral-600 focus-visible:ring-2 focus-visible:ring-neutral-400"
+            className="h-9 w-full rounded-full bg-[var(--surface-base,#ffffff)] pl-9 pr-3 text-xs text-[var(--text-strong,#161616)] outline-none ring-1 ring-[var(--border-weak,rgba(0,0,0,0.12))] placeholder:text-[var(--text-muted,#737373)] focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.24))]"
           />
         </label>
       </div>
 
       <div
-        className="flex gap-1 overflow-x-auto border-b border-neutral-100 px-3 py-2 no-scrollbar"
+        className="flex gap-1 overflow-x-auto border-b border-[var(--border-weak,rgba(0,0,0,0.08))] px-3 py-2 no-scrollbar"
         role="tablist"
         aria-label="Evaluation categories"
       >
@@ -246,10 +246,10 @@ export const EvaluationComparisonSection: React.FC<{ slots: ComparisonSlot[] }> 
               role="tab"
               aria-selected={active}
               onClick={() => setCategory(item)}
-              className={`shrink-0 rounded-none px-3 py-1.5 text-[11px] transition-colors ${
+              className={`shrink-0 cursor-pointer rounded-full border-0 px-3 py-1.5 text-[11px] font-medium transition-colors ${
                 active
-                  ? "bg-neutral-900 text-white"
-                  : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                  ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)]"
+                  : "bg-transparent text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
               {item}
@@ -322,7 +322,7 @@ export const EvaluationComparisonSection: React.FC<{ slots: ComparisonSlot[] }> 
                             {formatValue(value, metric.unit)}
                           </span>
                           {isWinner && winner.delta && (
-                            <span className="inline-flex items-center gap-1 rounded-none bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-800">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[9px] font-semibold text-emerald-600">
                               <Award size={10} /> {winner.delta}
                             </span>
                           )}

@@ -65,18 +65,21 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
   const ticks = [0, 0.25, 0.5, 0.75, 1];
 
   return (
-    <section className="rounded-none bg-white" aria-labelledby="comparison-tradeoff-heading">
+    <section
+      className="rounded-xl bg-[var(--surface-base,#ffffff)]"
+      aria-labelledby="comparison-tradeoff-heading"
+    >
       <div className="flex flex-col gap-3 px-4 pt-4 sm:flex-row sm:items-end sm:justify-between sm:px-5">
         <div>
           <h3
             id="comparison-tradeoff-heading"
-            className="font-serif text-lg font-normal tracking-tight text-neutral-950"
+            className="font-serif text-lg font-normal tracking-tight text-[var(--text-strong,#161616)]"
           >
             Quality and efficiency
           </h3>
         </div>
         <div
-          className="inline-flex w-fit items-center gap-1 rounded-none bg-neutral-100 p-1"
+          className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--surface-inset,#f2f2f2)] p-1"
           role="group"
           aria-label="Choose efficiency metric"
         >
@@ -86,10 +89,10 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
               type="button"
               aria-pressed={metric === option}
               onClick={() => setMetric(option)}
-              className={`rounded-none px-3 py-1.5 text-[11px] transition-colors ${
+              className={`cursor-pointer rounded-full border-0 px-3 py-1.5 text-[11px] font-medium transition-colors ${
                 metric === option
-                  ? "bg-white text-neutral-900 shadow-sm"
-                  : "text-neutral-600 hover:text-neutral-900"
+                  ? "bg-[var(--surface-raised,#ffffff)] text-[var(--text-strong,#161616)] shadow-sm"
+                  : "bg-transparent text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)]"
               }`}
             >
               {option === "cost" ? "Cost per task" : "Time per task"}
@@ -99,7 +102,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
       </div>
 
       {data.length === 0 ? (
-        <div className="mx-4 my-4 rounded-none bg-neutral-50 px-4 py-8 text-center text-sm text-neutral-600 sm:mx-5">
+        <div className="mx-4 my-4 rounded-xl bg-[var(--surface-inset,#f5f5f5)] px-4 py-8 text-center text-sm text-[var(--text-muted,#737373)] sm:mx-5">
           No selected models have both an Intelligence Index score and{" "}
           {metric === "cost" ? "task cost" : "task time"}.
         </div>
@@ -139,7 +142,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       x={CHART.left - 10}
                       y={gridY + 4}
                       textAnchor="end"
-                      className="fill-neutral-500"
+                      className="fill-[var(--text-muted,#737373)]"
                       fontSize="12"
                     >
                       {numberLabel(value, metric)}
@@ -163,7 +166,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       x={gridX}
                       y={CHART.height - CHART.bottom + 18}
                       textAnchor="middle"
-                      className="fill-neutral-500"
+                      className="fill-[var(--text-muted,#737373)]"
                       fontSize="12"
                     >
                       {Math.round(maxX * fraction)}
@@ -176,7 +179,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                 x={CHART.left + plotWidth / 2}
                 y={CHART.height - 9}
                 textAnchor="middle"
-                className="fill-neutral-700"
+                className="fill-[var(--text-weak,#52525b)]"
                 fontSize="13"
               >
                 Intelligence Index · higher is better
@@ -184,7 +187,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
               <text
                 transform={`translate(22 ${CHART.top + plotHeight / 2}) rotate(-90)`}
                 textAnchor="middle"
-                className="fill-neutral-700"
+                className="fill-[var(--text-weak,#52525b)]"
                 fontSize="13"
               >
                 {metric === "cost" ? "Cost per task (USD)" : "Time per task (minutes)"}
@@ -201,7 +204,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       cy={pointY}
                       r={hoveredModelId === point.model.id ? 9 : 7}
                       fill={color}
-                      stroke="white"
+                      stroke="var(--surface-base, #ffffff)"
                       strokeWidth="2"
                       tabIndex={0}
                       onMouseEnter={() => setHoveredModelId(point.model.id)}
@@ -213,7 +216,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                     <text
                       x={pointX + 10}
                       y={pointY - 8}
-                      className="fill-neutral-700"
+                      className="fill-[var(--text-weak,#52525b)]"
                       fontSize="11"
                       pointerEvents="none"
                     >
@@ -256,18 +259,26 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       y={tooltipY}
                       width={tooltipWidth}
                       height={tooltipHeight}
-                      fill="var(--text-strong, #171717)"
+                      rx="8"
+                      fill="var(--surface-raised, #171717)"
+                      stroke="var(--border-weak, rgba(0,0,0,0.16))"
+                      strokeWidth="1"
                     />
                     <text
-                      x={tooltipX + 10}
-                      y={tooltipY + 16}
-                      fill="white"
-                      fontSize="11"
+                      x={tooltipX + 12}
+                      y={tooltipY + 23}
+                      fill="var(--text-strong, #ffffff)"
+                      fontSize="11.5"
                       fontWeight="600"
                     >
                       {point.slot} · {modelName}
                     </text>
-                    <text x={tooltipX + 10} y={tooltipY + 39} fill="var(--surface-base, #e5e5e5)" fontSize="10">
+                    <text
+                      x={tooltipX + 12}
+                      y={tooltipY + 41}
+                      fill="var(--text-weak, #a09f99)"
+                      fontSize="10.5"
+                    >
                       Index {point.intelligence} · {metric === "cost" ? "Cost" : "Time"}{" "}
                       {numberLabel(point.value, metric)}
                     </text>

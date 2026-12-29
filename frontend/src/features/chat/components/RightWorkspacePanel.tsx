@@ -251,7 +251,9 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted,#737373)]">
                   AI Benchmarks
                 </div>
-                <h2 className="m-0 truncate font-serif text-[16px] font-medium">{panelTitle}</h2>
+                {panelTitle.trim().toLowerCase() !== "ai benchmarks" && (
+                  <h2 className="m-0 truncate font-serif text-[16px] font-medium">{panelTitle}</h2>
+                )}
               </div>
               <button
                 type="button"
@@ -358,7 +360,7 @@ export const RightWorkspacePanel: React.FC<RightWorkspacePanelProps> = ({
               </button>
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto">
-              <EmbeddableBenchmarkBoard payload={payload} mode="panel" />
+              <EmbeddableBenchmarkBoard payload={payload} mode="panel" hideInnerTitle />
             </div>
           </section>
         );

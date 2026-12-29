@@ -24,6 +24,7 @@ export interface LLMLeaderboardViewProps {
   onNavigateToModels?: (model: AIModelBenchmark) => void;
   onCompareSingle?: (model: AIModelBenchmark) => void;
   searchInputRef?: React.RefObject<HTMLInputElement | null>;
+  hideTitle?: boolean;
 }
 
 export type LLMSortField =
@@ -364,6 +365,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
   onNavigateToModels,
   onCompareSingle,
   searchInputRef,
+  hideTitle = false,
 }) => {
   const initialUrlState = useMemo(readLeaderboardParams, []);
   // Navigation / View state: "all" (Frontier & LLM 71) or "top10" (Top 10 List)
@@ -698,11 +700,13 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
       {/* ========================================================
           1. HEADER SECTION (Newsreader Serif)
           ======================================================== */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-2">
-        <h1 className="font-serif text-3xl sm:text-4xl font-normal text-neutral-950 tracking-tight leading-tight">
-          LLM Leaderboard
-        </h1>
-      </section>
+      {!hideTitle && (
+        <section className="w-full px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-2">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-neutral-950 tracking-tight leading-tight">
+            LLM Leaderboard
+          </h1>
+        </section>
+      )}
 
       {/* ========================================================
           3. TABLE CONTROLS & FILTER BAR (All in the Same Level)

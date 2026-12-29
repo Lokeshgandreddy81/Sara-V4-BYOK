@@ -25,6 +25,7 @@ export interface EmbeddableBenchmarkBoardProps {
   payload: BenchmarkBoardWorkspacePanelPayload;
   mode?: "inline" | "panel";
   onOpenInPanel?: (payload: BenchmarkBoardWorkspacePanelPayload) => void;
+  hideInnerTitle?: boolean;
   className?: string;
 }
 
@@ -115,11 +116,17 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
   payload,
   mode,
   onOpenInPanel,
+  hideInnerTitle,
   className = "",
 }) => {
   const effectiveMode = mode ?? payload.placement;
   const resolved = useMemo(() => resolveEmbeddableBenchmarkBoardData(payload), [payload]);
   const showInlinePreview = shouldRenderBenchmarkInlinePreview(payload, effectiveMode);
+  const shouldHideInnerTitle = hideInnerTitle ?? effectiveMode === "inline";
+  const showCardTitle = Boolean(
+    payload.title?.trim() &&
+      payload.title.trim().toLowerCase() !== resolved.viewLabel.trim().toLowerCase()
+  );
 
   if (!resolved.found) {
     return (
@@ -150,9 +157,11 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
               {renderViewIcon(payload.view)}
               <span>{resolved.viewLabel}</span>
             </div>
-            <h4 className="mt-1 line-clamp-2 font-serif text-[15px] font-medium leading-snug text-[var(--text-strong,#161616)]">
-              {payload.title}
-            </h4>
+            {showCardTitle ? (
+              <h4 className="mt-1 line-clamp-2 font-serif text-[15px] font-medium leading-snug text-[var(--text-strong,#161616)]">
+                {payload.title}
+              </h4>
+            ) : null}
             <p className="mt-0.5 text-xs tabular-nums text-[var(--text-muted,#666c75)]">
               {payload.view === "comparator" && resolved.matchedModels.length > 0
                 ? `Comparing ${resolved.matchedModels.length} curated models`
@@ -214,6 +223,7 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
         return (
           <LLMLeaderboardView
             models={resolved.matchedModels.length > 0 ? resolved.matchedModels : BENCHMARK_MODELS}
+            hideTitle={shouldHideInnerTitle}
           />
         );
       case "coding_agents":
@@ -222,6 +232,7 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
         return (
           <ModelComparator
             models={BENCHMARK_MODELS}
+            hideTitle={shouldHideInnerTitle}
             initialModelIds={
               resolved.matchedModels.length > 0
                 ? resolved.matchedModels.map((model) => model.id)
@@ -261,9 +272,11 @@ export const EmbeddableBenchmarkBoard: React.FC<EmbeddableBenchmarkBoardProps> =
             {renderViewIcon(payload.view)}
             <span>{resolved.viewLabel}</span>
           </div>
-          <h3 className="truncate font-serif text-[15px] font-medium text-[var(--text-strong,#161616)]">
-            {payload.title}
-          </h3>
+          {showCardTitle ? (
+            <h3 className="truncate font-serif text-[15px] font-medium text-[var(--text-strong,#161616)]">
+              {payload.title}
+            </h3>
+          ) : null}
         </div>
         {onOpenInPanel ? (
           <button
