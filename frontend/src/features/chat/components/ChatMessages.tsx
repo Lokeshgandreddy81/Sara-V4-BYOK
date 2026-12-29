@@ -152,6 +152,12 @@ import { EmbeddableBenchmarkBoard } from "../../benchmarks/publicApi";
 import type { LinkedThreadDocument } from "../../chapters/publicApi";
 import { InlineChaptersEntryCard } from "./InlineChaptersEntryCard";
 
+const LazyChatPdfCanvasPages = React.lazy(() =>
+  import("../../chapters/publicApi").then((mod) => ({
+    default: mod.PdfCanvasPages,
+  }))
+);
+
 function introducesDebugLabChallenge(messages: readonly ChatMessage[], index: number): boolean {
   const challengeId = messages[index]?.debug?.challenge?.id;
   if (!challengeId) return false;
@@ -3487,26 +3493,18 @@ function ChatFileAttachment({
       {isPdf && loadedUrl && isPdfPreviewOpen && (
         <div
           id={`pdf-preview-${messageId}-${attachmentIndex}`}
-          className="mt-2 w-full max-w-3xl overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)]"
+          className="mt-2 max-h-[min(70vh,48rem)] min-h-40 w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] cool-scrollbar"
         >
-          <object
-            data={loadedUrl}
-            type="application/pdf"
-            aria-label={`PDF preview: ${file.name}`}
-            className="block h-[min(70vh,48rem)] min-h-80 w-full border-0 bg-[var(--surface-raised,#fafafa)]"
+          <React.Suspense
+            fallback={
+              <div className="flex min-h-40 items-center justify-center gap-2 p-6 text-xs text-[var(--text-muted,#808080)]">
+                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                <span>Rendering PDF…</span>
+              </div>
+            }
           >
-            <div className="flex min-h-40 flex-col items-center justify-center gap-2 p-6 text-center text-xs text-[var(--text-weak,#5c5c5c)]">
-              <p className="m-0">Inline PDF preview is unavailable in this browser.</p>
-              <a
-                href={loadedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[var(--text-strong,#161616)] underline underline-offset-2"
-              >
-                Open {file.name}
-              </a>
-            </div>
-          </object>
+            <LazyChatPdfCanvasPages url={loadedUrl} className="w-full flex flex-col gap-3 p-3" />
+          </React.Suspense>
         </div>
       )}
     </div>

@@ -19,3 +19,4 @@ export type {
   LinkThreadDocumentInput,
   StorageLike,
 } from "./services/threadDocumentLinks";
+export { PdfCanvasPages } from "./components/PdfCanvasPages";

@@ -1306,35 +1306,56 @@ export function applyColorThemeToDocument(
   if (typeof document === "undefined" || !document.documentElement) {
     return theme;
   }
-  applyColorThemeToElement(document.documentElement, theme.id, settings);
-  document.documentElement.setAttribute("data-text-scale", textScale);
-  document.documentElement.setAttribute("data-zoom-scale", zoomScale);
-  document.documentElement.setAttribute(
+  const root = document.documentElement;
+  const isThemeChange = root.getAttribute("data-color-theme") !== theme.id;
+  if (isThemeChange) {
+    root.setAttribute("data-theme-switching", "true");
+  }
+  applyColorThemeToElement(root, theme.id, settings);
+  root.setAttribute("data-text-scale", textScale);
+  root.setAttribute("data-zoom-scale", zoomScale);
+  root.setAttribute(
     "data-sidebar-mode",
     extras?.sidebarMode ?? currentSnapshot?.sidebarMode ?? "pinned"
   );
-  document.documentElement.setAttribute(
+  root.setAttribute(
     "data-code-syntax",
     extras?.codeSyntaxTheme ?? currentSnapshot?.codeSyntaxTheme ?? "auto"
   );
-  document.documentElement.setAttribute(
+  root.setAttribute(
     "data-streaming-feel",
     extras?.streamingFeel ?? currentSnapshot?.streamingFeel ?? "smooth"
   );
-  document.documentElement.setAttribute(
+  root.setAttribute(
     "data-show-timestamps",
     (extras?.showTimestamps ?? currentSnapshot?.showTimestamps ?? false) ? "true" : "false"
   );
-  document.documentElement.setAttribute(
+  root.setAttribute(
     "data-zen-mode",
     (extras?.zenMode ?? currentSnapshot?.zenMode ?? false) ? "true" : "false"
   );
   const zoomValue = resolveZoomCssValue(zoomScale);
-  document.documentElement.style.setProperty("--sara-zoom-scale", zoomValue);
-  document.documentElement.style.zoom = zoomValue;
+  if (root.style.getPropertyValue("--sara-zoom-scale") !== zoomValue) {
+    root.style.setProperty("--sara-zoom-scale", zoomValue);
+    root.style.zoom = zoomValue;
+  }
   const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (metaThemeColor) {
     metaThemeColor.content = theme.tokens["--theme-bg-canvas"];
+  }
+  if (isThemeChange) {
+    // Force a single synchronous style flush so every element snaps to the new theme simultaneously.
+    void root.offsetHeight;
+    const clear = () => {
+      root.removeAttribute("data-theme-switching");
+    };
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(clear);
+      });
+    } else {
+      clear();
+    }
   }
   return theme;
 }

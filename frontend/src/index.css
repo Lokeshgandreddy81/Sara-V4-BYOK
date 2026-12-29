@@ -1603,6 +1603,13 @@ select:focus-visible,
   }
 }
 
+/* Disable CSS transitions for one frame during theme switches so every surface snaps simultaneously. */
+html[data-theme-switching="true"] *,
+html[data-theme-switching="true"] *::before,
+html[data-theme-switching="true"] *::after {
+  transition: none !important;
+}
+
 /* Google-grade sidebar drawer transitions */
 .results-sidebar {
   width: 100%;

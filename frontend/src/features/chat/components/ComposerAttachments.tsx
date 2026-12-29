@@ -1,7 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LoaderCircle, X } from "lucide-react";
 import type { ChatAttachmentFile } from "../../../app/files/chatAttachments";
+
+const LazyPdfCanvasPages = React.lazy(() =>
+  import("../../chapters/publicApi").then((mod) => ({
+    default: mod.PdfCanvasPages,
+  }))
+);
 
 export type AttachmentKind = "image" | "pdf" | "spreadsheet" | "code" | "text";
 
@@ -150,25 +156,17 @@ const AttachmentSidePreviewPanel: React.FC<AttachmentSidePreviewPanelProps> = ({
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto bg-[var(--surface-raised,#fafafa)]">
-        {showPdfFrame ? (
-          <object
-            data={file.previewUrl}
-            type="application/pdf"
-            aria-label={`PDF preview: ${file.name}`}
-            className="block h-full w-full border-0 bg-[var(--surface-raised,#fafafa)]"
+        {showPdfFrame && file.previewUrl ? (
+          <Suspense
+            fallback={
+              <div className="flex h-full items-center justify-center gap-2 p-6 text-xs text-[var(--text-muted,#808080)]">
+                <LoaderCircle size={14} className="animate-spin" aria-hidden="true" />
+                <span>Rendering PDF…</span>
+              </div>
+            }
           >
-            <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-xs text-[var(--text-weak,#5c5c5c)]">
-              <p className="m-0">Inline PDF preview is unavailable in this browser.</p>
-              <a
-                href={file.previewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-[var(--text-strong,#161616)] underline underline-offset-2"
-              >
-                Open {file.name}
-              </a>
-            </div>
-          </object>
+            <LazyPdfCanvasPages url={file.previewUrl} className="w-full flex flex-col gap-3 p-4" />
+          </Suspense>
         ) : file.content ? (
           <pre className="m-0 min-h-full whitespace-pre-wrap break-words bg-[var(--surface-base,#ffffff)] p-5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-strong,#161616)]">
             {file.content}
