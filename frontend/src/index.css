@@ -3928,133 +3928,197 @@ html[data-theme-switching="true"] *::after {
   color: var(--text-strong, #161616);
 }
 
-/* Option B: Electric Graphite Glint typewriter entrance for /code composer pill */
-@keyframes coding-pill-rim-glint {
+/* Option 1: Apple Hairline Sheen — unified 420ms activation sheen with distinct per-command accents */
+.slash-pill-sheen,
+.slash-prefix-sheen {
+  --slash-accent: #737373;
+}
+
+/* Light-theme per-command accent palette (distinct, WCAG-friendly muted tones) */
+[data-slash-accent="coding"] { --slash-accent: #4f46e5; }
+[data-slash-accent="debug"] { --slash-accent: #e11d48; }
+[data-slash-accent="sql"] { --slash-accent: #0284c7; }
+[data-slash-accent="teachback"] { --slash-accent: #7c3aed; }
+[data-slash-accent="notes"] { --slash-accent: #b45309; }
+[data-slash-accent="draw"] { --slash-accent: #db2777; }
+[data-slash-accent="flashcards"] { --slash-accent: #059669; }
+[data-slash-accent="teaching"] { --slash-accent: #2563eb; }
+[data-slash-accent="diagnose"] { --slash-accent: #0d9488; }
+[data-slash-accent="practice"] { --slash-accent: #ea580c; }
+[data-slash-accent="plan"] { --slash-accent: #7e22ce; }
+[data-slash-accent="grill-me"] { --slash-accent: #d97706; }
+[data-slash-accent="learn"] { --slash-accent: #16a34a; }
+[data-slash-accent="review"] { --slash-accent: #0891b2; }
+[data-slash-accent="browser"] { --slash-accent: #3b82f6; }
+[data-slash-accent="goal"] { --slash-accent: #c2410c; }
+
+/* Dark-theme per-command accent palette (soft luminous editorial tones on warm charcoal) */
+[data-color-scheme="dark"] [data-slash-accent="coding"] { --slash-accent: #818cf8; }
+[data-color-scheme="dark"] [data-slash-accent="debug"] { --slash-accent: #fb7185; }
+[data-color-scheme="dark"] [data-slash-accent="sql"] { --slash-accent: #38bdf8; }
+[data-color-scheme="dark"] [data-slash-accent="teachback"] { --slash-accent: #a78bfa; }
+[data-color-scheme="dark"] [data-slash-accent="notes"] { --slash-accent: #fbbf24; }
+[data-color-scheme="dark"] [data-slash-accent="draw"] { --slash-accent: #f472b6; }
+[data-color-scheme="dark"] [data-slash-accent="flashcards"] { --slash-accent: #34d399; }
+[data-color-scheme="dark"] [data-slash-accent="teaching"] { --slash-accent: #60a5fa; }
+[data-color-scheme="dark"] [data-slash-accent="diagnose"] { --slash-accent: #2dd4bf; }
+[data-color-scheme="dark"] [data-slash-accent="practice"] { --slash-accent: #fb923c; }
+[data-color-scheme="dark"] [data-slash-accent="plan"] { --slash-accent: #c084fc; }
+[data-color-scheme="dark"] [data-slash-accent="grill-me"] { --slash-accent: #f59e0b; }
+[data-color-scheme="dark"] [data-slash-accent="learn"] { --slash-accent: #4ade80; }
+[data-color-scheme="dark"] [data-slash-accent="review"] { --slash-accent: #22d3ee; }
+[data-color-scheme="dark"] [data-slash-accent="browser"] { --slash-accent: #93c5fd; }
+[data-color-scheme="dark"] [data-slash-accent="goal"] { --slash-accent: #e2a76f; }
+
+@keyframes slash-pill-enter {
   0% {
-    border-color: rgba(99, 102, 241, 0.45);
-    box-shadow: 0 0 14px rgba(129, 140, 248, 0.18);
-  }
-  55% {
-    border-color: rgba(129, 140, 248, 0.48);
-    box-shadow: 0 0 16px rgba(129, 140, 248, 0.16);
+    opacity: 0.4;
+    transform: translateY(2px) scale(0.985);
   }
   100% {
-    border-color: var(--border-weak, rgba(0, 0, 0, 0.12));
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slash-sheen-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes slash-pill-rim-settle {
+  0% {
+    border-color: color-mix(in srgb, var(--slash-accent) 62%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--slash-accent) 14%, transparent);
+  }
+  100% {
+    border-color: color-mix(in srgb, var(--slash-accent) 28%, var(--border-weak, rgba(0, 0, 0, 0.12)));
     box-shadow: none;
   }
 }
 
-@keyframes coding-pill-icon-glint {
+@keyframes slash-pill-rim-settle-dark {
   0% {
-    color: #6366f1;
-  }
-  55% {
-    color: #818cf8;
+    border-color: color-mix(in srgb, var(--slash-accent) 68%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--slash-accent) 16%, transparent);
   }
   100% {
-    color: currentColor;
+    border-color: color-mix(in srgb, var(--slash-accent) 30%, rgba(255, 255, 255, 0.12));
+    box-shadow: none;
   }
 }
 
-@keyframes coding-pill-type-reveal {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    background-position: 0% 50%;
-  }
-  58% {
-    clip-path: inset(0 0% 0 0);
-    background-position: 55% 50%;
-  }
-  88% {
-    clip-path: inset(0 0% 0 0);
-    background-position: 100% 50%;
-  }
-  100% {
-    clip-path: inset(0 0% 0 0);
-    background-position: 100% 50%;
-    color: var(--text-strong, #161616);
-    -webkit-text-fill-color: currentColor;
-  }
-}
-
-@keyframes coding-pill-caret-fade {
-  0%,
-  52% {
-    opacity: 1;
-    transform: translateY(-50%) scaleY(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-50%) scaleY(0.7);
-  }
-}
-
-.coding-pill-graphite {
+.slash-pill-sheen {
   position: relative;
-  animation: coding-pill-rim-glint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  border: 1px solid color-mix(in srgb, var(--slash-accent) 28%, var(--border-weak, rgba(0, 0, 0, 0.12)));
+  background: color-mix(in srgb, var(--slash-accent) 7%, var(--surface-raised, #fafafa));
+  color: var(--text-strong, #161616);
+  animation:
+    slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both,
+    slash-pill-rim-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
-[data-color-scheme="dark"] .coding-pill-graphite {
-  background: #19191c;
+.slash-pill-sheen > svg:first-of-type {
+  color: var(--slash-accent);
 }
 
-.coding-pill-graphite-icon {
-  animation: coding-pill-icon-glint 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+[data-color-scheme="dark"] .slash-pill-sheen {
+  border-color: color-mix(in srgb, var(--slash-accent) 30%, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--slash-accent) 10%, var(--surface-inset, #31312d));
+  color: var(--text-strong, #eae9e4);
+  animation:
+    slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both,
+    slash-pill-rim-settle-dark 480ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
-.coding-pill-graphite-label {
-  position: relative;
-  display: inline-block;
-  background-image: linear-gradient(
-    90deg,
-    var(--text-strong, #161616) 0%,
-    #6366f1 36%,
-    #818cf8 54%,
-    var(--text-strong, #161616) 85%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: coding-pill-type-reveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+/* Clipped sheen layer so child popovers (e.g. /coding language menu) are never clipped */
+.slash-sheen-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-[data-color-scheme="dark"] .coding-pill-graphite-label {
-  background-image: linear-gradient(
-    90deg,
-    #f4f4f5 0%,
-    #a5b4fc 36%,
-    #ffffff 52%,
-    #818cf8 68%,
-    #f4f4f5 100%
-  );
-}
-
-.coding-pill-graphite-label::after {
+.slash-sheen-overlay::after {
   content: "";
   position: absolute;
-  top: 50%;
-  right: -3px;
-  width: 1.5px;
-  height: 12px;
-  border-radius: 1px;
-  background: #818cf8;
-  box-shadow: 0 0 8px rgba(129, 140, 248, 0.85);
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 20%,
+    color-mix(in srgb, var(--slash-accent) 32%, rgba(255, 255, 255, 0.65)) 48%,
+    color-mix(in srgb, var(--slash-accent) 16%, transparent) 62%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  animation: slash-sheen-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+[data-color-scheme="dark"] .slash-sheen-overlay::after {
+  background: linear-gradient(
+    108deg,
+    transparent 22%,
+    color-mix(in srgb, var(--slash-accent) 42%, rgba(255, 255, 255, 0.25)) 48%,
+    color-mix(in srgb, var(--slash-accent) 18%, transparent) 62%,
+    transparent 78%
+  );
+}
+
+/* Inline composer prefixes (/plan, /grill-me, /learn, /practice, /review, /browser, /flashcards, /goal) */
+.slash-prefix-sheen,
+.goal-inline-prefix.slash-prefix-sheen,
+[data-color-scheme="dark"] .goal-inline-prefix.slash-prefix-sheen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--slash-accent);
+  animation: slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.slash-prefix-sheen .goal-inline-divider,
+[data-color-scheme="dark"] .slash-prefix-sheen .goal-inline-divider {
+  background: color-mix(in srgb, var(--slash-accent) 45%, transparent);
+}
+
+.slash-prefix-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    108deg,
+    transparent 22%,
+    color-mix(in srgb, var(--slash-accent) 28%, rgba(255, 255, 255, 0.45)) 48%,
+    color-mix(in srgb, var(--slash-accent) 12%, transparent) 62%,
+    transparent 80%
+  );
   pointer-events: none;
-  animation: coding-pill-caret-fade 0.85s ease-out 1 forwards;
+  transform: translateX(-140%);
+  animation: slash-sheen-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+[data-color-scheme="dark"] .slash-prefix-sheen::after {
+  background: linear-gradient(
+    108deg,
+    transparent 24%,
+    color-mix(in srgb, var(--slash-accent) 36%, rgba(255, 255, 255, 0.18)) 48%,
+    color-mix(in srgb, var(--slash-accent) 14%, transparent) 62%,
+    transparent 78%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coding-pill-graphite,
-  .coding-pill-graphite-icon,
-  .coding-pill-graphite-label {
+  .slash-pill-sheen,
+  .slash-prefix-sheen {
     animation: none;
-    color: var(--text-strong, #161616);
-    -webkit-text-fill-color: currentColor;
-    background-image: none;
   }
-  .coding-pill-graphite-label::after {
+  .slash-sheen-overlay,
+  .slash-prefix-sheen::after {
     display: none;
   }
 }

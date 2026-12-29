@@ -3491,14 +3491,18 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 data-testid="coding-language-picker"
                 className="flex flex-wrap items-center gap-1.5 px-3 pt-2.5"
               >
-                <span className="coding-pill-graphite inline-flex items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--text-strong,#161616)]">
+                <span
+                  data-slash-accent="coding"
+                  className="slash-pill-sheen inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium"
+                >
+                  <span className="slash-sheen-overlay" aria-hidden="true" />
                   <Code2
                     size={12.5}
                     strokeWidth={1.85}
-                    className="coding-pill-graphite-icon shrink-0"
+                    className="shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="coding-pill-graphite-label">Coding</span>
+                  <span>Coding</span>
                   <span
                     aria-hidden="true"
                     className="mx-0.5 h-3 w-[1px] bg-[var(--border-weak,rgba(0,0,0,0.14))]"
@@ -3647,13 +3651,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <button
                 type="button"
                 data-testid="plan-drafting-pill"
+                data-slash-accent="plan"
                 onClick={() => {
                   setIsDraftingPlan(false);
                   onChangeSwarmMode?.("auto");
                 }}
                 title="Click, press Backspace, or press Shift+Tab to exit plan mode"
                 aria-label="Exit plan mode"
-                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                   visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                     ? "pt-2.5"
                     : "pt-4"
@@ -3671,13 +3676,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <button
                 type="button"
                 data-testid="grill-me-drafting-pill"
+                data-slash-accent="grill-me"
                 onClick={() => {
                   setIsDraftingGrillMe(false);
                   onChangeSwarmMode?.("auto");
                 }}
                 title="Click or press Backspace to exit grill-me mode"
                 aria-label="Exit grill-me mode"
-                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                   visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                     ? "pt-2.5"
                     : "pt-4"
@@ -3700,10 +3706,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <button
                 type="button"
                 data-testid="learn-drafting-pill"
+                data-slash-accent="learn"
                 onClick={() => setIsDraftingLearn(false)}
                 title="Click or press Backspace to exit learn mode"
                 aria-label="Exit learn mode"
-                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                   visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                     ? "pt-2.5"
                     : "pt-4"
@@ -3731,10 +3738,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 <button
                   type="button"
                   data-testid="practice-drafting-pill"
+                  data-slash-accent="practice"
                   onClick={() => setIsDraftingPractice(false)}
                   title="Click or press Backspace to exit practice mode"
                   aria-label="Exit practice mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                     visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                       ? "pt-2.5"
                       : "pt-4"
@@ -3758,10 +3766,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 <button
                   type="button"
                   data-testid="review-drafting-pill"
+                  data-slash-accent="review"
                   onClick={() => setIsDraftingReview(false)}
                   title="Click or press Backspace to exit review mode"
                   aria-label="Exit review mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                     visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                       ? "pt-2.5"
                       : "pt-4"
@@ -3786,10 +3795,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 <button
                   type="button"
                   data-testid="browser-drafting-pill"
+                  data-slash-accent="browser"
                   onClick={() => setIsDraftingBrowser(false)}
                   title="Click or press Backspace to exit browser mode"
                   aria-label="Exit browser mode"
-                  className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                  className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                     visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                       ? "pt-2.5"
                       : "pt-4"
@@ -3815,10 +3825,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <button
                 type="button"
                 data-testid="flashcards-drafting-pill"
+                data-slash-accent="flashcards"
                 onClick={() => setIsDraftingFlashcards(false)}
                 title="Click or press Backspace to exit flashcards mode"
                 aria-label="Exit flashcards mode"
-                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                   visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                     ? "pt-2.5"
                     : "pt-4"
@@ -3836,10 +3847,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               <button
                 type="button"
                 data-testid="goal-drafting-pill"
+                data-slash-accent="goal"
                 onClick={onCancelGoalDraft}
                 title="Click or press Backspace to exit goal mode"
                 aria-label="Exit goal mode"
-                className={`goal-inline-prefix inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
+                className={`goal-inline-prefix slash-prefix-sheen inline-flex shrink-0 cursor-pointer items-center gap-1.5 border-0 bg-transparent ps-4 pe-1.5 ${
                   visibleAttachments.length > 0 || visibleIsReadingFiles || quotes.length > 0
                     ? "pt-2.5"
                     : "pt-4"

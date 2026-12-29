@@ -548,23 +548,7 @@ export function AgentSwarmPanel({
             />
           </button>
           <div className="chat-activity-collapse" data-open={isExpanded} aria-hidden={!isExpanded}>
-            <div>
-              {accountingLabel && (
-                <div className="pt-1 pb-0.5 text-[11px] font-normal tabular-nums text-[var(--text-muted,#808080)]">
-                  <span
-                    data-testid="swarm-total-tokens"
-                    title={[
-                      totalTokensLabel &&
-                        `${totalSwarmTokens.toLocaleString()} reported specialist tokens`,
-                      costLabel,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  >
-                    {accountingLabel}
-                  </span>
-                </div>
-              )}
+            <div className="ml-1.5 mt-1 border-l border-[var(--border-weak,rgba(0,0,0,0.1))] pb-1 pl-3.5">
               {swarm.agents.length > 1 && hasDependencyGraph && (
                 <div
                   role="group"
@@ -658,14 +642,14 @@ export function AgentSwarmPanel({
                             >
                               <div
                                 data-component="task-tool-surface"
-                                className="flex min-w-0 flex-1 items-center gap-x-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 max-sm:flex-wrap"
+                                className="-ml-2 flex min-w-0 flex-1 items-center gap-x-2 rounded-[7px] bg-transparent px-2 py-1.5 transition-colors group-hover:bg-[var(--surface-raised,#fafafa)] max-sm:flex-wrap"
                               >
                                 {agent.status === "running" && (
                                   <SubagentProgressIndicator testId="subagent-progress-indicator" />
                                 )}
                                 <span
                                   data-component="task-tool-title"
-                                  className="h-5 shrink-0 text-[13px] font-[530] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)]"
+                                  className="h-5 shrink-0 text-[13px] font-[500] leading-5 tracking-[-0.02px] text-[var(--text-strong,#161616)]"
                                 >
                                   {agent.name}
                                 </span>
@@ -673,7 +657,7 @@ export function AgentSwarmPanel({
                                   <span
                                     data-testid="chat-agent-model-tag"
                                     title={modelTag}
-                                    className="hidden max-w-[9rem] shrink truncate rounded-full px-1.5 text-[11px] font-[440] text-[var(--text-muted,#808080)] sm:inline"
+                                    className="hidden max-w-[10rem] shrink truncate text-[11px] font-[440] text-[var(--text-muted,#808080)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 sm:inline"
                                   >
                                     {modelTag}
                                   </span>
@@ -785,16 +769,16 @@ export function AgentSwarmPanel({
                 )}
               </div>
               {roster.controls}
-              <ActivityTimeline activities={activities} />
+              <ActivityTimeline activities={activities} embedded />
               {coordinationMessages.length > 0 && (
                 <section
                   aria-label="Agent coordination"
-                  className="mt-3 border-t border-black/[0.06] pt-3"
+                  className="mt-2.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-2.5"
                 >
-                  <h3 className="mb-2 text-[13px] font-[530] tracking-[-0.04px] text-[var(--text-strong,#161616)]">
+                  <h3 className="mb-1.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)]">
                     Coordination history
                   </h3>
-                  <ol className="space-y-1.5">
+                  <ol className="space-y-1">
                     {coordination.items.map((message) => {
                       const from =
                         message.from === "coordinator"
@@ -850,9 +834,9 @@ export function AgentSwarmPanel({
                           {status ? (
                             <span
                               data-testid="coordination-reply-status"
-                              className="rounded-full bg-[var(--surface-inset,#f5f5f5)] px-2 py-0.5 text-[11px] font-[500] text-[var(--text-weak,#5c5c5c)]"
+                              className="text-[11px] font-[440] text-[var(--text-muted,#808080)]"
                             >
-                              {status}
+                              · {status}
                             </span>
                           ) : null}
                         </li>
@@ -863,6 +847,22 @@ export function AgentSwarmPanel({
                 </section>
               )}
               <CoordinationSummary swarm={swarm} />
+              {accountingLabel && (
+                <div className="mt-2 text-[11px] font-normal tabular-nums text-[var(--text-muted,#808080)]">
+                  <span
+                    data-testid="swarm-total-tokens"
+                    title={[
+                      totalTokensLabel &&
+                        `${totalSwarmTokens.toLocaleString()} reported specialist tokens`,
+                      costLabel,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {accountingLabel}
+                  </span>
+                </div>
+              )}
               {onSelectiveRerun && teamPresets.length > 0 && !isDelegating && !hasRunningAgents && (
                 <section
                   aria-label="Selective re-execution"

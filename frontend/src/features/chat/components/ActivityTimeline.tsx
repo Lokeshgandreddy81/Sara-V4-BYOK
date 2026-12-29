@@ -192,8 +192,10 @@ function ActivityRow({ activity }: { activity: LiveChatActivity }) {
 /** The steps behind an answer, in the order they happened. */
 export function ActivityTimeline({
   activities,
+  embedded = false,
 }: {
   activities?: readonly LiveChatActivity[] | undefined;
+  embedded?: boolean;
 }) {
   const shown = activities?.filter((activity) => !isShownElsewhere(activity.toolName)) ?? [];
   if (shown.length === 0) return null;
@@ -203,7 +205,11 @@ export function ActivityTimeline({
       role="list"
       aria-label="Steps"
       data-testid="chat-activity-timeline"
-      className="ml-1.5 space-y-1.5 border-l border-[color-mix(in_srgb,var(--text-muted,#5c616a)_24%,transparent)] pb-1 pt-0.5 pl-3.5"
+      className={
+        embedded
+          ? "mt-2 space-y-1 pb-0.5"
+          : "ml-1.5 space-y-1.5 border-l border-[color-mix(in_srgb,var(--text-muted,#5c616a)_24%,transparent)] pb-1 pt-0.5 pl-3.5"
+      }
     >
       {shown.map((activity, index) => {
         const previous = index > 0 ? shown[index - 1] : undefined;

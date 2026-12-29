@@ -154,10 +154,11 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
       className="inline-flex flex-wrap items-center gap-1.5"
     >
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full border-0 bg-[var(--surface-inset,rgba(0,0,0,0.05))] px-2 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] ${
-          isCoding ? "coding-pill-graphite" : ""
-        }`}
+        key={metadata.mode}
+        data-slash-accent={metadata.mode}
+        className="slash-pill-sheen inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium"
       >
+        <span className="slash-sheen-overlay" aria-hidden="true" />
         {isDraw ? (
           <Pen size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isNotes ? (
@@ -169,12 +170,7 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
         ) : isDebug ? (
           <Bug size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isCoding ? (
-          <Code2
-            size={12.5}
-            strokeWidth={1.85}
-            className="coding-pill-graphite-icon shrink-0"
-            aria-hidden="true"
-          />
+          <Code2 size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isFlashcards ? (
           <Layers size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         ) : isTeaching ? (
@@ -184,7 +180,7 @@ export const TeachingPracticeModePill: React.FC<TeachingPracticeModePillProps> =
         ) : (
           <Target size={12.5} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         )}
-        <span className={isCoding ? "coding-pill-graphite-label" : undefined}>{phaseLabel}</span>
+        <span>{phaseLabel}</span>
         {diagnoseProgress && (
           <>
             {metaDot}
