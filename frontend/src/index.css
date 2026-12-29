@@ -3990,36 +3990,12 @@ html[data-theme-switching="true"] *::after {
   }
 }
 
-@keyframes slash-pill-rim-settle {
-  0% {
-    border-color: color-mix(in srgb, var(--slash-accent) 62%, transparent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--slash-accent) 14%, transparent);
-  }
-  100% {
-    border-color: color-mix(in srgb, var(--slash-accent) 28%, var(--border-weak, rgba(0, 0, 0, 0.12)));
-    box-shadow: none;
-  }
-}
-
-@keyframes slash-pill-rim-settle-dark {
-  0% {
-    border-color: color-mix(in srgb, var(--slash-accent) 68%, transparent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--slash-accent) 16%, transparent);
-  }
-  100% {
-    border-color: color-mix(in srgb, var(--slash-accent) 30%, rgba(255, 255, 255, 0.12));
-    box-shadow: none;
-  }
-}
-
 .slash-pill-sheen {
   position: relative;
-  border: 1px solid color-mix(in srgb, var(--slash-accent) 28%, var(--border-weak, rgba(0, 0, 0, 0.12)));
-  background: color-mix(in srgb, var(--slash-accent) 7%, var(--surface-raised, #fafafa));
+  border: 0;
+  background: color-mix(in srgb, var(--slash-accent) 9%, var(--surface-raised, #fafafa));
   color: var(--text-strong, #161616);
-  animation:
-    slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both,
-    slash-pill-rim-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  animation: slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
 .slash-pill-sheen > svg:first-of-type {
@@ -4027,12 +4003,10 @@ html[data-theme-switching="true"] *::after {
 }
 
 [data-color-scheme="dark"] .slash-pill-sheen {
-  border-color: color-mix(in srgb, var(--slash-accent) 30%, rgba(255, 255, 255, 0.12));
-  background: color-mix(in srgb, var(--slash-accent) 10%, var(--surface-inset, #31312d));
+  border: 0;
+  background: color-mix(in srgb, var(--slash-accent) 13%, var(--surface-inset, #31312d));
   color: var(--text-strong, #eae9e4);
-  animation:
-    slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both,
-    slash-pill-rim-settle-dark 480ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  animation: slash-pill-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
 }
 
 /* Clipped sheen layer so child popovers (e.g. /coding language menu) are never clipped */
