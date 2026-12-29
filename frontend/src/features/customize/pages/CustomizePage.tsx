@@ -641,7 +641,9 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                       ? "Memory"
                       : activeCategory === "Usage"
                         ? "Usage"
-                        : activeCategory}
+                        : activeCategory === "Connectors"
+                          ? "Plugins"
+                          : activeCategory}
               </h1>
               <p className="mt-1 text-[13px] text-[var(--text-muted)]">
                 {activeCategory === "Providers"
@@ -685,7 +687,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                               : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-normal"
                           }`}
                         >
-                          <span>{cat}</span>
+                          <span>{cat === "Connectors" ? "Plugins" : cat}</span>
                           {cat === "Providers" && connectedCount > 0 && (
                             <span
                               className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${

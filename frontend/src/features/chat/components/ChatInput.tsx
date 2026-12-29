@@ -160,7 +160,7 @@ import { ComposerToolMenus, type ComposerToolCategory } from "./ComposerToolMenu
 
 const ProjectsIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 15,
-  className = "text-neutral-500 group-hover:text-neutral-900 shrink-0",
+  className = "text-[var(--text-muted,#737373)] group-hover:text-[var(--text-strong,#161616)] shrink-0",
 }) => (
   <svg
     width={size}
@@ -4881,7 +4881,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                     <div className="mb-2">
                                       <div className="w-full text-left px-2.5 py-2 rounded-[6px] flex items-center justify-between bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium border-0">
                                         <span className="min-w-0">
-                                          <span className="block truncate text-[13px] font-semibold text-neutral-950">
+                                          <span className="block truncate text-[13px] font-semibold text-[var(--text-strong,#161616)]">
                                             {stripFreeSuffix(selectedInMore.name)}
                                           </span>
                                           <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
@@ -4892,7 +4892,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                         </span>
                                         <Check
                                           size={14}
-                                          className="text-neutral-900 shrink-0 stroke-[2.25]"
+                                          className="text-[var(--text-strong,#161616)] shrink-0 stroke-[2.25]"
                                         />
                                       </div>
                                     </div>
@@ -4955,7 +4955,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                             {isSelected && (
                                               <Check
                                                 size={14}
-                                                className="text-neutral-900 shrink-0 stroke-[2.25]"
+                                                className="text-[var(--text-strong,#161616)] shrink-0 stroke-[2.25]"
                                               />
                                             )}
                                           </button>
@@ -5040,7 +5040,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     {isSelected && !googleModelNotListed && (
                                                       <Check
                                                         size={14}
-                                                        className="shrink-0 text-neutral-900"
+                                                        className="shrink-0 text-[var(--text-strong,#161616)]"
                                                       />
                                                     )}
                                                   </button>
@@ -5060,7 +5060,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                   }`}
                                                 >
                                                   <span className="min-w-0">
-                                                    <span className="block truncate font-mono text-[12.5px] font-semibold leading-snug text-neutral-950">
+                                                    <span className="block truncate font-mono text-[12.5px] font-semibold leading-snug text-[var(--text-strong,#161616)]">
                                                       {configuredCustomModelId}
                                                     </span>
                                                     <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
@@ -5070,7 +5070,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                   {selectedModel === "custom-model" && (
                                                     <Check
                                                       size={14}
-                                                      className="shrink-0 text-neutral-900"
+                                                      className="shrink-0 text-[var(--text-strong,#161616)]"
                                                     />
                                                   )}
                                                 </button>
@@ -5106,7 +5106,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     {isLiveSelected && (
                                                       <Check
                                                         size={14}
-                                                        className="shrink-0 text-neutral-900"
+                                                        className="shrink-0 text-[var(--text-strong,#161616)]"
                                                       />
                                                     )}
                                                   </button>
@@ -5362,8 +5362,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       isContextMenuOpen ||
                       contextMeter.tone !== "normal" ||
                       contextUsage.isCompacting
-                        ? "bg-neutral-100 text-neutral-900 font-medium"
-                        : "font-[440] text-neutral-500 hover:bg-neutral-100/80 hover:text-neutral-900"
+                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)] font-medium"
+                        : "font-[440] text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)]"
                     }`}
                   >
                     {contextUsage.isCompacting ? (

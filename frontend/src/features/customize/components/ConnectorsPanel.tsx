@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { CatalogLogo } from "./CatalogLogo";
 import { CONNECTOR_CARD_RETURN_KEY } from "./ConnectorCard";
 import { DirectoryToolbar } from "./DirectoryToolbar";
-import { ExternalLink, Globe, KeyRound, Plug, RefreshCw, Trash2 } from "lucide-react";
+import { ExternalLink, Globe, KeyRound, Plug, Plus, RefreshCw, Trash2 } from "lucide-react";
 import {
   CONNECTOR_CATALOG,
   CONNECTOR_CATEGORIES,
@@ -39,11 +39,13 @@ interface ConnectorsPanelProps {
 }
 
 const inputClass =
-  "h-9 w-full rounded-lg border-0 bg-neutral-100 px-3 text-[12.5px] text-neutral-800 outline-none";
+  "h-9 w-full rounded-lg border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-3 text-[12.5px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.24))]";
 const primaryButtonClass =
-  "shrink-0 cursor-pointer rounded-full border-0 bg-neutral-700 px-4 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-neutral-800 disabled:cursor-default disabled:opacity-50";
+  "shrink-0 cursor-pointer rounded-full border-0 bg-[var(--text-strong,#161616)] px-4 py-1.5 text-[11.5px] font-medium text-[var(--surface-base,#ffffff)] transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-45";
 const quietButtonClass =
-  "inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50";
+  "inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-2.5 py-1 text-[11.5px] text-[var(--text-muted,#737373)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] disabled:opacity-50";
+const addIconButtonClass =
+  "inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#ededed)] text-[var(--text-weak,#525252)] opacity-0 transition-opacity duration-150 group-hover/plugin:opacity-100 focus-visible:opacity-100 hover:text-[var(--text-strong,#161616)] disabled:cursor-default disabled:opacity-40 max-sm:opacity-100";
 
 type Filter = "All" | "Connected" | ConnectorCategory;
 
@@ -85,58 +87,63 @@ function WebSearchRow({
   };
 
   return (
-    <section className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]">
-      <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#5c5c5c)]">
-            <Globe size={14} strokeWidth={1.8} />
-          </span>
-          <div className="min-w-0">
-            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
+    <section
+      className={`group/plugin w-full rounded-[12px] transition-colors ${
+        connected
+          ? "px-3 py-2.5 hover:bg-[var(--surface-raised,#fafafa)]"
+          : "px-3 py-3 hover:bg-[var(--surface-raised,#fafafa)]"
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center text-[var(--text-weak,#5c5c5c)]">
+          <Globe size={20} strokeWidth={1.75} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="truncate text-[14px] font-medium leading-5 text-[var(--text-strong,#161616)]">
               Web search
-            </div>
-            <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
-              Web search · Lets Sara search the web in chats with your own key (Tavily, Brave or
-              Serper).
-            </div>
+            </span>
+          </div>
+          {!connected && (
+            <p className="mt-0.5 line-clamp-1 text-[12.5px] leading-[18px] text-[var(--text-weak,#5c5c5c)]">
+              Search the web in chats using your Tavily, Brave, or Serper key
+            </p>
+          )}
+          <div className="mt-0.5 truncate text-[11.5px] leading-4 text-[var(--text-muted,#808080)]">
+            {connected
+              ? `Plugin · Connected via ${connected.name}`
+              : "Plugin · API key"}
           </div>
         </div>
 
-        <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
-          {connected ? `Connected · ${connected.name}` : "Not connected"}
-        </span>
-
-        <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 whitespace-nowrap sm:col-span-1">
+        <div className="flex shrink-0 items-center gap-1.5 self-center">
           {connected ? (
             <button
               type="button"
               disabled={busy}
               onClick={() => void run(() => removeWebSearchKey(userId))}
-              className={`${quietButtonClass} hover:text-rose-700`}
+              className={`${quietButtonClass} hover:text-rose-600`}
             >
               <Trash2 size={12} /> Remove
             </button>
           ) : (
-            <>
-              <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                API key
-              </span>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => setOpen((value) => !value)}
-                className={primaryButtonClass}
-              >
-                {open ? "Cancel" : "Add key"}
-              </button>
-            </>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setOpen((value) => !value)}
+              aria-label={open ? "Cancel Web search setup" : "Add Web search"}
+              title={open ? "Cancel" : "Add Web search"}
+              className={addIconButtonClass}
+            >
+              <Plus size={15} strokeWidth={1.85} className={open ? "rotate-45 transition-transform" : "transition-transform"} />
+            </button>
           )}
         </div>
       </div>
 
       {open && !connected && (
         <form
-          className="flex flex-col gap-2.5 border-t border-neutral-100 px-4 py-3 sm:px-5"
+          className="mt-3 flex flex-col gap-2.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-3"
           onSubmit={(event) => {
             event.preventDefault();
             if (!key.trim()) return;
@@ -155,8 +162,8 @@ function WebSearchRow({
                 aria-pressed={service === id}
                 className={`cursor-pointer rounded-full border-0 px-3 py-1 text-[11.5px] transition-colors ${
                   service === id
-                    ? "bg-neutral-700 font-medium text-white"
-                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                    ? "bg-[var(--text-strong,#161616)] font-medium text-[var(--surface-base,#ffffff)]"
+                    : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                 }`}
               >
                 {WEB_SEARCH_SERVICES[id].name}
@@ -178,21 +185,20 @@ function WebSearchRow({
               {busy ? "Checking…" : "Save"}
             </button>
           </div>
-          <p className="text-[11px] text-neutral-400">
+          <p className="text-[11px] text-[var(--text-muted,#808080)]">
             <a
               href={WEB_SEARCH_SERVICES[service].keyUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900"
+              className="inline-flex items-center gap-1 text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)]"
             >
               Get a {WEB_SEARCH_SERVICES[service].name} key <ExternalLink size={10} />
             </a>{" "}
-            · Saving runs one test search with your key. Searches are billed to your account with
-            that service.
+            · Saving runs one test search with your key.
           </p>
         </form>
       )}
-      {error && <p className="px-4 pb-3 text-[12px] text-rose-700 sm:px-5">{error}</p>}
+      {error && <p className="mt-2 text-[12px] text-rose-500">{error}</p>}
     </section>
   );
 }
@@ -222,42 +228,57 @@ function CatalogCard({
   const [token, setToken] = useState("");
   const needsReconnect = Boolean(connectedServer?.needsReconnect);
   return (
-    <section className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]">
-      <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
-        <div className="flex min-w-0 items-center gap-3">
+    <section
+      className={`group/plugin w-full rounded-[12px] transition-colors ${
+        connected
+          ? "px-3 py-2.5 hover:bg-[var(--surface-raised,#fafafa)]"
+          : "px-3 py-3 hover:bg-[var(--surface-raised,#fafafa)]"
+      }`}
+    >
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center">
           <CatalogLogo
             id={connector.id}
             name={connector.name}
             category={connector.category}
-            size={24}
+            size={30}
           />
-          <div className="min-w-0">
-            <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="truncate text-[14px] font-medium leading-5 text-[var(--text-strong,#161616)]">
               {connector.name}
-            </div>
-            <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
-              {connector.category} · {connector.description}
-            </div>
+            </span>
+            {needsReconnect && (
+              <span className="shrink-0 text-[11px] font-medium text-rose-500">
+                Sign-in expired
+              </span>
+            )}
+          </div>
+          {!connected && (
+            <p className="mt-0.5 line-clamp-1 text-[12.5px] leading-[18px] text-[var(--text-weak,#5c5c5c)]">
+              {connector.description}
+            </p>
+          )}
+          <div className="mt-0.5 flex items-center gap-1.5 truncate text-[11.5px] leading-4 text-[var(--text-muted,#808080)]">
+            <span>
+              {connected
+                ? `Plugin · ${connector.category}`
+                : `${connector.category} · ${connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}`}
+            </span>
+            <a
+              href={connector.docsUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="hidden items-center gap-0.5 text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] group-hover/plugin:inline-flex"
+            >
+              · Docs <ExternalLink size={9} />
+            </a>
           </div>
         </div>
 
-        <span
-          className={`provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] select-none sm:text-[12.5px] ${
-            needsReconnect ? "text-rose-700" : "text-neutral-600"
-          }`}
-        >
-          {connected ? (needsReconnect ? "Sign-in expired" : "Connected") : "Not connected"}
-        </span>
-
-        <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 whitespace-nowrap sm:col-span-1">
-          <a
-            href={connector.docsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-1 text-[12px] text-neutral-500 hover:text-neutral-900 sm:inline-flex sm:text-[12.5px]"
-          >
-            Docs <ExternalLink size={11} />
-          </a>
+        <div className="flex shrink-0 items-center gap-1 self-center">
           {connected ? (
             <>
               {connector.ownOAuthClient && onChangeOAuthClient && (
@@ -286,35 +307,36 @@ function CatalogCard({
                   disabled={busy}
                   onClick={onRemove}
                   aria-label={`Remove ${connector.name}`}
-                  className={`${quietButtonClass} hover:text-rose-700`}
+                  className={`${quietButtonClass} hover:text-rose-600`}
                 >
                   <Trash2 size={12} /> Remove
                 </button>
               )}
             </>
           ) : (
-            <>
-              <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                {connector.ownOAuthClient ? "Your OAuth app" : AUTH_LABEL[connector.auth]}
-              </span>
-              <button
-                type="button"
-                disabled={busy || atLimit}
-                onClick={() =>
-                  connector.auth === "token" ? setTokenOpen((open) => !open) : onConnect()
-                }
-                className={primaryButtonClass}
-              >
-                {connector.auth === "oauth" ? "Sign in" : tokenOpen ? "Cancel" : "Connect"}
-              </button>
-            </>
+            <button
+              type="button"
+              disabled={busy || atLimit}
+              aria-label={`Add ${connector.name}`}
+              title={connector.auth === "oauth" ? `Sign in to ${connector.name}` : `Connect ${connector.name}`}
+              onClick={() =>
+                connector.auth === "token" ? setTokenOpen((open) => !open) : onConnect()
+              }
+              className={addIconButtonClass}
+            >
+              <Plus
+                size={15}
+                strokeWidth={1.85}
+                className={tokenOpen ? "rotate-45 transition-transform" : "transition-transform"}
+              />
+            </button>
           )}
         </div>
       </div>
 
       {tokenOpen && !connected && (
         <form
-          className="flex flex-wrap items-center gap-2 border-t border-neutral-100 px-4 py-3 sm:px-5"
+          className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border-weak,rgba(0,0,0,0.08))] pt-3"
           onSubmit={(event) => {
             event.preventDefault();
             if (token.trim()) onConnect(token);
@@ -327,16 +349,16 @@ function CatalogCard({
             onChange={(event) => setToken(event.target.value)}
             placeholder={connector.tokenLabel ?? "Access token"}
             aria-label={connector.tokenLabel ?? `${connector.name} access token`}
-            className={`${inputClass} flex-1 min-w-[200px] font-mono`}
+            className={`${inputClass} flex-1 min-w-[180px] font-mono`}
           />
           {connector.tokenUrl && (
             <a
               href={connector.tokenUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[11.5px] text-neutral-500 hover:text-neutral-900"
+              className="inline-flex items-center gap-1 text-[11.5px] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)]"
             >
-              Create a token <ExternalLink size={10} />
+              Create token <ExternalLink size={10} />
             </a>
           )}
           <button type="submit" disabled={busy || !token.trim()} className={primaryButtonClass}>
@@ -504,15 +526,15 @@ const CORE_CONNECTOR_IDS = new Set<string>([
 
   if (!userId) {
     return (
-      <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center justify-center rounded-3xl border-0 bg-neutral-50/60 p-10 text-center">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-600">
+      <div className="mx-auto mt-8 flex w-full max-w-7xl flex-col items-center justify-center rounded-3xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-10 text-center">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-inset,#ededed)] text-[var(--text-weak,#5c5c5c)]">
           <KeyRound size={22} />
         </div>
-        <h2 className="font-serif text-[20px] font-normal text-neutral-900">
-          Sign in to connect your own tools
+        <h2 className="font-serif text-[20px] font-normal text-[var(--text-strong,#161616)]">
+          Sign in to connect your plugins
         </h2>
-        <p className="mt-1 max-w-md text-[13px] text-neutral-500">
-          Connectors use your own accounts and keys, stored encrypted in your vault.
+        <p className="mt-1 max-w-md text-[13px] text-[var(--text-muted,#808080)]">
+          Plugins use your own accounts and keys, stored encrypted in your vault.
         </p>
         <button type="button" onClick={onSignIn} className={`mt-5 ${primaryButtonClass}`}>
           Sign in
@@ -610,15 +632,22 @@ const CORE_CONNECTOR_IDS = new Set<string>([
         />
       )}
 
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-6">
         {visibleCatalog.length === 0 && !showWebSearch ? (
-          <p className="rounded-2xl bg-neutral-50/60 p-8 text-center text-[12.5px] text-neutral-500">
-            No connectors match. Add any MCP server by URL below.
+          <p className="rounded-2xl bg-[var(--surface-raised,#fafafa)] p-8 text-center text-[12.5px] text-[var(--text-muted,#808080)]">
+            No plugins match. Add any MCP server by URL below.
           </p>
         ) : (
-          <div className="flex w-full flex-col gap-3.5">
-            {showWebSearch && <WebSearchRow userId={userId} status={status} onChanged={reload} />}
-            {visibleCatalog.map((connector) => {
+          (() => {
+            const connectedCatalog = visibleCatalog.filter((c) => connectedCatalogIds.has(c.id));
+            const availablePopular = visibleCatalog.filter((c) => !connectedCatalogIds.has(c.id));
+            const webSearchConnected = Boolean(status?.webSearch);
+            const hasYourPlugins =
+              (showWebSearch && webSearchConnected) || connectedCatalog.length > 0;
+            const hasPopularPlugins =
+              (showWebSearch && !webSearchConnected) || availablePopular.length > 0;
+
+            const renderCatalogItem = (connector: CatalogConnector) => {
               const connectedServer = connectedServerByCatalogId.get(connector.id);
               return (
                 <CatalogCard
@@ -675,19 +704,63 @@ const CORE_CONNECTOR_IDS = new Set<string>([
                   }
                 />
               );
-            })}
-          </div>
+            };
+
+            return (
+              <>
+                {hasYourPlugins && (
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between px-3">
+                      <h3 className="text-[13px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                        Your plugins
+                      </h3>
+                      <span className="text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+                        {connectedCatalog.length + (showWebSearch && webSearchConnected ? 1 : 0)}
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      {showWebSearch && webSearchConnected && (
+                        <WebSearchRow userId={userId} status={status} onChanged={reload} />
+                      )}
+                      {connectedCatalog.map(renderCatalogItem)}
+                    </div>
+                  </div>
+                )}
+
+                {hasPopularPlugins && (
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between px-3">
+                      <h3 className="text-[13px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                        Popular plugins
+                      </h3>
+                      <span className="text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+                        {availablePopular.length + (showWebSearch && !webSearchConnected ? 1 : 0)}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-x-6 gap-y-1 md:grid-cols-2">
+                      {showWebSearch && !webSearchConnected && (
+                        <WebSearchRow userId={userId} status={status} onChanged={reload} />
+                      )}
+                      {availablePopular.map(renderCatalogItem)}
+                    </div>
+                  </div>
+                )}
+              </>
+            );
+          })()
         )}
       </section>
 
-      <section className="rounded-2xl border-0 bg-[var(--surface-raised,#fafafa)] p-5">
+      <section className="rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] p-5">
         <div className="flex items-start gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-inset,#ededed)] text-[var(--text-weak,#5c5c5c)]">
             <Plug size={17} />
           </div>
           <div>
-            <h3 className="text-[14px] font-semibold text-neutral-900">Add any MCP server</h3>
-            <p className="mt-0.5 text-[12.5px] text-neutral-500">
+            <h3 className="text-[14px] font-semibold text-[var(--text-strong,#161616)]">
+              Add any MCP server
+            </h3>
+            <p className="mt-0.5 text-[12.5px] text-[var(--text-muted,#808080)]">
               Any public HTTPS MCP server, including older SSE ones. Use a token, or sign in with
               OAuth (with your own OAuth app if the server asks for one).
             </p>

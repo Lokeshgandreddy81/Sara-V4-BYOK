@@ -2545,9 +2545,18 @@ html[data-theme-switching="true"] *::after {
 .assistant-markdown pre code {
   display: block;
   font: inherit;
-  white-space: pre;
+  white-space: inherit;
   line-height: 1.65;
   tab-size: 2;
+}
+.assistant-markdown pre {
+  white-space: pre;
+}
+.assistant-markdown pre[data-wrap="true"],
+.assistant-markdown pre.whitespace-pre-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .assistant-markdown pre code .token {
   font: inherit;
@@ -5682,6 +5691,11 @@ html[data-theme-switching="true"] *::after {
 [data-color-theme] .assistant-code-block {
   background: var(--theme-code-bg);
   border-color: var(--theme-code-border);
+}
+
+[data-color-scheme="light"] .assistant-code-block {
+  border: 1px solid var(--theme-code-border, rgba(0, 0, 0, 0.08));
+  background: var(--theme-code-bg, #f4f4f5);
 }
 
 [data-theme-high-contrast-borders="true"] .assistant-code-block {

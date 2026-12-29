@@ -235,7 +235,7 @@ function CoordinationSummary({ swarm }: { swarm: ChatSwarmState }) {
       )}
       {resolved.length > 0 && (
         <div>
-          <h3 className="font-medium text-neutral-900">Resolved coordination</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Resolved coordination</h3>
           <ul className="mt-1 list-disc space-y-1 pl-4">
             {resolved.map((item) => (
               <li key={item}>{item}</li>
@@ -245,7 +245,7 @@ function CoordinationSummary({ swarm }: { swarm: ChatSwarmState }) {
       )}
       {caveats.length > 0 && (
         <div>
-          <h3 className="font-medium text-neutral-900">Caveats</h3>
+          <h3 className="font-medium text-[var(--text-strong,#161616)]">Caveats</h3>
           <ul className="mt-1 list-disc space-y-1 pl-4">
             {caveats.map((item) => (
               <li key={item}>{item}</li>
@@ -654,11 +654,11 @@ export function AgentSwarmPanel({
                               data-review-status={agent.reviewStatus ?? "none"}
                               data-status-bucket={bucket}
                               data-component="task-tool-card"
-                              className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-neutral-900 shadow-none"
+                              className="group flex w-full min-w-0 items-center gap-2 rounded-none border-0 bg-transparent p-0 text-left text-[13px] text-[var(--text-strong,#161616)] shadow-none"
                             >
                               <div
                                 data-component="task-tool-surface"
-                                className="flex min-w-0 flex-1 items-center gap-x-2 rounded-[8px] bg-neutral-100 px-3 py-2 max-sm:flex-wrap"
+                                className="flex min-w-0 flex-1 items-center gap-x-2 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)] px-3 py-2 max-sm:flex-wrap"
                               >
                                 {agent.status === "running" && (
                                   <SubagentProgressIndicator testId="subagent-progress-indicator" />

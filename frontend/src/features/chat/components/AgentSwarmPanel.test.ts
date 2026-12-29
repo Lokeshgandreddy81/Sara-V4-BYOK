@@ -47,7 +47,7 @@ test("agent rows use compact task surfaces and keep assignments and output off t
   assert.match(markup, /data-component="task-tool-card"/);
   assert.match(
     markup,
-    /data-component="task-tool-surface" class="flex min-w-0 flex-1 items-center gap-x-2 rounded-\[8px\] bg-neutral-100 px-3 py-2 max-sm:flex-wrap"/
+    /data-component="task-tool-surface" class="flex min-w-0 flex-1 items-center gap-x-2 rounded-\[8px\] bg-\[var\(--surface-inset,#f2f2f2\)\] px-3 py-2 max-sm:flex-wrap"/
   );
   assert.match(markup, /data-component="task-tool-title"[^>]*>Redis Specialist</);
   assert.equal((markup.match(/data-testid="subagent-progress-indicator"/g) ?? []).length, 1);

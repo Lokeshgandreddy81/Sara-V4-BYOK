@@ -1689,6 +1689,7 @@ const AssistantCodeBlock = React.memo(function AssistantCodeBlock({
       </div>
       <pre
         tabIndex={0}
+        data-wrap={wrapLines ? "true" : undefined}
         className={wrapLines ? "whitespace-pre-wrap break-words" : undefined}
         aria-label={
           showGutter

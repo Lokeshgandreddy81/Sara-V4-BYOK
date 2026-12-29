@@ -258,7 +258,7 @@ const CheckpointDivider: React.FC<{
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
-              className="ml-1 text-[12px] font-medium text-neutral-500 hover:text-neutral-900 border-0 bg-transparent p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 rounded"
+              className="ml-1 text-[12px] font-medium text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] rounded"
             >
               {expanded ? "Hide" : "Summary"}
             </button>
@@ -419,7 +419,7 @@ const CollapsibleMessageContent: React.FC<{
           aria-controls={contentId}
           data-testid="message-collapse-toggle"
           onClick={() => setIsExpanded((current) => !current)}
-          className="mt-1 inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="mt-1 inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] font-medium text-[var(--text-weak,#525252)] transition-colors hover:bg-[var(--surface-inset,#f0f0f0)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
         >
           {isExpanded ? (
             <ChevronUp size={14} aria-hidden="true" />
@@ -2032,7 +2032,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         <div className="mb-2.5">
                           {isError ? (
                             <div
-                              className="chat-thinking-status inline-flex items-center gap-1.5 text-[12px] text-neutral-900 font-medium"
+                              className="chat-thinking-status inline-flex items-center gap-1.5 text-[12px] text-[var(--text-strong,#161616)] font-medium"
                               role="alert"
                             >
                               <CircleAlert size={14} aria-hidden="true" />
@@ -2164,7 +2164,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         return (
                           <>
                             <div
-                              className={`w-full select-text ${isError ? "rounded-xl border-0 bg-neutral-100 px-4 py-3 text-xs font-medium text-neutral-900" : ""}`}
+                              className={`w-full select-text ${isError ? "rounded-xl border-0 bg-[var(--surface-inset,#f2f2f2)] px-4 py-3 text-xs font-medium text-[var(--text-strong,#161616)]" : ""}`}
                             >
                               <CollapsibleMessageContent
                                 enabled={
@@ -3184,7 +3184,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                     <button
                       type="button"
                       onClick={onCancelCompaction}
-                      className="ml-1 text-[12px] font-medium text-neutral-500 hover:text-neutral-900 border-0 bg-transparent p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 rounded"
+                      className="ml-1 text-[12px] font-medium text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent p-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] rounded"
                     >
                       Cancel
                     </button>
@@ -3385,7 +3385,7 @@ function ChatFileAttachment({
           onClick={() => setIsPdfPreviewOpen((open) => !open)}
           aria-expanded={isPdfPreviewOpen}
           aria-label={`${isPdfPreviewOpen ? "Hide" : "Preview"} ${file.name}`}
-          className="shrink-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="shrink-0 text-[var(--text-weak,#525252)] underline underline-offset-2 hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
         >
           {isPdfPreviewOpen ? "Hide preview" : "Preview"}
         </button>
@@ -3396,7 +3396,7 @@ function ChatFileAttachment({
         rel={isPdf ? "noopener noreferrer" : undefined}
         download={isPdf ? undefined : file.name}
         aria-label={`${isPdf ? "Open" : "Download"} ${file.name}`}
-        className="shrink-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+        className="shrink-0 text-[var(--text-weak,#525252)] underline underline-offset-2 hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
       >
         {isPdf ? "Open" : "Download"}
       </a>
@@ -3406,7 +3406,7 @@ function ChatFileAttachment({
       type="button"
       onClick={() => void prepareFile()}
       disabled={isLoading}
-      className="shrink-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:opacity-60"
+      className="shrink-0 text-[var(--text-weak,#525252)] underline underline-offset-2 hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] disabled:opacity-60"
     >
       {isLoading ? "Preparing…" : loadFailed ? "Retry" : isPdf ? "Load PDF" : "Prepare"}
     </button>
@@ -3418,10 +3418,10 @@ function ChatFileAttachment({
         className="inline-flex max-w-full items-center gap-2 rounded-xl border-0 bg-[var(--surface-inset,#ededed)] px-3 py-1.5 text-[12px] font-medium leading-4 text-[var(--text-strong,#161616)] shadow-xs"
         title={`${file.name} · ${fileKind} · ${formatFileSize(file.size)}`}
       >
-        <FileText size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
+        <FileText size={14} className="shrink-0 text-[var(--text-muted,#737373)]" aria-hidden="true" />
         <span className="max-w-56 truncate">{file.name}</span>
-        <span className="shrink-0 text-[10px] font-medium text-neutral-500">{fileKind}</span>
-        <span className="shrink-0 text-[11px] font-normal text-neutral-400">
+        <span className="shrink-0 text-[10px] font-medium text-[var(--text-muted,#737373)]">{fileKind}</span>
+        <span className="shrink-0 text-[11px] font-normal text-[var(--text-muted,#737373)]">
           {formatFileSize(file.size)}
         </span>
         {action}
@@ -3438,7 +3438,7 @@ function ChatFileAttachment({
                 ...(file.content?.trim() ? { excerpt: file.content.slice(0, 16_000) } : {}),
               })
             }
-            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950"
+            className="shrink-0 cursor-pointer border-0 bg-transparent p-0 text-[var(--text-weak,#525252)] underline underline-offset-2 hover:text-[var(--text-strong,#161616)]"
           >
             Side panel
           </button>
@@ -3582,7 +3582,7 @@ function ChatImageAttachmentPreview({
           </div>
         </>
       ) : (
-        <span className="flex min-h-20 items-center gap-2 px-3 text-[11px] text-neutral-500">
+        <span className="flex min-h-20 items-center gap-2 px-3 text-[11px] text-[var(--text-muted,#737373)]">
           <ImageIcon size={14} aria-hidden="true" />
           {isLoading ? (
             <span className="max-w-28 truncate">Loading image…</span>
@@ -3592,7 +3592,7 @@ function ChatImageAttachmentPreview({
               <button
                 type="button"
                 onClick={() => void requestPreview()}
-                className="shrink-0 text-neutral-700 underline underline-offset-2 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                className="shrink-0 text-[var(--text-weak,#525252)] underline underline-offset-2 hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
               >
                 Retry
               </button>

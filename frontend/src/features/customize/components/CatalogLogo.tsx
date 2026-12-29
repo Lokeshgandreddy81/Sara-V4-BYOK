@@ -189,6 +189,18 @@ const CATEGORY_FALLBACK: Array<{ match: RegExp; icon: LucideIcon; tone: string }
   { match: /google/i, icon: Globe, tone: "bg-blue-600 text-white" },
 ];
 
+function isDarkMonochromeHex(hex: string): boolean {
+  const clean = hex.replace(/^#/, "");
+  if (clean.length !== 6) return false;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance < 0.25 && max - min < 64;
+}
+
 export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoProps): ReactNode {
   const logoId = id;
   const haystack = `${id} ${name}`;
@@ -196,20 +208,20 @@ export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoP
   const brand =
     CATALOG_BRAND_ICONS[logoId] ??
     (image ? undefined : BRAND_ICONS.find((b) => b.match.test(haystack))?.icon);
-  const iconSize = Math.max(14, Math.round(size * 0.5));
+  const iconSize = Math.max(20, Math.round(size * 0.78));
 
   if (image) {
     return (
       <span
         aria-hidden="true"
         style={{ width: size, height: size }}
-        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xs"
+        className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[8px]"
       >
         <img
           src={image}
           alt=""
-          width={Math.round(size * 0.62)}
-          height={Math.round(size * 0.62)}
+          width={Math.round(size * 0.86)}
+          height={Math.round(size * 0.86)}
           loading="lazy"
           decoding="async"
           className="object-contain"
@@ -219,17 +231,20 @@ export function CatalogLogo({ id, name, category = "", size = 32 }: CatalogLogoP
   }
 
   if (brand) {
+    const isMonoDark = isDarkMonochromeHex(brand.hex);
     return (
       <span
         aria-hidden="true"
-        style={{ width: size, height: size, backgroundColor: "#ffffff" }}
-        className="inline-flex shrink-0 items-center justify-center rounded-xl border border-black/10 shadow-2xs"
+        style={{ width: size, height: size }}
+        className={`inline-flex shrink-0 items-center justify-center rounded-[8px] ${
+          isMonoDark ? "text-[var(--text-strong,#161616)]" : ""
+        }`}
       >
         <svg
           width={iconSize}
           height={iconSize}
           viewBox="0 0 24 24"
-          fill={`#${brand.hex}`}
+          fill={isMonoDark ? "currentColor" : `#${brand.hex}`}
           role="img"
           aria-label={brand.title}
         >

@@ -6079,7 +6079,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     onClick={() => setIsSidebarOpen(true)}
                     title="Open sidebar"
                     aria-label="Open sidebar"
-                    className="h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-neutral-500 hover:text-neutral-900 hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    className="h-11 w-11 md:h-7 md:w-7 rounded-[7px] flex items-center justify-center text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
                   >
                     <PanelLeft size={16} strokeWidth={1.75} />
                   </button>
@@ -6425,15 +6425,19 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                         : "Turn on temporary chat (history not saved)"
                     }
                     aria-label="Temporary chat"
-                    className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 cursor-pointer ${
+                    className={`inline-flex h-11 w-11 md:h-8 md:w-8 items-center justify-center rounded-md border-0 p-0 transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] cursor-pointer ${
                       isTemporaryChat
-                        ? "bg-neutral-100 text-neutral-900"
-                        : "bg-transparent text-neutral-500"
+                        ? "bg-[var(--surface-inset,#f2f2f2)] text-[var(--text-strong,#161616)]"
+                        : "bg-transparent text-[var(--text-muted,#737373)]"
                     }`}
                   >
                     <GhostIcon
                       size={15}
-                      className={isTemporaryChat ? "text-neutral-800" : "text-neutral-500"}
+                      className={
+                        isTemporaryChat
+                          ? "text-[var(--text-strong,#161616)]"
+                          : "text-[var(--text-muted,#737373)]"
+                      }
                     />
                   </button>
                 )}
@@ -7242,7 +7246,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                                         return next;
                                       });
                                     }}
-                                    className="flex h-5 w-5 items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-neutral-100 hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
+                                    className="flex h-5 w-5 items-center justify-center rounded-full border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#f2f2f2)] hover:text-[var(--text-strong,#161616)] transition-colors cursor-pointer"
                                   >
                                     <X size={11.5} />
                                   </button>

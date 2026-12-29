@@ -1318,10 +1318,15 @@ export function applyColorThemeToDocument(
     "data-sidebar-mode",
     extras?.sidebarMode ?? currentSnapshot?.sidebarMode ?? "pinned"
   );
-  root.setAttribute(
-    "data-code-syntax",
-    extras?.codeSyntaxTheme ?? currentSnapshot?.codeSyntaxTheme ?? "auto"
-  );
+  const requestedCodeSyntax =
+    extras?.codeSyntaxTheme ?? currentSnapshot?.codeSyntaxTheme ?? "auto";
+  // Never let a stale code-syntax preference force dark code blocks on light themes or vice versa.
+  const effectiveCodeSyntax =
+    (theme.scheme === "light" && requestedCodeSyntax === "dark") ||
+    (theme.scheme === "dark" && requestedCodeSyntax === "light")
+      ? "auto"
+      : requestedCodeSyntax;
+  root.setAttribute("data-code-syntax", effectiveCodeSyntax);
   root.setAttribute(
     "data-streaming-feel",
     extras?.streamingFeel ?? currentSnapshot?.streamingFeel ?? "smooth"
