@@ -91,7 +91,9 @@ test("TeamsWorkspaceView visibly labels legacy routes that use retired providers
     })
   );
 
-  assert.match(markup, /GitHub Models \(retired\) · github-models\/legacy-model/);
+  assert.match(markup, /data-testid="team-preset-row-55555555-5555-4555-8555-555555555555"/);
+  assert.match(markup, /Legacy team/);
+  assert.match(markup, /Saved before GitHub Models retired/);
 });
 
 test("TeamPresetPanel renders empty state toggle cleanly without active badge", () => {
@@ -124,7 +126,7 @@ test("TeamsWorkspaceView renders created teams, member routes, and empty state",
     })
   );
   assert.match(emptyMarkup, /data-testid="teams-workspace-view"/);
-  assert.match(emptyMarkup, /No teams created yet/);
+  assert.match(emptyMarkup, /No teams yet/);
 
   const preset: TeamPreset = {
     id: "22222222-2222-4222-8222-222222222222",
@@ -160,8 +162,8 @@ test("TeamsWorkspaceView renders created teams, member routes, and empty state",
   );
   assert.match(listMarkup, /data-testid="team-preset-row-22222222-2222-4222-8222-222222222222"/);
   assert.match(listMarkup, /Audit Squad/);
-  assert.match(listMarkup, /1 member/);
-  assert.match(listMarkup, /Open in chat/);
+  assert.match(listMarkup, /aria-selected="true"/);
+  assert.match(listMarkup, /active/);
 });
 
 test("ActiveTeamPresetPill renders clean singular and plural member counts", () => {

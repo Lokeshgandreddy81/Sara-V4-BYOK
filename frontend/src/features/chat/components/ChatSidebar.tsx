@@ -664,7 +664,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
               </button>
 
               {isSearchOpen ? (
-                <div className="flex min-h-11 md:min-h-0 md:h-[30px] items-center gap-2 rounded-[7px] border border-[var(--border-weak,#e5e5e5)] bg-white px-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--border-weak,#d4d4d4)]">
+                <div className="flex min-h-11 md:min-h-0 md:h-[30px] items-center gap-2 rounded-[7px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--border-strong,rgba(0,0,0,0.22))]">
                   <Search
                     size={14}
                     strokeWidth={1.6}
@@ -725,7 +725,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                         onOpenQuickSwitcher();
                       }}
                       title="Quick switch session (⌘K)"
-                      className="hidden md:inline-flex items-center rounded-[4px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-1.5 py-0.2 font-mono text-[10px] text-[var(--text-muted,#808080)] group-hover:text-[var(--text-strong,#161616)]"
+                      className="hidden md:inline-flex items-center rounded-[4px] border-0 bg-[var(--surface-inset,#ededed)] px-1.5 py-0.2 font-mono text-[10px] text-[var(--text-muted,#808080)] group-hover:text-[var(--text-strong,#161616)]"
                     >
                       ⌘K
                     </span>

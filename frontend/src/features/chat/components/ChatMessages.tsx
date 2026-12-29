@@ -940,6 +940,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
       ? messages.find((message) => (message.sequence ?? -1) > checkpoint.coveredThroughSequence)?.id
       : undefined;
     let latestPdfMessageId: string | undefined;
+    let latestPdfReplyId: string | undefined;
     if (onOpenChapters && linkedDocument) {
       for (let idx = messages.length - 1; idx >= 0; idx -= 1) {
         const candidate = messages[idx];
@@ -950,6 +951,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           )
         ) {
           latestPdfMessageId = candidate.id;
+          const next = messages[idx + 1];
+          if (next?.role === "assistant") latestPdfReplyId = next.id;
           break;
         }
       }
@@ -1909,12 +1912,14 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             </div>
                             {onOpenChapters &&
                               linkedDocument &&
-                              message.id === latestPdfMessageId && (
+                              message.id === latestPdfMessageId &&
+                              !latestPdfReplyId && (
                                 <InlineChaptersEntryCard
                                   documentTitle={linkedDocument.documentTitle}
                                   pageCount={linkedDocument.pageCount}
                                   chapterCount={linkedDocument.chapterCount}
                                   hybridRagIndexed={linkedDocument.hybridRagIndexed}
+                                  align="right"
                                   onOpenChapters={onOpenChapters}
                                 />
                               )}
@@ -2650,7 +2655,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                             }
                             return (
                               <div
-                                className="inline-flex items-center gap-0.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums"
+                                className="inline-flex items-center gap-0.5 rounded-full border-0 bg-[var(--surface-raised,#fafafa)] px-1 py-0.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums"
                                 role="group"
                                 aria-label="Response versions"
                               >
@@ -3016,7 +3021,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                                   type="button"
                                   data-testid="open-artifact-side-panel"
                                   onClick={() => onOpenWorkspacePanel(artifactPayload)}
-                                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
+                                  className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
                                 >
                                   <PanelRightOpen size={12} aria-hidden="true" />
                                   <span>Open in side panel</span>
@@ -3038,7 +3043,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               aria-expanded={
                                 onOpenSourcesPane ? undefined : expandedSourcesId === message.id
                               }
-                              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] tabular-nums"
+                              className="inline-flex h-7 items-center gap-1.5 rounded-full border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] tabular-nums"
                             >
                               <span>Sources ({message.sources.length})</span>
                             </button>
@@ -3126,7 +3131,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         message.sources &&
                         message.sources.length > 0 && (
                           <div
-                            className="mt-2 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)] p-2.5 text-xs text-[var(--text-weak,#5c5c5c)] space-y-1.5"
+                            className="mt-2 rounded-xl border-0 bg-[var(--surface-raised,#fafafa)] p-2.5 text-xs text-[var(--text-weak,#5c5c5c)] space-y-1.5"
                             aria-label="Turn sources"
                           >
                             {message.sources.map((src, idx) => (
@@ -3164,6 +3169,19 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                         </p>
                       )}
 
+                      {onOpenChapters &&
+                        linkedDocument &&
+                        message.id === latestPdfReplyId && (
+                          <InlineChaptersEntryCard
+                            documentTitle={linkedDocument.documentTitle}
+                            pageCount={linkedDocument.pageCount}
+                            chapterCount={linkedDocument.chapterCount}
+                            hybridRagIndexed={linkedDocument.hybridRagIndexed}
+                            align="left"
+                            onOpenChapters={onOpenChapters}
+                          />
+                        )}
+
                       {/* Action suggestion chips */}
                       {message.actionChips && message.actionChips.length > 0 && (
                         <div className="flex flex-wrap items-center gap-2 mt-4 select-none">
@@ -3174,8 +3192,8 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                               onClick={() => onSelectActionChip?.(chip, message.id)}
                               className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] font-semibold transition-[background-color,color,box-shadow,transform] duration-150 cursor-pointer border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 active:scale-[0.98] ${
                                 chip === "Connect API Key"
-                                  ? "bg-neutral-100 text-neutral-800 shadow-xs hover:-translate-y-0.5 hover:bg-neutral-200"
-                                  : "bg-neutral-100 text-neutral-800 shadow-2xs hover:bg-neutral-200 hover:text-neutral-950 hover:-translate-y-0.5"
+                                  ? "bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)] shadow-xs hover:-translate-y-0.5 hover:bg-[var(--surface-inset,#ededed)]"
+                                  : "bg-[var(--surface-raised,#fafafa)] text-[var(--text-strong,#161616)] shadow-2xs hover:bg-[var(--surface-inset,#ededed)] hover:-translate-y-0.5"
                               }`}
                             >
                               {chip === "Connect API Key" && (
@@ -3434,7 +3452,7 @@ function ChatFileAttachment({
   return (
     <div className={`min-w-0 max-w-full ${isPdf && loadedUrl && isPdfPreviewOpen ? "w-full" : ""}`}>
       <div
-        className="inline-flex max-w-full items-center gap-2 rounded-xl border-0 bg-neutral-200/70 px-3 py-1.5 text-[12px] font-medium leading-4 text-neutral-800 shadow-xs"
+        className="inline-flex max-w-full items-center gap-2 rounded-xl border-0 bg-[var(--surface-inset,#ededed)] px-3 py-1.5 text-[12px] font-medium leading-4 text-[var(--text-strong,#161616)] shadow-xs"
         title={`${file.name} · ${fileKind} · ${formatFileSize(file.size)}`}
       >
         <FileText size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
@@ -3591,7 +3609,7 @@ function ChatImageAttachmentPreview({
       aria-busy={!loadedUrl && isLoading}
       aria-label={loadedUrl ? `Preview attachment: ${file.name}` : undefined}
       title={loadedUrl ? `Click to preview: ${file.name}` : file.name}
-      className={`group/img relative min-h-20 min-w-28 overflow-hidden rounded-xl bg-neutral-100 ${loadedUrl ? "cursor-zoom-in shadow-xs transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400" : ""}`}
+      className={`group/img relative min-h-20 min-w-28 overflow-hidden rounded-xl bg-[var(--surface-inset,#ededed)] ${loadedUrl ? "cursor-zoom-in shadow-xs transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]" : ""}`}
     >
       {loadedUrl ? (
         <>

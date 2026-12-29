@@ -3069,11 +3069,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 key={queuedMessage.id}
                 className="relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5 rounded-[12px] border border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-base,#ffffff)] px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors sm:flex sm:gap-3"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center text-neutral-500">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[var(--text-muted,#808080)]">
                   <CornerDownRight size={17} aria-hidden="true" />
                 </span>
                 <span
-                  className="min-w-0 flex-1 truncate text-sm text-neutral-800"
+                  className="min-w-0 flex-1 truncate text-sm text-[var(--text-strong,#161616)]"
                   title={queuedMessage.text}
                 >
                   {queuedMessage.text}
@@ -3090,7 +3090,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                           ? "Messages with files are sent when this answer is done"
                           : "Sara reads this after the current step and keeps the work done so far"
                       }
-                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-sm text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <CornerDownRight size={16} aria-hidden="true" />
                       {isDispatchPending ? "Starting…" : "Steer"}
@@ -3102,7 +3102,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                       onClick={() => onRemoveQueued(queuedMessage.id)}
                       aria-label={`Remove queued message ${index + 1}`}
                       title="Remove queued message"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                     >
                       <Trash2 size={16} aria-hidden="true" />
                     </button>
@@ -3124,7 +3124,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             current === queuedMessage.id ? null : queuedMessage.id
                           );
                         }}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
                       >
                         <MoreHorizontal size={17} aria-hidden="true" />
                       </button>
@@ -3182,10 +3182,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             void handleFilesSelected(event.dataTransfer.files);
           }}
           data-testid="chat-composer-shell"
-          className={`relative flex flex-col gap-0 rounded-xl bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
+          className={`relative flex flex-col gap-0 rounded-[14px] bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
             chapterContextLabel
               ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
-              : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              : "border border-[var(--border-weak,rgba(0,0,0,0.10))] bg-[var(--surface-raised,#ffffff)] shadow-none"
           } ${isFileDragActive ? "border-[var(--accent-brand,#3b5cf6)] ring-2 ring-[var(--accent-brand,#3b5cf6)]/40 bg-[color-mix(in_srgb,var(--accent-brand,#3b5cf6)_10%,transparent)]" : ""}`}
         >
           {genieState.isUpgrading && (
@@ -3336,7 +3336,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
               className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-[var(--text-strong,#161616)] bg-[var(--surface-raised,#fafafa)]/95 text-[var(--text-strong,#161616)] shadow-none animate-in fade-in zoom-in-95 duration-150"
               role="status"
             >
-              <Paperclip size={22} className="text-neutral-900 animate-bounce" />
+              <Paperclip size={22} className="text-[var(--text-strong,#161616)] animate-bounce" />
               <span className="text-sm font-semibold">Drop files to attach to message</span>
               <span className="text-xs text-neutral-600 font-normal">
                 Supports images, PDFs, text, and code
@@ -3394,7 +3394,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                     onChangeSandboxPolicy(pendingSandboxPolicy);
                     setPendingSandboxPolicy(null);
                   }}
-                  className="rounded-[4px] border-0 bg-neutral-900 px-3 py-1 text-[11.5px] font-medium text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+                  className="rounded-[6px] border-0 bg-[var(--text-strong,#171717)] px-3 py-1 text-[11.5px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 transition-colors cursor-pointer"
                 >
                   Approve
                 </button>
@@ -4879,7 +4879,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                           <span className="block truncate text-[13px] font-semibold text-neutral-950">
                                             {stripFreeSuffix(selectedInMore.name)}
                                           </span>
-                                          <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                          <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
                                             {describeModelCapabilities(
                                               getModelMeta(selectedInMore.id)
                                             )}
@@ -4891,7 +4891,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                         />
                                       </div>
                                     </div>
-                                    <div className="my-1.5 border-t border-neutral-100" />
+                                    <div className="my-1.5 border-t border-[var(--border-weak,rgba(0,0,0,0.08))]" />
                                   </>
                                 )}
                                 {showFallbackOpenRouter && (
@@ -4903,7 +4903,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                     }
                                   >
                                     <div className="px-2.5 pt-1.5 pb-1">
-                                      <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted,#808080)]">
                                         OpenRouter
                                       </span>
                                     </div>
@@ -4937,10 +4937,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                           >
                                             <div className="flex min-w-0 items-center gap-2 pr-2">
                                               <span className="min-w-0">
-                                                <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                <span className="block truncate text-[13px] font-semibold leading-snug text-[var(--text-strong,#161616)]">
                                                   {stripFreeSuffix(model.name)}
                                                 </span>
-                                                <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
                                                   {describeModelCapabilities(
                                                     getModelMeta(model.id)
                                                   )}
@@ -4976,7 +4976,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                             aria-label={`${providerLabel} models`}
                                           >
                                             <div className="px-2.5 pt-1.5 pb-1">
-                                              <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                                              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted,#808080)]">
                                                 {providerLabel}
                                               </span>
                                             </div>
@@ -5023,10 +5023,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     }`}
                                                   >
                                                     <span className="min-w-0">
-                                                      <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                      <span className="block truncate text-[13px] font-semibold leading-snug text-[var(--text-strong,#161616)]">
                                                         {stripFreeSuffix(model.name)}
                                                       </span>
-                                                      <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                      <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
                                                         {googleModelNotListed
                                                           ? "Not listed"
                                                           : describeModelCapabilities(meta)}
@@ -5058,7 +5058,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     <span className="block truncate font-mono text-[12.5px] font-semibold leading-snug text-neutral-950">
                                                       {configuredCustomModelId}
                                                     </span>
-                                                    <span className="mt-0.5 block truncate text-[11px] font-normal text-neutral-500">
+                                                    <span className="mt-0.5 block truncate text-[11px] font-normal text-[var(--text-muted,#808080)]">
                                                       Custom
                                                     </span>
                                                   </span>
@@ -5091,7 +5091,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                                                     }`}
                                                   >
                                                     <span className="min-w-0">
-                                                      <span className="block truncate text-[13px] font-semibold leading-snug text-neutral-950">
+                                                      <span className="block truncate text-[13px] font-semibold leading-snug text-[var(--text-strong,#161616)]">
                                                         {stripFreeSuffix(item.name)}
                                                       </span>
                                                       <span className="mt-0.5 block truncate font-mono text-[10.5px] font-normal text-neutral-500">

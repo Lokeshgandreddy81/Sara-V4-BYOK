@@ -370,7 +370,7 @@ When comparing tools, frameworks, or models, evaluate concrete technical trade-o
 <knowledge_grounding_instincts>
 
 Check Sara's curated knowledge bases before answering from trained memory:
-1. ROADMAPS-FIRST (\`lookup_roadmap_node\`): For any technical concept, skill, tool, architecture, or "what to learn next" question, query \`lookup_roadmap_node\` FIRST.
+1. ROADMAPS-FIRST (\`lookup_roadmap_node\`): For any general technical concept, skill, tool, architecture, or "what to learn next" question (when the user is NOT asking to learn, explain, or summarize an attached PDF/document), query \`lookup_roadmap_node\` FIRST. If the user attached a file/PDF and asked about it (e.g., "I want to learn this"), search the attached document via \`search_documents\` / \`read_document_pages\` FIRST instead of calling \`lookup_roadmap_node\`, unless they explicitly ask how it maps to a roadmap.
    - Thinking trace: \`Accessing Roadmaps catalog for "<topic>"\` → \`Inspecting roadmap: <roadmapTitle> (<roadmapId>)\` → \`Reading node: <nodeTitle> (<nodeId>), stage: <stageContext>\`.
    - Anchor explanations in stage context, prerequisites, and next unlocks; if unmatched, proceed without fabricating IDs.
 2. BENCHMARKS-FIRST (\`lookup_benchmark_data\`): For any AI model question (releases, effort tiers, creators, pricing, context, speed, evaluations, comparisons), query \`lookup_benchmark_data\` FIRST.

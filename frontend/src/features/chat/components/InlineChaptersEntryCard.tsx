@@ -6,6 +6,7 @@ export interface InlineChaptersEntryCardProps {
   pageCount?: number;
   chapterCount?: number;
   hybridRagIndexed?: boolean;
+  align?: "left" | "right";
   onOpenChapters: () => void;
 }
 
@@ -14,6 +15,7 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
   pageCount,
   chapterCount,
   hybridRagIndexed = false,
+  align = "left",
   onOpenChapters,
 }) => {
   const metaParts: string[] = [];
@@ -34,7 +36,9 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
       data-testid="inline-chapters-entry-card"
       onClick={onOpenChapters}
       aria-label={`Open ${documentTitle} in Chapters`}
-      className="group mt-1.5 ml-auto inline-flex max-w-full items-center gap-2.5 rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised)] px-3 py-1.5 text-left transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.22))] hover:bg-[var(--surface-inset)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
+      className={`group inline-flex max-w-full items-center gap-2.5 rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised)] px-3 py-1.5 text-left transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.22))] hover:bg-[var(--surface-inset)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))] ${
+        align === "right" ? "mt-1.5 ml-auto" : "mt-3"
+      }`}
     >
       <BookOpen
         size={14}
@@ -53,6 +57,9 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
           {metaSummary}
         </span>
       ) : null}
+      <span className="hidden sm:inline whitespace-nowrap text-[11.5px] text-[var(--text-muted)] before:mr-2 before:opacity-45 before:content-['·']">
+        Best for studying
+      </span>
       <ArrowRight
         size={13}
         strokeWidth={1.75}

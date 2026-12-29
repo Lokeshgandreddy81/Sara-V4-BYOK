@@ -24,48 +24,39 @@ export const ExecutionTraceSummary: React.FC<ExecutionTraceSummaryProps> = ({
 
   if (!trace.tokens && trace.deltas.length === 0 && trace.toolSummaries.length === 0) return null;
 
+  const hasDetails = trace.deltas.length > 0 || trace.toolSummaries.length > 0;
+
   return (
     <div className={isLatest ? "chat-thinking-status" : ""}>
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setExpanded((open) => !open)}
-          aria-expanded={expanded}
-          className="inline-flex items-center gap-1.5 rounded-full py-0.5 text-[12px] font-[440] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] select-none leading-5 tabular-nums border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
-        >
-          <span className="leading-5">{trace.headline}</span>
-          <ChevronDown
-            size={12}
-            aria-hidden="true"
-            className={`text-[var(--text-muted,#808080)] transition-transform duration-150 ${
-              expanded ? "rotate-180" : ""
-            }`}
-          />
-        </button>
+        {hasDetails ? (
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1.5 rounded-full py-0.5 text-[12px] font-[440] text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] select-none leading-5 tabular-nums border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.16))]"
+          >
+            <span className="leading-5">{trace.headline}</span>
+            <ChevronDown
+              size={12}
+              aria-hidden="true"
+              className={`text-[var(--text-muted,#808080)] transition-transform duration-150 ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        ) : (
+          <span className="inline-flex items-center py-0.5 text-[12px] font-[440] leading-5 text-[var(--text-muted,#808080)] tabular-nums select-none">
+            {trace.headline}
+          </span>
+        )}
       </div>
 
-      {expanded && (
+      {hasDetails && expanded && (
         <div
           className="mt-1.5 space-y-1.5 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] text-[var(--text-weak,#5c5c5c)]"
           aria-label="Run details"
         >
-          {trace.tokens && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular-nums">
-              <span className="text-[var(--text-muted)]">Tokens</span>
-              <span className="text-[var(--text-strong)]">
-                {trace.tokens.inputLabel} in
-                {trace.tokens.cachedLabel
-                  ? ` · ${trace.tokens.cachedLabel} cached${
-                      trace.tokens.cacheHitPercent !== undefined
-                        ? ` (${trace.tokens.cacheHitPercent}%)`
-                        : ""
-                    }`
-                  : ""}
-                {` · ${trace.tokens.outputLabel} out`}
-              </span>
-            </div>
-          )}
-
           {trace.deltas.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
               <span className="text-[var(--text-muted)]">Outputs</span>
