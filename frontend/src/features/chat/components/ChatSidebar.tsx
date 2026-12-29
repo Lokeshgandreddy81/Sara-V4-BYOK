@@ -353,7 +353,15 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const visibleConversations = useMemo(
       () =>
         conversations
-          .filter((conversation) => !conversation.isArchived && !conversation.isSideQuestion)
+          .filter((conversation) => {
+            if (conversation.isArchived || conversation.isSideQuestion) return false;
+            const normalizedTitle = (conversation.title ?? "").trim().toLowerCase();
+            const isEmptyDraft =
+              (conversation.messages?.length ?? 0) === 0 &&
+              !conversation.isPinned &&
+              (normalizedTitle === "" || normalizedTitle === "new chat");
+            return !isEmptyDraft;
+          })
           .sort((a, b) => Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned))),
       [conversations]
     );
@@ -772,10 +780,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                   type="button"
                   data-testid="sidebar-due-flashcards-pill"
                   onClick={onOpenDueFlashcards}
-                  className="mb-2.5 flex w-full cursor-pointer items-center justify-between rounded-[6px] border-0 bg-[var(--surface-inset)] px-2 py-1.5 text-left text-[12px] font-medium text-[var(--text-strong)] transition-opacity hover:opacity-85"
+                  className="mb-2 flex w-full cursor-pointer items-center justify-between rounded-[6px] border-0 bg-transparent px-2 py-1.5 text-left text-[13px] font-normal text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-[var(--surface-inset)] hover:text-[var(--text-strong)]"
                 >
                   <span>Due Review</span>
-                  <span className="rounded-[4px] bg-[var(--surface-base)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-strong)] tabular-nums">
+                  <span className="text-[11px] font-medium text-[var(--text-muted,#808080)] tabular-nums">
                     {dueFlashcardsCount}
                   </span>
                 </button>
