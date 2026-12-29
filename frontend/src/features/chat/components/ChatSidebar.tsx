@@ -621,7 +621,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
     const workspaceNavItems = [
       { key: "projects" as const, label: "Projects", icon: ProjectsIcon },
       { key: "artifacts" as const, label: "Artifacts", icon: Shapes },
-      { key: "customize" as const, label: "Customize", icon: Briefcase },
+      { key: "customize" as const, label: "Providers", icon: Briefcase },
     ];
 
     return (

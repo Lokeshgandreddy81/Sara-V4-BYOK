@@ -630,98 +630,98 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
       <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 max-md:px-4 pt-2 md:pt-8 pb-12 flex flex-col min-w-0">
         {/* Title in Editorial Serif font matching design (hidden for floating Themes quick-pick) */}
         {activeCategory !== "Themes" && (
-          <div className="flex flex-wrap items-start justify-between gap-3 max-md:pl-11">
-            <div className="min-w-0">
-              <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
-                {activeCategory === "Providers"
-                  ? "AI Providers & BYOK"
-                  : activeCategory === "Skills"
-                    ? "Skills"
-                    : activeCategory === "Memory"
-                      ? "Memory"
-                      : activeCategory === "Usage"
-                        ? "Usage"
-                        : activeCategory === "Connectors"
-                          ? "Plugins"
-                          : activeCategory}
-              </h1>
-              <p className="mt-1 text-[13px] text-[var(--text-muted)]">
-                {activeCategory === "Providers"
-                  ? "Bring your own API keys for frontier reasoning, coding, and multimodal intelligence."
-                  : activeCategory === "Skills"
-                    ? "Extend model capabilities with specialized tools, workflows, and domain intelligence."
-                    : activeCategory === "Memory"
-                      ? ""
-                      : activeCategory === "Usage" || activeCategory === "Privacy"
-                        ? ""
-                        : "Bring your own web search key and MCP servers. Sara uses them with your credentials."}
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 max-md:pl-11">
+            <h1 className="text-[26px] sm:text-[28px] md:text-[30px] font-serif text-[var(--text-strong)] font-normal tracking-tight truncate">
+              {activeCategory === "Providers"
+                ? "Providers"
+                : activeCategory === "Skills"
+                  ? "Skills"
+                  : activeCategory === "Memory"
+                    ? "Memory"
+                    : activeCategory === "Usage"
+                      ? "Usage"
+                      : activeCategory === "Connectors"
+                        ? "Plugins"
+                        : activeCategory}
+            </h1>
           </div>
         )}
 
-        {/* Navigation & Controls Toolbar */}
+        {/* Navigation & Controls Toolbar — Claude Plugins layout: full-width Search left, clean tabs right */}
         {activeCategory !== "Memory" &&
           activeCategory !== "Usage" &&
           activeCategory !== "Privacy" &&
           activeCategory !== "Themes" && (
-            <div className="mt-5 md:mt-6 flex flex-wrap items-center justify-between gap-3 w-full">
-              {/* Left: Category tabs & segment toggle */}
-              <div className="flex flex-wrap items-center gap-2 max-w-full">
-                {/* Category tabs */}
-                <div className="flex flex-wrap items-center gap-1">
-                  {(["Skills", "Connectors", "Providers"] as CustomizeCategory[]).map(
-                    (cat) => {
-                      const isActive = activeCategory === cat;
-                      return (
-                        <button
-                          key={cat}
-                          type="button"
-                          onClick={() => {
-                            setActiveCategory(cat);
-                            setSearchQuery("");
-                          }}
-                          className={`text-[11px] sm:text-[12px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 rounded-full px-3 py-1 ${
-                            isActive
-                              ? "bg-neutral-700 text-white font-medium"
-                              : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-normal"
-                          }`}
-                        >
-                          <span>{cat === "Connectors" ? "Plugins" : cat}</span>
-                          {cat === "Providers" && connectedCount > 0 && (
-                            <span
-                              className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
-                                isActive ? "bg-white/20 text-white" : "bg-neutral-700 text-white"
-                              }`}
-                            >
-                              {connectedCount}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    }
-                  )}
+            <div className="mt-4 md:mt-5 flex flex-wrap items-center gap-2.5 w-full">
+              {/* Left: Full-width Search Input */}
+              <div className="relative flex-1 min-w-[200px] flex items-center">
+                <Search
+                  size={14}
+                  className="absolute left-3 text-[var(--text-muted,#808080)] pointer-events-none"
+                />
+                <input
+                  type="search"
+                  name="customize-search"
+                  autoComplete="off"
+                  aria-label={
+                    activeCategory === "Providers"
+                      ? "Search providers"
+                      : activeCategory === "Skills"
+                        ? "Search skills"
+                        : "Search plugins"
+                  }
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search"
+                  className="h-9 pl-9 pr-8 w-full text-[13px] text-[var(--text-strong,#161616)] placeholder:text-[var(--text-muted,#808080)] bg-[var(--surface-base,#ffffff)] border border-[var(--border-weak,rgba(0,0,0,0.1))] rounded-[10px] outline-none focus:border-[var(--border-strong,rgba(0,0,0,0.22))] transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-1.5 text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] h-7 w-7 flex items-center justify-center rounded-md border-0 bg-transparent cursor-pointer"
+                  >
+                    <X size={13} />
+                  </button>
+                )}
+              </div>
+
+              {/* Right: Clean inline tab switcher + filter */}
+              <div className="flex shrink-0 items-center gap-1.5">
+                <div className="inline-flex items-center gap-0.5">
+                  {(["Skills", "Connectors", "Providers"] as CustomizeCategory[]).map((cat) => {
+                    const isActive = activeCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setActiveCategory(cat);
+                          setSearchQuery("");
+                        }}
+                        className={`h-8 text-[12.5px] transition-colors cursor-pointer inline-flex items-center gap-1.5 border-0 rounded-[8px] px-2.5 ${
+                          isActive
+                            ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)] font-medium"
+                            : "bg-transparent text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] font-normal"
+                        }`}
+                      >
+                        <span>{cat === "Connectors" ? "Plugins" : cat}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* Sub-tab segmented control: Yours | Discover */}
-                {(activeCategory === "Skills" || activeCategory === "Providers") && (
+                {activeCategory === "Skills" && (
                   <>
-                    <div className="w-[1px] h-4 bg-neutral-200 mx-1 sm:mx-3 shrink-0 hidden sm:block" />
+                    <div className="w-[1px] h-4 bg-[var(--border-weak,rgba(0,0,0,0.1))] mx-1 shrink-0 hidden sm:block" />
                     <div
-                      className="bg-neutral-100 p-0.5 rounded-full inline-flex items-center border-0"
+                      className="bg-transparent inline-flex items-center gap-0.5 border-0"
                       role="tablist"
-                      aria-label="Provider views"
+                      aria-label="Skills views"
                     >
                       {(["Yours", "Discover"] as CustomizeSubTab[]).map((tab) => {
                         const isActive = subTab === tab;
-                        const countBadge =
-                          activeCategory === "Skills"
-                            ? tab === "Yours"
-                              ? skillsCount
-                              : directoryCount
-                            : tab === "Yours"
-                              ? connectedCount
-                              : PROVIDER_ORDER.length;
                         return (
                           <button
                             key={tab}
@@ -729,71 +729,19 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => setSubTab(tab)}
-                            className={`text-[11px] transition-colors cursor-pointer flex items-center gap-1.5 border-0 px-3 py-1 rounded-full ${
+                            className={`h-8 text-[12px] transition-colors cursor-pointer inline-flex items-center border-0 px-2.5 rounded-[8px] ${
                               isActive
-                                ? "bg-neutral-700 text-white font-medium"
-                                : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 font-normal"
+                                ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)] font-medium"
+                                : "bg-transparent text-[var(--text-muted,#737373)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-raised,#fafafa)] font-normal"
                             }`}
                           >
-                            <span>{tab}</span>
-                            <span
-                              className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                                isActive
-                                  ? "bg-white/20 text-white"
-                                  : "bg-neutral-200 text-neutral-700 font-medium"
-                              }`}
-                            >
-                              {countBadge}
-                            </span>
+                            {tab}
                           </button>
                         );
                       })}
                     </div>
                   </>
                 )}
-              </div>
-
-              {/* Right: Search, Filter icon, + Add button */}
-              <div className="flex min-w-0 items-center gap-2 sm:gap-2.5 w-full max-md:w-full sm:w-auto">
-                {/* Search Input */}
-                <div className="relative flex-1 sm:flex-initial flex items-center min-w-0 max-md:flex-1">
-                  <Search
-                    size={14}
-                    className="absolute left-2.5 text-neutral-400 pointer-events-none"
-                  />
-                  <input
-                    type="search"
-                    name="customize-search"
-                    autoComplete="off"
-                    aria-label={
-                      activeCategory === "Providers"
-                        ? "Search providers, models, or tags"
-                        : activeCategory === "Skills"
-                          ? "Search skills by name, description, or capabilities"
-                          : "Search connectors"
-                    }
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={
-                      activeCategory === "Providers"
-                        ? "Search providers, models, or tags"
-                        : activeCategory === "Skills"
-                          ? "Search skills by name, description, or capabilities"
-                          : "Search connectors"
-                    }
-                    className="h-10 sm:h-9 pl-8 pr-7 w-full sm:w-56 md:w-72 max-md:!w-full text-[13px] text-neutral-900 placeholder-neutral-500 bg-neutral-50 rounded-xl outline-none focus:ring-2 focus:ring-neutral-900/40 transition-shadow"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery("")}
-                      aria-label="Clear search"
-                      className="absolute right-2 text-neutral-500 hover:text-neutral-800 min-h-[36px] min-w-[36px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 rounded-lg"
-                    >
-                      <X size={13} />
-                    </button>
-                  )}
-                </div>
 
                 {activeCategory === "Connectors" && (
                   // The directory's filter dropdown renders here (DirectoryToolbar portal).
@@ -1041,58 +989,29 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
         {/* Main Content Area */}
         {activeCategory === "Providers" ? (
-          <div className="mt-8 flex flex-col gap-4">
-            {/* Quick status filter strip & live count */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
-              <div className="inline-flex items-center gap-1 bg-neutral-100 p-0.5 rounded-full select-none border-0">
-                {(
-                  [
-                    { id: "all", label: "All providers" },
-                    { id: "connected", label: "Connected" },
-                    { id: "unconnected", label: "Not connected" },
-                  ] as const
-                ).map((opt) => {
-                  const isActive = providerStatusFilter === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setProviderStatusFilter(opt.id)}
-                      className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors duration-150 cursor-pointer border-0 ${
-                        isActive
-                          ? "bg-neutral-700 text-white"
-                          : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] text-neutral-500 whitespace-nowrap">
-                  Showing {filteredProviders.length} of {PROVIDER_ORDER.length} providers
+          <div className="mt-5 flex flex-col gap-3">
+            {(searchQuery || providerStatusFilter !== "all") && (
+              <div className="flex items-center justify-between px-3">
+                <span className="text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+                  {filteredProviders.length} of {PROVIDER_ORDER.length} providers
                 </span>
-                {(searchQuery || providerStatusFilter !== "all") && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchQuery("");
-                      setProviderStatusFilter("all");
-                    }}
-                    className="px-2.5 py-1 rounded-full text-[11px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
-                  >
-                    Reset filters
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setProviderStatusFilter("all");
+                  }}
+                  className="px-2.5 py-0.5 rounded-full text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent"
+                >
+                  Reset filters
+                </button>
               </div>
-            </div>
+            )}
 
             {providerStatusUnavailable && (
               <div
                 role="status"
-                className="mb-4 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700"
+                className="mb-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-4 py-3 text-sm text-[var(--text-weak,#5c5c5c)]"
               >
                 Provider status could not be refreshed. Showing the last known connections; retry
                 when your connection is available.
@@ -1101,11 +1020,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             {!userId && (
               <div
                 role="status"
-                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-[12.5px] leading-snug text-neutral-600"
+                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2 text-[12.5px] leading-snug text-[var(--text-weak,#5c5c5c)]"
               >
-                <KeyRound size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
+                <KeyRound size={14} className="shrink-0 text-[var(--text-muted,#808080)]" aria-hidden="true" />
                 <span>
-                  <strong className="font-medium text-neutral-900">
+                  <strong className="font-medium text-[var(--text-strong,#161616)]">
                     Sign in to connect your own key.
                   </strong>{" "}
                   Keys need an account and are stored encrypted in your vault.
@@ -1122,11 +1041,11 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             {unavailableProviders.length > 0 && !vaultAlertDismissed && (
               <div
                 role="alert"
-                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-[12.5px] leading-snug text-neutral-600"
+                className="inline-flex w-fit max-w-full items-center gap-2.5 self-start rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-raised,#fafafa)] px-3.5 py-2 text-[12.5px] leading-snug text-[var(--text-weak,#5c5c5c)]"
               >
-                <KeyRound size={14} className="shrink-0 text-neutral-500" aria-hidden="true" />
+                <KeyRound size={14} className="shrink-0 text-[var(--text-muted,#808080)]" aria-hidden="true" />
                 <span>
-                  <strong className="font-medium text-neutral-900">
+                  <strong className="font-medium text-[var(--text-strong,#161616)]">
                     Some saved keys need attention.
                   </strong>{" "}
                   The vault could not open keys for{" "}
@@ -1146,21 +1065,21 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
             {/* Empty State: When "Yours" tab has zero connected keys */}
             {subTab === "Yours" && connectedCount === 0 && (
-              <div className="flex flex-col items-center justify-center p-12 text-center bg-neutral-50/60 rounded-3xl border-0">
-                <div className="w-12 h-12 rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-600 mb-3">
+              <div className="flex flex-col items-center justify-center p-12 text-center bg-[var(--surface-raised,#fafafa)] rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))]">
+                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-inset,#ededed)] flex items-center justify-center text-[var(--text-weak,#5c5c5c)] mb-3">
                   <KeyRound size={22} />
                 </div>
-                <h3 className="text-[16px] font-semibold text-neutral-900">
+                <h3 className="text-[16px] font-semibold text-[var(--text-strong,#161616)]">
                   No connected API keys yet
                 </h3>
-                <p className="mt-1 text-[13px] text-neutral-500 max-w-md">
+                <p className="mt-1 text-[13px] text-[var(--text-muted,#808080)] max-w-md">
                   Connect an API key from Anthropic, OpenAI, Google, DeepSeek, Kimi, Qwen, xAI, or
                   OpenRouter to start using BYOK frontier models.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubTab("Discover")}
-                  className="mt-5 px-4 py-1.5 rounded-full bg-neutral-900 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
+                  className="mt-5 px-4 py-1.5 rounded-full bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] text-[11.5px] font-medium hover:opacity-90 transition-opacity cursor-pointer border-0"
                 >
                   Explore {PROVIDER_ORDER.length} available providers
                 </button>
@@ -1169,12 +1088,12 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
 
             {/* Empty State: Search Query returned no matches */}
             {filteredProviders.length === 0 && (subTab === "Discover" || connectedCount > 0) && (
-              <div className="flex flex-col items-center justify-center p-10 text-center bg-neutral-50/60 rounded-3xl border-0">
-                <Search size={22} className="text-neutral-400 mb-2.5" />
-                <h3 className="text-[15px] font-medium text-neutral-900">
+              <div className="flex flex-col items-center justify-center p-10 text-center bg-[var(--surface-raised,#fafafa)] rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))]">
+                <Search size={22} className="text-[var(--text-muted,#808080)] mb-2.5" />
+                <h3 className="text-[15px] font-medium text-[var(--text-strong,#161616)]">
                   No providers or models matching &ldquo;{searchQuery}&rdquo;
                 </h3>
-                <p className="mt-1 text-[12.5px] text-neutral-500">
+                <p className="mt-1 text-[12.5px] text-[var(--text-muted,#808080)]">
                   Try searching by provider name, model tag, or model ID.
                 </p>
                 <button
@@ -1183,7 +1102,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                     setSearchQuery("");
                     setProviderStatusFilter("all");
                   }}
-                  className="mt-4 px-3.5 py-1.5 rounded-full bg-neutral-900 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
+                  className="mt-4 px-3.5 py-1.5 rounded-full bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] text-[11.5px] font-medium hover:opacity-90 transition-opacity cursor-pointer border-0"
                 >
                   Clear filters
                 </button>
@@ -1191,12 +1110,12 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
             )}
 
             {catalogFailed && (
-              <p role="status">
-                Showing curated models. Reopen Customize to retry loading all models.
+              <p role="status" className="text-[12px] text-[var(--text-muted,#808080)]">
+                Showing curated models. Reopen Providers to retry loading all models.
               </p>
             )}
-            {/* Flat provider list */}
-            <div className="mx-auto flex w-full max-w-7xl flex-col gap-3.5">
+            {/* Clean 2-column provider directory matching Plugins */}
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-2">
               {filteredProviders.map((provider) => {
                 const isRetired = isProviderRetired(provider.id);
                 const isUnreadable = unavailableProviders.includes(provider.id);
@@ -1226,86 +1145,91 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                   !isRetired && Boolean(currentInput.trim() || (isConnected && endpointChanged));
                 const saveError = visibleSaveErrorMap[provider.id];
                 const models = catalogModels.filter((model) => model.provider === provider.id);
+                const isExpanded = expandedProviderId === provider.id;
 
                 return (
                   <section
                     key={provider.id}
-                    className="w-full rounded-2xl bg-[var(--surface-raised,#fafafa)] transition-colors hover:bg-[var(--surface-inset,#ededed)]"
+                    className={`group/provider w-full rounded-[12px] transition-colors ${
+                      isExpanded
+                        ? "md:col-span-2 bg-[var(--surface-raised,#fafafa)]"
+                        : "bg-transparent hover:bg-[var(--surface-raised,#fafafa)]"
+                    }`}
                   >
-                    {/* Provider, connection state, and controls stay aligned across rows. */}
-                    <div className="provider-row-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
+                    {/* Clean boxless icon + name + status row matching Plugins */}
+                    <div className="flex items-center justify-between gap-3 px-3 py-2.5">
                       <button
                         type="button"
-                        aria-expanded={expandedProviderId === provider.id}
+                        aria-expanded={isExpanded}
                         onClick={() =>
                           setExpandedProviderId((current) =>
                             current === provider.id ? null : provider.id
                           )
                         }
-                        className="flex min-w-0 items-center gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300 focus-visible:ring-offset-2 rounded-lg"
+                        className="flex min-w-0 flex-1 items-center gap-3 text-left cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] rounded-lg"
                       >
-                        <CreatorLogo
-                          creator={PROVIDER_LOGO_CREATOR[provider.id]}
-                          size={24}
-                          title={provider.name}
-                        />
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className="min-w-0 text-[14px] font-medium text-neutral-900 max-lg:whitespace-normal max-lg:break-words lg:truncate sm:text-[14.5px]">
-                            {provider.name}
-                          </span>
-                          {isRetired ? (
-                            <span className="rounded-full border border-neutral-300 px-2 py-0.5 text-[10px] font-medium text-neutral-600">
-                              Retired
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+                          <CreatorLogo
+                            creator={PROVIDER_LOGO_CREATOR[provider.id]}
+                            size={26}
+                            title={provider.name}
+                          />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span className="truncate text-[14px] font-medium leading-5 text-[var(--text-strong,#161616)]">
+                              {provider.name}
                             </span>
-                          ) : hasUnsavedDraft ? (
-                            <span className="text-[11px] font-medium text-neutral-900 select-none">
-                              Unsaved
-                            </span>
-                          ) : null}
+                            {isRetired ? (
+                              <span className="shrink-0 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.14))] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted,#808080)]">
+                                Retired
+                              </span>
+                            ) : hasUnsavedDraft ? (
+                              <span className="shrink-0 text-[11px] font-medium text-[var(--text-strong,#161616)] select-none">
+                                Unsaved
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="mt-0.5 truncate text-[11.5px] leading-4 text-[var(--text-muted,#808080)]">
+                            {isRetired
+                              ? "Retired"
+                              : isAccountConnected
+                                ? "Connected · Vault"
+                                : isConnected
+                                  ? "Connected · Session"
+                                  : `${models.length > 0 ? `${models.length} models · ` : ""}Not connected`}
+                          </div>
                         </div>
                       </button>
 
-                      {/* Provider status occupies a consistent, centered column. */}
-                      <span className="provider-row-status flex items-center justify-self-end gap-2 whitespace-nowrap text-[12px] text-neutral-600 select-none sm:text-[12.5px]">
-                        <span>
-                          {isRetired
-                            ? "Retired"
-                            : isAccountConnected
-                              ? "Connected"
-                              : isConnected
-                                ? "Session"
-                                : "Not connected"}
-                        </span>
-                      </span>
-
-                      <div className="provider-row-actions col-span-2 flex shrink-0 items-center justify-end gap-4 sm:col-span-1">
+                      <div className="flex shrink-0 items-center gap-2">
                         {!isRetired && (
                           <a
                             href={provider.docsUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-md py-1 text-[12px] text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+                            className="hidden items-center gap-1 rounded-md px-1.5 py-1 text-[11.5px] text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)] group-hover/provider:inline-flex"
                             title={`Get ${provider.name} API key`}
                           >
                             <span>Get key</span>
-                            <ExternalLink size={11} />
+                            <ExternalLink size={10} />
                           </a>
                         )}
 
                         <button
                           type="button"
-                          aria-label={`${expandedProviderId === provider.id ? "Collapse" : "Edit"} ${provider.name} settings`}
+                          aria-label={`${isExpanded ? "Collapse" : "Edit"} ${provider.name} settings`}
                           onClick={() =>
                             setExpandedProviderId((current) =>
                               current === provider.id ? null : provider.id
                             )
                           }
-                          className="rounded-lg p-1 text-neutral-400 hover:text-neutral-800 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border-0 bg-transparent text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))]"
                         >
                           <ChevronDown
-                            size={16}
+                            size={15}
                             className={`transition-transform duration-200 ${
-                              expandedProviderId === provider.id ? "rotate-180" : ""
+                              isExpanded ? "rotate-180" : ""
                             }`}
                           />
                         </button>
@@ -1318,7 +1242,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                         {isRetired && (
                           <p
                             role="status"
-                            className="mb-4 rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-[12px] leading-5 text-neutral-700"
+                            className="mb-4 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-[var(--surface-base,#ffffff)] px-3.5 py-2.5 text-[12px] leading-5 text-[var(--text-weak,#5c5c5c)]"
                           >
                             GitHub Models was retired. This saved key can no longer be used. Remove
                             it below.
@@ -1384,7 +1308,7 @@ export const CustomizeScreen: React.FC<CustomizeScreenProps> = ({
                                         ? "••••••••••••••••"
                                         : provider.keyPlaceholder || `Paste ${provider.name} key`
                                   }
-                                  className="w-full h-10 px-3 pr-8 bg-neutral-100 text-[12.5px] font-mono text-neutral-900 rounded-xl outline-none placeholder:font-sans placeholder:text-neutral-400 focus:bg-neutral-150/60 focus-visible:ring-2 focus-visible:ring-neutral-300 transition-colors border-0"
+                                  className="w-full h-10 px-3 pr-8 bg-[var(--surface-base,#ffffff)] border border-[var(--border-weak,rgba(0,0,0,0.1))] text-[12.5px] font-mono text-[var(--text-strong,#161616)] rounded-xl outline-none placeholder:font-sans placeholder:text-[var(--text-muted,#808080)] focus:border-[var(--border-strong,rgba(0,0,0,0.22))] transition-colors"
                                 />
                                 {!isRetired && (
                                   <button

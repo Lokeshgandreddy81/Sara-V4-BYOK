@@ -123,6 +123,7 @@ export const CATALOG_IMAGE_LOGOS: Record<string, string> = Object.fromEntries(
     "canva.png",
     "close.png",
     "context7.png",
+    "deepwiki.png",
     "exa.png",
     "fireflies.png",
     "gamma.png",

@@ -54,10 +54,10 @@ export function DirectoryToolbar<Option extends string>({
         aria-expanded={open}
         aria-label={`Filter: ${active}`}
         onClick={() => setOpen((value) => !value)}
-        className={`inline-flex h-10 max-w-[12rem] cursor-pointer items-center gap-1.5 rounded-xl border-0 px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 sm:h-9 ${
+        className={`inline-flex h-10 max-w-[12rem] cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.1))] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-weak,rgba(0,0,0,0.2))] sm:h-9 ${
           filtered
-            ? "bg-neutral-700 text-white"
-            : "bg-neutral-50 text-neutral-800 hover:bg-neutral-100"
+            ? "bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)]"
+            : "bg-[var(--surface-base,#ffffff)] text-[var(--text-weak,#525252)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
         }`}
       >
         <span className="truncate">{active}</span>
@@ -82,8 +82,10 @@ export function DirectoryToolbar<Option extends string>({
                 onSelect(option);
                 setOpen(false);
               }}
-              className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left text-[12.5px] hover:bg-neutral-100 ${
-                active === option ? "font-medium text-neutral-950" : "text-neutral-700"
+              className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left text-[12.5px] hover:bg-[var(--surface-inset,#ededed)] ${
+                active === option
+                  ? "font-medium text-[var(--text-strong,#161616)]"
+                  : "text-[var(--text-weak,#525252)]"
               }`}
             >
               <span className="truncate">{option}</span>

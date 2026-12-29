@@ -10,6 +10,7 @@ import {
   Search,
   ChevronDown,
   Bot,
+  Plus,
 } from "lucide-react";
 import {
   getSkills,
@@ -471,22 +472,22 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
 
       {/* Uploading progress notification */}
       {visibleIsUploading && (
-        <div className="flex items-center gap-2.5 p-3.5 bg-neutral-100 rounded-2xl text-[11px] text-neutral-700 animate-in fade-in duration-150 border-0">
-          <Loader2 size={14} className="animate-spin text-neutral-900" />
+        <div className="flex items-center gap-2.5 p-3.5 bg-[var(--surface-raised,#fafafa)] rounded-2xl text-[11px] text-[var(--text-weak,#5c5c5c)] animate-in fade-in duration-150 border-0">
+          <Loader2 size={14} className="animate-spin text-[var(--text-strong,#161616)]" />
           <span>Uploading and validating skill package...</span>
         </div>
       )}
 
       {/* Upload error banner */}
       {visibleUploadError && (
-        <div className="flex items-center justify-between p-3.5 bg-neutral-100 rounded-2xl text-[11px] text-neutral-800 animate-in fade-in duration-150 border-0">
+        <div className="flex items-center justify-between p-3.5 bg-[var(--surface-raised,#fafafa)] rounded-2xl text-[11px] text-[var(--text-strong,#161616)] animate-in fade-in duration-150 border-0">
           <div className="flex items-center gap-2">
-            <AlertCircle size={14} className="shrink-0 text-neutral-800" />
+            <AlertCircle size={14} className="shrink-0 text-[var(--text-strong,#161616)]" />
             <span>{visibleUploadError}</span>
           </div>
           <button
             onClick={() => setUploadError(null)}
-            className="text-[11px] font-medium text-neutral-500 hover:text-neutral-900 cursor-pointer ml-3 border-0"
+            className="text-[11px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] cursor-pointer ml-3 border-0 bg-transparent"
           >
             Dismiss
           </button>
@@ -496,19 +497,19 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
       {visibleError && (
         <div
           role="alert"
-          className="flex items-center gap-2 p-3.5 bg-neutral-100 rounded-2xl text-[11px] text-neutral-800 border-0"
+          className="flex items-center gap-2 p-3.5 bg-[var(--surface-raised,#fafafa)] rounded-2xl text-[11px] text-[var(--text-strong,#161616)] border-0"
         >
-          <AlertCircle size={14} className="shrink-0 text-neutral-800" />
+          <AlertCircle size={14} className="shrink-0 text-[var(--text-strong,#161616)]" />
           <span>{visibleError}</span>
         </div>
       )}
 
       {/* Admin review queue banner toggle if items exist */}
       {visibleReviewQueue.length > 0 && subTab === "Yours" && (
-        <div className="flex items-center justify-between px-5 py-3 bg-neutral-100/70 rounded-2xl border-0">
+        <div className="flex items-center justify-between px-5 py-3 bg-[var(--surface-raised,#fafafa)] rounded-2xl border-0">
           <div className="flex items-center gap-2.5">
-            <Clock size={14} className="text-neutral-700" />
-            <span className="text-[12px] font-medium text-neutral-900">
+            <Clock size={14} className="text-[var(--text-weak,#5c5c5c)]" />
+            <span className="text-[12px] font-medium text-[var(--text-strong,#161616)]">
               {visibleReviewQueue.length}{" "}
               {visibleReviewQueue.length === 1 ? "skill awaits" : "skills await"} admin review
             </span>
@@ -516,7 +517,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           <button
             type="button"
             onClick={() => setShowReviewQueue((prev) => !prev)}
-            className="text-[11px] font-medium text-neutral-700 hover:text-neutral-950 cursor-pointer border-0"
+            className="text-[11px] font-medium text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] cursor-pointer border-0 bg-transparent"
           >
             {showReviewQueue ? "Hide queue" : "Review submissions"}
           </button>
@@ -529,22 +530,26 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           {visibleReviewQueue.map((item) => (
             <div
               key={item.id}
-              className="p-4 rounded-2xl bg-neutral-100/70 hover:bg-neutral-100 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group border-0"
+              className="p-4 rounded-2xl bg-[var(--surface-raised,#fafafa)] hover:bg-[var(--surface-inset,#ededed)] transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group border-0"
             >
               <div className="space-y-1 min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-medium text-neutral-900">{item.name}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-200/80 text-neutral-700 font-medium border-0">
+                  <span className="text-[13px] font-medium text-[var(--text-strong,#161616)]">
+                    {item.name}
+                  </span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--surface-inset,#ededed)] text-[var(--text-weak,#5c5c5c)] font-medium border-0">
                     Pending review
                   </span>
                   {getScopeBadge(item.scope)}
-                  <span className="text-[11px] font-mono text-neutral-400">v{item.version}</span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted,#808080)]">
+                    v{item.version}
+                  </span>
                 </div>
-                <p className="text-[11.5px] text-neutral-500 line-clamp-2 leading-relaxed">
+                <p className="text-[11.5px] text-[var(--text-muted,#808080)] line-clamp-2 leading-relaxed">
                   {formatSkillDescription(item.description)}
                 </p>
                 {item.author && (
-                  <span className="text-[11px] text-neutral-400 block">
+                  <span className="text-[11px] text-[var(--text-muted,#808080)] block">
                     Submitted by {item.author}
                   </span>
                 )}
@@ -554,7 +559,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleReject(item.id)}
-                  className="h-7 px-3 rounded-full text-neutral-700 hover:text-neutral-950 hover:bg-neutral-200/60 text-[11px] font-medium transition-colors cursor-pointer border-0"
+                  className="h-7 px-3 rounded-full text-[var(--text-weak,#5c5c5c)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] text-[11px] font-medium transition-colors cursor-pointer border-0 bg-transparent"
                 >
                   Reject
                 </button>
@@ -568,22 +573,24 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
       {subTab === "Discover" ? (
         <>
           {/* Header row: "For you" on left, Category dropdown on right */}
-          <div className="flex items-center justify-between mt-3 mb-1">
-            <h2 className="font-serif text-[20px] font-normal tracking-tight text-neutral-900">
-              {selectedCategory === "All" ? "For you" : selectedCategory}
+          <div className="flex items-center justify-between mt-3 mb-1 px-3">
+            <h2 className="text-[13px] font-medium text-[var(--text-weak,#5c5c5c)]">
+              {selectedCategory === "All" ? "Popular skills" : selectedCategory}
             </h2>
 
             <div className="relative" ref={categoryDropdownRef}>
               <button
                 type="button"
                 onClick={() => setIsCategoryDropdownOpen((prev) => !prev)}
-                className="h-8 px-3 rounded-full bg-neutral-100 hover:bg-neutral-200/70 text-neutral-700 text-[11px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer select-none border-0"
+                className="h-8 px-3 rounded-full border border-[var(--border-weak,rgba(0,0,0,0.1))] bg-transparent hover:bg-[var(--surface-raised,#fafafa)] text-[var(--text-weak,#5c5c5c)] text-[11.5px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer select-none"
               >
-                <span className="text-neutral-500 font-normal">Category:</span>
-                <span className="font-medium text-neutral-900">{selectedCategory}</span>
+                <span className="text-[var(--text-muted,#808080)] font-normal">Category:</span>
+                <span className="font-medium text-[var(--text-strong,#161616)]">
+                  {selectedCategory}
+                </span>
                 <ChevronDown
                   size={12}
-                  className={`text-neutral-500 transition-transform duration-150 ${
+                  className={`text-[var(--text-muted,#808080)] transition-transform duration-150 ${
                     isCategoryDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -592,7 +599,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
               {isCategoryDropdownOpen && (
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-full mt-1.5 w-52 rounded-2xl bg-white p-1.5 shadow-[0_14px_36px_rgba(15,23,42,0.12)] border-0 z-30 animate-in fade-in zoom-in-95 duration-100 text-[11px] text-neutral-700 select-none max-h-72 overflow-y-auto"
+                  className="absolute right-0 top-full mt-1.5 w-52 rounded-2xl bg-[var(--surface-base,#ffffff)] p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.22)] ring-1 ring-[var(--border-weak,rgba(0,0,0,0.1))] border-0 z-30 animate-in fade-in zoom-in-95 duration-100 text-[12px] text-[var(--text-weak,#5c5c5c)] select-none max-h-72 overflow-y-auto"
                 >
                   {["All", ...visibleCategories.map((c) => c.name)].map((cat) => {
                     const isSelected = selectedCategory === cat;
@@ -604,14 +611,19 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                           setSelectedCategory(cat);
                           setIsCategoryDropdownOpen(false);
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-[11px] transition-colors cursor-pointer border-0 ${
+                        className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] transition-colors cursor-pointer border-0 ${
                           isSelected
-                            ? "bg-neutral-100 text-neutral-950 font-medium"
-                            : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+                            ? "bg-[var(--surface-inset,#ededed)] text-[var(--text-strong,#161616)] font-medium"
+                            : "bg-transparent text-[var(--text-weak,#5c5c5c)] hover:bg-[var(--surface-raised,#fafafa)] hover:text-[var(--text-strong,#161616)]"
                         }`}
                       >
                         <span>{cat === "All" ? "All categories" : cat}</span>
-                        {isSelected && <Check size={11} className="text-neutral-900 shrink-0" />}
+                        {isSelected && (
+                          <Check
+                            size={11}
+                            className="text-[var(--text-strong,#161616)] shrink-0"
+                          />
+                        )}
                       </button>
                     );
                   })}
@@ -620,96 +632,92 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             </div>
           </div>
 
-          {/* Live Count & Inline Reset */}
-          <div className="flex items-center justify-between text-[11px] text-neutral-500 pt-1 pb-1">
-            <span>
-              Showing {filteredDirectory.length} of {visibleDirectorySkills.length} skills
-            </span>
-            {(searchQuery || selectedCategory !== "All") && (
+          {/* Live Count & Inline Reset (only shown when filtered) */}
+          {(searchQuery || selectedCategory !== "All") && (
+            <div className="flex items-center justify-between px-3 text-[11.5px] text-[var(--text-muted,#808080)] pb-1">
+              <span className="tabular-nums">
+                {filteredDirectory.length} of {visibleDirectorySkills.length} skills
+              </span>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategory("All");
                   onResetSearch?.();
                 }}
-                className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
+                className="px-2.5 py-0.5 rounded-full text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent"
               >
                 Reset filters
               </button>
-            )}
-          </div>
+            </div>
+          )}
 
           {filteredDirectory.length === 0 && !visibleIsLoading && (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-neutral-100/70 rounded-3xl border-0">
-              <Search size={20} className="text-neutral-400 mb-2.5" />
-              <h3 className="text-[13px] font-medium text-neutral-900">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-[var(--surface-raised,#fafafa)] rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))]">
+              <Search size={20} className="text-[var(--text-muted,#808080)] mb-2.5" />
+              <h3 className="text-[13px] font-medium text-[var(--text-strong,#161616)]">
                 {searchQuery
                   ? `No skills matching "${searchQuery}"`
                   : "No skills in this category yet"}
               </h3>
-              <p className="mt-1 text-[11.5px] text-neutral-500">
+              <p className="mt-1 text-[11.5px] text-[var(--text-muted,#808080)]">
                 Try selecting a different category or search for other skills.
               </p>
             </div>
           )}
 
-          {/* 2-column horizontal card grid */}
-          <div className="flex w-full flex-col gap-3.5">
+          {/* 2-column boxless directory matching Plugins */}
+          <div className="grid w-full grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-2">
             {filteredDirectory.map((skill) => {
               const isAdded = libraryNames.has(skill.name);
               return (
                 <section
                   key={skill.id}
-                  className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
+                  className="group/skill w-full rounded-[12px] px-3 py-3 transition-colors hover:bg-[var(--surface-raised,#fafafa)] select-none"
                 >
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white">
-                        {getSkillIcon(skill.name, 14)}
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--text-weak,#5c5c5c)]">
+                      {getSkillIcon(skill.name, 18)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[14px] font-medium leading-5 text-[var(--text-strong,#161616)]">
+                        {formatSkillTitle(skill.name)}
                       </div>
-                      <div className="min-w-0">
-                        <div className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
-                          {formatSkillTitle(skill.name)}
-                        </div>
-                        <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
-                          {isBuiltinSkill(skill) ? "Built-in" : skill.sourceLabel || "Community"} ·{" "}
-                          {formatSkillDescription(skill.description)}
-                        </div>
+                      <p className="mt-0.5 line-clamp-1 text-[12.5px] leading-[18px] text-[var(--text-weak,#5c5c5c)]">
+                        {formatSkillDescription(skill.description)}
+                      </p>
+                      <div className="mt-0.5 truncate text-[11.5px] leading-4 text-[var(--text-muted,#808080)]">
+                        Skill · {isBuiltinSkill(skill) ? "Built-in" : skill.sourceLabel || "Community"}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
-                      {!isAdded && (
-                        <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                          Available
+                    <div className="flex shrink-0 items-start self-start pt-0.5">
+                      {isAdded ? (
+                        <span className="inline-flex h-8 items-center rounded-[8px] px-2.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)]">
+                          Added
                         </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={async (e) => {
-                          e.stopPropagation();
-                          if (isAdded) return;
-                          const requestUserId = userId;
-                          try {
-                            const copy = await addDirectorySkillToLibrary(skill.id, requestUserId);
-                            if (!isCurrentUser(requestUserId)) return;
-                            setSkills((prev) => [copy, ...prev]);
-                          } catch (err) {
-                            if (isCurrentUser(requestUserId)) {
-                              alert(err instanceof Error ? err.message : "Failed to add");
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={async (e) => {
+                            e.stopPropagation();
+                            const requestUserId = userId;
+                            try {
+                              const copy = await addDirectorySkillToLibrary(skill.id, requestUserId);
+                              if (!isCurrentUser(requestUserId)) return;
+                              setSkills((prev) => [copy, ...prev]);
+                            } catch (err) {
+                              if (isCurrentUser(requestUserId)) {
+                                alert(err instanceof Error ? err.message : "Failed to add");
+                              }
                             }
-                          }
-                        }}
-                        disabled={isAdded}
-                        className={`rounded-full border-0 px-3.5 py-1 text-[11.5px] font-medium transition-colors ${
-                          isAdded
-                            ? "cursor-default bg-neutral-100 text-neutral-500"
-                            : "cursor-pointer bg-neutral-700 text-white hover:bg-neutral-800"
-                        }`}
-                        title={isAdded ? "Added to library" : "Add to library"}
-                      >
-                        {isAdded ? "Added" : "Add"}
-                      </button>
+                          }}
+                          aria-label={`Add ${formatSkillTitle(skill.name)}`}
+                          title="Add to library"
+                          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-inset,#ededed)] text-[var(--text-weak,#525252)] opacity-0 transition-opacity duration-150 group-hover/skill:opacity-100 focus-visible:opacity-100 hover:text-[var(--text-strong,#161616)] max-sm:opacity-100"
+                        >
+                          <Plus size={15} strokeWidth={1.85} />
+                        </button>
+                      )}
                     </div>
                   </div>
                 </section>
@@ -720,19 +728,19 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
       ) : (
         /* Main Grid: Yours View */
         <>
-          <div className="flex items-center justify-between mt-3 mb-1">
-            <h2 className="font-serif text-[20px] font-normal tracking-tight text-neutral-900">
-              My Library
+          <div className="flex items-center justify-between mt-3 mb-1 px-3">
+            <h2 className="text-[13px] font-medium text-[var(--text-weak,#5c5c5c)]">
+              Your skills
             </h2>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-neutral-400">
-                Showing {filteredLibrary.length} of {visibleSkills.length} skills
+              <span className="text-[11.5px] tabular-nums text-[var(--text-muted,#808080)]">
+                {filteredLibrary.length}
               </span>
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onResetSearch?.()}
-                  className="px-2.5 py-0.5 rounded-full text-[11px] font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer border-0"
+                  className="px-2.5 py-0.5 rounded-full text-[11.5px] font-medium text-[var(--text-muted,#808080)] hover:text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)] transition-colors cursor-pointer border-0 bg-transparent"
                 >
                   Reset search
                 </button>
@@ -741,16 +749,16 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
           </div>
 
           {filteredLibrary.length === 0 && !visibleIsLoading && (
-            <div className="flex flex-col items-center justify-center p-12 text-center bg-neutral-100/70 rounded-3xl border-0">
-              <div className="w-10 h-10 rounded-2xl bg-neutral-200/60 flex items-center justify-center text-neutral-700 mb-3 border-0">
+            <div className="flex flex-col items-center justify-center p-12 text-center bg-[var(--surface-raised,#fafafa)] rounded-2xl border border-[var(--border-weak,rgba(0,0,0,0.08))]">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--surface-inset,#ededed)] flex items-center justify-center text-[var(--text-weak,#5c5c5c)] mb-3 border-0">
                 <Bot size={20} />
               </div>
-              <h3 className="text-[14px] font-medium text-neutral-900">
+              <h3 className="text-[14px] font-medium text-[var(--text-strong,#161616)]">
                 {searchQuery
                   ? `No skills matching "${searchQuery}"`
                   : "No skills in your library yet"}
               </h3>
-              <p className="mt-1 text-[11.5px] text-neutral-500 max-w-md">
+              <p className="mt-1 text-[12px] text-[var(--text-muted,#808080)] max-w-md">
                 {searchQuery
                   ? "Try checking your spelling or clear your search query."
                   : "Explore the directory to discover skills for data analysis, code review, workflow automation, and custom tools."}
@@ -759,7 +767,7 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => onSubTabChange?.("Discover")}
-                  className="mt-4 px-4 py-1.5 rounded-full bg-neutral-700 text-white text-[11px] font-medium hover:bg-neutral-800 transition-colors cursor-pointer border-0"
+                  className="mt-4 px-4 py-1.5 rounded-full bg-[var(--text-strong,#161616)] text-[var(--surface-base,#ffffff)] text-[11.5px] font-medium hover:opacity-90 transition-opacity cursor-pointer border-0"
                 >
                   Browse directory
                 </button>
@@ -767,70 +775,59 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
             </div>
           )}
 
-          <div className="flex w-full flex-col gap-3.5">
+          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-1 md:grid-cols-2">
             {filteredLibrary.map((skill) => (
               <section
                 key={skill.id}
-                className="w-full rounded-2xl bg-white transition-colors hover:bg-neutral-50/50 select-none"
+                className="group/skill w-full rounded-[12px] px-3 py-2.5 transition-colors hover:bg-[var(--surface-raised,#fafafa)] select-none"
               >
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-5 sm:py-3.5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white">
-                      {getSkillIcon(skill.name, 14)}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate text-[14px] font-medium text-neutral-900 sm:text-[14.5px] max-md:whitespace-normal">
-                          {formatSkillTitle(skill.name)}
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[var(--text-weak,#5c5c5c)]">
+                    {getSkillIcon(skill.name, 18)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="truncate text-[14px] font-medium leading-5 text-[var(--text-strong,#161616)]">
+                        {formatSkillTitle(skill.name)}
+                      </span>
+                      {getScopeBadge(skill)}
+                      {skill.approvalStatus && skill.approvalStatus !== "approved" && (
+                        <span className="shrink-0 rounded-full border-0 bg-[var(--surface-inset,#ededed)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-weak,#5c5c5c)]">
+                          {needsReview(skill)
+                            ? "Needs review"
+                            : skill.approvalStatus === "pending_review"
+                              ? "Pending"
+                              : skill.approvalStatus === "rejected"
+                                ? "Rejected"
+                                : "Draft"}
                         </span>
-                        {getScopeBadge(skill)}
-                        {skill.approvalStatus && skill.approvalStatus !== "approved" && (
-                          <span className="rounded-full border-0 bg-neutral-200 px-2 py-0.5 text-[10px] font-medium text-neutral-700">
-                            {needsReview(skill)
-                              ? "Needs review"
-                              : skill.approvalStatus === "pending_review"
-                                ? "Pending"
-                                : skill.approvalStatus === "rejected"
-                                  ? "Rejected"
-                                  : "Draft"}
-                          </span>
-                        )}
-                      </div>
-                      <div className="truncate text-[11.5px] text-neutral-400 max-md:whitespace-normal">
-                        {isBuiltinSkill(skill)
-                          ? "Built-in"
-                          : skill.scope === "org"
-                            ? "Organization"
-                            : "Personal library"}{" "}
-                        · {formatSkillDescription(skill.description)}
-                      </div>
+                      )}
+                    </div>
+                    <div className="mt-0.5 truncate text-[11.5px] leading-4 text-[var(--text-muted,#808080)]">
+                      Skill ·{" "}
+                      {isBuiltinSkill(skill)
+                        ? "Built-in"
+                        : skill.scope === "org"
+                          ? "Organization"
+                          : "Personal"}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-self-end gap-4 whitespace-nowrap">
-                    {needsReview(skill) ? (
-                      <span className="rounded-full bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-600">
-                        Needs review
-                      </span>
-                    ) : skill.scope !== "user" &&
-                      (skill.approvalStatus === "draft" || skill.approvalStatus === "rejected") ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void handleSubmitReview(skill.id);
-                        }}
-                        className="flex cursor-pointer items-center gap-1 border-0 text-[12px] font-medium text-neutral-900 hover:underline"
-                      >
-                        <Send size={10} /> Submit
-                      </button>
-                    ) : (
-                      <span className="hidden text-[12px] text-neutral-500 sm:inline sm:text-[12.5px]">
-                        {skill.approvalStatus === "pending_review"
-                          ? "Waiting for an admin"
-                          : "Ready"}
-                      </span>
-                    )}
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {skill.scope !== "user" &&
+                      !needsReview(skill) &&
+                      (skill.approvalStatus === "draft" || skill.approvalStatus === "rejected") && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleSubmitReview(skill.id);
+                          }}
+                          className="flex cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-2 py-1 text-[11.5px] font-medium text-[var(--text-strong,#161616)] hover:bg-[var(--surface-inset,#ededed)]"
+                        >
+                          <Send size={10} /> Submit
+                        </button>
+                      )}
                     {!isBuiltinSkill(skill) && (
                       <button
                         type="button"
@@ -838,11 +835,11 @@ export const CustomizeSkillsTab: React.FC<CustomizeSkillsTabProps> = ({
                           e.stopPropagation();
                           void handleDelete(skill.id);
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border-0 bg-neutral-100 px-3 py-1 text-[11.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-200 hover:text-neutral-950"
+                        className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-[8px] border-0 bg-transparent px-2.5 text-[11.5px] font-medium text-[var(--text-muted,#808080)] opacity-0 transition-opacity duration-150 group-hover/skill:opacity-100 hover:bg-[var(--surface-inset,#ededed)] hover:text-rose-500 max-sm:opacity-100"
                         title="Delete skill"
                       >
-                        <Trash2 size={11} className="shrink-0 text-neutral-600" />
-                        <span>Delete</span>
+                        <Trash2 size={12} className="shrink-0" />
+                        <span>Remove</span>
                       </button>
                     )}
                   </div>
