@@ -959,7 +959,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                               <Pin
                                 size={11}
                                 strokeWidth={1.7}
-                                className="shrink-0 text-[var(--text-muted,#737373)] fill-[#a3a3a3]/60"
+                                className="shrink-0 text-[var(--text-muted,#737373)] fill-[var(--text-muted,#a3a3a3)]/60"
                                 aria-hidden="true"
                               />
                             )}
@@ -1137,7 +1137,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = React.memo(
                                 <Pin
                                   size={11}
                                   strokeWidth={1.7}
-                                  className="hidden sm:block text-[var(--text-muted,#737373)] fill-[#a3a3a3]/60 shrink-0 sm:group-hover:hidden sm:group-focus-within:hidden"
+                                  className="hidden sm:block text-[var(--text-muted,#737373)] fill-[var(--text-muted,#a3a3a3)]/60 shrink-0 sm:group-hover:hidden sm:group-focus-within:hidden"
                                   aria-hidden="true"
                                 />
                               )}

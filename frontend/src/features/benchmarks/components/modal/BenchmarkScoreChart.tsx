@@ -86,7 +86,7 @@ export const BenchmarkScoreChart: React.FC<BenchmarkScoreChartProps> = ({
                 cy={CENTER}
                 r={RADIUS * ratio}
                 fill="none"
-                stroke="#e5e5e5"
+                stroke="var(--border-weak, #e5e5e5)"
                 strokeWidth="1"
                 strokeDasharray={ratio === 1 ? undefined : "2 4"}
                 aria-hidden="true"
@@ -119,7 +119,7 @@ export const BenchmarkScoreChart: React.FC<BenchmarkScoreChartProps> = ({
                 >
                   <path
                     d={sectorPath(RADIUS, start, end)}
-                    fill="#f5f5f4"
+                    fill="var(--surface-inset, #f5f5f4)"
                     stroke="white"
                     strokeWidth="1.5"
                   />

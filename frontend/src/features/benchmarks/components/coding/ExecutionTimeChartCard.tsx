@@ -223,7 +223,7 @@ export const ExecutionTimeChartCard: React.FC = () => {
         x2={SVG_TOTAL_WIDTH}
         y1={BASELINE_Y}
         y2={BASELINE_Y}
-        stroke="#E5E5E5"
+        stroke="var(--border-weak, #E5E5E5)"
         strokeWidth={1}
       />
 

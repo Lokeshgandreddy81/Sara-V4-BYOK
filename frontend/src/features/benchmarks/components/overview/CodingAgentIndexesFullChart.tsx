@@ -276,7 +276,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
       {!isPerformance && (
         <div className="flex items-center w-full">
           <div className="flex items-center gap-2.5">
-            <SaraLogoMark size={16} color="#171717" className="shrink-0" />
+            <SaraLogoMark size={16} color="var(--text-strong, #171717)" className="shrink-0" />
             <h2 className="font-serif text-[30px] sm:text-[32px] font-normal leading-none text-neutral-900 tracking-tight">
               Indexes
             </h2>
@@ -415,7 +415,7 @@ export const CodingAgentIndexesFullChart: React.FC<CodingAgentIndexesFullChartPr
                 y1={BASELINE_Y}
                 x2={SVG_TOTAL_WIDTH}
                 y2={BASELINE_Y}
-                stroke="#e5e5e5"
+                stroke="var(--border-weak, #e5e5e5)"
                 strokeWidth={1}
               />
 

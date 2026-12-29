@@ -388,8 +388,8 @@ export const DiagramPreviewTools: React.FC<DiagramPreviewToolsProps> = ({
 
     const marker = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     marker.setAttribute("r", "5");
-    marker.setAttribute("fill", "#0047ff");
-    marker.setAttribute("stroke", "#ffffff");
+    marker.setAttribute("fill", "var(--accent-brand, #0047ff)");
+    marker.setAttribute("stroke", "var(--surface-base, #ffffff)");
     marker.setAttribute("stroke-width", "2");
     marker.setAttribute("data-preview-motion-marker", "true");
     marker.setAttribute("aria-hidden", "true");

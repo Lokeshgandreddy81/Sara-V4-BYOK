@@ -126,8 +126,8 @@ export function ChapterChatSources({ message, onOpenCitation }: ChapterChatSourc
       label: edge.relation,
       type: "smoothstep",
       data: { sourceIds: edge.sourceIds },
-      markerEnd: { type: MarkerType.ArrowClosed, color: "#71717a" },
-      style: { stroke: "#71717a", strokeWidth: 1.5 },
+      markerEnd: { type: MarkerType.ArrowClosed, color: "var(--text-muted, #71717a)" },
+      style: { stroke: "var(--text-muted, #71717a)", strokeWidth: 1.5 },
       labelStyle: { fill: "var(--text-strong, #27272a)", fontSize: 12, fontWeight: 500 },
       labelBgStyle: { fill: "var(--surface-base, #ffffff)", fillOpacity: 0.92 },
       labelBgPadding: [6, 3],
@@ -356,7 +356,7 @@ export function ChapterChatSources({ message, onOpenCitation }: ChapterChatSourc
                       variant={BackgroundVariant.Dots}
                       gap={20}
                       size={1}
-                      color="#71717a"
+                      color="var(--text-muted, #71717a)"
                     />
                   </ReactFlow>
                 </ReactFlowProvider>
@@ -446,7 +446,7 @@ export function ChapterChatSources({ message, onOpenCitation }: ChapterChatSourc
                         variant={BackgroundVariant.Dots}
                         gap={20}
                         size={1}
-                        color="#71717a"
+                        color="var(--text-muted, #71717a)"
                       />
                     </ReactFlow>
                   </ReactFlowProvider>

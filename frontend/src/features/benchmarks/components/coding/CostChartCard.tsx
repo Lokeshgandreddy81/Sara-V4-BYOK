@@ -254,7 +254,7 @@ export const CostChartCard: React.FC = () => {
         x2={SVG_TOTAL_WIDTH}
         y1={BASELINE_Y}
         y2={BASELINE_Y}
-        stroke="#E5E5E5"
+        stroke="var(--border-weak, #E5E5E5)"
         strokeWidth={1}
       />
 
@@ -290,7 +290,7 @@ export const CostChartCard: React.FC = () => {
                 points={`${bx + barWidth - FOLD_SIZE},${by} ${
                   bx + barWidth
                 },${by + FOLD_SIZE} ${bx + barWidth},${by}`}
-                fill="#FFFFFF"
+                fill="var(--surface-base, #FFFFFF)"
               />
             )}
 
@@ -339,7 +339,7 @@ export const CostChartCard: React.FC = () => {
         x2={SVG_TOTAL_WIDTH}
         y1={BASELINE_Y}
         y2={BASELINE_Y}
-        stroke="#E5E5E5"
+        stroke="var(--border-weak, #E5E5E5)"
         strokeWidth={1}
       />
 
@@ -391,7 +391,7 @@ export const CostChartCard: React.FC = () => {
               x2={cx + boxWidth / 2}
               y1={yP50}
               y2={yP50}
-              stroke="#FFFFFF"
+              stroke="var(--surface-base, #FFFFFF)"
               strokeWidth={1.75}
             />
 
@@ -400,7 +400,7 @@ export const CostChartCard: React.FC = () => {
               x={cx}
               y={yP95 - 7}
               textAnchor="middle"
-              fill="#0F172A"
+              fill="var(--text-strong, #0F172A)"
               fontSize={11.5}
               fontWeight={600}
               className="select-none font-sans pointer-events-none"

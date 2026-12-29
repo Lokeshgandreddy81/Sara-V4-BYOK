@@ -305,7 +305,7 @@ function FilterSelect<T extends string>({
         aria-expanded={isOpen}
         onClick={() => (isOpen ? setIsOpen(false) : openAt())}
         onKeyDown={handleTriggerKeyDown}
-        className="relative h-10 min-h-[40px] pl-3.5 pr-8 text-xs font-semibold bg-neutral-100 text-neutral-700 hover:bg-neutral-200/70 outline-none cursor-pointer whitespace-nowrap transition-colors flex items-center focus-visible:ring-2 focus-visible:ring-[#0047FF]/25"
+        className="relative h-10 min-h-[40px] pl-3.5 pr-8 text-xs font-semibold bg-neutral-100 text-neutral-700 hover:bg-neutral-200/70 outline-none cursor-pointer whitespace-nowrap transition-colors flex items-center focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#0047FF)]/25"
       >
         {selected.label}
         <ChevronDown
@@ -336,7 +336,7 @@ function FilterSelect<T extends string>({
                 tabIndex={activeIndex === index ? 0 : -1}
                 onClick={() => selectOption(o.value)}
                 onKeyDown={(event) => handleOptionKeyDown(event, index)}
-                className={`w-full min-h-[38px] flex items-center justify-between gap-4 px-3.5 py-2 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0047FF]/35 ${
+                className={`w-full min-h-[38px] flex items-center justify-between gap-4 px-3.5 py-2 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--theme-focus-ring,#0047FF)]/35 ${
                   o.value === value
                     ? "bg-neutral-100 text-neutral-950 font-semibold"
                     : activeIndex === index
@@ -914,7 +914,7 @@ export const LLMLeaderboardView: React.FC<LLMLeaderboardViewProps> = ({
             const { scrollLeft, clientWidth, scrollWidth } = event.currentTarget;
             setCanScrollTableRight(scrollLeft + clientWidth < scrollWidth - 4);
           }}
-          className="w-full overflow-x-auto no-scrollbar bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047FF]/35"
+          className="w-full overflow-x-auto no-scrollbar bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-focus-ring,#0047FF)]/35"
         >
           <table className="w-full border-collapse text-left text-sm tabular-nums">
             {/* Table Header */}

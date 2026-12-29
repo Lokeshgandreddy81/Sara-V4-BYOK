@@ -320,7 +320,7 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
                     x2={SVG_TOTAL_WIDTH}
                     y1={BASELINE_Y}
                     y2={BASELINE_Y}
-                    stroke="#E5E5E5"
+                    stroke="var(--border-weak, #E5E5E5)"
                     strokeWidth={1}
                   />
 
@@ -345,8 +345,8 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
                             cx={cx}
                             cy={BASELINE_Y - 2}
                             r={3}
-                            fill="#A3A3A3"
-                            stroke="#FFFFFF"
+                            fill="var(--text-muted, #A3A3A3)"
+                            stroke="var(--surface-base, #FFFFFF)"
                             strokeWidth={1}
                           />
                         )}
@@ -392,7 +392,7 @@ export const SafetyRefusalChartCard: React.FC<SafetyRefusalChartCardProps> = ({
                           x={cx}
                           y={topY - 8}
                           textAnchor="middle"
-                          fill="#0F172A"
+                          fill="var(--text-strong, #0F172A)"
                           fontSize={11.5}
                           fontWeight={600}
                           className="select-none font-sans pointer-events-none"

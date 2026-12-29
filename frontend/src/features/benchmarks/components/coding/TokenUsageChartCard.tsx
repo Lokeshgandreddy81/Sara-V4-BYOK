@@ -118,7 +118,7 @@ export const TokenUsageChartCard: React.FC = () => {
                     x2={SVG_TOTAL_WIDTH}
                     y1={BASELINE_Y}
                     y2={BASELINE_Y}
-                    stroke="#E5E5E5"
+                    stroke="var(--border-weak, #E5E5E5)"
                     strokeWidth={1}
                   />
 
@@ -161,7 +161,7 @@ export const TokenUsageChartCard: React.FC = () => {
                           x={cx}
                           y={BASELINE_Y + 19}
                           textAnchor="middle"
-                          fill="#0F172A"
+                          fill="var(--text-strong, #0F172A)"
                           fontSize={11.5}
                           fontWeight={600}
                           className="select-none font-sans pointer-events-none"
@@ -174,7 +174,7 @@ export const TokenUsageChartCard: React.FC = () => {
                           x={cx}
                           y={BASELINE_Y + 34}
                           textAnchor="middle"
-                          fill="#334155"
+                          fill="var(--text-weak, #334155)"
                           fontSize={11}
                           fontWeight={500}
                           className="select-none font-sans pointer-events-none"
@@ -188,7 +188,7 @@ export const TokenUsageChartCard: React.FC = () => {
                             x={cx}
                             y={BASELINE_Y + 48}
                             textAnchor="middle"
-                            fill="#64748B"
+                            fill="var(--text-muted, #64748B)"
                             fontSize={10.5}
                             fontWeight={400}
                             className="select-none font-sans pointer-events-none"
@@ -203,7 +203,7 @@ export const TokenUsageChartCard: React.FC = () => {
                             x={cx}
                             y={BASELINE_Y + 62}
                             textAnchor="middle"
-                            fill="#94A3B8"
+                            fill="var(--text-muted, #94A3B8)"
                             fontSize={10}
                             fontWeight={400}
                             className="select-none font-sans pointer-events-none"
@@ -218,7 +218,7 @@ export const TokenUsageChartCard: React.FC = () => {
                             x={cx}
                             y={BASELINE_Y + 34 + 14 * model.modelLines.length}
                             textAnchor="middle"
-                            fill="#94A3B8"
+                            fill="var(--text-muted, #94A3B8)"
                             fontSize={10}
                             fontWeight={400}
                             className="select-none font-sans pointer-events-none"

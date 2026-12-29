@@ -154,7 +154,7 @@ function RailIconButton({
         variant === "chip"
           ? `w-6 h-6 shrink-0 grid place-items-center transition-colors cursor-pointer rounded ${
               active
-                ? "bg-[#0047FF] text-white"
+                ? "bg-[var(--accent-brand,#0047FF)] text-white"
                 : isLight
                   ? "text-slate-500 hover:text-black hover:bg-slate-100"
                   : "text-white/70 hover:text-white hover:bg-white/10"

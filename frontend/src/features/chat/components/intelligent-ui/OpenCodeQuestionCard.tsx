@@ -49,7 +49,7 @@ export const OpenCodeQuestionMark: React.FC<OpenCodeQuestionMarkProps> = ({
         multi ? "rounded-[4px]" : "rounded-full"
       } ${
         picked
-          ? "bg-gradient-to-b from-[#4f6ef7] to-[#3b5cf6] shadow-none"
+          ? "bg-[var(--accent-brand,#3b5cf6)] shadow-none"
           : "bg-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.20)]"
       }`}
     >
@@ -98,7 +98,7 @@ export const OpenCodeQuestionOption: React.FC<OpenCodeQuestionOptionProps> = ({
       aria-pressed={picked}
       aria-keyshortcuts={shortcutNumber && shortcutNumber <= 9 ? String(shortcutNumber) : undefined}
       onClick={onClick}
-      className={`group flex w-full items-start gap-2 rounded-[6px] border-0 p-[10px] text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`group flex w-full items-start gap-2 rounded-[6px] border-0 p-[10px] text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] disabled:cursor-not-allowed disabled:opacity-50 ${
         picked
           ? "bg-[var(--surface-inset,#f2f2f2)] shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_1px_2px_-1px_rgba(0,0,0,0.08),0_2px_4px_0_rgba(0,0,0,0.04)]"
           : "bg-[var(--surface-base,#ffffff)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)] hover:bg-[var(--surface-raised,#fafafa)]"
@@ -163,7 +163,7 @@ export const OpenCodeQuestionProgress: React.FC<OpenCodeQuestionProgressProps> =
             onClick={() => onSelectStep(index)}
             aria-label={`Question ${index + 1}`}
             aria-current={active ? "step" : undefined}
-            className="inline-flex size-[20px] shrink-0 items-center justify-center rounded-[4px] border-0 bg-transparent p-0 transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex size-[20px] shrink-0 items-center justify-center rounded-[4px] border-0 bg-transparent p-0 transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span
               aria-hidden="true"

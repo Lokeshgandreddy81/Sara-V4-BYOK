@@ -252,7 +252,7 @@ export function AttemptHistorySection({
               </div>
               {note ? (
                 <p
-                  className={`break-words text-[12px] leading-4 ${attempt.error ? "text-[#b42318]" : "text-[var(--text-weak,#5c5c5c)]"}`}
+                  className={`break-words text-[12px] leading-4 ${attempt.error ? "text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))]" : "text-[var(--text-weak,#5c5c5c)]"}`}
                 >
                   {note}
                 </p>

@@ -106,6 +106,11 @@ export const MERMAID_THEME_CSS = `
     text.actor {
       font-size: 14.5px !important;
       font-weight: 600 !important;
+      fill: var(--surface-base, #ffffff) !important;
+    }
+    rect.actor {
+      fill: var(--text-strong, #1e293b) !important;
+      stroke: var(--border-weak, transparent) !important;
     }
   `;
 

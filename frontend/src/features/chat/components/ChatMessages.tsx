@@ -3243,7 +3243,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
               type="button"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => void handleCopySelection()}
-              className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
             >
               {selectionCopied ? <Check size={13} /> : <Copy size={13} />}
               {selectionCopied ? "Copied" : selectionCopyFailed ? "Copy failed" : "Copy selection"}
@@ -3252,7 +3252,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
               type="button"
               onMouseDown={(event) => event.preventDefault()}
               onClick={handleContinueFromSelection}
-              className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[12px] font-medium text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+              className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[12px] font-medium text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.10)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
             >
               Continue from this
             </button>
@@ -3262,7 +3262,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
                 data-testid="add-selection-to-notes"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={handleAddSelectionToNotes}
-                className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+                className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-2.5 text-[12px] font-medium text-[var(--text-weak,#5c5c5c)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
               >
                 <NotebookPen size={13} aria-hidden="true" />
                 Add to Notes
@@ -3274,7 +3274,7 @@ export const ChatMessages: React.FC<ChatMessagesProps> = React.memo(
           <button
             type="button"
             onClick={jumpToLatest}
-            className={`chat-jump-to-latest group absolute z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] focus-visible:ring-offset-2 ${isGeneratingLatest ? "is-generating" : ""}`}
+            className={`chat-jump-to-latest group absolute z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] focus-visible:ring-offset-2 ${isGeneratingLatest ? "is-generating" : ""}`}
             aria-label={
               isGeneratingLatest
                 ? "Generating response. Jump to latest message"

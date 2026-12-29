@@ -87,7 +87,7 @@ export const ArchivedChatsScreen: React.FC<ArchivedChatsScreenProps> = ({
         {error && (
           <p
             role="alert"
-            className="mb-4 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-4 py-3 text-[12px] font-medium text-[#b42318] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.22)]"
+            className="mb-4 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-4 py-3 text-[12px] font-medium text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.22)]"
           >
             {error}
           </p>

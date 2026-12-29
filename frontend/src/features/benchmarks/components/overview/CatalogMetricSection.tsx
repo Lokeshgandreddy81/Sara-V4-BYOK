@@ -158,7 +158,7 @@ const CatalogMetricSection: React.FC<CatalogMetricSectionProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-3">
-            <SaraLogoMark size={16} color="#171717" className="shrink-0" />
+            <SaraLogoMark size={16} color="var(--text-strong, #171717)" className="shrink-0" />
             <h2
               id={`${metricKey}-metric-heading`}
               className="font-serif text-[30px] sm:text-[32px] leading-none text-neutral-900 tracking-tight"

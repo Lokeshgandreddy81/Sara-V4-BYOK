@@ -56,9 +56,9 @@ export const CreatorLogo: React.FC<CreatorLogoProps> = ({
         style={{
           width: size,
           height: size,
-          backgroundColor: accentColor ? `${accentColor}14` : "#F8FAFC",
-          color: accentColor || "#475569",
-          borderColor: accentColor ? `${accentColor}30` : "#CBD5E1",
+          backgroundColor: accentColor ? `${accentColor}14` : "var(--surface-raised, #F8FAFC)",
+          color: accentColor || "var(--text-weak, #475569)",
+          borderColor: accentColor ? `${accentColor}30` : "var(--border-weak, #CBD5E1)",
         }}
         className="rounded-full border flex items-center justify-center text-[10px] font-semibold tracking-tight shrink-0 select-none"
         aria-label={label}

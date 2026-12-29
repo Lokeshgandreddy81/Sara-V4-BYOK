@@ -39,6 +39,14 @@ function resolveLanguage(
 
 function formatThemeStyle(appearance?: RichCodeBlockAppearance): React.CSSProperties {
   const theme = appearance?.theme ?? "auto";
+  if (theme === "auto") {
+    return {
+      ["--rich-code-blocks-black" as string]: "var(--text-strong, #111827)",
+      ["--rich-code-blocks-carbon" as string]: "var(--text-weak, #222222)",
+      ["--rich-code-blocks-hydrogen" as string]: "var(--text-muted, #666666)",
+      ["--rich-code-blocks-tikz-blue" as string]: "var(--accent-brand, #0000b3)",
+    };
+  }
   const isDark = theme === "dark";
   return {
     ["--rich-code-blocks-black" as string]: isDark ? "#f3f4f6" : "#111827",

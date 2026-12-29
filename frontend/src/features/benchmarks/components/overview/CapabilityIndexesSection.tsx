@@ -96,7 +96,7 @@ export const CapabilityIndexesSection: React.FC = () => {
       {/* Section Heading */}
       <div>
         <div className="flex items-center gap-3">
-          <SaraLogoMark size={16} color="#000000" className="shrink-0" />
+          <SaraLogoMark size={16} color="var(--text-strong, #000000)" className="shrink-0" />
           <h2 className="font-serif text-[30px] sm:text-[32px] leading-none text-neutral-900 tracking-tight">
             Capability Indexes
           </h2>

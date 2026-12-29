@@ -218,7 +218,7 @@ export function ChatClarificationPanel({
                 onClick={() => setMinimized((curr) => !curr)}
                 aria-label={minimized ? "Expand question" : "Minimize question"}
                 aria-expanded={!minimized}
-                className="inline-flex size-7 items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+                className="inline-flex size-7 items-center justify-center rounded-[6px] border-0 bg-transparent text-[var(--text-muted,#808080)] transition-colors hover:bg-black/[0.04] hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
               >
                 <ChevronDown
                   size={15}
@@ -273,7 +273,7 @@ export function ChatClarificationPanel({
                   event.stopPropagation();
                   chooseCustom(true);
                 }}
-                className="mt-[4px] inline-flex size-[16px] shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd]"
+                className="mt-[4px] inline-flex size-[16px] shrink-0 items-center justify-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)]"
               >
                 <OpenCodeQuestionMark picked={isCustom} />
               </button>

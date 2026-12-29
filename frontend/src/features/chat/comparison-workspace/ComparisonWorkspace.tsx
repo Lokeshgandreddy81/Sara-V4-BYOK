@@ -1082,7 +1082,7 @@ const WeightControl: React.FC<{
         value={weight}
         aria-label={`${criterion.name} weight`}
         aria-valuetext={`${weight.toFixed(1)} out of 10`}
-        className="h-8 w-full cursor-pointer rounded accent-[#2966ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-100"
+        className="h-8 w-full cursor-pointer rounded accent-[var(--accent-brand,#2966ff)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#2966ff)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-base,#ffffff)]"
         onPointerDown={() => {
           pointerActive.current = true;
           pendingWeight.current = weight;

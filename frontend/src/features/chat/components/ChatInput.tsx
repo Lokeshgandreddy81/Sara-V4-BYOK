@@ -3154,7 +3154,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           className={`relative flex flex-col gap-0 rounded-xl bg-[var(--surface-raised,#ffffff)] transition-colors duration-150 sm:min-h-[88px] ${
             chapterContextLabel
               ? "border-0 bg-[var(--surface-inset,#f5f5f5)] shadow-none"
-              : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus-within:border-[var(--theme-focus-ring,#dcdcdc)]"
+              : "border border-[var(--border-weak,#e7e7e7)] bg-[var(--surface-raised,#ffffff)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
           } ${isFileDragActive ? "border-[var(--accent-brand,#3b5cf6)] ring-2 ring-[var(--accent-brand,#3b5cf6)]/40 bg-[color-mix(in_srgb,var(--accent-brand,#3b5cf6)_10%,transparent)]" : ""}`}
         >
           {genieState.isUpgrading && (
@@ -4180,7 +4180,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               closePlusMenu();
                               toggleDictation();
                             }}
-                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b5cf6]"
+                            className="w-full max-lg:min-h-[44px] lg:!min-h-0 text-left px-2.5 py-1.5 rounded-[6px] flex items-center justify-between hover:bg-[var(--surface-raised,#fafafa)] transition-colors cursor-pointer border-0 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#3b5cf6)]"
                           >
                             <span className="text-[12px] text-[var(--text-strong,#161616)] font-normal">
                               {isDictating ? "Stop dictation" : "Dictate"}
@@ -5349,7 +5349,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             aria-hidden="true"
                             className="shrink-0 -rotate-90"
                           >
-                            <circle cx={8} cy={8} r={5.5} stroke="#e5e5e5" strokeWidth={1.75} />
+                            <circle cx={8} cy={8} r={5.5} stroke="var(--border-weak, #e5e5e5)" strokeWidth={1.75} />
                             <circle
                               cx={8}
                               cy={8}

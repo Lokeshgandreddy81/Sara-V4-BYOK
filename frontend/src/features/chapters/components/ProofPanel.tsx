@@ -796,7 +796,7 @@ export const ProofPanel: React.FC<ProofPanelProps> = ({
       className={`w-full h-full flex flex-col justify-between ${isChapter ? "overflow-hidden" : "overflow-y-auto no-native-scrollbar"} select-none${isChapter ? " study-desk" : ""}`}
       style={{
         backgroundColor: isChapter ? undefined : "var(--blue-200)",
-        color: isChapter ? "#0F172A" : "var(--blue-900)",
+        color: isChapter ? "var(--text-strong, #0F172A)" : "var(--blue-900)",
         padding: isChapter ? 0 : "var(--text-inset)",
         transformOrigin: "left center",
         transform: reducedMotion ? "none" : phase === "exiting" ? "scaleX(0)" : "scaleX(1)",

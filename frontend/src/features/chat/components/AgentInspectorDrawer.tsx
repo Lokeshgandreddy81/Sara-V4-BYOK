@@ -1214,7 +1214,7 @@ export function AgentInspectorDrawer({
             {followUpError ? (
               <p
                 role="alert"
-                className="mb-2 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] font-[530] text-[#b42318] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.22)]"
+                className="mb-2 rounded-[8px] bg-[var(--surface-raised,#fafafa)] px-3 py-2 text-[12px] font-[530] text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.22)]"
               >
                 {followUpError}
               </p>

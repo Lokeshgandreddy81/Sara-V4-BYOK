@@ -56,7 +56,7 @@ export const DiagramRenderingState: React.FC<DiagramRenderingStateProps> = ({
         aria-hidden="true"
         className="mt-3 relative flex min-h-[136px] items-center justify-center overflow-hidden rounded-[8px] bg-white px-4 py-6"
         style={{
-          backgroundImage: "radial-gradient(#e5e7eb 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(var(--border-weak, #e5e7eb) 1px, transparent 1px)",
           backgroundSize: "18px 18px",
         }}
       >

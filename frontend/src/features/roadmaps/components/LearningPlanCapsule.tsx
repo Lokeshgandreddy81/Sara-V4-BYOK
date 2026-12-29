@@ -141,13 +141,13 @@ export const LearningPlanCapsule: React.FC<LearningPlanCapsuleProps> = ({
             aria-hidden="true"
             className="shrink-0 -rotate-90"
           >
-            <circle cx="8" cy="8" r="5.5" fill="none" stroke="#d4d4d4" strokeWidth="1.75" />
+            <circle cx="8" cy="8" r="5.5" fill="none" stroke="var(--border-weak, #d4d4d4)" strokeWidth="1.75" />
             <circle
               cx="8"
               cy="8"
               r="5.5"
               fill="none"
-              stroke="#161616"
+              stroke="var(--text-strong, #161616)"
               strokeWidth="1.75"
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}

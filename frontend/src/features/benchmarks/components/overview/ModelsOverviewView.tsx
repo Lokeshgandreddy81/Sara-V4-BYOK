@@ -1330,7 +1330,7 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
                       x2={MODEL_TRADEOFF_CHART_WIDTH - MODEL_TRADEOFF_MARGIN.right}
                       y1={y}
                       y2={y}
-                      stroke="#E5E5E5"
+                      stroke="var(--border-weak, #E5E5E5)"
                       strokeDasharray="3 5"
                     />
                     <text
@@ -1354,7 +1354,7 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
                       x2={x}
                       y1={MODEL_TRADEOFF_MARGIN.top}
                       y2={MODEL_TRADEOFF_MARGIN.top + plotHeight}
-                      stroke="#E5E5E5"
+                      stroke="var(--border-weak, #E5E5E5)"
                       strokeDasharray="3 5"
                     />
                     <text
@@ -1374,14 +1374,14 @@ function ModelTradeoffChart({ creatorFilter }: { creatorFilter: string }) {
                 x2={MODEL_TRADEOFF_CHART_WIDTH - MODEL_TRADEOFF_MARGIN.right}
                 y1={MODEL_TRADEOFF_MARGIN.top + plotHeight}
                 y2={MODEL_TRADEOFF_MARGIN.top + plotHeight}
-                stroke="#A3A3A3"
+                stroke="var(--text-muted, #A3A3A3)"
               />
               <line
                 x1={MODEL_TRADEOFF_MARGIN.left}
                 x2={MODEL_TRADEOFF_MARGIN.left}
                 y1={MODEL_TRADEOFF_MARGIN.top}
                 y2={MODEL_TRADEOFF_MARGIN.top + plotHeight}
-                stroke="#A3A3A3"
+                stroke="var(--text-muted, #A3A3A3)"
               />
               <text
                 x={MODEL_TRADEOFF_MARGIN.left + plotWidth / 2}

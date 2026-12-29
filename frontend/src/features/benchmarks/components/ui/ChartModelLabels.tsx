@@ -39,7 +39,7 @@ export const ChartModelLabels: React.FC<ChartModelLabelsProps> = ({ model, cx })
             x={iconCenterX}
             y={iconCenterY + 3}
             textAnchor="middle"
-            fill="#FFFFFF"
+            fill="var(--surface-base, #FFFFFF)"
             fontSize={8}
             fontWeight={700}
             className="select-none font-sans pointer-events-none"
@@ -54,7 +54,7 @@ export const ChartModelLabels: React.FC<ChartModelLabelsProps> = ({ model, cx })
         x={agentTextX}
         y={BASELINE_Y + 19}
         textAnchor="middle"
-        fill="#0F172A"
+        fill="var(--text-strong, #0F172A)"
         fontSize={AGENT_NAME_FONT_SIZE}
         fontWeight={600}
         className="select-none font-sans pointer-events-none"
@@ -69,7 +69,7 @@ export const ChartModelLabels: React.FC<ChartModelLabelsProps> = ({ model, cx })
           x={cx}
           y={BASELINE_Y + 34 + 14 * lineIndex}
           textAnchor="middle"
-          fill={lineIndex === 0 ? "#334155" : lineIndex === 1 ? "#64748B" : "#94A3B8"}
+          fill={lineIndex === 0 ? "var(--text-weak, #334155)" : "var(--text-muted, #64748B)"}
           fontSize={lineIndex === 0 ? 11 : lineIndex === 1 ? 10.5 : 10}
           fontWeight={lineIndex === 0 ? 500 : 400}
           className="select-none font-sans pointer-events-none"
@@ -83,7 +83,7 @@ export const ChartModelLabels: React.FC<ChartModelLabelsProps> = ({ model, cx })
         x={cx}
         y={BASELINE_Y + 34 + 14 * model.modelLines.length}
         textAnchor="middle"
-        fill="#94A3B8"
+        fill="var(--text-muted, #94A3B8)"
         fontSize={10}
         fontWeight={400}
         className="select-none font-sans pointer-events-none"

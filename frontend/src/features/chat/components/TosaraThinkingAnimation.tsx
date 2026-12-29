@@ -35,7 +35,7 @@ export const TosaraThinkingAnimation: React.FC<TosaraThinkingAnimationProps> = (
   size = "inline",
   fixedStage,
   className = "",
-  color = "#0047ff",
+  color = "var(--accent-brand, #0047ff)",
   label = "Thinking",
   state: requestedState,
 }) => {
@@ -57,7 +57,7 @@ export const TosaraThinkingAnimation: React.FC<TosaraThinkingAnimationProps> = (
       aria-label={isTerminal ? (safeState === "complete" ? "Done thinking" : label) : label}
     >
       <ellipse className="constellation-halo" cx="0" cy="0" rx="32" ry="21" />
-      <g className="constellation-satellites" fill="#0047ff">
+      <g className="constellation-satellites" fill="var(--accent-brand, #0047ff)">
         <circle cx="0" cy="-28" r="4" />
         <circle cx="24" cy="14" r="4" />
         <circle cx="-24" cy="14" r="4" />

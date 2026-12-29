@@ -171,7 +171,7 @@ export function SubagentLifecycleDock({
             {cancelError && (
               <p
                 role="alert"
-                className="col-span-4 mb-1 rounded-[6px] bg-[var(--surface-raised,#fafafa)] px-2 py-1 text-[11.5px] font-medium text-[#b42318] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.2)]"
+                className="col-span-4 mb-1 rounded-[6px] bg-[var(--surface-raised,#fafafa)] px-2 py-1 text-[11.5px] font-medium text-[color-mix(in_srgb,#dc2626_65%,var(--text-strong))] shadow-[inset_0_0_0_0.5px_rgba(180,35,24,0.2)]"
               >
                 {cancelError}
               </p>
@@ -280,7 +280,7 @@ export function SubagentLifecycleDock({
           onClick={() => setIsOpen((open) => !open)}
           data-component="session-activity-chip"
           data-composer-pill
-          className="inline-flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7698fd] [@media(hover:none)]:min-h-11"
+          className="inline-flex h-8 min-w-0 max-w-full items-center gap-1.5 rounded-[8px] border-0 bg-[var(--surface-raised,#fafafa)] px-2.5 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-[var(--text-strong,#161616)] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.08)] transition-colors hover:bg-[var(--surface-inset,#f2f2f2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,#7698fd)] [@media(hover:none)]:min-h-11"
         >
           <span
             data-composer-pill-icon

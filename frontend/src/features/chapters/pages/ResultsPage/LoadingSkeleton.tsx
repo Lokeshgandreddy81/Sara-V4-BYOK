@@ -6,7 +6,7 @@ export const ResultsPageSkeleton: React.FC = () => {
       role="status"
       aria-busy="true"
       aria-label="Loading results"
-      className="h-screen w-screen bg-[#FDFCFB] flex overflow-hidden animate-pulse"
+      className="h-screen w-screen bg-[var(--theme-bg-canvas,#FDFCFB)] flex overflow-hidden animate-pulse"
     >
       {/* Left nav rail skeleton */}
       <div className="w-14 h-full border-r border-slate-200/80 bg-white/70 flex flex-col items-center py-4 gap-6 shrink-0">

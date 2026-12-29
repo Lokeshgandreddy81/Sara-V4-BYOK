@@ -132,7 +132,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       x2={CHART.width - CHART.right}
                       y1={gridY}
                       y2={gridY}
-                      stroke="#e5e7eb"
+                      stroke="var(--border-weak, #e5e7eb)"
                       strokeDasharray={fraction === 1 ? undefined : "3 5"}
                     />
                     <text
@@ -157,7 +157,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       x2={gridX}
                       y1={CHART.top}
                       y2={CHART.height - CHART.bottom}
-                      stroke="#f0f1f3"
+                      stroke="var(--border-weak, #f0f1f3)"
                     />
                     <text
                       x={gridX}
@@ -256,7 +256,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                       y={tooltipY}
                       width={tooltipWidth}
                       height={tooltipHeight}
-                      fill="#171717"
+                      fill="var(--text-strong, #171717)"
                     />
                     <text
                       x={tooltipX + 10}
@@ -267,7 +267,7 @@ export const ComparisonTradeoffChart: React.FC<ComparisonTradeoffChartProps> = (
                     >
                       {point.slot} · {modelName}
                     </text>
-                    <text x={tooltipX + 10} y={tooltipY + 39} fill="#e5e5e5" fontSize="10">
+                    <text x={tooltipX + 10} y={tooltipY + 39} fill="var(--surface-base, #e5e5e5)" fontSize="10">
                       Index {point.intelligence} · {metric === "cost" ? "Cost" : "Time"}{" "}
                       {numberLabel(point.value, metric)}
                     </text>

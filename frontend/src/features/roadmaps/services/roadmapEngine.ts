@@ -229,7 +229,7 @@ function createRoadmapEdge(
       strokeColor = "#8b5cf6"; // violet
       strokeWidth = 2;
     } else if (badge === "alternative") {
-      strokeColor = "#a3a3a3"; // neutral
+      strokeColor = "var(--text-muted, #a3a3a3)"; // neutral
       strokeWidth = 1.6;
       strokeDasharray = "4 4";
     } else {
@@ -240,7 +240,7 @@ function createRoadmapEdge(
     strokeColor = "#6366f1"; // indigo
     strokeWidth = 1.8;
   } else if (category === "branch-join" || category === "branch-spine") {
-    strokeColor = "#737373"; // muted neutral
+    strokeColor = "var(--text-muted, #737373)"; // muted neutral
     strokeWidth = 1.8;
   }
 
