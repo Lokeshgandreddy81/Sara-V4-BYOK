@@ -1725,7 +1725,15 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           ) {
             return undefined;
           }
-          const blob = await response.blob();
+          const rawBlob = await response.blob();
+          const normalizedType =
+            mimeType && (rawBlob.type === "" || rawBlob.type === "application/octet-stream")
+              ? mimeType
+              : rawBlob.type || mimeType;
+          const blob =
+            normalizedType && rawBlob.type !== normalizedType
+              ? new Blob([rawBlob], { type: normalizedType })
+              : rawBlob;
           if (
             activeConversationIdRef.current !== conversationId ||
             currentUserIdRef.current !== userId
@@ -2819,7 +2827,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   const sidePanelTasks = hasOtherRightPanel
     ? null
     : liveTaskPlan && effectiveTaskPresentation === "panel" && !isTaskPanelDismissed
-      ? { tasks: liveTaskPlan, isArchived: false }
+      ? { tasks: liveTaskPlan, isArchived: !isThinking }
       : pinnedTaskPlan;
   const handleOpenTaskPanel = useCallback(
     (tasks: readonly ChatProgressTask[], isArchived: boolean) => {

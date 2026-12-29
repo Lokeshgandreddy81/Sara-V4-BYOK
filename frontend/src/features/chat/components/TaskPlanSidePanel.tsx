@@ -94,8 +94,10 @@ export function TaskPlanSidePanel({
         className="m-0 min-h-0 flex-1 list-none space-y-2 overflow-y-auto px-4 py-3.5 cool-scrollbar"
       >
         {tasks.map((task) => {
-          const isCurrent = task.status === "in_progress";
+          const isCurrent = task.status === "in_progress" && !isArchived;
           const isDone = task.status === "completed";
+          const displayStatus =
+            isArchived && task.status === "in_progress" ? "pending" : task.status;
           return (
             <li
               key={task.id}
@@ -103,7 +105,7 @@ export function TaskPlanSidePanel({
               className="flex min-w-0 items-start gap-2.5 text-[12.5px] leading-[1.45]"
             >
               <span className="mt-[2px] shrink-0">
-                <TaskPlanStatusIcon status={task.status} />
+                <TaskPlanStatusIcon status={displayStatus} />
               </span>
               <span
                 className={`min-w-0 flex-1 break-words ${
@@ -122,7 +124,7 @@ export function TaskPlanSidePanel({
       </ol>
 
       <footer className="flex shrink-0 items-center justify-between border-t border-[var(--border-weak,rgba(0,0,0,0.08))] px-4 py-2.5 text-[11px] text-[var(--text-muted,#5c616a)] tabular-nums">
-        <span>{allCompleted || isArchived ? "Completed" : "Elapsed"}</span>
+        <span>{allCompleted ? "Completed" : isArchived ? "Ended" : "Elapsed"}</span>
         <span className="font-mono">
           {allCompleted || isArchived ? `${completedCount} of ${totalCount}` : elapsed}
         </span>

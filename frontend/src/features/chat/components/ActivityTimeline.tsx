@@ -49,32 +49,45 @@ function StepRow({
 }) {
   const [open, setOpen] = useState(false);
   const isActive = activity.status === "active";
+  const isFailed = activity.status === "failed";
   const row = (
     <>
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--text-muted,#5c616a)]">
+      <span
+        className={`flex h-4 w-4 shrink-0 items-center justify-center ${
+          isFailed
+            ? "text-[color-mix(in_srgb,#dc2626_72%,var(--text-strong))]"
+            : "text-[var(--text-muted,#5c616a)]"
+        }`}
+      >
         {icon}
       </span>
       <span
-        className={`${target ? "shrink-0" : "min-w-0 truncate"} ${isActive ? "opencode-text-shimmer" : "font-medium text-[color-mix(in_srgb,var(--text-strong,#161616)_72%,var(--surface-base,#ffffff))]"}`}
+        className={`${target ? "shrink-0" : "min-w-0 truncate"} ${
+          isActive
+            ? "opencode-text-shimmer"
+            : isFailed
+              ? "font-medium text-[color-mix(in_srgb,#dc2626_72%,var(--text-strong))]"
+              : "font-medium text-[color-mix(in_srgb,var(--text-strong,#161616)_78%,var(--surface-base,#ffffff))]"
+        }`}
       >
         {label}
       </span>
       {target && (
         <span
           title={target}
-          className={`min-w-0 truncate font-normal text-[var(--text-muted,#5c616a)] before:mr-1.5 before:opacity-55 before:content-['·'] ${monoTarget ? "font-mono text-[11.5px]" : ""}`}
+          className={`min-w-0 truncate font-normal text-[var(--text-muted,#5c616a)] before:mr-1.5 before:opacity-55 before:content-['·'] ${monoTarget ? "font-mono text-[11.5px]" : "text-[12px]"}`}
         >
           {target}
         </span>
       )}
       {(activity.durationMs ?? 0) >= MIN_SHOWN_DURATION_MS && (
-        <span className="shrink-0 text-[11.5px] tabular-nums text-[color-mix(in_srgb,var(--text-muted,#5c616a)_88%,var(--surface-base,#ffffff))] before:mr-1.5 before:opacity-60 before:content-['·']">
+        <span className="shrink-0 text-[11px] tabular-nums text-[var(--text-muted,#5c616a)] opacity-85 before:mr-1.5 before:opacity-55 before:content-['·']">
           {(activity.durationMs! / 1000).toFixed(1)}s
         </span>
       )}
     </>
   );
-  const rowClass = "-ml-1.5 flex min-w-0 max-w-full items-center gap-1.5 px-1.5 py-0 text-left";
+  const rowClass = "-ml-1.5 flex min-w-0 max-w-full items-center gap-1.5 px-1.5 py-0.5 text-left";
 
   return (
     <div
@@ -190,7 +203,7 @@ export function ActivityTimeline({
       role="list"
       aria-label="Steps"
       data-testid="chat-activity-timeline"
-      className="ml-0 space-y-1 border-l border-[color-mix(in_srgb,var(--text-muted,#5c616a)_26%,transparent)] pb-1 pt-0 pl-3.5"
+      className="ml-1.5 space-y-1.5 border-l border-[color-mix(in_srgb,var(--text-muted,#5c616a)_24%,transparent)] pb-1 pt-0.5 pl-3.5"
     >
       {shown.map((activity, index) => {
         const previous = index > 0 ? shown[index - 1] : undefined;

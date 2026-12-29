@@ -3466,13 +3466,26 @@ function ChatFileAttachment({
       {isPdf && loadedUrl && isPdfPreviewOpen && (
         <div
           id={`pdf-preview-${messageId}-${attachmentIndex}`}
-          className="mt-2 w-full max-w-3xl overflow-hidden rounded-xl bg-neutral-100"
+          className="mt-2 w-full max-w-3xl overflow-hidden rounded-xl border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised,#fafafa)]"
         >
-          <iframe
-            src={loadedUrl}
-            title={`PDF preview: ${file.name}`}
-            className="block h-[min(70vh,48rem)] min-h-80 w-full border-0 bg-white"
-          />
+          <object
+            data={loadedUrl}
+            type="application/pdf"
+            aria-label={`PDF preview: ${file.name}`}
+            className="block h-[min(70vh,48rem)] min-h-80 w-full border-0 bg-[var(--surface-raised,#fafafa)]"
+          >
+            <div className="flex min-h-40 flex-col items-center justify-center gap-2 p-6 text-center text-xs text-[var(--text-weak,#5c5c5c)]">
+              <p className="m-0">Inline PDF preview is unavailable in this browser.</p>
+              <a
+                href={loadedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--text-strong,#161616)] underline underline-offset-2"
+              >
+                Open {file.name}
+              </a>
+            </div>
+          </object>
         </div>
       )}
     </div>

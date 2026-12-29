@@ -17,17 +17,14 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
   onOpenChapters,
 }) => {
   const metaParts: string[] = [];
-  if (typeof pageCount === "number" && pageCount > 0) {
-    metaParts.push(`${pageCount} ${pageCount === 1 ? "page" : "pages"}`);
-  }
   if (typeof chapterCount === "number" && chapterCount > 0) {
     metaParts.push(`${chapterCount} ${chapterCount === 1 ? "chapter" : "chapters"}`);
   }
-  if (hybridRagIndexed) {
-    metaParts.push("Searchable");
+  if (typeof pageCount === "number" && pageCount > 0) {
+    metaParts.push(`${pageCount} ${pageCount === 1 ? "page" : "pages"}`);
   }
-  if (metaParts.length === 0) {
-    metaParts.push("PDF document");
+  if (metaParts.length === 0 && hybridRagIndexed) {
+    metaParts.push("Indexed");
   }
   const metaSummary = metaParts.join(" · ");
 
@@ -37,40 +34,31 @@ export const InlineChaptersEntryCard: React.FC<InlineChaptersEntryCardProps> = (
       data-testid="inline-chapters-entry-card"
       onClick={onOpenChapters}
       aria-label={`Open ${documentTitle} in Chapters`}
-      className="group mt-1.5 ml-auto flex w-full max-w-[520px] sm:w-auto sm:min-w-[340px] items-center justify-between gap-4 rounded-2xl border-0 bg-[var(--surface-raised)] px-3.5 py-2.5 text-left transition-colors hover:bg-[var(--surface-inset)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
+      className="group mt-1.5 ml-auto inline-flex max-w-full items-center gap-2.5 rounded-[10px] border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-raised)] px-3 py-1.5 text-left transition-colors hover:border-[var(--border-strong,rgba(0,0,0,0.22))] hover:bg-[var(--surface-inset)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring,var(--border-weak))]"
     >
-      <div className="min-w-0 flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-inset)] text-[var(--text-strong)] transition-colors group-hover:bg-[var(--surface-base)]"
-        >
-          <BookOpen size={15} strokeWidth={1.75} />
-        </span>
-        <div className="min-w-0 flex flex-col gap-0.5">
-          <span
-            className="truncate text-[13px] font-medium leading-snug text-[var(--text-strong)]"
-            title={documentTitle}
-          >
-            {documentTitle}
-          </span>
-          <span className="truncate text-[11px] text-[var(--text-muted)] tabular-nums">
-            {metaSummary}
-          </span>
-        </div>
-      </div>
-
+      <BookOpen
+        size={14}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className="shrink-0 text-[var(--text-weak)] transition-colors group-hover:text-[var(--text-strong)]"
+      />
       <span
         data-testid="inline-open-chapters-cta"
-        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-medium text-[var(--text-weak)] transition-colors group-hover:text-[var(--text-strong)]"
+        className="whitespace-nowrap text-[12.5px] font-medium text-[var(--text-strong)]"
       >
-        <span>Open Chapters</span>
-        <ArrowRight
-          size={13}
-          strokeWidth={1.9}
-          aria-hidden="true"
-          className="transition-transform group-hover:translate-x-0.5"
-        />
+        Open Chapters
       </span>
+      {metaSummary ? (
+        <span className="whitespace-nowrap text-[11.5px] text-[var(--text-muted)] tabular-nums">
+          {metaSummary}
+        </span>
+      ) : null}
+      <ArrowRight
+        size={13}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className="shrink-0 text-[var(--text-muted)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--text-strong)]"
+      />
     </button>
   );
 };

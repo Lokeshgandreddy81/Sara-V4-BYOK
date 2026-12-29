@@ -128,8 +128,14 @@ export function WorkBlock({
         className="group -ml-1.5 inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 rounded-[6px] border-0 bg-transparent px-1.5 py-0.5 text-left text-[13px] font-medium leading-5 tracking-[-0.005em] text-[color-mix(in_srgb,var(--text-strong,#161616)_74%,var(--surface-base,#ffffff))] transition-colors enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text-strong,#161616)_4.5%,transparent)] enabled:hover:text-[var(--text-strong,#161616)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus-ring)]"
       >
         <span
-          className={`${step.target ? "shrink-0" : "min-w-0 truncate"} ${isActive ? "opencode-text-shimmer" : ""}`}
+          className={`${step.target ? "shrink-0" : "min-w-0 truncate"} inline-flex items-center gap-2 ${isActive ? "opencode-text-shimmer" : ""}`}
         >
+          {isActive && (
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-strong,#161616)] opacity-75 motion-safe:animate-pulse"
+            />
+          )}
           {step.label}
         </span>
         {step.target && (

@@ -167,7 +167,7 @@ export function finishedStep(
       ? "Thought it through"
       : `Thought for ${formatSeconds(seconds)}`
     : "";
-  const toolSummary = summarizeTools(tools) || (tools.length > 0 ? "Tried another way" : "");
+  const toolSummary = summarizeTools(tools) || (tools.length > 0 ? "Retried a step" : "");
   return { label: [thinking, toolSummary].filter(Boolean).join(" · ") };
 }
 

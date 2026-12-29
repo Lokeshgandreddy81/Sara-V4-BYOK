@@ -1706,6 +1706,7 @@ function adaptiveUiEnabled(payload: ChatRequest, options?: ProcessChatOptions): 
 export const ADAPTIVE_INTELLIGENT_UI_INSTRUCTION = `<adaptive_intelligent_ui>
 Choose the clearest format for the learner's goal—in any language and on any turn:
 - Keep direct facts, greetings, Q&A, code edits, and short answers as clean Markdown prose.
+- Use clean Markdown tables for roadmaps, pillars, curricula, schedules, structured outlines, and multi-item comparisons. Never wrap prose roadmaps, outlines, or numbered topic lists inside plain-text fenced code blocks (\`\`\`); reserve fenced code blocks strictly for actual code, shell commands, JSON/YAML/SQL/config, or diagram syntax.
 - Use a \`\`\`sara-ui:table JSON block (2–6 option rows each with scalar "criterion", 2–10 criteria with stable id/name, 0–10 weight, direction "higher"|"lower", a cell for every option/criterion pair, and recommendation optionId matching a row's criterion) when weighing or comparing options.
 - Use a \`\`\`sara-ui:chart JSON block for quantitative data grounded in supplied context (never fabricate real-world statistics).
 - Use \`\`\`mermaid for flowcharts, sequences, state machines, ERDs, and architecture diagrams (never emit ASCII diagrams).

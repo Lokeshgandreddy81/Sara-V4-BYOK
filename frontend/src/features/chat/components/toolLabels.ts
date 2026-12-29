@@ -50,7 +50,12 @@ const TOOL_WORDING: Readonly<Record<string, ToolWording>> = {
   web_fetch: OPEN_PAGE,
   read: READ,
   read_file: READ,
-  read_document_pages: READ,
+  read_document_pages: w(
+    "read",
+    "Reading chapter pages",
+    "Read chapter pages",
+    "read chapter pages"
+  ),
   read_artifact: READ,
   write: WRITE,
   edit: EDIT,
@@ -58,9 +63,19 @@ const TOOL_WORDING: Readonly<Record<string, ToolWording>> = {
   glob: FIND_FILES,
   grep: FIND_FILES,
   list_files: FIND_FILES,
-  list_documents: FIND_FILES,
+  list_documents: w(
+    "read",
+    "Listing chapters & documents",
+    "Listed chapters & documents",
+    "list chapters"
+  ),
   search_files: FIND_FILES,
-  search_documents: FIND_FILES,
+  search_documents: w(
+    "search",
+    "Searching chapters (Hybrid RAG)",
+    "Searched chapters (Hybrid RAG)",
+    "search chapters"
+  ),
   bash: COMMAND,
   bashsession: w("command", "Following", "Checked on", "follow"),
   senduserfile: w("edit", "Preparing", "Shared", "share"),
@@ -77,9 +92,9 @@ const TOOL_WORDING: Readonly<Record<string, ToolWording>> = {
   ),
   search_project_knowledge: w(
     "search",
-    "Searching your project",
-    "Searched your project",
-    "search your project"
+    "Searching project knowledge (Hybrid RAG)",
+    "Searched project knowledge (Hybrid RAG)",
+    "search project knowledge"
   ),
   lookup_roadmap_node: w(
     "read",
@@ -96,17 +111,17 @@ const TOOL_WORDING: Readonly<Record<string, ToolWording>> = {
   ),
   load_ui_schema: w("visual", "Preparing a visual", "Prepared a visual", "prepare the visual"),
   render_ui: w("visual", "Building a visual", "Built a visual", "build the visual"),
-  open_workspace_panel: w("visual", "Opening a panel", "Opened a panel", "open the panel"),
-  embed_knowledge_block: w("visual", "Adding a card", "Added a card", "add the card"),
+  open_workspace_panel: w("visual", "Opening side panel", "Opened side panel", "open side panel"),
+  embed_knowledge_block: w("visual", "Adding knowledge card", "Added knowledge card", "add knowledge card"),
   generate_image: w("visual", "Creating an image", "Created an image", "create the image"),
   run_script: w("command", "Running a script", "Ran a script", "run the script"),
-  suggest_connector: w("generic", "Checking your apps", "Checked your apps", "check your apps"),
+  suggest_connector: w("generic", "Checking connected apps", "Checked connected apps", "check connected apps"),
   list_plugin_workflows: w("generic", "Checking workflows", "Checked workflows", "list workflows"),
   find_connector_tools: w(
     "search",
-    "Looking for the right tool",
-    "Looked for the right tool",
-    "find the right tool"
+    "Finding connected app action",
+    "Found connected app action",
+    "find connected app action"
   ),
   call_connector_tool: w(
     "generic",
@@ -247,6 +262,7 @@ export function summarizeTools(activities: readonly LiveChatActivity[]): string 
     if (label === "Read" || label === "Wrote" || label === "Edited") return `${label} a file`;
     if (label === "Ran") return "Ran a command";
     if (label === "Opened") return count > 1 ? `Opened ${count} pages` : "Opened a page";
+    if (count > 1) return `${label} (${count}×)`;
     return label;
   });
   const shown = steps.slice(0, 2);
