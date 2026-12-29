@@ -67,7 +67,8 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
     };
   }, [url]);
 
-  // Re-rasterize pages at the new pixel width when the column is resized
+  // Re-rasterize pages at the new pixel width when the column is genuinely resized.
+  // Threshold >20px prevents scrollbar appear/disappear oscillation (~15-17px).
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || !doc) return;
@@ -75,10 +76,10 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
     let timer: number | undefined;
     const ro = new ResizeObserver(() => {
       const w = el.clientWidth;
-      if (Math.abs(w - lastWidth) < 8) return;
+      if (w <= 0 || Math.abs(w - lastWidth) < 24) return;
       lastWidth = w;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => setRasterKey((k) => k + 1), 180);
+      timer = window.setTimeout(() => setRasterKey((k) => k + 1), 200);
     });
     ro.observe(el);
     return () => {
@@ -111,8 +112,11 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
 
   if (failed) {
     return (
-      <div className={`${className} flex items-center justify-center bg-white`} style={style}>
-        <span className="font-mono text-[11px] tracking-[0.18em] text-gray-400 uppercase">
+      <div
+        className={`${className} flex items-center justify-center bg-[var(--surface-raised,#fafafa)]`}
+        style={style}
+      >
+        <span className="font-mono text-[11px] tracking-[0.18em] text-[var(--text-muted,#808080)] uppercase">
           PDF preview unavailable
         </span>
       </div>
@@ -128,7 +132,7 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
       {doc ? (
         pageNumbers.map((pageNumber, index) => (
           <PdfPageCanvas
-            key={`${pageNumber}-${rasterKey}`}
+            key={pageNumber}
             doc={doc}
             pageNumber={pageNumber}
             originalPageNumber={pageNumber + pageNumberOffset}
@@ -136,11 +140,12 @@ export const PdfCanvasPages: React.FC<PdfCanvasPagesProps> = ({
             aspectHint={placeholderAspect}
             separated={index > 0}
             zoom={zoom}
+            rasterKey={rasterKey}
           />
         ))
       ) : (
         <div
-          className="shrink-0 rounded-none border-b border-neutral-200/60 bg-white"
+          className="shrink-0 rounded-none border-b border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)]"
           style={{ width: `${zoom * 100}%`, aspectRatio: String(placeholderAspect) }}
         />
       )}
@@ -156,6 +161,7 @@ interface PdfPageCanvasProps {
   aspectHint: number;
   separated: boolean;
   zoom: number;
+  rasterKey: number;
 }
 
 const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
@@ -166,6 +172,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
   aspectHint,
   separated,
   zoom,
+  rasterKey,
 }) => {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -228,15 +235,27 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
       const viewport = page.getViewport({
         scale: (cssWidth * dpr) / base.width,
       });
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
+      const targetWidth = Math.floor(viewport.width);
+      const targetHeight = Math.floor(viewport.height);
 
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      // Render to an offscreen canvas first so resizing or re-rasterizing never
+      // clears the visible page to blank white mid-render.
+      const offscreen = document.createElement("canvas");
+      offscreen.width = targetWidth;
+      offscreen.height = targetHeight;
+      const offscreenCtx = offscreen.getContext("2d");
+      if (!offscreenCtx) return;
 
-      renderTask = page.render({ canvasContext: ctx, viewport });
+      renderTask = page.render({ canvasContext: offscreenCtx, viewport });
       await renderTask.promise;
       if (cancelled) return;
+
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(offscreen, 0, 0);
+      }
 
       const textEl = textLayerRef.current;
       if (textEl) {
@@ -270,7 +289,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({
         // already finished
       }
     };
-  }, [doc, pageNumber, visible, zoom, retryNonce]);
+  }, [doc, pageNumber, visible, zoom, rasterKey, retryNonce]);
 
   return (
     <div

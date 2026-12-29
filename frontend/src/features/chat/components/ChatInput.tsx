@@ -3216,29 +3216,34 @@ export const ChatInput: React.FC<ChatInputProps> = ({
 
           {quotes.length > 0 && (
             <div
-              className="flex flex-wrap items-center gap-1.5 px-1 pt-1"
+              className="flex flex-wrap items-center gap-1.5 px-3 pt-2.5"
               aria-label="Quoted passages"
             >
               {quotes.map((quote) => {
                 const snippet = quote.text.length > 90 ? `${quote.text.slice(0, 90)}…` : quote.text;
                 const locationLabel = formatQuoteLocationLabel(quote);
+                const showLocationBadge =
+                  Boolean(locationLabel) && locationLabel?.toLowerCase() !== "assistant";
                 const isEditingNote = editingQuoteId === quote.id;
                 return (
                   <div
                     key={quote.id}
-                    className="inline-flex max-w-full flex-col gap-1 rounded-[8px] border-[0.5px] border-[var(--border-weak,rgba(0,0,0,0.08))] bg-[var(--surface-raised,#fafafa)] px-2.5 py-1.5 text-xs text-[var(--text-weak,#5c5c5c)]"
+                    className="inline-flex max-w-full flex-col gap-1.5 rounded-[8px] border-0 bg-[var(--surface-inset,#ededed)] px-2.5 py-1.5 text-[12px] text-[var(--text-weak,#5c5c5c)]"
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className="h-3.5 w-0.5 shrink-0 rounded-full bg-[var(--text-muted,#808080)]"
+                        className="h-3.5 w-[2px] shrink-0 rounded-full bg-[var(--text-muted,#808080)] opacity-60"
                         aria-hidden="true"
                       />
-                      {locationLabel && (
-                        <span className="shrink-0 rounded-full bg-[var(--surface-inset,#ededed)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] tabular-nums">
+                      {showLocationBadge && (
+                        <span className="shrink-0 font-mono text-[10.5px] font-medium text-[var(--text-muted,#808080)] tabular-nums">
                           {locationLabel}
                         </span>
                       )}
-                      <span className="truncate max-w-[240px] sm:max-w-[320px]" title={quote.text}>
+                      <span
+                        className="max-w-[260px] truncate text-[12px] text-[var(--text-strong,#161616)] sm:max-w-[360px]"
+                        title={quote.text}
+                      >
                         {snippet}
                       </span>
                       {onUpdateQuoteNote && !isEditingNote && (
@@ -3248,10 +3253,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             setEditingQuoteId(quote.id);
                             setEditingQuoteNote(quote.note ?? "");
                           }}
-                          className="shrink-0 rounded-full bg-[var(--surface-base,#ffffff)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-weak,#5c5c5c)] border border-[var(--border-weak,rgba(0,0,0,0.12))] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)]"
-                          aria-label={quote.note ? "Edit quote note" : "Add note to quote"}
+                          className="shrink-0 cursor-pointer border-0 bg-transparent px-1 py-0.5 text-[11px] font-medium text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)]"
+                          aria-label={quote.note ? "Edit quote comment" : "Add comment to quote"}
                         >
-                          {quote.note ? "Edit note" : "+ Note"}
+                          {quote.note ? "Edit" : "Comment"}
                         </button>
                       )}
                       {onRemoveQuote && (
@@ -3261,11 +3266,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             if (editingQuoteId === quote.id) setEditingQuoteId(null);
                             onRemoveQuote(quote.id);
                           }}
-                          className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[var(--text-muted,#808080)] hover:bg-[var(--surface-inset,#ededed)] hover:text-[var(--text-strong,#161616)] border-0 bg-transparent p-0"
+                          className="inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-[var(--text-muted,#808080)] transition-colors hover:text-[var(--text-strong,#161616)]"
                           aria-label="Remove quote"
                           title="Remove quote"
                         >
-                          <X size={11} strokeWidth={2.2} />
+                          <X size={12} strokeWidth={2} />
                         </button>
                       )}
                     </div>
@@ -3285,10 +3290,10 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                               setEditingQuoteId(null);
                             }
                           }}
-                          placeholder="Add comment note…"
+                          placeholder="Add a comment about this quote…"
                           aria-label="Comment note"
                           autoFocus
-                          className="min-w-0 flex-1 rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-0.5 text-[11px] text-[var(--text-strong,#161616)] focus:outline-none focus:ring-1 focus:ring-[var(--border-weak,rgba(0,0,0,0.24))]"
+                          className="min-w-0 flex-1 rounded-md border border-[var(--border-weak,rgba(0,0,0,0.12))] bg-[var(--surface-base,#ffffff)] px-2 py-1 text-[11.5px] text-[var(--text-strong,#161616)] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -3296,13 +3301,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                             onUpdateQuoteNote?.(quote.id, editingQuoteNote.trim());
                             setEditingQuoteId(null);
                           }}
-                          className="rounded-md bg-[var(--text-strong,#171717)] px-2 py-0.5 text-[10px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90 border-0"
+                          className="cursor-pointer rounded-md border-0 bg-[var(--text-strong,#171717)] px-2.5 py-1 text-[11px] font-medium text-[var(--surface-base,#ffffff)] hover:opacity-90"
                         >
                           Save
                         </button>
                       </div>
                     ) : quote.note ? (
-                      <p className="pl-2.5 text-[11px] font-medium text-[var(--text-strong,#161616)]">
+                      <p className="m-0 pl-2.5 text-[11.5px] text-[var(--text-weak,#5c5c5c)]">
                         {quote.note}
                       </p>
                     ) : null}
