@@ -154,11 +154,60 @@ export function bubblewrapArguments(
   ];
 }
 
+/** POSIX-quotes a path only when it contains characters the shell would interpret. */
+const quotePathIfNeeded = (value: string): string =>
+  /^[A-Za-z0-9_./:@%+=,-]+$/.test(value) ? value : `'${value.replace(/'/g, `'\\''`)}'`;
+
+/** Escapes a path substituted inside an already-open double-quoted or single-quoted literal. */
+const escapeForQuote = (value: string, quote: '"' | "'"): string =>
+  quote === '"' ? value.replace(/[\\"$`]/g, "\\$&") : value.replace(/'/g, `'\\''`);
+
+/** PATH searched inside the OS sandbox (and checked when probing installed compilers). */
+export function osSandboxPathDirs(): string[] {
+  return [
+    path.dirname(fs.realpathSync(process.execPath)),
+    ...(process.platform === "darwin" ? ["/opt/homebrew/bin"] : []),
+    "/usr/local/bin",
+    "/usr/bin",
+    "/bin",
+    "/usr/sbin",
+    "/sbin",
+  ];
+}
+
 /** Skills name their files by where they are elsewhere. */
-export const withSkillsAt = (command: string, folder: string): string =>
-  command.includes(folder)
-    ? command
-    : command.replace(/(^|[\s"'])\/mnt\/skills(?=[\s"'/]|$)/g, (_, before) => before + folder);
+export const withSkillsAt = (command: string, folder: string): string => {
+  if (command.includes(folder)) return command;
+  let quote: '"' | "'" | null = null;
+  let out = "";
+  for (let i = 0; i < command.length;) {
+    const ch = command[i]!;
+    if (ch === "\\" && quote !== "'" && i + 1 < command.length) {
+      out += ch + command[i + 1]!;
+      i += 2;
+      continue;
+    }
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    }
+    if (command.startsWith("/mnt/skills", i)) {
+      const prev = i === 0 ? "" : command[i - 1]!;
+      const next = command[i + "/mnt/skills".length] ?? "";
+      const leftOk = i === 0 || /[\s"'=:]/.test(prev);
+      const rightOk = !next || /[\s"'/]/.test(next);
+      if (leftOk && rightOk) {
+        out += quote ? escapeForQuote(folder, quote) : quotePathIfNeeded(folder);
+        i += "/mnt/skills".length;
+        continue;
+      }
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
+};
 
 /** Socket files have to have short names, so the chat's folder is only used when it is short. */
 const MAX_SOCKET_FILE_CHARS = 100;
@@ -206,11 +255,7 @@ export class OsSandboxExecutor implements SandboxExecutor {
     const proxy = await startNetworkProxy(sites, socketFile ? { socketFile } : {});
     const port = proxy.port ?? INNER_PROXY_PORT;
     const env = {
-      PATH: [
-        path.dirname(fs.realpathSync(process.execPath)),
-        ...(isMac ? ["/opt/homebrew/bin"] : []),
-        ...["/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"],
-      ].join(":"),
+      PATH: osSandboxPathDirs().join(":"),
       HOME: folders.workspace,
       TMPDIR: isMac ? folders.temporary : "/tmp",
       LANG: "en_US.UTF-8",

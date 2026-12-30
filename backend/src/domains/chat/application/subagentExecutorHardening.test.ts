@@ -774,6 +774,45 @@ test("an agent that thinks deeply gets twice the time, and more of it to write",
   }
 });
 
+test("a specialist leaves handoff headroom before its parent deadline", async (context) => {
+  const now = 1_000_000;
+  context.mock.timers.enable({ apis: ["Date"], now });
+  const base = await fs.mkdtemp(path.join(os.tmpdir(), "sara-subagent-handoff-headroom-"));
+  const parentStopWorkAt = now + 150_000;
+  let observedStopWorkAt = 0;
+  const coordinator = createSubagentToolCoordinator({
+    upstreamModelId: "claude-opus-5.5",
+    providerId: "anthropic",
+    conversationId: "conv-headroom",
+    apiKey: "sk-ant-test",
+    sandboxBaseDir: base,
+    parentWorkspaceDir: base,
+    baseSubagentTools: [],
+    effort: "Medium",
+    timeoutMs: 300_000,
+    stopWorkAt: parentStopWorkAt,
+    executeSandboxTool: async () => ({ content: "ok" }),
+    runToolLoop: async ({ stopWorkAt }) => {
+      observedStopWorkAt = stopWorkAt ?? 0;
+      return { finalText: "Done." };
+    },
+  });
+  try {
+    await coordinator.executeTool("invoke_subagent", {
+      TypeName: "self",
+      Role: "Researcher",
+      Prompt: "Search the web.",
+    });
+    await coordinator.waitForPendingWakeup();
+    // 150s left - 15s parent handoff reserve = 135s window; answerReserveMs(135s) = 20.25s.
+    assert.equal(observedStopWorkAt, now + 135_000 - Math.ceil(135_000 * 0.15));
+    assert.ok(parentStopWorkAt - observedStopWorkAt >= 35_000);
+  } finally {
+    await coordinator.dispose();
+    await fs.rm(base, { recursive: true, force: true });
+  }
+});
+
 test("subagentSwarmTool retries transient worker errors and clears error on recovery", async () => {
   const base = await fs.mkdtemp(path.join(os.tmpdir(), "sara-swarm-retry-"));
   const parentWorkspaceDir = path.join(base, "workspace");

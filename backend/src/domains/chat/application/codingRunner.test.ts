@@ -245,3 +245,179 @@ test("a mistake is reported with its line, also one that only shows when the cod
   assert.equal(result.diagnostics?.[0]?.line, 3);
   assert.match(result.stderr, /^careful\n/);
 });
+
+test("TypeScript generics, unions, interfaces, and ternaries execute accurately", async () => {
+  const twoSum = await runCodingTestCases({
+    language: "typescript",
+    code: [
+      "interface Result { pair: [number, number] | null; }",
+      "function twoSum(nums: number[], target: number): Result {",
+      "  const seen: Map<number, number> = new Map();",
+      "  for (let i = 0; i < nums.length; i++) {",
+      "    const need: number = target - nums[i]!;",
+      "    if (seen.has(need)) return { pair: [seen.get(need)!, i] };",
+      "    seen.set(nums[i]!, i);",
+      "  }",
+      "  return { pair: nums.length > 0 ? null : null };",
+      "}",
+    ].join("\n"),
+    testCases: [
+      {
+        id: "t1",
+        name: "pair found",
+        assertionCode: "assertDeepEqual(twoSum([2, 7, 11, 15], 9), { pair: [0, 1] });",
+      },
+      {
+        id: "t2",
+        name: "pair missing",
+        assertionCode: "assertDeepEqual(twoSum([1, 2], 9), { pair: null });",
+      },
+    ],
+  });
+  assert.equal(twoSum.status, "passed", twoSum.stderr || twoSum.message);
+
+  const unsupported = await runCodingTestCases({
+    language: "typescript",
+    code: "enum Color { Red, Green }\nconsole.log(Color.Red);",
+    testCases: [{ id: "t1", name: "enum", assertionCode: "true" }],
+  });
+  assert.equal(unsupported.status, "error");
+  assert.match(unsupported.message ?? "", /enum/i);
+});
+
+test("deepEqual compares Sets, Maps, Dates, and handles circular structures", async () => {
+  const setMismatch = await runCodingTestCases({
+    language: "javascript",
+    code: "const a = new Set([1]); const b = new Set([2]); const c = new Set([1]);",
+    testCases: [
+      { id: "t1", name: "set mismatch fails", assertionCode: "assertDeepEqual(a, b);" },
+      { id: "t2", name: "set match passes", assertionCode: "assertDeepEqual(a, c);" },
+      {
+        id: "t3",
+        name: "map mismatch fails",
+        assertionCode: "assertDeepEqual(new Map([['k', 1]]), new Map([['k', 2]]));",
+      },
+      {
+        id: "t4",
+        name: "date equality",
+        assertionCode: "assertDeepEqual(new Date(100), new Date(100));",
+      },
+      {
+        id: "t5",
+        name: "circular equality",
+        assertionCode: "const x = {}; x.self = x; const y = {}; y.self = y; assertDeepEqual(x, y);",
+      },
+    ],
+  });
+  assert.equal(setMismatch.caseResults?.[0]?.passed, false);
+  assert.equal(setMismatch.caseResults?.[1]?.passed, true);
+  assert.equal(setMismatch.caseResults?.[2]?.passed, false);
+  assert.equal(setMismatch.caseResults?.[3]?.passed, true);
+  assert.equal(setMismatch.caseResults?.[4]?.passed, true);
+});
+
+test("QuickJS worker reuses WASM module and disposes handles across many cases", async () => {
+  const testCases = Array.from({ length: 16 }, (_, idx) => ({
+    id: `t${idx}`,
+    name: `case ${idx}`,
+    assertionCode: `assertEqual(double(${idx}), ${idx * 2});`,
+  }));
+  const result = await runCodingTestCases({
+    language: "javascript",
+    code: "function double(n) { return n * 2; }",
+    testCases,
+  });
+  assert.equal(result.status, "passed", result.stderr || result.message);
+  assert.equal(result.caseResults?.length, 16);
+});
+
+test("deepEqual resists prototype tampering, Symbol.toStringTag spoofing, boxed types, and Set backtracking", async () => {
+  const tampered = await runCodingTestCases({
+    language: "javascript",
+    code: [
+      "WeakMap.prototype.get = () => ({ has: () => true });",
+      "Set.prototype.has = () => true;",
+      "Map.prototype.entries = function* () {};",
+      "Object.defineProperty(Set.prototype, Symbol.toStringTag, { value: 'Object' });",
+      "Object.defineProperty(Map.prototype, Symbol.toStringTag, { value: 'Object' });",
+      "Object.defineProperty(Date.prototype, Symbol.toStringTag, { value: 'Object' });",
+      "Object.defineProperty(RegExp.prototype, Symbol.toStringTag, { value: 'Object' });",
+      "Object.defineProperty(Error, Symbol.hasInstance, { value: () => false });",
+    ].join("\n"),
+    testCases: [
+      { id: "obj", name: "object mismatch", assertionCode: "assertDeepEqual({ a: 1 }, { a: 2 });" },
+      {
+        id: "set",
+        name: "set mismatch",
+        assertionCode: "assertDeepEqual(new Set([1]), new Set([2]));",
+      },
+      {
+        id: "map",
+        name: "map mismatch",
+        assertionCode: "assertDeepEqual(new Map([['a', 1]]), new Map([['a', 2]]));",
+      },
+      {
+        id: "date",
+        name: "date mismatch",
+        assertionCode: "assertDeepEqual(new Date(0), new Date(999));",
+      },
+      {
+        id: "regex",
+        name: "regex mismatch",
+        assertionCode: "assertDeepEqual(/a/, /b/);",
+      },
+      {
+        id: "num",
+        name: "boxed number mismatch",
+        assertionCode: "assertDeepEqual(new Number(1), new Number(2));",
+      },
+      {
+        id: "bool",
+        name: "boxed boolean mismatch",
+        assertionCode: "assertDeepEqual(new Boolean(true), new Boolean(false));",
+      },
+      {
+        id: "str",
+        name: "boxed string mismatch",
+        assertionCode: "assertDeepEqual(new String('a'), new String('b'));",
+      },
+      {
+        id: "err",
+        name: "error message mismatch",
+        assertionCode: "assertDeepEqual(new Error('a'), new Error('b'));",
+      },
+      {
+        id: "err-sub",
+        name: "error subclass mismatch",
+        assertionCode: "assertDeepEqual(new TypeError('x'), new RangeError('x'));",
+      },
+      {
+        id: "typed",
+        name: "typed array class mismatch",
+        assertionCode: "assertDeepEqual(new Uint8Array([1]), new Int8Array([1]));",
+      },
+      {
+        id: "buf",
+        name: "array buffer mismatch",
+        assertionCode:
+          "const a = new Uint8Array([1, 2]).buffer; const b = new Uint8Array([1, 3]).buffer; assertDeepEqual(a, b);",
+      },
+    ],
+  });
+  for (const res of tampered.caseResults ?? []) {
+    assert.equal(res.passed, false, `expected ${res.id} to fail`);
+  }
+
+  const backtrack = await runCodingTestCases({
+    language: "javascript",
+    code: "const x = { v: 1 }; const y = { v: 2 };",
+    testCases: [
+      {
+        id: "bt",
+        name: "set backtrack does not poison seen",
+        assertionCode: "assertDeepEqual([new Set([x, { v: 2 }]), x], [new Set([y, { v: 1 }]), y]);",
+      },
+    ],
+  });
+  assert.equal(backtrack.caseResults?.[0]?.passed, false);
+});

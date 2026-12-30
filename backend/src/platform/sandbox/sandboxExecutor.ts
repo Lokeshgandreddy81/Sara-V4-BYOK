@@ -79,15 +79,36 @@ export async function runCommand(
     },
   });
   // A command that cannot be stopped must not keep the answer waiting.
+  let killSent = false;
+  const sendKill = () => {
+    if (killSent) return;
+    killSent = true;
+    void running.kill().catch(() => undefined);
+  };
+  let onAbort: (() => void) | undefined;
+  let giveUpTimer: ReturnType<typeof setTimeout> | undefined;
   const aborted = signal
     ? new Promise<undefined>((resolve) => {
-        const giveUp = () => setTimeout(() => resolve(undefined), 150).unref();
-        if (signal.aborted) giveUp();
-        else signal.addEventListener("abort", giveUp, { once: true });
+        onAbort = () => {
+          sendKill();
+          giveUpTimer = setTimeout(() => resolve(undefined), 150);
+          giveUpTimer.unref();
+        };
+        if (signal.aborted) onAbort();
+        else signal.addEventListener("abort", onAbort, { once: true });
       })
     : undefined;
-  const end = await (aborted ? Promise.race([running.ended, aborted]) : running.ended);
-  if (!end || signal?.aborted) return abortedResult();
+  let end: CommandEnd | undefined;
+  try {
+    end = await (aborted ? Promise.race([running.ended, aborted]) : running.ended);
+  } finally {
+    if (giveUpTimer) clearTimeout(giveUpTimer);
+    if (signal && onAbort) signal.removeEventListener("abort", onAbort);
+  }
+  if (!end || signal?.aborted) {
+    sendKill();
+    return abortedResult();
+  }
   if (!end.timedOut) return { ...output, exitCode: end.exitCode };
   const said = `Error: Command timed out after ${timeoutMs / 1000} seconds. Process tree killed.`;
   return {
@@ -144,6 +165,7 @@ server = socket.create_server(("127.0.0.1", int(port)))
 threading.Thread(target=serve, args=(server, path), daemon=True).start()
 code = subprocess.call(["sh", "-c", command])
 sys.stdout.flush()
+sys.stderr.flush()
 os._exit(code if code >= 0 else 128 - code)
 `;
 /** An image without Python still runs commands, but these reach no site. */

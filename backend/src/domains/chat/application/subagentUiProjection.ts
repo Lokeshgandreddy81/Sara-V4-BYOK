@@ -29,6 +29,7 @@ import {
 } from "../repositories/subagentRunRepository.js";
 import { MAX_EARLIER_AGENTS, threadToSave, type AgentThreadMessage } from "./agentThread.js";
 import { SUBAGENT_WORKER_ID, subagentLeaseExpiry } from "./subagentWorkerLease.js";
+import { redactSecretsString } from "../../../platform/observability/logger.js";
 
 const MAX_NODE_STEERING_RECEIPTS = 50;
 const MAX_NODE_ATTEMPTS = 30;
@@ -436,15 +437,32 @@ export function createSubagentUiProjector(params: {
   const recordToolEvent: SubagentUiProjector["recordToolEvent"] = (event) => {
     if (finalized) return;
     if (!started) ensureStarted();
+    const trimmedId = event.id.trim().slice(0, 120);
+    if (!trimmedId) return;
+    const target =
+      typeof event.target === "string"
+        ? redactSecretsString(event.target).trim().slice(0, 120)
+        : "";
+    const input =
+      typeof event.input === "string" ? redactSecretsString(event.input).trim().slice(0, 400) : "";
+    const output =
+      typeof event.output === "string"
+        ? redactSecretsString(event.output).trim().slice(0, 800)
+        : "";
     const toolEvent: ChatAgentToolEvent = {
-      id: event.id.slice(0, 120),
-      agentId: event.agentId.slice(0, 96),
+      id: trimmedId,
+      agentId: event.agentId.slice(0, 120),
       toolName: event.toolName.slice(0, 80),
       status: event.status,
-      summary: event.summary.slice(0, 240),
-      ...(typeof event.durationMs === "number" && Number.isFinite(event.durationMs)
+      summary: redactSecretsString(event.summary).slice(0, 240),
+      ...(typeof event.durationMs === "number" &&
+      Number.isFinite(event.durationMs) &&
+      event.durationMs >= 0
         ? { durationMs: event.durationMs }
         : {}),
+      ...(target ? { target } : {}),
+      ...(input ? { input } : {}),
+      ...(output ? { output } : {}),
     };
     const existingIndex = state.toolEvents.findIndex((item) => item.id === toolEvent.id);
     if (existingIndex >= 0) {

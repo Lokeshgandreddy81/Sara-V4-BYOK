@@ -566,17 +566,25 @@ export function normalizeChatSwarmState(value: unknown): ChatSwarmState | null {
         (event.status !== "running" && event.status !== "completed" && event.status !== "failed")
       )
         return null;
+      const target = typeof event.target === "string" ? event.target.trim().slice(0, 120) : "";
+      const input = typeof event.input === "string" ? event.input.trim().slice(0, 400) : "";
+      const output = typeof event.output === "string" ? event.output.trim().slice(0, 800) : "";
+      const trimmedId = event.id.trim().slice(0, 120);
+      if (!trimmedId) return null;
       toolEvents.push({
-        id: event.id,
-        agentId: event.agentId,
-        toolName: event.toolName,
+        id: trimmedId,
+        agentId: event.agentId.slice(0, 120),
+        toolName: event.toolName.slice(0, 80),
         status: event.status,
         summary: event.summary.slice(0, 240),
         ...(typeof event.durationMs === "number" &&
         Number.isFinite(event.durationMs) &&
         event.durationMs >= 0
-          ? { durationMs: event.durationMs }
+          ? { durationMs: Math.round(event.durationMs) }
           : {}),
+        ...(target ? { target } : {}),
+        ...(input ? { input } : {}),
+        ...(output ? { output } : {}),
       });
     }
   }
@@ -938,15 +946,26 @@ export function applyChatProgressEvent(
         ? { durationMs: rawToolEvent.durationMs }
         : {}),
     };
+    const target =
+      typeof rawToolEvent.target === "string" ? rawToolEvent.target.trim().slice(0, 120) : "";
+    const input =
+      typeof rawToolEvent.input === "string" ? rawToolEvent.input.trim().slice(0, 400) : "";
+    const output =
+      typeof rawToolEvent.output === "string" ? rawToolEvent.output.trim().slice(0, 800) : "";
+    const trimmedId = event.id.trim().slice(0, 120);
+    if (!trimmedId) return current;
     const boundedEvent: ChatAgentToolEvent = {
-      id: event.id.trim().slice(0, 120),
-      agentId: typeof event.agentId === "string" ? event.agentId.slice(0, 80) : "",
+      id: trimmedId,
+      agentId: typeof event.agentId === "string" ? event.agentId.slice(0, 120) : "",
       toolName: typeof event.toolName === "string" ? event.toolName.slice(0, 80) : "",
       status: event.status,
-      summary: typeof event.summary === "string" ? event.summary.slice(0, 180) : "",
+      summary: typeof event.summary === "string" ? event.summary.slice(0, 240) : "",
       ...(typeof event.durationMs === "number" && Number.isFinite(event.durationMs)
         ? { durationMs: Math.max(0, Math.round(event.durationMs)) }
         : {}),
+      ...(target ? { target } : {}),
+      ...(input ? { input } : {}),
+      ...(output ? { output } : {}),
     };
     const exists = current.swarm.toolEvents.some((toolEvent) => toolEvent.id === boundedEvent.id);
     return continueRun(current, {

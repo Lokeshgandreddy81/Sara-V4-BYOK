@@ -1373,6 +1373,9 @@ const ChatSwarmStateSchema = z.object({
         status: z.enum(["running", "completed", "failed"]),
         summary: z.string().max(240),
         durationMs: z.number().nonnegative().finite().optional(),
+        target: z.string().max(120).optional(),
+        input: z.string().max(400).optional(),
+        output: z.string().max(800).optional(),
       })
     )
     .max(CHAT_SWARM_LIMITS.toolEvents),

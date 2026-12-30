@@ -17,7 +17,13 @@ import {
   LOOKUP_ROADMAP_NODE_TOOL_DEFINITION,
   LOOKUP_ROADMAP_NODE_TOOL_NAME,
 } from "./knowledgeGroundingTools.js";
-import { isCodingProcessRunnerEnabled } from "./codingChallengesTools.js";
+import { isCodingProcessRunnerEnabled, scrubHiddenCodingResult } from "./codingChallengesTools.js";
+import {
+  getAvailableCodingLanguages,
+  isOsSandboxedLanguage,
+  normalizeCodingLanguage,
+  runOsSandboxedPreview,
+} from "./codingMultiLangRunner.js";
 import { runCodingTestCases, runCodingTests } from "./codingRunner.js";
 import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
 
@@ -109,31 +115,6 @@ export function sanitizeDebugLabChallenge(
         }
       : {}),
     createdAt: record.challenge.createdAt,
-  });
-}
-
-/**
- * Strips expected/actual/error details from hidden regression test cases so
- * hidden assertions never leak to the learner before pass or reveal.
- */
-export function sanitizeDebugCaseResults(
-  caseResults: readonly CodingTestCaseResult[],
-  solutionRevealed: boolean
-): CodingTestCaseResult[] {
-  return caseResults.map((result, index) => {
-    if (!result.hidden) {
-      return result;
-    }
-    if (solutionRevealed) {
-      return result;
-    }
-    return {
-      id: result.id,
-      name: `Hidden regression test #${index + 1}`,
-      passed: result.passed,
-      hidden: true,
-      ...(result.durationMs !== undefined ? { durationMs: result.durationMs } : {}),
-    };
   });
 }
 
@@ -353,6 +334,14 @@ export async function executeDebugLabTool(
       };
     }
 
+    if (record.challenge.tests && !isCodingProcessRunnerEnabled()) {
+      return {
+        isError: true,
+        content:
+          "This debug challenge uses a process test recipe, which is disabled on this server.",
+      };
+    }
+
     let testResult: CodingTestResult;
     if (record.challenge.tests && isCodingProcessRunnerEnabled()) {
       testResult = await runCodingTests({
@@ -360,6 +349,47 @@ export async function executeDebugLabTool(
         answer: input.code,
         tests: record.challenge.tests,
         ...(input.timeoutMs !== undefined ? { timeoutMs: input.timeoutMs } : {}),
+      });
+    } else if (isOsSandboxedLanguage(record.challenge.language)) {
+      const capKey = normalizeCodingLanguage(record.challenge.language);
+      const caps = await getAvailableCodingLanguages();
+      if (!caps.liveLanguages.includes(capKey)) {
+        return {
+          isError: true,
+          content: `Live ${record.challenge.language} sandbox grading is not available on this host.`,
+        };
+      }
+      if (record.challenge.testCases.length === 0) {
+        return {
+          isError: true,
+          content: `Automated ${record.challenge.language} grading requires at least one test case.`,
+        };
+      }
+      if (
+        capKey !== "python" &&
+        record.challenge.testCases.some((tc) => tc.expectedOutput === undefined)
+      ) {
+        return {
+          isError: true,
+          content: `Automated ${record.challenge.language} grading requires expectedOutput for every test case.`,
+        };
+      }
+      if (
+        capKey === "python" &&
+        record.challenge.testCases.some(
+          (tc) => !tc.assertionCode?.trim() && tc.expectedOutput === undefined
+        )
+      ) {
+        return {
+          isError: true,
+          content: `Automated ${record.challenge.language} grading requires assertionCode or expectedOutput for every test case.`,
+        };
+      }
+      testResult = await runOsSandboxedPreview({
+        language: capKey,
+        code: input.code,
+        testCases: record.challenge.testCases,
+        timeoutMs: input.timeoutMs ?? 5_000,
       });
     } else {
       testResult = await runCodingTestCases({
@@ -371,27 +401,38 @@ export async function executeDebugLabTool(
     }
 
     const rawCases = testResult.caseResults ?? [];
-    const counts = summarizeVisibleVsHidden(rawCases);
+    const authoritativeCases = record.challenge.testCases;
+    const hiddenById = new Map<string, boolean>();
+    for (const tc of authoritativeCases) {
+      hiddenById.set(tc.id, (hiddenById.get(tc.id) ?? false) || Boolean(tc.hidden));
+    }
+    const taggedRawCases = rawCases.map((res) => ({
+      ...res,
+      hidden: hiddenById.get(res.id) ?? Boolean(res.hidden),
+    }));
+    const counts = summarizeVisibleVsHidden(taggedRawCases);
     const passed =
-      rawCases.length > 0
+      taggedRawCases.length > 0
         ? counts.passedCount === counts.totalCount && testResult.status === "passed"
         : testResult.status === "passed";
 
     const solutionRevealed = Boolean(
       record.solutionRevealed || passed || input.revealSolution === true
     );
-    const sanitizedCases = sanitizeDebugCaseResults(rawCases, solutionRevealed);
-    const sanitizedTestResult: CodingTestResult = {
-      ...testResult,
-      ...(rawCases.length > 0 ? { caseResults: sanitizedCases } : {}),
-      // Never leak hidden test assertion errors via raw stderr before reveal.
-      ...(counts.hiddenTotalCount > 0 &&
-      !solutionRevealed &&
-      counts.visiblePassedCount === counts.visibleTotalCount &&
-      !passed
-        ? { stderr: "One or more hidden regression tests failed." }
-        : {}),
-    };
+    const {
+      safeCaseResults: sanitizedCases,
+      safeDiagnostics,
+      safeTestResult: sanitizedTestResult,
+    } = scrubHiddenCodingResult({
+      authoritativeCases,
+      rawCaseResults: taggedRawCases,
+      testResult,
+      solutionRevealed,
+      passed,
+      hiddenLabel: (index) => `Hidden regression test #${index + 1}`,
+      hiddenError: () => undefined,
+      hiddenSummaryStderr: "One or more hidden regression tests failed.",
+    });
 
     const grade = DebugLabGradeResultSchema.parse({
       challengeId: record.challenge.id,
@@ -404,7 +445,7 @@ export async function executeDebugLabTool(
       hiddenTotalCount: counts.hiddenTotalCount,
       testResult: sanitizedTestResult,
       caseResults: sanitizedCases,
-      diagnostics: testResult.diagnostics ?? [],
+      diagnostics: safeDiagnostics,
       solutionRevealed,
       ...(solutionRevealed
         ? {

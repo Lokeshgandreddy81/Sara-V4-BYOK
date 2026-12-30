@@ -89,13 +89,22 @@ export async function startNetworkProxy(
   });
   server.unref();
   // The command may run as another user, who has to be able to connect.
-  if (socketFile) await fs.chmod(socketFile, 0o666);
+  if (socketFile) {
+    try {
+      await fs.chmod(socketFile, 0o666);
+    } catch (error) {
+      server.close();
+      await fs.unlink(socketFile).catch(() => undefined);
+      throw error;
+    }
+  }
   const address = server.address();
   return {
     port: address && typeof address === "object" ? address.port : undefined,
     close: () => {
       server.close();
       for (const socket of open) socket.destroy();
+      if (socketFile) void fs.unlink(socketFile).catch(() => undefined);
     },
   };
 }

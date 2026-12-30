@@ -162,3 +162,64 @@ test("worker accounting survives later status updates and finalization without r
     usage: { ...accounting.usage, totalTokens: 1100 },
   });
 });
+
+test("recordToolEvent preserves bounded target, input, and output previews", () => {
+  const projector = createSubagentUiProjector({ swarmId: "tool-io" });
+  projector.upsertAgent({
+    id: "agent-1",
+    name: "Researcher",
+    role: "research",
+    objective: "Check scores",
+    status: "running",
+  });
+  projector.recordToolEvent({
+    id: "tool-1",
+    agentId: "agent-1",
+    toolName: "web_fetch",
+    status: "failed",
+    summary: "web_fetch failed",
+    durationMs: 25,
+    target: `  https://www.espncricinfo.com/${"a".repeat(200)}  `,
+    input: "i".repeat(500),
+    output: 'espncricinfo.com answered "403 Forbidden" instead of the page.',
+  });
+  const stored = projector.getSnapshot()?.toolEvents[0];
+  assert.equal(stored?.target?.length, 120);
+  assert.match(stored?.target ?? "", /^https:\/\/www\.espncricinfo\.com\//);
+  assert.equal(stored?.input?.length, 400);
+  assert.equal(stored?.output, 'espncricinfo.com answered "403 Forbidden" instead of the page.');
+
+  projector.recordToolEvent({
+    id: "tool-secret",
+    agentId: "agent-1",
+    toolName: "Bash",
+    status: "failed",
+    summary: "Bash failed",
+    input: "curl -H 'Authorization: Bearer sk-ant-api03-secretvalue1234567890' https://example.com",
+    output: "OPENAI_API_KEY=sk-proj-secretvalue1234567890abcdef",
+  });
+  const secretEvent = projector.getSnapshot()?.toolEvents[1];
+  assert.doesNotMatch(secretEvent?.input ?? "", /sk-ant-api03-secretvalue/);
+  assert.doesNotMatch(secretEvent?.output ?? "", /sk-proj-secretvalue/);
+
+  projector.recordToolEvent({
+    id: "   ",
+    agentId: "agent-1",
+    toolName: "Bash",
+    status: "failed",
+    summary: "ignored blank id",
+    durationMs: -5,
+  });
+  projector.recordToolEvent({
+    id: "tool-neg",
+    agentId: "agent-1",
+    toolName: "Bash",
+    status: "completed",
+    summary: "negative duration stripped",
+    durationMs: -12,
+  });
+  const events = projector.getSnapshot()?.toolEvents ?? [];
+  assert.equal(events.length, 3);
+  assert.equal(events[2]?.id, "tool-neg");
+  assert.equal(events[2]?.durationMs, undefined);
+});

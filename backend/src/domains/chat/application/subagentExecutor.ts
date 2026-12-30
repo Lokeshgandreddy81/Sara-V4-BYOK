@@ -165,6 +165,7 @@ import {
 import { isContextOverflowError, runTurnWithResilience } from "./agentLoopResilience.js";
 import { classifyProviderFailure } from "../providers/providerErrors.js";
 import { answerReserveMs, isDeepEffort } from "./swarmBudgetClock.js";
+import { withoutAnswerKeyPayload } from "./teachingPracticeTools.js";
 import { redactSecretsString } from "../../../platform/observability/logger.js";
 import {
   analyzeBatchDecisionAxes,
@@ -602,6 +603,8 @@ const CUT_OFF_SUMMARY = "The answer ended before this agent was done.";
 const MAX_MESSAGES_PER_TASK = 8;
 /** With less time than this, a specialist could not do anything useful and report on it. */
 const MIN_SPECIALIST_TIME_MS = 10_000;
+/** Time kept between a specialist's deadline and its parent's, so reports land before synthesis. */
+const PARENT_HANDOFF_RESERVE_MS = 15_000;
 /** How long a message waits for an agent that is still being set up. */
 const START_GRACE_MS = 3_000;
 const TOO_LATE_FOR_SPECIALIST =
@@ -1040,12 +1043,18 @@ export function createSubagentToolCoordinator(
   /** A specialist's time: its own limit, or what is left before whoever waits for it stops. */
   const planSpecialistTime = (parentAgentId: string | null, effort = params.effort) => {
     const parent = parentAgentId === null ? undefined : instances.get(parentAgentId);
-    const reportBy =
-      (parent?.activeRunPromise ? parent.stopWorkAt : undefined) ?? params.stopWorkAt;
+    const usesLeadDeadline = !(parent?.activeRunPromise && parent.stopWorkAt !== undefined);
+    const reportBy = usesLeadDeadline ? params.stopWorkAt : parent!.stopWorkAt;
     const now = Date.now();
     const leftMs = reportBy === undefined ? Infinity : reportBy - now;
+    // Reserve handoff time when bounded directly by the lead's deadline, without compounding across nested levels.
+    const handoffReserveMs =
+      usesLeadDeadline && Number.isFinite(leftMs) && leftMs > MIN_SPECIALIST_TIME_MS
+        ? Math.min(PARENT_HANDOFF_RESERVE_MS, Math.max(0, leftMs - MIN_SPECIALIST_TIME_MS))
+        : 0;
+    const childWindowMs = Number.isFinite(leftMs) ? leftMs - handoffReserveMs : Infinity;
     // Deep thinking takes minutes, so the same work needs longer.
-    const limitMs = Math.min(timeoutMs * (isDeepEffort(effort) ? 2 : 1), leftMs);
+    const limitMs = Math.min(timeoutMs * (isDeepEffort(effort) ? 2 : 1), childWindowMs);
     return {
       limitMs,
       stopWorkAt: now + limitMs - answerReserveMs(limitMs, effort),
@@ -2291,7 +2300,7 @@ export function createSubagentToolCoordinator(
                         onDelta: handleSubagentDelta,
                         onToolEvent: (event: ChatAgentToolEvent) =>
                           uiProjector.recordToolEvent({
-                            ...event,
+                            ...withoutAnswerKeyPayload(event),
                             agentId: inst.record.conversationId,
                           }),
                       }
@@ -4669,7 +4678,7 @@ export function createSubagentToolCoordinator(
         skipLoopPermissionCheck: true,
         onToolEvent: (event) =>
           uiProjector.recordToolEvent({
-            ...event,
+            ...withoutAnswerKeyPayload(event),
             agentId: member.conversationId,
           }),
         executeCustomTool: async (toolName, toolInput, _toolSignal, toolContext) => {

@@ -163,6 +163,9 @@ test("appendToolEvent merges updates by event.id and caps at 50 latest events", 
       status: "completed",
       summary: "Read config (42 lines)",
       durationMs: 18,
+      target: "https://example.com/page",
+      input: "curl example.com",
+      output: 'example.com answered "403 Forbidden" instead of the page.',
     });
 
     const afterMerge = await repo.getRun("user-a", "run-tools");
@@ -174,6 +177,9 @@ test("appendToolEvent merges updates by event.id and caps at 50 latest events", 
       status: "completed",
       summary: "Read config (42 lines)",
       durationMs: 18,
+      target: "https://example.com/page",
+      input: "curl example.com",
+      output: 'example.com answered "403 Forbidden" instead of the page.',
     });
     assert.equal(afterMerge?.toolEvents[1]?.id, "tool-2");
 
@@ -192,6 +198,21 @@ test("appendToolEvent merges updates by event.id and caps at 50 latest events", 
     assert.equal(capped?.toolEvents.length, MAX_SUBAGENT_TOOL_EVENTS);
     assert.equal(capped?.toolEvents[0]?.id, "tool-6");
     assert.equal(capped?.toolEvents[MAX_SUBAGENT_TOOL_EVENTS - 1]?.id, "tool-55");
+
+    // Secrets in tool event previews must be redacted before storage.
+    await repo.appendToolEvent("user-a", "run-tools", {
+      id: "tool-secret",
+      agentId: "run-tools",
+      toolName: "Bash",
+      status: "failed",
+      summary: "Bash failed",
+      input: "Authorization: Bearer sk-ant-api03-secretvalue1234567890",
+      output: "API_KEY=sk-proj-secretvalue1234567890abcdef",
+    });
+    const withSecret = await repo.getRun("user-a", "run-tools");
+    const secretEv = withSecret?.toolEvents.find((e) => e.id === "tool-secret");
+    assert.doesNotMatch(secretEv?.input ?? "", /sk-ant-api03-secretvalue/);
+    assert.doesNotMatch(secretEv?.output ?? "", /sk-proj-secretvalue/);
   } finally {
     db.close();
   }

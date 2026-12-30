@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import * as nodeModule from "node:module";
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
@@ -435,10 +436,114 @@ const SANDBOX_BOOTSTRAP = `"use strict";
   const isArray = Array.isArray;
   const keysOf = Object.keys;
   const hasOwn = Object.prototype.hasOwnProperty;
+  const createNull = Object.create;
   const apply = Reflect.apply;
+  const getOwnDesc = Object.getOwnPropertyDescriptor;
   const is = Object.is;
   const freeze = Object.freeze;
   const BaseError = Error;
+  const BaseWeakMap = WeakMap;
+  const BaseSet = Set;
+  const BaseMap = Map;
+  const weakGet = WeakMap.prototype.get;
+  const weakSet = WeakMap.prototype.set;
+  const setHas = Set.prototype.has;
+  const setAdd = Set.prototype.add;
+  const setDelete = Set.prototype.delete;
+  const setSize = getOwnDesc(Set.prototype, "size").get;
+  const setValues = Set.prototype.values;
+  const mapSize = getOwnDesc(Map.prototype, "size").get;
+  const mapEntries = Map.prototype.entries;
+  const iterNext = Object.getPrototypeOf(new BaseSet().values()).next;
+  const mapIterNext = Object.getPrototypeOf(new Map().entries()).next;
+  const dateGetTime = Date.prototype.getTime;
+  const regexpSource = getOwnDesc(RegExp.prototype, "source").get;
+  const regexpFlags = getOwnDesc(RegExp.prototype, "flags").get;
+  const numberValueOf = Number.prototype.valueOf;
+  const booleanValueOf = Boolean.prototype.valueOf;
+  const stringValueOf = String.prototype.valueOf;
+  const arrayBufferByteLength = getOwnDesc(ArrayBuffer.prototype, "byteLength").get;
+  const BaseUint8Array = Uint8Array;
+  const BaseRegExpProto = RegExp.prototype;
+  const errorBrandMap = new BaseMap([
+    [Error.prototype, "Error"],
+    [TypeError.prototype, "TypeError"],
+    [RangeError.prototype, "RangeError"],
+    [SyntaxError.prototype, "SyntaxError"],
+    [ReferenceError.prototype, "ReferenceError"],
+    [URIError.prototype, "URIError"],
+    [EvalError.prototype, "EvalError"],
+  ]);
+  const mapSet = Map.prototype.set;
+  const mapGet = Map.prototype.get;
+  if (typeof AggregateError === "function") {
+    apply(mapSet, errorBrandMap, [AggregateError.prototype, "AggregateError"]);
+  }
+  const getProto = Object.getPrototypeOf;
+  const errorIsError = typeof Error.isError === "function" ? Error.isError : null;
+  const typedArrayProto = getProto(Uint8Array.prototype);
+  const typedArrayTag = typedArrayProto ? getOwnDesc(typedArrayProto, Symbol.toStringTag)?.get : null;
+  const errorProtoName = (value) => {
+    let proto = getProto(value);
+    while (proto !== null) {
+      const builtInName = apply(mapGet, errorBrandMap, [proto]);
+      if (builtInName !== undefined) return builtInName;
+      proto = getProto(proto);
+    }
+    return undefined;
+  };
+  const isErrorObj = (value) =>
+    errorIsError !== null ? errorIsError(value) : errorProtoName(value) !== undefined;
+  // Internal-slot brand checks resist Symbol.toStringTag and Symbol.hasInstance spoofing.
+  const tryBrand = (getter, value) => {
+    try {
+      apply(getter, value, []);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const brandOf = (value) => {
+    if (isArray(value)) return "Array";
+    if (tryBrand(setSize, value)) return "Set";
+    if (tryBrand(mapSize, value)) return "Map";
+    if (tryBrand(dateGetTime, value)) return "Date";
+    if (value !== BaseRegExpProto && tryBrand(regexpSource, value)) return "RegExp";
+    if (tryBrand(numberValueOf, value)) return "Number";
+    if (tryBrand(booleanValueOf, value)) return "Boolean";
+    if (tryBrand(stringValueOf, value)) return "String";
+    if (tryBrand(arrayBufferByteLength, value)) return "ArrayBuffer";
+    if (typedArrayTag) {
+      const tag = apply(typedArrayTag, value, []);
+      if (tag !== undefined) return "TypedArray:" + tag;
+    }
+    if (isErrorObj(value)) return "Error";
+    return "Object";
+  };
+  const collectSet = (s) => {
+    const items = createNull(null);
+    const iter = apply(setValues, s, []);
+    let len = 0;
+    while (true) {
+      const step = apply(iterNext, iter, []);
+      if (step.done) break;
+      items[len] = step.value;
+      len += 1;
+    }
+    return { items, len };
+  };
+  const collectMap = (m) => {
+    const entries = createNull(null);
+    const iter = apply(mapEntries, m, []);
+    let len = 0;
+    while (true) {
+      const step = apply(mapIterNext, iter, []);
+      if (step.done) break;
+      entries[len] = [step.value[0], step.value[1]];
+      len += 1;
+    }
+    return { entries, len };
+  };
   let out = "";
   let err = "";
   const format = (value) => {
@@ -455,17 +560,107 @@ const SANDBOX_BOOTSTRAP = `"use strict";
     for (let i = 0; i < args.length; i += 1) text += (i === 0 ? "" : " ") + format(args[i]);
     return text + "\\n";
   };
-  const deepEqual = (a, b) => {
+  const deepEqual = (a, b, seen = new BaseWeakMap()) => {
     if (is(a, b)) return true;
     if (typeof a !== typeof b || a === null || b === null || typeof a !== "object") return false;
-    if (isArray(a) !== isArray(b)) return false;
-    const aKeys = keysOf(a);
-    const bKeys = keysOf(b);
-    if (aKeys.length !== bKeys.length) return false;
-    for (const key of aKeys) {
-      if (!apply(hasOwn, b, [key]) || !deepEqual(a[key], b[key])) return false;
+    const brandA = brandOf(a);
+    const brandB = brandOf(b);
+    if (brandA !== brandB) return false;
+    if (brandA === "Date") {
+      return is(apply(dateGetTime, a, []), apply(dateGetTime, b, []));
     }
-    return true;
+    if (brandA === "RegExp") {
+      return (
+        apply(regexpSource, a, []) === apply(regexpSource, b, []) &&
+        apply(regexpFlags, a, []) === apply(regexpFlags, b, [])
+      );
+    }
+    if (brandA === "Number") {
+      return is(apply(numberValueOf, a, []), apply(numberValueOf, b, []));
+    }
+    if (brandA === "Boolean") {
+      return is(apply(booleanValueOf, a, []), apply(booleanValueOf, b, []));
+    }
+    if (brandA === "String") {
+      return is(apply(stringValueOf, a, []), apply(stringValueOf, b, []));
+    }
+    if (brandA === "ArrayBuffer") {
+      const len = apply(arrayBufferByteLength, a, []);
+      if (len !== apply(arrayBufferByteLength, b, [])) return false;
+      const viewA = new BaseUint8Array(a);
+      const viewB = new BaseUint8Array(b);
+      for (let i = 0; i < len; i += 1) {
+        if (viewA[i] !== viewB[i]) return false;
+      }
+      return true;
+    }
+    if (brandA === "Error") {
+      const nameA = apply(hasOwn, a, ["name"]) ? a.name : (errorProtoName(a) ?? "Error");
+      const nameB = apply(hasOwn, b, ["name"]) ? b.name : (errorProtoName(b) ?? "Error");
+      const msgA = apply(hasOwn, a, ["message"]) ? a.message : "";
+      const msgB = apply(hasOwn, b, ["message"]) ? b.message : "";
+      if (!is(nameA, nameB) || !is(msgA, msgB)) return false;
+    }
+    let bucket = apply(weakGet, seen, [a]);
+    if (bucket && apply(setHas, bucket, [b])) return true;
+    if (!bucket) {
+      bucket = new BaseSet();
+      apply(weakSet, seen, [a, bucket]);
+    }
+    apply(setAdd, bucket, [b]);
+    try {
+      if (brandA === "Set") {
+        if (apply(setSize, a, []) !== apply(setSize, b, [])) return false;
+        const aData = collectSet(a);
+        const bData = collectSet(b);
+        const used = createNull(null);
+        for (let i = 0; i < aData.len; i += 1) {
+          let matched = false;
+          for (let j = 0; j < bData.len; j += 1) {
+            if (!used[j] && deepEqual(aData.items[i], bData.items[j], seen)) {
+              used[j] = true;
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) return false;
+        }
+        return true;
+      }
+      if (brandA === "Map") {
+        if (apply(mapSize, a, []) !== apply(mapSize, b, [])) return false;
+        const aData = collectMap(a);
+        const bData = collectMap(b);
+        const used = createNull(null);
+        for (let i = 0; i < aData.len; i += 1) {
+          let matched = false;
+          for (let j = 0; j < bData.len; j += 1) {
+            if (
+              !used[j] &&
+              deepEqual(aData.entries[i][0], bData.entries[j][0], seen) &&
+              deepEqual(aData.entries[i][1], bData.entries[j][1], seen)
+            ) {
+              used[j] = true;
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) return false;
+        }
+        return true;
+      }
+      if (brandA === "Array" && a.length !== b.length) return false;
+      const aKeys = keysOf(a);
+      const bKeys = keysOf(b);
+      if (aKeys.length !== bKeys.length) return false;
+      for (let i = 0; i < aKeys.length; i += 1) {
+        const key = aKeys[i];
+        if (!apply(hasOwn, b, [key]) || !deepEqual(a[key], b[key], seen)) return false;
+      }
+      return true;
+    } finally {
+      apply(setDelete, bucket, [b]);
+    }
   };
   const assertionError = (message) => {
     const error = new BaseError(message);
@@ -536,68 +731,117 @@ const { code, testCases, timeoutMs, bootstrap, memoryBytes, modules } = workerDa
 (async () => {
   const { newQuickJSWASMModuleFromVariant } = await import(modules.core);
   const { default: variant } = await import(modules.engine);
+  const wasmModule = await newQuickJSWASMModuleFromVariant(variant);
   const cases = [];
   for (const tc of testCases) {
-    const runtime = (await newQuickJSWASMModuleFromVariant(variant)).newRuntime();
+    const runtime = wasmModule.newRuntime();
     runtime.setMemoryLimit(memoryBytes);
     runtime.setMaxStackSize(512 * 1024);
     let until = Infinity;
     let wasStopped = false;
     runtime.setInterruptHandler(() => (wasStopped ||= performance.now() > until));
     const context = runtime.newContext();
-    /** Calls into the engine, where learner code may run, for a limited time. */
-    const within = (limitMs, work) => {
-      wasStopped = false;
-      until = performance.now() + limitMs;
-      try {
-        return work();
-      } finally {
-        until = Infinity;
-      }
+    const safeDispose = (handle) => {
+      try { handle?.dispose?.(); } catch {}
     };
-    const helpers = context.unwrapResult(context.evalCode(bootstrap, "sandbox-bootstrap.js"));
-    const drain = context.getProp(helpers, "drain");
-    const readAssertion = context.getProp(helpers, "readAssertion");
-    const describe = context.getProp(helpers, "describe");
-    const ask = (helper, ...args) => {
-      const answer = within(1000, () => context.callFunction(helper, context.undefined, ...args));
-      if (answer.error) return ["", ""];
-      return ["first", "second"].map((key) => context.getString(context.getProp(answer.value, key)));
-    };
+    let helpers;
+    let drain;
+    let readAssertion;
+    let describe;
+    try {
+      helpers = context.unwrapResult(context.evalCode(bootstrap, "sandbox-bootstrap.js"));
+      drain = context.getProp(helpers, "drain");
+      readAssertion = context.getProp(helpers, "readAssertion");
+      describe = context.getProp(helpers, "describe");
+      /** Calls into the engine, where learner code may run, for a limited time. */
+      const within = (limitMs, work) => {
+        wasStopped = false;
+        until = performance.now() + limitMs;
+        try {
+          return work();
+        } finally {
+          until = Infinity;
+        }
+      };
+      const ask = (helper, ...args) => {
+        const answer = within(1000, () => context.callFunction(helper, context.undefined, ...args));
+        if (answer.error) {
+          safeDispose(answer.error);
+          return ["", ""];
+        }
+        try {
+          const first = context.getProp(answer.value, "first");
+          try {
+            const second = context.getProp(answer.value, "second");
+            try {
+              return [context.getString(first), context.getString(second)];
+            } finally {
+              safeDispose(second);
+            }
+          } finally {
+            safeDispose(first);
+          }
+        } finally {
+          safeDispose(answer.value);
+        }
+      };
 
-    const started = performance.now();
-    const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0, actual: undefined, expected: undefined };
-    const evaluate = (source, name) => {
-      const answer = within(timeoutMs, () => context.evalCode(source, name));
-      if (!answer.error) return answer.value;
-      result.timedOut = wasStopped;
-      if (!wasStopped) {
-        const [message, stack] = ask(describe, answer.error);
-        result.error = message || "Execution error";
-        // The engine leaves out where a syntax error is unless asked for the stack.
-        result.stack = stack && message + "\\n" + stack;
+      const started = performance.now();
+      const result = { out: "", err: "", passed: false, timedOut: false, error: "", stack: "", durationMs: 0, actual: undefined, expected: undefined };
+      const evaluate = (source, name) => {
+        const answer = within(timeoutMs, () => context.evalCode(source, name));
+        if (!answer.error) return answer.value;
+        result.timedOut = wasStopped;
+        try {
+          if (!wasStopped) {
+            const [message, stack] = ask(describe, answer.error);
+            result.error = message || "Execution error";
+            // The engine leaves out where a syntax error is unless asked for the stack.
+            result.stack = stack && message + "\\n" + stack;
+          }
+        } finally {
+          safeDispose(answer.error);
+        }
+        return undefined;
+      };
+      let value = evaluate(code, "answer.js");
+      if (value && typeof tc.assertionCode === "string" && tc.assertionCode.trim()) {
+        safeDispose(value);
+        value = evaluate(tc.assertionCode, "test-" + tc.id + ".js");
+        if (value && context.typeof(value) === "boolean") {
+          let dumped = true;
+          try {
+            dumped = context.dump(value) !== false;
+          } catch {
+            dumped = false;
+          }
+          if (!dumped) {
+            result.error = 'Test case "' + tc.name + '" returned false.';
+            safeDispose(value);
+            value = undefined;
+          }
+        }
       }
-      return undefined;
-    };
-    let value = evaluate(code, "answer.js");
-    if (value && typeof tc.assertionCode === "string" && tc.assertionCode.trim()) {
-      value = evaluate(tc.assertionCode, "test-" + tc.id + ".js");
-      if (value && context.typeof(value) === "boolean" && context.dump(value) === false) {
-        result.error = 'Test case "' + tc.name + '" returned false.';
-        value = undefined;
+      result.passed = value !== undefined;
+      safeDispose(value);
+      [result.out, result.err] = ask(drain);
+      const [rawActual, rawExpected] = ask(readAssertion);
+      if (rawActual !== "__SARA_NO_ASSERT__" && rawActual !== "") {
+        result.actual = rawActual;
       }
+      if (rawExpected !== "__SARA_NO_ASSERT__" && rawExpected !== "") {
+        result.expected = rawExpected;
+      }
+      result.durationMs = Math.round(performance.now() - started);
+      cases.push(result);
+    } finally {
+      safeDispose(drain);
+      safeDispose(readAssertion);
+      safeDispose(describe);
+      safeDispose(helpers);
+      safeDispose(context);
+      safeDispose(runtime);
     }
-    result.passed = value !== undefined;
-    [result.out, result.err] = ask(drain);
-    const [rawActual, rawExpected] = ask(readAssertion);
-    if (rawActual !== "__SARA_NO_ASSERT__" && rawActual !== "") {
-      result.actual = rawActual;
-    }
-    if (rawExpected !== "__SARA_NO_ASSERT__" && rawExpected !== "") {
-      result.expected = rawExpected;
-    }
-    result.durationMs = Math.round(performance.now() - started);
-    cases.push(result);
   }
   parentPort.postMessage(cases);
 })();
@@ -666,18 +910,19 @@ function runCasesInWorker(
 }
 
 /**
- * Strips common TypeScript type annotations so learners can write light TS
- * directly inside the sandbox without needing external compilers.
+ * Strips TypeScript type syntax using Node's built-in parser (`stripTypeScriptTypes`, line-number
+ * preserving in strip-only mode) so generics, unions, interfaces, and ternaries all execute cleanly.
  */
-function stripLightweightTypeScript(code: string): string {
-  // Note: for full TS/other languages, use `runCodingTests` with a process recipe.
-  // This keeps JS code untouched while allowing simple parameter/return annotations.
-  return code
-    .replace(
-      /:\s*(?:number|string|boolean|void|unknown|any|never|null|undefined)(?:\[\])?(?=\s*[,)=;{])/g,
-      ""
-    )
-    .replace(/\s+as\s+(?:number|string|boolean|unknown|any|const)\b/g, "");
+function stripTypeScriptForSandbox(code: string): string {
+  const stripFn = (
+    nodeModule as unknown as {
+      stripTypeScriptTypes?: (src: string, options?: { mode?: "strip" }) => string;
+    }
+  ).stripTypeScriptTypes;
+  if (typeof stripFn !== "function") {
+    throw new Error("TypeScript stripping requires Node 22.6+ with stripTypeScriptTypes.");
+  }
+  return stripFn(code, { mode: "strip" });
 }
 
 export interface RunCodingTestCasesOptions {
@@ -701,15 +946,39 @@ export async function runCodingTestCases({
   const startedAt = Date.now();
   const normalizedCode = normalizeCodingLineEndings(code);
   const langLower = language.trim().toLowerCase();
-  const executableCode =
-    langLower === "ts" || langLower === "typescript"
-      ? stripLightweightTypeScript(normalizedCode)
-      : normalizedCode;
-
   const stdout = createStreamCapture();
   const stderr = createStreamCapture();
   const diagnostics: CodingDiagnostic[] = [];
   const caseResults: CodingTestCaseResult[] = [];
+
+  let executableCode = normalizedCode;
+  if (langLower === "ts" || langLower === "typescript") {
+    try {
+      executableCode = stripTypeScriptForSandbox(normalizedCode);
+    } catch (error) {
+      const message = errorMessage(error);
+      stderr.append(`${message}\n`);
+      diagnostics.push(...extractCodingDiagnostics(error, message));
+      return {
+        status: "error",
+        exitCode: 1,
+        stdout: stdout.text(),
+        stderr: stderr.text(),
+        stdoutTruncated: stdout.truncated(),
+        stderrTruncated: stderr.truncated(),
+        message,
+        durationMs: Math.max(0, Date.now() - startedAt),
+        caseResults: testCases.map((tc) => ({
+          id: tc.id,
+          name: tc.name,
+          passed: false,
+          ...(tc.hidden ? { hidden: true } : {}),
+          error: message,
+        })),
+        diagnostics,
+      };
+    }
+  }
 
   // Compiled here but never run: V8 says best where a syntax error is.
   try {

@@ -169,6 +169,15 @@ test("the model hears why there is little or nothing to read", async () => {
   assert.match(short.page.text, /in March\.$/);
   const missing = await readFrom("https://rafts.example/none", pages);
   assert.match((missing.page as Error).message, /rafts\.example answered "404/);
+  for (const status of [403, 429, 503]) {
+    const blocked = await readFrom("https://rafts.example/blocked", {
+      "https://rafts.example/blocked": () => html("Access Denied", { status }),
+    });
+    assert.match(
+      (blocked.page as Error).message,
+      new RegExp(`rafts\\.example answered "${status}.*Try another source.*instead of retrying`)
+    );
+  }
 });
 
 test("older encodings are read correctly", async () => {

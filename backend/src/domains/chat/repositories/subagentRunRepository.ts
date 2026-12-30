@@ -11,6 +11,7 @@ import {
   asDatabaseClient,
   type DatabaseClient,
 } from "../../../platform/database/databaseClient.js";
+import { redactSecretsString } from "../../../platform/observability/logger.js";
 
 export const MAX_SUBAGENT_TOOL_EVENTS = 50;
 export const MAX_SUBAGENT_TRANSCRIPT_MESSAGES = 50;
@@ -136,16 +137,37 @@ const VALID_TOOL_EVENT_STATUSES = new Set<ChatAgentToolEvent["status"]>([
   "failed",
 ]);
 
+const MAX_TOOL_TARGET_CHARS = 120;
+const MAX_TOOL_INPUT_CHARS = 400;
+const MAX_TOOL_OUTPUT_CHARS = 800;
+
 function sanitizeToolEvent(event: ChatAgentToolEvent): ChatAgentToolEvent {
+  const target =
+    typeof event.target === "string"
+      ? redactSecretsString(event.target).trim().slice(0, MAX_TOOL_TARGET_CHARS)
+      : "";
+  const input =
+    typeof event.input === "string"
+      ? redactSecretsString(event.input).trim().slice(0, MAX_TOOL_INPUT_CHARS)
+      : "";
+  const output =
+    typeof event.output === "string"
+      ? redactSecretsString(event.output).trim().slice(0, MAX_TOOL_OUTPUT_CHARS)
+      : "";
   return {
-    id: event.id,
-    agentId: event.agentId,
-    toolName: event.toolName,
+    id: event.id.trim().slice(0, 120),
+    agentId: event.agentId.slice(0, 120),
+    toolName: event.toolName.slice(0, 80),
     status: event.status,
-    summary: event.summary,
-    ...(typeof event.durationMs === "number" && Number.isFinite(event.durationMs)
+    summary: redactSecretsString(event.summary).slice(0, 240),
+    ...(typeof event.durationMs === "number" &&
+    Number.isFinite(event.durationMs) &&
+    event.durationMs >= 0
       ? { durationMs: event.durationMs }
       : {}),
+    ...(target ? { target } : {}),
+    ...(input ? { input } : {}),
+    ...(output ? { output } : {}),
   };
 }
 
@@ -153,9 +175,10 @@ function mergeToolEvents(
   existing: readonly ChatAgentToolEvent[],
   incoming: readonly ChatAgentToolEvent[]
 ): ChatAgentToolEvent[] {
-  const next = existing.map(sanitizeToolEvent);
+  const next = existing.map(sanitizeToolEvent).filter((item) => item.id.length > 0);
   for (const event of incoming) {
     const sanitized = sanitizeToolEvent(event);
+    if (!sanitized.id) continue;
     const existingIndex = next.findIndex((item) => item.id === sanitized.id);
     if (existingIndex >= 0) {
       next[existingIndex] = sanitized;
@@ -185,14 +208,19 @@ function parseToolEvents(raw: string): ChatAgentToolEvent[] {
         continue;
       }
       const durationMs = candidate["durationMs"];
-      valid.push({
-        id: candidate["id"],
-        agentId: candidate["agentId"],
-        toolName: candidate["toolName"],
-        status: candidate["status"] as ChatAgentToolEvent["status"],
-        summary: candidate["summary"],
-        ...(typeof durationMs === "number" && Number.isFinite(durationMs) ? { durationMs } : {}),
-      });
+      valid.push(
+        sanitizeToolEvent({
+          id: candidate["id"],
+          agentId: candidate["agentId"],
+          toolName: candidate["toolName"],
+          status: candidate["status"] as ChatAgentToolEvent["status"],
+          summary: candidate["summary"],
+          ...(typeof durationMs === "number" && Number.isFinite(durationMs) ? { durationMs } : {}),
+          ...(typeof candidate["target"] === "string" ? { target: candidate["target"] } : {}),
+          ...(typeof candidate["input"] === "string" ? { input: candidate["input"] } : {}),
+          ...(typeof candidate["output"] === "string" ? { output: candidate["output"] } : {}),
+        })
+      );
     }
     return mergeToolEvents([], valid);
   } catch {

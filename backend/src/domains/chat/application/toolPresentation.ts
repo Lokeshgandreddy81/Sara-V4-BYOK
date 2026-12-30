@@ -1,4 +1,5 @@
 import { patchedPaths } from "../../../platform/sandbox/patchFormat.js";
+import { redactSecretsString } from "../../../platform/observability/logger.js";
 import { sanitizeTraceSegment } from "./toolTrace.js";
 
 /**
@@ -52,7 +53,7 @@ export function previewToolInput(
 ): ToolInputPreview {
   if (toolName === "run_script") {
     const code = typeof input["code"] === "string" ? input["code"].trim() : "";
-    return code ? { input: cutAtLine(code, MAX_COMMAND_CHARS) } : {};
+    return code ? { input: cutAtLine(redactSecretsString(code), MAX_COMMAND_CHARS) } : {};
   }
   if (toolName === "ApplyPatch") {
     const files = typeof input["patch"] === "string" ? patchedPaths(input["patch"]) : [];
@@ -66,7 +67,7 @@ export function previewToolInput(
     return {
       target,
       ...(SHOWS_COMMAND.has(toolName) && typeof value === "string"
-        ? { input: cutAtLine(value.trim(), MAX_COMMAND_CHARS) }
+        ? { input: cutAtLine(redactSecretsString(value.trim()), MAX_COMMAND_CHARS) }
         : {}),
     };
   }
@@ -138,7 +139,9 @@ export function previewToolOutput(
 ): string | undefined {
   const text = output.trim();
   if (!text || !(toolName in TARGET_KEYS)) return undefined;
-  if (toolName === "Bash" || toolName === "BashSession") return cutAtLine(text, MAX_OUTPUT_CHARS);
+  if (toolName === "Bash" || toolName === "BashSession") {
+    return cutAtLine(redactSecretsString(text), MAX_OUTPUT_CHARS);
+  }
   if (isError) return errorMessage(text);
   if (toolName === "web_search") return searchResults(text);
   return toolName === "web_fetch" ? openedPage(text) : undefined;

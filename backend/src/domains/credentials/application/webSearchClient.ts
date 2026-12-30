@@ -19,9 +19,13 @@ export type UserWebSearchFn = (
 
 const SEARCH_TIMEOUT_MS = 10_000;
 const MAX_ERROR_DETAIL_CHARS = 160;
+const MAX_RATE_LIMIT_RETRIES = 2;
 const DEFAULT_RATE_LIMIT_RETRY_MS = 750;
 const MIN_RATE_LIMIT_RETRY_MS = 200;
 const MAX_RATE_LIMIT_RETRY_MS = 2_000;
+const MAX_PACED_WAIT_MS = 4_000;
+const RATE_LIMIT_STAGGER_MS = 350;
+const RATE_LIMIT_JITTER_MS = 150;
 const SITE_OPERATOR_RE = /(?:^|\s)site:(\S+)/gi;
 const HOSTNAME_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/i;
 
@@ -116,8 +120,9 @@ export function prepareTavilySearchPayload(
   };
 }
 
-function parseRetryAfterMs(headerValue: string | null): number {
-  if (!headerValue || !headerValue.trim()) return DEFAULT_RATE_LIMIT_RETRY_MS;
+function parseRetryAfterMs(headerValue: string | null, attempt = 0): number {
+  const fallback = Math.min(MAX_RATE_LIMIT_RETRY_MS, DEFAULT_RATE_LIMIT_RETRY_MS * 2 ** attempt);
+  if (!headerValue || !headerValue.trim()) return fallback;
   const numeric = Number(headerValue.trim());
   if (Number.isFinite(numeric) && numeric >= 0) {
     return Math.min(MAX_RATE_LIMIT_RETRY_MS, Math.max(MIN_RATE_LIMIT_RETRY_MS, numeric * 1_000));
@@ -127,7 +132,44 @@ function parseRetryAfterMs(headerValue: string | null): number {
     const delta = timestamp - Date.now();
     return Math.min(MAX_RATE_LIMIT_RETRY_MS, Math.max(MIN_RATE_LIMIT_RETRY_MS, delta));
   }
-  return DEFAULT_RATE_LIMIT_RETRY_MS;
+  return fallback;
+}
+
+interface RateLimitPacer {
+  waitTurn: (signal: AbortSignal) => Promise<void>;
+  recordRateLimit: (retryAfterMs: number) => number;
+}
+
+/** Spaces concurrent calls on the same search key only after an HTTP 429 is seen. */
+function createRateLimitPacer(): RateLimitPacer {
+  let nextAllowedAt = 0;
+  return {
+    async waitTurn(signal) {
+      if (signal.aborted) {
+        await sleepWithSignal(0, signal);
+        return;
+      }
+      const now = Date.now();
+      const waitMs = nextAllowedAt - now;
+      if (waitMs > 0) {
+        const slot = nextAllowedAt;
+        nextAllowedAt = Math.min(now + MAX_PACED_WAIT_MS, slot + RATE_LIMIT_STAGGER_MS);
+        await sleepWithSignal(Math.min(MAX_PACED_WAIT_MS, slot - now), signal);
+      }
+    },
+    recordRateLimit(retryAfterMs) {
+      const now = Date.now();
+      const isContended = nextAllowedAt > now;
+      const base = isContended ? nextAllowedAt : now;
+      const jitter = Math.floor(Math.random() * RATE_LIMIT_JITTER_MS);
+      const step = isContended ? Math.max(RATE_LIMIT_STAGGER_MS, retryAfterMs) : retryAfterMs;
+      // Reserve headroom for jitter so heavily contended retries do not collapse onto one timestamp.
+      const waitUntil =
+        Math.min(now + MAX_PACED_WAIT_MS - RATE_LIMIT_JITTER_MS, base + step) + jitter;
+      nextAllowedAt = Math.max(nextAllowedAt, waitUntil);
+      return Math.min(MAX_PACED_WAIT_MS, Math.max(MIN_RATE_LIMIT_RETRY_MS, waitUntil - now));
+    },
+  };
 }
 
 function sleepWithSignal(ms: number, signal: AbortSignal): Promise<void> {
@@ -155,14 +197,19 @@ async function fetchWithRateLimitRetry(
   fetchImpl: typeof fetch,
   input: string | URL,
   init: RequestInit,
-  signal: AbortSignal
+  signal: AbortSignal,
+  pacer: RateLimitPacer
 ): Promise<Response> {
-  const first = await fetchImpl(input, init);
-  if (first.status !== 429) return first;
-  await first.body?.cancel().catch(() => {});
-  const delayMs = parseRetryAfterMs(first.headers.get("retry-after"));
-  await sleepWithSignal(delayMs, signal);
-  return fetchImpl(input, init);
+  for (let attempt = 0; ; attempt += 1) {
+    if (attempt === 0) await pacer.waitTurn(signal);
+    const res = await fetchImpl(input, init);
+    if (res.status !== 429 || attempt >= MAX_RATE_LIMIT_RETRIES) return res;
+    await res.body?.cancel().catch(() => {});
+    const delayMs = pacer.recordRateLimit(
+      parseRetryAfterMs(res.headers.get("retry-after"), attempt)
+    );
+    await sleepWithSignal(delayMs, signal);
+  }
 }
 
 function toResult(title: unknown, url: unknown, snippet: unknown): WebSearchResult {
@@ -225,6 +272,7 @@ export function createUserWebSearchFn(
   apiKey: string,
   fetchImpl: typeof fetch = fetch
 ): UserWebSearchFn {
+  const pacer = createRateLimitPacer();
   return async (query, maxResults, signal, options) => {
     const count = Math.max(1, Math.min(10, Math.floor(maxResults)));
     const combined = AbortSignal.any([signal, AbortSignal.timeout(SEARCH_TIMEOUT_MS)]);
@@ -240,7 +288,8 @@ export function createUserWebSearchFn(
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify(prepareTavilySearchPayload(query, count, options?.domain)),
         },
-        combined
+        combined,
+        pacer
       );
       await failOnError(service, res);
       const data = (await res.json()) as {
@@ -262,7 +311,8 @@ export function createUserWebSearchFn(
           redirect: "error",
           headers: { Accept: "application/json", "X-Subscription-Token": apiKey },
         },
-        combined
+        combined,
+        pacer
       );
       await failOnError(service, res);
       const data = (await res.json()) as {
@@ -283,7 +333,8 @@ export function createUserWebSearchFn(
         headers: { "Content-Type": "application/json", "X-API-KEY": apiKey },
         body: JSON.stringify({ q: applySiteDomain(query, options?.domain), num: count }),
       },
-      combined
+      combined,
+      pacer
     );
     await failOnError(service, res);
     const data = (await res.json()) as {

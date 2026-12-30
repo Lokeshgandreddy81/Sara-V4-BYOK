@@ -8,6 +8,7 @@ import {
   getCodingChallengeToolDefinitions,
   isCodingChallengeToolName,
   runCodingChallengePreview,
+  scrubHiddenCodingResult,
   toCodingMetadata,
   type CodingChallengeStore,
 } from "./codingChallengesTools.js";
@@ -487,4 +488,52 @@ test("security audit regressions: hidden tests scrubbed from testResult/stdout/s
   );
   assert.equal(tamperPy.grade?.passed, false);
   assert.equal(tamperPy.grade?.solutionRevealed, false);
+});
+
+test("scrubHiddenCodingResult masks unmatched case IDs such as process-suite when hidden cases exist", () => {
+  const scrubbed = scrubHiddenCodingResult({
+    authoritativeCases: [
+      { id: "vis", name: "visible", assertionCode: "assertEqual(f(1), 1)" },
+      { id: "hid", name: "hidden", assertionCode: "assertEqual(f(999), 1998)", hidden: true },
+    ],
+    rawCaseResults: [
+      { id: "vis", name: "visible", passed: true, actual: "1", expected: "1" },
+      {
+        id: "process-suite",
+        name: "Test suite",
+        passed: false,
+        error: "AssertionError: expected 1998 got 0",
+      },
+      {
+        id: "unknown-id",
+        name: "Unknown",
+        passed: false,
+        error: "TOP_SECRET_ASSERTION",
+      },
+      {
+        id: "compile-error",
+        name: "Compile",
+        passed: false,
+        error: "syntax error on line 1",
+      },
+    ],
+    testResult: {
+      status: "failed",
+      exitCode: 1,
+      stdout: "LEAK",
+      stderr: "AssertionError: expected 1998 got 0",
+      stdoutTruncated: false,
+      stderrTruncated: false,
+    },
+    solutionRevealed: false,
+    passed: false,
+  });
+  assert.equal(scrubbed.safeCaseResults[0]?.actual, "1");
+  assert.equal(scrubbed.safeCaseResults[1]?.hidden, true);
+  assert.equal(scrubbed.safeCaseResults[1]?.error, "Hidden test case failed.");
+  assert.equal(scrubbed.safeCaseResults[2]?.hidden, true);
+  assert.equal(scrubbed.safeCaseResults[2]?.error, "Hidden test case failed.");
+  assert.equal(scrubbed.safeCaseResults[3]?.error, "syntax error on line 1");
+  assert.equal(scrubbed.safeTestResult.stdout, "");
+  assert.equal(scrubbed.safeTestResult.stderr, "");
 });

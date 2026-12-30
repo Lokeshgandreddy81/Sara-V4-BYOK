@@ -43,6 +43,10 @@ export function startProcess(
     // A character may arrive in two halves.
     const decoder = new StringDecoder("utf8");
     child[stream]!.on("data", (chunk: Buffer) => onOutput(decoder.write(chunk), stream));
+    child[stream]!.on("end", () => {
+      const tail = decoder.end();
+      if (tail) onOutput(tail, stream);
+    });
   }
   child.stdin?.on("error", () => undefined);
 

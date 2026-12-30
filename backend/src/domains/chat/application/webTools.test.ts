@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { Response } from "undici";
 import type { ChatAgentToolEvent } from "@charan-interiors/contracts";
 import { askModeOptions, runScriptedChat } from "../../../testSupport/scriptedChat.js";
 import { previewToolOutput } from "./toolPresentation.js";
@@ -10,7 +11,7 @@ import {
   type WebFetchFn,
   type WebSearchFn,
 } from "./webTools.js";
-import { WebPageError } from "./webPageReader.js";
+import { WebPageError, readWebPage } from "./webPageReader.js";
 
 const RELEASES = [
   { title: "Node.js release notes", url: "https://nodejs.org/en/blog", snippet: "Version 27." },
@@ -264,4 +265,21 @@ test("looking for links does not hold up the server, whatever was pasted", () =>
     rememberLinks(piece.repeat(Math.floor(40_000 / piece.length)));
   }
   assert.ok(performance.now() - started < 2_000);
+});
+
+test("cross-site redirects are not auto-allowed in Ask mode", async () => {
+  const { webFetchFn, isKnownLink } = createRunWebTools({
+    webFetchFn: (url, fetchSignal) =>
+      readWebPage(
+        url,
+        fetchSignal,
+        async () =>
+          new Response(null, {
+            status: 302,
+            headers: { location: "https://www.cricinfo.com/" },
+          })
+      ),
+  });
+  await assert.rejects(webFetchFn("https://www.espncricinfo.com/", signal), /moved to/);
+  assert.equal(isKnownLink("https://www.cricinfo.com/"), false);
 });

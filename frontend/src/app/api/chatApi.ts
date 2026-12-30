@@ -80,15 +80,29 @@ function normalizeToolEvents(raw: unknown): ChatAgentToolEvent[] {
     ) {
       continue;
     }
+    const trimmedId = candidate.id.trim().slice(0, 120);
+    if (!trimmedId) {
+      continue;
+    }
+    const target =
+      typeof candidate.target === "string" ? candidate.target.trim().slice(0, 120) : "";
+    const input = typeof candidate.input === "string" ? candidate.input.trim().slice(0, 400) : "";
+    const output =
+      typeof candidate.output === "string" ? candidate.output.trim().slice(0, 800) : "";
     events.push({
-      id: candidate.id,
-      agentId: candidate.agentId,
-      toolName: candidate.toolName,
+      id: trimmedId,
+      agentId: candidate.agentId.slice(0, 120),
+      toolName: candidate.toolName.slice(0, 80),
       status: candidate.status as ChatAgentToolEvent["status"],
-      summary: candidate.summary,
-      ...(typeof candidate.durationMs === "number" && Number.isFinite(candidate.durationMs)
+      summary: candidate.summary.slice(0, 240),
+      ...(typeof candidate.durationMs === "number" &&
+      Number.isFinite(candidate.durationMs) &&
+      candidate.durationMs >= 0
         ? { durationMs: candidate.durationMs }
         : {}),
+      ...(target ? { target } : {}),
+      ...(input ? { input } : {}),
+      ...(output ? { output } : {}),
     });
   }
   return events;

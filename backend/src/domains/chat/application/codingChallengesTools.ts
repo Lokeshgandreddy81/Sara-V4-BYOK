@@ -19,6 +19,7 @@ import { runCodingTestCases, runCodingTests } from "./codingRunner.js";
 import {
   getAvailableCodingLanguages,
   isOsSandboxedLanguage,
+  normalizeCodingLanguage,
   runOsSandboxedPreview,
 } from "./codingMultiLangRunner.js";
 import type { ExerciseRecord, ExerciseStore } from "./exerciseStore.js";
@@ -103,7 +104,7 @@ export function sanitizeCodingChallenge({
   challenge,
   solutionRevealed,
 }: ExerciseRecord<CodingChallenge, CodingGradeResult>): SanitizedCodingChallenge {
-  const challengeLang = normalizeRunnerLang(challenge.language);
+  const challengeLang = normalizeCodingLanguage(challenge.language);
   const pythonAutoGradeable =
     !challenge.tests &&
     (challengeLang === "python" ||
@@ -370,8 +371,8 @@ export async function executeCodingChallengeTool(
   }
 
   const { challenge } = record;
-  const challengeLang = normalizeRunnerLang(challenge.language);
-  const requestedLang = normalizeRunnerLang(input.language ?? challenge.language);
+  const challengeLang = normalizeCodingLanguage(challenge.language);
+  const requestedLang = normalizeCodingLanguage(input.language ?? challenge.language);
   let testResult: CodingTestResult;
   let caseResults: CodingTestCaseResult[];
 
@@ -383,6 +384,7 @@ export async function executeCodingChallengeTool(
     };
   }
   if (challenge.tests) {
+    const hasHidden = challenge.testCases.some((tc) => Boolean(tc.hidden));
     testResult = await runCodingTests({
       dataDirectory: context.dataDirectory,
       questionId: challenge.id,
@@ -397,7 +399,11 @@ export async function executeCodingChallengeTool(
         name: "Test suite",
         passed: testResult.status === "passed",
         ...(testResult.status !== "passed"
-          ? { error: testResult.message ?? (testResult.stderr.trim() || "Tests failed") }
+          ? {
+              error: hasHidden
+                ? "Hidden test suite failed."
+                : (testResult.message ?? (testResult.stderr.trim() || "Tests failed")),
+            }
           : {}),
         ...(testResult.durationMs !== undefined ? { durationMs: testResult.durationMs } : {}),
       },
@@ -438,14 +444,7 @@ export async function executeCodingChallengeTool(
       testCases: pythonCases,
       timeoutMs: input.timeoutMs ?? 5_000,
     });
-    const hiddenById = new Map<string, boolean>();
-    for (const tc of challenge.testCases) {
-      hiddenById.set(tc.id, (hiddenById.get(tc.id) ?? false) || Boolean(tc.hidden));
-    }
-    caseResults = (testResult.caseResults ?? []).map((res) => ({
-      ...res,
-      ...(hiddenById.get(res.id) ? { hidden: true } : {}),
-    }));
+    caseResults = testResult.caseResults ?? [];
   } else if (isOsSandboxedLanguage(requestedLang)) {
     return {
       isError: true,
@@ -466,39 +465,13 @@ export async function executeCodingChallengeTool(
   const passed = testResult.status === "passed" && passedCount === totalCount && totalCount > 0;
 
   const solutionRevealed = record.solutionRevealed || passed || input.revealSolution === true;
-
-  // Mask hidden test case details everywhere (caseResults, testResult, stdout/stderr, diagnostics)
-  // when hidden tests exist and the solution has not yet been revealed.
-  const hasHiddenCases = caseResults.some((res) => Boolean(res.hidden));
-  const shouldScrubHidden = hasHiddenCases && !solutionRevealed;
-  const safeCaseResults: CodingTestCaseResult[] = caseResults.map((res) => {
-    if (!res.hidden || solutionRevealed) return res;
-    return {
-      id: res.id,
-      name: res.name,
-      passed: res.passed,
-      hidden: true,
-      ...(res.passed ? {} : { error: "Hidden test case failed." }),
-      ...(res.durationMs !== undefined ? { durationMs: res.durationMs } : {}),
-    };
+  const { safeCaseResults, safeDiagnostics, safeTestResult } = scrubHiddenCodingResult({
+    authoritativeCases: challenge.testCases,
+    rawCaseResults: caseResults,
+    testResult,
+    solutionRevealed,
+    passed,
   });
-  const safeDiagnostics = shouldScrubHidden
-    ? (testResult.diagnostics ?? []).filter((d) => !/expected|received|assert/i.test(d.message))
-    : (testResult.diagnostics ?? []);
-  const safeTestResult: CodingTestResult = shouldScrubHidden
-    ? {
-        ...testResult,
-        stdout: "",
-        stderr: "",
-        stdoutTruncated: false,
-        stderrTruncated: false,
-        caseResults: safeCaseResults,
-        diagnostics: safeDiagnostics,
-      }
-    : {
-        ...testResult,
-        caseResults: safeCaseResults,
-      };
 
   const grade: CodingGradeResult = {
     challengeId: challenge.id,
@@ -534,15 +507,78 @@ export interface RunCodingChallengePreviewInput {
   customCases?: readonly CodingCustomTestCase[] | undefined;
 }
 
-function normalizeRunnerLang(language: string): string {
-  const key = language.trim().toLowerCase();
-  if (key === "py" || key === "python" || key === "python3") return "python";
-  if (key === "cpp" || key === "c++" || key === "cc" || key === "cxx") return "cpp";
-  if (key === "c") return "c";
-  if (key === "java") return "java";
-  if (key === "ts" || key === "typescript") return "typescript";
-  if (key === "js" || key === "javascript" || key === "node") return "javascript";
-  return key;
+/**
+ * Shared hidden-test scrubber for Coding Challenges and Debug Lab.
+ * Re-stamps `hidden` authoritatively from `authoritativeCases` and removes all stdout, stderr,
+ * message, and runtime diagnostics that could leak hidden assertions or inputs before reveal.
+ */
+export function scrubHiddenCodingResult(params: {
+  authoritativeCases: readonly CodingTestCase[];
+  rawCaseResults: readonly CodingTestCaseResult[];
+  testResult: CodingTestResult;
+  solutionRevealed: boolean;
+  passed: boolean;
+  hiddenLabel?: ((index: number) => string) | undefined;
+  hiddenError?: ((passed: boolean) => string | undefined) | undefined;
+  hiddenSummaryStderr?: string | undefined;
+}) {
+  const hiddenById = new Map<string, boolean>();
+  for (const tc of params.authoritativeCases) {
+    hiddenById.set(tc.id, (hiddenById.get(tc.id) ?? false) || Boolean(tc.hidden));
+  }
+  const normalizedCases: CodingTestCaseResult[] = params.rawCaseResults.map((res) => ({
+    ...res,
+    hidden: hiddenById.get(res.id) ?? Boolean(res.hidden),
+  }));
+  const hasHiddenCases =
+    params.authoritativeCases.some((tc) => Boolean(tc.hidden)) ||
+    normalizedCases.some((res) => Boolean(res.hidden));
+  const shouldScrubHidden = hasHiddenCases && !params.solutionRevealed;
+  const safeCaseResults: CodingTestCaseResult[] = normalizedCases.map((res, index) => {
+    if (params.solutionRevealed) return res;
+    const isExplicitlyVisible =
+      hiddenById.get(res.id) === false || (!hiddenById.has(res.id) && res.id === "compile-error");
+    if (!shouldScrubHidden || (!res.hidden && isExplicitlyVisible)) return res;
+    const errText = params.hiddenError
+      ? params.hiddenError(res.passed)
+      : res.passed
+        ? undefined
+        : "Hidden test case failed.";
+    return {
+      id: res.id,
+      name: params.hiddenLabel ? params.hiddenLabel(index) : res.name,
+      passed: res.passed,
+      hidden: res.hidden || !isExplicitlyVisible,
+      ...(errText ? { error: errText } : {}),
+      ...(res.durationMs !== undefined ? { durationMs: res.durationMs } : {}),
+    };
+  });
+  const visibleFailed = normalizedCases.some((res) => !res.hidden && !res.passed);
+  const safeDiagnostics = shouldScrubHidden ? [] : (params.testResult.diagnostics ?? []);
+  const scrubbedMessage =
+    shouldScrubHidden && !params.passed && !visibleFailed
+      ? (params.hiddenSummaryStderr ?? "One or more hidden test cases failed.")
+      : undefined;
+  const { message: _rawMessage, ...restResult } = params.testResult;
+  const safeTestResult: CodingTestResult = shouldScrubHidden
+    ? {
+        ...restResult,
+        stdout: "",
+        stderr:
+          !params.passed && !visibleFailed
+            ? (params.hiddenSummaryStderr ?? "One or more hidden test cases failed.")
+            : "",
+        stdoutTruncated: false,
+        stderrTruncated: false,
+        ...(scrubbedMessage ? { message: scrubbedMessage } : {}),
+        ...(safeCaseResults.length > 0 ? { caseResults: safeCaseResults } : {}),
+        diagnostics: safeDiagnostics,
+      }
+    : {
+        ...params.testResult,
+        ...(safeCaseResults.length > 0 ? { caseResults: safeCaseResults } : {}),
+      };
+  return { normalizedCases, safeCaseResults, safeDiagnostics, safeTestResult };
 }
 
 /**
@@ -565,8 +601,8 @@ export async function runCodingChallengePreview(
       error: "Preview Run is only available for sandboxed test cases.",
     };
   }
-  const challengeLang = normalizeRunnerLang(challenge.language);
-  const requestedLang = normalizeRunnerLang(input.language ?? challenge.language);
+  const challengeLang = normalizeCodingLanguage(challenge.language);
+  const requestedLang = normalizeCodingLanguage(input.language ?? challenge.language);
   const sameLanguage = requestedLang === challengeLang;
   const publicCases: CodingTestCase[] = sameLanguage
     ? challenge.testCases.filter((tc) => !tc.hidden).map((tc) => ({ ...tc, hidden: false }))

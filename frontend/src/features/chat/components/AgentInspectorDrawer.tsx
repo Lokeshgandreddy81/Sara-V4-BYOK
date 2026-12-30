@@ -727,7 +727,7 @@ export function AgentInspectorDrawer({
                         : /\b(wait|sleep|schedule)\b/.test(lowerName)
                           ? Clock3
                           : Wrench;
-              const hasPayload = Boolean(event.input || event.output);
+              const hasPayload = Boolean(event.target || event.input || event.output);
               return (
                 <li
                   key={event.id}
@@ -791,6 +791,16 @@ export function AgentInspectorDrawer({
                         Inspect I/O
                       </summary>
                       <div className="mt-1.5 space-y-1.5 rounded-[8px] bg-[var(--surface-inset,#f2f2f2)]/55 px-2.5 py-2 text-[11px] leading-4">
+                        {event.target ? (
+                          <div>
+                            <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted,#808080)]">
+                              Target
+                            </div>
+                            <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-[var(--text-weak,#5c5c5c)]">
+                              {event.target}
+                            </pre>
+                          </div>
+                        ) : null}
                         {event.input ? (
                           <div>
                             <div className="mb-0.5 text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted,#808080)]">

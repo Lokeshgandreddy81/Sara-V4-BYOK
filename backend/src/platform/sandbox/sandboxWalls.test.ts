@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
-import { OsSandboxExecutor } from "./osSandbox.js";
+import { OsSandboxExecutor, withSkillsAt } from "./osSandbox.js";
 import {
   DockerSandboxExecutor,
   chooseSandboxExecutor,
@@ -237,4 +237,32 @@ test("without walls nothing runs, and production does not take weaker ones by it
   setEnv(t, { DOCKER_FAKE_INFO: "29.1.0 []" });
   assert.equal(await choose("production"), "docker");
   assert.equal(await choose("development", "docker"), "docker");
+});
+
+test("withSkillsAt escapes paths according to the surrounding shell quote context", () => {
+  // Unquoted path with spaces is single-quoted so the shell keeps it as one argument.
+  assert.equal(
+    withSkillsAt("cat /mnt/skills/hello.sh", "/tmp/my skills"),
+    "cat '/tmp/my skills'/hello.sh"
+  );
+  // Double-quoted context escapes $, ", `, and \ without closing the double quote.
+  assert.equal(
+    withSkillsAt('cat "/mnt/skills/hello.sh"', '/tmp/a$b"c`d\\e'),
+    'cat "/tmp/a\\$b\\"c\\`d\\\\e/hello.sh"'
+  );
+  // Single-quoted context uses POSIX '\'' escaping for embedded single quotes.
+  assert.equal(
+    withSkillsAt("cat '/mnt/skills/hello.sh'", "/tmp/o'brien"),
+    "cat '/tmp/o'\\''brien/hello.sh'"
+  );
+  // Already-rewritten command containing the target folder is left unchanged.
+  assert.equal(
+    withSkillsAt("cat '/tmp/my skills'/hello.sh", "/tmp/my skills"),
+    "cat '/tmp/my skills'/hello.sh"
+  );
+  // Plain unquoted path stays unquoted.
+  assert.equal(
+    withSkillsAt("cat /mnt/skills/hello.sh", "/tmp/skills-123"),
+    "cat /tmp/skills-123/hello.sh"
+  );
 });

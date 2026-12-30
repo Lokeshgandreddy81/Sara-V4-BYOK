@@ -1279,3 +1279,62 @@ test("steps are saved finished and within the size the server accepts", () => {
   assert.equal(saved[0]!.status, "completed");
   assert.equal(saved[1]!.status, undefined, "a tool that was cut off did not finish");
 });
+
+test("tool event target, input, and output survive live updates and snapshot hydration within schema bounds", () => {
+  let progress = applyChatProgressEvent(null, {
+    type: "swarm_started",
+    swarmId: "swarm-io",
+    goal: "Fetch scores",
+    toolsAvailable: true,
+    agents: [
+      {
+        id: "a".repeat(120),
+        name: "Tracker",
+        role: "Research",
+        objective: "Check scores",
+        status: "running",
+      },
+    ],
+  });
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_tool_update",
+    swarmId: "swarm-io",
+    toolEvent: {
+      id: "   ",
+      agentId: "a".repeat(120),
+      toolName: "web_fetch",
+      status: "failed",
+      summary: "Ignored blank id",
+    },
+  });
+  assert.equal(progress?.mode === "swarm" ? progress.swarm.toolEvents.length : -1, 0);
+
+  progress = applyChatProgressEvent(progress, {
+    type: "swarm_tool_update",
+    swarmId: "swarm-io",
+    toolEvent: {
+      id: "ev-1",
+      agentId: "a".repeat(140),
+      toolName: "web_fetch",
+      status: "failed",
+      summary: "s".repeat(300),
+      durationMs: 25,
+      target: "  https://example.com/score  ",
+      input: "GET https://example.com/score",
+      output: "403 Forbidden",
+    },
+  });
+  assert.equal(progress?.mode, "swarm");
+  if (progress?.mode !== "swarm") return;
+  const hydrated = normalizeChatSwarmState(progress.swarm);
+  assert.ok(hydrated);
+  assert.equal(hydrated.toolEvents.length, 1);
+  assert.equal(hydrated.toolEvents[0]?.target, "https://example.com/score");
+  assert.equal(hydrated.toolEvents[0]?.input, "GET https://example.com/score");
+  assert.equal(hydrated.toolEvents[0]?.output, "403 Forbidden");
+  assert.equal(hydrated.toolEvents[0]?.agentId.length, 120);
+  assert.equal(hydrated.toolEvents[0]?.summary.length, 240);
+
+  const parsed = ConversationMessageMetadataSchema.safeParse({ swarmState: hydrated });
+  assert.ok(parsed.success, JSON.stringify(parsed.error?.issues));
+});

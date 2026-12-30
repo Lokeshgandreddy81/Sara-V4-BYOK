@@ -92,3 +92,54 @@ test("createUserWebSearchFn retries HTTP 429 once and surfaces JSON error detail
     /tavily search failed \(HTTP 400\): Query is too short\./
   );
 });
+
+test("createUserWebSearchFn retries two HTTP 429s and paces concurrent bursts on the same key", async () => {
+  const attemptsAt: number[] = [];
+  let inFlight = 0;
+  let retryCalls = 0;
+  const search = createUserWebSearchFn("brave", "brave-test", async () => {
+    attemptsAt.push(Date.now());
+    inFlight += 1;
+    try {
+      retryCalls += 1;
+      // Fail the first 2 calls with 429, then succeed once paced.
+      if (retryCalls <= 2) {
+        return new Response("rate limited", { status: 429, headers: { "Retry-After": "0" } });
+      }
+      return new Response(
+        JSON.stringify({
+          web: { results: [{ title: "OK", url: "https://ok.example", description: "Done." }] },
+        }),
+        { status: 200 }
+      );
+    } finally {
+      inFlight -= 1;
+    }
+  });
+  const [a, b] = await Promise.all([
+    search("one", 1, new AbortController().signal),
+    search("two", 1, new AbortController().signal),
+  ]);
+  assert.equal(a.length, 1);
+  assert.equal(b.length, 1);
+  assert.equal(retryCalls, 4);
+  assert.equal(inFlight, 0);
+  // Retries after the initial concurrent 429s must be staggered apart instead of firing together.
+  const retryTimes = attemptsAt.slice(2);
+  assert.ok(retryTimes.length === 2);
+  assert.ok(
+    retryTimes[1]! - retryTimes[0]! >= 250,
+    `expected staggered retries, got ${retryTimes[1]! - retryTimes[0]!}ms`
+  );
+
+  // Aborted calls must fail immediately without calling fetchImpl or stalling subsequent waiters.
+  const callsBeforeAbort = retryCalls;
+  const abortedController = new AbortController();
+  abortedController.abort();
+  await assert.rejects(search("aborted", 1, abortedController.signal));
+  assert.equal(retryCalls, callsBeforeAbort);
+  const afterAbortStart = Date.now();
+  const afterAbort = await search("after-abort", 1, new AbortController().signal);
+  assert.equal(afterAbort.length, 1);
+  assert.ok(Date.now() - afterAbortStart < 2_500);
+});

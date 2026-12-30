@@ -159,4 +159,205 @@ describe("debugLabTools", () => {
     assert.ok(revealResult.challenge?.referenceFix?.includes(", 0"));
     assert.equal(revealResult.challenge?.rootCause, "Missing initial accumulator value 0.");
   });
+
+  it("scrubs stderr and stdout when both visible and hidden tests fail before reveal", async () => {
+    const store: DebugLabStore = new ExerciseStore();
+    const { challenge } = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Fix multiply",
+        symptom: "Returns wrong product",
+        language: "JavaScript",
+        buggyCode: "function mul(a, b) { return a + b; }",
+        testCases: [
+          { id: "vis", name: "visible", assertionCode: "assertEqual(mul(2, 3), 6);" },
+          {
+            id: "hid",
+            name: "secret edge",
+            assertionCode: "assertEqual(mul(13, 17), 221);",
+            hidden: true,
+          },
+        ],
+        hints: [],
+        referenceFix: "function mul(a, b) { return a * b; }",
+      },
+      store
+    );
+    const gradeRes = await executeDebugLabTool(
+      "grade_debug_patch",
+      { challengeId: challenge!.id, code: "function mul(a, b) { return a + b; }" },
+      store
+    );
+    assert.equal(gradeRes.grade?.passed, false);
+    assert.equal(gradeRes.grade?.testResult.stdout, "");
+    assert.doesNotMatch(gradeRes.grade?.testResult.stderr ?? "", /221|secret edge/);
+    assert.doesNotMatch(JSON.stringify(gradeRes.grade?.diagnostics ?? []), /221|expected/i);
+  });
+
+  it("routes Python debug-lab patches to the OS sandbox when available", async () => {
+    const { OsSandboxExecutor } = await import("../../../platform/sandbox/osSandbox.js");
+    if (!(await new OsSandboxExecutor().isAvailable())) return;
+    const store: DebugLabStore = new ExerciseStore();
+    const { challenge } = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Fix add",
+        symptom: "Subtracts instead of adding",
+        language: "Python",
+        buggyCode: "def add(a, b):\n    return a - b\n",
+        testCases: [
+          { id: "t1", name: "basic", assertionCode: "assertEqual(add(2, 3), 5)" },
+          { id: "t2", name: "neg", assertionCode: "assertEqual(add(-1, 1), 0)", hidden: true },
+        ],
+        hints: [],
+        referenceFix: "def add(a, b):\n    return a + b\n",
+      },
+      store
+    );
+    const fixed = await executeDebugLabTool(
+      "grade_debug_patch",
+      { challengeId: challenge!.id, code: "def add(a, b):\n    return a + b\n" },
+      store
+    );
+    assert.equal(fixed.isError, undefined);
+    assert.equal(fixed.grade?.passed, true);
+    assert.equal(fixed.grade?.passedCount, 2);
+  });
+
+  it("scrubs hidden runtime diagnostics and message, and handles C++ aliases safely", async () => {
+    const store: DebugLabStore = new ExerciseStore();
+    const { challenge } = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Lookup bug",
+        symptom: "Throws on missing key",
+        language: "JavaScript",
+        buggyCode:
+          "function lookup(k) { if (k === 'TOP_SECRET_KEY') throw new Error('boom TOP_SECRET_KEY'); return k; }",
+        testCases: [
+          { id: "vis", name: "visible", assertionCode: "assertEqual(lookup('ok'), 'ok');" },
+          {
+            id: "hid",
+            name: "hidden",
+            assertionCode: "assertEqual(lookup('TOP_SECRET_KEY'), 'safe');",
+            hidden: true,
+          },
+        ],
+        hints: [],
+        referenceFix: "function lookup(k) { return k === 'TOP_SECRET_KEY' ? 'safe' : k; }",
+      },
+      store
+    );
+    const res = await executeDebugLabTool(
+      "grade_debug_patch",
+      {
+        challengeId: challenge!.id,
+        code: "function lookup(k) { if (k === 'TOP_SECRET_KEY') throw new Error('boom TOP_SECRET_KEY'); return k; }",
+      },
+      store
+    );
+    assert.equal(res.grade?.passed, false);
+    assert.equal(JSON.stringify(res.grade).includes("TOP_SECRET_KEY"), false);
+
+    const { OsSandboxExecutor } = await import("../../../platform/sandbox/osSandbox.js");
+    const { getAvailableCodingLanguages } = await import("./codingMultiLangRunner.js");
+    if (!(await new OsSandboxExecutor().isAvailable())) return;
+    if (!(await getAvailableCodingLanguages()).liveLanguages.includes("cpp")) return;
+
+    const cpp = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Fix double",
+        symptom: "Wrong output",
+        language: "C++",
+        buggyCode: "#include <iostream>\nint main() { std::cout << 1; return 0; }",
+        testCases: [{ id: "c1", name: "out", expectedOutput: "42" }],
+        hints: [],
+        referenceFix: "#include <iostream>\nint main() { std::cout << 42; return 0; }",
+      },
+      store
+    );
+    const cppRes = await executeDebugLabTool(
+      "grade_debug_patch",
+      {
+        challengeId: cpp.challenge!.id,
+        code: "#include <iostream>\nint main() { std::cout << 42; return 0; }",
+      },
+      store
+    );
+    assert.equal(cppRes.isError, undefined);
+    assert.equal(cppRes.grade?.passed, true);
+
+    const cppAssertOnly = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Unsupported assert",
+        symptom: "No expectedOutput",
+        language: "C++",
+        buggyCode: "int main() { return 0; }",
+        testCases: [{ id: "c1", name: "assert", assertionCode: "assert(true);" }],
+        hints: [],
+        referenceFix: "int main() { return 0; }",
+      },
+      store
+    );
+    const cppRejected = await executeDebugLabTool(
+      "grade_debug_patch",
+      { challengeId: cppAssertOnly.challenge!.id, code: "int main() { return 0; }" },
+      store
+    );
+    assert.equal(cppRejected.isError, true);
+
+    const prevRunnerFlag = process.env["SARA_CODING_PROCESS_RUNNER"];
+    delete process.env["SARA_CODING_PROCESS_RUNNER"];
+    try {
+      const pyTestsOnly = await executeDebugLabTool(
+        "pose_debug_challenge",
+        {
+          title: "Process recipe",
+          symptom: "Disabled on server",
+          language: "python",
+          buggyCode: "pass",
+          tests: { program: "python3", args: ["-"], code: "raise SystemExit(1)" },
+          testCases: [],
+          hints: [],
+          rootCause: "SECRET_ROOT_CAUSE",
+          referenceFix: "SECRET_FIX_1",
+        },
+        store
+      );
+      const testsOnlyGrade = await executeDebugLabTool(
+        "grade_debug_patch",
+        { challengeId: pyTestsOnly.challenge!.id, code: "pass" },
+        store
+      );
+      assert.equal(testsOnlyGrade.isError, true);
+      assert.equal(testsOnlyGrade.grade, undefined);
+      assert.doesNotMatch(JSON.stringify(testsOnlyGrade), /SECRET_FIX_1|SECRET_ROOT_CAUSE/);
+    } finally {
+      if (prevRunnerFlag !== undefined) process.env["SARA_CODING_PROCESS_RUNNER"] = prevRunnerFlag;
+    }
+
+    const pyEmptyCase = await executeDebugLabTool(
+      "pose_debug_challenge",
+      {
+        title: "Missing oracle",
+        symptom: "No assertion or expectedOutput",
+        language: "python",
+        buggyCode: "pass",
+        testCases: [{ id: "t1", name: "empty", input: "5" }],
+        hints: [],
+        rootCause: "SECRET_ROOT_CAUSE_2",
+        referenceFix: "SECRET_FIX_2",
+      },
+      store
+    );
+    const emptyCaseGrade = await executeDebugLabTool(
+      "grade_debug_patch",
+      { challengeId: pyEmptyCase.challenge!.id, code: "pass" },
+      store
+    );
+    assert.equal(emptyCaseGrade.isError, true);
+    assert.doesNotMatch(JSON.stringify(emptyCaseGrade), /SECRET_FIX_2|SECRET_ROOT_CAUSE_2/);
+  });
 });

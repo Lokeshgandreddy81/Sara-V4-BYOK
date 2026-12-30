@@ -111,7 +111,11 @@ async function readResponse(
   if (response.status !== 200) {
     await response.body?.cancel();
     const status = `${response.status} ${response.statusText}`.trim();
-    throw new WebPageError(`${url.host} answered "${status}" instead of the page.`);
+    const hint =
+      response.status === 403 || response.status === 429 || response.status === 503
+        ? " Try another source or rely on search snippets instead of retrying this URL."
+        : "";
+    throw new WebPageError(`${url.host} answered "${status}" instead of the page.${hint}`);
   }
   const [type = "", ...parameters] = (response.headers.get("content-type") ?? "text/html")
     .toLowerCase()
